@@ -127,6 +127,7 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
   <label class="tg"><input type="checkbox" id="heat"> Colour lines by how full they are</label></details>
  <details><summary>Display</summary>
   <label class="tg">Labels <select id="lblMode" aria-label="Labels" style="margin-left:auto"><option value="key">Key places</option><option value="all">More places</option><option value="off">None</option></select></label>
+  <label class="tg">Time of day <select id="todMode" aria-label="Time of day" style="margin-left:auto"><option value="auto">Your clock</option><option value="day">Day</option><option value="dusk">Dusk</option><option value="night">Night</option></select></label>
   <label class="tg"><input type="checkbox" id="flowT" checked> Animate power flow</label>
   <label class="tg"><input type="checkbox" id="tilt" checked> Miniature focus at the edges</label></details>
 </aside>
@@ -138,6 +139,7 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
   <p>Click a station, line, cable, substation or city for details. Double-click to fly to it.</p></details>
  <details><summary>What you're seeing</summary>
   <p>Live now uses Elexon's national totals by fuel (every 5 minutes) and each interconnector's flow. Station outputs share those totals by capacity, and line flows come from a simplified power-flow model.</p>
+  <p>In Live now the light follows your clock: the sun's height for Britain today at your local time, so evenings bring town lights, lit stations and blinking aviation lights on chimneys and turbines. Change it under Layers, Display, Time of day.</p>
   <p>The other scenarios use approximate capacities and locations (c. 2025) and let you set wind and demand.</p>
   <p>The landscape is real relief and sea-floor depth, exaggerated about 20 times vertically. Northern Ireland and the rest of Ireland are shown for context: they run on the all-island electricity market, so only the Moyle and other interconnector flows come from GB data.</p>
   <p class="note">Contains BMRS data © Elexon Limited copyright and database right. Relief from AWS Terrain Tiles (Mapzen; SRTM, GMTED, ETOPO1 and others). Coastlines and lakes from Natural Earth.</p></details>
@@ -302,7 +304,7 @@ const REGIONS=[['All GB',-1,-8,150],['Northern Ireland',-26,3,42],['Scotland',-1
 const UG=new Set(['IVER-ELST','ELST-BARK','BARK-ROWD']);
 
 /* ---------- state ---------- */
-const state={scen:'live',wind:50,demand:30,f:{},lf:{oh:1,ug:1,ss:1},labels:'key',flow:true,heat:false,tilt:true,ui:{hud:innerWidth>=700,bar:true}};
+const state={scen:'live',wind:50,demand:30,f:{},lf:{oh:1,ug:1,ss:1},labels:'key',flow:true,heat:false,tilt:true,tod:'auto',ui:{hud:innerWidth>=700,bar:true}};
 Object.keys(TYPES).forEach(k=>state.f[k]=1);
 
 /* ---------- renderer: full resolution, soft shadows, glossy toy materials, tilt-shift pass ---------- */
@@ -579,11 +581,12 @@ const nodeList=Object.keys(NODES).map((id,i)=>{const[lon,lat,name]=NODES[id];con
 const NI={};nodeList.forEach(n=>NI[n.id]=n);
 const SCOT=new Set(nodeList.filter(n=>n.lat>55.05&&n.id!=='BLYT').map(n=>n.id));
 // one shader for every line: never thinner than a set number of screen pixels, with a moving pulse for flow
-const lineMat=new THREE.ShaderMaterial({uniforms:{uR:{value:.1},uPix:U_PIX,uMin:{value:1},uCol:{value:new THREE.Color()},uRep:{value:1},uOff:{value:0},uDash:{value:0},uFlow:{value:1},uDim:{value:.85},uGlow:{value:new THREE.Color()}},
+const U_AMB={value:1},U_NIGHT={value:0};
+const lineMat=new THREE.ShaderMaterial({uniforms:{uAmb:U_AMB,uR:{value:.1},uPix:U_PIX,uMin:{value:1},uCol:{value:new THREE.Color()},uRep:{value:1},uOff:{value:0},uDash:{value:0},uFlow:{value:1},uDim:{value:.85},uGlow:{value:new THREE.Color()}},
  vertexShader:`attribute vec3 ctr;uniform float uR,uPix,uMin;varying vec2 vUv;varying vec3 vN;
   void main(){float d=distance(cameraPosition,ctr);float r=max(uR,d*uPix*uMin*.5);vUv=uv;vN=normal;gl_Position=projectionMatrix*viewMatrix*vec4(ctr+normal*r,1.);}`,
- fragmentShader:`uniform vec3 uCol,uGlow;uniform float uRep,uOff,uDash,uFlow,uDim;varying vec2 vUv;varying vec3 vN;
-  void main(){float x=vUv.x*uRep;if(uDash>0.&&fract(x*1.5)>.62)discard;float s=fract(x*.5-uOff);float p=step(.78,s)*uFlow;float l=.62+.38*max(dot(normalize(vN),normalize(vec3(-.4,.85,.5))),0.);gl_FragColor=vec4(uCol*l*(uDim+(1.-uDim)*p)+p*uGlow*.55+pow(max(vN.y,0.),8.)*.18*uCol,1.);}`});
+ fragmentShader:`uniform vec3 uCol,uGlow;uniform float uRep,uOff,uDash,uFlow,uDim,uAmb;varying vec2 vUv;varying vec3 vN;
+  void main(){float x=vUv.x*uRep;if(uDash>0.&&fract(x*1.5)>.62)discard;float s=fract(x*.5-uOff);float p=step(.78,s)*uFlow;float l=.62+.38*max(dot(normalize(vN),normalize(vec3(-.4,.85,.5))),0.);float nt=1.-uAmb;gl_FragColor=vec4(uCol*l*uAmb*(uDim+(1.-uDim)*p)+p*uGlow*(.55+nt)+uGlow*nt*.16+pow(max(vN.y,0.),8.)*.18*uCol*uAmb,1.);}`});
 const STYLE={oh:{c:0xd3d6d1,g:0xffffff,dash:0},ug:{c:0x8a6a48,g:0xffc27a,dash:1},ss:{c:0x163a4e,g:0x5fe3ff,dash:0}};
 const lines=[],cables=[],pylons=[],lineHits=[];
 const resample=(poly,step)=>{const o=[];for(let i=0;i<poly.length-1;i++){const[x1,z1]=poly[i],[x2,z2]=poly[i+1],n=Math.max(1,Math.ceil(Math.hypot(x2-x1,z2-z1)/step));for(let k=0;k<n;k++)o.push([x1+(x2-x1)*k/n,z1+(z2-z1)*k/n])}o.push(poly[poly.length-1]);return o};
@@ -592,7 +595,7 @@ function tubePart(pts,style,r,minPx,owner){
  const g=new THREE.TubeGeometry(curve,Math.max(6,Math.ceil(len*3)),1,8,false);
  const pos=g.attributes.position.array,nor=g.attributes.normal.array,ctr=new Float32Array(pos.length);for(let i=0;i<pos.length;i++)ctr[i]=pos[i]-nor[i];
  g.setAttribute('ctr',new THREE.BufferAttribute(ctr,3));
- const m=lineMat.clone();m.uniforms.uPix=U_PIX;Object.assign(m.uniforms.uR,{value:r});m.uniforms.uMin.value=minPx;m.uniforms.uCol.value=new THREE.Color(STYLE[style].c);m.uniforms.uDash.value=STYLE[style].dash;m.uniforms.uGlow.value=new THREE.Color(STYLE[style].g);m.uniforms.uRep.value=len/1.6;
+ const m=lineMat.clone();m.uniforms.uPix=U_PIX;m.uniforms.uAmb=U_AMB;Object.assign(m.uniforms.uR,{value:r});m.uniforms.uMin.value=minPx;m.uniforms.uCol.value=new THREE.Color(STYLE[style].c);m.uniforms.uDash.value=STYLE[style].dash;m.uniforms.uGlow.value=new THREE.Color(STYLE[style].g);m.uniforms.uRep.value=len/1.6;
  const me=new THREE.Mesh(g,m);me.frustumCulled=false;scene.add(me);
  const h=new THREE.Mesh(new THREE.TubeGeometry(curve,Math.max(4,Math.ceil(len)),.45,4,false),hitMat);scene.add(h);h.userData=owner;lineHits.push(h);
  return{m:me,h,style,len}}
@@ -782,8 +785,88 @@ function flyTo(tx,tz,dist,polar=.9){const off=camera.position.clone().sub(contro
 const keys={};addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;keys[e.key.toLowerCase()]=1;if(e.key==='Escape'){select(null);toggle('layers',false);toggle('help',false)}});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);
 
 /* ---------- moods ---------- */
-const MOODS={day:{sky:0xcfe3ea,hemi:.34,sun:1.25,sc:0xffe0b0,sp:[-95,48,45],em:0,sea:0x3fb7dd},dusk:{sky:0xf4c6a5,hemi:.32,sun:.8,sc:0xffbf8a,sp:[-80,40,15],em:.6,sea:0x3a9fca},night:{sky:0x24386a,hemi:.3,sun:.4,sc:0xa9c2ff,sp:[40,70,-30],em:1.2,sea:0x2a5f9a}};
-function setMood(k){if(k==='live')k=liveMood();const m=MOODS[k];scene.background=new THREE.Color(m.sky);scene.fog.color.setHex(m.sky);hemi.intensity=m.hemi;sun.intensity=m.sun;sun.color.setHex(m.sc);sun.position.set(...m.sp);bMat.emissiveIntensity=m.em;M.sea.color.setHex(m.sea);document.body.style.background='#'+new THREE.Color(m.sky).getHexString()}
+/* ---------- time of day: sun from the viewer's clock, night lights ---------- */
+// keyframes over sun elevation (degrees): sky, hemisphere, key light, sea, window glow, night lights
+const TOD_KEYS=[
+ {el:-18,sky:0x0b1430,hemi:.085,hc:0x5a6fae,hg:0x10141f,sun:.11,sc:0x9db6ff,sea:0x0f2c52,em:1.35,n:1},
+ {el:-7,sky:0x26366a,hemi:.12,hc:0x6c80bc,hg:0x1c2230,sun:.16,sc:0xa4b8ff,sea:0x1f4f86,em:1.15,n:.9},
+ {el:-1.5,sky:0xd59a86,hemi:.24,hc:0xc9b6c8,hg:0x4a4a40,sun:.45,sc:0xff9a62,sea:0x2f7cb4,em:.7,n:.5},
+ {el:4,sky:0xf2c9a6,hemi:.31,hc:0xf4e4d4,hg:0x66804a,sun:.85,sc:0xffbe84,sea:0x38a0cf,em:.2,n:.08},
+ {el:14,sky:0xcfe3ea,hemi:.34,hc:0xe9f6ff,hg:0x6f8a4a,sun:1.25,sc:0xffe0b0,sea:0x3fb7dd,em:0,n:0}];
+const TOD_FIXED={day:{el:24,az:245},dusk:{el:-.5,az:262},night:{el:-18,az:262}};
+const DEG2=Math.PI/180;
+// sun elevation/azimuth for GB (54.5N) on today's date at the viewer's local clock time
+function clockSun(d=new Date()){
+ const doy=(d-new Date(d.getFullYear(),0,0))/864e5,jan=new Date(d.getFullYear(),0,1).getTimezoneOffset(),dst=d.getTimezoneOffset()<jan?1:0;
+ const h=d.getHours()+d.getMinutes()/60-dst,decl=23.44*DEG2*Math.sin(2*Math.PI*(284+doy)/365),lat=54.5*DEG2;
+ const eq=9.87*Math.sin(2*(2*Math.PI*(doy-81)/364))-7.53*Math.cos(2*Math.PI*(doy-81)/364)-1.5*Math.sin(2*Math.PI*(doy-81)/364);
+ const H=(h+eq/60-2.5/15-12)*15*DEG2; // solar time at 2.5W: the middle of GB
+ const el=Math.asin(Math.sin(lat)*Math.sin(decl)+Math.cos(lat)*Math.cos(decl)*Math.cos(H));
+ const az=Math.atan2(Math.sin(H),Math.cos(H)*Math.sin(lat)-Math.tan(decl)*Math.cos(lat))/DEG2+180;
+ return{el:el/DEG2,az}}
+function todTarget(){const s=state.tod||'auto';if(s!=='auto')return{...TOD_FIXED[s],k:s};
+ const m=SCEN[state.scen].mood;if(m!=='live')return{...TOD_FIXED[m],k:m};const c=clockSun();return{el:c.el,az:c.az+30,k:'clock'}}
+const todCur={el:24,az:245,set:false},todTgt={el:24,az:245};
+const _ca=new THREE.Color(),_cb=new THREE.Color(),_sv=new THREE.Vector3(),_mv=new THREE.Vector3(40,70,-30).normalize();
+function lerpKey(el){const K=TOD_KEYS;if(el<=K[0].el)return[K[0],K[0],0];if(el>=K[K.length-1].el)return[K[K.length-1],K[K.length-1],0];
+ let i=0;while(el>K[i+1].el)i++;const t=(el-K[i].el)/(K[i+1].el-K[i].el);return[K[i],K[i+1],t*t*(3-2*t)]}
+const mixHex=(a,b,t,out)=>out.setHex(a).lerp(_cb.setHex(b),t);
+function applyTod(el,az){const[A,B,t]=lerpKey(el),f=k=>A[k]+(B[k]-A[k])*t;
+ const sky=mixHex(A.sky,B.sky,t,new THREE.Color());scene.background=sky;scene.fog.color.copy(sky);document.body.style.background='#'+sky.getHexString();
+ hemi.intensity=f('hemi');mixHex(A.hc,B.hc,t,hemi.color);mixHex(A.hg,B.hg,t,hemi.groundColor);
+ sun.intensity=f('sun');mixHex(A.sc,B.sc,t,sun.color);M.sea.color.copy(mixHex(A.sea,B.sea,t,_ca));M.sea.envMapIntensity=.9*(1-.75*f('n'));
+ // sun direction (elevation compressed so midday stays a low, modelling light); hands over to moonlight after dusk
+ const le=Math.min(Math.max(el,5),14+el*.45)*DEG2;_sv.set(Math.sin(az*DEG2)*Math.cos(le),Math.sin(le),-Math.cos(az*DEG2)*Math.cos(le));
+ const mk=clamp((-el-2)/6,0,1);_sv.lerp(_mv,mk).normalize();sun.position.copy(_sv).multiplyScalar(110);
+ const n=f('n');bMat.emissiveIntensity=f('em');for(const e of emitters)for(const sp of e.parts||[])sp.material.color.setScalar(1-.62*n);U_NIGHT.value=n;U_AMB.value=1-.5*n}
+function setMood(){const g=todTarget();todTgt.el=g.el;todTgt.az=g.az;if(!todCur.set){todCur.el=g.el;todCur.az=g.az;todCur.set=true;applyTod(g.el,g.az)}}
+let todT=performance.now();
+function stepTod(){const now=performance.now(),dt=Math.min(.5,(now-todT)/1e3);todT=now;const de=todTgt.el-todCur.el,da=((todTgt.az-todCur.az+540)%360)-180;if(Math.abs(de)<.02&&Math.abs(da)<.05)return;
+ const k=Math.min(1,dt*2.2);todCur.el+=de*k;todCur.az+=da*k;applyTod(todCur.el,todCur.az)}
+
+// night lights: one additive point material; per-point colour, size and blink phase (phase<0 = steady)
+const nightMat=new THREE.ShaderMaterial({uniforms:{uN:U_NIGHT,uT:{value:0},uS:{value:400}},transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+ vertexShader:`attribute vec3 color;attribute float size,ph;uniform float uN,uT,uS;varying vec3 vC;varying float vA;
+  void main(){vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;
+   float b=ph<0.?1.:step(.55,fract(uT*.55+ph));float tw=ph<0.?.85+.15*sin(uT*1.7+position.x*7.+position.z*3.):1.;
+   vA=uN*b*tw;vC=color;gl_PointSize=vA<.01?0.:clamp(size*uS/-mv.z,1.,64.);}`,
+ fragmentShader:`varying vec3 vC;varying float vA;void main(){vec2 q=gl_PointCoord-.5;float r=dot(q,q)*4.;float a=exp(-r*3.5)+.6*exp(-r*18.);if(a<.02)discard;gl_FragColor=vec4(vC*a*vA,1.);}`});
+const nightGrp={};
+function nightPoints(key,P){if(!P.length)return;const g=new THREE.BufferGeometry(),n=P.length,pos=new Float32Array(n*3),col=new Float32Array(n*3),sz=new Float32Array(n),ph=new Float32Array(n);
+ P.forEach((p,i)=>{pos.set([p[0],p[1],p[2]],i*3);_ca.setHex(p[3]);col.set([_ca.r,_ca.g,_ca.b],i*3);sz[i]=p[4];ph[i]=p[5]});
+ g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));g.setAttribute('size',new THREE.BufferAttribute(sz,1));g.setAttribute('ph',new THREE.BufferAttribute(ph,1));
+ g.computeBoundingSphere();const m=new THREE.Points(g,nightMat);m.frustumCulled=false;m.renderOrder=5;scene.add(m);nightGrp[key]=m}
+// soft warm glow pools lying on the ground under each town
+function glowPools(){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),gr=x.createRadialGradient(64,64,0,64,64,64);
+ gr.addColorStop(0,'rgba(255,190,110,1)');gr.addColorStop(.35,'rgba(255,160,80,.45)');gr.addColorStop(1,'rgba(255,140,60,0)');x.fillStyle=gr;x.fillRect(0,0,128,128);
+ const tex=new THREE.CanvasTexture(c),mat=new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0,fog:false,polygonOffset:true,polygonOffsetFactor:-4});
+ const geo=new THREE.PlaneGeometry(1,1,6,6).rotateX(-Math.PI/2),grp=new THREE.Group();
+ for(const c of CITIES.concat(XTOWNS)){if(c.x===undefined)continue;const w=c[3]||.5,r=1.4+Math.sqrt(w)*2.3,g=geo.clone(),p=g.attributes.position;
+  for(let i=0;i<p.count;i++){const px=c.x+p.getX(i)*r,pz=c.z+p.getZ(i)*r;p.setXYZ(i,px,Math.max(groundY(px,pz),-.05)+.06,pz)}
+  const m=new THREE.Mesh(g,mat);m.renderOrder=4;grp.add(m)}
+ scene.add(grp);nightGrp.pools=grp;return mat}
+let poolMat=null;
+function buildNight(){const rnd=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647})(),gauss=()=>(rnd()+rnd()+rnd()-1.5)/1.5;
+ const town=[];
+ for(const c of CITIES.concat(XTOWNS)){if(c.x===undefined)continue;const w=c[3]||.5,n=Math.round(18+w*26),sp=.9+Math.sqrt(w)*1.25;
+  town.push([c.x,c.top+.25,c.z,0xffd59a,.5+Math.min(w,4)*.08,-1]);
+  for(let i=0;i<n;i++){const a=rnd()*6.283,r=Math.abs(gauss())*sp,x=c.x+Math.cos(a)*r,z=c.z+Math.sin(a)*r;if(!isLand(x,z))continue;
+   town.push([x,groundY(x,z)+.08,z,rnd()<.75?0xffb15c:0xfff0d0,.07+rnd()*.06,-1])}
+  // a few lit roads leading out of town
+  for(let k=0;k<3+Math.min(3,w|0);k++){const a=rnd()*6.283;for(let j=1;j<9;j++){const r=sp*.6+j*.32,x=c.x+Math.cos(a)*r+gauss()*.05,z=c.z+Math.sin(a)*r+gauss()*.05;if(!isLand(x,z))break;town.push([x,groundY(x,z)+.07,z,0xffa94d,.05,-1])}}}
+ nightPoints('town',town);poolMat=glowPools();
+ const per={};const add=(t,p)=>(per[t]=per[t]||[]).push(p);
+ for(const s of SITES){if(s.t==='off'||s.t==='on')continue;const G=s.group.position,r=(s.foot||.6)*.85,y0=G.y+.16,k=s.t==='sol'?2:s.t==='nuc'?10:7;
+  for(let i=0;i<k;i++){const a=i/k*6.283+rnd()*.4;add(s.t,[G.x+Math.cos(a)*r,y0,G.z+Math.sin(a)*r,s.t==='nuc'?0xdfeeff:0xffd8a0,.1,-1])}}
+ for(const e of emitters)add(e.site.t,[e.pos.x,e.pos.y+.08,e.pos.z,0xff2a1a,.2,rnd()]);
+ for(const k of['off','on'])for(const tb of turb[k])add(k,[tb.x,tb.y+1.25*tb.k+.08*tb.k,tb.z,0xff2a1a,.16,(tb.x*.013+tb.z*.007)%1*.12+(k==='off'?.0:.5)]);
+ for(const t in per)nightPoints(t,per[t]);
+ const subs=[];for(const n of nodeList){const y=Math.max(groundY(n.x,n.z),.1)+.3;for(let i=0;i<3;i++)subs.push([n.x+(i-1)*.18,y,n.z+(i%2?.1:-.1),0xe8f1ff,.08,-1])}
+ nightPoints('sub',subs)}
+function stepNight(time){nightMat.uniforms.uT.value=time;nightMat.uniforms.uS.value=innerHeight/(2*Math.tan(camera.fov*DEG/2))*.7;
+ const n=U_NIGHT.value,on=n>.01;for(const k in nightGrp)nightGrp[k].visible=on&&(k==='town'||k==='pools'||k==='sub'?true:!!state.f[k]);
+ if(poolMat)poolMat.opacity=n*.55}
+
 
 /* ---------- UI ---------- */
 const order=['nuc','off','on','sol','hyd','bio','gas','oth','ic'];const META={...TYPES,oth:{name:'Other',c:'#9aa3a8'}};
@@ -803,6 +886,7 @@ function buildUI(){
  $('lblMode').onchange=e=>{state.labels=e.target.value;snap()};
  $('flowT').onchange=e=>{state.flow=e.target.checked;snap()};
  $('tilt').onchange=e=>{state.tilt=e.target.checked;snap()};
+ $('todMode').onchange=e=>{state.tod=e.target.value;setMood();snap()};
  $('hudMin').onclick=()=>{state.ui.hud=!state.ui.hud;syncUI();snap()};$('barMin').onclick=()=>{state.ui.bar=!state.ui.bar;syncUI();snap()};
  $('cardMin').onclick=()=>{const m=$('card').classList.toggle('min');$('cardMin').textContent=m?'▾':'▴';$('cardMin').setAttribute('aria-expanded',!m)};
  $('layersBtn').onclick=()=>toggle('layers');$('helpBtn').onclick=()=>toggle('help');
@@ -813,7 +897,7 @@ function syncUI(){document.querySelectorAll('#scen button').forEach(b=>b.setAttr
  $('wind').value=state.wind;$('windv').textContent=state.wind+'%';$('dem').value=state.demand;$('demv').textContent=state.demand.toFixed(1)+' GW';
  document.querySelectorAll('#types input').forEach(i=>i.checked=!!state.f[i.dataset.t]);document.querySelectorAll('#ltypes input').forEach(i=>i.checked=!!state.lf[i.dataset.l]);
  $('hudBody').hidden=!state.ui.hud;$('hudMin').textContent=state.ui.hud?'▴':'▾';$('hudMin').setAttribute('aria-expanded',state.ui.hud);$('hudMin').setAttribute('aria-label',state.ui.hud?'Collapse panel':'Expand panel');
- $('bar').classList.toggle('min',!state.ui.bar);$('barMin').textContent=state.ui.bar?'▾':'▴ Stats';$('barMin').setAttribute('aria-expanded',state.ui.bar);$('tilt').checked=state.tilt;
+ $('bar').classList.toggle('min',!state.ui.bar);$('barMin').textContent=state.ui.bar?'▾':'▴ Stats';$('barMin').setAttribute('aria-expanded',state.ui.bar);$('tilt').checked=state.tilt;$('todMode').value=state.tod;
  $('lblMode').value=state.labels;$('flowT').checked=state.flow;$('heat').checked=state.heat}
 const allParts=()=>[...lines.flatMap(l=>l.parts),...cables.flatMap(c=>c.site.parts)];
 function applyFilters(){for(const s of SITES)s.group.visible=!!state.f[s.t];
@@ -836,7 +920,7 @@ const snap=()=>window.claude?.hot?.snapshot?.(()=>({...state}));
 
 /* ---------- boot ---------- */
 function start(data){
- if(data&&data.scen&&SCEN[data.scen]){Object.assign(state,data);if(typeof state.labels!=='string')state.labels='key';if(!state.ui)state.ui={hud:innerWidth>=700,bar:true};if(state.tilt===undefined)state.tilt=true;if(!state.lf||!('oh'in state.lf))state.lf={oh:1,ug:1,ss:1}}
+ if(data&&data.scen&&SCEN[data.scen]){Object.assign(state,data);if(typeof state.labels!=='string')state.labels='key';if(!state.ui)state.ui={hud:innerWidth>=700,bar:true};if(state.tilt===undefined)state.tilt=true;if(!TOD_FIXED[state.tod])state.tod='auto';if(!state.lf||!('oh'in state.lf))state.lf={oh:1,ug:1,ss:1}}
  const terr=buildTerrain();
  SITES=RAW.map(([t,name,lon,lat,mw,o])=>({t,name,lon,lat,mw,...o}));
  const nearestNode=(x,z)=>nodeList.reduce((b,n)=>(n.x-x)**2+(n.z-z)**2<(b.x-x)**2+(b.z-z)**2?n:b);
@@ -859,7 +943,7 @@ function start(data){
  const sc=document.createElement('canvas');sc.width=sc.height=64;{const g=sc.getContext('2d'),gr=g.createRadialGradient(32,32,4,32,32,30);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.6,'rgba(255,255,255,.8)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,64,64)}
  const steamTex=new THREE.CanvasTexture(sc);
  for(const e of emitters)for(let i=0;i<4;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:steamTex,transparent:true,depthWrite:false,opacity:0}));sp.userData.ph=i/4;scene.add(sp);e.parts.push(sp)}
- buildUI();syncUI();applyFilters();setMood(SCEN[state.scen].mood);update();
+ buildNight();buildUI();syncUI();applyFilters();setMood();update();setInterval(setMood,60e3);
  refreshLive();setInterval(refreshLive,5*60e3);setInterval(liveStatus,60e3);watchDb();
  camera.position.set(-1,95,62);controls.target.set(-1,0,-6);controls.update();
  flyTo(-1,14,105,.75);
@@ -880,6 +964,7 @@ function start(data){
    for(const c of cables){const s=c.site,f=s.mw?s.out/s.mw:0,v=(s.t==='off'?1:-1)*Math.sign(f)*(.15+1.2*Math.abs(f))*dt*(Math.abs(s.out)>5?1:0);for(const p of s.parts)p.m.material.uniforms.uOff.value+=s.t==='ic'?-v:v}
    spinTurbines(time,(state.wind/100)*4.5)}else if(frame===1)spinTurbines(0,0);
   for(const e of emitters){const a=state.f[e.site.t]?clamp(e.site.out/e.site.mw,0,1):0;for(const sp of e.parts){let t=anim?(sp.userData.ph+time*.25)%1:sp.userData.ph;sp.position.set(e.pos.x+t*.7*e.sz,e.pos.y+t*2*e.sz,e.pos.z-t*.3);const s=(.35+t*1.2)*e.sz;sp.scale.set(s,s,s);sp.material.opacity=a*(1-t)*.9;sp.visible=a>.02}}
+  stepTod(dt);stepNight(time);
   if(selected&&selected.kv!==undefined){const L=selected;lineLbl.el.textContent=`${fmt(Math.abs(L.flow))} MW`;lineLbl.w=0;lineLbl.pos.set((L.a.x+L.b.x)/2,2,(L.a.z+L.b.z)/2)}
   if(state.tilt){renderer.setRenderTarget(rtA);renderer.render(scene,camera);tilt.uniforms.t.value=rtA.texture;tilt.uniforms.dir.value.set(1,0);tilt.uniforms.fin.value=0;renderer.setRenderTarget(rtB);renderer.render(postScene,postCam);
    tilt.uniforms.t.value=rtB.texture;tilt.uniforms.dir.value.set(0,1);tilt.uniforms.fin.value=1;renderer.setRenderTarget(null);renderer.render(postScene,postCam)}else{renderer.setRenderTarget(null);renderer.render(scene,camera)}
