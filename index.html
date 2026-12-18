@@ -128,6 +128,7 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
  <details><summary>Display</summary>
   <label class="tg">Labels <select id="lblMode" aria-label="Labels" style="margin-left:auto"><option value="key">Key places</option><option value="all">More places</option><option value="off">None</option></select></label>
   <label class="tg">Time of day <select id="todMode" aria-label="Time of day" style="margin-left:auto"><option value="auto">Your clock</option><option value="day">Day</option><option value="dusk">Dusk</option><option value="night">Night</option></select></label>
+  <label class="tg">Weather <select id="wxMode" aria-label="Weather (demo)" style="margin-left:auto"><option value="off">Off</option><option value="clear">Clear (demo)</option><option value="fair">Fair (demo)</option><option value="cloudy">Cloudy (demo)</option><option value="overcast">Overcast (demo)</option></select></label>
   <label class="tg"><input type="checkbox" id="flowT" checked> Animate power flow</label>
   <label class="tg"><input type="checkbox" id="tilt" checked> Miniature focus at the edges</label></details>
 </aside>
@@ -304,7 +305,7 @@ const REGIONS=[['All GB',-1,-8,150],['Northern Ireland',-26,3,42],['Scotland',-1
 const UG=new Set(['IVER-ELST','ELST-BARK','BARK-ROWD']);
 
 /* ---------- state ---------- */
-const state={scen:'live',wind:50,demand:30,f:{},lf:{oh:1,ug:1,ss:1},labels:'key',flow:true,heat:false,tilt:true,tod:'auto',ui:{hud:innerWidth>=700,bar:true}};
+const state={scen:'live',wind:50,demand:30,f:{},lf:{oh:1,ug:1,ss:1},labels:'key',flow:true,heat:false,tilt:true,tod:'auto',wx:'off',ui:{hud:innerWidth>=700,bar:true}};
 Object.keys(TYPES).forEach(k=>state.f[k]=1);
 
 /* ---------- renderer: full resolution, soft shadows, glossy toy materials, tilt-shift pass ---------- */
@@ -818,7 +819,7 @@ function applyTod(el,az){const[A,B,t]=lerpKey(el),f=k=>A[k]+(B[k]-A[k])*t;
  // sun direction (elevation compressed so midday stays a low, modelling light); hands over to moonlight after dusk
  const le=Math.min(Math.max(el,5),14+el*.45)*DEG2;_sv.set(Math.sin(az*DEG2)*Math.cos(le),Math.sin(le),-Math.cos(az*DEG2)*Math.cos(le));
  const mk=clamp((-el-2)/6,0,1);_sv.lerp(_mv,mk).normalize();sun.position.copy(_sv).multiplyScalar(110);
- const n=f('n');bMat.emissiveIntensity=f('em');for(const e of emitters)for(const sp of e.parts||[])sp.material.color.setScalar(1-.62*n);U_NIGHT.value=n;U_AMB.value=1-.5*n}
+ const n=f('n');bMat.emissiveIntensity=f('em');for(const e of emitters)for(const sp of e.parts||[])sp.material.color.setScalar(1-.62*n);U_NIGHT.value=n;U_AMB.value=1-.5*n;if(typeof wxLight==='function')wxLight()}
 function setMood(){const g=todTarget();todTgt.el=g.el;todTgt.az=g.az;if(!todCur.set){todCur.el=g.el;todCur.az=g.az;todCur.set=true;applyTod(g.el,g.az)}}
 let todT=performance.now();
 function stepTod(){const now=performance.now(),dt=Math.min(.5,(now-todT)/1e3);todT=now;const de=todTgt.el-todCur.el,da=((todTgt.az-todCur.az+540)%360)-180;if(Math.abs(de)<.02&&Math.abs(da)<.05)return;
@@ -866,6 +867,64 @@ function buildNight(){const rnd=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)
 function stepNight(time){nightMat.uniforms.uT.value=time;nightMat.uniforms.uS.value=innerHeight/(2*Math.tan(camera.fov*DEG/2))*.7;
  const n=U_NIGHT.value,on=n>.01;for(const k in nightGrp)nightGrp[k].visible=on&&(k==='town'||k==='pools'||k==='sub'?true:!!state.f[k]);
  if(poolMat)poolMat.opacity=n*.55}
+/* ---------- weather (demo presets): cotton-wool clouds, overcast light ---------- */
+// cover: share of sky with cloud; grey: how dark and heavy the cloud is
+const WX_PRESETS={off:{cover:0,grey:0},clear:{cover:.04,grey:0},fair:{cover:.27,grey:.05},cloudy:{cover:.42,grey:.45},overcast:{cover:.52,grey:.9}};
+const WX={cover:0,grey:0,tc:0,tg:0,ox:0,oz:0,mesh:null,slots:[]};
+const wxHash=(x,z)=>{const s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s)};
+function wxNoise(x,z){const ix=Math.floor(x),iz=Math.floor(z),fx=x-ix,fz=z-iz,u=fx*fx*(3-2*fx),v=fz*fz*(3-2*fz);
+ const a=wxHash(ix,iz),b=wxHash(ix+1,iz),c=wxHash(ix,iz+1),d=wxHash(ix+1,iz+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
+const wxField=(x,z,t)=>.55*wxNoise(x*.045+t*.004,z*.045)+.3*wxNoise(x*.11-3.1,z*.11+t*.006)+.15*wxNoise(x*.27+7,z*.27);
+// one lumpy cumulus puff: a squashed sphere, flat underneath, bumpy on top
+function puffGeo(){const g=new THREE.SphereGeometry(1,30,20),p=g.attributes.position,v=new THREE.Vector3();
+ for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const n=wxNoise(v.x*2.3+5,v.z*2.3+v.y*1.7)*.22+wxNoise(v.x*3.4+1,v.y*3.4+v.z*2)*.05;v.multiplyScalar(1+n-.12);
+  v.y=v.y<-.18?-.18-(v.y+.18)*.15:v.y*.82;p.setXYZ(i,v.x,v.y,v.z)}
+ // soft sphere normals: the lumps show in the outline, the shading stays smooth like cotton wool
+ const nr=new Float32Array(p.count*3),o=g.attributes.normal;for(let i=0;i<p.count;i++){v.fromBufferAttribute(o,i);v.y*=1.15;v.normalize();nr.set([v.x,v.y,v.z],i*3)}g.setAttribute('normal',new THREE.BufferAttribute(nr,3));
+ return g}
+const WX_X0=-62,WX_X1=58,WX_Z0=-92,WX_Z1=82,WX_SP=6.2;
+function buildWeather(){const geo=puffGeo();
+ const mat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:1,metalness:0,envMapIntensity:.35});
+ mat.onBeforeCompile=sh=>{
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWc;').replace('#include <worldpos_vertex>','#include <worldpos_vertex>\nvWc=(modelMatrix*instanceMatrix*vec4(transformed,1.)).xyz;');
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWc;')
+   // soft light scattering at the edges and a lifted underside, so the cotton never goes black
+   .replace('#include <output_fragment>','float rim=1.-abs(dot(normalize(vNormal),normalize(vViewPosition)));outgoingLight+=diffuseColor.rgb*(pow(rim,2.)*.22+.06)*(.4+.6*hemiFill);\n#include <output_fragment>');
+  sh.uniforms.hemiFill=WX.fill;sh.uniforms.uZoom=WX.zoom;sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform float hemiFill,uZoom;')};
+ const slots=[];let n=0;
+ for(let x=WX_X0;x<WX_X1;x+=WX_SP)for(let z=WX_Z0;z<WX_Z1;z+=WX_SP){const r=wxHash(x,z),k=4+Math.floor(r*5),puffs=[];
+  for(let i=0;i<k;i++){const a=wxHash(x+i,z-i)*6.283,d=(i?.6+wxHash(z+i,x)*1.3:0);puffs.push({dx:Math.cos(a)*d*1.3,dz:Math.sin(a)*d*.8,dy:(i?wxHash(i,x+z)*.5:.25),s:(i?.75+wxHash(x*i,z)*.6:1.35)})}
+  slots.push({bx:x+(wxHash(z,x)-.5)*WX_SP*.8,bz:z+(wxHash(x*3,z)-.5)*WX_SP*.8,y:7.6+wxHash(x,z*2)*2.2,sz:1.05+wxHash(z*2,x)*.8,yaw:r*6.283,puffs,i0:n,a:0});n+=k}
+ const im=new THREE.InstancedMesh(geo,mat,n);im.castShadow=true;im.receiveShadow=false;im.frustumCulled=false;im.renderOrder=3;
+ const zero=new THREE.Matrix4().makeScale(0,0,0);for(let i=0;i<n;i++)im.setMatrixAt(i,zero);im.visible=false;scene.add(im);
+ WX.mesh=im;WX.mat=mat;WX.slots=slots}
+WX.fill={value:1};WX.zoom={value:100};
+const _wm=new THREE.Matrix4(),_wq=new THREE.Quaternion(),_wv=new THREE.Vector3(),_ws=new THREE.Vector3(),_wy=new THREE.Vector3(0,1,0),_wc=new THREE.Color();
+let wxTime=0,wxLast=performance.now();
+function setWeather(){const p=WX_PRESETS[state.wx]||WX_PRESETS.off;WX.tc=p.cover;WX.tg=p.grey}
+function stepWeather(){const now=performance.now(),dt=Math.min(.5,(now-wxLast)/1e3);wxLast=now;wxTime+=dt;
+ const k=Math.min(1,dt*1.2),moved=Math.abs(WX.tc-WX.cover)>.002||Math.abs(WX.tg-WX.grey)>.002;
+ WX.cover+=(WX.tc-WX.cover)*k;WX.grey+=(WX.tg-WX.grey)*k;if(moved)applyTod(todCur.el,todCur.az);
+ const im=WX.mesh;if(!im)return;const on=WX.cover>.01||WX.slots.some(s=>s.a>.01);im.visible=on;if(!on)return;
+ // drift from the south-west, faster in stronger wind
+ const sp=(.25+1.1*(state.wind/100))*(state.flow&&!matchMedia('(prefers-reduced-motion: reduce)').matches?1:0);WX.ox+=sp*.8*dt;WX.oz-=sp*.6*dt;
+ const W=WX_X1-WX_X0,H=WX_Z1-WX_Z0,thr=1-WX.cover;
+ _wc.setHex(0xffffff).lerp(new THREE.Color(0x9aa3ad),WX.grey);WX.mat.color.copy(_wc).multiplyScalar(1-.42*U_NIGHT.value);WX.fill.value=(1-.5*WX.grey)*(1-.55*U_NIGHT.value);WX.zoom.value=camera.position.distanceTo(controls.target);
+ for(const s of WX.slots){let x=s.bx+WX.ox,z=s.bz+WX.oz;x=WX_X0+((x-WX_X0)%W+W)%W;z=WX_Z0+((z-WX_Z0)%H+H)%H;
+  // fade at the wrap-around edges so clouds never pop
+  const edge=Math.min(x-WX_X0,WX_X1-x,z-WX_Z0,WX_Z1-z),ef=clamp(edge/6,0,1);
+  const f=wxField(s.bx*1.7+s.bz*.3,s.bz*1.7,wxTime),tgt=WX.cover<.01?0:clamp((f-thr+.12)/.2,0,1)*ef;s.a+=(tgt-s.a)*Math.min(1,dt*.9);
+  // clouds between the camera and what you're looking at dissolve away
+  const cd=Math.hypot(x-camera.position.x,s.y-camera.position.y,z-camera.position.z)/WX.zoom.value,cf=clamp((cd-.5)/.35,0,1),cs=cf*cf*(3-2*cf);
+  const g=s.a*s.sz*(.85+.35*WX.grey)*cs;
+  for(let i=0;i<s.puffs.length;i++){const p=s.puffs[i],c=Math.cos(s.yaw),sn=Math.sin(s.yaw),lx=(p.dx*c-p.dz*sn)*s.sz,lz=(p.dx*sn+p.dz*c)*s.sz,sc=p.s*g;
+   _wv.set(x+lx,s.y+p.dy*s.sz*s.a,z+lz);_ws.set(sc*(1.15+.12*WX.grey),sc*(.85-.08*WX.grey),sc*(1+.12*WX.grey));_wm.compose(_wv,_wq.setFromAxisAngle(_wy,s.yaw+i),_ws);im.setMatrixAt(s.i0+i,_wm)}}
+ im.instanceMatrix.needsUpdate=true}
+// how the weather changes the light: dimmer, flatter, cooler sun under cloud
+function wxLight(){const c=WX.cover,g=WX.grey,o=clamp(c*.6+g*.7,0,1);if(o<.001)return;
+ const dy=1-U_NIGHT.value;sun.intensity*=1-.75*o;hemi.intensity*=1+.35*o*dy;M.sea.envMapIntensity*=1-.55*o;hemi.color.lerp(_wc.setHex(0xd6dde3),o*.6);sun.color.lerp(_wc.setHex(0xdfe6ee),o*.5);
+ const grey=_wc.setHex(0xaab3bb).multiplyScalar(.25+.75*(1-U_NIGHT.value));scene.background.lerp(grey,o*.55);scene.fog.color.copy(scene.background);
+ document.body.style.background='#'+scene.background.getHexString();M.sea.color.lerp(_wc.setHex(0x4f7f94).multiplyScalar(.3+.7*(1-U_NIGHT.value)),o*.7)}
 
 
 /* ---------- UI ---------- */
@@ -886,7 +945,7 @@ function buildUI(){
  $('lblMode').onchange=e=>{state.labels=e.target.value;snap()};
  $('flowT').onchange=e=>{state.flow=e.target.checked;snap()};
  $('tilt').onchange=e=>{state.tilt=e.target.checked;snap()};
- $('todMode').onchange=e=>{state.tod=e.target.value;setMood();snap()};
+ $('todMode').onchange=e=>{state.tod=e.target.value;setMood();snap()};$('wxMode').onchange=e=>{state.wx=e.target.value;setWeather();snap()};
  $('hudMin').onclick=()=>{state.ui.hud=!state.ui.hud;syncUI();snap()};$('barMin').onclick=()=>{state.ui.bar=!state.ui.bar;syncUI();snap()};
  $('cardMin').onclick=()=>{const m=$('card').classList.toggle('min');$('cardMin').textContent=m?'▾':'▴';$('cardMin').setAttribute('aria-expanded',!m)};
  $('layersBtn').onclick=()=>toggle('layers');$('helpBtn').onclick=()=>toggle('help');
@@ -897,7 +956,7 @@ function syncUI(){document.querySelectorAll('#scen button').forEach(b=>b.setAttr
  $('wind').value=state.wind;$('windv').textContent=state.wind+'%';$('dem').value=state.demand;$('demv').textContent=state.demand.toFixed(1)+' GW';
  document.querySelectorAll('#types input').forEach(i=>i.checked=!!state.f[i.dataset.t]);document.querySelectorAll('#ltypes input').forEach(i=>i.checked=!!state.lf[i.dataset.l]);
  $('hudBody').hidden=!state.ui.hud;$('hudMin').textContent=state.ui.hud?'▴':'▾';$('hudMin').setAttribute('aria-expanded',state.ui.hud);$('hudMin').setAttribute('aria-label',state.ui.hud?'Collapse panel':'Expand panel');
- $('bar').classList.toggle('min',!state.ui.bar);$('barMin').textContent=state.ui.bar?'▾':'▴ Stats';$('barMin').setAttribute('aria-expanded',state.ui.bar);$('tilt').checked=state.tilt;$('todMode').value=state.tod;
+ $('bar').classList.toggle('min',!state.ui.bar);$('barMin').textContent=state.ui.bar?'▾':'▴ Stats';$('barMin').setAttribute('aria-expanded',state.ui.bar);$('tilt').checked=state.tilt;$('todMode').value=state.tod;$('wxMode').value=state.wx;
  $('lblMode').value=state.labels;$('flowT').checked=state.flow;$('heat').checked=state.heat}
 const allParts=()=>[...lines.flatMap(l=>l.parts),...cables.flatMap(c=>c.site.parts)];
 function applyFilters(){for(const s of SITES)s.group.visible=!!state.f[s.t];
@@ -920,7 +979,7 @@ const snap=()=>window.claude?.hot?.snapshot?.(()=>({...state}));
 
 /* ---------- boot ---------- */
 function start(data){
- if(data&&data.scen&&SCEN[data.scen]){Object.assign(state,data);if(typeof state.labels!=='string')state.labels='key';if(!state.ui)state.ui={hud:innerWidth>=700,bar:true};if(state.tilt===undefined)state.tilt=true;if(!TOD_FIXED[state.tod])state.tod='auto';if(!state.lf||!('oh'in state.lf))state.lf={oh:1,ug:1,ss:1}}
+ if(data&&data.scen&&SCEN[data.scen]){Object.assign(state,data);if(typeof state.labels!=='string')state.labels='key';if(!state.ui)state.ui={hud:innerWidth>=700,bar:true};if(state.tilt===undefined)state.tilt=true;if(!TOD_FIXED[state.tod])state.tod='auto';if(!WX_PRESETS[state.wx])state.wx='off';if(!state.lf||!('oh'in state.lf))state.lf={oh:1,ug:1,ss:1}}
  const terr=buildTerrain();
  SITES=RAW.map(([t,name,lon,lat,mw,o])=>({t,name,lon,lat,mw,...o}));
  const nearestNode=(x,z)=>nodeList.reduce((b,n)=>(n.x-x)**2+(n.z-z)**2<(b.x-x)**2+(b.z-z)**2?n:b);
@@ -943,7 +1002,7 @@ function start(data){
  const sc=document.createElement('canvas');sc.width=sc.height=64;{const g=sc.getContext('2d'),gr=g.createRadialGradient(32,32,4,32,32,30);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.6,'rgba(255,255,255,.8)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,64,64)}
  const steamTex=new THREE.CanvasTexture(sc);
  for(const e of emitters)for(let i=0;i<4;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:steamTex,transparent:true,depthWrite:false,opacity:0}));sp.userData.ph=i/4;scene.add(sp);e.parts.push(sp)}
- buildNight();buildUI();syncUI();applyFilters();setMood();update();setInterval(setMood,60e3);
+ buildNight();buildWeather();buildUI();syncUI();applyFilters();setMood();setWeather();update();setInterval(setMood,60e3);
  refreshLive();setInterval(refreshLive,5*60e3);setInterval(liveStatus,60e3);watchDb();
  camera.position.set(-1,95,62);controls.target.set(-1,0,-6);controls.update();
  flyTo(-1,14,105,.75);
@@ -964,7 +1023,7 @@ function start(data){
    for(const c of cables){const s=c.site,f=s.mw?s.out/s.mw:0,v=(s.t==='off'?1:-1)*Math.sign(f)*(.15+1.2*Math.abs(f))*dt*(Math.abs(s.out)>5?1:0);for(const p of s.parts)p.m.material.uniforms.uOff.value+=s.t==='ic'?-v:v}
    spinTurbines(time,(state.wind/100)*4.5)}else if(frame===1)spinTurbines(0,0);
   for(const e of emitters){const a=state.f[e.site.t]?clamp(e.site.out/e.site.mw,0,1):0;for(const sp of e.parts){let t=anim?(sp.userData.ph+time*.25)%1:sp.userData.ph;sp.position.set(e.pos.x+t*.7*e.sz,e.pos.y+t*2*e.sz,e.pos.z-t*.3);const s=(.35+t*1.2)*e.sz;sp.scale.set(s,s,s);sp.material.opacity=a*(1-t)*.9;sp.visible=a>.02}}
-  stepTod(dt);stepNight(time);
+  stepTod(dt);stepWeather();stepNight(time);
   if(selected&&selected.kv!==undefined){const L=selected;lineLbl.el.textContent=`${fmt(Math.abs(L.flow))} MW`;lineLbl.w=0;lineLbl.pos.set((L.a.x+L.b.x)/2,2,(L.a.z+L.b.z)/2)}
   if(state.tilt){renderer.setRenderTarget(rtA);renderer.render(scene,camera);tilt.uniforms.t.value=rtA.texture;tilt.uniforms.dir.value.set(1,0);tilt.uniforms.fin.value=0;renderer.setRenderTarget(rtB);renderer.render(postScene,postCam);
    tilt.uniforms.t.value=rtB.texture;tilt.uniforms.dir.value.set(0,1);tilt.uniforms.fin.value=1;renderer.setRenderTarget(null);renderer.render(postScene,postCam)}else{renderer.setRenderTarget(null);renderer.render(scene,camera)}
