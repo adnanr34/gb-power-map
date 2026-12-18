@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GB power map</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta name="claude:search" content="An explorable 3D map of Great Britain's electricity system drawn as a hex-tiled strategy-game world. Power stations, wind farms, hydro dams, solar and interconnectors are sized by capacity, and glowing transmission lines, thicker for higher voltage, carry animated power flows. Live mode shows real-time GB generation by fuel and interconnector flows from Elexon. Pan, rotate and zoom, switch weather scenarios, drag wind and demand sliders and click anything for details. Resembles a Civilization-style map of the national grid.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--panel:rgba(12,28,34,.86);--line:rgba(255,255,255,.13);--ink:#f3f6f4;--mute:#a8bcbd;--gold:#e9c46a;--acc:#5ad8ff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#0c1a26;color:var(--ink);font:15px/1.45 "Source Sans 3",system-ui,sans-serif}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.lb{position:absolute;left:0;top:0;white-space:nowrap;will-change:transform}
+.city{display:flex;align-items:center;gap:6px;padding:2px 9px 2px 3px;border-radius:4px;background:linear-gradient(#27454d,#15292f);border:1px solid rgba(233,196,106,.75);box-shadow:0 2px 6px rgba(0,0,0,.45);font:700 13px Cinzel,serif;letter-spacing:.02em;pointer-events:auto;cursor:pointer}
+.city b{background:var(--gold);color:#1d1a10;border-radius:3px;padding:0 5px;font:700 12px "Source Sans 3",sans-serif}
+.site{font:600 13px "Source Sans 3",sans-serif;padding:1px 8px;border-radius:10px;background:rgba(8,18,22,.82);border-left:3px solid var(--c);text-shadow:0 1px 2px #000}
+.site.hot{background:rgba(8,18,22,.95);outline:1px solid var(--c)}
+.country{font:700 13px Cinzel,serif;color:#ffd3e1;padding:2px 9px;border-radius:4px;background:rgba(70,16,38,.85);border:1px solid #ff6b9a}
+.panel{position:fixed;background:var(--panel);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+#hud{top:12px;left:12px;width:min(420px,calc(100% - 24px));padding:14px 16px 12px}
+h1{font:700 clamp(22px,3vw,32px)/1.05 Cinzel,serif;margin:0 0 6px;letter-spacing:.01em}
+#headline{margin:0 0 10px;font-size:16px;color:#dfeae8}
+#headline b{color:var(--gold)}
+#live{margin:-4px 0 10px;font-size:13px;color:var(--mute);display:flex;gap:7px;align-items:baseline}
+#live i{width:8px;height:8px;border-radius:50%;background:#7a8a8c;flex:none;align-self:center}
+#live.on i{background:#4ade80;box-shadow:0 0 0 3px rgba(74,222,128,.25)}
+input:disabled{opacity:.45}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+button{font:600 14px "Source Sans 3",sans-serif;color:var(--ink);background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:8px;padding:8px 11px;min-height:38px;cursor:pointer}
+button:hover{background:rgba(255,255,255,.14)}
+button[aria-pressed=true]{background:var(--gold);color:#1d1a10;border-color:var(--gold)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.jump{margin-top:10px;display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:13px;color:var(--mute)}
+.jump button{min-height:32px;padding:4px 9px;font-size:13px}
+#panel{top:12px;right:12px;width:270px;max-height:calc(100% - 140px);overflow:auto;padding:12px 14px}
+#panel h3{font:700 13px "Source Sans 3",sans-serif;color:var(--mute);margin:12px 0 6px}
+#panel h3:first-child{margin-top:0}
+.sl{display:block;margin-bottom:10px}
+.sl span{display:flex;justify-content:space-between;font-size:14px}
+.sl output{color:var(--gold);font-weight:700}
+input[type=range]{width:100%;accent-color:var(--gold);height:28px}
+.tg{display:flex;align-items:center;gap:8px;min-height:30px;font-size:14px;cursor:pointer}
+.tg input{width:17px;height:17px;accent-color:var(--gold);margin:0}
+.tg i{width:12px;height:12px;border-radius:3px;background:var(--c);flex:none}
+.tg small{margin-left:auto;color:var(--mute)}
+.ln{width:30px;flex:none;border-radius:4px;background:#e8e2c8}
+.grad{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute);margin-top:4px}
+.grad i{flex:1;height:6px;border-radius:3px;background:linear-gradient(90deg,#5ad8ff,#fff27a,#ff4a3d)}
+#panelBtn{display:none;position:fixed;right:12px;top:12px;z-index:3;background:var(--panel)}
+#card{right:294px;top:12px;width:300px;padding:14px 16px}
+#card[hidden]{display:none}
+#card h2{font:700 21px/1.1 Cinzel,serif;margin:4px 0 10px}
+#card .ct{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--mute)}
+#card .ct i{width:11px;height:11px;border-radius:3px;background:var(--c)}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px}
+.kv b{font-weight:700}
+.meter{height:7px;border-radius:4px;background:rgba(255,255,255,.1);margin:8px 0;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--c,var(--gold))}
+#card p{margin:8px 0 0;font-size:14px;color:#d6e2e0}
+#card .mute{color:var(--mute);font-size:13px}
+#close{position:absolute;top:6px;right:6px;min-height:34px;padding:2px 10px;background:none;border:0;font-size:20px}
+#bar{left:12px;right:12px;bottom:12px;padding:10px 14px}
+#mix{display:flex;height:22px;border-radius:5px;overflow:hidden;background:rgba(255,255,255,.06)}
+#mix span{display:flex;align-items:center;justify-content:center;font:700 12px "Source Sans 3",sans-serif;color:#10181a;overflow:hidden;white-space:nowrap;transition:flex-basis .5s}
+#stats{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:8px;align-items:baseline}
+#stats div{font-size:13px;color:var(--mute)}
+#stats b{display:block;font-size:20px;color:var(--ink);line-height:1.1}
+#stats .hint{margin-left:auto;font-size:12px;max-width:360px;text-align:right}
+#loading{position:fixed;inset:0;display:grid;place-items:center;font:700 22px Cinzel,serif;background:#0c1a26;z-index:9;transition:opacity .6s}
+@media(max-width:900px){#card{right:12px;top:auto;bottom:118px;width:min(340px,calc(100% - 24px))}}
+@media(max-width:760px){
+ #panelBtn{display:block}
+ #panel{display:none;top:58px;z-index:4;max-height:calc(100% - 190px)}
+ #panel.open{display:block}
+ #hud{width:calc(100% - 110px);padding:10px 12px}
+ #headline{font-size:14px}
+ .jump{display:none}
+ #stats b{font-size:16px}
+ #stats .hint{display:none}
+ #stats{gap:4px 14px}
+}
+@media (prefers-reduced-motion:reduce){#mix span{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="3D map of the GB electricity system"></canvas>
+<div id="labels"></div>
+<div id="loading">Raising the map…</div>
+
+<header id="hud" class="panel">
+ <h1>Great Britain's power grid</h1>
+ <p id="headline">Loading the national grid…</p>
+ <p id="live"></p>
+ <div class="seg" id="scen" role="group" aria-label="Scenario"></div>
+ <div class="jump" id="jump">Jump to</div>
+</header>
+
+<button id="panelBtn" aria-expanded="false" aria-controls="panel">Layers</button>
+<aside id="panel" class="panel">
+ <h3>Weather and demand</h3>
+ <label class="sl"><span>Wind strength <output id="windv"></output></span><input id="wind" type="range" min="0" max="100" step="1"></label>
+ <label class="sl"><span>Grid demand <output id="demv"></output></span><input id="dem" type="range" min="15" max="48" step="0.5"></label>
+ <h3>Power sources (installed)</h3>
+ <div id="types"></div>
+ <h3>Transmission lines</h3>
+ <div id="ltypes"></div>
+ <div class="grad"><span>Light load</span><i></i><span>Heavy</span></div>
+ <h3>Display</h3>
+ <label class="tg"><input type="checkbox" id="lbl" checked> Labels</label>
+ <label class="tg"><input type="checkbox" id="flowT" checked> Animated flow</label>
+</aside>
+
+<section id="card" class="panel" hidden aria-live="polite"><button id="close" aria-label="Close">×</button><div id="cardBody"></div></section>
+
+<footer id="bar" class="panel">
+ <div id="mix" aria-label="Generation mix"></div>
+ <div id="stats"></div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const DEG=Math.PI/180,LON0=-2.5,LAT0=55,KX=111.32*Math.cos(55*DEG)/10,KZ=11.132;
+const P=(lon,lat)=>[(lon-LON0)*KX,-(lat-LAT0)*KZ];
+const LL=(x,z)=>[x/KX+LON0,LAT0-z/KZ];
+const fmt=n=>Math.round(n).toLocaleString('en-GB');
+const gw=n=>(n/1000).toFixed(1);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+let seed=11;const rnd=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const hash=(x,y)=>{const h=Math.sin(x*127.1+y*311.7)*43758.5453;return h-Math.floor(h)};
+const vn=(x,y)=>{const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf),a=hash(xi,yi),b=hash(xi+1,yi),c=hash(xi,yi+1),d=hash(xi+1,yi+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v};
+const fbm=(x,y)=>vn(x,y)*.6+vn(x*2.1,y*2.1)*.3+vn(x*4.3,y*4.3)*.1;
+
+/* ---------- geography (simplified coastline, lon/lat) ---------- */
+const COAST=[
+[1.35,51.13,1.42,51.38,0.9,51.48,0.55,51.53,0.95,51.75,1.3,51.95,1.6,52.1,1.73,52.45,1.73,52.65,1.4,52.92,0.9,52.96,0.4,52.85,0.15,52.82,0.25,53.0,0.35,53.18,0.18,53.45,0.1,53.6,-0.05,53.75,-0.17,53.93,-0.08,54.12,-0.4,54.28,-0.6,54.49,-1.1,54.63,-1.2,54.72,-1.37,54.92,-1.43,55.05,-1.58,55.35,-1.8,55.65,-2.0,55.78,-2.15,55.92,-2.5,56.0,-2.75,56.06,-3.1,55.97,-3.6,56.02,-3.2,56.08,-2.95,56.2,-2.6,56.28,-2.85,56.38,-2.95,56.45,-2.6,56.55,-2.45,56.72,-2.2,56.97,-2.05,57.15,-1.9,57.35,-1.78,57.5,-2.0,57.69,-2.5,57.68,-3.0,57.68,-3.35,57.72,-3.85,57.6,-4.2,57.5,-4.0,57.62,-3.78,57.86,-4.0,57.9,-3.65,58.12,-3.25,58.33,-3.08,58.45,-3.03,58.64,-3.5,58.61,-4.0,58.57,-4.4,58.55,-4.8,58.6,-5.0,58.63,-5.1,58.4,-5.3,58.15,-5.35,57.9,-5.75,57.75,-5.85,57.45,-5.72,57.28,-5.85,57.0,-5.75,56.8,-6.2,56.72,-5.8,56.6,-5.45,56.42,-5.55,56.15,-5.65,55.8,-5.8,55.32,-5.55,55.4,-5.4,55.75,-5.0,55.88,-4.9,55.98,-4.75,55.95,-4.88,55.75,-4.65,55.5,-4.85,55.25,-5.05,55.0,-4.86,54.65,-4.4,54.75,-4.05,54.82,-3.6,54.92,-3.1,54.96,-3.4,54.85,-3.55,54.65,-3.65,54.5,-3.3,54.15,-3.0,54.12,-2.85,54.0,-3.05,53.85,-3.0,53.65,-3.08,53.45,-3.2,53.38,-3.1,53.28,-3.5,53.33,-3.85,53.33,-4.2,53.32,-4.6,53.32,-4.55,53.12,-4.75,52.8,-4.4,52.88,-4.1,52.75,-4.05,52.55,-4.1,52.4,-4.65,52.12,-5.3,51.88,-5.05,51.7,-4.7,51.66,-4.35,51.72,-4.3,51.56,-3.9,51.6,-3.7,51.48,-3.17,51.42,-2.95,51.55,-2.65,51.65,-2.7,51.48,-3.0,51.33,-3.5,51.2,-4.1,51.22,-4.53,51.02,-4.55,50.83,-4.95,50.55,-5.1,50.42,-5.48,50.22,-5.72,50.07,-5.2,49.96,-5.05,50.15,-4.65,50.32,-4.15,50.33,-3.65,50.22,-3.5,50.45,-3.4,50.62,-2.95,50.72,-2.45,50.6,-2.05,50.6,-1.85,50.7,-1.4,50.78,-1.1,50.79,-0.78,50.73,-0.15,50.81,0.25,50.74,0.6,50.85,0.97,50.92,1.1,51.05],
+[-6.25,58.52,-6.1,58.27,-6.4,58.0,-6.9,57.75,-7.1,57.8,-6.95,58.05,-6.8,58.25,-6.55,58.4],
+[-7.2,57.7,-7.15,57.1,-7.45,57.1,-7.5,57.6],
+[-6.0,57.7,-5.65,57.25,-5.95,57.05,-6.45,57.3,-6.75,57.45,-6.4,57.65],
+[-5.7,56.6,-5.65,56.4,-6.3,56.28,-6.35,56.5,-6.0,56.65],
+[-5.85,56.1,-5.95,55.82,-6.1,55.65,-6.5,55.7,-6.4,55.9,-6.0,56.0],
+[-5.15,55.72,-5.1,55.45,-5.35,55.45,-5.4,55.7],
+[-3.4,59.15,-2.75,59.1,-2.8,58.85,-3.3,58.8,-3.35,58.95],
+[-1.3,60.8,-0.8,60.75,-1.05,60.4,-1.15,60.1,-1.3,59.85,-1.4,60.0,-1.6,60.3,-1.6,60.5,-1.35,60.55],
+[-1.55,50.71,-1.1,50.73,-1.15,50.6,-1.3,50.58]
+].map(a=>{const o=[];for(let i=0;i<a.length;i+=2)o.push(P(a[i],a[i+1]));return o});
+const pip=(x,z,poly)=>{let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const[xi,zi]=poly[i],[xj,zj]=poly[j];if((zi>z)!==(zj>z)&&x<(xj-xi)*(z-zi)/(zj-zi)+xi)c=!c}return c};
+const onLand=(x,z)=>COAST.some(p=>pip(x,z,p));
+
+const BUMPS=[[-5.0,57.6,.9,.9,2.6],[-4.2,56.8,1.1,.45,2.8],[-3.6,57.1,.5,.3,1.8],[-4.5,58.2,.8,.35,1.6],[-6.1,57.3,.4,.2,1.4],[-3.6,55.4,1.0,.3,1.5],[-3.1,54.5,.3,.2,2.0],[-2.1,54.2,.35,1.0,1.4],[-0.9,54.4,.35,.15,.8],[-1.8,53.35,.3,.2,1.0],[-3.9,53.0,.35,.25,2.2],[-3.7,52.3,.5,.4,1.4],[-3.5,51.9,.5,.15,1.4],[-3.9,50.6,.25,.12,1.0],[-3.6,51.12,.25,.08,.7],[-2.0,51.8,.4,.3,.4],[-2.2,55.4,.3,.15,.9],[0.0,52.6,.5,.3,-.5]];
+const elev=(lon,lat)=>{let h=0;for(const[lo,la,rx,ry,a]of BUMPS){const dx=(lon-lo)/rx,dy=(lat-la)/ry;h+=a*Math.exp(-(dx*dx+dy*dy))}return h+(fbm(lon*1.6+9,lat*2.2)-.5)*1.3};
+
+/* ---------- energy data (approximate, c. 2025) ---------- */
+const TYPES={
+ off:{name:'Offshore wind',c:'#4fc3f7'},on:{name:'Onshore wind',c:'#86e3c8'},nuc:{name:'Nuclear',c:'#c084fc'},
+ gas:{name:'Gas',c:'#ff8a3d'},bio:{name:'Biomass',c:'#c49a6c'},hyd:{name:'Hydro & pumped storage',c:'#3b82f6'},
+ sol:{name:'Solar',c:'#ffd23f'},ic:{name:'Interconnectors',c:'#ff6b9a'},coal:{name:'Coal (all closed)',c:'#8a8f96'}};
+const NODES={BEAU:[-4.47,57.47,'Beauly'],BLAC:[-2.9,57.52,'Blackhillock'],SPIT:[-3.4,58.5,'Spittal'],NOSS:[-3.1,58.47,'Noss Head'],KERG:[-1.27,60.3,'Kergord (Shetland)'],PEHE:[-1.82,57.47,'Peterhead'],KINT:[-2.35,57.23,'Kintore'],TEAL:[-2.97,56.55,'Tealing'],KINC:[-3.7,56.07,'Kincardine'],DENN:[-3.9,56.02,'Denny'],NEIL:[-4.43,55.78,'Neilston'],HUNT:[-4.85,55.72,'Hunterston'],STRA:[-4.06,55.68,'Strathaven'],AUCH:[-4.9,55.12,'Auchencrosh'],SMEA:[-2.97,55.88,'Smeaton'],TORN:[-2.42,55.96,'Torness'],ECCL:[-2.25,55.67,'Eccles'],HARK:[-2.97,54.94,'Harker'],BLYT:[-1.52,55.13,'Blyth'],STEL:[-1.75,54.96,'Stella West'],HAWT:[-1.37,54.79,'Hawthorn Pit'],NORT:[-1.35,54.58,'Norton'],HART:[-1.18,54.64,'Hartlepool'],LACK:[-1.12,54.56,'Lackenby'],HEYS:[-2.9,54.03,'Heysham'],PENW:[-2.73,53.74,'Penwortham'],KIRK:[-1.6,53.81,'Kirkstall'],THOR:[-1.3,53.71,'Ferrybridge'],DRAX:[-1.0,53.74,'Drax'],CREY:[-0.42,53.82,'Creyke Beck'],KILL:[-0.25,53.64,'Killingholme'],KEAD:[-0.75,53.59,'Keadby'],STAL:[-2.05,53.48,'Stalybridge'],DEES:[-3.08,53.22,'Deeside'],PENT:[-4.13,53.18,'Pentir'],TRAW:[-3.94,52.92,'Trawsfynydd'],LEGA:[-3.08,53.0,'Legacy'],THUR:[-1.27,53.4,'Thurcroft'],WBUR:[-0.81,53.36,'West Burton'],COTT:[-0.78,53.29,'Cottam'],RATC:[-1.25,52.86,'Ratcliffe'],DRAK:[-1.65,52.77,'Drakelow'],BUSH:[-2.12,52.62,'Bushbury'],FECK:[-1.98,52.25,'Feckenham'],ENDE:[-1.2,52.58,'Enderby'],GREN:[-0.72,52.23,'Grendon'],BICK:[-0.2,52.93,'Bicker Fen'],WALP:[0.2,52.73,'Walpole'],NORW:[1.27,52.58,'Norwich Main'],BRFO:[1.06,52.08,'Bramford'],SIZE:[1.6,52.21,'Sizewell'],EATS:[-0.28,52.2,'Eaton Socon'],WYMO:[-0.23,51.94,'Wymondley'],PELH:[0.1,51.93,'Pelham'],SUND:[-0.48,51.93,'Sundon'],ELST:[-0.28,51.65,'Elstree'],BARK:[0.1,51.53,'Barking'],IVER:[-0.48,51.52,'Iver'],ROWD:[-0.02,51.35,'Rowdown'],GRAI:[0.7,51.45,'Grain'],KEMS:[0.74,51.36,'Kemsley'],CANT:[1.07,51.29,'Canterbury'],RICH:[1.34,51.3,'Richborough'],SELL:[1.0,51.1,'Sellindge'],DUNG:[0.96,50.92,'Dungeness'],BOLN:[-0.2,50.98,'Bolney'],LOVE:[-1.04,50.92,'Lovedean'],CHIL:[-1.27,50.84,'Chilling'],NURS:[-1.47,50.95,'Nursling'],FLEE:[-0.83,51.28,'Fleet'],MANN:[-1.95,50.84,'Mannington'],CHIC:[-2.47,50.63,'Chickerell'],EXET:[-3.5,50.72,'Exeter'],LAND:[-4.22,50.43,'Landulph'],HINK:[-3.13,51.2,'Hinkley Point'],MELK:[-2.13,51.37,'Melksham'],SEAB:[-2.68,51.54,'Seabank'],WALH:[-2.27,51.87,'Walham'],COWL:[-1.2,51.72,'Cowley'],DIDC:[-1.27,51.62,'Didcot'],CILF:[-3.32,51.62,'Cilfynydd'],SWAN:[-3.92,51.67,'Swansea North'],PEMB:[-4.99,51.68,'Pembroke']};
+const A4=400,A2=275;
+const LINES=[['SPIT','BEAU',A2],['NOSS','SPIT',A2],['BEAU','BLAC',A4],['BLAC','KINT',A4],['KINT','PEHE',A4],['BEAU','DENN',A4],['KINT','TEAL',A4],['TEAL','KINC',A2],['KINC','DENN',A4],['DENN','STRA',A4],['DENN','SMEA',A4],['NEIL','STRA',A2],['HUNT','NEIL',A4],['AUCH','NEIL',A2],['SMEA','TORN',A4],['TORN','ECCL',A4],['ECCL','STEL',A4],['STRA','HARK',A4],['HARK','HEYS',A4],['HARK','STEL',A2],['HEYS','PENW',A4],['PENW','STAL',A4],['PENW','DEES',A4],['STAL','DEES',A4],['DEES','PENT',A4],['PENT','TRAW',A4],['TRAW','LEGA',A4],['LEGA','DEES',A4],['LEGA','BUSH',A4],['STEL','BLYT',A2],['STEL','HAWT',A4],['HAWT','NORT',A4],['NORT','HART',A4],['HART','LACK',A2],['NORT','LACK',A2],['NORT','THOR',A4],['NORT','KIRK',A4],['KIRK','STAL',A4],['KIRK','THOR',A2],['THOR','DRAX',A4],['DRAX','CREY',A4],['CREY','KILL',A4],['KILL','KEAD',A4],['DRAX','KEAD',A4],['KEAD','WBUR',A4],['WBUR','COTT',A4],['THOR','THUR',A4],['STAL','THUR',A4],['THUR','RATC',A4],['COTT','RATC',A4],['RATC','ENDE',A4],['RATC','DRAK',A4],['DRAK','BUSH',A4],['DRAK','ENDE',A2],['BUSH','FECK',A4],['FECK','WALH',A4],['FECK','ENDE',A4],['ENDE','GREN',A4],['GREN','SUND',A4],['SUND','ELST',A4],['SUND','COWL',A4],['COWL','DIDC',A4],['DIDC','IVER',A4],['DIDC','MELK',A4],['WALH','MELK',A4],['MELK','SEAB',A4],['SEAB','CILF',A4],['WALH','CILF',A4],['CILF','SWAN',A4],['SWAN','PEMB',A4],['MELK','HINK',A4],['HINK','SEAB',A4],['HINK','EXET',A4],['EXET','LAND',A4],['EXET','CHIC',A4],['CHIC','MANN',A4],['MANN','NURS',A4],['NURS','CHIL',A4],['CHIL','LOVE',A4],['LOVE','BOLN',A4],['NURS','FLEE',A4],['FLEE','IVER',A4],['FLEE','ROWD',A4],['BOLN','ROWD',A4],['BOLN','DUNG',A4],['DUNG','SELL',A4],['SELL','CANT',A4],['CANT','RICH',A4],['CANT','KEMS',A4],['KEMS','GRAI',A4],['GRAI','BARK',A4],['KEMS','ROWD',A4],['IVER','ELST',A4],['ELST','BARK',A4],['BARK','ROWD',A4],['WBUR','BICK',A4],['BICK','WALP',A4],['WALP','NORW',A4],['NORW','BRFO',A4],['BRFO','SIZE',A4],['BRFO','PELH',A4],['PELH','BARK',A4],['WALP','EATS',A4],['EATS','WYMO',A4],['WYMO','PELH',A4],['WYMO','ELST',A4],['EATS','GREN',A4]];
+const HVDC=[
+ {a:'KERG',b:'NOSS',cap:600,name:'Shetland HVDC link',via:[[-1.1,60.0],[-1.5,59.5],[-2.4,59.0],[-2.9,58.6]]},
+ {a:'SPIT',b:'BLAC',cap:1200,name:'Caithness–Moray HVDC link',via:[[-3.1,58.4],[-3.05,58.0],[-3.0,57.68]]},
+ {a:'HUNT',b:'DEES',cap:2250,name:'Western Link HVDC',via:[[-5.0,55.5],[-5.1,55.0],[-4.95,54.55],[-4.2,54.0],[-3.4,53.5]]},
+ {a:'TORN',b:'HAWT',cap:2000,name:'Eastern Green Link 1',via:[[-2.0,56.05],[-1.6,55.7],[-1.2,55.1],[-1.25,54.82]],planned:true}];
+const RAW=[
+ ['nuc','Heysham 1 & 2',-2.915,54.03,2400,{n:'HEYS',note:'Two advanced gas-cooled reactor stations on Morecambe Bay, life-extended into the late 2020s.'}],
+ ['nuc','Hartlepool',-1.18,54.635,1180,{n:'HART',note:'Advanced gas-cooled reactors on the Tees estuary.'}],
+ ['nuc','Torness',-2.41,55.968,1190,{n:'TORN',note:"Scotland's last operating nuclear station."}],
+ ['nuc','Sizewell B',1.62,52.215,1198,{n:'SIZE',note:"Britain's only pressurised water reactor in operation."}],
+ ['nuc','Hinkley Point C',-3.13,51.205,3260,{n:'HINK',status:'build',note:'Two EPR reactors under construction in Somerset.'}],
+ ['off','Dogger Bank A–C',1.95,54.8,3600,{n:'CREY',status:'part',note:'Being commissioned in phases, far out in the North Sea.'}],
+ ['off','Hornsea 1 & 2',1.85,53.9,2604,{n:'KILL',note:'Among the largest operating offshore wind farms in the world.'}],
+ ['off','East Anglia One',2.0,52.23,714,{n:'BRFO'}],
+ ['off','East Anglia Three',2.3,52.6,1400,{n:'BRFO',status:'part'}],
+ ['off','Triton Knoll',0.8,53.5,857,{n:'BICK'}],
+ ['off','Race Bank & Lincs',0.72,53.25,840,{n:'WALP'}],
+ ['off','Sheringham Shoal & Dudgeon',1.2,53.15,719,{n:'NORW'}],
+ ['off','Greater Gabbard & Galloper',1.95,51.9,857,{n:'SIZE'}],
+ ['off','London Array',1.48,51.63,630,{n:'KEMS'}],
+ ['off','Thanet & Kentish Flats',1.6,51.45,390,{n:'CANT'}],
+ ['off','Rampion',-0.27,50.67,400,{n:'BOLN'}],
+ ['off','Walney & Morecambe Bay',-3.6,54.05,1650,{n:'HEYS'}],
+ ['off','Gwynt y Môr & Burbo Bank',-3.55,53.48,1000,{n:'DEES'}],
+ ['off','Robin Rigg',-3.7,54.75,174,{n:'HARK'}],
+ ['off','Beatrice',-3.0,58.26,588,{n:'BLAC'}],
+ ['off','Moray East',-2.7,58.15,950,{n:'BLAC'}],
+ ['off','Moray West',-3.25,58.06,882,{n:'BLAC'}],
+ ['off','Seagreen',-1.8,56.6,1075,{n:'TEAL'}],
+ ['off','Neart na Gaoithe',-2.3,56.27,450,{n:'SMEA'}],
+ ['off','Hywind, Kincardine & Aberdeen Bay',-1.75,57.1,173,{n:'KINT',note:'Includes two of the first floating wind farms anywhere.'}],
+ ['on','Viking (Shetland)',-1.3,60.3,443,{n:'KERG',note:'Exports to the mainland over the Shetland HVDC link.'}],
+ ['on','Caithness & Sutherland wind',-3.75,58.35,900,{n:'SPIT',cl:1}],
+ ['on','Great Glen & Monadhliath wind',-4.35,57.12,1100,{n:'BEAU',cl:1}],
+ ['on','Moray & Aberdeenshire wind',-3.1,57.35,700,{n:'BLAC',cl:1}],
+ ['on','Perthshire & Argyll wind',-4.6,56.3,800,{n:'DENN',cl:1}],
+ ['on','Whitelee',-4.35,55.68,539,{n:'STRA',note:"The UK's largest onshore wind farm."}],
+ ['on','Clyde',-3.65,55.45,522,{n:'STRA'}],
+ ['on','Lammermuirs & Borders wind',-2.75,55.75,1000,{n:'ECCL',cl:1}],
+ ['on','Galloway & Ayrshire wind',-4.5,55.15,1200,{n:'AUCH',cl:1}],
+ ['on','Dumfriesshire wind',-3.4,55.2,700,{n:'HARK',cl:1}],
+ ['on','Pennines & Cumbria wind',-2.4,54.6,500,{n:'HARK',cl:1}],
+ ['on','Northumberland & Durham wind',-1.95,55.15,450,{n:'STEL',cl:1}],
+ ['on','Yorkshire & Humber wind',-0.6,53.95,700,{n:'CREY',cl:1}],
+ ['on','Lincolnshire & Fens wind',-0.15,53.1,550,{n:'BICK',cl:1}],
+ ['on','Mid Wales wind',-3.6,52.45,450,{n:'LEGA',cl:1}],
+ ['on','South Wales valleys wind',-3.6,51.75,500,{n:'CILF',cl:1}],
+ ['on','Cornwall & Devon wind',-4.6,50.55,250,{n:'LAND',cl:1}],
+ ['gas','Pembroke',-4.99,51.685,2200,{note:'One of the largest gas-fired power stations in Europe.'}],
+ ['gas','Peterhead',-1.8,57.48,1180,{}],
+ ['gas','Staythorpe',-0.86,53.07,1770,{n:'WBUR'}],
+ ['gas','Grain',0.71,51.44,1275,{}],
+ ['gas','Damhead Creek & Medway',0.6,51.4,1500,{n:'KEMS'}],
+ ['gas','Coryton',0.52,51.51,800,{n:'BARK'}],
+ ['gas','Saltend',-0.24,53.73,1200,{n:'CREY'}],
+ ['gas','Keadby 1 & 2',-0.75,53.6,1600,{n:'KEAD'}],
+ ['gas','South Humber & Immingham',-0.2,53.62,2600,{n:'KILL'}],
+ ['gas','West Burton',-0.81,53.36,1330,{n:'WBUR'}],
+ ["gas","Connah's Quay",-3.08,53.23,1380,{n:'DEES'}],
+ ['gas','Rocksavage & Carrington',-2.55,53.37,1690,{n:'STAL'}],
+ ['gas','Didcot B',-1.27,51.62,1450,{n:'DIDC'}],
+ ['gas','Seabank',-2.68,51.54,1150,{n:'SEAB'}],
+ ['gas','Severn Power',-2.97,51.55,850,{n:'SEAB'}],
+ ['gas','Spalding & Sutton Bridge',0.0,52.78,1710,{n:'WALP'}],
+ ['gas','Marchwood',-1.45,50.89,900,{n:'NURS'}],
+ ['gas','Shoreham',-0.25,50.83,420,{n:'BOLN'}],
+ ['gas','Langage',-4.01,50.39,905,{n:'LAND'}],
+ ['bio','Drax',-0.99,53.735,2600,{n:'DRAX',note:"Four former coal units now burn imported wood pellets; Britain's largest single power station."}],
+ ['bio','Lynemouth',-1.53,55.2,420,{n:'BLYT',note:'Converted from coal to biomass.'}],
+ ['hyd','Dinorwig',-4.11,53.12,1728,{sub:'ps',n:'PENT',note:'"Electric Mountain": pumped storage inside Elidir Fawr that reaches full output in seconds.'}],
+ ['hyd','Ffestiniog',-3.97,52.98,360,{sub:'ps',n:'TRAW'}],
+ ['hyd','Cruachan',-5.11,56.4,440,{sub:'ps',n:'DENN',note:'"Hollow Mountain": pumped storage inside Ben Cruachan.'}],
+ ['hyd','Foyers',-4.49,57.25,305,{sub:'ps',n:'BEAU'}],
+ ['hyd','Tummel Valley scheme',-3.9,56.7,245,{n:'TEAL'}],
+ ['hyd','Sloy',-4.78,56.27,152,{n:'DENN'}],
+ ['hyd','Glendoe',-4.62,57.08,100,{n:'BEAU'}],
+ ['hyd','Affric & Beauly scheme',-4.85,57.35,160,{n:'BEAU'}],
+ ['hyd','Lochaber',-5.05,56.85,85,{n:'BEAU'}],
+ ['hyd','Breadalbane scheme',-4.3,56.5,120,{n:'DENN'}],
+ ['hyd','Conon scheme',-4.7,57.62,105,{n:'BEAU'}],
+ ['hyd','Galloway scheme',-4.2,55.02,106,{n:'AUCH'}],
+ ['sol','East Anglia solar',0.75,52.35,2500,{n:'BRFO',cl:1}],
+ ['sol','South West solar',-3.4,50.95,3500,{n:'EXET',cl:1}],
+ ['sol','Wessex solar',-1.8,51.15,3500,{n:'MELK',cl:1}],
+ ['sol','South East solar',0.35,51.08,2000,{n:'BOLN',cl:1}],
+ ['sol','Midlands solar',-1.45,52.35,2000,{n:'ENDE',cl:1}],
+ ['sol','Lincolnshire solar',-0.45,53.0,1500,{n:'BICK',cl:1}],
+ ['sol','West Wales solar',-4.4,51.85,1000,{n:'SWAN',cl:1}],
+ ['sol','Northern solar',-1.7,53.6,1000,{n:'THOR',cl:1}],
+ ['ic','IFA & ElecLink',1.18,51.08,3000,{codes:["INTFR", "INTELEC"],n:'SELL',to:[2.3,50.75],country:'France',note:'IFA and ElecLink (through the Channel Tunnel) to France.'}],
+ ['ic','IFA2',-1.25,50.82,1000,{codes:["INTIFA2"],n:'CHIL',to:[-1.0,49.95],country:'France'}],
+ ['ic','Nemo Link',1.38,51.31,1000,{codes:["INTNEM"],n:'RICH',to:[2.7,51.3],country:'Belgium'}],
+ ['ic','BritNed',0.8,51.47,1000,{codes:["INTNED"],n:'GRAI',to:[2.7,51.95],country:'Netherlands'}],
+ ['ic','Viking Link',0.33,53.22,1400,{codes:["INTVKL"],n:'BICK',to:[2.7,54.2],country:'Denmark'}],
+ ['ic','North Sea Link',-1.48,55.15,1400,{codes:["INTNSL"],n:'BLYT',to:[2.7,56.3],country:'Norway'}],
+ ['ic','East–West',-3.2,53.32,500,{codes:["INTEW"],n:'DEES',to:[-6.4,53.45],country:'Ireland'}],
+ ['ic','Greenlink',-5.08,51.7,500,{codes:["INTGRNL"],n:'PEMB',to:[-6.4,52.0],country:'Ireland'}],
+ ['ic','Moyle',-5.0,55.05,500,{codes:["INTIRL"],n:'AUCH',to:[-5.9,54.82],country:'Northern Ireland'}],
+ ['coal','Ratcliffe-on-Soar',-1.25,52.865,2000,{status:'closed',n:'RATC',note:"Britain's last coal power station, closed in September 2024, ending 142 years of coal power."}],
+ ['coal','Longannet',-3.68,56.05,2400,{status:'closed',n:'KINC',note:'Closed 2016.'}],
+ ['coal','Cottam',-0.7,53.31,2000,{status:'closed',n:'COTT',note:'Closed 2019.'}],
+ ['coal','Fiddlers Ferry',-2.69,53.37,1960,{status:'closed',n:'PENW',note:'Closed 2020.'}],
+ ['coal','Ferrybridge C',-1.28,53.71,1960,{status:'closed',n:'THOR',note:'Closed 2016.'}],
+ ['coal','Aberthaw B',-3.4,51.39,1560,{status:'closed',n:'CILF',note:'Closed 2020.'}]];
+const CITIES=[['London',-0.12,51.5,10],['Birmingham',-1.9,52.48,2.6],['Manchester',-2.24,53.48,2.6],['Leeds',-1.55,53.8,1.6],['Sheffield',-1.47,53.38,1.1],['Liverpool',-2.98,53.41,1.3],['Newcastle',-1.61,54.97,1.2],['Middlesbrough',-1.23,54.57,.9],['Glasgow',-4.25,55.86,1.7],['Edinburgh',-3.19,55.95,1.0],['Aberdeen',-2.1,57.15,.5],['Dundee',-2.97,56.46,.35],['Inverness',-4.22,57.48,.25],['Bristol',-2.59,51.45,1.1],['Cardiff',-3.18,51.48,.9],['Swansea',-3.94,51.62,.4],['Plymouth',-4.14,50.37,.45],['Southampton',-1.4,50.9,1.0],['Brighton',-0.14,50.83,.6],['Nottingham',-1.15,52.95,.9],['Leicester',-1.13,52.63,.7],['Norwich',1.3,52.63,.45],['Cambridge',0.12,52.2,.6],['Oxford',-1.26,51.75,.6],['Hull',-0.33,53.74,.5],['Stoke',-2.18,53.0,.5],['Exeter',-3.53,50.72,.35],['Ipswich',1.15,52.06,.4],['Canterbury',1.08,51.28,.6],['Reading',-0.97,51.45,.7],['Milton Keynes',-0.76,52.04,.6],['Preston',-2.7,53.76,.5],['Carlisle',-2.93,54.89,.2]];
+const SCEN={
+ live:{label:'Live now',wind:50,demand:30,cf:{nuc:.85,bio:.5,hyd:.35,sol:0},ic:0,ps:0,mood:'live'},
+ windy:{label:'Windy winter night',wind:88,demand:27,cf:{nuc:.85,bio:.5,hyd:.35,sol:0},ic:-.5,ps:-.6,mood:'night'},
+ calm:{label:'Still winter evening',wind:7,demand:44,cf:{nuc:.9,bio:.95,hyd:.75,sol:0},ic:.9,ps:.85,mood:'dusk'},
+ sunny:{label:'Sunny spring afternoon',wind:35,demand:24,cf:{nuc:.8,bio:.2,hyd:.25,sol:.72},ic:-.2,ps:-.3,mood:'day'}};
+const REGIONS=[['All GB',-1,-8,150],['Scotland',-10,-22,62],['North',4,8,48],['Midlands & Wales',-3,27,50],['London & South East',15,40,40],['East coast wind',22,16,52],['South West',-9,46,42]];
+
+/* ---------- state ---------- */
+const state={scen:'live',wind:50,demand:30,f:{},lf:{l400:1,l275:1,hvdc:1},labels:true,flow:true};
+Object.keys(TYPES).forEach(k=>state.f[k]=1);
+
+/* ---------- three setup ---------- */
+const canvas=$('c');
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(42,1,.5,700);
+const controls=new THREE.MapControls(camera,canvas);
+Object.assign(controls,{enableDamping:true,dampingFactor:.09,screenSpacePanning:false,maxPolarAngle:1.28,minDistance:5,maxDistance:200,zoomSpeed:1.1});
+const hemi=new THREE.HemisphereLight(0xdfefff,0x4a5a3a,.6);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xfff2d8,1);sun.position.set(-50,80,40);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-95,right:95,top:95,bottom:-95,near:10,far:320});sun.shadow.bias=-.0006;scene.add(sun,sun.target);
+scene.fog=new THREE.Fog(0xa9d8ee,150,420);
+
+const std=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.85,flatShading:true,...o});
+const M={concrete:std(0xd8d2c4),white:std(0xf4f2ec),grey:std(0x8f9296),ruin:std(0x5d6064),dark:std(0x3a3d42),plinth:std(0xbdb39c),
+ water:std(0x3a9ad6,{roughness:.3,emissive:0x0a3050}),panel:std(0x1d3a6b,{roughness:.35,metalness:.4}),yellow:std(0xf2c230),
+ ghost:std(0xffffff,{transparent:true,opacity:.38}),tree:std(0x3e6f33),pine:std(0x2f5a32),rock:std(0x8a847c),snow:std(0xf2f5f7)};
+const TM={};for(const k in TYPES)TM[k]=std(new THREE.Color(TYPES[k].c));
+const glowM=c=>new THREE.MeshBasicMaterial({color:c});
+const merge=geos=>{const pos=[],nor=[];for(const g0 of geos){const g=g0.index?g0.toNonIndexed():g0;pos.push(...g.attributes.position.array);nor.push(...g.attributes.normal.array)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));return g};
+const mesh=(geo,mat,x=0,y=0,z=0,cast=true)=>{const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=cast;m.receiveShadow=true;return m};
+
+/* ---------- hex terrain ---------- */
+const S=.62,SQ3=Math.sqrt(3);
+const tiles=new Map();const key=(q,r)=>q*100000+r;
+const hexXZ=(q,r)=>[S*SQ3*(q+r/2),S*1.5*r];
+const hexRound=(x,z)=>{const q=(SQ3/3*x-z/3)/S,r=(2/3*z)/S,s=-q-r;let rq=Math.round(q),rr=Math.round(r);const rs=Math.round(s),dq=Math.abs(rq-q),dr=Math.abs(rr-r),ds=Math.abs(rs-s);if(dq>dr&&dq>ds)rq=-rr-rs;else if(dr>ds)rr=-rq-rs;return[rq,rr]};
+const tileAt=(x,z)=>{const[q,r]=hexRound(x,z);return tiles.get(key(q,r))};
+const groundY=(x,z)=>{const t=tileAt(x,z);return t&&t.land?t.top:.05};
+const NB=[[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]];
+function buildTerrain(){
+ let xmin=1e9,xmax=-1e9,zmin=1e9,zmax=-1e9;
+ COAST.forEach(p=>p.forEach(([x,z])=>{xmin=Math.min(xmin,x);xmax=Math.max(xmax,x);zmin=Math.min(zmin,z);zmax=Math.max(zmax,z)}));
+ xmin-=12;xmax+=14;zmin-=8;zmax+=8;
+ const r0=Math.floor(zmin/(1.5*S)),r1=Math.ceil(zmax/(1.5*S));
+ for(let r=r0;r<=r1;r++){const q0=Math.floor(xmin/(SQ3*S)-r/2),q1=Math.ceil(xmax/(SQ3*S)-r/2);
+  for(let q=q0;q<=q1;q++){const[x,z]=hexXZ(q,r);tiles.set(key(q,r),{q,r,x,z,land:onLand(x,z),d:1e9})}}
+ // BFS distance to the other kind
+ const bfs=land=>{const qu=[];for(const t of tiles.values())if(t.land!==land){t.d2=0}else t.d2=1e9;
+  for(const t of tiles.values())if(t.land===land&&NB.some(([a,b])=>{const n=tiles.get(key(t.q+a,t.r+b));return n&&n.land!==land})){t.d2=1;qu.push(t)}
+  for(let i=0;i<qu.length;i++){const t=qu[i];for(const[a,b]of NB){const n=tiles.get(key(t.q+a,t.r+b));if(n&&n.land===land&&n.d2>t.d2+1){n.d2=t.d2+1;qu.push(n)}}}
+  for(const t of tiles.values())if(t.land===land)t.d=t.d2};
+ bfs(true);bfs(false);
+ const list=[...tiles.values()].filter(t=>t.land||t.d<=13);
+ const geo=new THREE.CylinderGeometry(S*.975,S*.975,1,6,1);geo.translate(0,.5,0);
+ const inst=new THREE.InstancedMesh(geo,new THREE.MeshStandardMaterial({roughness:.9,flatShading:true}),list.length);
+ inst.receiveShadow=true;inst.castShadow=true;
+ const m4=new THREE.Matrix4(),col=new THREE.Color(),trees=[],peaks=[];
+ list.forEach((t,i)=>{
+  const[lon,lat]=LL(t.x,t.z);
+  if(t.land){
+   let lv=Math.round(elev(lon,lat)*1.5+.2);lv=clamp(lv,0,6);if(t.d<=1)lv=Math.min(lv,1);else if(t.d===2)lv=Math.min(lv,2);
+   t.lv=lv;t.top=.3+lv*.3;
+   const n=hash(t.q*.37,t.r*.71),scot=lat>55.6;
+   const c=[n>.6?0xb4b25c:0x86b04e,n>.55?0x5f9341:0x74a446,0x4f843a,scot?0x8b7768:0x8c8d4f,scot?0x7b6a6e:0x7d7360,0x8f8a84,0xe9eef2][lv];
+   col.setHex(c);if(lv===0&&lon>-.6&&lon<.5&&lat>52.3&&lat<53.1)col.setHex(0xa3bb5c);
+   if(lv>=5)peaks.push(t);else if(lv===2&&n<.75||lv===1&&n<.22||lv===3&&n<.35)trees.push(t);
+  }else{const d=Math.min(t.d,8);t.top=-.25-d*.13;col.setHex([0x7cc8b4,0x7cc8b4,0x4aa8b4,0x3891aa,0x2b7aa0,0x236793,0x1e5a86,0x1a4e78,0x17466e][d])}
+  col.offsetHSL(0,0,(hash(t.r*.3,t.q*.9)-.5)*.05);
+  m4.makeScale(1,t.top+3,1).setPosition(t.x,-3,t.z);inst.setMatrixAt(i,m4);inst.setColorAt(i,col);
+ });
+ scene.add(inst);
+ const water=new THREE.Mesh(new THREE.PlaneGeometry(900,900),new THREE.MeshStandardMaterial({color:0x2a86c0,transparent:true,opacity:.55,roughness:.25,metalness:.1}));
+ water.rotation.x=-Math.PI/2;water.position.y=0;water.receiveShadow=true;scene.add(water);M.sea=water.material;
+ const floor=new THREE.Mesh(new THREE.PlaneGeometry(900,900),std(0x14385a));floor.rotation.x=-Math.PI/2;floor.position.y=-1.5;scene.add(floor);
+ return{trees,peaks};
+}
+
+/* ---------- site models ---------- */
+const occupied=[];const occ=(x,z,r)=>occupied.push([x,z,r]);const isOcc=(x,z)=>occupied.some(([a,b,r])=>(a-x)**2+(b-z)**2<r*r);
+const hitMat=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false});
+const hits=[],emitters=[],turb={off:[],on:[]};
+const towerGeo=new THREE.LatheGeometry([[.42,0],[.36,.3],[.31,.6],[.3,.8],[.32,1]].map(([a,b])=>new THREE.Vector2(a,b)),14);
+function nearestTile(x,z,land){let best=null,bd=1e9;for(const t of tiles.values()){if(t.land!==land)continue;const d=(t.x-x)**2+(t.z-z)**2;if(d<bd){bd=d;best=t}}return best}
+function buildSite(s){
+ let[x,z]=P(s.lon,s.lat);
+ const wantSea=s.t==='off',t=tileAt(x,z);
+ if(s.t!=='ic'&&(!t||t.land===wantSea)){const n=nearestTile(x,z,!wantSea);if(n){x=n.x;z=n.z}}
+ if(s.t==='ic'&&(!t||!t.land)){const n=nearestTile(x,z,true);x=n.x;z=n.z}
+ s.x=x;s.z=z;const sc=.45+Math.sqrt(s.mw)/30;s.sc=sc;
+ const g=new THREE.Group();s.group=g;g.position.set(x,0,z);scene.add(g);
+ let foot=sc*.85,top=sc;
+ const plinth=r=>{let y=0;for(let a=0;a<6;a++)y=Math.max(y,groundY(x+Math.cos(a)*r*.8,z+Math.sin(a)*r*.8));y=Math.max(y,groundY(x,z));g.position.y=y+.02;g.add(mesh(new THREE.CylinderGeometry(r,r*1.04,2,6).translate(0,-1,0),M.plinth,0,0,0,false))};
+ if(s.t==='off'||s.t==='on'){
+  const off=s.t==='off',n=off?clamp(Math.round(s.mw/90),4,30):clamp(Math.round(s.mw/60),3,18),sp=off?1.0:.85,k=off?1.15:.9;
+  let rmax=0;
+  for(let i=0,placed=0;placed<n&&i<n*4;i++){const r=.55*Math.sqrt(i+.5)*sp*1.25,a=i*2.39996,px=x+Math.cos(a)*r,pz=z+Math.sin(a)*r,tt=tileAt(px,pz);
+   if(!tt||tt.land===off)continue;if(!off&&isOcc(px,pz))continue;
+   turb[s.t].push({x:px,y:off?0:tt.top,z:pz,k:k*(.9+rnd()*.2),ph:rnd()*6.3,yaw:-Math.PI/2+(rnd()-.5)*.3,site:s});placed++;rmax=Math.max(rmax,r)}
+  foot=rmax+.6;top=1.9;
+  if(off){g.position.y=0;g.add(mesh(new THREE.BoxGeometry(.5,.5,.5),M.yellow,0,.35,0));g.add(mesh(new THREE.CylinderGeometry(.06,.06,.4,5),M.grey,0,.05,0))}
+  else g.position.y=groundY(x,z);
+ }else if(s.t==='nuc'){
+  plinth(sc*1.05);const mat=s.status==='build'?M.ghost:M.concrete,dm=s.status==='build'?M.ghost:M.white;
+  g.add(mesh(new THREE.BoxGeometry(1.5*sc,.55*sc,1.0*sc),mat,0,.275*sc,.15*sc));
+  const dome=new THREE.SphereGeometry(.42*sc,16,8,0,Math.PI*2,0,Math.PI/2);
+  g.add(mesh(dome,dm,-.38*sc,.55*sc,-.1*sc));if(s.mw>=2000)g.add(mesh(dome,dm,.38*sc,.55*sc,-.1*sc));
+  const ring=mesh(new THREE.TorusGeometry(sc*1.0,.05*sc,6,30),glowM(0xc084fc),0,.04,0,false);ring.rotation.x=Math.PI/2;g.add(ring);
+  if(s.status==='build'){g.add(mesh(new THREE.BoxGeometry(.08*sc,2.2*sc,.08*sc),M.yellow,.7*sc,1.1*sc,-.5*sc));g.add(mesh(new THREE.BoxGeometry(1.6*sc,.07*sc,.07*sc),M.yellow,.2*sc,2.2*sc,-.5*sc))}
+  top=1.1*sc;
+ }else if(s.t==='gas'){
+  plinth(sc*.95);g.add(mesh(new THREE.BoxGeometry(1.3*sc,.45*sc,.8*sc),M.concrete,0,.225*sc,.12*sc));
+  g.add(mesh(new THREE.BoxGeometry(1.34*sc,.08*sc,.84*sc),TM.gas,0,.49*sc,.12*sc));
+  for(const sx of[-.35,.25]){g.add(mesh(new THREE.CylinderGeometry(.06*sc,.09*sc,1.25*sc,8),M.grey,sx*sc,.62*sc,-.38*sc));emitters.push({site:s,local:new THREE.Vector3(sx*sc,1.25*sc,-.38*sc),sz:.6})}
+  top=1.3*sc;
+ }else if(s.t==='bio'||s.t==='coal'){
+  const n=s.t==='bio'?clamp(Math.round(s.mw/430),2,6):clamp(Math.round(s.mw/500),2,4),dx=.62*sc,w=n*dx;
+  plinth(Math.max(sc,w*.62));
+  const tm=s.t==='coal'?M.ruin:M.concrete;tm.side=THREE.DoubleSide;
+  for(let i=0;i<n;i++){const px=-w/2+dx/2+i*dx,hh=s.t==='coal'&&i===n-1?.45:1;const tw=mesh(towerGeo,tm,px,0,-.3*sc);tw.scale.set(sc*.7,sc*1.15*hh,sc*.7);g.add(tw);
+   if(s.t==='bio')emitters.push({site:s,local:new THREE.Vector3(px,sc*1.15,-.3*sc),sz:1.1})}
+  g.add(mesh(new THREE.BoxGeometry(w*.8,.45*sc,.55*sc),s.t==='coal'?M.dark:M.concrete,0,.225*sc,.55*sc));
+  g.add(mesh(new THREE.BoxGeometry(w*.82,.07*sc,.57*sc),s.t==='coal'?M.ruin:TM.bio,0,.47*sc,.55*sc));
+  if(s.t==='coal')for(let i=0;i<5;i++)g.add(mesh(new THREE.BoxGeometry(.18*sc,.12*sc,.15*sc),M.ruin,(rnd()-.5)*w,.06*sc,(rnd()-.2)*sc));
+  else g.add(mesh(new THREE.CylinderGeometry(.06*sc,.08*sc,1.6*sc,8),M.grey,w/2,.8*sc,.55*sc));
+  foot=Math.max(sc,w*.62);top=1.3*sc;
+ }else if(s.t==='hyd'){
+  plinth(sc*.9);g.add(mesh(new THREE.BoxGeometry(1.2*sc,.55*sc,.2*sc),M.concrete,0,.275*sc,0));
+  g.add(mesh(new THREE.CylinderGeometry(.75*sc,.75*sc,.06,6),M.water,0,.45*sc,-.5*sc,false));
+  g.add(mesh(new THREE.BoxGeometry(.25*sc,.3*sc,.25*sc),TM.hyd,.3*sc,.15*sc,.3*sc));
+  if(s.sub==='ps'){g.add(mesh(new THREE.CylinderGeometry(.45*sc,.45*sc,.05,6),M.water,-.3*sc,.04,.55*sc,false));
+   const ring=mesh(new THREE.TorusGeometry(sc*.95,.04*sc,6,30),glowM(0x6fd3ff),0,.04,0,false);ring.rotation.x=Math.PI/2;g.add(ring)}
+  top=.8*sc;
+ }else if(s.t==='sol'){
+  const n=clamp(Math.round(s.mw/180),6,20),cols=Math.ceil(Math.sqrt(n*1.6));
+  g.position.y=groundY(x,z);const pg=new THREE.BoxGeometry(.7,.04,.4);
+  let i=0;for(let r=0;i<n;r++)for(let c=0;c<cols&&i<n;c++,i++){const px=(c-(cols-1)/2)*.8,pz=(r-n/cols/2)*.55,ty=tileAt(x+px,z+pz);if(!ty||!ty.land)continue;
+   const p=mesh(pg,M.panel,px,ty.top-g.position.y+.15,pz);p.rotation.x=.45;g.add(p);
+   g.add(mesh(new THREE.BoxGeometry(.05,.15,.05),M.grey,px,ty.top-g.position.y+.06,pz,false))}
+  foot=cols*.45+.3;top=.6;
+ }else if(s.t==='ic'){
+  plinth(.75);const[cx,cz]=P(...s.to);s.cx=cx;s.cz=cz;g.rotation.y=Math.atan2(cx-x,cz-z);
+  const pm=std(0xff6b9a,{emissive:0x7a1540});
+  g.add(mesh(new THREE.BoxGeometry(.16,1.1,.16),pm,-.4,.55,0),mesh(new THREE.BoxGeometry(.16,1.1,.16),pm,.4,.55,0),mesh(new THREE.BoxGeometry(1.05,.16,.22),pm,0,1.15,0));
+  const ring=mesh(new THREE.TorusGeometry(.38,.035,6,24),glowM(0xffb0c8),0,.62,0,false);g.add(ring);s.spin=ring;
+  foot=.8;top=1.3;
+ }
+ const hit=new THREE.Mesh(new THREE.CylinderGeometry(foot,foot,top+.6,8).translate(0,(top+.6)/2-.3,0),hitMat);hit.userData.site=s;g.add(hit);hits.push(hit);
+ s.foot=foot;s.top=g.position.y+top;
+ if(s.t!=='off')occ(x,z,foot+.3);
+}
+const tG=new THREE.CylinderGeometry(.025,.05,1.25,6);tG.translate(0,.625,0);
+const rG=merge([0,1,2].map(i=>{const b=new THREE.BoxGeometry(.045,.62,.015);b.translate(0,.33,0);b.rotateZ(i*2.094);return b}).concat([new THREE.SphereGeometry(.05,6,4)]));
+const turbMesh={};
+function buildTurbines(){for(const k of['off','on']){const L=turb[k];
+ const tower=new THREE.InstancedMesh(tG,M.white,L.length),rotor=new THREE.InstancedMesh(rG,M.white,L.length);tower.castShadow=rotor.castShadow=true;
+ const m=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler();
+ L.forEach((t,i)=>{m.compose(new THREE.Vector3(t.x,t.y,t.z),q.identity(),new THREE.Vector3(t.k,t.k,t.k));tower.setMatrixAt(i,m)});
+ scene.add(tower,rotor);turbMesh[k]={tower,rotor,L}}}
+const _m=new THREE.Matrix4(),_q=new THREE.Quaternion(),_e=new THREE.Euler(0,0,0,'YXZ'),_p=new THREE.Vector3(),_s=new THREE.Vector3();
+function spinTurbines(time,speed){for(const k in turbMesh){const{rotor,L}=turbMesh[k];if(!rotor.visible)continue;
+ L.forEach((t,i)=>{_e.set(0,t.yaw,t.ph+time*speed);_q.setFromEuler(_e);_p.set(t.x+Math.sin(t.yaw)*.07*t.k,t.y+1.25*t.k,t.z+Math.cos(t.yaw)*.07*t.k);_s.set(t.k,t.k,t.k);_m.compose(_p,_q,_s);rotor.setMatrixAt(i,_m)});rotor.instanceMatrix.needsUpdate=true}}
+
+/* ---------- cities ---------- */
+const winCanvas=document.createElement('canvas');winCanvas.width=winCanvas.height=32;{const g=winCanvas.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,32,32);for(let y=2;y<30;y+=6)for(let x=2;x<30;x+=6)if(rnd()<.55){g.fillStyle='#ffd27a';g.fillRect(x,y,3,3)}}
+const winTex=new THREE.CanvasTexture(winCanvas);
+const bMat=new THREE.MeshStandardMaterial({color:0xe7dfcf,roughness:.8,flatShading:true,emissive:0xffc36b,emissiveMap:winTex,emissiveIntensity:0});
+function buildCities(){const B=[];
+ for(const c of CITIES){const[name,lon,lat,w]=c;const[x,z]=P(lon,lat);const n=Math.round(8+w*9),sp=.42;
+  for(let i=0;i<n;i++){const r=sp*Math.sqrt(i+.3),a=i*2.39996,px=x+Math.cos(a)*r,pz=z+Math.sin(a)*r,t=tileAt(px,pz);if(!t||!t.land)continue;
+   const h=(.25+rnd()*.5)*(.6+Math.min(w,4)*.25)*Math.max(.35,1-r/(sp*Math.sqrt(n)*1.1));B.push([px,t.top,pz,.22+rnd()*.12,h,.22+rnd()*.12])}
+  const rad=sp*Math.sqrt(n);occ(x,z,rad+.2);c.x=x;c.z=z;c.top=groundY(x,z)+(.6+Math.min(w,4)*.35)}
+ const im=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1).translate(0,.5,0),bMat,B.length);im.castShadow=im.receiveShadow=true;
+ const m=new THREE.Matrix4(),col=new THREE.Color();B.forEach(([x,y,z,w,h,d],i)=>{m.makeScale(w,h,d).setPosition(x,y,z);im.setMatrixAt(i,m);col.setHSL(.09+rnd()*.05,.2,.7+rnd()*.15);im.setColorAt(i,col)});scene.add(im)}
+
+/* ---------- nature ---------- */
+function buildNature({trees,peaks}){
+ const T=[],K=[];for(const t of trees){const n=t.lv===2?3:1;for(let i=0;i<n;i++){const px=t.x+(rnd()-.5)*.7,pz=t.z+(rnd()-.5)*.7;if(isOcc(px,pz))continue;T.push([px,t.top,pz,.7+rnd()*.5])}}
+ for(const t of peaks){if(isOcc(t.x,t.z))continue;K.push([t.x,t.top,t.z,.8+rnd()*.5,t.lv])}
+ const tr=new THREE.InstancedMesh(new THREE.ConeGeometry(.2,.62,5).translate(0,.31,0),M.tree,T.length);tr.castShadow=true;
+ const m=new THREE.Matrix4(),col=new THREE.Color();T.forEach(([x,y,z,s],i)=>{m.makeScale(s,s,s).setPosition(x,y,z);tr.setMatrixAt(i,m);col.setHSL(.27+rnd()*.06,.4,.24+rnd()*.08);tr.setColorAt(i,col)});scene.add(tr);
+ const mt=new THREE.InstancedMesh(new THREE.ConeGeometry(.5,1,6).translate(0,.5,0),M.rock,K.length),sn=new THREE.InstancedMesh(new THREE.ConeGeometry(.22,.44,6).translate(0,.5,0),M.snow,K.length);mt.castShadow=true;
+ K.forEach(([x,y,z,s,lv],i)=>{m.makeScale(s,s,s).setPosition(x,y,z);mt.setMatrixAt(i,m);m.makeScale(s*1.02,s*(lv>5?1.25:.9),s*1.02).setPosition(x,y+s*.55,z);sn.setMatrixAt(i,m)});scene.add(mt,sn)}
+
+/* ---------- grid ---------- */
+const nodeList=Object.keys(NODES).map((id,i)=>{const[lon,lat,name]=NODES[id];const[x,z]=P(lon,lat);return{id,i,lon,lat,name,x,z,gen:0,dem:0}});
+const NI={};nodeList.forEach(n=>NI[n.id]=n);
+const SCOT=new Set(nodeList.filter(n=>n.lat>55.05&&n.id!=='BLYT').map(n=>n.id));
+const stripe=(bg,dash)=>{const c=document.createElement('canvas');c.width=64;c.height=4;const g=c.getContext('2d');g.fillStyle=bg;g.fillRect(0,0,64,4);const gr=g.createLinearGradient(dash[0],0,dash[1],0);gr.addColorStop(0,bg);gr.addColorStop(.5,'#fff');gr.addColorStop(1,bg);g.fillStyle=gr;g.fillRect(dash[0],0,dash[1]-dash[0],4);const t=new THREE.CanvasTexture(c);t.wrapS=THREE.RepeatWrapping;return t};
+const texAC=stripe('#7a7a7a',[18,46]),texDC=stripe('#3a3a3a',[14,50]);
+const lines=[],pylons={400:[],275:[]},lineHits=[];
+function tube(pts,rad,tex,len){const curve=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)));const t=tex.clone();t.needsUpdate=true;t.repeat.set(Math.max(1,len/2.4),1);
+ const m=new THREE.Mesh(new THREE.TubeGeometry(curve,Math.max(8,pts.length*5),rad,6,false),new THREE.MeshBasicMaterial({map:t,color:0xffffff}));scene.add(m);
+ const h=new THREE.Mesh(new THREE.TubeGeometry(curve,Math.max(8,pts.length*3),.45,5,false),hitMat);scene.add(h);return{m,h,tex:t}}
+const resample=(poly,step)=>{const o=[];for(let i=0;i<poly.length-1;i++){const[x1,z1]=poly[i],[x2,z2]=poly[i+1],n=Math.max(1,Math.ceil(Math.hypot(x2-x1,z2-z1)/step));for(let k=0;k<n;k++)o.push([x1+(x2-x1)*k/n,z1+(z2-z1)*k/n])}o.push(poly[poly.length-1]);return o};
+function buildLines(){
+ for(const[a,b,kv]of LINES){const A=NI[a],B=NI[b],len=Math.hypot(A.x-B.x,A.z-B.z),H=kv===400?1.05:.78;
+  const pts=resample([[A.x,A.z],[B.x,B.z]],2.2);let ys=pts.map(([x,z])=>groundY(x,z)+H);
+  for(let it=0;it<2;it++)ys=ys.map((y,i)=>i===0||i===ys.length-1?y:(ys[i-1]+y*2+ys[i+1])/4);
+  ys=ys.map((y,i)=>Math.max(y,groundY(...pts[i])+H*.6));
+  const P3=pts.map(([x,z],i)=>[x,ys[i],z]);
+  pts.forEach(([x,z],i)=>{const t=tileAt(x,z);if(t&&t.land)pylons[kv].push([x,t.top,z,ys[i]-t.top])});
+  const o=tube(P3,kv===400?.15:.095,texAC,len);
+  const L={a:A,b:B,kv,kind:kv===400?'l400':'l275',rating:kv===400?3500:1200,b_:(kv/275)**2*10/len,len,...o,flow:0};o.h.userData.line=L;lines.push(L);lineHits.push(o.h)}
+ for(const d of HVDC){const A=NI[d.a],B=NI[d.b];const poly=[[A.x,A.z],...d.via.map(v=>P(...v)),[B.x,B.z]];let len=0;for(let i=1;i<poly.length;i++)len+=Math.hypot(poly[i][0]-poly[i-1][0],poly[i][1]-poly[i-1][1]);
+  const pts=resample(poly,1.2).map(([x,z])=>{const t=tileAt(x,z),land=t&&t.land;return[x,land?t.top+.18:.14,z]});
+  const o=tube(pts,.12,texDC,len);if(d.planned){o.m.material.color.setHex(0x9aa5ab);o.m.material.transparent=true;o.m.material.opacity=.45}
+  const L={a:A,b:B,kv:'HVDC',kind:'hvdc',rating:d.cap,b_:6*10/len,len,name:d.name,planned:d.planned,...o,flow:0};o.h.userData.line=L;lines.push(L);lineHits.push(o.h)}
+ const pg=merge([new THREE.CylinderGeometry(.025,.09,1,4).translate(0,.5,0),new THREE.BoxGeometry(.55,.035,.04).translate(0,.97,0),new THREE.BoxGeometry(.4,.03,.035).translate(0,.8,0)]);
+ const pm=std(0x6d737a,{metalness:.3});const m=new THREE.Matrix4();
+ for(const kv of[400,275]){const L=pylons[kv],im=new THREE.InstancedMesh(pg,pm,L.length);im.castShadow=true;L.forEach(([x,y,z,h],i)=>{m.makeScale(h*.9,h,h*.9).setPosition(x,y,z);im.setMatrixAt(i,m)});scene.add(im);pylons['m'+kv]=im}
+ // substations
+ const sg=new THREE.CylinderGeometry(.32,.36,.22,6).translate(0,.11,0),sm=std(0x9aa0a6);
+ for(const n of nodeList){const y=groundY(n.x,n.z);const s=mesh(sg,sm,n.x,y,n.z);scene.add(s);const top=mesh(new THREE.CylinderGeometry(.16,.16,.05,6),glowM(0xe9e2b8),n.x,y+.23,n.z,false);scene.add(top);
+  const h=new THREE.Mesh(new THREE.CylinderGeometry(.6,.6,1.6,6).translate(0,.5,0),hitMat);h.position.set(n.x,y,n.z);h.userData.node=n;scene.add(h);hits.push(h);n.y=y}
+}
+const cables=[];
+function buildCables(){for(const s of SITES.filter(s=>s.t==='ic')){const len=Math.hypot(s.cx-s.x,s.cz-s.z);
+ const pts=resample([[s.x,s.z],[s.cx,s.cz]],1.2).map(([x,z],i)=>[x,i===0?groundY(x,z)+.6:Math.max(.14,(tileAt(x,z)?.land?tileAt(x,z).top+.15:.14)),z]);
+ const o=tube(pts,.11,texDC,len);o.m.material.color.setHex(0xff6b9a);o.h.userData.site=s;hits.push(o.h);s.cable=o;cables.push(s)}}
+
+/* ---------- dispatch & DC power flow ---------- */
+let SITES=[];
+const avail=s=>s.status==='build'||s.status==='closed'?0:s.status==='part'?.5:1;
+const capOf=t=>SITES.filter(s=>s.t===t).reduce((a,s)=>a+s.mw*avail(s),0);
+const R={};
+function dispatch(){
+ if(state.scen==='live'&&LIVE)return liveDispatch();
+ const sc=SCEN[state.scen],w=state.wind/100,D=state.demand*1000;
+ const gasCap=capOf('gas'),icCap=capOf('ic'),psCap=SITES.filter(s=>s.sub==='ps').reduce((a,s)=>a+s.mw,0);
+ let wind=0,other=0;
+ for(const s of SITES){const a=avail(s);let v=0;
+  if(s.t==='off')v=s.mw*a*Math.min(1,w*1.02);else if(s.t==='on')v=s.mw*a*w*.82;else if(s.t==='nuc')v=s.mw*a*sc.cf.nuc;else if(s.t==='bio')v=s.mw*sc.cf.bio;else if(s.t==='hyd'&&s.sub!=='ps')v=s.mw*sc.cf.hyd;else if(s.t==='sol')v=s.mw*sc.cf.sol;
+  s.out=v;if(s.t==='off'||s.t==='on')wind+=v;else other+=v}
+ let ic=sc.ic*icCap,ps=sc.ps*psCap,curt=1;const minGas=1800;
+ let gas=D-(wind+other+ic+ps);
+ if(gas>gasCap*.92){let sh=gas-gasCap*.92;gas=gasCap*.92;const a=Math.min(sh,icCap-ic);ic+=a;sh-=a;ps+=Math.min(sh,psCap-ps)}
+ if(gas<minGas){let su=minGas-gas;gas=minGas;const ex=Math.min(su,ic+icCap);ic-=ex;su-=ex;const pu=Math.min(su,ps+psCap*.9);ps-=pu;su-=pu;if(su>0&&wind>0)curt=Math.max(0,(wind-su)/wind)}
+ for(const s of SITES){if(s.t==='gas')s.out=s.mw*gas/gasCap;else if(s.t==='ic')s.out=s.mw*ic/icCap;else if(s.sub==='ps')s.out=s.mw*ps/psCap;else if(s.t==='off'||s.t==='on')s.out*=curt}
+ R.curtailed=wind*(1-curt);finish(0);
+}
+function finish(other){
+ const byType={oth:other};for(const k in TYPES)byType[k]=0;let tot=0,ic=0;for(const s of SITES){byType[s.t]+=s.out;tot+=s.out;if(s.t==='ic')ic+=s.out}
+ R.byType=byType;R.demand=tot+other;R.ic=ic;R.other=other;
+ nodeList.forEach(n=>{n.gen=0;n.dem=0});
+ for(const s of SITES)NI[s.n].gen+=s.out;
+ const wsum=CITIES.reduce((a,c)=>a+c[3],0);for(const c of CITIES){c.mw=R.demand*c[3]/wsum;NI[c.node].dem+=tot*c[3]/wsum}
+ solve();
+}
+/* ---------- live data (Elexon BMRS) ---------- */
+const SNAP={"at": "2026-12-18T01:00:00Z", "fuel": {"BIOMASS": 1229, "CCGT": 4807, "COAL": 0, "INTELEC": 672, "INTEW": 0, "INTFR": 1271, "INTGRNL": -375, "INTIFA2": 761, "INTIRL": 0, "INTNED": -1, "INTNEM": -343, "INTNSL": -1132, "INTVKL": -644, "NPSHYD": 576, "NUCLEAR": 4063, "OCGT": 5, "OIL": 0, "OTHER": 837, "PS": -313, "WIND": 16110}, "off": 10251.0, "on": 10738.0, "solar": 0.0, "solarAt": "2026-12-17T22:00:00Z", "src": "Elexon BMRS", "fetched": "2026-12-18T01:07:29Z"};
+let LIVE=SNAP,liveSrc='embedded';
+const API='https://data.elexon.co.uk/bmrs/api/v1';
+async function fetchLive(){
+ const j=r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()};
+ const now=new Date(),from=new Date(now-8*3600e3),iso=d=>d.toISOString().slice(0,16)+'Z';
+ const[fi,ws]=await Promise.all([fetch(API+'/datasets/FUELINST?format=json').then(j),fetch(`${API}/generation/actual/per-type/wind-and-solar?from=${iso(from)}&to=${iso(now)}&format=json`).then(j).catch(()=>null)]);
+ const rows=fi.data||[];if(!rows.length)throw new Error('no data');
+ const at=rows.reduce((m,r)=>r.startTime>m?r.startTime:m,'');const fuel={};for(const r of rows)if(r.startTime===at)fuel[r.fuelType]=+r.generation;
+ const last={};for(const r of(ws&&ws.data)||[])if(!last[r.psrType]||r.startTime>last[r.psrType].startTime)last[r.psrType]=r;
+ const q=k=>last[k]?+last[k].quantity:null;
+ return{at,fuel,off:q('Wind Offshore'),on:q('Wind Onshore'),solar:q('Solar'),solarAt:last.Solar?.startTime||null,src:'Elexon BMRS',fetched:now.toISOString()}}
+function liveDispatch(){
+ const F=LIVE.fuel,g=k=>+F[k]||0;
+ // B1630 splits wind (incl. embedded) by type; turn it into relative load factors using rough GB fleet sizes
+ const cfOff=LIVE.off!=null?LIVE.off/16000:1,cfOn=LIVE.on!=null?LIVE.on/15500:1,wOff=cfOff/(cfOff+cfOn||1),wOn=1-wOff;
+ const pools=[[s=>s.t==='nuc',g('NUCLEAR')],[s=>s.t==='gas',g('CCGT')+g('OCGT')],[s=>s.t==='bio',g('BIOMASS')],[s=>s.t==='hyd'&&s.sub!=='ps',g('NPSHYD')],[s=>s.sub==='ps',g('PS')],[s=>s.t==='sol',Math.max(0,+LIVE.solar||0)]];
+ for(const s of SITES)s.out=0;
+ for(const[f,total]of pools){const set=SITES.filter(s=>f(s)&&avail(s)>0),cap=set.reduce((a,s)=>a+s.mw*avail(s),0);for(const s of set)s.out=cap?total*s.mw*avail(s)/cap:0}
+ {const ws=SITES.filter(s=>(s.t==='off'||s.t==='on')&&avail(s)>0),wt=s=>s.mw*avail(s)*(s.t==='off'?wOff:wOn),tw=ws.reduce((a,s)=>a+wt(s),0);for(const s of ws)s.out=tw?g('WIND')*wt(s)/tw:0}
+ for(const s of SITES)if(s.t==='ic')s.out=(s.codes||[]).reduce((a,c)=>a+g(c),0);
+ const windCap=SITES.filter(s=>s.t==='off'||s.t==='on').reduce((a,s)=>a+s.mw*avail(s),0);
+ state.wind=clamp(Math.round(g('WIND')/windCap*100),0,100);R.curtailed=0;
+ finish(g('OTHER')+g('OIL')+g('COAL'));state.demand=Math.round(R.demand/500)/2;
+}
+const ukTime=(iso,date)=>new Date(iso).toLocaleString('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',...(date?{day:'numeric',month:'short'}:{})});
+function liveStatus(){const el=$('live');if(state.scen!=='live'){el.hidden=true;return}el.hidden=false;
+ const age=(Date.now()-new Date(LIVE.at))/60000,fresh=age<20,today=new Date(LIVE.at).toDateString()===new Date().toDateString();
+ const ago=age<90?Math.round(age)+' min ago':Math.round(age/60)+' h ago';
+ el.className=fresh?'on':'';
+ el.innerHTML=`<i></i><span>${liveSrc==='direct'?'Live':'Latest'} Elexon data for ${ukTime(LIVE.at,!today)} UK time (${ago})${liveSrc==='direct'?', refreshing every 5 minutes':fresh?'':'. This view can\u2019t fetch new data itself, so it shows the latest saved snapshot'}.</span>`}
+function applyLive(d,src){if(!d||!d.fuel||!d.at)return;if(src!=='direct'&&d.at<=LIVE.at&&liveSrc!=='embedded')return;if(d.at<LIVE.at)return;LIVE=d;liveSrc=src;if(state.scen==='live'){syncUI();update();setMood(liveMood())}else liveStatus()}
+async function refreshLive(){try{applyLive(await fetchLive(),'direct')}catch(e){}}
+async function watchDb(){try{const db=await window.claude?.use?.('db');if(!db)return;db.doc('live/latest').onSnapshot(sn=>{if(sn.exists)applyLive(sn.data(),'db')},()=>{})}catch(e){}}
+function liveMood(){const d=new Date(LIVE.at),h=+d.toLocaleString('en-GB',{timeZone:'Europe/London',hour:'numeric',hour12:false})+d.getUTCMinutes()/60,doy=(d-new Date(d.getUTCFullYear(),0,0))/864e5,len=12+4.5*Math.cos(2*Math.PI*(doy-172)/365),o=Math.abs(h-12.3)-len/2;return o<-.7?'day':o<.9?'dusk':'night'}
+function solve(){
+ const n=nodeList.length,s=NI.BARK.i,A=nodeList.map(()=>new Float64Array(n)),b=new Float64Array(n);
+ const act=lines.filter(l=>!l.planned);
+ for(const l of act){const i=l.a.i,j=l.b.i;A[i][i]+=l.b_;A[j][j]+=l.b_;A[i][j]-=l.b_;A[j][i]-=l.b_}
+ nodeList.forEach(nd=>b[nd.i]=nd.gen-nd.dem);
+ A[s].fill(0);A[s][s]=1;b[s]=0;
+ for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(A[r][c])>Math.abs(A[p][c]))p=r;[A[c],A[p]]=[A[p],A[c]];[b[c],b[p]]=[b[p],b[c]];
+  for(let r=c+1;r<n;r++){const f=A[r][c]/A[c][c];if(!f)continue;for(let k=c;k<n;k++)A[r][k]-=f*A[c][k];b[r]-=f*b[c]}}
+ const th=new Float64Array(n);for(let r=n-1;r>=0;r--){let v=b[r];for(let k=r+1;k<n;k++)v-=A[r][k]*th[k];th[r]=v/A[r][r]}
+ let b6=0;
+ for(const l of lines){l.flow=l.planned?0:l.b_*(th[l.a.i]-th[l.b.i]);const sa=SCOT.has(l.a.id),sb=SCOT.has(l.b.id);if(sa&&!sb)b6+=l.flow;else if(sb&&!sa)b6-=l.flow}
+ R.b6=b6;
+}
+const cLo=new THREE.Color(0x5ad8ff),cMid=new THREE.Color(0xfff27a),cHi=new THREE.Color(0xff4a3d);
+const loadColor=(f,out)=>f<.6?out.copy(cLo).lerp(cMid,f/.6):out.copy(cMid).lerp(cHi,Math.min(1,(f-.6)/.4));
+
+/* ---------- labels ---------- */
+const labelsEl=$('labels'),labels=[];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function addLabel(html,cls,pos,show){const el=document.createElement('div');el.className='lb '+cls;el.innerHTML=html;labelsEl.appendChild(el);const L={el,pos,show,vis:null};labels.push(L);return L}
+const v3=new THREE.Vector3();
+function updateLabels(){const w=innerWidth,h=innerHeight;for(const L of labels){let ok=L.show();if(ok){v3.copy(L.pos).project(camera);if(v3.z>1||Math.abs(v3.x)>1.05||Math.abs(v3.y)>1.05)ok=false}
+ if(!ok){if(L.vis!==false){L.el.style.display='none';L.vis=false}continue}if(L.vis!==true){L.el.style.display='';L.vis=true}
+ L.el.style.transform=`translate(${((v3.x+1)/2*w).toFixed(1)}px,${((1-v3.y)/2*h).toFixed(1)}px) translate(-50%,-100%)`}}
+
+/* ---------- interaction ---------- */
+let selected=null,hovered=null;
+const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();
+const visible=o=>{for(let p=o;p;p=p.parent)if(!p.visible)return false;return true};
+function pick(cx,cy){const r=canvas.getBoundingClientRect();mouse.set((cx-r.left)/r.width*2-1,-(cy-r.top)/r.height*2+1);ray.setFromCamera(mouse,camera);
+ const hs=ray.intersectObjects(hits.filter(h=>{const s=h.userData.site;return s?state.f[s.t]&&visible(s.group):true}),false);
+ if(hs.length)return hs[0].object.userData;
+ const ls=ray.intersectObjects(lineHits.filter(h=>state.lf[h.userData.line.kind]),false);return ls.length?ls[0].object.userData:null}
+const selRing=new THREE.Mesh(new THREE.RingGeometry(.9,1,40),new THREE.MeshBasicMaterial({color:0xe9c46a,transparent:true,opacity:.9,side:THREE.DoubleSide,depthTest:false}));selRing.rotation.x=-Math.PI/2;selRing.visible=false;selRing.renderOrder=5;scene.add(selRing);
+let down=null;
+canvas.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];tween=null});
+canvas.addEventListener('pointerup',e=>{if(!down)return;const moved=Math.hypot(e.clientX-down[0],e.clientY-down[1]);down=null;if(moved>6)return;select(pick(e.clientX,e.clientY))});
+canvas.addEventListener('dblclick',e=>{const p=pick(e.clientX,e.clientY);const o=p&&(p.site||p.node);if(o)flyTo(o.x,o.z,22)});
+let lastMove=0;canvas.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons)return;const now=performance.now();if(now-lastMove<60)return;lastMove=now;const p=pick(e.clientX,e.clientY);hovered=p?(p.site||p.node||p.line):null;canvas.style.cursor=p?'pointer':''});
+function select(p){selected=p?(p.site||p.node||p.line||p.city):null;
+ if(selected&&(selected.x!==undefined)){selRing.visible=true;const r=(selected.foot||.8)+.3;selRing.scale.set(r,r,r);selRing.position.set(selected.x,(selected.group?selected.group.position.y:(selected.y??groundY(selected.x,selected.z)))+.08,selected.z)}else selRing.visible=false;
+ renderCard()}
+$('close').onclick=()=>select(null);
+const stName={build:'Under construction',part:'Partly operating, still commissioning',closed:'Closed'};
+function renderCard(){const c=$('card'),b=$('cardBody');if(!selected){c.hidden=true;return}c.hidden=false;let h='';const S_=selected;
+ if(S_.mw!==undefined&&S_.t){const T=TYPES[S_.t],cap=S_.mw,out=S_.out,pct=cap?Math.abs(out)/cap*100:0;
+  const sub=S_.sub==='ps'?'Pumped storage hydro':S_.t==='ic'?`Interconnector to ${S_.country}`:T.name;
+  let outTxt=`${fmt(out)} MW`;if(S_.t==='ic')outTxt=out>=0?`${fmt(out)} MW importing`:`${fmt(-out)} MW exporting`;if(S_.sub==='ps'&&out<0)outTxt=`${fmt(-out)} MW pumping uphill`;
+  h=`<div class="ct" style="--c:${T.c}"><i></i>${esc(sub)}</div><h2>${esc(S_.name)}</h2>
+  <div class="kv"><span>Capacity</span><b>${fmt(cap)} MW</b></div>
+  <div class="kv"><span>Output now</span><b>${S_.status==='closed'||S_.status==='build'?'None':outTxt}</b></div>
+  <div class="meter" style="--c:${T.c}"><i style="width:${pct.toFixed(0)}%"></i></div>
+  ${S_.status?`<div class="kv"><span>Status</span><b>${stName[S_.status]}</b></div>`:''}
+  ${S_.note?`<p>${esc(S_.note)}</p>`:''}${S_.cl?'<p class="mute">A regional cluster of many sites, shown as one.</p>':''}${state.scen==='live'&&S_.t!=='coal'?(S_.t==='ic'?'<p class="mute">Live flow on this link from Elexon.</p>':`<p class="mute">Live national ${esc(T.name.toLowerCase())} output, shared across sites by capacity.</p>`):''}
+  <p class="mute">Connects to ${esc(NI[S_.n].name)} substation</p>`}
+ else if(S_.kv!==undefined){const f=Math.abs(S_.flow),from=S_.flow>=0?S_.a:S_.b,to=S_.flow>=0?S_.b:S_.a,ld=f/S_.rating*100;
+  h=`<div class="ct" style="--c:#e8e2c8"><i></i>${S_.kv==='HVDC'?'High-voltage DC link':S_.kv+' kV AC line'}</div><h2>${esc(S_.name||S_.a.name+' – '+S_.b.name)}</h2>
+  ${S_.planned?'<p>Under construction: a subsea cable to carry Scottish power to the north of England.</p>':`
+  <div class="kv"><span>Flow now</span><b>${fmt(f)} MW</b></div>
+  <div class="kv"><span>Direction</span><b>${esc(from.name)} → ${esc(to.name)}</b></div>
+  <div class="meter" style="--c:#${loadColor(f/S_.rating,new THREE.Color()).getHexString()}"><i style="width:${Math.min(100,ld).toFixed(0)}%"></i></div>
+  <div class="kv"><span>Loading</span><b>${ld.toFixed(0)}% of nominal ${fmt(S_.rating)} MW</b></div>`}
+  <p class="mute">Route length about ${fmt(S_.len*10)} km. Flows come from a simplified DC power-flow model.</p>`}
+ else if(S_.gen!==undefined){const net=S_.gen-S_.dem;
+  h=`<div class="ct" style="--c:#e9e2b8"><i></i>Grid substation</div><h2>${esc(S_.name)}</h2>
+  <div class="kv"><span>Generation fed in</span><b>${fmt(S_.gen)} MW</b></div><div class="kv"><span>Local demand</span><b>${fmt(S_.dem)} MW</b></div>
+  <div class="kv"><span>Net</span><b>${net>=0?'Exports '+fmt(net):'Draws '+fmt(-net)} MW</b></div>
+  <p class="mute">Lines: ${lines.filter(l=>l.a===S_||l.b===S_).map(l=>esc((l.a===S_?l.b:l.a).name)).join(', ')}</p>`}
+ else if(S_.city){const c_=S_.city;h=`<div class="ct" style="--c:#e9c46a"><i></i>Demand centre</div><h2>${esc(c_[0])}</h2>
+  <div class="kv"><span>Demand now (approx.)</span><b>${fmt(c_.mw)} MW</b></div><div class="kv"><span>Share of GB demand</span><b>${(c_.mw/R.demand*100).toFixed(1)}%</b></div><p class="mute">Supplied from ${esc(NI[c_.node].name)} substation.</p>`}
+ b.innerHTML=h}
+
+/* ---------- camera moves ---------- */
+let tween=null;
+function flyTo(tx,tz,dist,polar=.9){const off=camera.position.clone().sub(controls.target),az=Math.atan2(off.x,off.z);
+ tween={t:0,ft:controls.target.clone(),fp:camera.position.clone(),tt:new THREE.Vector3(tx,0,tz),tp:new THREE.Vector3(tx+dist*Math.sin(polar)*Math.sin(az),dist*Math.cos(polar),tz+dist*Math.sin(polar)*Math.cos(az))}}
+const keys={};addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;keys[e.key.toLowerCase()]=1});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);
+
+/* ---------- moods ---------- */
+const MOODS={day:{sky:0xa9d8ee,hemi:.62,sun:1.0,sc:0xfff2d8,sp:[-50,80,40],em:0,sea:0x2a86c0},dusk:{sky:0xd99a78,hemi:.42,sun:.85,sc:0xffb27a,sp:[-80,35,10],em:.55,sea:0x2a6f9c},night:{sky:0x0d1b34,hemi:.3,sun:.42,sc:0x9fb6ff,sp:[40,70,-30],em:1.1,sea:0x1b4a78}};
+function setMood(k){if(k==='live')k=liveMood();const m=MOODS[k];scene.background=new THREE.Color(m.sky);scene.fog.color.setHex(m.sky);hemi.intensity=m.hemi;sun.intensity=m.sun;sun.color.setHex(m.sc);sun.position.set(...m.sp);bMat.emissiveIntensity=m.em;M.sea.color.setHex(m.sea);document.body.style.background='#'+new THREE.Color(m.sky).getHexString()}
+
+/* ---------- UI ---------- */
+const order=['nuc','off','on','sol','hyd','bio','gas','oth','ic'];const META={...TYPES,oth:{name:'Other',c:'#9aa3a8'}};
+function buildUI(){
+ $('scen').innerHTML=Object.entries(SCEN).map(([k,s])=>`<button data-s="${k}">${s.label}</button>`).join('');
+ $('scen').onclick=e=>{const k=e.target.dataset.s;if(!k)return;state.scen=k;state.wind=SCEN[k].wind;state.demand=SCEN[k].demand;syncUI();update();setMood(SCEN[k].mood)};
+ $('jump').insertAdjacentHTML('beforeend',REGIONS.map((r,i)=>`<button data-r="${i}">${r[0]}</button>`).join(''));
+ $('jump').onclick=e=>{const r=REGIONS[e.target.dataset.r];if(r)flyTo(r[1],r[2],r[3],r[0]==='All GB'?.62:.9)};
+ $('types').innerHTML=Object.entries(TYPES).map(([k,t])=>`<label class="tg" style="--c:${t.c}"><input type="checkbox" data-t="${k}" checked><i></i>${t.name}<small>${gw(SITES.filter(s=>s.t===k).reduce((a,s)=>a+s.mw,0))} GW</small></label>`).join('');
+ $('types').onchange=e=>{state.f[e.target.dataset.t]=e.target.checked?1:0;applyFilters();snap()};
+ $('ltypes').innerHTML=[['l400','400 kV AC',7],['l275','275 kV AC',4],['hvdc','HVDC links',5]].map(([k,n,h])=>`<label class="tg"><input type="checkbox" data-l="${k}" checked><span class="ln" style="height:${h}px;${k==='hvdc'?'background:repeating-linear-gradient(90deg,#e8e2c8 0 8px,transparent 8px 12px)':''}"></span>${n}</label>`).join('');
+ $('ltypes').onchange=e=>{state.lf[e.target.dataset.l]=e.target.checked?1:0;applyFilters();snap()};
+ $('wind').oninput=e=>{state.wind=+e.target.value;syncUI();update()};
+ $('dem').oninput=e=>{state.demand=+e.target.value;syncUI();update()};
+ $('lbl').onchange=e=>{state.labels=e.target.checked;snap()};
+ $('flowT').onchange=e=>{state.flow=e.target.checked;snap()};
+ $('panelBtn').onclick=()=>{const o=$('panel').classList.toggle('open');$('panelBtn').setAttribute('aria-expanded',o)};
+}
+function syncUI(){document.querySelectorAll('#scen button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===state.scen));
+ const lv=state.scen==='live';$('wind').disabled=$('dem').disabled=lv;$('wind').title=$('dem').title=lv?'Set by live data. Pick a scenario to experiment.':'';
+ $('wind').value=state.wind;$('windv').textContent=state.wind+'%';$('dem').value=state.demand;$('demv').textContent=state.demand.toFixed(1)+' GW'+(lv?' live':'');if(lv)$('windv').textContent=state.wind+'% live';
+ document.querySelectorAll('#types input').forEach(i=>i.checked=!!state.f[i.dataset.t]);document.querySelectorAll('#ltypes input').forEach(i=>i.checked=!!state.lf[i.dataset.l]);
+ $('lbl').checked=state.labels;$('flowT').checked=state.flow}
+function applyFilters(){for(const s of SITES){s.group.visible=!!state.f[s.t];if(s.cable)s.cable.m.visible=!!state.f.ic}
+ for(const k in turbMesh){turbMesh[k].tower.visible=turbMesh[k].rotor.visible=!!state.f[k]}
+ for(const l of lines)l.m.visible=!!state.lf[l.kind];pylons.m400.visible=!!state.lf.l400;pylons.m275.visible=!!state.lf.l275;
+ if(selected&&selected.t&&!state.f[selected.t])select(null)}
+const tmpC=new THREE.Color();
+function update(){dispatch();
+ for(const l of lines){if(l.planned)continue;loadColor(Math.abs(l.flow)/l.rating,tmpC);l.m.material.color.copy(tmpC)}
+ for(const c of CITIES)c.badge.textContent=gw(c.mw);
+ const bt=R.byType,gen=order.reduce((a,k)=>a+Math.max(0,bt[k]||0),0);
+ $('mix').innerHTML=order.filter(k=>bt[k]>0).map(k=>{const p=bt[k]/gen*100;return`<span style="flex-basis:${p}%;background:${META[k].c}" title="${META[k].name}: ${gw(bt[k])} GW">${p>7?META[k].name.replace(' & pumped storage','')+' '+p.toFixed(0)+'%':''}</span>`}).join('');
+ const windP=(bt.off+bt.on)/gen*100,ic=R.ic;
+ $('stats').innerHTML=`<div><b>${gw(R.demand)} GW</b>Demand met</div><div><b>${windP.toFixed(0)}%</b>Of generation from wind</div><div><b>${gw(Math.abs(ic))} GW</b>${ic>=0?'Imported':'Exported'}</div><div><b>${gw(Math.abs(R.b6))} GW</b>${R.b6>=0?'Scotland → England':'England → Scotland'}${state.scen==='live'?' (modelled)':''}</div>${R.curtailed>50?`<div><b>${gw(R.curtailed)} GW</b>Wind turned down</div>`:''}<div class="hint">Drag to pan, right-drag or two fingers to rotate, scroll or pinch to zoom, click anything. ${state.scen==='live'?'Live national totals by fuel and per interconnector; station outputs are shared out by capacity and line flows are modelled. Contains BMRS data © Elexon Limited copyright and database right.':'Scenario model: approximate locations and capacities (c. 2025), illustrative flows.'}</div>`;
+ const cand={...bt,wind:bt.off+bt.on};delete cand.off;delete cand.on;delete cand.ic;const top=Object.keys(cand).sort((a,b)=>cand[b]-cand[a])[0],topName=top==='wind'?'wind':META[top].name.replace(' & pumped storage','').toLowerCase();
+ $('headline').innerHTML=`${state.scen==='live'?'Right now':esc(SCEN[state.scen].label)}: <b>${topName}</b> supplies ${(cand[top]/gen*100).toFixed(0)}% of power, and ${R.b6>=0?'Scotland sends':'England sends'} <b>${gw(Math.abs(R.b6))} GW</b> ${R.b6>=0?'south':'north'}.`;
+ liveStatus();renderCard();snap()}
+
+/* ---------- persistence across republish ---------- */
+const snap=()=>window.claude?.hot?.snapshot?.(()=>({...state}));
+
+/* ---------- boot ---------- */
+function start(data){
+ if(data&&data.scen&&SCEN[data.scen])Object.assign(state,data);
+ const terr=buildTerrain();
+ SITES=RAW.map(([t,name,lon,lat,mw,o])=>({t,name,lon,lat,mw,...o}));
+ const nearestNode=(x,z)=>nodeList.reduce((b,n)=>(n.x-x)**2+(n.z-z)**2<(b.x-x)**2+(b.z-z)**2?n:b);
+ for(const c of CITIES){const[x,z]=P(c[1],c[2]);c.node=nearestNode(x,z).id}
+ buildCities();
+ SITES.sort((a,b)=>(a.t==='on'||a.t==='sol')-(b.t==='on'||b.t==='sol'));
+ SITES.forEach(s=>{buildSite(s);if(!s.n)s.n=nearestNode(s.x,s.z).id});
+ buildTurbines();buildLines();buildCables();buildNature(terr);
+ for(const e of emitters){e.site.group.updateMatrixWorld(true);e.pos=e.site.group.localToWorld(e.local.clone());e.parts=[]}
+ // labels
+ for(const c of CITIES){const L=addLabel(`<b></b>${esc(c[0])}`,'city',new THREE.Vector3(c.x,c.top,c.z),()=>state.labels);c.badge=L.el.querySelector('b');L.el.onclick=()=>select({city:Object.assign(c,{foot:1.2,y:groundY(c.x,c.z)})})}
+ for(const s of SITES){const L=addLabel(esc(s.name),'site',new THREE.Vector3(s.x,s.top+.5,s.z),()=>{if(!state.f[s.t])return false;if(selected===s||hovered===s)return true;return state.labels&&camera.position.distanceTo(L.pos)<14+Math.sqrt(s.mw)*.9});L.el.style.setProperty('--c',TYPES[s.t].c);s.label=L}
+ for(const s of SITES.filter(s=>s.t==='ic'))addLabel(esc(s.country),'country',new THREE.Vector3(s.cx,.9,s.cz),()=>state.labels&&state.f.ic);
+ for(const n of nodeList)addLabel(esc(n.name),'site',new THREE.Vector3(n.x,n.y+1.3,n.z),()=>selected===n||hovered===n).el.style.setProperty('--c','#e9e2b8');
+ const lineLbl=addLabel('','site',new THREE.Vector3(),()=>!!(selected&&selected.kv!==undefined));lineLbl.el.style.setProperty('--c','#e8e2c8');
+ // steam sprites
+ const sc=document.createElement('canvas');sc.width=sc.height=64;{const g=sc.getContext('2d'),gr=g.createRadialGradient(32,32,2,32,32,30);gr.addColorStop(0,'rgba(255,255,255,.9)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,64,64)}
+ const steamTex=new THREE.CanvasTexture(sc);
+ for(const e of emitters)for(let i=0;i<5;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:steamTex,transparent:true,depthWrite:false,opacity:0}));sp.userData.ph=i/5;scene.add(sp);e.parts.push(sp)}
+ buildUI();syncUI();applyFilters();setMood(SCEN[state.scen].mood);update();
+ refreshLive();setInterval(refreshLive,5*60e3);setInterval(liveStatus,60e3);watchDb();
+ camera.position.set(-1,95,62);controls.target.set(-1,0,-6);controls.update();
+ flyTo(-1,18,95,.78);
+ const resize=()=>{const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};addEventListener('resize',resize);resize();
+ $('loading').style.opacity=0;setTimeout(()=>$('loading').remove(),700);
+ const clock=new THREE.Clock();const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let time=0,frame=0;
+ const fwd=new THREE.Vector3(),right=new THREE.Vector3();
+ renderer.setAnimationLoop(()=>{const dt=Math.min(.05,clock.getDelta());time+=dt;frame++;
+  if(tween){tween.t+=dt/1.4;const k=tween.t>=1?1:1-(1-tween.t)**3;controls.target.lerpVectors(tween.ft,tween.tt,k);camera.position.lerpVectors(tween.fp,tween.tp,k);if(tween.t>=1)tween=null}
+  const kx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),kz=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);
+  if(kx||kz){fwd.subVectors(controls.target,camera.position).setY(0).normalize();right.crossVectors(fwd,camera.up);const sp=camera.position.distanceTo(controls.target)*.9*dt;const mv=fwd.multiplyScalar(-kz*sp).add(right.multiplyScalar(kx*sp));controls.target.add(mv);camera.position.add(mv)}
+  const before=controls.target.clone();controls.target.x=clamp(controls.target.x,-40,40);controls.target.z=clamp(controls.target.z,-75,65);camera.position.add(controls.target.clone().sub(before));
+  controls.update();
+  const anim=state.flow&&!reduce;
+  if(anim){for(const l of lines){if(l.planned||!l.m.visible)continue;const f=l.flow/l.rating;l.tex.offset.x-=Math.sign(f)*(.25+2.2*Math.min(Math.abs(f),1.4))*dt*(Math.abs(l.flow)>5?1:0)}
+   for(const s of cables){s.cable.tex.offset.x+=Math.sign(s.out)*(.3+1.5*Math.abs(s.out)/s.mw)*dt;s.spin.rotation.z+=dt*1.5*s.out/s.mw}
+   spinTurbines(time,(state.wind/100)*4.5*(R.curtailed>50?.7:1))}else if(frame===1)spinTurbines(0,0);
+  for(const e of emitters){const a=state.f[e.site.t]?clamp(e.site.out/e.site.mw,0,1):0;for(const sp of e.parts){let t=(sp.userData.ph+time*.28)%1;if(!anim)t=sp.userData.ph;sp.position.set(e.pos.x+t*.9*e.sz,e.pos.y+t*2.4*e.sz,e.pos.z-t*.4);const s=(.35+t*1.3)*e.sz;sp.scale.set(s,s,s);sp.material.opacity=a*(1-t)*.6;sp.visible=a>0.02}}
+  if(selRing.visible){const s=1+Math.sin(time*3)*.06;selRing.material.opacity=.65+Math.sin(time*3)*.25}
+  if(selected&&selected.kv!==undefined){const L=selected;lineLbl.el.textContent=`${fmt(Math.abs(L.flow))} MW`;lineLbl.pos.set((L.a.x+L.b.x)/2,2.2,(L.a.z+L.b.z)/2)}
+  renderer.render(scene,camera);updateLabels()});
+}
+const hot=window.claude?.hot;
+try{hot?.ready?hot.ready(start):start(hot?.data??{})}catch(err){$('loading').textContent='The map could not start: '+err.message;console.error(err)}
+}
+</script>
+</body>
+</html>
