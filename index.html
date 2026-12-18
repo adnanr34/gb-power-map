@@ -55,10 +55,10 @@ details:not([open]) summary::after{transform:rotate(-90deg)}
 .tg i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
 .tg small{margin-left:auto;color:var(--mute)}
 .sw{width:34px;height:10px;flex:none;position:relative}
-.sw.oh{background:linear-gradient(#cfc6ac,#cfc6ac) 0 3px/100% 3px no-repeat}
+.sw.oh{background:linear-gradient(#b9bcb7,#b9bcb7) 0 3px/100% 2px no-repeat}
 .sw.oh::before,.sw.oh::after{content:"";position:absolute;bottom:0;width:3px;height:10px;border-radius:2px;background:#8a929a;left:3px}.sw.oh::after{left:auto;right:3px}
-.sw.ug{background:repeating-linear-gradient(90deg,#e5894a 0 7px,transparent 7px 10px) 0 4px/100% 4px no-repeat}
-.sw.ss{background:repeating-linear-gradient(90deg,#1fb8d0 0 7px,transparent 7px 10px) 0 3px/100% 4px no-repeat,#cdeff5;border-radius:3px}
+.sw.ug{background:repeating-linear-gradient(90deg,#8a6a48 0 7px,transparent 7px 10px) 0 4px/100% 3px no-repeat,linear-gradient(#cdbb98,#cdbb98) 0 3px/100% 5px no-repeat}
+.sw.ss{background:linear-gradient(#163a4e,#163a4e) 0 4px/100% 3px no-repeat,#7fcfe0;border-radius:3px}
 .note{font-size:13px;color:var(--mute);margin:6px 0}
 #help p{margin:0 0 8px;font-size:14px}
 kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 6px}
@@ -557,17 +557,34 @@ function buildCities(){const B=[];
 
 /* ---------- nature: forests are painted into the relief texture */
 function buildNature(){}
+// pylons: galvanised lattice towers (four tapered legs, cross bracing, three pairs of arms)
+function seg(a,b,t){const[ax,ay,az]=a,[bx,by,bz]=b,dx=bx-ax,dy=by-ay,dz=bz-az,L=Math.hypot(dx,dy,dz),g=new THREE.BoxGeometry(t,L,t);
+ const q=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(dx/L,dy/L,dz/L));g.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(q));g.translate((ax+bx)/2,(ay+by)/2,(az+bz)/2);return g}
+function pylonGeo(){const P=[],w=y=>.085-.065*y,lv=[0,.22,.42,.6,.76,.92,1];
+ for(const sx of[-1,1])for(const sz of[-1,1])for(let i=0;i<lv.length-1;i++)P.push(seg([sx*w(lv[i]),lv[i],sz*w(lv[i])],[sx*w(lv[i+1]),lv[i+1],sz*w(lv[i+1])],.014));
+ for(let i=0;i<lv.length-1;i++){const a=lv[i],b=lv[i+1];for(const s of[-1,1]){P.push(seg([-w(a),a,s*w(a)],[w(b),b,s*w(b)],.008),seg([s*w(a),a,-w(a)],[s*w(b),b,w(b)],.008))}}
+ for(const[y,hw]of[[.97,.24],[.82,.2],[.67,.22]]){P.push(seg([-hw,y,0],[hw,y,0],.016),seg([-hw,y,0],[-w(y),y-.07,0],.009),seg([hw,y,0],[w(y),y-.07,0],.009));
+  for(const s of[-1,1])P.push(new THREE.CylinderGeometry(.008,.008,.05,5).translate(s*hw*.92,y-.03,0))}
+ P.push(seg([0,1,0],[0,1.06,0],.012));return merge(P)}
+// substations: gravel compound with transformers, gantries and a control building
+function subGeos(){const pad=new THREE.BoxGeometry(.62,.36,.48).translate(0,-.15,0);
+ const dark=merge([new THREE.BoxGeometry(.1,.08,.08).translate(-.15,.07,.1),new THREE.BoxGeometry(.1,.08,.08).translate(0,.07,.1),new THREE.BoxGeometry(.1,.08,.08).translate(.15,.07,.1),
+  ...[-.15,0,.15].map(x=>new THREE.CylinderGeometry(.012,.012,.05,6).translate(x,.135,.1))]);
+ const steel=merge([...[-.24,-.08,.08,.24].flatMap(x=>[new THREE.BoxGeometry(.012,.16,.012).translate(x,.11,-.06),new THREE.BoxGeometry(.012,.16,.012).translate(x,.11,-.16)]),
+  new THREE.BoxGeometry(.5,.012,.012).translate(0,.19,-.06),new THREE.BoxGeometry(.5,.012,.012).translate(0,.19,-.16)]);
+ const hut=new THREE.BoxGeometry(.14,.07,.1).translate(.2,.065,-.18+.37);
+ return{pad,dark,steel,hut}}
 /* ---------- cables and lines ---------- */
 const nodeList=Object.keys(NODES).map((id,i)=>{const[lon,lat,name]=NODES[id];const[x,z]=P(lon,lat);return{id,i,lon,lat,name,x,z,gen:0,dem:0}});
 const NI={};nodeList.forEach(n=>NI[n.id]=n);
 const SCOT=new Set(nodeList.filter(n=>n.lat>55.05&&n.id!=='BLYT').map(n=>n.id));
 // one shader for every line: never thinner than a set number of screen pixels, with a moving pulse for flow
-const lineMat=new THREE.ShaderMaterial({uniforms:{uR:{value:.1},uPix:U_PIX,uMin:{value:1},uCol:{value:new THREE.Color()},uRep:{value:1},uOff:{value:0},uDash:{value:0},uFlow:{value:1},uDim:{value:.78}},
+const lineMat=new THREE.ShaderMaterial({uniforms:{uR:{value:.1},uPix:U_PIX,uMin:{value:1},uCol:{value:new THREE.Color()},uRep:{value:1},uOff:{value:0},uDash:{value:0},uFlow:{value:1},uDim:{value:.85},uGlow:{value:new THREE.Color()}},
  vertexShader:`attribute vec3 ctr;uniform float uR,uPix,uMin;varying vec2 vUv;varying vec3 vN;
   void main(){float d=distance(cameraPosition,ctr);float r=max(uR,d*uPix*uMin*.5);vUv=uv;vN=normal;gl_Position=projectionMatrix*viewMatrix*vec4(ctr+normal*r,1.);}`,
- fragmentShader:`uniform vec3 uCol;uniform float uRep,uOff,uDash,uFlow,uDim;varying vec2 vUv;varying vec3 vN;
-  void main(){float x=vUv.x*uRep;if(uDash>0.&&fract(x*1.5)>.62)discard;float s=fract(x*.5-uOff);float p=step(.78,s)*uFlow;float l=.62+.38*max(dot(normalize(vN),normalize(vec3(-.4,.85,.5))),0.);gl_FragColor=vec4((uCol*(uDim+(1.-uDim)*p)+p*.18)*l+pow(max(vN.y,0.),8.)*.25,1.);}`});
-const STYLE={oh:{c:0xfff6dc,dash:0},ug:{c:0xf0843f,dash:1},ss:{c:0x18bcd6,dash:1}};
+ fragmentShader:`uniform vec3 uCol,uGlow;uniform float uRep,uOff,uDash,uFlow,uDim;varying vec2 vUv;varying vec3 vN;
+  void main(){float x=vUv.x*uRep;if(uDash>0.&&fract(x*1.5)>.62)discard;float s=fract(x*.5-uOff);float p=step(.78,s)*uFlow;float l=.62+.38*max(dot(normalize(vN),normalize(vec3(-.4,.85,.5))),0.);gl_FragColor=vec4(uCol*l*(uDim+(1.-uDim)*p)+p*uGlow*.55+pow(max(vN.y,0.),8.)*.18*uCol,1.);}`});
+const STYLE={oh:{c:0xd3d6d1,g:0xffffff,dash:0},ug:{c:0x8a6a48,g:0xffc27a,dash:1},ss:{c:0x163a4e,g:0x5fe3ff,dash:0}};
 const lines=[],cables=[],pylons=[],lineHits=[];
 const resample=(poly,step)=>{const o=[];for(let i=0;i<poly.length-1;i++){const[x1,z1]=poly[i],[x2,z2]=poly[i+1],n=Math.max(1,Math.ceil(Math.hypot(x2-x1,z2-z1)/step));for(let k=0;k<n;k++)o.push([x1+(x2-x1)*k/n,z1+(z2-z1)*k/n])}o.push(poly[poly.length-1]);return o};
 function tubePart(pts,style,r,minPx,owner){
@@ -575,7 +592,7 @@ function tubePart(pts,style,r,minPx,owner){
  const g=new THREE.TubeGeometry(curve,Math.max(6,Math.ceil(len*3)),1,8,false);
  const pos=g.attributes.position.array,nor=g.attributes.normal.array,ctr=new Float32Array(pos.length);for(let i=0;i<pos.length;i++)ctr[i]=pos[i]-nor[i];
  g.setAttribute('ctr',new THREE.BufferAttribute(ctr,3));
- const m=lineMat.clone();m.uniforms.uPix=U_PIX;Object.assign(m.uniforms.uR,{value:r});m.uniforms.uMin.value=minPx;m.uniforms.uCol.value=new THREE.Color(STYLE[style].c);m.uniforms.uDash.value=STYLE[style].dash;m.uniforms.uRep.value=len/1.6;
+ const m=lineMat.clone();m.uniforms.uPix=U_PIX;Object.assign(m.uniforms.uR,{value:r});m.uniforms.uMin.value=minPx;m.uniforms.uCol.value=new THREE.Color(STYLE[style].c);m.uniforms.uDash.value=STYLE[style].dash;m.uniforms.uGlow.value=new THREE.Color(STYLE[style].g);m.uniforms.uRep.value=len/1.6;
  const me=new THREE.Mesh(g,m);me.frustumCulled=false;scene.add(me);
  const h=new THREE.Mesh(new THREE.TubeGeometry(curve,Math.max(4,Math.ceil(len)),.45,4,false),hitMat);scene.add(h);h.userData=owner;lineHits.push(h);
  return{m:me,h,style,len}}
@@ -584,11 +601,11 @@ function route(poly,mode,r,minPx,owner){
  if(mode==='oh'){const pts=resample(poly,2.4),H=r>.09?1.0:.75;let ys=pts.map(([x,z])=>groundY(x,z)+H);
   for(let it=0;it<2;it++)ys=ys.map((y,i)=>i===0||i===ys.length-1?y:(ys[i-1]+y*2+ys[i+1])/4);
   ys=ys.map((y,i)=>Math.max(y,groundY(...pts[i])+H*.7));
-  const P3=[];pts.forEach(([x,z],i)=>{P3.push([x,ys[i],z]);if(isLand(x,z))pylons.push([x,groundY(x,z),z,ys[i]-groundY(x,z),r>.09]);
-   if(i<pts.length-1){const[x2,z2]=pts[i+1];P3.push([(x+x2)/2,(ys[i]+ys[i+1])/2-.16,(z+z2)/2])}});
+  const P3=[];pts.forEach(([x,z],i)=>{P3.push([x,ys[i],z]);if(isLand(x,z)){const[px,pz]=pts[Math.min(i+1,pts.length-1)],[qx,qz]=pts[Math.max(i-1,0)];pylons.push([x,groundY(x,z),z,ys[i]-groundY(x,z),r>.04,Math.atan2(px-qx,pz-qz)])}
+   if(i<pts.length-1){const[x2,z2]=pts[i+1];P3.push([(x+x2)/2,(ys[i]+ys[i+1])/2-.22,(z+z2)/2])}});
   return[tubePart(P3,'oh',r,minPx,owner)]}
  const pts=resample(poly,.6),parts=[];let run=[],cur=null;
- const y=(x,z,land)=>land?groundY(x,z)+.06:-.14;
+ const y=(x,z,land)=>land?groundY(x,z)+.035:Math.min(groundY(x,z)+.03,-.06);
  pts.forEach(([x,z],i)=>{const land=mode==='ug'||isLand(x,z),st=land?'ug':'ss';
   if(cur&&st!==cur){run.push([x,y(x,z,cur==='ug'),z]);if(run.length>1)parts.push(tubePart(run,cur,r,minPx,owner));run=[]}
   cur=st;run.push([x,y(x,z,land),z])});
@@ -596,20 +613,22 @@ function route(poly,mode,r,minPx,owner){
 function buildLines(){
  for(const[a,b,kv]of LINES){const A=NI[a],B=NI[b],len=Math.hypot(A.x-B.x,A.z-B.z),ug=UG.has(a+'-'+b)||UG.has(b+'-'+a);
   const L={a:A,b:B,kv,rating:kv===400?3500:1200,b_:(kv/275)**2*10/len,len,flow:0,mode:ug?'ug':'oh'};
-  L.parts=route([[A.x,A.z],[B.x,B.z]],L.mode,kv===400?.11:.065,kv===400?2.2:1.2,{line:L});lines.push(L)}
+  L.parts=route([[A.x,A.z],[B.x,B.z]],L.mode,kv===400?.045:.03,kv===400?1.7:1.1,{line:L});lines.push(L)}
  for(const d of HVDC){const A=NI[d.a],B=NI[d.b];const poly=[[A.x,A.z],...d.via.map(v=>P(...v)),[B.x,B.z]];let len=0;for(let i=1;i<poly.length;i++)len+=Math.hypot(poly[i][0]-poly[i-1][0],poly[i][1]-poly[i-1][1]);
   const L={a:A,b:B,kv:'HVDC',rating:d.cap,b_:6*10/len,len,name:d.name,planned:d.planned,flow:0,mode:'dc'};
-  L.parts=route(poly,'dc',.1,1.8,{line:L});if(d.planned)L.parts.forEach(p=>{p.m.material.uniforms.uCol.value.setHex(0x7d8a90);p.m.material.uniforms.uFlow.value=0});lines.push(L)}
+  L.parts=route(poly,'dc',.06,1.5,{line:L});if(d.planned)L.parts.forEach(p=>{p.m.material.uniforms.uCol.value.setHex(0x7d8a90);p.m.material.uniforms.uFlow.value=0});lines.push(L)}
  // offshore wind export cables and interconnector cables
- for(const s of SITES.filter(s=>s.t==='off')){const n=NI[s.n];s.parts=route([[s.x,s.z],[n.x,n.z]],'dc',.06,1,{site:s});cables.push({site:s,dir:1})}
- for(const s of SITES.filter(s=>s.t==='ic')){const n=NI[s.n];s.parts=[...route([[s.cx,s.cz],[s.x,s.z]],'dc',.08,1.5,{site:s}),...route([[s.x,s.z],[n.x,n.z]],'ug',.06,1,{site:s})];cables.push({site:s,dir:1})}
+ for(const s of SITES.filter(s=>s.t==='off')){const n=NI[s.n];s.parts=route([[s.x,s.z],[n.x,n.z]],'dc',.04,.9,{site:s});cables.push({site:s,dir:1})}
+ for(const s of SITES.filter(s=>s.t==='ic')){const n=NI[s.n];s.parts=[...route([[s.cx,s.cz],[s.x,s.z]],'dc',.05,1.2,{site:s}),...route([[s.x,s.z],[n.x,n.z]],'ug',.04,.9,{site:s})];cables.push({site:s,dir:1})}
  // pylons: lattice towers, hidden when zoomed out
- const pg=merge([new THREE.CylinderGeometry(.02,.08,1,4).translate(0,.5,0),new THREE.BoxGeometry(.5,.04,.04).translate(0,.95,0),new THREE.BoxGeometry(.34,.035,.035).translate(0,.78,0)]);
- const pm=toy(0x9aa3ab,{roughness:.5}),m=new THREE.Matrix4();
- pylons.mesh=new THREE.InstancedMesh(pg,pm,pylons.length);pylons.mesh.castShadow=true;pylons.forEach(([x,y,z,h,big],i)=>{const s=big?h:h;m.makeScale(s*.9,h,s*.9).setPosition(x,y,z);pylons.mesh.setMatrixAt(i,m)});scene.add(pylons.mesh);
+ const pg=pylonGeo(),pm=toy(0x8e959a,{roughness:.55,metalness:.3,envMapIntensity:.3}),m=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler();
+ pylons.mesh=new THREE.InstancedMesh(pg,pm,pylons.length);pylons.mesh.castShadow=true;pylons.forEach(([x,y,z,h,big,yaw],i)=>{const s=big?1.25:1;m.compose(new THREE.Vector3(x,y,z),q.setFromEuler(e.set(0,yaw||0,0)),new THREE.Vector3(s,h,s));pylons.mesh.setMatrixAt(i,m)});scene.add(pylons.mesh);
  // substations: small fenced pads
- const sg=hexCap(.3,.05,.04,24).translate(0,.13,0),sm=toy(0xd9dde0),tg=rbox(.22,.22,.22,.05).translate(0,.13,0);
- for(const n of nodeList){const y=groundY(n.x,n.z);scene.add(mesh(sg,sm,n.x,y,n.z,false),mesh(tg,M.grey,n.x,y,n.z));
+ const SG=subGeos(),grav=toy(0xb7b1a3,{roughness:1,envMapIntensity:.04}),sm=[toy(0xa59f92,{roughness:.95}),grav,toy(0xa59f92)],dk=toy(0x4a5157,{roughness:.7}),st=toy(0x9aa1a6,{roughness:.45,metalness:.35}),hut=toy(0xd9d4c8,{roughness:.85});
+ const subs=[[SG.pad,sm],[SG.dark,dk],[SG.steel,st],[SG.hut,hut]].map(([g,mt])=>{const im=new THREE.InstancedMesh(g,mt,nodeList.length);im.castShadow=im.receiveShadow=true;scene.add(im);return im});
+ const sm4=new THREE.Matrix4(),sq=new THREE.Quaternion(),se=new THREE.Euler(),sv=new THREE.Vector3(1,1,1);
+ for(const n of nodeList){let y=groundY(n.x,n.z);for(const[a,b]of[[.3,0],[-.3,0],[0,.25],[0,-.25]])y=Math.max(y,groundY(n.x+a,n.z+b));y=Math.max(y,.1);
+  sm4.compose(new THREE.Vector3(n.x,y,n.z),sq.setFromEuler(se.set(0,hash(n.x,n.z)*Math.PI,0)),sv);subs.forEach(im=>im.setMatrixAt(n.i,sm4));
   const h=new THREE.Mesh(new THREE.CylinderGeometry(.6,.6,1.6,6).translate(0,.5,0),hitMat);h.position.set(n.x,y,n.z);h.userData.node=n;scene.add(h);hits.push(h);n.y=y}
 }
 
