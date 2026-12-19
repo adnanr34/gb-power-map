@@ -16,7 +16,9 @@ Planned updates, in suggested order. Nothing here is built yet. Tick items off a
 
 2. **Cel-shaded art style**: clean, crisp cel-shaded animation look, offered as a switchable style first (started 2026-12-19)
    - [x] *Illustrated* style in Layers → Display: banded light and hard-edged shadows on every model, ink outlines from depth edges, flatter terrain detail, deeper blue sea, cool blue shade, flat cartoon steam. Kept in share links (`style=cel`). Miniature stays the default
-   - [ ] Possible next steps: stylised water (foam edges), a hand-painted sky, line thickness that grows close up
+   - [x] Fixed: dark horizontal stripes across the map in Illustrated (hard-edged cloud shadows; clouds no longer cast shadows in that style)
+   - [x] *Toy town* style: bright isometric-game look with vivid green land, clean blue sea, soft light shadows, glossy colour and no blur (`style=toy`)
+   - [ ] Possible next steps: seasonal looks for Toy town (autumn trees, snow-covered winter, spring flowers), stylised water (foam edges), a hand-painted sky, outline thickness that grows close up
 
 3. **Loading and welcome screens**
    - Loading screen, menu, and a short explanation of what the app shows

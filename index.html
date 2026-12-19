@@ -335,7 +335,7 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
   <label class="tg"><span class="nm">Colour-blind-friendly colours<small style="display:block">Carbon map and line loads</small></span><input type="checkbox" class="switch" id="cbT"></label>
   <label class="tg">Labels <select id="lblMode" aria-label="Labels" style="margin-left:auto"><option value="key">Key places</option><option value="all">More places</option><option value="off">None</option></select></label>
   <label class="tg"><span class="nm">Animate power flow</span><input type="checkbox" class="switch" id="flowT" checked></label>
-  <label class="tg"><span class="nm">Art style<small style="display:block">Illustrated: flat colour and ink outlines</small></span><select id="styleMode" aria-label="Art style" style="margin-left:auto"><option value="mini">Miniature</option><option value="cel">Illustrated</option></select></label>
+  <label class="tg"><span class="nm">Art style<small style="display:block">Illustrated: ink outlines · Toy town: bright and glossy</small></span><select id="styleMode" aria-label="Art style" style="margin-left:auto"><option value="mini">Miniature</option><option value="cel">Illustrated</option><option value="toy">Toy town</option></select></label>
   <label class="tg"><span class="nm">Miniature focus (soft edges)</span><input type="checkbox" class="switch" id="tilt" checked></label>
   <label class="tg"><span class="nm">Quality<small id="qNow"></small></span><select id="qMode" aria-label="Graphics quality" style="margin-left:auto"><option value="auto">Auto</option><option value="high">High</option><option value="low">Low (faster)</option></select></label></div>
 </section>
@@ -588,11 +588,13 @@ function hexCap(r,h,bev=.07,n=6){const s=new THREE.Shape();for(let k=0;k<n;k++){
  const g=new THREE.ExtrudeGeometry(s,{depth:h,bevelEnabled:true,bevelThickness:bev,bevelSize:bev,bevelSegments:3,curveSegments:1});g.rotateX(-Math.PI/2);g.translate(0,-(h+bev),0);g.computeVertexNormals();return g}
 function rbox(w,h,d,r=.06){const s=new THREE.Shape(),x=-w/2+r,y=-d/2+r,W=w-2*r,D=d-2*r;s.moveTo(x,y);s.lineTo(x+W,y);s.lineTo(x+W,y+D);s.lineTo(x,y+D);s.lineTo(x,y);
  const g=new THREE.ExtrudeGeometry(s,{depth:Math.max(.001,h-2*r),bevelEnabled:true,bevelThickness:r,bevelSize:r,bevelSegments:3,curveSegments:2});g.rotateX(-Math.PI/2);g.translate(0,r,0);g.computeVertexNormals();return g}
-/* ---------- illustrated (cel-shaded) style: banded light, crisp shadows, ink outlines, clean bright colour ---------- */
+/* ---------- art styles: illustrated (CEL: banded light, crisp shadows, ink outlines) and toy town (TOY: bright, glossy, soft light shadows) ---------- */
 // lighting: every built-in material gets a CEL branch, switched on by a define (so each style compiles its own programs)
 {const C=THREE.ShaderChunk;const sw=(k,a,b)=>{if(!C[k].includes(a))throw new Error('cel chunk '+k);C[k]=C[k].replace(a,b)};
  sw('lights_physical_pars_fragment','void RE_Direct_Physical(',`#ifdef CEL
  #define CEL_SH(x) smoothstep(.32,.58,x)
+#elif defined( TOY )
+ #define CEL_SH(x) (.42+.58*(x))
 #else
  #define CEL_SH(x) (x)
 #endif
@@ -602,10 +604,12 @@ void RE_Direct_Physical(`);
   `float dotNL = saturate( dot( geometry.normal, directLight.direction ) );
 	#ifdef CEL
 	dotNL = .22 + smoothstep( .0, .07, dotNL ) * .43 + smoothstep( .4, .47, dotNL ) * .35;
+	#elif defined( TOY )
+	dotNL = .2 + .8 * mix( dotNL, smoothstep( .0, .55, dotNL ), .45 );
 	#endif
 	vec3 irradiance = dotNL * directLight.color;`);
  // flatter texture detail: read maps a little blurred
- sw('map_fragment','vec4 texelColor = texture2D( map, vUv );','#ifdef CEL\n\tvec4 texelColor = texture2D( map, vUv, 1.5 );\n\t#else\n\tvec4 texelColor = texture2D( map, vUv );\n\t#endif');
+ sw('map_fragment','vec4 texelColor = texture2D( map, vUv );','#ifdef CEL\n\tvec4 texelColor = texture2D( map, vUv, 1.5 );\n\t#elif defined( TOY )\n\tvec4 texelColor = texture2D( map, vUv, .8 );\n\t#else\n\tvec4 texelColor = texture2D( map, vUv );\n\t#endif');
  // highlights become small hard glints instead of soft plastic sheen
  sw('lights_physical_pars_fragment','reflectedLight.directSpecular += ( 1.0 - clearcoatDHR ) * irradiance * BRDF_Specular_GGX( directLight, geometry.viewDir, geometry.normal, material.specularColor, material.specularRoughness);',
   `#ifdef CEL
@@ -615,7 +619,7 @@ void RE_Direct_Physical(`);
 		reflectedLight.directSpecular += ( 1.0 - clearcoatDHR ) * irradiance * BRDF_Specular_GGX( directLight, geometry.viewDir, geometry.normal, material.specularColor, material.specularRoughness);
 		#endif`);
  // sky and ground light in two flat steps
- sw('lights_pars_begin','float hemiDiffuseWeight = 0.5 * dotNL + 0.5;','float hemiDiffuseWeight = 0.5 * dotNL + 0.5;\n\t\t#ifdef CEL\n\t\themiDiffuseWeight = .35 + .5 * smoothstep( -.25, .05, dotNL );\n\t\t#endif');
+ sw('lights_pars_begin','float hemiDiffuseWeight = 0.5 * dotNL + 0.5;','float hemiDiffuseWeight = 0.5 * dotNL + 0.5;\n\t\t#ifdef CEL\n\t\themiDiffuseWeight = .35 + .5 * smoothstep( -.25, .05, dotNL );\n\t\t#elif defined( TOY )\n\t\themiDiffuseWeight = .3 + .7 * hemiDiffuseWeight;\n\t\t#endif');
  // shadows with a hard edge
  sw('lights_fragment_begin','? getShadow( directionalShadowMap[ i ], directionalLightShadow.shadowMapSize, directionalLightShadow.shadowBias, directionalLightShadow.shadowRadius, vDirectionalShadowCoord[ i ] ) : 1.0;',
   '? CEL_SH( getShadow( directionalShadowMap[ i ], directionalLightShadow.shadowMapSize, directionalLightShadow.shadowBias, directionalLightShadow.shadowRadius, vDirectionalShadowCoord[ i ] ) ) : 1.0;');
@@ -629,12 +633,14 @@ void RE_Direct_Physical(`);
 // outline and colour pass: ink where depth jumps (silhouettes, ridges, building edges), a lighter line on strong colour edges, then a clean grade
 const celDepthOK=!NOGL&&(renderer.capabilities.isWebGL2||!!renderer.extensions.get('WEBGL_depth_texture'));
 const rtC=new THREE.WebGLRenderTarget(2,2);if(celDepthOK){rtC.depthTexture=new THREE.DepthTexture(2,2);rtC.depthTexture.type=THREE.UnsignedIntType}
-const celMat=new THREE.ShaderMaterial({uniforms:{tC:{value:null},tD:{value:null},res:{value:new THREE.Vector2(2,2)},near:{value:.5},far:{value:700},px:{value:1},ink:{value:new THREE.Color(0x18202e)},night:{value:0},hasD:{value:celDepthOK?1:0}},
+const celMat=new THREE.ShaderMaterial({uniforms:{tC:{value:null},tD:{value:null},res:{value:new THREE.Vector2(2,2)},near:{value:.5},far:{value:700},px:{value:1},ink:{value:new THREE.Color(0x18202e)},night:{value:0},hasD:{value:celDepthOK?1:0},mode:{value:1}},
  vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',
- fragmentShader:`uniform sampler2D tC,tD;uniform vec2 res;uniform float near,far,px,night,hasD;uniform vec3 ink;varying vec2 vUv;
+ fragmentShader:`uniform sampler2D tC,tD;uniform vec2 res;uniform float near,far,px,night,hasD,mode;uniform vec3 ink;varying vec2 vUv;
  float lz(vec2 uv){float d=texture2D(tD,uv).x;return near*far/(far-d*(far-near));}
  float lum(vec3 c){return dot(c,vec3(.299,.587,.114));}
  void main(){vec2 o=px/res;vec3 c=texture2D(tC,vUv).rgb;float e=0.;
+  if(mode>1.5){float l=lum(c);vec3 g=mix(vec3(l),c,1.14);g=(g-.5)*1.05+.5;g=pow(max(g,0.),vec3(.9));g+=vec3(.025,.018,0.)*smoothstep(.5,1.,l)*(1.-night);
+   vec2 vq=vUv-.5;g*=1.-.14*dot(vq,vq)*2.;gl_FragColor=vec4(g,1.);return;}
   if(hasD>.5){float z=lz(vUv),zl=lz(vUv-vec2(o.x,0.)),zr=lz(vUv+vec2(o.x,0.)),zu=lz(vUv+vec2(0.,o.y)),zd=lz(vUv-vec2(0.,o.y));
    // second-difference test: picks out creases and silhouettes, ignores smooth slopes; relative to distance so far edges stay thin
    float dz=max(abs(zl+zr-2.*z),abs(zu+zd-2.*z))/z,jz=max(max(abs(zl-z),abs(zr-z)),max(abs(zu-z),abs(zd-z)))/z;
@@ -646,15 +652,19 @@ const celMat=new THREE.ShaderMaterial({uniforms:{tC:{value:null},tD:{value:null}
   g=mix(g,g*vec3(.74,.84,1.08)+vec3(.0,.015,.05),smoothstep(.42,.12,l)*(1.-night));g=(g-.5)*1.05+.52;
   gl_FragColor=vec4(mix(g,ink*(1.+night*.6),e*.82),1.);}`,depthTest:false,depthWrite:false});
 const celScene=new THREE.Scene();celScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),celMat));
-const CEL={on:false,t:0};
+const CEL={on:false,t:0,def:null,seaC:0};
+const STYLES={mini:{},cel:{def:'CEL',mode:1,sea:0x1d5fae,seaA:.6,r:1},toy:{def:'TOY',mode:2,sea:0x2a6cc6,seaA:.86,r:3}};
 function celSize(){const v=renderer.getDrawingBufferSize(new THREE.Vector2());rtC.setSize(v.x,v.y);celMat.uniforms.res.value.copy(v);celMat.uniforms.px.value=Math.max(1,Math.round(v.y/900))}
 function celRender(){celMat.uniforms.tC.value=rtC.texture;celMat.uniforms.tD.value=rtC.depthTexture;celMat.uniforms.near.value=camera.near;celMat.uniforms.far.value=camera.far;celMat.uniforms.night.value=typeof U_NIGHT!=='undefined'?U_NIGHT.value:0;
  renderer.setRenderTarget(rtC);renderer.render(scene,camera);renderer.setRenderTarget(null);renderer.render(celScene,postCam)}
-// switch styles: flag every material in the scene, which recompiles them once
-function celFlag(on){const seen=new Set();scene.traverse(o=>{const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];for(const m of ms){if(seen.has(m)||m.isShaderMaterial)continue;seen.add(m);const has=!!(m.defines&&'CEL' in m.defines);if(has===on)continue;m.defines=m.defines||{};if(on)m.defines.CEL='';else delete m.defines.CEL;m.needsUpdate=true}})}
-function setStyle(s,quiet){s=s==='cel'&&!NOGL?'cel':'mini';state.style=s;const on=s==='cel';CEL.on=on;celFlag(on);
- sun.shadow.radius=on?1:3;if(typeof STEAM!=='undefined'&&STEAM){STEAM.material.uniforms.uCel.value=on?1:0;STEAM.material.depthWrite=on}if(M.sea){if(!CEL.sea)CEL.sea=M.sea.opacity;M.sea.opacity=on?.6:CEL.sea}if(typeof applyTod==='function'&&todCur.set)applyTod(todCur.el,todCur.az);renderer.shadowMap.needsUpdate=true;if(on)celSize();
- const sel=$('styleMode');if(sel){sel.value=s;sel.disabled=NOGL}const tt=$('tilt');if(tt){tt.disabled=on;tt.closest('label').classList.toggle('off',on)}
+// switch styles: flag every material in the scene with the style's define, which recompiles each once
+function celFlag(){const want=CEL.def,seen=new Set();scene.traverse(o=>{const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];for(const m of ms){if(seen.has(m)||m.isShaderMaterial)continue;seen.add(m);const d=m.defines||(m.defines={});let ch=false;
+  for(const k of ['CEL','TOY']){const has=k in d;if(has!==(k===want)){ch=true;if(has)delete d[k];else d[k]=''}}if(ch)m.needsUpdate=true}});
+ // cloud shadows read as hard black stripes once shadows have crisp edges, so the illustrated style leaves them out
+ if(typeof WX!=='undefined'&&WX.mesh)WX.mesh.castShadow=want!=='CEL'}
+function setStyle(s,quiet){if(!STYLES[s]||NOGL)s='mini';state.style=s;const S=STYLES[s],cel=s==='cel';CEL.on=s!=='mini';CEL.def=S.def||null;CEL.seaC=S.sea||0;celMat.uniforms.mode.value=S.mode||1;celFlag();
+ sun.shadow.radius=S.r||3;if(typeof STEAM!=='undefined'&&STEAM){STEAM.material.uniforms.uCel.value=cel?1:0;STEAM.material.depthWrite=cel}if(M.sea){if(CEL.sea===undefined)CEL.sea=M.sea.opacity;M.sea.opacity=S.seaA||CEL.sea}if(typeof applyTod==='function'&&todCur.set)applyTod(todCur.el,todCur.az);renderer.shadowMap.needsUpdate=true;if(CEL.on)celSize();
+ const sel=$('styleMode');if(sel){sel.value=s;sel.disabled=NOGL}const tt=$('tilt');if(tt){tt.disabled=CEL.on;tt.closest('label').classList.toggle('off',CEL.on)}
  if(!quiet){if(typeof linkSync==='function')linkSync();snap()}}
 addEventListener('resize',()=>{if(CEL.on)celSize()});
 /* ---------- relief terrain: a smooth, exaggerated miniature relief model from real elevation ---------- */
@@ -719,17 +729,19 @@ function buildTerrain(){
 uniform sampler2D nMap;uniform float uSnow,uWet;varying vec3 vWP;
 float th(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float tn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(th(i),th(i+vec2(1,0)),f.x),mix(th(i+vec2(0,1)),th(i+vec2(1,1)),f.x),f.y);}`)
-   .replace('#include <map_fragment>','#include <map_fragment>\n #ifdef CEL\n {float cl=dot(diffuseColor.rgb,vec3(.3,.59,.11));diffuseColor.rgb=mix(diffuseColor.rgb,cl*vec3(.86,1.06,.8),.4*step(.05,vWP.y));}\n #endif\n #ifndef CEL\n float dn=tn(vWP.xz*9.)*.6+tn(vWP.xz*31.)*.4;diffuseColor.rgb*=.92+.16*dn;\n #endif\n')
+   .replace('#include <map_fragment>','#include <map_fragment>\n #ifdef CEL\n {float cl=dot(diffuseColor.rgb,vec3(.3,.59,.11));diffuseColor.rgb=mix(diffuseColor.rgb,cl*vec3(.86,1.06,.8),.4*step(.05,vWP.y));}\n #endif\n #ifdef TOY\n {float cl=dot(diffuseColor.rgb,vec3(.3,.59,.11));vec3 tg=mix(vec3(.26,.56,.12),vec3(.34,.55,.15),smoothstep(.12,.6,vWP.y));tg=mix(tg,vec3(.52,.56,.40),smoothstep(.8,1.2,vWP.y));diffuseColor.rgb=mix(diffuseColor.rgb,tg*mix(1.,cl*3.,.18),.8*step(.05,vWP.y));}\n #endif\n #if !defined(CEL)&&!defined(TOY)\n float dn=tn(vWP.xz*9.)*.6+tn(vWP.xz*31.)*.4;diffuseColor.rgb*=.92+.16*dn;\n #endif\n')
    .replace('#include <normal_fragment_begin>',`#include <normal_fragment_begin>
 
  #ifdef CEL
  vec3 tnr=texture2D(nMap,vUv,3.5).xyz;
+ #elif defined(TOY)
+ vec3 tnr=texture2D(nMap,vUv,1.5).xyz;
  #else
  vec3 tnr=texture2D(nMap,vUv).xyz;
  #endif
 vec3 nw=normalize(vec3(tnr.r*2.-1.,tnr.b,tnr.g*2.-1.));
 
- #ifndef CEL
+ #if !defined(CEL)&&!defined(TOY)
  float e=.06;vec2 q=vWP.xz*26.;nw=normalize(nw+vec3(tn(q+vec2(e,0.))-tn(q-vec2(e,0.)),0.,tn(q+vec2(0.,e))-tn(q-vec2(0.,e)))*.9*step(.05,vWP.y));
  #endif
  normal=normalize((viewMatrix*vec4(nw,0.)).xyz);
@@ -1395,14 +1407,14 @@ function linkState(){const q=[],off=camera.position.clone().sub(controls.target)
  q.push('v='+[r1(controls.target.x),r1(controls.target.z),r1(d),Math.round(Math.atan2(off.x,off.z)/DEG2),Math.round(Math.acos(clamp(off.y/d,-1,1))/DEG2)].join(','));
  const S_=selected;if(S_){const k=S_.ci?'r:'+S_.id:S_.mw!==undefined&&S_.t?'s:'+S_.name:S_.kv===undefined&&S_.id&&NI[S_.id]===S_?'n:'+S_.id:Array.isArray(S_)?'c:'+S_[0]:null;if(k)q.push('sel='+encodeURIComponent(k))}
  if(state.scen!=='live')q.push('sc='+state.scen,'w='+state.wind,'d='+state.demand);else if(VIEW)q.push('t='+VIEW.at.slice(0,16)+'Z');
- if(state.ci)q.push('ci=1');if(state.style==='cel')q.push('style=cel');if(typeof TV!=='undefined'&&TV.open)q.push('text=1');if(typeof LITE!=='undefined'&&LITE.on)q.push('lite=1');if(!state.heat)q.push('heat=0');
+ if(state.ci)q.push('ci=1');if(state.style&&state.style!=='mini')q.push('style='+state.style);if(typeof TV!=='undefined'&&TV.open)q.push('text=1');if(typeof LITE!=='undefined'&&LITE.on)q.push('lite=1');if(!state.heat)q.push('heat=0');
  const hid=Object.keys(TYPES).filter(k=>!state.f[k]);if(hid.length)q.push('hide='+hid.join('.'));
  if(state.tod&&state.tod!=='auto')q.push('tod='+state.tod);if(state.wx!=='live')q.push('wx='+state.wx);
  return q.join('&')}
 function parseLink(h=location.hash){const o={};for(const kv of h.replace(/^#/,'').split('&')){const i=kv.indexOf('=');if(i>0)o[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1))}return o.v||o.sel||o.sc||o.t?o:null}
 // settings first (before the scene is built), so the link wins over saved preferences
 function linkSettings(o){if(!o)return;if(o.sc&&SCEN[o.sc]){state.scen=o.sc;if(o.w)state.wind=clamp(+o.w||0,0,100);if(o.d)state.demand=clamp(+o.d||30,15,48)}else if(o.v||o.sel||o.t)state.scen='live';
- state.ci=o.ci==='1';state.style=o.style==='cel'?'cel':'mini';state.heat=o.heat!=='0';const hid=(o.hide||'').split('.');for(const k in TYPES)state.f[k]=hid.includes(k)?0:1;
+ state.ci=o.ci==='1';state.style=['cel','toy'].includes(o.style)?o.style:'mini';state.heat=o.heat!=='0';const hid=(o.hide||'').split('.');for(const k in TYPES)state.f[k]=hid.includes(k)?0:1;
  if(o.tod&&TOD_FIXED[o.tod])state.tod=o.tod;else state.tod='auto';if(o.wx&&(o.wx==='live'||WX_PRESETS[o.wx]))state.wx=o.wx}
 // then the camera, the selection and the replay time; returns true when the link set the camera
 function linkView(o){if(!o)return false;let cam=false;
@@ -1690,7 +1702,7 @@ const mixHex=(a,b,t,out)=>out.setHex(a).lerp(_cb.setHex(b),t);
 function applyTod(el,az){const[A,B,t]=lerpKey(el),f=k=>A[k]+(B[k]-A[k])*t;
  const sky=mixHex(A.sky,B.sky,t,new THREE.Color());scene.background=sky;scene.fog.color.copy(sky);document.body.style.background='#'+sky.getHexString();
  hemi.intensity=f('hemi');mixHex(A.hc,B.hc,t,hemi.color);mixHex(A.hg,B.hg,t,hemi.groundColor);
- sun.intensity=f('sun');mixHex(A.sc,B.sc,t,sun.color);M.sea.color.copy(mixHex(A.sea,B.sea,t,_ca));if(typeof CEL!=='undefined'&&CEL.on)M.sea.color.lerp(_cb.setHex(0x1d5fae),.75*(1-f('n')));M.sea.envMapIntensity=.9*(1-.75*f('n'));
+ sun.intensity=f('sun');mixHex(A.sc,B.sc,t,sun.color);M.sea.color.copy(mixHex(A.sea,B.sea,t,_ca));if(typeof CEL!=='undefined'&&CEL.seaC)M.sea.color.lerp(_cb.setHex(CEL.seaC),.75*(1-f('n')));M.sea.envMapIntensity=.9*(1-.75*f('n'));
  // sun direction (elevation compressed so midday stays a low, modelling light); hands over to moonlight after dusk
  const le=Math.min(Math.max(el,5),14+el*.45)*DEG2;_sv.set(Math.sin(az*DEG2)*Math.cos(le),Math.sin(le),-Math.cos(az*DEG2)*Math.cos(le));
  const mk=clamp((-el-2)/6,0,1);_sv.lerp(_mv,mk).normalize();sun.position.copy(_sv).multiplyScalar(110);
@@ -2134,7 +2146,7 @@ const snap=()=>window.claude?.hot?.snapshot?.(()=>({...state}));
 
 /* ---------- boot ---------- */
 function start(data){
- if(data&&data.scen&&SCEN[data.scen]){Object.assign(state,data);if(typeof state.labels!=='string')state.labels='key';if(!state.ui)state.ui={hud:innerWidth>=700,bar:true};if(state.tilt===undefined)state.tilt=true;if(state.style!=='cel')state.style='mini';if(!TOD_FIXED[state.tod])state.tod='auto';if(!WX_PRESETS[state.wx])state.wx='off';if(!state.lf||!('oh'in state.lf))state.lf={oh:1,ug:1,ss:1}}
+ if(data&&data.scen&&SCEN[data.scen]){Object.assign(state,data);if(typeof state.labels!=='string')state.labels='key';if(!state.ui)state.ui={hud:innerWidth>=700,bar:true};if(state.tilt===undefined)state.tilt=true;if(!['cel','toy'].includes(state.style))state.style='mini';if(!TOD_FIXED[state.tod])state.tod='auto';if(!WX_PRESETS[state.wx])state.wx='off';if(!state.lf||!('oh'in state.lf))state.lf={oh:1,ug:1,ss:1}}
  const LINK=parseLink();linkSettings(LINK);
  const terr=buildTerrain();
  SITES=RAW.map(([t,name,lon,lat,mw,o])=>({t,name,lon,lat,mw,...o}));
@@ -2183,7 +2195,7 @@ function start(data){
   stepSteam(anim,time);
   syncLines();watchQuality();stepTod(dt);stepWeather();stepNight(time);
   if(selected&&selected.kv!==undefined){const L=selected;lineLbl.el.textContent=`${fmt(Math.abs(L.flow))} MW`;lineLbl.w=0;lineLbl.pos.set((L.a.x+L.b.x)/2,2,(L.a.z+L.b.z)/2)}
-  if(CEL.on&&performance.now()-CEL.t>1e3){CEL.t=performance.now();celFlag(true)}
+  if(CEL.on&&performance.now()-CEL.t>1e3){CEL.t=performance.now();celFlag()}
   if(CEL.on){celRender()}else if(state.tilt&&!Q.noTilt){renderer.setRenderTarget(rtA);renderer.render(scene,camera);tilt.uniforms.t.value=rtA.texture;tilt.uniforms.dir.value.set(1,0);tilt.uniforms.fin.value=0;renderer.setRenderTarget(rtB);renderer.render(postScene,postCam);
    tilt.uniforms.t.value=rtB.texture;tilt.uniforms.dir.value.set(0,1);tilt.uniforms.fin.value=1;renderer.setRenderTarget(null);renderer.render(postScene,postCam)}else{renderer.setRenderTarget(null);renderer.render(scene,camera)}
   updateLabels()});
