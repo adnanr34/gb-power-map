@@ -26,43 +26,48 @@ Planned updates, in suggested order. Nothing here is built yet. Tick items off a
    - Rooftop solar shows up as lower demand rather than generation; explain this where demand is shown
    - Household-scale comparisons, e.g. "this station right now ≈ X million homes"
 
-5. **Live imports and exports**: live interconnector flows to and from other countries
+5. **Who runs the network: regions by operator**
+   - Transmission owners (the high-voltage grid): National Grid Electricity Transmission (England and Wales), SP Energy Networks (southern Scotland), SSEN Transmission (northern Scotland), shown as coloured areas with their lines
+   - Distribution network operators (local networks): the 14 licence areas, run by six companies, with outlines and names
+   - Tap a region to see who runs it and what that means for you, e.g. who to call in a power cut (105 in GB)
+   - Link to the carbon-intensity layer, which already uses these 14 regions
 
-6. **Wind speed and direction indicator**
+6. **Live imports and exports**: live interconnector flows to and from other countries
+
+7. **Wind speed and direction indicator**
    - Wind readout with a compass
    - Local wind arrows on the map
    - Turbines turn to face the local wind and spin at their farm's actual output
    - Rename the stats "wind" figure to "wind share"
 
-7. **Forecast mode (next 24 hours)**
+8. **Forecast mode (next 24 hours)**
    - Best time to use electricity: "Cleanest hours today: 1–5am"
 
-8. **Tea-time mode (the kettle effect)**: TV pickup spikes from simultaneous kettle boils during ad breaks, soap credits and match half-times
+9. **Tea-time mode (the kettle effect)**: TV pickup spikes from simultaneous kettle boils during ad breaks, soap credits and match half-times
    - Live 50 Hz frequency dial showing supply and demand balanced second by second
    - How balancing works: why pumped storage and batteries matter
 
-9. **Wind curtailment**: when wind farms are paid to switch off because the grid can't carry the power
+10. **Wind curtailment**: when wind farms are paid to switch off because the grid can't carry the power
 
-10. **Battery storage**: battery sites and live charge/discharge
+11. **Battery storage**: battery sites and live charge/discharge
 
-11. **History of the grid**: how the grid and generation have changed over the last century, with fly-bys, the changing energy mix, and new transmission lines and power stations being built
+12. **History of the grid**: how the grid and generation have changed over the last century, with fly-bys, the changing energy mix, and new transmission lines and power stations being built
 
-12. **Future grid**: what's planned, e.g. new transmission lines (Eastern Green Link), Hinkley Point C, Sizewell C, more offshore wind and batteries, the clean-power goals. Reuses the history-mode machinery.
+13. **Future grid**: what's planned, e.g. new transmission lines (Eastern Green Link), Hinkley Point C, Sizewell C, more offshore wind and batteries, the clean-power goals. Reuses the history-mode machinery.
 
-13. **Your bill explained**: why household bills don't move minute by minute with the wholesale market
+14. **Your bill explained**: why household bills don't move minute by minute with the wholesale market
 
-14. **Demand side**: what uses electricity (homes, industry, EV charging, heat pumps) and how that's changing. City demand is currently shared out by population.
+15. **Demand side**: what uses electricity (homes, industry, EV charging, heat pumps) and how that's changing. City demand is currently shared out by population.
 
-15. **Sharing and reach**
+16. **Sharing and reach**
     - Link previews: an image and description when the link is posted on social media or in messaging apps
     - Save the current view as a picture
     - Schools mode: short lessons and quizzes built on the tour and history mode
     - Feedback button and privacy-friendly usage counts
 
-16. **Free automatic data refresh**: a GitHub Actions job that runs the snapshot script on a timer, so saved data and the 24-hour history stay fresh without using Claude usage (confirm GitHub's current free terms for public repos first)
+17. **Free automatic data refresh**: a GitHub Actions job that runs the snapshot script on a timer, so saved data and the 24-hour history stay fresh without using Claude usage (confirm GitHub's current free terms for public repos first)
 
-17. **Polish and extras**
-    - Region outlines
+18. **Polish and extras**
     - Crowded sites (Humber/Trent overlaps)
     - Mobile bar layout
     - Prices
@@ -70,7 +75,7 @@ Planned updates, in suggested order. Nothing here is built yet. Tick items off a
 ## Top priorities among the newer ideas
 
 1. GB vs UK labelling (with item 3)
-2. Best time to use electricity (with item 7)
+2. Best time to use electricity (with item 8)
 3. About the data, glossary and not-official note (with item 3)
 4. Colour-blind-safe colours and text view (with item 1)
-5. Free automatic data refresh (item 16)
+5. Free automatic data refresh (item 17)
