@@ -23,7 +23,8 @@ Planned updates, in suggested order. Nothing here is built yet. Tick items off a
    - [x] Shore foam: a white edge and ripples rolling in along every coast. Painted sky: a gradient dome with brushy cloud streaks, a sun glow and stars at night, seen when the view is tilted towards the horizon
    - [x] Hydro and pumped storage redrawn: the upper reservoir sits on a raised terrace; hydro schemes have a buttressed dam with a spillway, penstocks, a powerhouse and tailrace; pumped storage has a walled upper reservoir, a lower lake joined by penstocks, a tunnel portal, a surge shaft and a switchyard
    - [x] Overhead lines bend around station plots, with no span crossing a plot (except lines that end at that station), and onshore wind turbines keep clear of plots
-   - [ ] Possible next steps: seasonal looks (autumn trees, snowy winter, spring flowers)
+   - [x] Town centres (2026-12-19): every labelled town and city has a round raised plaza with miniature landmarks (for example London's Elizabeth Tower, London Eye, Shard, Gherkin, St Paul's and Tower Bridge on the Thames; Edinburgh Castle on its rock and the Scott Monument; the Liver Building; the Tyne Bridge and Angel of the North; Stoke's bottle kilns; Titanic Belfast and the Harland & Wolff cranes; Dublin's Spire). Houses and office towers ring the outside. Coastal plazas slide inland; lines, pylons, turbines, substations and station plots keep clear of them
+   - [ ] Possible next steps: seasonal looks (autumn trees, snowy winter, spring flowers); more landmarks for the smaller towns
 
 3. **Loading and welcome screens**
    - Loading screen, menu, and a short explanation of what the app shows

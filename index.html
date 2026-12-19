@@ -919,16 +919,16 @@ const siteRot=s=>(hash(s.lon,s.lat)-.5)*.6;
 function sitePoly(s,x,z,sc,m=0){const L=siteLayout(s,sc),a=siteRot(s),c=Math.cos(a),n=Math.sin(a),w=(L.round||L.w/2)+m,d=(L.round||L.d/2)+m;
  return[[-w,-d],[w,-d],[w,d],[-w,d]].map(([u,v])=>[x+u*c+v*n,z-u*n+v*c])}
 // the same test against the planned plots (before they are built), so wind turbines keep clear of them
-function onPlot0(x,z){for(const s of SITES){if(s.x0===undefined)continue;const L=siteLayout(s,s.sc0);if(!L)continue;const a=-siteRot(s),dx=x-s.x0,dz=z-s.z0,c=Math.cos(a),n=Math.sin(a);
+function onPlot0(x,z){for(const p of PLAZAS)if(Math.hypot(x-p.x,z-p.z)<p.R+.3)return true;for(const s of SITES){if(s.x0===undefined)continue;const L=siteLayout(s,s.sc0);if(!L)continue;const a=-siteRot(s),dx=x-s.x0,dz=z-s.z0,c=Math.cos(a),n=Math.sin(a);
   if(Math.abs(dx*c+dz*n)<L.w/2+.25&&Math.abs(-dx*n+dz*c)<L.d/2+.25)return true}return false}
 // is a ground point inside any station plot? (keeps pylons off the lawns)
-function onPlot(x,z){for(const s of SITES){if(s.x===undefined||!s.group)continue;const L=siteLayout(s,s.sc);if(!L)continue;const a=-s.group.rotation.y,dx=x-s.x,dz=z-s.z,c=Math.cos(a),n=Math.sin(a),u=dx*c+dz*n,v=-dx*n+dz*c;
+function onPlot(x,z){for(const p of PLAZAS)if(Math.hypot(x-p.x,z-p.z)<p.R+.05)return true;for(const s of SITES){if(s.x===undefined||!s.group)continue;const L=siteLayout(s,s.sc);if(!L)continue;const a=-s.group.rotation.y,dx=x-s.x,dz=z-s.z,c=Math.cos(a),n=Math.sin(a),u=dx*c+dz*n,v=-dx*n+dz*c;
   if(L.round?Math.hypot(u,v)<L.round+.05:Math.abs(u)<L.w/2+.05&&Math.abs(v)<L.d/2+.05)return true}return false}
 function polyHit(A,B){for(const P of[A,B])for(let i=0;i<4;i++){const[x1,z1]=P[i],[x2,z2]=P[(i+1)%4],nx=z2-z1,nz=x1-x2;let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;
   for(const[x,z]of A){const v=x*nx+z*nz;a0=Math.min(a0,v);a1=Math.max(a1,v)}for(const[x,z]of B){const v=x*nx+z*nz;b0=Math.min(b0,v);b1=Math.max(b1,v)}if(a1<b0||b1<a0)return false}return true}
 function declump(){const S=SITES.filter(s=>siteLayout(s,1));
  for(const s of S){const[x,z,sc]=siteSpot(s);s.x0=x;s.z0=z;s.ox=x;s.oz=z;s.sc0=sc}
- const dry=(x,z)=>groundY(x,z)>.1,cities=occupied.slice(),ok=(s,x,z)=>dry(x,z)&&Math.hypot(x-s.ox,z-s.oz)<2,R=s=>{const L=siteLayout(s,s.sc0);return L.round||Math.min(L.w,L.d)/2};
+ const dry=(x,z)=>groundY(x,z)>.1,cities=occupied.slice(),ok=(s,x,z)=>dry(x,z)&&Math.hypot(x-s.ox,z-s.oz)<2.5,R=s=>{const L=siteLayout(s,s.sc0);return L.round||Math.min(L.w,L.d)/2};
  for(let it=0;it<240;it++){let any=false;
   for(let i=0;i<S.length;i++)for(let j=i+1;j<S.length;j++){const a=S[i],b=S[j];
    if(Math.hypot(b.x0-a.x0,b.z0-a.z0)>8||!polyHit(sitePoly(a,a.x0,a.z0,a.sc0,.05),sitePoly(b,b.x0,b.z0,b.sc0,.05)))continue;any=true;
@@ -938,6 +938,11 @@ function declump(){const S=SITES.filter(s=>siteLayout(s,1));
    if(!ma||!mb||it>120){const sm=a.mw<b.mw?a:b;if(sm.sc0>siteScale(sm)*.45)sm.sc0*=.97}}
   for(const s of S)for(const[cx,cz,cr]of cities){const dx=s.x0-cx,dz=s.z0-cz,d=Math.hypot(dx,dz)||1e-3,need=R(s)+cr*.5;if(d>=need)continue;
    const nx=s.x0+dx/d*.05,nz=s.z0+dz/d*.05;if(ok(s,nx,nz)){s.x0=nx;s.z0=nz;any=true}}
+  // town plazas: push a plot out of any plaza it touches (or shrink it a little when it can't move)
+  for(const s of S)for(const P of PLAZAS){const L=siteLayout(s,s.sc0),a=siteRot(s),c=Math.cos(a),n=Math.sin(a);let hit=false;
+   for(let i=0;i<=6&&!hit;i++)for(let j=0;j<=6;j++){const u=(i/6-.5)*L.w,v=(j/6-.5)*L.d;if(Math.hypot(s.x0+u*c+v*n-P.x,s.z0-u*n+v*c-P.z)<P.R+.08){hit=true;break}}
+   if(!hit)continue;any=true;const dx=s.x0-P.x,dz=s.z0-P.z,d=Math.hypot(dx,dz)||1e-3,nx=s.x0+dx/d*.05,nz=s.z0+dz/d*.05;
+   if(ok(s,nx,nz)){s.x0=nx;s.z0=nz}else if(s.sc0>siteScale(s)*.45)s.sc0*=.97}
   if(!any)break}}
 /* ---------- performance: one mesh per station type and material, batched lines, steam particles, adaptive quality ---------- */
 // merge meshes (already placed in the world) into one geometry with position and normal
@@ -1185,13 +1190,14 @@ const towCanvas=document.createElement('canvas');towCanvas.width=16;towCanvas.he
 const tMat=toy(0xffffff,{roughness:.4,map:new THREE.CanvasTexture(towCanvas),emissive:0xffc36b,emissiveMap:new THREE.CanvasTexture(towGlow),emissiveIntensity:0});
 const capMat=toy(0x6f767c,{roughness:.8}),chimMat=toy(0x8a5a48,{roughness:.9});
 function buildCities(){const H=[],T=[];
- for(const c of CITIES.concat(XTOWNS)){const[name,lon,lat,w]=c;const[x,z]=P(lon,lat);const n=Math.round(6+w*7),sp=.26,grid=hash(x,z)*Math.PI;
-  for(let i=0;i<n;i++){const r=sp*Math.sqrt(i+.3),a=i*2.39996,px=x+Math.cos(a)*r,pz=z+Math.sin(a)*r,t=tileAt(px,pz);if(!t||!t.land)continue;
+ for(const c of CITIES.concat(XTOWNS)){const[name,lon,lat,w]=c;const R=clamp(.5+.08*w,.56,1.3),pz=buildPlaza(name,...P(lon,lat),R),x=pz.x,z=pz.z,y0=pz.y,n=Math.round(6+w*7),sp=.26,grid=hash(x,z)*Math.PI,r0=R+.1;
+  for(let i=0;i<n;i++){const r=r0+sp*.8*Math.sqrt(i+.3),a=i*2.39996,px=x+Math.cos(a)*r,pz=z+Math.sin(a)*r,t=tileAt(px,pz);if(!t||!t.land)continue;
    // streets run on a loose grid, so buildings mostly share an orientation
    const rot=grid+(rnd()<.8?0:Math.PI/2)+(rnd()-.5)*.15;
-   if(w>=1.5&&r<sp*Math.min(1+w*.3,3.4)){const h=(.5+rnd()*.6*Math.min(w/3,1.6))*.55;T.push([px,t.top,pz,.17+rnd()*.05,h,.15+rnd()*.04,rot])}
+   if(w>=1.5&&i<n*.22){const h=(.5+rnd()*.6*Math.min(w/3,1.6))*.55;T.push([px,t.top,pz,.17+rnd()*.05,h,.15+rnd()*.04,rot])}
    else{const hw=.14+rnd()*.06,h=(.22+rnd()*.12)*.6;H.push([px,t.top,pz,hw,h,.13+rnd()*.04,rot,i])}}
-  occ(x,z,sp*Math.sqrt(n)+.2);c.x=x;c.z=z;c.top=groundY(x,z)+(.55+Math.min(w,4)*.3)}
+  occ(x,z,r0+sp*.8*Math.sqrt(n)+.2);c.x=x;c.z=z;c.top=Math.max(groundY(x,z)+(.55+Math.min(w,4)*.3),y0+.5*R/.5)}
+ finishPlazas();
  const gable=new THREE.ExtrudeGeometry(new THREE.Shape([new THREE.Vector2(-.58,0),new THREE.Vector2(.58,0),new THREE.Vector2(0,.5)]),{depth:1.1,bevelEnabled:false}).translate(0,0,-.55);
  const I=(g,mt,n,sh=true)=>{const im=new THREE.InstancedMesh(g,mt,n);im.castShadow=sh;im.receiveShadow=true;scene.add(im);return im};
  const body=I(rbox(1,1,1,.1),bMat,H.length),roof=I(gable,roofMat,H.length),chim=I(new THREE.BoxGeometry(1,1,1).translate(0,.5,0),chimMat,H.length);
@@ -1208,6 +1214,174 @@ function buildCities(){const H=[],T=[];
 
 /* ---------- nature: forests are painted into the relief texture */
 function buildNature(){}
+/* ---------- city centres: a round raised plaza per town with miniature landmarks; houses ring the outside ----------
+   Every landmark is built in a plaza frame of radius .5 (scaled to the town's size), then all of them are merged per
+   material, so the whole set costs a dozen draw calls. Shapes are simplified miniatures, not to scale. */
+const LMM={stone:toy(0xe8dcc4,{roughness:.8}),sand:toy(0xc0745a,{roughness:.85}),gran:toy(0xb3b6b6,{roughness:.8}),slate:toy(0x5b6570,{roughness:.6}),
+ glass:toy(0x86aecb,{roughness:.18,metalness:.25,envMapIntensity:.7}),dglass:toy(0x3f5870,{roughness:.2,metalness:.3,envMapIntensity:.7}),
+ copper:toy(0x6fae98,{roughness:.55}),gold:toy(0xd8b04a,{roughness:.35,metalness:.4}),white:toy(0xf4f2ec,{roughness:.5}),red:toy(0xc9473b,{roughness:.6}),
+ blue:toy(0x5c8fc2,{roughness:.5}),steel:toy(0x9aa1a6,{roughness:.45,metalness:.35}),dark:toy(0x3b4148,{roughness:.7}),rust:toy(0x8a4b30,{roughness:.8}),
+ yellow:toy(0xe8b830,{roughness:.55}),lead:toy(0x8c939a,{roughness:.5}),brick:toy(0xa45a44,{roughness:.9}),rock:toy(0x8b857b,{roughness:1}),
+ water:toy(0x4a9bd4,{roughness:.1,envMapIntensity:.8}),lawn:toy(0x9dbb69,{roughness:.95}),path:toy(0xd8cfbd,{roughness:.95}),conc:toy(0x9a958b,{roughness:.95}),
+ tree:toy(0x5f9a4a,{roughness:.9}),tree2:toy(0x7aa84c,{roughness:.9}),trunk:toy(0x6b4a33,{roughness:.9})};
+const LM={bins:{},F:new THREE.Matrix4(),L:new THREE.Matrix4(),s:1,S:new THREE.Matrix4()};
+// add a geometry (already shaped) in the current landmark frame
+function lmA(mk,geo,x=0,y=0,z=0,ry=0){const g=(geo.index?geo.toNonIndexed():geo.clone());if(ry)g.rotateY(ry);g.translate(x,y,z);g.applyMatrix4(LM.L);g.applyMatrix4(LM.F);(LM.bins[mk]||(LM.bins[mk]=[])).push(g)}
+const lmAt=(x,z,ry=0)=>LM.L.makeRotationY(ry).multiply(LM.S.makeScale(LM.s,LM.s,LM.s)).setPosition(x,0,z);
+// primitives, standing on y=0
+const lB=(w,h,d)=>new THREE.BoxGeometry(w,h,d).translate(0,h/2,0),lC=(r1,r2,h,n=16)=>new THREE.CylinderGeometry(r1,r2,h,n).translate(0,h/2,0);
+const lPyr=(w,h)=>new THREE.ConeGeometry(w*.7071,h,4).rotateY(Math.PI/4).translate(0,h/2,0),lCone=(r,h,n=12)=>new THREE.ConeGeometry(r,h,n).translate(0,h/2,0);
+const lDome=(r,n=16)=>new THREE.SphereGeometry(r,n,8,0,Math.PI*2,0,Math.PI/2);
+const lGable=(w,d,h)=>new THREE.ExtrudeGeometry(new THREE.Shape([new THREE.Vector2(-w/2,0),new THREE.Vector2(w/2,0),new THREE.Vector2(0,h)]),{depth:d,bevelEnabled:false}).translate(0,0,-d/2);
+const lLathe=(pts,n=16)=>new THREE.LatheGeometry(pts.map(([r,y])=>new THREE.Vector2(r,y)),n);
+function lSeg(mk,a,b,t){const dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],L=Math.hypot(dx,dy,dz),g=new THREE.BoxGeometry(t,L,t);
+ g.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(dx/L,dy/L,dz/L))));g.translate((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);lmA(mk,g)}
+const crenel=(mk,w,d,y,t=.012)=>{const n=Math.max(2,Math.round(w/(t*2.2))),m=Math.max(2,Math.round(d/(t*2.2)));for(let i=0;i<n;i++)for(const s of[-1,1])lmA(mk,lB(t,t,t),-w/2+(i+.5)*w/n,y,s*(d/2-t/2));for(let i=0;i<m;i++)for(const s of[-1,1])lmA(mk,lB(t,t,t),s*(w/2-t/2),y,-d/2+(i+.5)*d/m)};
+
+// ---- landmark kit (each takes plaza-frame position and a turn) ----
+const K={
+ tree(x,z,s=1){lmAt(x,z);lmA('trunk',lC(.004*s,.005*s,.02*s,5));lmA(rnd()<.5?'tree':'tree2',new THREE.SphereGeometry(.022*s,7,5).scale(1,1.15,1),0,.035*s,0)},
+ trees(pts,s){for(const[x,z]of pts)K.tree(x,z,s)},
+ river(pts,w){const s0=LM.s;LM.s=1;pts=pts.map(([x,z])=>{const d=Math.hypot(x,z),m=.47-w/2;return d>m?[x*m/d,z*m/d]:[x,z]});for(let i=0;i<pts.length-1;i++){const[a,b]=pts[i],[c,d]=pts[i+1],L=Math.hypot(c-a,d-b);lmAt((a+c)/2,(b+d)/2,Math.atan2(c-a,d-b));lmA('water',lB(w,.004,L),0,.031,0)}LM.s=s0},
+ clockTower(x,z,r,h=.42,mat='stone'){lmAt(x,z,r);const w=.06;lmA(mat,lB(w,h,w));lmA(mat,lB(w*1.25,.075,w*1.25),0,h,0);
+  for(const a of[0,1,2,3])lmA('white',new THREE.CircleGeometry(w*.42,14).translate(0,0,w*.63).rotateY(a*Math.PI/2),0,h+.037,0);
+  lmA(mat,lB(w*1.05,.05,w*1.05),0,h+.075,0);lmA('slate',lPyr(w*1.15,.13),0,h+.125,0);lmA('gold',lC(.003,.003,.03,4),0,h+.25,0)},
+ gothicHall(x,z,r,len=.3,d=.09,h=.08,mat='stone'){lmAt(x,z,r);lmA(mat,lB(len,h,d));lmA('slate',lGable(d,len,.04).rotateY(Math.PI/2),0,h,0);
+  const n=Math.round(len/.03);for(let i=0;i<=n;i++)for(const s of[-1,1])lmA(mat,lC(.004,.004,.035,5),-len/2+i*len/n,h-.01,s*d/2)},
+ victoria(x,z,r,mat='stone'){lmAt(x,z,r);lmA(mat,lB(.085,.3,.085));crenel(mat,.085,.085,.3);for(const a of[[-1,-1],[1,-1],[-1,1],[1,1]])lmA(mat,lC(.007,.007,.34,6),a[0]*.04,0,a[1]*.04)},
+ church(x,z,r,kind='spire',len=.2,mat='stone'){lmAt(x,z,r);const d=.07,h=.07;lmA(mat,lB(len,h,d));lmA('slate',lGable(d,len,.045).rotateY(Math.PI/2),0,h,0);
+  lmA(mat,lB(d*.9,h*.9,len*.45),len*.08,0,0);lmA('slate',lGable(d*.9,len*.45,.04),len*.08,h*.9,0);
+  if(kind==='spire'){lmA(mat,lB(.06,.16,.06),len*.08,0,0);lmA('slate',lPyr(.06,.2),len*.08,.16,0)}
+  if(kind==='tall'){lmA(mat,lB(.06,.2,.06),-len/2,0,0);lmA(mat,lPyr(.06,.33),-len/2,.2,0)}
+  if(kind==='central'){lmA(mat,lB(.075,.2,.075),len*.08,0,0);crenel(mat,.075,.075,.2);for(const a of[[-1,-1],[1,-1],[-1,1],[1,1]])lmA(mat,lC(.005,.005,.24,6),len*.08+a[0]*.035,0,a[1]*.035)}
+  if(kind==='twin'||kind==='central'){for(const s of[-1,1]){lmA(mat,lB(.045,.15,.045),-len/2,0,s*.03);crenel(mat,.045,.045,.15,.008)}}
+  if(kind==='norman')for(const s of[-1,1]){lmA(mat,lB(.06,.14,.06),len*.08,0,s*.13*len/.2*.6);crenel(mat,.06,.06,.14,.01)}},
+ dome(x,z,r,rd=.08,mat='stone',dm='lead',portico=true){lmAt(x,z,r);if(portico){lmA(mat,lB(.26,.08,.16));lmA('slate',lGable(.16,.26,.03).rotateY(Math.PI/2),0,.08,0)}
+  const y=portico?.08:0;lmA(mat,lC(rd*1.05,rd*1.05,.07,20),0,y,0);for(let i=0;i<12;i++){const a=i/12*Math.PI*2;lmA('white',lC(.004,.004,.07,4),Math.cos(a)*rd*1.1,y,Math.sin(a)*rd*1.1)}
+  lmA(mat,lC(rd*.92,rd*.92,.03,20),0,y+.07,0);lmA(dm,lDome(rd*.9,18),0,y+.1,0);lmA(mat,lC(.012,.012,.04,8),0,y+.1+rd*.88,0);lmA('gold',lCone(.012,.03,8),0,y+.14+rd*.88,0)},
+ shard(x,z,r,h=.55){lmAt(x,z,r);lmA('glass',new THREE.ConeGeometry(.07,h,4).rotateY(Math.PI/4+.2).translate(0,h/2,0));lmA('glass',new THREE.ConeGeometry(.02,.08,4).rotateY(.6).translate(.006,h-.01,0))},
+ gherkin(x,z,r,h=.3){lmAt(x,z,r);const P=[];for(let i=0;i<=10;i++){const t=i/10;P.push([.045*Math.sin(Math.PI*(.18+.82*t))*(1-.25*t)+.002,t*h])}P.push([0,h]);lmA('dglass',lLathe(P,18))},
+ wheel(x,z,r,R=.13){lmAt(x,z,r);const hy=R+.03;lmA('white',new THREE.TorusGeometry(R,.005,5,40),0,hy,0);lmA('white',new THREE.TorusGeometry(R*.96,.003,4,40),0,hy,0);
+  for(let i=0;i<16;i++){const a=i/16*Math.PI*2;lSeg('steel',[0,hy,0],[Math.cos(a)*R,hy+Math.sin(a)*R,0],.002);lmA('glass',new THREE.SphereGeometry(.009,6,4).scale(1.4,1,1),Math.cos(a)*R,hy+Math.sin(a)*R,0)}
+  for(const s of[-1,1])lSeg('white',[s*.06,0,-.05],[0,hy,0],.008);lmA('white',lC(.012,.012,.02,8).rotateX(Math.PI/2),0,hy,-.01)},
+ towerBridge(x,z,r,len=.36){lmAt(x,z,r);for(const s of[-1,1]){const tz=s*len*.22;lmA('stone',lB(.06,.17,.05),0,0,tz);lmA('slate',lPyr(.045,.05),0,.17,tz);
+   for(const a of[[-1,-1],[1,-1],[-1,1],[1,1]]){lmA('stone',lC(.007,.007,.19,6),a[0]*.028,0,tz+a[1]*.023);lmA('slate',lCone(.009,.025,6),a[0]*.028,.19,tz+a[1]*.023)}
+   lSeg('blue',[0,.11,tz+s*.025],[0,.04,s*len/2],.008)}
+  for(const s of[-1,1])lmA('blue',lB(.012,.014,len*.44-.05),s*.018,.15,0);lmA('dark',lB(.05,.01,len),0,.04,0)},
+ castle(x,z,r,s=1,mat='gran',rock=0){lmAt(x,z,r);let y=0;if(rock){y=rock;lmA('rock',lLathe([[.17*s,0],[.165*s,rock*.4],[.14*s,rock*.8],[.12*s,rock],[0,rock]],9))}
+  const W=.2*s,D=.15*s;for(const[a,b,L,o]of[[0,-1,W,0],[0,1,W,0],[-1,0,D,1],[1,0,D,1]]){lmA(mat,lB(o?.014:L,.05,o?L:.014),a*W/2,y,b*D/2);crenel(mat,o?.016:L,o?L:.016,y+.05,.01)}
+  for(const[a,b]of[[-1,-1],[1,-1],[-1,1],[1,1]]){lmA(mat,lC(.02*s,.022*s,.08,10),a*W/2,y,b*D/2);lmA('slate',lCone(.024*s,.04,10),a*W/2,y+.08,b*D/2)}
+  lmA(mat,lB(.08*s,.12,.07*s),-.02*s,y,-.01*s);crenel(mat,.08*s,.07*s,y+.12,.01);lmA('red',lB(.002,.03,.018),-.02*s,y+.14,0)},
+ keep(x,z,r,mat='stone'){lmAt(x,z,r);lmA('lawn',lLathe([[.13,0],[.1,.04],[.08,.05],[0,.05]],12));lmA(mat,lB(.11,.11,.11),0,.05,0);crenel(mat,.11,.11,.16,.012);for(let i=0;i<3;i++)lmA('dark',lB(.015,.025,.002),-.03+i*.03,.1,.056)},
+ liver(x,z,r){lmAt(x,z,r);lmA('stone',lB(.22,.12,.11));for(let i=0;i<5;i++)lmA('dark',lB(.21,.006,.112),0,.025+i*.02,0);
+  for(const s of[-1,1]){const tx=s*.075;lmA('stone',lB(.05,.08,.05),tx,.12,0);lmA('white',new THREE.CircleGeometry(.015,12),tx,.16,.026);lmA('stone',lC(.02,.022,.035,10),tx,.2,0);lmA('copper',lDome(.022,10),tx,.235,0);lmA('copper',new THREE.SphereGeometry(.008,6,4),tx,.262,0)}},
+ archBridge(x,z,r,len=.34,col='copper'){lmAt(x,z,r);lmA('dark',lB(.05,.008,len),0,.05,0);for(const s of[-1,1]){lmA('stone',lB(.06,.1,.04),0,0,s*len*.46);lmA('stone',lB(.05,.03,.035),0,.1,s*len*.46)}
+  for(const sx of[-1,1]){const a=new THREE.TorusGeometry(len*.42,.007,5,24,Math.PI).rotateY(Math.PI/2);lmA(col,a,sx*.022,.02,0);for(let i=1;i<8;i++){const t=i/8,zz=(t-.5)*len*.84,yy=.02+Math.sqrt(Math.max(0,(len*.42)**2-zz*zz));if(yy>.06)lSeg('steel',[sx*.022,yy,zz],[sx*.022,.055,zz],.002)}}},
+ angel(x,z,r){lmAt(x,z,r);lmA('lawn',lLathe([[.06,0],[.03,.025],[0,.03]],10));lmA('rust',lB(.018,.11,.012),0,.03,0);lmA('rust',new THREE.SphereGeometry(.01,6,5),0,.15,0);lmA('rust',lB(.2,.022,.008).rotateZ(0),0,.1,0)},
+ transporter(x,z,r,len=.32,h=.22){lmAt(x,z,r);for(const s of[-1,1]){const tz=s*len/2;for(const sx of[-1,1]){lSeg('blue',[sx*.04,0,tz+s*.02],[sx*.015,h,tz],.008);lSeg('blue',[sx*.04,0,tz-s*.025],[sx*.015,h,tz],.008)}}
+  lmA('blue',lB(.04,.025,len+.06),0,h,0);lSeg('steel',[0,h,0],[0,.06,0],.002);lmA('red',lB(.05,.012,.05),0,.05,0)},
+ slim(x,z,r,h=.34,w=.05,mat='glass',cant=false){lmAt(x,z,r);lmA(mat,lB(w,h,w*.7));for(let y=.04;y<h;y+=.04)lmA('white',lB(w*1.01,.003,w*.71),0,y,0);if(cant)lmA(mat,lB(w*1.4,.03,w*.95),w*.18,h*.62,0)},
+ libraryB(x,z,r){lmAt(x,z,r);lmA('dark',lB(.16,.05,.13));lmA('gold',lB(.14,.06,.11),0,.05,0);lmA('glass',lB(.12,.05,.1),0,.11,0);lmA('gold',lC(.035,.035,.04,14),.02,.16,0)},
+ blob(x,z,r){lmAt(x,z,r);lmA('blue',new THREE.SphereGeometry(.09,16,10).scale(1.4,.55,1).translate(0,.04,0));for(let i=0;i<10;i++){const a=i*.9;lmA('white',new THREE.CircleGeometry(.008,8),Math.cos(a)*.11,.045+(i%3)*.012,Math.sin(a)*.08,-a+Math.PI/2)}},
+ armadillo(x,z,r){lmAt(x,z,r);for(let i=0;i<4;i++){const R=.08-i*.012,L=.07-i*.008;lmA('steel',new THREE.CylinderGeometry(R,R,L,16,1,true,0,Math.PI).rotateZ(Math.PI/2).rotateY(Math.PI/2),0,0,-.09+i*.055)}},
+ crane(x,z,r,h=.2,col='dark',len=.24){lmAt(x,z,r);lmA(col,lB(.025,h,.025));lmA(col,lB(len,.02,.025),len*.25,h,0);lmA(col,lB(.04,.03,.03),-len*.22,h-.03,0);lSeg('steel',[len*.6,h,0],[len*.6,h*.45,0],.002)},
+ gantry(x,z,r,h=.2,col='yellow'){lmAt(x,z,r);for(const s of[-1,1])lmA(col,lB(.022,h,.03),s*.08,0,0);lmA(col,lB(.22,.03,.035),0,h,0);lmA('white',lB(.07,.01,.036),0,h+.008,0)},
+ needle(x,z,r,h=.5){lmAt(x,z,r);lmA('steel',new THREE.CylinderGeometry(.002,.012,h,8).translate(0,h/2,0))},
+ scott(x,z,r,h=.3){lmAt(x,z,r);const b=.04;for(const[a,c]of[[-1,-1],[1,-1],[-1,1],[1,1]])lSeg('dark',[a*b,0,c*b],[a*b*.6,h*.3,c*b*.6],.012);lmA('dark',lPyr(.07,h*.75),0,h*.25,0);lmA('white',lC(.008,.01,.03,6),0,0,0)},
+ stadium(x,z,r,R=.13){lmAt(x,z,r);lmA('white',new THREE.CylinderGeometry(R,R*.95,.06,28,1,true).translate(0,.03,0));lmA('lawn',new THREE.CircleGeometry(R*.75,24).rotateX(-Math.PI/2),0,.032,0);
+  lmA('white',new THREE.RingGeometry(R*.75,R,28).rotateX(-Math.PI/2).rotateY(0),0,.045,0);for(let i=0;i<4;i++){const a=Math.PI/4+i*Math.PI/2;lmA('white',lC(.004,.004,.13,5),Math.cos(a)*R*1.05,0,Math.sin(a)*R*1.05)}},
+ lighthouse(x,z,r,h=.2){lmAt(x,z,r);const n=6;for(let i=0;i<n;i++){const t=i/n,t2=(i+1)/n;lmA(i%2?'white':'red',new THREE.CylinderGeometry(.03-.012*t2,.03-.012*t,h/n,12).translate(0,h*(t+.5/n),0))}
+  lmA('glass',lC(.016,.016,.025,10),0,h,0);lmA('red',lCone(.02,.025,10),0,h+.025,0)},
+ pavilion(x,z,r){lmAt(x,z,r);lmA('white',lB(.24,.05,.08));for(const[ox,s]of[[0,1.4],[-.08,1],[.08,1],[-.11,.7],[.11,.7]]){lmA('white',lC(.018*s,.018*s,.02,10),ox,.05,0);lmA('white',new THREE.SphereGeometry(.022*s,10,6).scale(1,1.15,1),ox,.08+.01*s,0);lmA('white',lCone(.006*s,.025*s,6),ox,.1+.02*s,0)}},
+ i360(x,z,r,h=.42){lmAt(x,z,r);lmA('white',lC(.008,.009,h,10));lmA('glass',lC(.035,.035,.018,18),0,h*.35,0)},
+ pier(x,z,r,len=.3){lmAt(x,z,r);lmA('white',lB(.035,.008,len),0,.03,len/2);for(let i=0;i<6;i++)lmA('dark',lB(.004,.03,.004),0,0,i*len/6);lmA('white',lB(.06,.03,.05),0,.038,len);lmA('white',lDome(.02,10),0,.068,len)},
+ ship(x,z,r,len=.22,kind='liner'){lmAt(x,z,r);const s=new THREE.Shape([new THREE.Vector2(-len/2,-.03),new THREE.Vector2(len*.35,-.03),new THREE.Vector2(len/2,0),new THREE.Vector2(len*.35,.03),new THREE.Vector2(-len/2,.03)]);
+  lmA('dark',new THREE.ExtrudeGeometry(s,{depth:.035,bevelEnabled:false}).rotateX(-Math.PI/2),0,.03,0);
+  if(kind==='liner'){lmA('white',lB(len*.65,.04,.05),-len*.05,.065,0);lmA('white',lB(len*.45,.03,.04),-len*.08,.105,0);lmA('red',lC(.012,.012,.04,8),-len*.12,.135,0)}
+  else{for(const ox of[-.25,0,.25])lmA('rust',lC(.003,.003,.16,4),ox*len,.065,0);lmA('white',lB(len*.2,.02,.04),-len*.3,.065,0)}},
+ kiln(x,z,r,s=1){lmAt(x,z,r);lmA('brick',lLathe([[.035*s,0],[.04*s,.04*s],[.033*s,.09*s],[.014*s,.13*s],[.016*s,.16*s],[0,.16*s]],12))},
+ kingsChapel(x,z,r){lmAt(x,z,r);lmA('stone',lB(.26,.12,.07));for(let i=0;i<=8;i++)for(const s of[-1,1])lmA('stone',lC(.004,.004,.14,5),-.13+i*.0325,0,s*.036);
+  for(const[a,c]of[[-1,-1],[1,-1],[-1,1],[1,1]]){lmA('stone',lC(.01,.01,.17,8),a*.13,0,c*.036);lmA('stone',lCone(.011,.04,8),a*.13,.17,c*.036)};lmA('slate',lB(.255,.008,.065),0,.12,0)},
+ rocket(x,z,r){lmAt(x,z,r);lmA('glass',lC(.04,.04,.14,16));lmA('white',lC(.014,.014,.22,10),0,0,0);lmA('white',lCone(.014,.05,10),0,.22,0);lmA('dark',lB(.2,.05,.12),.13,0,0)},
+ deep(x,z,r){lmAt(x,z,r);lmA('steel',new THREE.ExtrudeGeometry(new THREE.Shape([new THREE.Vector2(-.12,0),new THREE.Vector2(.14,0),new THREE.Vector2(-.08,.14)]),{depth:.09,bevelEnabled:false}).translate(0,0,-.045));lmA('dglass',lB(.03,.12,.092),-.1,0,0)},
+ suspension(x,z,r,len=.44,h=.2,col='conc'){lmAt(x,z,r);lmA('dark',lB(.04,.008,len),0,.05,0);
+  for(const s of[-1,1]){const tz=s*len*.3;for(const sx of[-1,1])lmA(col,lB(.012,h,.014),sx*.024,0,tz);lmA(col,lB(.06,.012,.014),0,h*.8,tz)}
+  for(const sx of[-1,1]){const P=[];for(let i=0;i<=8;i++){const t=i/8,zz=(t-.5)*len*.6;P.push([sx*.024,h-.11*(1-((t-.5)*2)**2)-.002,zz])}
+   P.unshift([sx*.024,.055,-len/2]);P.push([sx*.024,.055,len/2]);for(let i=0;i<P.length-1;i++)lSeg('steel',P[i],P[i+1],.003)}},
+ titanic(x,z,r){lmAt(x,z,r);for(let i=0;i<4;i++){const a=i*Math.PI/2;const s=new THREE.Shape([new THREE.Vector2(-.04,0),new THREE.Vector2(.04,0),new THREE.Vector2(.07,.15),new THREE.Vector2(-.05,.15)]);
+  lmA('steel',new THREE.ExtrudeGeometry(s,{depth:.04,bevelEnabled:false}).translate(0,0,.02),0,0,0,a)}},
+ cows(x,z,r){lmAt(x,z,r);for(let i=0;i<3;i++){const ox=(i-1)*.05,oz=(i%2)*.03;lmA('white',lB(.035,.018,.016),ox,.012,oz);lmA('dark',lB(.012,.012,.012),ox+.022,.022,oz);for(const a of[[-1,-1],[1,-1],[-1,1],[1,1]])lmA('dark',lB(.004,.012,.004),ox+a[0]*.013,0,oz+a[1]*.005);lmA('dark',lB(.012,.008,.017),ox-.006,.022,oz)}},
+ walls(x,z,r,R=.3){lmAt(x,z,r);const n=14;for(let i=0;i<n;i++){const a=i/n*Math.PI*2,b=(i+1)/n*Math.PI*2;lSeg('gran',[Math.cos(a)*R,.02,Math.sin(a)*R],[Math.cos(b)*R,.02,Math.sin(b)*R],.025);if(i%3===0)lmA('gran',lC(.022,.024,.05,8),Math.cos(a)*R,0,Math.sin(a)*R)}},
+ sBridge(x,z,r,len=.3){lmAt(x,z,r);const P=[];for(let i=0;i<=10;i++){const t=i/10;P.push([Math.sin(t*Math.PI*2)*.04,.045,(t-.5)*len])}for(let i=0;i<10;i++)lSeg('white',P[i],P[i+1],.018);for(const s of[-1,1])lSeg('white',[0,.04,s*len*.25],[0,.14,s*len*.12],.005)},
+ footArch(x,z,r,len=.2){lmAt(x,z,r);lmA('white',new THREE.TorusGeometry(len*.6,.006,5,18,Math.PI*.5).rotateZ(Math.PI*.25).rotateY(Math.PI/2).translate(0,-len*.6*Math.cos(Math.PI*.25)+.04,0))},
+ hall(x,z,r,len=.22,mat='stone',clock=true){lmAt(x,z,r);lmA(mat,lB(len,.08,.1));for(let i=0;i<7;i++)lmA('white',lC(.005,.005,.06,6),-len*.4+i*len*.8/6,.005,.054);lmA('slate',lGable(.1,len,.03).rotateY(Math.PI/2),0,.08,0);
+  if(clock){lmA(mat,lB(.05,.18,.05),0,0,-.01);lmA('white',new THREE.CircleGeometry(.014,12),0,.15,.016);lmA('lead',lDome(.028,12),0,.18,-.01);lmA('gold',lCone(.005,.03,6),0,.205,-.01)}},
+ vda(x,z,r){lmAt(x,z,r);for(let i=0;i<5;i++)lmA('conc',lB(.2-i*.015,.024,.12-i*.008),Math.sin(i*1.3)*.015,i*.024,0,i*.08)},
+ market(x,z,r){lmAt(x,z,r);lmA('stone',lB(.14,.05,.09));lmA('red',lGable(.1,.15,.04).rotateY(Math.PI/2),0,.05,0);lmA('stone',lB(.03,.04,.03),0,.08,0);lmA('lead',lPyr(.035,.04),0,.12,0)},
+ modern(x,z,r,w=.12,h=.09){lmAt(x,z,r);lmA('dglass',lB(w,h,w*.7));lmA('white',lB(w*1.04,.008,w*.74),0,h,0)},
+ bus(x,z,r){lmAt(x,z,r);lmA('conc',lB(.3,.05,.08));for(let i=0;i<10;i++)for(const s of[-1,1])lmA('white',lB(.02,.008,.012),-.135+i*.03,.045,s*.045)}
+};
+// each place: a list of [kit item, x, z, turn, ...extra]; the plaza frame has radius .5, north is -z
+const LANDMARKS={
+ 'London':[['river',[[-.48,.06],[-.2,.1],[.05,.0],[.25,.04],[.48,.02]],.07],['clockTower',-.3,-.05,0],['gothicHall',-.2,-.02,.15,.2,.07,.07],['victoria',-.08,0,0],['wheel',-.2,.18,.3],
+  ['dome',.0,-.16,0,.07],['gherkin',.16,-.22,0],['shard',.1,.14,0],['towerBridge',.3,.03,0],['slim',.3,-.2,0,.26,.05,'glass'],['slim',.22,-.3,0,.22,.04,'dglass'],['trees',[[-.38,.2],[-.32,.28],[-.1,.25],[.0,.3],[-.25,-.25],[.36,.2],[.42,-.12]],1]],
+ 'Birmingham':[['libraryB',-.12,-.05,0],['blob',.14,.1,0],['hall',.05,-.2,0,.22],['slim',.22,-.12,0,.3,.05,'glass'],['river',[[-.45,.25],[.45,.22]],.04],['trees',[[-.3,.1],[-.25,.2],[.0,.12],[.3,.28]],1]],
+ 'Manchester':[['hall',-.1,-.08,0,.24],['slim',.15,.05,0,.42,.05,'glass',true],['slim',.05,-.25,0,.25,.045,'dglass'],['river',[[-.45,.22],[-.1,.27],[.45,.2]],.045],['trees',[[-.3,.12],[-.2,.18],[.32,-.2],[0,.12]],1]],
+ 'Leeds':[['hall',0,-.05,0,.26],['church',-.2,.15,.3,'spire',.18],['slim',.22,.12,0,.24,.045],['trees',[[-.25,-.15],[.25,-.15],[.05,.2]],1]],
+ 'Sheffield':[['hall',-.05,-.1,0,.22],['church',.15,.12,.2,'spire',.16],['kiln',-.2,.15,0,.8],['trees',[[.25,-.1],[-.25,.0],[0,.2]],1]],
+ 'Liverpool':[['liver',-.05,.05,0],['river',[[-.48,.22],[.48,.2]],.09],['church',.15,-.18,0,'central',.26,'sand'],['dome',-.2,-.18,0,.05,'stone','lead',false],['ship',.25,.21,1.5,.18],['trees',[[-.3,-.05],[.3,-.02],[.0,-.32]],1]],
+ 'Newcastle':[['river',[[-.48,.12],[.48,.1]],.08],['archBridge',-.05,.11,0],['archBridge',.18,.11,0,.26,'white'],['keep',-.22,-.15,0],['angel',.25,.33,0],['church',.12,-.2,0,'spire',.16],['trees',[[-.3,.3],[.0,.3],[.32,-.15]],1]],
+ 'Middlesbrough':[['river',[[-.48,-.02],[.48,.0]],.09],['transporter',0,0,0],['crane',-.25,.2,0,.15],['modern',.22,.2,0],['trees',[[-.25,-.2],[.25,-.2],[0,.28]],1]],
+ 'Glasgow':[['river',[[-.48,.12],[.48,.08]],.08],['armadillo',.1,.25,0],['crane',-.12,.2,0,.24,'dark',.26],['slim',-.28,.25,0,.3,.035,'steel'],['church',.0,-.18,0,'spire',.2,'gran'],['hall',.25,-.12,0,.2,'sand'],['trees',[[-.3,-.1],[-.2,-.25],[.3,.32]],1]],
+ 'Edinburgh':[['castle',-.12,-.02,.2,1.1,'gran',.12],['scott',.18,.1,0,.32],['church',.2,-.2,0,'central',.16,'gran'],['trees',[[0,.25],[-.3,.25],[.35,-.05],[.08,.18]],1]],
+ 'Aberdeen':[['gothicHall',0,-.02,0,.26,.09,.1,'gran'],['church',-.15,.18,.2,'spire',.16,'gran'],['ship',.2,.22,0,.18],['river',[[.0,.32],[.48,.28]],.08],['trees',[[-.3,-.1],[.25,-.2]],1]],
+ 'Dundee':[['river',[[-.48,.2],[.48,.18]],.1],['vda',.0,.05,.3],['ship',.22,.19,1.6,.18,'discovery'],['church',-.2,-.15,0,'tall',.14],['trees',[[.25,-.2],[-.3,.05]],1]],
+ 'Inverness':[['river',[[.05,-.48],[.05,.48]],.07],['castle',-.15,0,0,.8,'sand',.05],['church',.22,-.1,1.57,'twin',.16,'sand'],['trees',[[-.25,.25],[.25,.2],[-.2,-.28]],1]],
+ 'Bristol':[['suspension',.05,.0,0],['river',[[.05,-.48],[.05,.48]],.06],['church',-.25,.1,0,'central',.22],['ship',.25,.28,0,.16,'discovery'],['trees',[[-.25,-.2],[.28,-.2],[-.3,.3]],1]],
+ 'Cardiff':[['stadium',.1,.1,0],['castle',-.18,-.08,0,.9,'stone'],['hall',.15,-.2,0,.2,'white'],['river',[[.3,-.48],[.32,.48]],.05],['trees',[[-.25,.2],[-.05,.3],[.0,-.3]],1]],
+ 'Swansea':[['hall',0,-.05,0,.22,'white'],['lighthouse',.25,.2,0,.16],['ship',-.18,.22,0,.16,'discovery'],['trees',[[-.25,-.15],[.25,-.18]],1]],
+ 'Plymouth':[['lighthouse',0,0,0,.24],['ship',.2,.22,.3,.2],['church',-.2,-.12,0,'tall',.14],['trees',[[-.25,.18],[.25,-.18],[0,-.25]],1]],
+ 'Southampton':[['hall',-.08,-.1,0,.24,'white'],['ship',.1,.2,0,.3],['church',.2,-.15,0,'spire',.14],['trees',[[-.3,.15],[.3,.0]],1]],
+ 'Brighton':[['pavilion',-.05,-.12,0],['i360',.2,.0,0],['pier',.0,.12,0,.3],['trees',[[-.25,.0],[.2,-.22],[-.28,-.25]],1]],
+ 'Nottingham':[['castle',-.18,.05,0,.8,'sand',.1],['dome',.15,-.05,0,.06,'stone','lead',true],['trees',[[0,.25],[.25,.22],[-.05,-.25]],1]],
+ 'Leicester':[['church',-.12,-.05,0,'spire',.2],['rocket',.16,.12,0],['hall',.1,-.2,0,.16],['trees',[[-.25,.2],[.0,.25],[-.3,-.2]],1]],
+ 'Norwich':[['church',-.1,.05,0,'tall',.28],['keep',.18,-.12,0],['market',.15,.18,0],['trees',[[-.25,-.2],[-.3,.22],[.0,-.25]],1]],
+ 'Cambridge':[['kingsChapel',0,-.05,0],['river',[[-.3,-.48],[-.25,.48]],.05],['church',.2,.16,0,'twin',.14],['trees',[[-.12,.18],[.05,.22],[.25,-.18],[-.12,-.25]],1]],
+ 'Oxford':[['dome',0,0,0,.08,'stone','lead',false],['church',-.2,-.15,0,'tall',.15],['church',.22,-.12,1.2,'spire',.14],['gothicHall',.15,.2,0,.2,.07,.07],['trees',[[-.2,.18],[-.3,.05],[.3,.05]],1]],
+ 'Hull':[['river',[[-.48,.25],[.48,.25]],.1],['deep',.05,.12,0],['suspension',-.25,.15,0,.3,.16],['church',.15,-.18,0,'central',.18],['trees',[[-.15,-.15],[.3,-.05]],1]],
+ 'Stoke':[['kiln',-.15,-.05,0],['kiln',-.02,-.1,0,1.1],['kiln',.12,-.02,0,.9],['kiln',-.05,.12,0],['hall',.2,.2,0,.16,'brick'],['trees',[[-.25,.2],[.25,-.2]],1]],
+ 'Exeter':[['church',0,0,0,'norman',.28],['trees',[[-.2,.18],[.2,.18],[-.22,-.15],[.22,-.15],[0,.25]],1]],
+ 'Ipswich':[['church',-.12,-.1,0,'tall',.16],['modern',.15,.08,0,.16,.07],['market',-.12,.15,0],['river',[[.0,.35],[.48,.3]],.06],['trees',[[.25,-.2],[-.3,.05]],1]],
+ 'Canterbury':[['church',0,0,0,'central',.3],['trees',[[-.22,.2],[.2,.2],[-.25,-.18],[.25,-.18],[0,.27]],1]],
+ 'Reading':[['church',-.12,-.05,0,'spire',.16],['keep',.18,.1,0,'rock'],['modern',.12,-.2,0,.14,.1],['river',[[-.48,.3],[.48,.28]],.05],['trees',[[-.25,.2],[.0,.2]],1]],
+ 'Milton Keynes':[['cows',0,.12,0],['modern',-.08,-.12,0,.2,.06],['church',.2,-.1,0,'none',.14],['trees',[[-.25,.15],[.25,.2],[.0,.3],[-.3,-.05],[.3,.05]],1]],
+ 'Preston':[['church',-.1,-.05,0,'tall',.18],['bus',.12,.15,0],['hall',.15,-.15,0,.16],['trees',[[-.25,.2],[-.28,-.2]],1]],
+ 'Carlisle':[['castle',0,-.02,0,1,'sand'],['church',.22,.2,0,'central',.16,'sand'],['trees',[[-.25,.2],[0,.28]],1]],
+ 'Belfast':[['river',[[-.1,-.48],[.1,.48]],.07],['titanic',.2,.1,0],['gantry',.25,-.18,0],['gantry',.12,-.3,0],['hall',-.18,-.05,0,.22,'white'],['trees',[[-.25,.22],[-.3,-.25],[.35,.3]],1]],
+ 'Derry/Londonderry':[['walls',-.05,0,0,.22],['hall',-.05,0,0,.14,'sand'],['river',[[.28,-.48],[.3,.48]],.08],['sBridge',.29,.05,0],['trees',[[.0,.3],[-.32,.25]],1]],
+ 'Dublin':[['river',[[-.48,.05],[.48,.05]],.07],['needle',-.02,-.12,0,.5],['footArch',.12,.05,0],['dome',.25,-.15,0,.05,'stone','copper',true],['church',-.25,-.2,0,'tall',.14],['trees',[[-.2,.22],[.05,.25],[.3,.25]],1]]
+};
+const LM_GENERIC=[['church',-.08,-.05,0,'spire',.16],['market',.15,.12,0],['trees',[[-.22,.18],[.22,-.15],[0,.25]],1]];
+const lmMesh=[],PLAZAS=[];
+// build one plaza: returns its top height (for the label)
+function buildPlaza(name,cx,cz,R){
+ // coastal towns: slide the plaza inland until nearly all of it is on dry land
+ const ox=cx,oz=cz;for(let it=0;it<6;it++){let dx=0,dz=0,dry=0,wet=0;for(let a=0;a<16;a++){const u=Math.cos(a*.3927)*R*.9,v=Math.sin(a*.3927)*R*.9;if(groundY(cx+u,cz+v)>.08){dx+=u;dz+=v;dry++}else wet++}
+  if(wet<2||!dry)break;cx+=dx/dry*.5;cz+=dz/dry*.5;const d=Math.hypot(cx-ox,cz-oz);if(d>R){cx=ox+(cx-ox)/d*R;cz=oz+(cz-oz)/d*R;break}}
+ PLAZAS.push({x:cx,z:cz,R});const k=R/.5,rot=hash(cx,cz)*Math.PI*.5-Math.PI*.25;
+ let hi=groundY(cx,cz),lo=hi;for(let a=0;a<16;a++)for(const f of[.5,1]){const y=groundY(cx+Math.cos(a*.3927)*R*f,cz+Math.sin(a*.3927)*R*f);hi=Math.max(hi,y);lo=Math.min(lo,y)}
+ const y0=Math.max(hi+.01,.12),dep=(y0-Math.min(lo,y0)+.5)/k;
+ LM.s=1;LM.F.compose(new THREE.Vector3(cx,y0,cz),new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),rot),new THREE.Vector3(k,k,k));lmAt(0,0);
+ // plinth: stone sides, lawn top, a paved ring walk and a kerb
+ lmA('conc',new THREE.CylinderGeometry(.5,.51,dep,40,1,true).translate(0,.03-dep/2,0));lmA('lawn',new THREE.CircleGeometry(.5,40).rotateX(-Math.PI/2).translate(0,.03,0));
+ lmA('path',new THREE.RingGeometry(.43,.47,40).rotateX(-Math.PI/2).translate(0,.032,0));lmA('path',new THREE.RingGeometry(.5-.012,.5,40).rotateX(-Math.PI/2).translate(0,.034,0));
+ // landmarks in small towns are drawn larger so they still stand above the houses
+ LM.s=clamp(1.9-.75*R,1,1.5);
+ for(const it of(LANDMARKS[name]||LM_GENERIC)){const[f,...a]=it;K[f](...a)}
+ return{y:y0,x:cx,z:cz}}
+// substations that sit in a town centre move to the plaza's edge, so their lines and yards stay off it
+function plazaNodes(){for(const n of nodeList)for(const p of PLAZAS){const dx=n.x-p.x,dz=n.z-p.z,d=Math.hypot(dx,dz);if(d<p.R+.35){const a=d>1e-3?Math.atan2(dz,dx):hash(n.x,n.z)*6.283;n.x=p.x+Math.cos(a)*(p.R+.4);n.z=p.z+Math.sin(a)*(p.R+.4)}}}
+function finishPlazas(){for(const mk in LM.bins){const m=new THREE.Mesh(merge(LM.bins[mk]),LMM[mk]);m.castShadow=m.receiveShadow=true;scene.add(m);lmMesh.push(m)}LM.bins={}}
 // pylons: galvanised lattice towers (four tapered legs, cross bracing, three pairs of arms)
 function seg(a,b,t){const[ax,ay,az]=a,[bx,by,bz]=b,dx=bx-ax,dy=by-ay,dz=bz-az,L=Math.hypot(dx,dy,dz),g=new THREE.BoxGeometry(t,L,t);
  const q=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(dx/L,dy/L,dz/L));g.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(q));g.translate((ax+bx)/2,(ay+by)/2,(az+bz)/2);return g}
@@ -1243,7 +1417,7 @@ function subGeos(){const B=(w,h,d,x,y,z)=>new THREE.BoxGeometry(w,h,d).translate
 // overhead lines bend around station plots: push the route out of each plot it crosses (going round the side away
 // from the plot's centre), smooth it, then place pylons no further apart than 2.4 and never with a span over a plot
 let PR=null;
-function plotRects(m){return SITES.filter(s=>s.group&&s.t!=='sol'&&siteLayout(s,s.sc)).map(s=>{const L=siteLayout(s,s.sc),a=s.group.rotation.y;return{x:s.x,z:s.z,c:Math.cos(a),n:Math.sin(a),hw:L.w/2+m,hd:L.d/2+m}})}
+function plotRects(m){return SITES.filter(s=>s.group&&s.t!=='sol'&&siteLayout(s,s.sc)).map(s=>{const L=siteLayout(s,s.sc),a=s.group.rotation.y;return{x:s.x,z:s.z,c:Math.cos(a),n:Math.sin(a),hw:L.w/2+m,hd:L.d/2+m,m}}).concat(PLAZAS.map(p=>({x:p.x,z:p.z,c:1,n:0,hw:p.R*.92+m,hd:p.R*.92+m,m:m+p.R*.3})))}
 const inRect=(R,x,z)=>{const dx=x-R.x,dz=z-R.z;return Math.abs(dx*R.c-dz*R.n)<R.hw&&Math.abs(dx*R.n+dz*R.c)<R.hd};
 function pushOut(pts,rs){for(const R of rs){let i=1;while(i<pts.length-1){if(!inRect(R,pts[i][0],pts[i][1])){i++;continue}
   let j=i;while(j<pts.length-1&&inRect(R,pts[j][0],pts[j][1]))j++;
@@ -1252,7 +1426,7 @@ function pushOut(pts,rs){for(const R of rs){let i=1;while(i<pts.length-1){if(!in
   for(let k=i;k<j;k++){let t=0;while(t<5&&inRect(R,pts[k][0]+nx*t,pts[k][1]+nz*t))t+=.04;pts[k]=[pts[k][0]+nx*t,pts[k][1]+nz*t]}
   i=j}}return pts}
 function ohPts(poly){if(!PR)PR=plotRects(.25);const[ax,az]=poly[0],[bx,bz]=poly[poly.length-1];
- const rs=PR.filter(R=>!inRect(R,ax,az)&&!inRect(R,bx,bz));let pts=resample(poly,.2);
+ const core=R=>({...R,hw:R.hw-R.m,hd:R.hd-R.m}),rs=PR.filter(R=>!inRect(core(R),ax,az)&&!inRect(core(R),bx,bz));let pts=resample(poly,.2);
  if(!rs.some(R=>pts.some(([x,z])=>inRect(R,x,z))))return resample(poly,2.4);
  for(let pass=0;pass<4;pass++){pushOut(pts,rs);for(let s=0;s<4;s++)pts=pts.map((p,k)=>k===0||k===pts.length-1?p:[(pts[k-1][0]+2*p[0]+pts[k+1][0])/4,(pts[k-1][1]+2*p[1]+pts[k+1][1])/4])}
  pushOut(pts,rs);
@@ -2352,7 +2526,7 @@ function start(data){
  SITES=RAW.map(([t,name,lon,lat,mw,o])=>({t,name,lon,lat,mw,...o}));
  const nearestNode=(x,z)=>nodeList.reduce((b,n)=>(n.x-x)**2+(n.z-z)**2<(b.x-x)**2+(b.z-z)**2?n:b);
  for(const c of CITIES){const[x,z]=P(c[1],c[2]);c.node=nearestNode(x,z).id}
- buildCities();
+ buildCities();plazaNodes();
  SITES.sort((a,b)=>(a.t==='on'||a.t==='sol')-(b.t==='on'||b.t==='sol'));
  declump();SITES.forEach(s=>{buildSite(s);if(!s.n)s.n=nearestNode(s.x,s.z).id});
  buildTurbines();buildLines();buildNature(terr);buildLineBatches();mergeByType();
