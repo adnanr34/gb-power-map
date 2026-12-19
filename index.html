@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--card:#fffdf6;--line:#e7dfc9;--ink:#2d3a3a;--mute:#6b7a76;--acc:#2f8f6b;--acc2:#e9503f;--round:"Fredoka","Nunito",system-ui,sans-serif}
+:root{color-scheme:light;--card:#fffdf6;--line:#e7dfc9;--ink:#2d3a3a;--mute:#5f6d69;--acc:#277b5b;--acc2:#c93c2b;--round:"Fredoka","Nunito",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden;background:#bfe6f2;color:var(--ink);font:500 15px/1.45 "Nunito",system-ui,sans-serif}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
@@ -147,7 +147,7 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
 .sbox .ic{position:absolute;left:11px;top:9px;color:var(--mute);pointer-events:none}
 #q{width:100%;font:600 14.5px var(--round);color:var(--ink);background:#f6f2e6;border:2px solid transparent;border-radius:12px;padding:7px 34px 7px 36px;min-height:38px}
 #q::placeholder{color:#8a948f}
-#q:focus{outline:none;border-color:#f2b33d;background:#fff}
+#q:focus{outline:none;border-color:#f2b33d;background:#fff}#q:focus-visible{box-shadow:0 0 0 2px #8a5a00}#c:focus-visible{outline:3px solid #f2b33d;outline-offset:-4px}
 #qClear{position:absolute;right:4px;top:4px;min-height:30px;min-width:30px;padding:0;background:transparent;box-shadow:none;color:var(--mute);font-size:18px}
 #results{list-style:none;margin:6px 0 0;padding:4px;max-height:min(330px,52vh);overflow:auto;background:#fff;border-radius:12px;box-shadow:0 6px 20px rgba(30,40,40,.16);position:absolute;left:0;right:0;z-index:5}
 #results li{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:9px;cursor:pointer;font-size:14.5px}
@@ -234,8 +234,8 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
 </style>
 </head>
 <body>
-<canvas id="c" tabindex="0" aria-label="3D map of the GB electricity system"></canvas>
-<div id="labels"></div>
+<main id="map" aria-label="Map"><canvas id="c" tabindex="0" role="img" aria-label="3D map of the GB electricity system. Use the arrow keys to pan, plus and minus to zoom, or search for a station."></canvas>
+<div id="labels" aria-hidden="true" tabindex="-1"></div></main>
 <div id="loading">Building the island…</div>
 
 <header id="hud" class="panel">
@@ -290,6 +290,7 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
  <div class="pane" id="pane-disp" role="tabpanel" aria-labelledby="tab-disp" hidden>
   <label class="tg"><span class="nm">Carbon intensity by region</span><input type="checkbox" class="switch" id="ciT"></label>
   <div id="ciKey" hidden><div class="key"><span class="grad" id="ciGrad"></span></div><div class="key ends"><span>Clean (0 g)</span><span>340+ g CO₂/kWh</span></div><p class="note" style="margin:2px 0 8px">Tap a region for its mix. Live from the <a href="https://carbonintensity.org.uk/" target="_blank" rel="noopener">Carbon Intensity API</a>; Northern Ireland isn't covered.</p></div>
+  <label class="tg"><span class="nm">Colour-blind-friendly colours<small style="display:block">Carbon map and line loads</small></span><input type="checkbox" class="switch" id="cbT"></label>
   <label class="tg">Labels <select id="lblMode" aria-label="Labels" style="margin-left:auto"><option value="key">Key places</option><option value="all">More places</option><option value="off">None</option></select></label>
   <label class="tg"><span class="nm">Animate power flow</span><input type="checkbox" class="switch" id="flowT" checked></label>
   <label class="tg"><span class="nm">Miniature focus (soft edges)</span><input type="checkbox" class="switch" id="tilt" checked></label>
@@ -301,7 +302,7 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
  <div class="head"><h2 id="helpH">Help</h2><button class="icon" data-close="help" aria-label="Close">×</button></div>
  <details open><summary>Getting around</summary>
   <p>Search for a station, town or substation to fly straight to it.</p>
-  <p>Drag to pan. Right-drag or two fingers to rotate. Scroll or pinch to zoom. <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> also pan, and <kbd>/</kbd> jumps to search and <kbd>Esc</kbd> closes panels.</p>
+  <p>Drag to pan. Right-drag or two fingers to rotate. Scroll or pinch to zoom. <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or the arrow keys also pan, <kbd>+</kbd> and <kbd>−</kbd> zoom, <kbd>/</kbd> jumps to search and <kbd>Esc</kbd> closes panels.</p>
   <p>Click a station, line, cable, substation or city for details. Double-click to fly to it.</p></details>
  <details><summary>What you're seeing</summary>
   <p>Live now uses Elexon's national totals by fuel (every 5 minutes) and each interconnector's flow. Station outputs share those totals by capacity, and line flows come from a simplified power-flow model.</p>
@@ -664,7 +665,8 @@ function stack(g,mat,x,y,z,r,h,bands=2){g.add(mesh(cyl(r,r*1.25,h,24),mat,x,y,z)
 // apron: gravel top, concrete sides that drop into the ground, a thin ring in the fuel's colour
 function apron(g,x,z,r,t){let s=groundY(x,z),lo=s,n=1;for(let a=0;a<12;a++){const y=groundY(x+Math.cos(a*.5236)*r*.85,z+Math.sin(a*.5236)*r*.85);s+=y;n++;lo=Math.min(lo,y)}
  const y=Math.max(s/n,.12);g.position.y=y;const dep=y-Math.min(lo,y)+.6;
- g.add(mesh(new THREE.CylinderGeometry(r,r*1.03,dep,48).translate(0,.03-dep/2,0),[SM.conc2,SM.gravel,SM.conc2],0,0,0,false));
+ // sides and top as separate single-material meshes, so every station's apron merges into a few draw calls
+ g.add(mesh(new THREE.CylinderGeometry(r,r*1.03,dep,48,1,true).translate(0,.03-dep/2,0),SM.conc2,0,0,0,false));g.add(mesh(new THREE.CircleGeometry(r,48).rotateX(-Math.PI/2).translate(0,.03,0),SM.gravel,0,0,0,false));
  const ring=new THREE.Mesh(new THREE.RingGeometry(r*.93,r*.985,64),SRING[t]);ring.rotation.x=-Math.PI/2;ring.position.y=.034;g.add(ring)}
 // yard clutter: finned transformers, domed tanks, small sheds with pitched roofs
 function yard(g,sc,cx,cz,w,d,n){for(let i=0;i<n;i++){const px=cx+(rnd()-.5)*w,pz=cz+(rnd()-.5)*d,k=rnd();
@@ -1195,9 +1197,18 @@ async function ciFetch(){const j=r=>{if(!r.ok)throw new Error('HTTP '+r.status);
  const[n,r]=await Promise.all([fetch(`${CI_API}/intensity/${now}/pt24h`).then(j),fetch(`${CI_API}/regional/intensity/${now}/pt24h`).then(j)]);
  CI=ciBuild(n.data||[],r.data||[]);ciSrc='direct';ciRefresh()}
 // the half-hour slot for the time on screen (now, or the replayed moment)
-function ciSlot(){if(!CI||!CI.t.length)return-1;const T=VIEW?Date.parse(VIEW.at):Date.now();let k=CI.t.length-1;while(k>0&&CI.t[k]>T)k--;return CI.t[k]>T+18e5||T-CI.t[k]>36e5?-1:k}
+function ciSlot(){if(!CI||!CI.t.length)return-1;// a saved snapshot (no live fetch) shows carbon at the same time as its electricity figures
+ const T=VIEW?Date.parse(VIEW.at):ciSrc==='embedded'&&typeof liveSrc!=='undefined'&&liveSrc!=='direct'&&LIVE&&LIVE.at?Date.parse(LIVE.at):Date.now();let k=CI.t.length-1;while(k>0&&CI.t[k]>T)k--;return CI.t[k]>T+18e5||T-CI.t[k]>36e5?-1:k}
 const ciNat=()=>{const k=ciSlot();if(k<0)return null;let v=CI.nat[k],i=k;while(v==null&&i>0)v=CI.nat[--i];return v==null?null:{v,idx:CI.ni[i]}};
 const CI_STOPS=[[0,0x1f9e8f],[90,0x7fc35a],[170,0xf2c14e],[250,0xee7b3a],[340,0xc8423a]];
+// colour-blind-friendly option: blue to brown with steady steps in lightness, so neighbouring levels stay distinct with red-, green- or blue-weak sight
+const CB_PAL={std:{ci:[0x1f9e8f,0x7fc35a,0xf2c14e,0xee7b3a,0xc8423a],ln:[0x5ad8ff,0xfff27a,0xff4a3d]},cb:{ci:[0x1d5fa8,0x5aa3d8,0xe8dc9a,0xe08b2c,0x8f3a14],ln:[0x3f8fd6,0xf2e06a,0xb5470f]}};
+let CB=false;try{CB=localStorage.getItem('gbmap.cb')==='1'}catch(e){}
+function cbGrads(){const c=new THREE.Color();$('heatGrad').style.background=`linear-gradient(90deg,${[0,.2,.4,.6,.8,1].map(f=>'#'+loadColor(f,c).getHexString()).join(',')})`;
+ $('ciGrad').style.background=`linear-gradient(90deg,${CI_STOPS.map(s=>'#'+new THREE.Color(s[1]).getHexString()).join(',')})`}
+function setCB(on,save){CB=!!on;const P=CB_PAL[CB?'cb':'std'];P.ci.forEach((h,i)=>CI_STOPS[i][1]=h);cLo.setHex(P.ln[0]);cMid.setHex(P.ln[1]);cHi.setHex(P.ln[2]);
+ if(save)try{localStorage.setItem('gbmap.cb',CB?'1':'0')}catch(e){}
+ const t=$('cbT');if(t)t.checked=CB;cbGrads();if(typeof paintLines==='function')paintLines();ciPaint(true);if(typeof renderMix==='function')renderMix();if(selected&&typeof renderCard==='function')renderCard()}
 function ciColor(v,c=new THREE.Color()){const S=CI_STOPS;if(v<=S[0][0])return c.setHex(S[0][1]);for(let i=1;i<S.length;i++)if(v<=S[i][0]){const f=(v-S[i-1][0])/(S[i][0]-S[i-1][0]);return c.setHex(S[i-1][1]).lerp(new THREE.Color(S[i][1]),f)}return c.setHex(S[S.length-1][1])}
 function ciGrid(){if(CIG)return CIG;const g=new Uint8Array(HW*HH),sd=CI_SEEDS.map(([id,lo,la])=>{const[x,z]=P(lo,la);return[id,x,z]}),cs={};
  for(let j=0;j<HH;j++)for(let i=0;i<HW;i++){const k=j*HW+i;if(HY[k]<=.05)continue;const x=HM.x0+i*HST,z=HM.z0+j*HST;let b=1e9,id=0;
@@ -1235,7 +1246,7 @@ function ciCard(S_){const k=ciSlot(),id=S_.id;if(k<0)return`<div class="ct"><i><
   <p class="mute">${mix.slice(0,4).map(([f,p])=>`${CI_FN[f]||f} ${Math.round(p)}%`).join(' · ')}</p>
   <p class="mute">Half-hourly regional estimate from the <a href="https://carbonintensity.org.uk/" target="_blank" rel="noopener">Carbon Intensity API</a> (NESO). Region outlines on the map are approximate.</p>`}
 function buildCI(){$('ciT').onchange=e=>setCI(e.target.checked);
- $('ciGrad').style.background=`linear-gradient(90deg,${CI_STOPS.map(s=>'#'+new THREE.Color(s[1]).getHexString()).join(',')})`;
+ $('cbT').onchange=e=>setCB(e.target.checked,true);setCB(CB);
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.ciShow');if(b){e.stopPropagation();setCI(!state.ci);renderMix()}},true);
  syncCI();ciFetch().catch(()=>{});setInterval(()=>ciFetch().catch(()=>{}),15*60e3)}
 /* ---------- shareable links: the view lives in the URL fragment (#...), so nothing goes to a server ---------- */
@@ -1478,7 +1489,7 @@ function waterPatch(m){const prev=m.onBeforeCompile;
  m.customProgramCacheKey=()=>'wc|'+(prev?prev.toString():'');m.needsUpdate=true}
 
 // one lumpy cumulus puff: a squashed sphere, flat underneath, bumpy on top
-function puffGeo(){const g=new THREE.SphereGeometry(1,22,14),p=g.attributes.position,v=new THREE.Vector3();
+function puffGeo(){const g=new THREE.SphereGeometry(1,16,10),p=g.attributes.position,v=new THREE.Vector3();
  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const n=wxNoise(v.x*2.3+5,v.z*2.3+v.y*1.7)*.22+wxNoise(v.x*3.4+1,v.y*3.4+v.z*2)*.05;v.multiplyScalar(1+n-.12);
   v.y=v.y<-.18?-.18-(v.y+.18)*.15:v.y*.82;p.setXYZ(i,v.x,v.y,v.z)}
  // soft sphere normals: the lumps show in the outline, the shading stays smooth like cotton wool
@@ -1569,7 +1580,7 @@ function stepWeather(){const now=performance.now(),dt=Math.min(.5,(now-wxLast)/1
  const live=wxLive(),on=C.cover>.01||WX.slots.some(s=>s.a>.01);im.visible=on;
  const W=WX_X1-WX_X0,H=WX_Z1-WX_Z0,thr=1-C.cover,pAmt=Math.max(C.rain,C.snow),pr=WX.pr;pr.visible=on&&pAmt>.01;
  if(on){_wc.setHex(0xffffff).lerp(WX_GREY,C.grey);WX.mat.color.copy(_wc).multiplyScalar(1-.42*n);WX.fill.value=(1-.5*C.grey)*(1-.55*n);
-  const cen=im.geometry.attributes.aCen.array;
+  const cen=im.geometry.attributes.aCen.array;let k=0;
   for(const s of WX.slots){let x=s.bx+WX.ox,z=s.bz+WX.oz;x=WX_X0+((x-WX_X0)%W+W)%W;z=WX_Z0+((z-WX_Z0)%H+H)%H;s.wx=x;s.wz=z;
    // fade at the wrap-around edges so clouds never pop
    const edge=Math.min(x-WX_X0,WX_X1-x,z-WX_Z0,WX_Z1-z),ef=clamp(edge/6,0,1);
@@ -1579,11 +1590,12 @@ function stepWeather(){const now=performance.now(),dt=Math.min(.5,(now-wxLast)/1
    // in cloudier weather, open a clear view where you're looking: clouds thin towards the middle of the screen and frame the edges
    if(cv>.16){_wv.set(x,s.y,z).project(camera);if(_wv.z<1){const rr=Math.hypot(_wv.x,_wv.y*.85),h=clamp((cv-.16)/.24,0,1),e=clamp((rr-.26)/.5,0,1);cs*=1-h*(1-e*e*(3-2*e))}}
    const g=s.a*s.sz*(.85+.1*C.grey)*cs;
-   for(let i=0;i<s.puffs.length;i++){const p=s.puffs[i],c=Math.cos(s.yaw),sn=Math.sin(s.yaw),lx=(p.dx*c-p.dz*sn)*s.sz,lz=(p.dx*sn+p.dz*c)*s.sz,sc=p.s*g;
-    _wv.set(x+lx,s.y+p.dy*s.sz*s.a,z+lz);_ws.set(sc*1.15,sc*(.85-.08*C.grey),sc);_wm.compose(_wv,_wq.setFromAxisAngle(_wy,s.yaw+i),_ws);im.setMatrixAt(s.i0+i,_wm);cen.set([x,s.y,z],(s.i0+i)*3)}
+   // only visible puffs are drawn: hidden ones used to be shrunk to nothing but still cost their triangles
+   if(g>.004)for(let i=0;i<s.puffs.length;i++){const p=s.puffs[i],c=Math.cos(s.yaw),sn=Math.sin(s.yaw),lx=(p.dx*c-p.dz*sn)*s.sz,lz=(p.dx*sn+p.dz*c)*s.sz,sc=p.s*g;
+    _wv.set(x+lx,s.y+p.dy*s.sz*s.a,z+lz);_ws.set(sc*1.15,sc*(.85-.08*C.grey),sc);_wm.compose(_wv,_wq.setFromAxisAngle(_wy,s.yaw+i),_ws);im.setMatrixAt(k,_wm);cen[k*3]=x;cen[k*3+1]=s.y;cen[k*3+2]=z;k++}
    // rain or snow falls from the heavier clouds only (and keeps falling under clouds that dissolve near the camera)
    if(pr.visible){const ps=clamp((s.a-.45)/.4,0,1)*(live?clamp(Math.max(L.r,L.s)*1.6,0,1):1);if(ps>.02){_wv.set(x,s.y-.25,z);_ws.set(1.7*s.sz*ps,s.y-.25,1.7*s.sz*ps);_wm.compose(_wv,_wq.identity(),_ws);pr.setMatrixAt(s.j,_wm)}else pr.setMatrixAt(s.j,_wz)}}
-  im.instanceMatrix.needsUpdate=true;im.geometry.attributes.aCen.needsUpdate=true;
+  im.count=k;im.instanceMatrix.needsUpdate=true;im.geometry.attributes.aCen.needsUpdate=true;
   if(pr.visible){pr.instanceMatrix.needsUpdate=true;const snowy=C.snow>C.rain,u=precipMat.uniforms;u.uMode.value=snowy?1:0;u.uAmt.value=pAmt*(snowy?1:.9)*(snowy?1:1-.45*n);
    u.uT.value=wxTime*mv+(mv?0:.37);u.uWind.value.set(C.dx*(.3+C.wind),C.dz*(.3+C.wind));u.uCol.value.setHex(snowy?0xffffff:0xe4ecf4).multiplyScalar(1-.5*n)}}
  // gusts: faint streaks near what you're looking at, only in strong wind
@@ -1854,10 +1866,12 @@ function start(data){
  $('loading').style.opacity=0;setTimeout(()=>$('loading').remove(),700);
  const clock=new THREE.Clock(),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let time=0,frame=0;
  const fwd=new THREE.Vector3(),right=new THREE.Vector3(),hot=new THREE.Color();
- renderer.setAnimationLoop(()=>{const dt=Math.min(.05,clock.getDelta());time+=dt;frame++;renderer.shadowMap.needsUpdate=frame%2===0;
+ renderer.setAnimationLoop(()=>{const dt=Math.min(.05,clock.getDelta());time+=dt;frame++;renderer.shadowMap.needsUpdate=frame%(WX.mesh&&WX.mesh.visible?2:10)===0;
   if(tween){tween.t+=dt/1.4;const k=tween.t>=1?1:1-(1-tween.t)**3;controls.target.lerpVectors(tween.ft,tween.tt,k);camera.position.lerpVectors(tween.fp,tween.tp,k);if(tween.t>=1)tween=null}
   const kx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),kz=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);
   if(kx||kz){fwd.subVectors(controls.target,camera.position).setY(0).normalize();right.crossVectors(fwd,camera.up);const sp=camera.position.distanceTo(controls.target)*.9*dt;const mv=fwd.multiplyScalar(-kz*sp).add(right.multiplyScalar(kx*sp));controls.target.add(mv);camera.position.add(mv)}
+  // keyboard zoom: + and - (or = and _)
+  const kzm=(keys['+']||keys['=']?1:0)-(keys['-']||keys['_']?1:0);if(kzm){const off=camera.position.clone().sub(controls.target),d=clamp(off.length()*(1-kzm*1.3*dt),controls.minDistance,controls.maxDistance);camera.position.copy(controls.target).add(off.setLength(d))}
   const before=controls.target.clone();controls.target.x=clamp(controls.target.x,-40,40);controls.target.z=clamp(controls.target.z,-75,65);camera.position.add(controls.target.clone().sub(before));
   controls.update();
   const zoom=camera.position.distanceTo(controls.target);pylons.mesh.visible=!!state.lf.oh&&zoom<90;

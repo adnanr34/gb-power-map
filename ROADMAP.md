@@ -4,11 +4,14 @@ Planned updates, in suggested order. Nothing here is built yet. Tick items off a
 
 ## Next up
 
-1. **Performance, quality and accessibility review**
-   - Frame rate and loading time on phones and older laptops
-   - Colour-blind-safe colours: the carbon map and line-load colours run green to red. Add an alternative palette or patterns.
-   - Text view: a table of today's figures, for screen readers and people without 3D graphics
-   - Simpler 2D "lite" mode for low-end devices
+1. **Performance, quality and accessibility review** (started 2026-12-19)
+   - [x] Frame rate: clouds draw only visible puffs with lighter geometry; station aprons merged; shadows redrawn less often. Triangles per frame about 3.4M → 1.1M, draw calls 343 → 150 (desktop) and 350 → 170 (phone).
+   - [x] Colour-blind-safe colours: optional blue-to-brown palette for the carbon map and line loads
+   - [x] Text contrast to WCAG AA, visible keyboard focus on the map and search, keyboard zoom, map landmark (automated audit: 27 issues → 0)
+   - [x] Carbon layer shows in the saved-snapshot view (artifact copy)
+   - [ ] Terrain images as WebP (about 390 KB smaller, needs a visual check of hill shading)
+   - [ ] Text view: a table of today's figures, for screen readers and people without 3D graphics
+   - [ ] Simpler 2D "lite" mode for low-end devices
 
 2. **Cel-shaded art style**: clean, crisp cel-shaded animation look, offered as a switchable style first
 
