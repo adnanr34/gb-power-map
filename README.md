@@ -13,10 +13,13 @@ Live at **https://adnanr34.github.io/gb-power-map/**
   their own output: each unit's physical notification for the current half-hour, overridden by any
   accepted National Grid instruction (BOALF). Stations without unit data, such as the regional onshore
   wind clusters and solar, are estimated and labelled as such.
+- **24-hour replay:** press *24h* on the stats bar to scrub or play back the last day in 5-minute
+  steps: the mix, line flows, per-station output and the lighting all follow the replayed time
+  (weather stays live). Press *Live* to return to now.
 - **Live weather:** current conditions at 25 places across GB and Northern Ireland come from Open-Meteo
   every 15 minutes. Clouds, rain, snow, fog, wind and thunderstorms appear where they're reported.
   Weather presets are also available.
-- **Day and night** follow your clock.
+- **Day and night** follow your clock, or the replayed time.
 
 Contains BMRS data © Elexon Limited copyright and database right.
 Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0).
