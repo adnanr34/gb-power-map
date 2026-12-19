@@ -18,6 +18,7 @@ Planned updates, in suggested order. Nothing here is built yet. Tick items off a
    - [x] *Illustrated* style in Layers → Display: banded light and hard-edged shadows on every model, ink outlines from depth edges, flatter terrain detail, deeper blue sea, cool blue shade, flat cartoon steam. Kept in share links (`style=cel`). Miniature stays the default
    - [x] Fixed: dark horizontal stripes across the map in Illustrated (hard-edged cloud shadows; clouds no longer cast shadows in that style)
    - [x] *Toy town* style: bright isometric-game look with vivid green land, clean blue sea, soft light shadows, glossy colour and no blur (`style=toy`)
+   - [x] *Illustrated, no outlines* (`style=flat`): the illustrated look without ink lines, with soft, lighter shadows so cloud shadows can stay. To compare with Illustrated and keep one
    - [ ] Possible next steps: seasonal looks for Toy town (autumn trees, snow-covered winter, spring flowers), stylised water (foam edges), a hand-painted sky, outline thickness that grows close up
 
 3. **Loading and welcome screens**

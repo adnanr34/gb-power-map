@@ -35,7 +35,8 @@ Live at **https://adnanr34.github.io/gb-power-map/**
   pauses while it's on. It's offered automatically if the 3D map stays slow at its lowest quality, and remembered on
   the device. Browsers without WebGL get the 2D map automatically, with a short note explaining why.
 - **Art style:** *Layers → Display → Art style* switches between *Miniature* (the default tilt-shift look),
-  *Illustrated* (flat banded colour, crisp shadows and ink outlines, like a cel-shaded animation) and *Toy town*
+  *Illustrated* (flat banded colour, crisp shadows and ink outlines, like a cel-shaded animation), *Illustrated, no
+  outlines* (the same look without ink lines, with softer shadows including cloud shadows) and *Toy town*
   (bright and glossy, like an isometric city game). Share links keep the style you're using. The 2D map keeps its own flat look.
 - **Accessibility:** *Layers → Display → Colour-blind-friendly colours* switches the carbon map and line
   loads to a blue-to-brown palette that stays readable with red-, green- or blue-weak colour vision (remembered
