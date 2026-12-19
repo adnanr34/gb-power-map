@@ -536,7 +536,7 @@ float tn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(th(i)
 }
 
 const occupied=[];const occ=(x,z,r)=>occupied.push([x,z,r]);const isOcc=(x,z)=>occupied.some(([a,b,r])=>(a-x)**2+(b-z)**2<r*r);
-const hitMat=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false});
+const hitMat=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false,visible:false});
 const hits=[],emitters=[],turb={off:[],on:[]};
 /* ---------- station models: matte scale-model buildings on concrete aprons ---------- */
 const SM={
@@ -565,6 +565,14 @@ function yard(g,sc,cx,cz,w,d,n){for(let i=0;i<n;i++){const px=cx+(rnd()-.5)*w,pz
  else if(k<.7)g.add(mesh(cyl(.05*sc,.05*sc,.07*sc,14),SM.white,px,.03,pz));
  else g.add(mesh(box(.14*sc,.07*sc,.1*sc),SM.clad,px,.03,pz))}}
 function hall(g,w,h,d,mat,x,z,roof=SM.roof){g.add(mesh(box(w,h,d),mat,x,.03,z),mesh(box(w*1.01,h*.06,d*1.01),roof,x,.03+h,z))}
+function mergeStatic(g){g.updateMatrixWorld(true);const inv=new THREE.Matrix4().copy(g.matrixWorld).invert(),B=new Map(),m=new THREE.Matrix4();
+ g.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||Array.isArray(o.material)||o.material===hitMat||o.material.map||o.material.vertexColors||!o.visible||o.children.length||Object.keys(o.userData).length)return;
+  const k=o.material.uuid+'|'+o.castShadow+'|'+o.receiveShadow+'|'+o.renderOrder;if(!B.has(k))B.set(k,[]);B.get(k).push(o)});
+ for(const list of B.values()){if(list.length<2)continue;const parts=list.map(o=>{const ge=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();if(!ge.attributes.normal)ge.computeVertexNormals();ge.applyMatrix4(m.multiplyMatrices(inv,o.matrixWorld));return ge});
+  const n=parts.reduce((a,q)=>a+q.attributes.position.count,0),pos=new Float32Array(n*3),nor=new Float32Array(n*3);let off=0;
+  for(const q of parts){const c=q.attributes.position.count;for(let i=0;i<c;i++){pos[(off+i)*3]=q.attributes.position.getX(i);pos[(off+i)*3+1]=q.attributes.position.getY(i);pos[(off+i)*3+2]=q.attributes.position.getZ(i);nor[(off+i)*3]=q.attributes.normal.getX(i);nor[(off+i)*3+1]=q.attributes.normal.getY(i);nor[(off+i)*3+2]=q.attributes.normal.getZ(i)}off+=c;q.dispose()}
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('normal',new THREE.BufferAttribute(nor,3));geo.computeBoundingSphere();
+  const f=list[0],mm=new THREE.Mesh(geo,f.material);mm.castShadow=f.castShadow;mm.receiveShadow=f.receiveShadow;mm.renderOrder=f.renderOrder;for(const o of list)o.parent.remove(o);g.add(mm)}}
 function buildSite(s){
  let[x,z]=P(s.lon,s.lat);
  const wantSea=s.t==='off',t=tileAt(x,z);
@@ -635,7 +643,7 @@ function buildSite(s){
   for(let i=0;i<4;i++)g.add(mesh(box(.015,.16,.015),SM.steel,-.4+i*.12,.03,.45));
   foot=.8;top=.55;
  }
- g.traverse(o=>{if(o.isMesh&&o.material!==hitMat)o.castShadow=o.receiveShadow=true});
+ g.traverse(o=>{if(o.isMesh&&o.material!==hitMat)o.castShadow=o.receiveShadow=true});mergeStatic(g);
  const hit=new THREE.Mesh(new THREE.CylinderGeometry(foot,foot,top+.6,6).translate(0,(top+.6)/2-.3,0),hitMat);hit.userData.site=s;g.add(hit);hits.push(hit);
  s.foot=foot;s.top=g.position.y+top;
  if(s.t!=='off')occ(x,z,foot+.3);
@@ -890,7 +898,7 @@ function renderCard(){const c=$('card'),b=$('cardBody');if(!selected){c.hidden=t
   <div class="kv"><span>Generation fed in</span><b>${fmt(S_.gen)} MW</b></div><div class="kv"><span>Local demand</span><b>${fmt(S_.dem)} MW</b></div>
   <div class="kv"><span>Net</span><b>${net>=0?'Exports '+fmt(net):'Draws '+fmt(-net)} MW</b></div>
   <p class="mute">Lines to ${lines.filter(l=>l.a===S_||l.b===S_).map(l=>esc((l.a===S_?l.b:l.a).name)).join(', ')}</p>`}
- else if(S_.city){const c_=S_.city;h=`<div class="ct" style="--c:#f2c14e"><i></i>Demand centre</div><h2>${esc(c_[0])}</h2>
+ else if(CITIES.includes(S_)){const c_=S_;h=`<div class="ct" style="--c:#f2c14e"><i></i>Demand centre</div><h2>${esc(c_[0])}</h2>
   <div class="kv"><span>Demand now (approx.)</span><b>${fmt(c_.mw)} MW</b></div><div class="kv"><span>Share of GB demand</span><b>${(c_.mw/R.demand*100).toFixed(1)}%</b></div><p class="mute">Supplied from ${esc(NI[c_.node].name)} substation.</p>`}
  b.innerHTML=h;cardDeco()}
 
@@ -1030,7 +1038,7 @@ function waterPatch(m){const prev=m.onBeforeCompile;
  m.customProgramCacheKey=()=>'wc|'+(prev?prev.toString():'');m.needsUpdate=true}
 
 // one lumpy cumulus puff: a squashed sphere, flat underneath, bumpy on top
-function puffGeo(){const g=new THREE.SphereGeometry(1,30,20),p=g.attributes.position,v=new THREE.Vector3();
+function puffGeo(){const g=new THREE.SphereGeometry(1,22,14),p=g.attributes.position,v=new THREE.Vector3();
  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);const n=wxNoise(v.x*2.3+5,v.z*2.3+v.y*1.7)*.22+wxNoise(v.x*3.4+1,v.y*3.4+v.z*2)*.05;v.multiplyScalar(1+n-.12);
   v.y=v.y<-.18?-.18-(v.y+.18)*.15:v.y*.82;p.setXYZ(i,v.x,v.y,v.z)}
  // soft sphere normals: the lumps show in the outline, the shading stays smooth like cotton wool
@@ -1343,11 +1351,11 @@ function start(data){
  camera.position.set(-1,95,62);controls.target.set(-1,0,-6);controls.update();
  flyTo(-1,14,105,.75);
  const resize=()=>{const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);rtA.setSize(w*DPR,h*DPR);rtB.setSize(w*DPR,h*DPR);tilt.uniforms.res.value.set(w*DPR,h*DPR);camera.aspect=w/h;camera.updateProjectionMatrix();U_PIX.value=2*Math.tan(camera.fov*DEG/2)/h};
- addEventListener('resize',resize);resize();
+ addEventListener('resize',resize);resize();renderer.shadowMap.autoUpdate=false;
  $('loading').style.opacity=0;setTimeout(()=>$('loading').remove(),700);
  const clock=new THREE.Clock(),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let time=0,frame=0;
  const fwd=new THREE.Vector3(),right=new THREE.Vector3(),hot=new THREE.Color();
- renderer.setAnimationLoop(()=>{const dt=Math.min(.05,clock.getDelta());time+=dt;frame++;
+ renderer.setAnimationLoop(()=>{const dt=Math.min(.05,clock.getDelta());time+=dt;frame++;renderer.shadowMap.needsUpdate=frame%2===0;
   if(tween){tween.t+=dt/1.4;const k=tween.t>=1?1:1-(1-tween.t)**3;controls.target.lerpVectors(tween.ft,tween.tt,k);camera.position.lerpVectors(tween.fp,tween.tp,k);if(tween.t>=1)tween=null}
   const kx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),kz=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);
   if(kx||kz){fwd.subVectors(controls.target,camera.position).setY(0).normalize();right.crossVectors(fwd,camera.up);const sp=camera.position.distanceTo(controls.target)*.9*dt;const mv=fwd.multiplyScalar(-kz*sp).add(right.multiplyScalar(kx*sp));controls.target.add(mv);camera.position.add(mv)}
@@ -1358,7 +1366,7 @@ function start(data){
   if(anim){for(const l of lines){if(l.planned)continue;const f=l.flow/l.rating,v=Math.abs(l.flow)>5?Math.sign(f)*(.15+1.4*Math.min(Math.abs(f),1.3))*dt:0;for(const p of l.parts)p.m.material.uniforms.uOff.value+=v}
    for(const c of cables){const s=c.site,f=s.mw?s.out/s.mw:0,v=(s.t==='off'?1:-1)*Math.sign(f)*(.15+1.2*Math.abs(f))*dt*(Math.abs(s.out)>5?1:0);for(const p of s.parts)p.m.material.uniforms.uOff.value+=s.t==='ic'?-v:v}
    spinTurbines(time,(state.wind/100)*4.5)}else if(frame===1)spinTurbines(0,0);
-  for(const e of emitters){const a=state.f[e.site.t]?clamp(e.site.out/e.site.mw,0,1):0;for(const sp of e.parts){let t=anim?(sp.userData.ph+time*.25)%1:sp.userData.ph;sp.position.set(e.pos.x+t*.7*e.sz,e.pos.y+t*2*e.sz,e.pos.z-t*.3);const s=(.35+t*1.2)*e.sz;sp.scale.set(s,s,s);sp.material.opacity=a*(1-t)*.9;sp.visible=a>.02}}
+  for(const e of emitters){const a=state.f[e.site.t]?clamp(e.site.out/e.site.mw,0,1):0;for(const sp of e.parts){let t=anim?(sp.userData.ph+time*.25)%1:sp.userData.ph;sp.position.set(e.pos.x+t*.7*e.sz,e.pos.y+t*2*e.sz,e.pos.z-t*.3);const s=(.35+t*1.2)*e.sz;sp.scale.set(s,s,s);sp.material.opacity=a*(1-t)*.9;sp.visible=sp.material.opacity>.01;sp.visible=a>.02}}
   stepTod(dt);stepWeather();stepNight(time);
   if(selected&&selected.kv!==undefined){const L=selected;lineLbl.el.textContent=`${fmt(Math.abs(L.flow))} MW`;lineLbl.w=0;lineLbl.pos.set((L.a.x+L.b.x)/2,2,(L.a.z+L.b.z)/2)}
   if(state.tilt){renderer.setRenderTarget(rtA);renderer.render(scene,camera);tilt.uniforms.t.value=rtA.texture;tilt.uniforms.dir.value.set(1,0);tilt.uniforms.fin.value=0;renderer.setRenderTarget(rtB);renderer.render(postScene,postCam);
