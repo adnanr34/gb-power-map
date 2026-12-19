@@ -1,15 +1,21 @@
 # GB power map
 
-An explorable 3D map of Great Britain's electricity system, drawn as a hex-tiled strategy-game world.
+An explorable 3D map of Great Britain's electricity system in a miniature, tilt-shift style.
 Power stations, wind farms, hydro, solar and interconnectors are sized by capacity, and transmission
-lines (thicker for higher voltage) carry animated flows.
+lines and cables (thicker for higher voltage) carry animated flows.
 
-**Live now** mode fetches real-time generation by fuel type and per-interconnector flows from
-Elexon's BMRS API every 5 minutes, straight from the browser. Station outputs are national totals
-shared out by capacity, and line flows come from a simplified DC power-flow model. The other
-scenarios use approximate data (c. 2025).
+Live at **https://adnanr34.github.io/gb-power-map/**
+
+- **Live generation:** *Live now* mode fetches real-time generation by fuel type and per-interconnector
+  flows from Elexon's BMRS API every 5 minutes, straight from the browser. Station outputs are national
+  totals shared out by capacity, and line flows come from a simplified DC power-flow model. The other
+  scenarios use approximate data (c. 2025). Tap the stats bar for the full generation mix.
+- **Live weather:** current conditions at 25 places across GB and Northern Ireland come from Open-Meteo
+  every 15 minutes. Clouds, rain, snow, fog, wind and thunderstorms appear where they're reported.
+  Weather presets are also available.
+- **Day and night** follow your clock.
 
 Contains BMRS data © Elexon Limited copyright and database right.
+Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0).
 
-Open `index.html` in a browser, or serve the folder with any static host (GitHub Pages: Settings → Pages →
-Deploy from branch → `main` / root).
+Open `index.html` in a browser, or serve the folder with any static host.

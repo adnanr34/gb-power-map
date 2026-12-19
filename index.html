@@ -132,12 +132,14 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
 #results .none{color:var(--mute);cursor:default}
 #hudBody{margin-top:2px}
 .drawer,#sky{z-index:4}
-#sky{width:300px;padding:12px 14px}
+#sky{width:344px;padding:12px 14px}
 #sky:not(.sheet){top:70px;left:12px}
 .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#f1ecdd;border-radius:12px;padding:3px}
 .seg button{background:transparent;box-shadow:none;font-size:13px;padding:5px 4px;min-height:32px}
 .seg button[aria-checked=true]{background:#fff;color:#24553f;box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.wgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.wgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.wgrid button[data-k=live]{grid-column:span 2}
+@media(max-width:420px){.wgrid{grid-template-columns:repeat(4,1fr)}}
 .wgrid button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 5px;font-size:11.5px;min-height:56px;background:#f6f2e6}
 .wgrid button svg{width:26px;height:26px}
 .wgrid button[aria-checked=true]{background:#dff0e7;box-shadow:inset 0 0 0 2px var(--acc);color:#1f5a40}
@@ -234,9 +236,9 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
  <div class="head row"><h2 id="skyH" style="font:600 18px var(--round);margin:0;flex:1">Sky</h2><button class="icon" data-close="sky" aria-label="Close">×</button></div>
  <div class="lab" id="todL">Time of day</div>
  <div class="seg" id="todSeg" role="radiogroup" aria-labelledby="todL"></div>
- <div class="lab" id="wxL">Weather <span style="font-weight:500">(demo)</span></div>
+ <div class="lab" id="wxL">Weather</div>
  <div class="wgrid" id="wxGrid" role="radiogroup" aria-labelledby="wxL"></div>
- <p class="note">Weather is a preview for now: real conditions come later. Wind turbines always follow the grid data.</p>
+ <p class="note" id="wxNote" aria-live="polite"></p>
 </aside>
 
 <aside id="layers" class="panel drawer" role="dialog" aria-labelledby="layersH" hidden>
@@ -274,7 +276,7 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
   <p>In Live now the light follows your clock: the sun's height for Britain today at your local time, so evenings bring town lights, lit stations and blinking aviation lights on chimneys and turbines. Change it, or try demo weather, with the sky button at the top.</p>
   <p>The other scenarios use approximate capacities and locations (c. 2025) and let you set wind and demand.</p>
   <p>The landscape is real relief and sea-floor depth, exaggerated about 20 times vertically. Northern Ireland and the rest of Ireland are shown for context: they run on the all-island electricity market, so only the Moyle and other interconnector flows come from GB data.</p>
-  <p class="note">Contains BMRS data © Elexon Limited copyright and database right. Relief from AWS Terrain Tiles (Mapzen; SRTM, GMTED, ETOPO1 and others). Coastlines and lakes from Natural Earth.</p></details>
+  <p class="note">Contains BMRS data © Elexon Limited copyright and database right. Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0). Relief from AWS Terrain Tiles (Mapzen; SRTM, GMTED, ETOPO1 and others). Coastlines and lakes from Natural Earth.</p></details>
 </aside>
 
 <section id="card" class="panel" hidden aria-live="polite"><div class="tools"><button id="cardFly" aria-label="Fly to this" title="Fly to this"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button><button id="cardMin" aria-expanded="true" aria-label="Collapse details">▴</button><button id="close" aria-label="Close">×</button></div><div id="cardBody"></div></section>
@@ -442,7 +444,7 @@ const REGIONS=[['All GB',-1,-8,150],['Northern Ireland',-26,3,42],['Scotland',-1
 const UG=new Set(['IVER-ELST','ELST-BARK','BARK-ROWD']);
 
 /* ---------- state ---------- */
-const state={scen:'live',wind:50,demand:30,f:{},lf:{oh:1,ug:1,ss:1},labels:'key',flow:true,heat:false,tilt:true,tod:'auto',wx:'off',quality:'auto',ui:{hud:innerWidth>=700,bar:true}};
+const state={scen:'live',wind:50,demand:30,f:{},lf:{oh:1,ug:1,ss:1},labels:'key',flow:true,heat:false,tilt:true,tod:'auto',wx:'live',quality:'auto',ui:{hud:innerWidth>=700,bar:true}};
 Object.keys(TYPES).forEach(k=>state.f[k]=1);
 
 /* ---------- renderer: full resolution, soft shadows, glossy toy materials, tilt-shift pass ---------- */
@@ -1072,7 +1074,7 @@ function buildNight(){const rnd=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)
 function stepNight(time){nightMat.uniforms.uT.value=time;nightMat.uniforms.uS.value=innerHeight/(2*Math.tan(camera.fov*DEG/2))*.7;
  const n=U_NIGHT.value,on=n>.01;for(const k in nightGrp)nightGrp[k].visible=on&&(k==='town'||k==='pools'||k==='sub'?true:!!state.f[k]);
  if(poolMat)poolMat.opacity=n*.55}
-/* ---------- weather (demo presets): cotton-wool clouds, rain, storms, fog, snow, wind ---------- */
+/* ---------- weather (live from Open-Meteo, or presets): cotton-wool clouds, rain, storms, fog, snow, wind ---------- */
 // cover: share of sky with cloud; grey: how dark and heavy; wind 0..1 and the bearing it blows FROM; rain/snow/fog/storm 0..1
 const WX_PRESETS={
  off:{cover:0,grey:0,wind:.3,from:225},
@@ -1189,9 +1191,10 @@ WX.fill={value:1};
 const _wm=new THREE.Matrix4(),_wq=new THREE.Quaternion(),_wv=new THREE.Vector3(),_ws=new THREE.Vector3(),_wy=new THREE.Vector3(0,1,0),_wc=new THREE.Color(),_wz=new THREE.Matrix4().makeScale(0,0,0);
 let wxTime=0,wxLast=performance.now();const wxMQ=matchMedia('(prefers-reduced-motion: reduce)');let wxReduce=wxMQ.matches;wxMQ.addEventListener?.('change',e=>wxReduce=e.matches);
 const WX_GREY=new THREE.Color(0x9aa3ad);
-function setWeather(){const p=WX_PRESETS[state.wx]||WX_PRESETS.off,b=(p.from+180)*Math.PI/180;
+function setWeather(){if(state.wx==='live'&&!WXL.busy&&Date.now()-WXL.tried>WXL_EVERY)wxlFetch();
+ const p=state.wx==='live'?(WXL.ok?WXL.w:WX_PRESETS.fair):WX_PRESETS[state.wx]||WX_PRESETS.off,b=(p.from+180)*Math.PI/180;
  Object.assign(WX.tgt,{cover:p.cover,grey:p.grey,wind:p.wind,rain:p.rain||0,snow:p.snow||0,fog:p.fog||0,storm:p.storm||0,dx:Math.sin(b),dz:-Math.cos(b)})}
-function strikeBolt(){const S=WX.slots.filter(s=>s.a>.6);if(!S.length)return;const s=S[Math.floor(Math.random()*S.length)],x=s.wx,z=s.wz;
+function strikeBolt(){const live=wxLive(),S=WX.slots.filter(s=>s.a>.6&&(!live||wxlAt(s.wx,s.wz).t>.35));if(!S.length)return;const s=S[Math.floor(Math.random()*S.length)],x=s.wx,z=s.wz;
  const pts=[];let px=x,pz=z;const top=s.y-.3,gy=Math.max(groundY(x,z),0);for(let i=0;i<=12;i++){const f=i/12;pts.push(new THREE.Vector3(px,top+(gy-top)*f,pz));px+=(Math.random()-.5)*.55;pz+=(Math.random()-.5)*.55}
  if(WX.bolt){WX.bolt.geometry.dispose();scene.remove(WX.bolt)}
  WX.bolt=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,false,'catmullrom',0),48,.045,4),WX.boltMat);WX.bolt.renderOrder=8;scene.add(WX.bolt);
@@ -1207,21 +1210,21 @@ function stepWeather(){const now=performance.now(),dt=Math.min(.5,(now-wxLast)/1
  const wc=state.wx==='off'?0:clamp((C.wind-.35)/.55,0,1),W4=WXU.wc.value;W4.set(wc,W4.y-C.dx*dt*.25*mv,W4.z-C.dz*dt*.25*mv,wxTime*mv);
  WXU.snow.value=C.snow;WXU.wet.value=Math.max(C.rain,C.storm);
  const zoom=camera.position.distanceTo(controls.target);
- const on=C.cover>.01||WX.slots.some(s=>s.a>.01);im.visible=on;
+ const live=wxLive(),on=C.cover>.01||WX.slots.some(s=>s.a>.01);im.visible=on;
  const W=WX_X1-WX_X0,H=WX_Z1-WX_Z0,thr=1-C.cover,pAmt=Math.max(C.rain,C.snow),pr=WX.pr;pr.visible=on&&pAmt>.01;
  if(on){_wc.setHex(0xffffff).lerp(WX_GREY,C.grey);WX.mat.color.copy(_wc).multiplyScalar(1-.42*n);WX.fill.value=(1-.5*C.grey)*(1-.55*n);
   const cen=im.geometry.attributes.aCen.array;
   for(const s of WX.slots){let x=s.bx+WX.ox,z=s.bz+WX.oz;x=WX_X0+((x-WX_X0)%W+W)%W;z=WX_Z0+((z-WX_Z0)%H+H)%H;s.wx=x;s.wz=z;
    // fade at the wrap-around edges so clouds never pop
    const edge=Math.min(x-WX_X0,WX_X1-x,z-WX_Z0,WX_Z1-z),ef=clamp(edge/6,0,1);
-   const f=wxField(s.bx*1.7+s.bz*.3,s.bz*1.7,wxTime),tgt=C.cover<.01?0:clamp((f-thr+.08)/.11,0,1)*ef;s.a+=(tgt-s.a)*Math.min(1,dt*.9);
+   const L=live?wxlAt(x,z):null,cv=live?L.cv:C.cover,f=wxField(s.bx*1.7+s.bz*.3,s.bz*1.7,wxTime),tgt=cv<.01?0:clamp((f-(1-cv)+.08)/.11,0,1)*ef;s.a+=(tgt-s.a)*Math.min(1,dt*.9);
    // clouds between the camera and what you're looking at dissolve away
    const cd=Math.hypot(x-camera.position.x,s.y-camera.position.y,z-camera.position.z)/zoom,cf=clamp((cd-.5)/.35,0,1),cs=cf*cf*(3-2*cf);
    const g=s.a*s.sz*(.85+.1*C.grey)*cs;
    for(let i=0;i<s.puffs.length;i++){const p=s.puffs[i],c=Math.cos(s.yaw),sn=Math.sin(s.yaw),lx=(p.dx*c-p.dz*sn)*s.sz,lz=(p.dx*sn+p.dz*c)*s.sz,sc=p.s*g;
     _wv.set(x+lx,s.y+p.dy*s.sz*s.a,z+lz);_ws.set(sc*1.15,sc*(.85-.08*C.grey),sc);_wm.compose(_wv,_wq.setFromAxisAngle(_wy,s.yaw+i),_ws);im.setMatrixAt(s.i0+i,_wm);cen.set([x,s.y,z],(s.i0+i)*3)}
    // rain or snow falls from the heavier clouds only (and keeps falling under clouds that dissolve near the camera)
-   if(pr.visible){const ps=clamp((s.a-.45)/.4,0,1);if(ps>.02){_wv.set(x,s.y-.25,z);_ws.set(1.7*s.sz*ps,s.y-.25,1.7*s.sz*ps);_wm.compose(_wv,_wq.identity(),_ws);pr.setMatrixAt(s.j,_wm)}else pr.setMatrixAt(s.j,_wz)}}
+   if(pr.visible){const ps=clamp((s.a-.45)/.4,0,1)*(live?clamp(Math.max(L.r,L.s)*1.6,0,1):1);if(ps>.02){_wv.set(x,s.y-.25,z);_ws.set(1.7*s.sz*ps,s.y-.25,1.7*s.sz*ps);_wm.compose(_wv,_wq.identity(),_ws);pr.setMatrixAt(s.j,_wm)}else pr.setMatrixAt(s.j,_wz)}}
   im.instanceMatrix.needsUpdate=true;im.geometry.attributes.aCen.needsUpdate=true;
   if(pr.visible){pr.instanceMatrix.needsUpdate=true;const snowy=C.snow>C.rain,u=precipMat.uniforms;u.uMode.value=snowy?1:0;u.uAmt.value=pAmt*(snowy?1:.9)*(snowy?1:1-.45*n);
    u.uT.value=wxTime*mv+(mv?0:.37);u.uWind.value.set(C.dx*(.3+C.wind),C.dz*(.3+C.wind));u.uCol.value.setHex(snowy?0xffffff:0xe4ecf4).multiplyScalar(1-.5*n)}}
@@ -1247,6 +1250,39 @@ function wxLight(){const C=WX.cur,o=clamp(C.cover*.6+C.grey*.7,0,1),n=U_NIGHT.va
  if(C.snow>.01){sun.color.lerp(_wc.setHex(0xe8f0ff),C.snow*.5);hemi.groundColor.lerp(_wc.setHex(0xc8d2dc),C.snow*.5*dy)}
  const grey=_wc.setHex(C.storm>.5?0x8a939b:0xaab3bb).multiplyScalar(.25+.75*dy);scene.background.lerp(grey,Math.min(1,o*.7+C.fog*.3));scene.fog.color.copy(scene.background);
  document.body.style.background='#'+scene.background.getHexString();M.sea.color.lerp(_wc.setHex(0x55707c).multiplyScalar(.3+.7*dy),o*.8);tilt.uniforms.sat.value=1.1-.5*o*dy}
+/* ---------- live weather from Open-Meteo: a coarse regional field that clouds, rain and lightning follow ---------- */
+// [lon,lat] spread over GB and Northern Ireland, fetched in one request
+const WXL_PTS=[[-1.15,60.15],[-3.09,58.44],[-6.38,58.2],[-4.22,57.48],[-2.1,57.15],[-5.1,56.82],[-3.19,55.95],[-4.25,55.86],[-5.93,54.6],[-7.3,55],[-1.61,54.97],[-2.93,54.89],[-1.55,53.8],[-2.24,53.48],[-4.4,53.3],[-0.54,53.23],[1.3,52.63],[-1.9,52.48],[-4.08,52.41],[-3.18,51.48],[-2.6,51.45],[-0.13,51.51],[1.1,51.2],[-1.4,50.9],[-4.14,50.37]];
+const WXL={ok:false,busy:false,tried:0,at:null,got:0,kind:'fair',grid:null,pts:[],w:{}},WXL_GX=24,WXL_GZ=34,WXL_EVERY=15*60e3;
+const _wl={cv:0,r:0,s:0,t:0};
+// what each WMO weather code means for rain, snow and thunder (0..1)
+function wxCode(c){if(c>=95)return{r:1,s:0,t:1};if(c===71||c===85)return{r:0,s:.6,t:0};if(c===73)return{r:0,s:.8,t:0};if(c===75||c===86)return{r:0,s:1,t:0};if(c===77)return{r:0,s:.4,t:0};
+ if(c>=51&&c<=57)return{r:c===51?.35:c===53?.45:.55,s:0,t:0};if(c===61||c===66||c===80)return{r:.65,s:0,t:0};if(c===63||c===81)return{r:.85,s:0,t:0};if(c===65||c===67||c===82)return{r:1,s:0,t:0};return{r:0,s:0,t:0}}
+async function wxlFetch(){if(WXL.busy)return;WXL.busy=true;WXL.tried=Date.now();
+ try{const q=`latitude=${WXL_PTS.map(p=>p[1]).join(',')}&longitude=${WXL_PTS.map(p=>p[0]).join(',')}&current=cloud_cover,precipitation,weather_code,wind_speed_10m,wind_direction_10m,visibility&wind_speed_unit=ms`;
+  const r=await fetch('https://api.open-meteo.com/v1/forecast?'+q);if(!r.ok)throw new Error('HTTP '+r.status);let d=await r.json();if(!Array.isArray(d))d=[d];
+  const pts=d.map((o,i)=>{const c=o.current||{},k=wxCode(+c.weather_code||0),pr=+c.precipitation||0,vis=c.visibility==null?2e4:+c.visibility,[x,z]=P(WXL_PTS[i][0],WXL_PTS[i][1]);
+   const wet=k.s?0:Math.max(k.r,clamp(pr/1.2,0,1)*(pr>.05?1:0));
+   return{x,z,c:clamp((+c.cloud_cover||0)/100,0,1),r:wet,s:k.s,t:k.t,f:(c.weather_code===45||c.weather_code===48)?1:clamp((4000-vis)/3500,0,1),ws:+c.wind_speed_10m||0,wd:+c.wind_direction_10m||0,time:c.time}}).filter(p=>isFinite(p.x));
+  if(pts.length<8)throw new Error('too few points');wxlApply(pts);WXL.ok=true;WXL.got=Date.now();WXL.at=d[0]?.current?.time||null}
+ catch(e){WXL.ok=WXL.ok&&Date.now()-WXL.got<3*WXL_EVERY}
+ finally{WXL.busy=false;if(state.wx==='live'){setWeather();syncUI()}}}
+function wxlApply(pts){WXL.pts=pts;const G=new Float32Array(WXL_GX*WXL_GZ*4);
+ for(let j=0;j<WXL_GZ;j++)for(let i=0;i<WXL_GX;i++){const x=WX_X0+(WX_X1-WX_X0)*i/(WXL_GX-1),z=WX_Z0+(WX_Z1-WX_Z0)*j/(WXL_GZ-1);let W=0,c=0,r=0,s=0,t=0;
+  for(const p of pts){const d2=(x-p.x)**2+(z-p.z)**2,w=1/(d2+20)**1.5;W+=w;c+=w*p.c;r+=w*p.r;s+=w*p.s;t+=w*p.t}
+  const o=(j*WXL_GX+i)*4;G[o]=c/W;G[o+1]=r/W;G[o+2]=s/W;G[o+3]=t/W}
+ WXL.grid=G;const n=pts.length,avg=k=>pts.reduce((a,p)=>a+p[k],0)/n,mx=k=>Math.max(...pts.map(p=>p[k]));
+ let u=0,v=0;for(const p of pts){const b=p.wd*Math.PI/180;u+=Math.sin(b)*p.ws;v+=Math.cos(b)*p.ws}
+ const c=avg('c'),r=avg('r'),s=avg('s'),t=mx('t'),f=avg('f'),ws=avg('ws'),from=(Math.atan2(u,v)*180/Math.PI+360)%360;
+ WXL.w={cover:.6*c,grey:clamp(.75*c*c+1.4*(r+s)+.4*t,0,1),wind:clamp(ws/13,.06,1),from,rain:clamp(r*2.2+.4*mx('r'),0,1),snow:clamp(s*2.2+.4*mx('s'),0,1),storm:t,fog:clamp(f*1.3,0,1)};
+ const W=WXL.w;WXL.kind=t>.5?'storm':s>.12?'snow':r>.15?'rain':f>.35?'fog':W.wind>.78?'windy':c>.85?'overcast':c>.55?'cloudy':c>.2?'fair':'clear'}
+// regional weather at a world position (bilinear over the grid); cv is the slot's cloud cover
+function wxlAt(x,z){const G=WXL.grid,fx=clamp((x-WX_X0)/(WX_X1-WX_X0),0,1)*(WXL_GX-1),fz=clamp((z-WX_Z0)/(WX_Z1-WX_Z0),0,1)*(WXL_GZ-1),i=Math.min(WXL_GX-2,fx|0),j=Math.min(WXL_GZ-2,fz|0),a=fx-i,b=fz-j;
+ const g=k=>{const o=(j*WXL_GX+i)*4+k,o2=o+WXL_GX*4;return(G[o]*(1-a)+G[o+4]*a)*(1-b)+(G[o2]*(1-a)+G[o2+4]*a)*b};
+ _wl.cv=.66*g(0);_wl.r=g(1);_wl.s=g(2);_wl.t=g(3);return _wl}
+const wxLive=()=>state.wx==='live'&&WXL.ok&&WXL.grid;
+setInterval(()=>{if(state.wx==='live'&&!document.hidden&&Date.now()-WXL.tried>WXL_EVERY)wxlFetch()},60e3);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&state.wx==='live'&&Date.now()-WXL.tried>WXL_EVERY)wxlFetch()});
 
 
 /* ---------- UI: lean top panel, search, sky chip, layers with key, bottom sheets on phones ---------- */
@@ -1260,6 +1296,7 @@ const ICO={
  dusk:SVG(`<clipPath id="hz"><rect width="32" height="21"/></clipPath><g clip-path="url(#hz)">${SUNP(16,21,6)}</g><path d="M4 21h24M8 25h16" stroke="#e0793a" stroke-width="2" stroke-linecap="round"/>`),
  night:SVG(`<path d="M24 19.5A9.5 9.5 0 1 1 12.5 8a7.6 7.6 0 0 0 11.5 11.5z" fill="#ffe7a3" stroke="#c9a54a" stroke-width="1.6" stroke-linejoin="round"/><circle cx="24" cy="8" r="1.2" fill="#c9a54a"/>`),
  auto:SVG(`<circle cx="16" cy="16" r="10" fill="#fff" stroke="#6b7a76" stroke-width="1.8"/><path d="M16 10v6l4 2.5" stroke="#2f8f6b" stroke-width="2" fill="none" stroke-linecap="round"/>`),
+ live:SVG(`${CLOUD('#fff','#8d9aa1',-1)}<circle cx="25" cy="8.5" r="4.2" fill="#34c07a" stroke="#fff" stroke-width="1.6"/>`),
  off:SVG(`<circle cx="16" cy="16" r="9" fill="none" stroke="#9aa3a8" stroke-width="1.8"/><path d="m10 22 12-12" stroke="#9aa3a8" stroke-width="1.8"/>`),
  clear:SVG(SUNP()),
  fair:SVG(`${SUNP(12,12,4.5)}${CLOUD('#fff','#9aa7ad',3)}`),
@@ -1271,7 +1308,7 @@ const ICO={
  fog:SVG(`${CLOUD('#eef1f2','#9aa7ad',-5)}<path d="M5 22h22M8 26h18M5 30h16" stroke="#9aa7ad" stroke-width="2" stroke-linecap="round"/>`),
  snow:SVG(`${CLOUD('#fff','#8d9aa1',-4)}<g fill="#7fb4d8"><circle cx="11" cy="25" r="1.6"/><circle cx="17" cy="28" r="1.6"/><circle cx="23" cy="25" r="1.6"/><circle cx="14" cy="30.5" r="1.3"/></g>`)};
 const TOD_OPTS=[['auto','Your clock'],['day','Day'],['dusk','Dusk'],['night','Night']];
-const WX_OPTS=[['off','Off'],['clear','Clear'],['fair','Fair'],['cloudy','Cloudy'],['overcast','Overcast'],['windy','Windy'],['rain','Rain'],['storm','Storm'],['fog','Fog'],['snow','Snow']];
+const WX_OPTS=[['live','Live'],['off','Off'],['clear','Clear'],['fair','Fair'],['cloudy','Cloudy'],['overcast','Overcast'],['windy','Windy'],['rain','Rain'],['storm','Storm'],['fog','Fog'],['snow','Snow']];
 const SHORT={hyd:'Hydro & storage',coal:'Coal (closed)'};
 function tabs(){const tl=document.querySelector('.ltabs'),T=[...tl.children];const go=(t,f)=>{T.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$(x.getAttribute('aria-controls')).hidden=!on});if(f)t.focus()};
  tl.onclick=e=>{const t=e.target.closest('[role=tab]');if(t)go(t)};tl.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();const i=T.findIndex(x=>x.getAttribute('aria-selected')==='true');go(T[(i+d+T.length)%T.length],1)}}
@@ -1314,11 +1351,16 @@ function radios(box,opts,cur,on,icons){box.innerHTML=opts.map(([k,n])=>`<button 
 function markRadios(box,cur){for(const b of box.children){const on=b.dataset.k===cur;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1}}
 function setTod(v){state.tod=v;setMood();syncUI();snap()}
 function setWx(v){state.wx=v;setWeather();syncUI();snap()}
+const wxName=k=>WX_OPTS.find(o=>o[0]===k)[1];
+function wxNote(){const el=$('wxNote');if(!el)return;const cred='Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0).';
+ if(state.wx!=='live'){el.innerHTML=`${wxName(state.wx)==='Off'?'Weather is off.':'This is a preset, not the real weather.'} Choose <b>Live</b> for current conditions. Wind turbines always follow the grid data.`;return}
+ if(WXL.ok){const t=WXL.at?ukTime(WXL.at+'Z'):'';el.innerHTML=`Current conditions at ${WXL.pts.length} places across GB and Northern Ireland${t?`, as of ${t} UK time`:''}: <b>${wxName(WXL.kind).toLowerCase()}</b> overall. Clouds, rain and storms sit where they're reported. ${cred}`}
+ else el.innerHTML=WXL.busy||!WXL.tried?`Loading live weather… ${cred}`:`Live weather couldn't load in this view, so it shows fair weather instead. ${cred}`}
 function skyChip(){const g=todTarget(),k=g.el>4?'day':g.el>-6?'dusk':'night',clock=g.k==='clock';
  const txt=clock?new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):{day:'Day',dusk:'Dusk',night:'Night'}[g.k]||'';
- const w=state.wx!=='off'?WX_OPTS.find(o=>o[0]===state.wx)[1]:'';
- $('skyBtn').innerHTML=`<span class="si">${ICO[k]}</span>${w?`<span class="si">${ICO[state.wx]}</span>`:''}<span class="st">${txt}</span>`;
- $('skyBtn').title=(clock?'Your clock':txt)+(w?' · '+w+' (demo)':'');$('skyBtn').setAttribute('aria-label',`Sky: ${clock?'following your clock, '+txt:txt+(state.tod==='auto'?' (set by the scenario)':'')}${w?', '+w+' weather (demo)':''}. Change time of day and weather`)}
+ const live=state.wx==='live',wk=live?(WXL.ok?WXL.kind:'fair'):state.wx,w=state.wx!=='off'?wxName(wk)+(live?(WXL.ok?' (live)':' (live weather unavailable)'):' (preset)'):'';
+ $('skyBtn').innerHTML=`<span class="si">${ICO[k]}</span>${w?`<span class="si">${ICO[wk]}</span>`:''}<span class="st">${txt}</span>`;
+ $('skyBtn').title=(clock?'Your clock':txt)+(w?' · '+w:'');$('skyBtn').setAttribute('aria-label',`Sky: ${clock?'following your clock, '+txt:txt+(state.tod==='auto'?' (set by the scenario)':'')}${w?', weather '+w:''}. Change time of day and weather`);wxNote()}
 
 /* search: stations, towns, substations, links and regions */
 let SX=[],hits_=[],act=-1;
