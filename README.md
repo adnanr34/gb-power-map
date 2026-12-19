@@ -16,6 +16,9 @@ Live at **https://adnanr34.github.io/gb-power-map/**
 - **24-hour replay:** press *24h* on the stats bar to scrub or play back the last day in 5-minute
   steps: the mix, line flows, per-station output and the lighting all follow the replayed time
   (weather stays live). Press *Live* to return to now.
+- **Carbon intensity:** the stats bar shows GB's grid carbon intensity (g CO₂/kWh), and *Layers →
+  Display → Carbon intensity by region* tints the 14 regions from clean to high, from the NESO
+  Carbon Intensity API. Tap a region for its mix. It follows the 24-hour replay too. Region outlines are approximate.
 - **Live weather:** current conditions at 25 places across GB and Northern Ireland come from Open-Meteo
   every 15 minutes. Clouds, rain, snow, fog, wind and thunderstorms appear where they're reported.
   Weather presets are also available.
@@ -23,5 +26,6 @@ Live at **https://adnanr34.github.io/gb-power-map/**
 
 Contains BMRS data © Elexon Limited copyright and database right.
 Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0).
+Carbon intensity from the [Carbon Intensity API](https://carbonintensity.org.uk/) (NESO, CC BY 4.0).
 
 Open `index.html` in a browser, or serve the folder with any static host.
