@@ -120,6 +120,22 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
 .wgrid button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 5px;font-size:11.5px;min-height:56px;background:#f6f2e6}
 .wgrid button svg{width:26px;height:26px}
 .wgrid button[aria-checked=true]{background:#dff0e7;box-shadow:inset 0 0 0 2px var(--acc);color:#1f5a40}
+.ltabs{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:#f1ecdd;border-radius:12px;padding:3px;margin:6px 0 8px}
+.ltabs button{background:transparent;box-shadow:none;font-size:13.5px;min-height:32px;padding:4px}
+.ltabs button[aria-selected=true]{background:#fff;color:#24553f;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.pane .tg{min-height:38px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.chips.one{grid-template-columns:1fr}
+.chip{display:flex;align-items:center;gap:7px;text-align:left;padding:5px 8px;min-height:40px;font:600 13px/1.15 var(--round);background:#f6f2e6;border-radius:10px}
+.chip i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none;box-shadow:0 0 0 2px var(--c)}
+.chip .sw{width:26px}
+.chip span{display:flex;flex-direction:column;overflow:hidden}
+.chip small{font:500 11.5px/1.2 "Nunito",system-ui,sans-serif;color:var(--mute)}
+.chip[aria-pressed=true]{color:var(--ink);background:#fff;box-shadow:inset 0 0 0 1.5px #d9d0b8,inset 0 -2px 0 rgba(0,0,0,.06)}
+.chip[aria-pressed=false]{color:#98a29e}
+.chip[aria-pressed=false] i{background:transparent;box-shadow:inset 0 0 0 2px #b9c0bd}
+.chip[aria-pressed=false] .sw{opacity:.3}
+.mini{align-items:center}
 .lab{font:600 13px var(--round);color:var(--mute);margin:12px 0 6px}
 .grab{display:none}
 .tg.lg{min-height:40px;gap:10px}
@@ -135,7 +151,7 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
 .key .th{width:34px;display:flex;flex-direction:column;gap:4px;flex:none}
 .key .th i{display:block;background:#b9bcb7;border-radius:2px}
 .key .grad{height:9px;border-radius:5px;flex:1}
-.key .ends{display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.key.ends{margin-top:2px;display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
 .pulse{width:34px;height:6px;border-radius:3px;flex:none;background:repeating-linear-gradient(90deg,#d3d6d1 0 6px,#fff 6px 10px)}
 #card{box-shadow:inset 0 5px 0 var(--c,#e7dfc9),0 3px 0 rgba(60,50,20,.13),0 10px 28px rgba(30,40,40,.18);padding-top:16px}
 #card .tools button{display:flex;align-items:center;justify-content:center}
@@ -152,6 +168,8 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
  #card{bottom:124px;left:12px;right:12px;width:auto}
  .drawer,#sky{left:0!important;right:0;top:auto!important;bottom:0;width:auto;max-height:78%;border-radius:20px 20px 0 0;padding-top:4px;transition:transform .22s ease;overflow:auto;z-index:4}
  .drawer.drag,#sky.drag{transition:none}
+ #layers{max-height:56%}
+ #scrim.clear{background:transparent}
  .grab{display:block;width:100%;height:22px;border:0;background:transparent;box-shadow:none;position:sticky;top:0;cursor:grab;padding:0;min-height:22px}
  .grab::before{content:"";display:block;margin:8px auto 0;width:42px;height:5px;border-radius:3px;background:#d8d1bd}
  #hint{bottom:120px;width:calc(100% - 24px);font-size:13.5px}
@@ -202,19 +220,23 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
 <aside id="layers" class="panel drawer" role="dialog" aria-labelledby="layersH" hidden>
  <button class="grab" aria-label="Close layers" tabindex="-1"></button>
  <div class="head"><h2 id="layersH">Layers and key</h2><button class="icon" data-close="layers" aria-label="Close">×</button></div>
- <details open><summary>Power sources</summary>
-  <p class="note" style="margin-top:0">Bigger models mean more capacity.</p>
-  <div class="mini"><button data-all="1">Show all</button><button data-all="0">Hide all</button></div>
-  <div id="types"></div></details>
- <details open><summary>Cables and lines</summary><div id="ltypes"></div>
-  <div class="key"><span class="th"><i style="height:4px"></i><i style="height:2px"></i></span><span>Thicker lines carry higher voltage: 400 kV, then 275 kV</span></div>
-  <div class="key"><span class="pulse"></span><span>Moving pulses show which way power flows</span></div>
-  <label class="tg lg"><span class="nm">Colour by how full<small>Shows each line's load against its rating</small></span><input type="checkbox" class="switch" id="heat"></label>
-  <div id="heatKey" hidden><div class="key"><span class="grad" id="heatGrad"></span></div><div class="key ends"><span>Light load</span><span>Near limit</span></div></div></details>
- <details><summary>Display</summary>
-  <label class="tg lg">Labels <select id="lblMode" aria-label="Labels" style="margin-left:auto"><option value="key">Key places</option><option value="all">More places</option><option value="off">None</option></select></label>
-  <label class="tg lg"><span class="nm">Animate power flow</span><input type="checkbox" class="switch" id="flowT" checked></label>
-  <label class="tg lg"><span class="nm">Miniature focus<small>Soft blur at the edges</small></span><input type="checkbox" class="switch" id="tilt" checked></label></details>
+ <div class="ltabs" role="tablist" aria-label="Layer groups">
+  <button role="tab" id="tab-src" aria-controls="pane-src" aria-selected="true">Sources</button>
+  <button role="tab" id="tab-lines" aria-controls="pane-lines" aria-selected="false" tabindex="-1">Lines</button>
+  <button role="tab" id="tab-disp" aria-controls="pane-disp" aria-selected="false" tabindex="-1">Display</button></div>
+ <div class="pane" id="pane-src" role="tabpanel" aria-labelledby="tab-src">
+  <div class="mini"><span class="note" style="margin:0;flex:1">Bigger models, more capacity</span><button data-all="1">All</button><button data-all="0">None</button></div>
+  <div class="chips" id="types" role="group" aria-label="Power sources"></div></div>
+ <div class="pane" id="pane-lines" role="tabpanel" aria-labelledby="tab-lines" hidden>
+  <div class="chips one" id="ltypes" role="group" aria-label="Cable and line types"></div>
+  <div class="key"><span class="th"><i style="height:4px"></i><i style="height:2px"></i></span><span>Thicker: 400 kV, thinner: 275 kV</span></div>
+  <div class="key"><span class="pulse"></span><span>Pulses run the way power flows</span></div>
+  <label class="tg"><span class="nm">Colour by how full</span><input type="checkbox" class="switch" id="heat"></label>
+  <div id="heatKey" hidden><div class="key"><span class="grad" id="heatGrad"></span></div><div class="key ends"><span>Light load</span><span>Near limit</span></div></div></div>
+ <div class="pane" id="pane-disp" role="tabpanel" aria-labelledby="tab-disp" hidden>
+  <label class="tg">Labels <select id="lblMode" aria-label="Labels" style="margin-left:auto"><option value="key">Key places</option><option value="all">More places</option><option value="off">None</option></select></label>
+  <label class="tg"><span class="nm">Animate power flow</span><input type="checkbox" class="switch" id="flowT" checked></label>
+  <label class="tg"><span class="nm">Miniature focus (soft edges)</span><input type="checkbox" class="switch" id="tilt" checked></label></div>
 </aside>
 
 <aside id="help" class="panel drawer" role="dialog" aria-labelledby="helpH" hidden>
@@ -1160,6 +1182,9 @@ const ICO={
  snow:SVG(`${CLOUD('#fff','#8d9aa1',-4)}<g fill="#7fb4d8"><circle cx="11" cy="25" r="1.6"/><circle cx="17" cy="28" r="1.6"/><circle cx="23" cy="25" r="1.6"/><circle cx="14" cy="30.5" r="1.3"/></g>`)};
 const TOD_OPTS=[['auto','Your clock'],['day','Day'],['dusk','Dusk'],['night','Night']];
 const WX_OPTS=[['off','Off'],['clear','Clear'],['fair','Fair'],['cloudy','Cloudy'],['overcast','Overcast'],['windy','Windy'],['rain','Rain'],['storm','Storm'],['fog','Fog'],['snow','Snow']];
+const SHORT={hyd:'Hydro & storage',coal:'Coal (closed)'};
+function tabs(){const tl=document.querySelector('.ltabs'),T=[...tl.children];const go=(t,f)=>{T.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$(x.getAttribute('aria-controls')).hidden=!on});if(f)t.focus()};
+ tl.onclick=e=>{const t=e.target.closest('[role=tab]');if(t)go(t)};tl.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();const i=T.findIndex(x=>x.getAttribute('aria-selected')==='true');go(T[(i+d+T.length)%T.length],1)}}
 const KIND={off:'Offshore wind farm',on:'Onshore wind farm',nuc:'Nuclear power station',gas:'Gas power station',bio:'Biomass power station',hyd:'Hydro station',sol:'Solar farm',ic:'Interconnector',coal:'Coal station (closed)'};
 
 function toggle(id,open){const el=$(id),btn=$(id+'Btn'),o=open??el.hidden;
@@ -1167,10 +1192,10 @@ function toggle(id,open){const el=$(id),btn=$(id+'Btn'),o=open??el.hidden;
  if(o!==el.hidden){syncSheet();return}
  el.hidden=!o;btn.setAttribute('aria-expanded',o);el.style.transform='';
  if(o){if(!el.contains(document.activeElement))lastFocus=document.activeElement;if(id==='sky')placeSky();
-  requestAnimationFrame(()=>{const f=el.querySelector('[role=radio][aria-checked=true],input:not([type=checkbox]),.switch,button:not(.grab):not([data-close]),summary');f&&f.focus({preventScroll:true})})}
+  requestAnimationFrame(()=>{const f=el.querySelector('[role=tab][aria-selected=true],[role=radio][aria-checked=true],input:not([type=checkbox]),.switch,button:not(.grab):not([data-close]),summary');f&&f.focus({preventScroll:true})})}
  else if(el.contains(document.activeElement)||document.activeElement===document.body)(lastFocus&&document.contains(lastFocus)?lastFocus:btn).focus({preventScroll:true});
  syncSheet()}
-function syncSheet(){const any=PANELS.some(p=>!$(p).hidden);$('scrim').hidden=!(any&&mob());document.body.classList.toggle('sheet',any&&mob());PANELS.forEach(p=>$(p).classList.toggle('sheet',mob()))}
+function syncSheet(){const any=PANELS.some(p=>!$(p).hidden);$('scrim').hidden=!(any&&mob());$('scrim').classList.toggle('clear',!$('layers').hidden);document.body.classList.toggle('sheet',any&&mob());PANELS.forEach(p=>$(p).classList.toggle('sheet',mob()))}
 function placeSky(){const p=$('sky');if(mob()){p.style.left=p.style.top='';return}const r=$('skyBtn').getBoundingClientRect();p.style.left=Math.max(12,Math.min(r.left-8,innerWidth-312))+'px';p.style.top=(r.bottom+10)+'px'}
 function escUI(){const open=PANELS.find(p=>!$(p).hidden);if(open){toggle(open,false);return}if(!$('results').hidden){closeResults();return}select(null)}
 function sheetDrag(el){const h=el.querySelector('.grab');let y0=null,dy=0;
@@ -1226,12 +1251,13 @@ function hint(){let seen=null;try{seen=localStorage.getItem('gbmap.hint')}catch(
 function buildUI(){
  $('scen').innerHTML=Object.entries(SCEN).map(([k,s])=>`<button data-s="${k}">${s.label}</button>`).join('');
  $('scen').onclick=e=>{const k=e.target.dataset.s;if(!k)return;state.scen=k;state.wind=SCEN[k].wind;state.demand=SCEN[k].demand;syncUI();update();setMood(SCEN[k].mood);skyChip()};
- $('types').innerHTML=Object.entries(TYPES).map(([k,t])=>{const S=SITES.filter(s=>s.t===k),cap=S.reduce((a,s)=>a+s.mw,0);
-  return`<label class="tg lg" style="--c:${t.c}"><span class="dot"></span><span class="nm">${t.name}<small>${S.length} ${S.length===1?'site':'sites'} · ${gw(cap)} GW</small></span><input type="checkbox" class="switch" data-t="${k}" checked aria-label="Show ${t.name}"></label>`}).join('');
- $('types').onchange=e=>{state.f[e.target.dataset.t]=e.target.checked?1:0;applyFilters();snap()};
+ $('types').innerHTML=Object.entries(TYPES).map(([k,t])=>{const S=SITES.filter(s=>s.t===k),cap=S.reduce((a,s)=>a+s.mw,0),nm=SHORT[k]||t.name;
+  return`<button class="chip" data-t="${k}" aria-pressed="true" style="--c:${t.c}" title="${t.name}: ${S.length} ${S.length===1?'site':'sites'}"><i></i><span>${nm}<small>${gw(cap)} GW</small></span></button>`}).join('');
+ $('types').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.t;state.f[k]=state.f[k]?0:1;applyFilters();syncUI();snap()};
  document.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{for(const k in TYPES)state.f[k]=+b.dataset.all;applyFilters();syncUI();snap()});
- $('ltypes').innerHTML=[['oh','Overhead lines','On pylons across the country'],['ug','Underground cables','Mostly under cities'],['ss','Subsea cables','HVDC links, wind farms and Europe']].map(([k,n,d])=>`<label class="tg lg"><span class="sw ${k}"></span><span class="nm">${n}<small>${d}</small></span><input type="checkbox" class="switch" data-l="${k}" checked aria-label="Show ${n.toLowerCase()}"></label>`).join('');
- $('ltypes').onchange=e=>{state.lf[e.target.dataset.l]=e.target.checked?1:0;applyFilters();snap()};
+ $('ltypes').innerHTML=[['oh','Overhead lines','On pylons'],['ug','Underground cables','Mostly under cities'],['ss','Subsea cables','HVDC, wind farms, Europe']].map(([k,n,d])=>`<button class="chip" data-l="${k}" aria-pressed="true"><span class="sw ${k}"></span><span>${n}<small>${d}</small></span></button>`).join('');
+ $('ltypes').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.l;state.lf[k]=state.lf[k]?0:1;applyFilters();syncUI();snap()};
+ tabs();
  {const c=new THREE.Color();$('heatGrad').style.background=`linear-gradient(90deg,${[0,.2,.4,.6,.8,1].map(f=>'#'+loadColor(f,c).getHexString()).join(',')})`}
  $('heat').onchange=e=>{state.heat=e.target.checked;paintLines();syncUI();snap()};
  $('wind').oninput=e=>{state.wind=+e.target.value;syncUI();update()};
@@ -1262,7 +1288,7 @@ function buildUI(){
 function syncUI(){document.querySelectorAll('#scen button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===state.scen));
  $('whatif').hidden=state.scen==='live';
  $('wind').value=state.wind;$('windv').textContent=state.wind+'%';$('dem').value=state.demand;$('demv').textContent=state.demand.toFixed(1)+' GW';
- document.querySelectorAll('#types input').forEach(i=>i.checked=!!state.f[i.dataset.t]);document.querySelectorAll('#ltypes input').forEach(i=>i.checked=!!state.lf[i.dataset.l]);
+ document.querySelectorAll('#types .chip').forEach(b=>b.setAttribute('aria-pressed',!!state.f[b.dataset.t]));document.querySelectorAll('#ltypes .chip').forEach(b=>b.setAttribute('aria-pressed',!!state.lf[b.dataset.l]));
  $('hudBody').hidden=!state.ui.hud;$('hudMin').textContent=state.ui.hud?'▴':'▾';$('hudMin').setAttribute('aria-expanded',state.ui.hud);$('hudMin').setAttribute('aria-label',state.ui.hud?'Collapse panel':'Expand panel');
  $('bar').classList.toggle('min',!state.ui.bar);$('barMin').textContent=state.ui.bar?'▾':'▴ Stats';$('barMin').setAttribute('aria-expanded',state.ui.bar);$('barMin').setAttribute('aria-label',state.ui.bar?'Collapse stats':'Show stats');
  $('tilt').checked=state.tilt;$('lblMode').value=state.labels;$('flowT').checked=state.flow;$('heat').checked=state.heat;$('heatKey').hidden=!state.heat;
