@@ -7,9 +7,12 @@ lines and cables (thicker for higher voltage) carry animated flows.
 Live at **https://adnanr34.github.io/gb-power-map/**
 
 - **Live generation:** *Live now* mode fetches real-time generation by fuel type and per-interconnector
-  flows from Elexon's BMRS API every 5 minutes, straight from the browser. Station outputs are national
-  totals shared out by capacity, and line flows come from a simplified DC power-flow model. The other
+  flows from Elexon's BMRS API every 5 minutes, straight from the browser. Line flows come from a simplified DC power-flow model. The other
   scenarios use approximate data (c. 2025). Tap the stats bar for the full generation mix.
+- **Per-station output:** in *Live now* mode, 57 stations and wind farms (about 190 Elexon BM units) show
+  their own output: each unit's physical notification for the current half-hour, overridden by any
+  accepted National Grid instruction (BOALF). Stations without unit data, such as the regional onshore
+  wind clusters and solar, are estimated and labelled as such.
 - **Live weather:** current conditions at 25 places across GB and Northern Ireland come from Open-Meteo
   every 15 minutes. Clouds, rain, snow, fog, wind and thunderstorms appear where they're reported.
   Weather presets are also available.
