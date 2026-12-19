@@ -26,6 +26,10 @@ Live at **https://adnanr34.github.io/gb-power-map/**
   every 15 minutes. Clouds, rain, snow, fog, wind and thunderstorms appear where they're reported.
   Weather presets are also available.
 - **Day and night** follow your clock, or the replayed time.
+- **Text view:** every figure on the map as plain tables: key figures, generation by source, interconnector
+  flows, carbon intensity by region, and all stations with capacity, output and whether it's measured or estimated
+  (sortable and filterable). Open it from *Layers → Display*, the help panel, or the *Skip to a text view* link
+  that keyboard and screen-reader users reach first. It follows the replay and scenarios.
 - **Accessibility:** *Layers → Display → Colour-blind-friendly colours* switches the carbon map and line
   loads to a blue-to-brown palette that stays readable with red-, green- or blue-weak colour vision (remembered
   on your device). The map works from the keyboard: arrow keys or WASD pan, + and − zoom, / searches, Esc closes panels.

@@ -10,7 +10,7 @@ Planned updates, in suggested order. Nothing here is built yet. Tick items off a
    - [x] Text contrast to WCAG AA, visible keyboard focus on the map and search, keyboard zoom, map landmark (automated audit: 27 issues → 0)
    - [x] Carbon layer shows in the saved-snapshot view (artifact copy)
    - [ ] Terrain images as WebP (about 390 KB smaller, needs a visual check of hill shading)
-   - [ ] Text view: a table of today's figures, for screen readers and people without 3D graphics
+   - [x] Text view: all figures as tables (key figures, mix, interconnectors, regional carbon, sortable station list), for screen readers and people without 3D graphics
    - [ ] Simpler 2D "lite" mode for low-end devices
 
 2. **Cel-shaded art style**: clean, crisp cel-shaded animation look, offered as a switchable style first

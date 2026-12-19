@@ -231,9 +231,38 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
 }
 @media(max-width:380px){#hud h1{font-size:17px;gap:5px}#skyBtn{padding:4px 6px;gap:2px}#skyBtn .si svg{width:18px;height:18px}#hud .icon,#hud .chev{min-width:33px;padding:6px 7px}}
 @media (prefers-reduced-motion:reduce){#mix span,#mixChev,#mixTap,summary::after,.switch,.switch::after,.drawer,#sky{transition:none!important}}
+
+/* text view */
+.skip{position:fixed;left:12px;top:-60px;z-index:60;background:var(--ink);color:#fffaf0;font:600 14px var(--round);padding:10px 14px;border-radius:10px;text-decoration:none}.skip:focus{top:12px;outline:3px solid #f2b33d;outline-offset:2px}
+#tv{position:fixed;inset:0;z-index:50;background:#fbf8ef;overflow:auto;color:var(--ink)}
+.tvin{max-width:900px;margin:0 auto;padding:0 18px 40px}
+.tvhead{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;justify-content:space-between;background:#fbf8ef;padding:14px 0 10px;border-bottom:2px solid var(--line)}
+#tvH{margin:0;font:600 22px var(--round)}#tvH:focus{outline:none}
+.tvx{font:600 14px var(--round);padding:8px 14px;min-height:40px;border-radius:12px;background:var(--acc);color:#fff;border:0;flex-shrink:0}
+#tv h3{font:600 17px var(--round);margin:26px 0 8px}
+.tvwhen{margin:14px 0 4px;font-size:14px;color:var(--mute)}.tvlead{font-size:17px;margin:6px 0 0;line-height:1.45}
+.tvkv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:0}
+.tvkv div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}.tvkv dt{font-size:13px;color:var(--mute)}.tvkv dd{margin:2px 0 0;font:600 16px var(--round)}
+.tvwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}.tvwrap:focus-visible{outline:3px solid #f2b33d;outline-offset:2px}
+#tv table{border-collapse:collapse;width:100%;font-size:14px}
+#tv th,#tv td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+#tv tbody th{font-weight:600}#tv tbody tr:nth-child(even){background:rgba(231,223,201,.25)}#tv tfoot th,#tv tfoot td{font-weight:700;border-bottom:0}
+#tv thead th{font-size:13px;color:var(--mute);font-weight:600;white-space:nowrap}
+#tv .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+#tvSt td:last-child{min-width:190px}#tvSt td:nth-child(2){min-width:96px}
+#tv .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:0}
+#tv thead button{all:unset;cursor:pointer;color:inherit;font:inherit;padding:2px 0;border-radius:4px}#tv thead button:focus-visible{outline:3px solid #f2b33d;outline-offset:2px}
+#tv thead .n button{text-align:right}
+.tvctl{display:flex;flex-wrap:wrap;gap:10px 16px;margin:0 0 6px}.tvctl label{display:flex;align-items:center;gap:8px;font-size:14px}
+.tvctl input{font:500 14px var(--round);padding:6px 10px;border:2px solid var(--line);border-radius:10px;min-height:36px;background:#fff;color:var(--ink)}
+#tv .mute{font-size:13px;color:var(--mute);margin:8px 0}
+.tvopen{width:100%;margin:2px 0 10px;font:600 14px var(--round);min-height:38px;border-radius:12px}
+.tvopen.inl{width:auto;margin:0;min-height:30px;padding:2px 10px;font-size:13.5px}
+@media (max-width:700px){.tvin{padding:0 12px 30px}#tvH{font-size:18px}#tv th,#tv td{padding:6px 8px}}
 </style>
 </head>
 <body>
+<a href="#tv" class="skip" id="tvSkip">Skip to a text view of the data</a>
 <main id="map" aria-label="Map"><canvas id="c" tabindex="0" role="img" aria-label="3D map of the GB electricity system. Use the arrow keys to pan, plus and minus to zoom, or search for a station."></canvas>
 <div id="labels" aria-hidden="true" tabindex="-1"></div></main>
 <div id="loading">Building the island…</div>
@@ -260,6 +289,9 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
 </header>
 
 <div id="scrim" hidden></div>
+<section id="tv" role="dialog" aria-modal="true" aria-labelledby="tvH" hidden>
+ <div class="tvin"><div class="tvhead"><h2 id="tvH" tabindex="-1">GB power grid: the figures</h2><button id="tvClose" class="tvx">Back to the map</button></div>
+ <div id="tvBody"></div></div></section>
 
 <aside id="sky" class="panel" role="dialog" aria-labelledby="skyH" hidden>
  <button class="grab" aria-label="Close sky panel" tabindex="-1"></button>
@@ -290,6 +322,7 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
  <div class="pane" id="pane-disp" role="tabpanel" aria-labelledby="tab-disp" hidden>
   <label class="tg"><span class="nm">Carbon intensity by region</span><input type="checkbox" class="switch" id="ciT"></label>
   <div id="ciKey" hidden><div class="key"><span class="grad" id="ciGrad"></span></div><div class="key ends"><span>Clean (0 g)</span><span>340+ g CO₂/kWh</span></div><p class="note" style="margin:2px 0 8px">Tap a region for its mix. Live from the <a href="https://carbonintensity.org.uk/" target="_blank" rel="noopener">Carbon Intensity API</a>; Northern Ireland isn't covered.</p></div>
+  <button id="tvBtn" class="tvopen">Show the figures as tables</button>
   <label class="tg"><span class="nm">Colour-blind-friendly colours<small style="display:block">Carbon map and line loads</small></span><input type="checkbox" class="switch" id="cbT"></label>
   <label class="tg">Labels <select id="lblMode" aria-label="Labels" style="margin-left:auto"><option value="key">Key places</option><option value="all">More places</option><option value="off">None</option></select></label>
   <label class="tg"><span class="nm">Animate power flow</span><input type="checkbox" class="switch" id="flowT" checked></label>
@@ -303,7 +336,8 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
  <details open><summary>Getting around</summary>
   <p>Search for a station, town or substation to fly straight to it.</p>
   <p>Drag to pan. Right-drag or two fingers to rotate. Scroll or pinch to zoom. <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or the arrow keys also pan, <kbd>+</kbd> and <kbd>−</kbd> zoom, <kbd>/</kbd> jumps to search and <kbd>Esc</kbd> closes panels.</p>
-  <p>Click a station, line, cable, substation or city for details. Double-click to fly to it.</p></details>
+  <p>Click a station, line, cable, substation or city for details. Double-click to fly to it.</p>
+  <p>Prefer numbers to a 3D map, or using a screen reader? <button id="tvHelp" class="tvopen inl">Open the text view</button> lists every figure as tables.</p></details>
  <details><summary>What you're seeing</summary>
   <p>Live now uses Elexon's national totals by fuel (every 5 minutes) and each interconnector's flow. Station outputs share those totals by capacity, and line flows come from a simplified power-flow model.</p>
   <p>In Live now the light follows your clock: the sun's height for Britain today at your local time, so evenings bring town lights, lit stations and blinking aviation lights on chimneys and turbines. Change it, or try demo weather, with the sky button at the top.</p>
@@ -1257,7 +1291,7 @@ function linkState(){const q=[],off=camera.position.clone().sub(controls.target)
  q.push('v='+[r1(controls.target.x),r1(controls.target.z),r1(d),Math.round(Math.atan2(off.x,off.z)/DEG2),Math.round(Math.acos(clamp(off.y/d,-1,1))/DEG2)].join(','));
  const S_=selected;if(S_){const k=S_.ci?'r:'+S_.id:S_.mw!==undefined&&S_.t?'s:'+S_.name:S_.kv===undefined&&S_.id&&NI[S_.id]===S_?'n:'+S_.id:Array.isArray(S_)?'c:'+S_[0]:null;if(k)q.push('sel='+encodeURIComponent(k))}
  if(state.scen!=='live')q.push('sc='+state.scen,'w='+state.wind,'d='+state.demand);else if(VIEW)q.push('t='+VIEW.at.slice(0,16)+'Z');
- if(state.ci)q.push('ci=1');if(!state.heat)q.push('heat=0');
+ if(state.ci)q.push('ci=1');if(typeof TV!=='undefined'&&TV.open)q.push('text=1');if(!state.heat)q.push('heat=0');
  const hid=Object.keys(TYPES).filter(k=>!state.f[k]);if(hid.length)q.push('hide='+hid.join('.'));
  if(state.tod&&state.tod!=='auto')q.push('tod='+state.tod);if(state.wx!=='live')q.push('wx='+state.wx);
  return q.join('&')}
@@ -1277,6 +1311,7 @@ function linkView(o){if(!o)return false;let cam=false;
   if(p){select(p);const o2=p.site||p.node||p.city||p.region;if(!cam&&o2.x!==undefined){controls.target.set(o2.x,0,o2.z);camera.position.set(o2.x+14,22,o2.z+16);controls.update();cam=true}}}
  if(o.t&&state.scen==='live'){const T=Date.parse(o.t);if(isFinite(T)){rpOpen(true);let n=0;const w=setInterval(()=>{const H=HIST.H;if(!H&&++n<200)return;clearInterval(w);if(!H)return;
    const i=Math.round((T-H.t0)/H.step);if(i>=0&&i<H.n)rpSet(i);else $('rpNote').textContent=`That link was for ${ukTime(new Date(T).toISOString(),true)} UK time, which is outside the 24 hours available here, so this shows live.`},300)}}
+ if(o.text==='1')setTimeout(()=>tvOpen(true),0);
  return cam}
 let linkLast='';
 function linkSync(){const h=linkState();if(h===linkLast)return;linkLast=h;try{history.replaceState(null,'','#'+h)}catch(e){}}
@@ -1289,6 +1324,75 @@ async function share(){const url=shareBase()+'#'+linkState(),title='GB power map
 function buildShare(){const bar=$('bar'),bh=()=>document.body.style.setProperty('--barH',(bar.hidden?0:bar.offsetHeight)+'px');if(window.ResizeObserver)new ResizeObserver(bh).observe(bar);bh();
  $('shareBtn').onclick=share;$('cardShare').onclick=share;setInterval(linkSync,700);
  addEventListener('hashchange',()=>{const h=location.hash.replace(/^#/,'');if(h===linkLast)return;const o=parseLink();if(!o)return;linkSettings(o);syncUI();applyFilters();setMood();setWeather();syncCI();update();linkView(o)})}
+/* ---------- text view: every figure on the map as readable tables, for screen readers and anyone without 3D ---------- */
+const TV_OFF=s=>s.status==='closed'||s.status==='build';
+const TV={open:false,sort:'out',dir:-1,type:'all',q:'',last:null,t:0};
+const TV_SRC=s=>{if(s.status==='closed')return'Closed';if(s.status==='build')return'Under construction';if(state.scen!=='live')return'Scenario estimate';
+ if(s.t==='ic')return'Live link flow';if(s.units)return`Measured (${s.units[0]} of ${s.units[1]} units running)`;return'Estimated'};
+const TV_SUB=s=>s.sub==='ps'?'Pumped storage':s.t==='ic'?'Interconnector':TYPES[s.t].name;
+function tvOut(s){if(s.status==='closed'||s.status==='build')return'None';const o=s.out||0;
+ if(s.t==='ic')return o>=0?`${fmt(o)} MW in`:`${fmt(-o)} MW out`;if(s.sub==='ps'&&o<0)return`${fmt(-o)} MW pumping`;return`${fmt(o)} MW`}
+function tvOpen(on,from){on=!!on;if(on===TV.open)return;TV.open=on;const el=$('tv');el.hidden=!on;
+ // the rest of the page is inert while the text view is open, so keyboard and screen readers stay inside it
+ for(const n of document.body.children)if(n!==el&&n.tagName!=='SCRIPT')n.inert=on;
+ if(on){TV.back=from||document.activeElement;tvRender(true);$('tvH').focus()}else{if(TV.back&&document.contains(TV.back))TV.back.focus({preventScroll:true});else $('c').focus({preventScroll:true})}
+ linkSync&&linkSync()}
+function tvWhen(){if(state.scen!=='live')return`${esc(SCEN[state.scen].label)}: an example scenario with approximate figures (c. 2025), not live data.`;
+ const at=VIEW?VIEW.at:LIVE.at;return`${VIEW?'Replaying':liveSrc==='direct'?'Live':'Latest saved'} figures for ${ukTime(at,new Date(at).toDateString()!==new Date().toDateString())} UK time.${VIEW?' Go back to the map and press Live on the replay bar to return to now.':liveSrc==='direct'?' Updates every 5 minutes.':' This copy can’t fetch new data itself.'}`}
+function tvRender(full){if(!TV.open||!R.byType)return;
+ if(full||!$('tvBody').firstChild){const bt=R.byType,v=k=>Math.max(0,bt[k]||0),gen=order.reduce((a,k)=>a+v(k),0)||1,windP=(v('off')+v('on'))/gen*100,ic=R.ic,n=ciNat();
+  const ICS=SITES.filter(s=>s.t==='ic').sort((a,b)=>Math.abs(b.out||0)-Math.abs(a.out||0));
+  const k=ciSlot(),reg=k>=0?CI.r[k].map((g,i)=>[CI_REG[i+1],g,CI_IDX[CI.ri[k][i]]||'']):[];
+  $('tvBody').innerHTML=`
+  <p class="tvwhen">${tvWhen()}</p>
+  <p class="tvlead">${$('headline').innerHTML}</p>
+  <h3 id="tvKey">Key figures</h3>
+  <dl class="tvkv" aria-labelledby="tvKey">
+   <div><dt>Demand</dt><dd>${gw(R.demand)} GW</dd></div>
+   <div><dt>Wind share</dt><dd>${windP.toFixed(0)}% of generation</dd></div>
+   <div><dt>${ic>=0?'Imports':'Exports'}</dt><dd>${gw(Math.abs(ic))} GW, net through interconnectors</dd></div>
+   <div><dt>Scotland–England flow</dt><dd>${gw(Math.abs(R.b6))} GW ${R.b6>=0?'south to England':'north to Scotland'}${state.scen==='live'?' (modelled)':''}</dd></div>
+   ${state.scen==='live'&&n?`<div><dt>Carbon intensity</dt><dd>${n.v} g CO₂ per kWh (GB average)</dd></div>`:''}
+  </dl>
+  <h3 id="tvMixH">Generation by source</h3>
+  <div class="tvwrap" id="tvMixW" role="region" aria-labelledby="tvMixH" tabindex="0"><table>
+   <thead><tr><th scope="col">Source</th><th scope="col" class="n">Output</th><th scope="col" class="n">Share</th></tr></thead>
+   <tbody>${order.filter(k=>k!=='ic'&&v(k)>0).sort((a,b)=>v(b)-v(a)).map(k=>`<tr><th scope="row"><i class="sw" style="background:${META[k].c}" aria-hidden="true"></i>${esc(META[k].name)}</th><td class="n">${gw(v(k))} GW</td><td class="n">${(v(k)/gen*100).toFixed(0)}%</td></tr>`).join('')}
+   ${v('ic')>0?`<tr><th scope="row"><i class="sw" style="background:${META.ic.c}" aria-hidden="true"></i>Imports (net)</th><td class="n">${gw(v('ic'))} GW</td><td class="n">${(v('ic')/gen*100).toFixed(0)}%</td></tr>`:''}</tbody>
+   <tfoot><tr><th scope="row">Total supply</th><td class="n">${gw(gen)} GW</td><td class="n">100%</td></tr></tfoot></table></div>
+  <h3 id="tvIcH">Interconnectors</h3>
+  <div class="tvwrap" id="tvIcW" role="region" aria-labelledby="tvIcH" tabindex="0"><table>
+   <thead><tr><th scope="col">Link</th><th scope="col">Country</th><th scope="col" class="n">Flow</th><th scope="col" class="n">Capacity</th></tr></thead>
+   <tbody>${ICS.map(s=>`<tr><th scope="row">${esc(s.name)}</th><td>${esc(s.country||'')}</td><td class="n">${s.status==='build'?'Not yet open':(s.out||0)>=0?`${fmt(s.out||0)} MW into GB`:`${fmt(-s.out)} MW out of GB`}</td><td class="n">${fmt(s.mw)} MW</td></tr>`).join('')}</tbody></table></div>
+  ${state.scen==='live'?`<h3 id="tvCiH">Carbon intensity by region</h3>${reg.length?`
+  <div class="tvwrap" id="tvCiW" role="region" aria-labelledby="tvCiH" tabindex="0"><table>
+   <thead><tr><th scope="col">Region</th><th scope="col" class="n">g CO₂ per kWh</th><th scope="col">Level</th></tr></thead>
+   <tbody>${reg.map(([nm,g,lv])=>`<tr><th scope="row"><i class="sw" style="background:${ciSwatch(g)}" aria-hidden="true"></i>${esc(nm)}</th><td class="n">${g}</td><td>${esc(lv)}</td></tr>`).join('')}</tbody></table></div>
+  <p class="mute">Half-hourly regional estimates from the NESO Carbon Intensity API. Northern Ireland isn’t covered.</p>`:'<p class="mute">No regional carbon data for this time.</p>'}`:''}
+  <h3 id="tvStH">Power stations and wind farms</h3>
+  <div class="tvctl" role="group" aria-label="Filter stations">
+   <label>Type <select id="tvType"><option value="all">All types</option>${Object.keys(TYPES).filter(t=>t!=='ic'&&SITES.some(s=>s.t===t)).map(t=>`<option value="${t}"${TV.type===t?' selected':''}>${esc(TYPES[t].name)}</option>`).join('')}</select></label>
+   <label>Name <input id="tvQ" type="search" value="${esc(TV.q)}" placeholder="Filter by name" autocomplete="off"></label></div>
+  <p class="mute" id="tvCount" role="status"></p>
+  <div class="tvwrap" id="tvStW" role="region" aria-labelledby="tvStH" tabindex="0"><table id="tvSt">
+   <thead><tr>${[['name','Name',''],['type','Type',''],['mw','Capacity','n'],['out','Output','n'],['pct','Of capacity','n'],['src','Source','']].map(([k,l,c])=>`<th scope="col" class="${c}" aria-sort="${TV.sort===k?(TV.dir>0?'ascending':'descending'):'none'}"><button data-sort="${k}">${l}<span aria-hidden="true">${TV.sort===k?(TV.dir>0?' ▲':' ▼'):''}</span></button></th>`).join('')}</tr></thead>
+   <tbody id="tvStB"></tbody></table></div>
+  <p class="mute">Measured outputs come from Elexon unit data (each unit’s declared output for the half-hour, updated with any National Grid instruction). Estimated sites share the national total for their fuel by capacity. Line flows on the map come from a simplified model.</p>
+  <p class="mute">Contains BMRS data © Elexon Limited copyright and database right. Carbon intensity from the Carbon Intensity API (NESO, CC BY 4.0).</p>`;
+  $('tvType').onchange=e=>{TV.type=e.target.value;tvRows()};$('tvQ').oninput=e=>{TV.q=e.target.value;tvRows()};
+  $('tvSt').querySelector('thead').onclick=e=>{const b=e.target.closest('[data-sort]');if(!b)return;const k=b.dataset.sort;TV.dir=TV.sort===k?-TV.dir:(k==='name'||k==='type'||k==='src'?1:-1);TV.sort=k;tvRender(true);const nb=$('tvSt').querySelector(`[data-sort="${k}"]`);nb&&nb.focus()}}
+ tvRows()}
+function tvRows(){const q=TV.q.trim().toLowerCase(),pct=s=>s.mw?Math.abs(s.out||0)/s.mw:0;
+ const L=SITES.filter(s=>s.t!=='ic'&&(TV.type==='all'||s.t===TV.type)&&(!q||s.name.toLowerCase().includes(q)));
+ const key={name:s=>s.name,type:TV_SUB,mw:s=>s.mw,out:s=>TV_OFF(s)?-1:s.out||0,pct,src:TV_SRC}[TV.sort];
+ L.sort((a,b)=>{const x=key(a),y=key(b);return(typeof x==='string'?x.localeCompare(y):x-y)*TV.dir||a.name.localeCompare(b.name)});
+ $('tvStB').innerHTML=L.map(s=>`<tr><th scope="row">${esc(s.name)}</th><td>${esc(TV_SUB(s))}</td><td class="n">${fmt(s.mw)} MW</td><td class="n">${tvOut(s)}</td><td class="n">${TV_OFF(s)?'–':(pct(s)*100).toFixed(0)+'%'}</td><td>${esc(TV_SRC(s))}</td></tr>`).join('');
+ $('tvCount').textContent=`${L.length} of ${SITES.filter(s=>s.t!=='ic').length} sites shown`}
+// refresh with the map, at most twice a second, without moving focus or wiping what's typed in the filter
+function tvSoon(){if(!TV.open)return;clearTimeout(TV.t);TV.t=setTimeout(()=>{const a=document.activeElement,inCtl=a&&(a.id==='tvQ'||a.id==='tvType'||a.closest&&a.closest('#tvSt thead'));if(inCtl){tvRows();return}const id=a&&a.id,sc=$('tv').scrollTop;tvRender(true);$('tv').scrollTop=sc;if(id&&$(id)&&document.activeElement!==$(id))$(id).focus({preventScroll:true})},500)}
+function buildTV(){$('tvClose').onclick=()=>tvOpen(false);
+ for(const id of ['tvSkip','tvBtn','tvHelp'])$(id).onclick=e=>{e.preventDefault();const p=PANELS.find(p=>!$(p).hidden);if(p)toggle(p,false);tvOpen(true,e.currentTarget.id==='tvSkip'?$('c'):$('layersBtn'))};
+ $('tv').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();tvOpen(false)}})}
 
 
 /* ---------- labels: few, zoom-aware, never overlapping ---------- */
@@ -1827,7 +1931,7 @@ function update(){dispatch();paintLines();
  $('stats').innerHTML=`<div><b>${gw(R.demand)} GW</b>demand</div><div><b>${windP.toFixed(0)}%</b>wind</div><div><b>${gw(Math.abs(ic))} GW</b>${ic>=0?'imported':'exported'}</div><div><b>${gw(Math.abs(R.b6))} GW</b>${R.b6>=0?'Scotland → England':'England → Scotland'}</div>${ciStat()}`;
  const cand={...bt,wind:bt.off+bt.on};delete cand.off;delete cand.on;delete cand.ic;const top=Object.keys(cand).sort((a,b)=>cand[b]-cand[a])[0],topName=top==='wind'?'wind':META[top].name.replace(' & pumped storage','').toLowerCase();
  $('headline').innerHTML=`${state.scen==='live'?(VIEW?'At '+ukTime(VIEW.at,new Date(VIEW.at).toDateString()!==new Date().toDateString()):'Right now'):esc(SCEN[state.scen].label)}: <b>${topName}</b> supplies ${(cand[top]/gen*100).toFixed(0)}% of power, and ${R.b6>=0?'Scotland sends':'England sends'} <b>${gw(Math.abs(R.b6))} GW</b> ${R.b6>=0?'south':'north'}${state.scen==='live'?' (modelled)':''}.`;
- liveStatus();renderCard();snap()}
+ liveStatus();renderCard();if(typeof tvSoon==='function')tvSoon();snap()}
 
 const snap=()=>window.claude?.hot?.snapshot?.(()=>({...state}));
 
@@ -1857,7 +1961,7 @@ function start(data){
  const sc=document.createElement('canvas');sc.width=sc.height=64;{const g=sc.getContext('2d'),gr=g.createRadialGradient(32,32,4,32,32,30);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.6,'rgba(255,255,255,.8)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,64,64)}
  const steamTex=new THREE.CanvasTexture(sc);
  STEAM=buildSteam(steamTex);
- buildNight();buildWeather();buildUI();buildReplay();buildCI();buildShare();syncUI();applyFilters();setMood();setWeather();setQuality(state.quality);update();setInterval(setMood,60e3);
+ buildNight();buildWeather();buildUI();buildReplay();buildCI();buildShare();buildTV();syncUI();applyFilters();setMood();setWeather();setQuality(state.quality);update();setInterval(setMood,60e3);
  refreshLive();setInterval(refreshLive,5*60e3);setInterval(liveStatus,60e3);watchDb();
  camera.position.set(-1,95,62);controls.target.set(-1,0,-6);controls.update();
  if(!linkView(LINK))flyTo(-1,14,105,.75);
@@ -1866,7 +1970,7 @@ function start(data){
  $('loading').style.opacity=0;setTimeout(()=>$('loading').remove(),700);
  const clock=new THREE.Clock(),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let time=0,frame=0;
  const fwd=new THREE.Vector3(),right=new THREE.Vector3(),hot=new THREE.Color();
- renderer.setAnimationLoop(()=>{const dt=Math.min(.05,clock.getDelta());time+=dt;frame++;renderer.shadowMap.needsUpdate=frame%(WX.mesh&&WX.mesh.visible?2:10)===0;
+ renderer.setAnimationLoop(()=>{const dt=Math.min(.05,clock.getDelta());if(TV.open)return;time+=dt;frame++;renderer.shadowMap.needsUpdate=frame%(WX.mesh&&WX.mesh.visible?2:10)===0;
   if(tween){tween.t+=dt/1.4;const k=tween.t>=1?1:1-(1-tween.t)**3;controls.target.lerpVectors(tween.ft,tween.tt,k);camera.position.lerpVectors(tween.fp,tween.tp,k);if(tween.t>=1)tween=null}
   const kx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),kz=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);
   if(kx||kz){fwd.subVectors(controls.target,camera.position).setY(0).normalize();right.crossVectors(fwd,camera.up);const sp=camera.position.distanceTo(controls.target)*.9*dt;const mv=fwd.multiplyScalar(-kz*sp).add(right.multiplyScalar(kx*sp));controls.target.add(mv);camera.position.add(mv)}
