@@ -1224,10 +1224,11 @@ const LMM={stone:toy(0xe8dcc4,{roughness:.8}),sand:toy(0xc0745a,{roughness:.85})
  yellow:toy(0xe8b830,{roughness:.55}),lead:toy(0x8c939a,{roughness:.5}),brick:toy(0xa45a44,{roughness:.9}),rock:toy(0x8b857b,{roughness:1}),
  water:toy(0x4a9bd4,{roughness:.1,envMapIntensity:.8}),lawn:toy(0x9dbb69,{roughness:.95}),path:toy(0xd8cfbd,{roughness:.95}),conc:toy(0x9a958b,{roughness:.95}),
  tree:toy(0x5f9a4a,{roughness:.9}),tree2:toy(0x7aa84c,{roughness:.9}),trunk:toy(0x6b4a33,{roughness:.9})};
-const LM={bins:{},F:new THREE.Matrix4(),L:new THREE.Matrix4(),s:1,S:new THREE.Matrix4()};
+const LM={y0:0,bins:{},F:new THREE.Matrix4(),L:new THREE.Matrix4(),s:1,S:new THREE.Matrix4()};
 // add a geometry (already shaped) in the current landmark frame
 function lmA(mk,geo,x=0,y=0,z=0,ry=0){const g=(geo.index?geo.toNonIndexed():geo.clone());if(ry)g.rotateY(ry);g.translate(x,y,z);g.applyMatrix4(LM.L);g.applyMatrix4(LM.F);(LM.bins[mk]||(LM.bins[mk]=[])).push(g)}
-const lmAt=(x,z,ry=0)=>LM.L.makeRotationY(ry).multiply(LM.S.makeScale(LM.s,LM.s,LM.s)).setPosition(x,0,z);
+// landmarks stand on the lawn (y0 = .03 in the plaza frame); the plinth and plaza furniture use y0 = 0
+const lmAt=(x,z,ry=0)=>LM.L.makeRotationY(ry).multiply(LM.S.makeScale(LM.s,LM.s,LM.s)).setPosition(x,LM.y0,z);
 // primitives, standing on y=0
 const lB=(w,h,d)=>new THREE.BoxGeometry(w,h,d).translate(0,h/2,0),lC=(r1,r2,h,n=16)=>new THREE.CylinderGeometry(r1,r2,h,n).translate(0,h/2,0);
 const lPyr=(w,h)=>new THREE.ConeGeometry(w*.7071,h,4).rotateY(Math.PI/4).translate(0,h/2,0),lCone=(r,h,n=12)=>new THREE.ConeGeometry(r,h,n).translate(0,h/2,0);
@@ -1242,9 +1243,9 @@ const crenel=(mk,w,d,y,t=.012)=>{const n=Math.max(2,Math.round(w/(t*2.2))),m=Mat
 const K={
  tree(x,z,s=1){lmAt(x,z);lmA('trunk',lC(.004*s,.005*s,.02*s,5));lmA(rnd()<.5?'tree':'tree2',new THREE.SphereGeometry(.022*s,7,5).scale(1,1.15,1),0,.035*s,0)},
  trees(pts,s){for(const[x,z]of pts)K.tree(x,z,s)},
- river(pts,w){const s0=LM.s;LM.s=1;pts=pts.map(([x,z])=>{const d=Math.hypot(x,z),m=.47-w/2;return d>m?[x*m/d,z*m/d]:[x,z]});for(let i=0;i<pts.length-1;i++){const[a,b]=pts[i],[c,d]=pts[i+1],L=Math.hypot(c-a,d-b);lmAt((a+c)/2,(b+d)/2,Math.atan2(c-a,d-b));lmA('water',lB(w,.004,L),0,.031,0)}
+ river(pts,w){const s0=LM.s;LM.s=1;pts=pts.map(([x,z])=>{const d=Math.hypot(x,z),m=.47-w/2;return d>m?[x*m/d,z*m/d]:[x,z]});for(let i=0;i<pts.length-1;i++){const[a,b]=pts[i],[c,d]=pts[i+1],L=Math.hypot(c-a,d-b);lmAt((a+c)/2,(b+d)/2,Math.atan2(c-a,d-b));lmA('water',lB(w,.004,L),0,.001,0)}
   // round joints where the river bends, so the segments meet without a notch
-  for(let i=1;i<pts.length-1;i++){lmAt(pts[i][0],pts[i][1]);lmA('water',lC(w/2,w/2,.004,16),0,.031,0)}LM.s=s0},
+  for(let i=1;i<pts.length-1;i++){lmAt(pts[i][0],pts[i][1]);lmA('water',lC(w/2,w/2,.004,16),0,.001,0)}LM.s=s0},
  clockTower(x,z,r,h=.42,mat='stone'){lmAt(x,z,r);const w=.06;lmA(mat,lB(w,h,w));lmA(mat,lB(w*1.25,.075,w*1.25),0,h,0);
   for(const a of[0,1,2,3])lmA('white',new THREE.CircleGeometry(w*.42,14).translate(0,0,w*.63).rotateY(a*Math.PI/2),0,h+.037,0);
   lmA(mat,lB(w*1.05,.05,w*1.05),0,h+.075,0);lmA('slate',lPyr(w*1.15,.13),0,h+.125,0);lmA('gold',lC(.003,.003,.03,4),0,h+.25,0)},
@@ -1534,9 +1535,23 @@ Object.assign(K,{
    // dark seam along each shell's leading edge
    for(let k=0;k<prof.length-1;k++){const[a,b]=prof[k],[c,d]=prof[k+1];lSeg('dark',[a*FL,b*FL,zc+L/2+rk*b/H],[c*FL,d*FL,zc+L/2+rk*d/H],.0016)}
    if(i===0)lmA('alu',hullFace(prof,H,0,0,1).rotateY(Math.PI),0,0,zc-L/2)}
-  // low glass entrance foyer at the front
-  const zf=-.08+(N-1)*st+L/2;lmA('glass',lB(.08,.018,.022),0,0,zf+.008);lmA('white',lB(.084,.003,.026),0,.018,zf+.008);lmA('win',lB(.072,.012,.003),0,.003,zf+.02);
-  for(let i=0;i<5;i++)lmA('white',lB(.002,.018,.002),-.032+i*.016,0,zf+.02)},
+  // the glazed entrance front: the lowest shell's opening is a raked glass curtain wall with a grid of mullions and transoms,
+  // and a curved glass foyer with a white canopy projects at ground level
+  {const[W,H]=WH(N-1),FL=1.09,zc=-.08+(N-1)*st,rk=.02,hw=W/2*FL*.985,top=xp=>H*FL*.985*Math.pow(Math.max(0,1-Math.pow(Math.abs(xp),1.2)),.5),
+   fz=y=>zc+L/2-.001+.0009+rk*y/H;
+   for(let k=-3;k<=3;k++){const x=k/4*hw,yt=top(k/4);lSeg('white',[x,0,fz(0)],[x,yt,fz(yt)],.0011)}
+   for(let k=1;k<=3;k++){const y=H*FL*.985*k/4,xp=Math.pow(1-Math.pow(y/(H*FL*.985),2),1/1.2)*.97;lSeg('white',[-xp*hw,y,fz(y)],[xp*hw,y,fz(y)],.001)}
+   // curved glass foyer: glazed walls and roof, white roof edge and mullions, three doors, a paved forecourt
+   const zb=fz(0)-.004,R=.046,h=.022;
+   lmA('glz',new THREE.CylinderGeometry(R,R,h,24,1,true,-Math.PI/2,Math.PI).translate(0,h/2,0),0,0,zb);
+   lmA('glz',new THREE.CircleGeometry(R,24,Math.PI,Math.PI).rotateX(-Math.PI/2).translate(0,h,0),0,0,zb);
+   lmA('white',new THREE.TorusGeometry(R,.0018,4,24,Math.PI).rotateX(Math.PI/2).translate(0,h,0),0,0,zb);
+   lmA('white',lB(2*R,.0035,.004),0,h-.0018,0);
+   for(let k=0;k<=10;k++){const a=-Math.PI/2+k*Math.PI/10;lmA('white',lB(.0016,h,.0016),Math.sin(a)*R*1.01,0,zb+Math.cos(a)*R*1.01)}
+   for(let k=1;k<5;k++){const a=-Math.PI/2+k*Math.PI/5;lSeg('white',[0,h+.0005,zb],[Math.sin(a)*R,h+.0005,zb+Math.cos(a)*R],.0011)}
+   lmA('white',new THREE.TorusGeometry(R*1.005,.001,3,24,Math.PI).rotateX(Math.PI/2).translate(0,h*.5,0),0,0,zb);
+   for(const a of[-.4,0,.4])lmA('dark',lB(.009,.014,.002).translate(0,0,R*1.015),0,0,zb,a);
+   lmA('path',lB(.13,.002,.07),0,0,zb+.035)}},
  goma(x,z,r){lmAt(x,z,r);const w=.18,d=.09,h=.07;lmA('stone',lB(w,h,d));lmA('stone',lB(w*1.03,.008,d*1.04),0,h,0);lmA('slate',lB(w*.96,.006,d*.9),0,h+.008,0);
   wins(w,d,.012,h-.008,2,{sp:.018,ww:.007});
   // Corinthian portico on a raised step, entablature and pediment
@@ -1558,8 +1573,8 @@ Object.assign(K,{
 });
 // each place: a list of [kit item, x, z, turn, ...extra]; the plaza frame has radius .5, north is -z
 const LANDMARKS={
- 'London':[['river',[[-.48,.06],[-.2,.1],[.05,.0],[.25,.04],[.48,.02]],.07],['clockTower',-.3,-.05,0],['gothicHall',-.2,-.02,.15,.2,.07,.07],['victoria',-.08,0,0],['wheel',-.2,.23,.3],
-  ['dome',-.01,-.18,0,.07],['gherkin',.19,-.23,0],['shard',.1,.14,0],['towerBridge',.3,.03,0],['slim',.3,-.2,0,.26,.05,'glass'],['slim',.22,-.3,0,.22,.04,'dglass'],['trees',[[-.38,.2],[-.32,.28],[-.1,.25],[.0,.3],[-.25,-.25],[.36,.2],[.42,-.12]],1]],
+ 'London':[['river',[[-.48,.06],[-.2,.1],[.05,.0],[.25,.04],[.48,.02]],.07],['clockTower',-.3,-.07,0],['gothicHall',-.2,-.04,.15,.2,.07,.07],['victoria',-.09,-.035,0],['wheel',-.2,.23,.3],
+  ['dome',-.01,-.2,0,.07],['gherkin',.19,-.23,0],['shard',.1,.14,0],['towerBridge',.3,.03,0],['slim',.3,-.2,0,.26,.05,'glass'],['slim',.22,-.3,0,.22,.04,'dglass'],['trees',[[-.38,.2],[-.32,.28],[-.1,.25],[.0,.3],[-.25,-.25],[.36,.2],[.42,-.12]],1]],
  'Birmingham':[['libraryB',-.15,.0,0],['blob',.17,.12,0],['hall',.06,-.25,0,.22],['slim',.27,-.1,0,.3,.05,'glass'],['river',[[-.45,.34],[.45,.31]],.04],['trees',[[-.3,.1],[-.25,.2],[.0,.12],[.3,.28]],1]],
  'Manchester':[['hall',-.1,-.08,0,.24],['slim',.15,.05,0,.42,.05,'glass',true],['slim',.05,-.25,0,.25,.045,'dglass'],['river',[[-.45,.22],[-.1,.27],[.45,.2]],.045],['trees',[[-.3,.12],[-.2,.18],[.32,-.2],[0,.12]],1]],
  'Leeds':[['hall',0,-.05,0,.26],['church',-.15,.24,0,'spire',.18],['slim',.22,.12,0,.24,.045],['trees',[[-.25,-.15],[.25,-.15],[.05,.2]],1]],
@@ -1571,9 +1586,9 @@ const LANDMARKS={
  'Edinburgh':[['castle',-.15,-.02,.2,.95,'gran',.12],['scott',.25,.16,0,.32],['church',.23,-.23,0,'central',.16,'gran'],['trees',[[0,.25],[-.3,.25],[.35,-.05],[.08,.18]],1]],
  'Aberdeen':[['gothicHall',0,-.02,0,.26,.09,.1,'gran'],['church',-.15,.18,.2,'spire',.16,'gran'],['ship',.2,.22,0,.18],['river',[[.0,.32],[.48,.28]],.08],['trees',[[-.3,-.1],[.25,-.2]],1]],
  'Dundee':[['river',[[-.48,.2],[.48,.18]],.1],['vda',.0,.05,.3],['ship',.22,.19,1.6,.18,'discovery'],['church',-.23,-.2,0,'tall',.14],['trees',[[.25,-.2],[-.3,.05]],1]],
- 'Inverness':[['river',[[.05,-.48],[.05,.48]],.07],['castle',-.15,0,0,.8,'sand',.05],['church',.22,-.1,1.57,'twin',.16,'sand'],['trees',[[-.25,.25],[.25,.2],[-.2,-.28]],1]],
+ 'Inverness':[['river',[[.07,-.48],[.07,.48]],.06],['castle',-.17,0,0,.65,'sand',.05],['church',.24,-.1,1.57,'twin',.16,'sand'],['trees',[[-.25,.25],[.25,.2],[-.2,-.28]],1]],
  'Bristol':[['suspension',.05,.0,0],['river',[[.05,-.48],[.05,.48]],.06],['church',-.25,.1,0,'central',.22],['ship',.22,.25,0,.16,'discovery'],['trees',[[-.25,-.2],[.28,-.2],[-.3,.3]],1]],
- 'Cardiff':[['stadium',.14,.14,0],['castle',-.24,-.06,0,.9,'stone'],['hall',.15,-.2,0,.2,'white'],['river',[[.3,-.48],[.32,.48]],.05],['trees',[[-.25,.2],[-.05,.3],[.0,-.3]],1]],
+ 'Cardiff':[['stadium',.08,.12,0],['castle',-.24,-.06,0,.9,'stone'],['hall',.15,-.2,0,.2,'white'],['river',[[.38,-.3],[.38,.3]],.05],['trees',[[-.25,.2],[-.05,.3],[.0,-.3]],1]],
  'Swansea':[['hall',0,-.05,0,.22,'white'],['lighthouse',.25,.2,0,.16],['ship',-.18,.22,0,.16,'discovery'],['trees',[[-.25,-.15],[.25,-.18]],1]],
  'Plymouth':[['lighthouse',0,0,0,.24],['ship',.2,.22,.3,.2],['church',-.2,-.12,0,'tall',.14],['trees',[[-.25,.18],[.25,-.18],[0,-.25]],1]],
  'Southampton':[['hall',-.08,-.1,0,.24,'white'],['ship',.1,.2,0,.3],['church',.2,-.15,0,'spire',.14],['trees',[[-.3,.15],[.3,.0]],1]],
@@ -1588,11 +1603,11 @@ const LANDMARKS={
  'Exeter':[['church',0,0,0,'norman',.28],['trees',[[-.2,.18],[.2,.18],[-.22,-.15],[.22,-.15],[0,.25]],1]],
  'Ipswich':[['church',-.12,-.1,0,'tall',.16],['modern',.15,.08,0,.16,.07],['market',-.12,.15,0],['river',[[.0,.35],[.48,.3]],.06],['trees',[[.25,-.2],[-.3,.05]],1]],
  'Canterbury':[['church',0,0,0,'central',.3],['trees',[[-.22,.2],[.2,.2],[-.25,-.18],[.25,-.18],[0,.27]],1]],
- 'Reading':[['church',-.12,-.05,0,'spire',.16],['keep',.18,.1,0,'rock'],['modern',.12,-.2,0,.14,.1],['river',[[-.48,.3],[.48,.28]],.05],['trees',[[-.25,.2],[.0,.2]],1]],
+ 'Reading':[['church',-.12,-.05,0,'spire',.16],['keep',.18,.06,0,'rock'],['modern',.12,-.2,0,.14,.1],['river',[[-.48,.3],[.48,.28]],.05],['trees',[[-.25,.2],[.0,.2]],1]],
  'Milton Keynes':[['cows',0,.12,0],['modern',-.08,-.12,0,.2,.06],['church',.2,-.1,0,'none',.14],['trees',[[-.25,.15],[.25,.2],[.0,.3],[-.3,-.05],[.3,.05]],1]],
  'Preston':[['church',-.1,-.05,0,'tall',.18],['bus',.12,.15,0],['hall',.15,-.15,0,.16],['trees',[[-.25,.2],[-.28,-.2]],1]],
  'Carlisle':[['castle',0,-.02,0,1,'sand'],['church',.23,.22,0,'central',.16,'sand'],['trees',[[-.25,.2],[0,.28]],1]],
- 'Belfast':[['river',[[-.1,-.48],[.1,.48]],.07],['titanic',.2,.1,0],['gantry',.25,-.18,0],['gantry',.12,-.3,0],['hall',-.18,-.05,0,.22,'white'],['trees',[[-.25,.22],[-.3,-.25],[.35,.3]],1]],
+ 'Belfast':[['river',[[-.1,-.48],[.1,.48]],.07],['titanic',.2,.1,0],['gantry',.25,-.18,0],['gantry',.12,-.3,0],['hall',-.23,-.08,0,.22,'white'],['trees',[[-.25,.22],[-.3,-.25],[.35,.3]],1]],
  'Derry/Londonderry':[['walls',-.09,0,0,.2],['hall',-.09,0,0,.14,'sand'],['river',[[.28,-.48],[.3,.48]],.08],['sBridge',.29,.05,0],['trees',[[.0,.3],[-.32,.25]],1]],
  'Dublin':[['river',[[-.48,.05],[.48,.05]],.07],['needle',-.02,-.12,0,.5],['footArch',.12,.08,0],['dome',.2,-.18,0,.05,'stone','copper',true],['church',-.25,-.2,0,'tall',.14],['trees',[[-.2,.22],[.05,.25],[.3,.25]],1]]
 };
@@ -1606,18 +1621,19 @@ function buildPlaza(name,cx,cz,R){
  PLAZAS.push({x:cx,z:cz,R});const k=R/.5,rot=hash(cx,cz)*Math.PI*.5-Math.PI*.25;
  let hi=groundY(cx,cz),lo=hi;for(let a=0;a<16;a++)for(const f of[.5,1]){const y=groundY(cx+Math.cos(a*.3927)*R*f,cz+Math.sin(a*.3927)*R*f);hi=Math.max(hi,y);lo=Math.min(lo,y)}
  const y0=Math.max(hi+.01,.12),dep=(y0-Math.min(lo,y0)+.5)/k;
+ Object.assign(PLAZAS[PLAZAS.length-1],{rot,y:y0});
  LM.s=1;LM.F.compose(new THREE.Vector3(cx,y0,cz),new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),rot),new THREE.Vector3(k,k,k));lmAt(0,0);
  // plinth: stone sides, lawn top, a paved ring walk and a kerb
  lmA('conc',new THREE.CylinderGeometry(.5,.51,dep,40,1,true).translate(0,.03-dep/2,0));lmA('lawn',new THREE.CircleGeometry(.5,40).rotateX(-Math.PI/2).translate(0,.03,0));
  lmA('path',new THREE.RingGeometry(.43,.47,40).rotateX(-Math.PI/2).translate(0,.032,0));lmA('path',new THREE.RingGeometry(.5-.012,.5,40).rotateX(-Math.PI/2).translate(0,.034,0));
  plazaKit();
  // landmarks in small towns are drawn larger so they still stand above the houses
- LM.s=clamp(1.75-.7*R,1,1.3);
+ LM.s=clamp(1.75-.7*R,1,1.3);LM.y0=.03;
  const inv=new THREE.Matrix4().copy(LM.F).invert(),rep=[];
  for(const it of(LANDMARKS[name]||LM_GENERIC)){const[f,...a]=it;const before={};for(const k in LM.bins)before[k]=LM.bins[k].length;K[f](...a);
   // footprint of this landmark in the plaza frame (used by the layout check in testing)
-  if(f!=='trees'&&f!=='river'&&f!=='tree'){const bb=new THREE.Box3(),v=new THREE.Vector3();for(const k in LM.bins)for(let i=before[k]||0;i<LM.bins[k].length;i++){const p=LM.bins[k][i].attributes.position;for(let j=0;j<p.count;j+=3){v.fromBufferAttribute(p,j).applyMatrix4(inv);bb.expandByPoint(v)}}rep.push([f,+bb.min.x.toFixed(3),+bb.min.z.toFixed(3),+bb.max.x.toFixed(3),+bb.max.z.toFixed(3),+bb.max.y.toFixed(3)])}}
- LM_REPORT[name]=rep;
+  if(f==='river')rep.push(['~river',a[0],a[1]]);else if(f!=='trees'&&f!=='tree'){const bb=new THREE.Box3(),v=new THREE.Vector3();for(const k in LM.bins)for(let i=before[k]||0;i<LM.bins[k].length;i++){const p=LM.bins[k][i].attributes.position;for(let j=0;j<p.count;j+=3){v.fromBufferAttribute(p,j).applyMatrix4(inv);bb.expandByPoint(v)}}rep.push([f,+bb.min.x.toFixed(3),+bb.min.z.toFixed(3),+bb.max.x.toFixed(3),+bb.max.z.toFixed(3),+bb.max.y.toFixed(3)])}}
+ LM_REPORT[name]=rep;LM.y0=0;
  return{y:y0,x:cx,z:cz}}
 // the zoom limit eases from 6 down to 1.4 when the view is centred on or near a town plaza, so the miniatures can be seen close up;
 // it rises slowly again away from them, so the camera drifts back out rather than jumping
