@@ -17,7 +17,11 @@ Planned updates, in suggested order. Nothing here is built yet. Tick items off a
 2. **Cel-shaded art style**: clean, crisp cel-shaded animation look, offered as a switchable style first (started 2026-12-19)
    - [x] *Illustrated* style in Layers → Display (`style=cel`): banded light, soft lighter shadows (cloud shadows included), flatter terrain detail, deeper blue sea, cool blue shade, flat cartoon steam. Miniature stays the default
    - [x] Tried and dropped (2026-12-19): an ink-outlined version (its hard shadows turned cloud shadows into dark stripes) and a bright *Toy town* look. Old links to them open Illustrated and Miniature
-   - [ ] Possible next steps: stylised water (foam edges), a hand-painted sky, seasonal looks (autumn trees, snowy winter, spring flowers)
+   - [x] Redesigned models (2026-12-19), for both styles: every station sits on its own raised plot (lawn, perimeter road, kerb in the fuel's colour) that stays level on hills. Nuclear has domed reactors with blue bands and arcs, red-and-white stacks, a cooling-water pond, tanks, offices and a switchyard. Gas, biomass, interconnector and hydro sites are rebuilt in the same style, with window bands that glow at night
+   - [x] Crowded sites no longer cut into each other: neighbouring plots are nudged apart (at most about 20 km) or made a little smaller. Pylons are kept off station plots
+   - [x] Substations are small fenced plots with finned transformers, gantries and a control building; pylons have girth bracing, insulator discs and an earth-wire peak; towns have gable-roofed houses with chimneys and office towers with glass bands in city centres
+   - [x] Shore foam: a white edge and ripples rolling in along every coast. Painted sky: a gradient dome with brushy cloud streaks, a sun glow and stars at night, seen when the view is tilted towards the horizon
+   - [ ] Possible next steps: seasonal looks (autumn trees, snowy winter, spring flowers); route overhead lines around station plots
 
 3. **Loading and welcome screens**
    - Loading screen, menu, and a short explanation of what the app shows
@@ -75,7 +79,6 @@ Planned updates, in suggested order. Nothing here is built yet. Tick items off a
 17. **Free automatic data refresh**: a GitHub Actions job that runs the snapshot script on a timer, so saved data and the 24-hour history stay fresh without using Claude usage (confirm GitHub's current free terms for public repos first)
 
 18. **Polish and extras**
-    - Crowded sites (Humber/Trent overlaps)
     - Mobile bar layout
     - Prices
 

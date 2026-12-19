@@ -37,6 +37,10 @@ Live at **https://adnanr34.github.io/gb-power-map/**
 - **Art style:** *Layers → Display → Art style* switches between *Miniature* (the default tilt-shift look) and
   *Illustrated*: flat banded colour and soft, simple shading, like a cel-shaded animation. Share links keep the
   style you're using. The 2D map keeps its own flat look.
+- **Models:** each power station sits on its own small raised plot with roads, trees and buildings drawn for its
+  type (domed reactors, gas turbine halls and stacks, biomass domes, converter halls). Substations are fenced
+  yards, towns have gable-roofed houses and glass office towers, the coast has foam, and tilting towards the
+  horizon shows a painted sky.
 - **Accessibility:** *Layers → Display → Colour-blind-friendly colours* switches the carbon map and line
   loads to a blue-to-brown palette that stays readable with red-, green- or blue-weak colour vision (remembered
   on your device). The map works from the keyboard: arrow keys or WASD pan, + and − zoom, / searches, Esc closes panels.
