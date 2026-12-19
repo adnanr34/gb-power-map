@@ -19,6 +19,9 @@ Live at **https://adnanr34.github.io/gb-power-map/**
 - **Carbon intensity:** the stats bar shows GB's grid carbon intensity (g CO₂/kWh), and *Layers →
   Display → Carbon intensity by region* tints the 14 regions from clean to high, from the NESO
   Carbon Intensity API. Tap a region for its mix. It follows the 24-hour replay too. Region outlines are approximate.
+- **Shareable links:** the address bar always holds a link to what you're looking at (camera, selected
+  station or region, layers, scenario, time of day, weather and replay time). *Share* on the stats bar
+  or a card copies it, or opens the share sheet on phones.
 - **Live weather:** current conditions at 25 places across GB and Northern Ireland come from Open-Meteo
   every 15 minutes. Clouds, rain, snow, fog, wind and thunderstorms appear where they're reported.
   Weather presets are also available.
