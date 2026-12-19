@@ -1321,6 +1321,193 @@ const K={
  modern(x,z,r,w=.12,h=.09){lmAt(x,z,r);lmA('dglass',lB(w,h,w*.7));lmA('white',lB(w*1.04,.008,w*.74),0,h,0)},
  bus(x,z,r){lmAt(x,z,r);lmA('conc',lB(.3,.05,.08));for(let i=0;i<10;i++)for(const s of[-1,1])lmA('white',lB(.02,.008,.012),-.135+i*.03,.045,s*.045)}
 };
+// ---- detail helpers: windows that glow at night, clock faces, pinnacles, buttresses, flags ----
+LMM.win=toy(0x34506a,{roughness:.25,metalness:.2,envMapIntensity:.6,emissive:0xffc36b,emissiveIntensity:0});
+LMM.lamp=toy(0xfff4d6,{roughness:.4,emissive:0xffd890,emissiveIntensity:0});
+LMM.flower=toy(0xd8506a,{roughness:.9});LMM.flower2=toy(0xf0c040,{roughness:.9});
+// the four faces of a w×d block: centre offset, turn, and length along the face
+const FACES=(w,d)=>[{x:0,z:d/2,r:0,len:w},{x:0,z:-d/2,r:Math.PI,len:w},{x:w/2,z:0,r:Math.PI/2,len:d},{x:-w/2,z:0,r:-Math.PI/2,len:d}];
+// rows of windows on a block's faces: 'arch' (gothic lancets), 'rect' or 'band' (a continuous strip of glass)
+function wins(w,d,y0,y1,rows,o={}){const{kind='rect',sp=.022,ww=.008,faces=4,ox=0,oz=0}=o,H=(y1-y0)/rows,wh=H*.55;
+ for(const f of FACES(w,d).slice(0,faces)){const n=Math.max(1,Math.floor(f.len/sp)),st=f.len/n;
+  for(let r=0;r<rows;r++){const y=y0+r*H+H*.22;
+   if(kind==='band'){lmA('win',lB(f.len*.94,wh,.003).translate(0,0,.0015),ox+f.x,y,oz+f.z,f.r);continue}
+   for(let i=0;i<n;i++){const u=-f.len/2+(i+.5)*st;lmA('win',lB(ww,wh,.003).translate(u,0,.0015),ox+f.x,y,oz+f.z,f.r);
+    if(kind==='arch')lmA('win',new THREE.CircleGeometry(ww/2,5,0,Math.PI).translate(u,wh,.0031),ox+f.x,y,oz+f.z,f.r)}}}}
+// clock faces with a gold rim and hands, on four sides at height y, standing out from the centre by dist
+function clockF(r,y,dist,ox=0,oz=0){for(let a=0;a<4;a++){const t=a*Math.PI/2;
+ lmA('white',new THREE.CircleGeometry(r,16).translate(0,0,dist+.001),ox,y,oz,t);lmA('gold',new THREE.RingGeometry(r,r*1.16,16).translate(0,0,dist+.0012),ox,y,oz,t);
+ lmA('dark',lB(.0022,r*.55,.001).rotateZ(-.9).translate(0,0,dist+.002),ox,y,oz,t);lmA('dark',lB(.0016,r*.85,.001).rotateZ(2.5).translate(0,0,dist+.002),ox,y,oz,t)}}
+const pin=(mk,x,y,z,h,r=.004)=>{lmA(mk,lC(r,r,h*.7,6),x,y,z);lmA(mk,lCone(r*1.3,h*.3,6),x,y+h*.7,z)};
+function pinsRound(mk,w,d,y,h,n){const P=[];for(let i=0;i<=n;i++)for(const s of[-1,1])P.push([-w/2+i*w/n,s*d/2]);for(const[x,z]of P)pin(mk,x,y,z,h)}
+function butts(mk,len,d,h,n){for(let i=0;i<=n;i++)for(const s of[-1,1]){const x=-len/2+i*len/n;lmA(mk,lB(.008,h*.85,.014),x,0,s*(d/2+.006));lmA(mk,lB(.008,h*.4,.022),x,0,s*(d/2+.01))}}
+const flag=(x,y,z,col='red')=>{lmA('dark',lC(.0015,.0015,.05,4),x,y,z);lmA(col,lB(.022,.013,.002),x+.011,y+.035,z)};
+const door=(w,h,z,x=0,y=0,ry=0)=>{lmA('dark',lB(w,h,.003).translate(x,0,z+.0015),0,y,0,ry);lmA('dark',new THREE.CircleGeometry(w/2,6,0,Math.PI).translate(x,h,z+.0031),0,y,0,ry)};
+const colonnade=(len,y,z,h,n,mk='white')=>{for(let i=0;i<n;i++)lmA(mk,lC(.0045,.005,h,6),-len/2+(i+.5)*len/n,y,z)};
+
+Object.assign(K,{
+ clockTower(x,z,r,h=.42,mat='stone'){lmAt(x,z,r);const w=.06;lmA(mat,lB(w,h,w));
+  for(const f of FACES(w,w))for(const u of[-.42,0,.42])lmA(mat,lB(.005,h-.03,.004).translate(u*w,0,.002),f.x,.02,f.z,f.r);
+  wins(w,w,.04,h-.03,7,{kind:'arch',sp:.028,ww:.007});lmA(mat,lB(w*1.08,.02,w*1.08));
+  lmA(mat,lB(w*1.32,.012,w*1.32),0,h,0);lmA(mat,lB(w*1.22,.076,w*1.22),0,h+.012,0);clockF(w*.44,h+.05,w*.62);
+  lmA('gold',lB(w*1.3,.006,w*1.3),0,h+.088,0);lmA(mat,lB(w*1.04,.055,w*1.04),0,h+.094,0);
+  for(const f of FACES(w*1.04,w*1.04))for(const u of[-.22,.22])lmA('dark',lB(.011,.034,.003).translate(u*w,0,.0015),f.x,h+.104,f.z,f.r);
+  for(const[a,b]of[[-1,-1],[1,-1],[-1,1],[1,1]])pin(mat,a*w*.58,h+.088,b*w*.58,.075,.005);
+  lmA('slate',lPyr(w*1.1,.14),0,h+.149,0);for(const f of FACES(w*.7,w*.7))lmA('slate',lPyr(.016,.022).translate(0,0,.004),f.x,h+.175,f.z,f.r);
+  lmA('gold',lB(w*1.12,.004,w*1.12),0,h+.149,0);lmA('gold',lC(.0028,.0028,.035,4),0,h+.288,0);lmA('gold',new THREE.SphereGeometry(.005,6,4),0,h+.326,0)},
+ gothicHall(x,z,r,len=.3,d=.09,h=.08,mat='stone'){lmAt(x,z,r);lmA(mat,lB(len,h,d));lmA(mat,lB(len*1.02,.012,d*1.04));
+  wins(len,d,.014,h-.008,3,{kind:'arch',sp:.016,ww:.006,faces:2});butts(mat,len,d,h,Math.round(len/.03));
+  lmA('slate',lGable(d,len,.04).rotateY(Math.PI/2),0,h,0);lmA('gold',lB(len,.004,.004),0,h+.04,0);
+  const n=Math.round(len/.03);for(let i=0;i<=n;i++)for(const s of[-1,1])pin(mat,-len/2+i*len/n,h-.01,s*d/2,.04);
+  // central lobby spire and a lantern
+  lmA(mat,lLathe([[.022,0],[.022,.03],[.016,.05],[.003,.1],[0,.1]],8),len*.05,h,0);for(let i=0;i<8;i++){const a=i/8*Math.PI*2;pin(mat,len*.05+Math.cos(a)*.022,h+.02,Math.sin(a)*.022,.03,.003)}
+  for(const s of[-1,1]){lmA(mat,lB(.04,.04,.03),s*len*.3,h,0);lmA('lead',lPyr(.04,.03),s*len*.3,h+.04,0)}},
+ victoria(x,z,r,mat='stone'){lmAt(x,z,r);const w=.085,h=.3;lmA(mat,lB(w,h,w));lmA(mat,lB(w*1.08,.02,w*1.08));
+  wins(w,w,.03,h-.02,8,{kind:'arch',sp:.02,ww:.007});door(.022,.03,w/2);
+  crenel(mat,w,w,h);for(const[a,b]of[[-1,-1],[1,-1],[-1,1],[1,1]]){lmA(mat,lC(.008,.008,h+.03,6),a*w/2,0,b*w/2);lmA('gold',lCone(.01,.03,6),a*w/2,h+.03,b*w/2)}
+  lmA('lead',lPyr(w*.6,.03),0,h,0);flag(0,h+.03,0,'red')},
+ church(x,z,r,kind='spire',len=.2,mat='stone'){lmAt(x,z,r);const d=.07,h=.07;lmA(mat,lB(len,h,d));lmA(mat,lB(len*1.02,.01,d*1.04));
+  wins(len,d,.012,h-.006,2,{kind:'arch',sp:.02,ww:.007,faces:2});butts(mat,len,d,h,Math.round(len/.03));
+  lmA('slate',lGable(d,len,.045).rotateY(Math.PI/2),0,h,0);
+  // transept with its own lancets, and a rose window on the west front
+  const tx=len*.08;lmA(mat,lB(d*.9,h*.9,len*.45),tx,0,0);lmA('slate',lGable(d*.9,len*.45,.04),tx,h*.9,0);wins(d*.9,len*.45,.012,h*.8,2,{kind:'arch',sp:.025,ww:.007,faces:2,ox:tx});
+  lmA('win',new THREE.CircleGeometry(.016,12).rotateY(-Math.PI/2).translate(-len/2-.002,h*.62,0));lmA(mat,new THREE.RingGeometry(.016,.02,12).rotateY(-Math.PI/2).translate(-len/2-.0022,h*.62,0));
+  door(.016,.025,-len/2,0,0,-Math.PI/2);for(let i=-2;i<=2;i++)pin(mat,-len/2,h+.0,i*d/4.2,.035,.003);
+  const tower=(px,pz,tw,th,top)=>{lmA(mat,lB(tw,th,tw),px,0,pz);lmA(mat,lB(tw*1.1,.012,tw*1.1),px,0,pz);wins(tw,tw,th*.45,th-.01,2,{kind:'arch',sp:tw*.48,ww:.008,ox:px,oz:pz});
+   for(const f of FACES(tw,tw))for(const u of[-.5,.5])lmA(mat,lB(.006,th*.9,.006).translate(u*tw,0,.002),px+f.x,0,pz+f.z,f.r);
+   if(top==='spire'){for(const[a,b]of[[-1,-1],[1,-1],[-1,1],[1,1]])pin(mat,px+a*tw/2,th,pz+b*tw/2,.04);lmA('slate',lPyr(tw*.92,th*1.2),px,th,pz);for(const f of FACES(tw*.55,tw*.55))lmA('slate',lPyr(.012,.02).translate(0,0,.004),px+f.x,th+.02,pz+f.z,f.r);lmA('gold',lC(.002,.002,.02,4),px,th*2.2,pz)}
+   else if(top==='needle'){for(const[a,b]of[[-1,-1],[1,-1],[-1,1],[1,1]])pin(mat,px+a*tw/2,th,pz+b*tw/2,.05);lmA(mat,new THREE.ConeGeometry(tw*.5,th*1.6,8).translate(0,th*.8,0),px,th,pz);for(let i=1;i<5;i++)lmA(mat,new THREE.TorusGeometry(tw*.5*(1-i/5)+.001,.0015,3,8).rotateX(Math.PI/2),px,th+th*1.6*i/5,pz)}
+   else{crenel(mat,tw,tw,th,.009);for(const[a,b]of[[-1,-1],[1,-1],[-1,1],[1,1]])pin(mat,px+a*tw/2,th,pz+b*tw/2,.045,.0045)}};
+  if(kind==='spire')tower(tx,0,.06,.16,'spire');
+  if(kind==='tall')tower(-len/2+.03,0,.06,.2,'needle');
+  if(kind==='central')tower(tx,0,.075,.2,'battle');
+  if(kind==='twin'||kind==='central')for(const s of[-1,1])tower(-len/2+.02,s*.03,.045,.15,'battle');
+  if(kind==='norman')for(const s of[-1,1])tower(tx,s*.13*len/.2*.6,.06,.14,'battle')},
+ dome(x,z,r,rd=.08,mat='stone',dm='lead',portico=true){lmAt(x,z,r);let y=0;
+  if(portico){lmA(mat,lB(.26,.08,.16));lmA(mat,lB(.27,.008,.17),0,.04,0);wins(.26,.16,.012,.075,2,{kind:'arch',sp:.024,ww:.008});
+   // west front: a two-storey portico with a pediment between two baroque towers
+   
+   for(let i=0;i<6;i++)for(const yy of[0,.042])lmA('white',lC(.004,.0045,.04,6),-.135,yy,-.04+i*.016);lmA('white',lB(.01,.004,.1),-.135,.04,0);
+   lmA(mat,new THREE.ExtrudeGeometry(new THREE.Shape([new THREE.Vector2(-.055,0),new THREE.Vector2(.055,0),new THREE.Vector2(0,.022)]),{depth:.012,bevelEnabled:false}).rotateY(Math.PI/2).translate(-.141,.084,0));
+   for(const s of[-1,1]){const px=-.12,pz=s*.065;lmA(mat,lB(.04,.13,.04),px,0,pz);wins(.04,.04,.09,.125,1,{kind:'arch',sp:.02,ww:.008,ox:px,oz:pz});lmA(mat,lC(.017,.017,.03,8),px,.13,pz);for(let i=0;i<8;i++){const a=i/8*Math.PI*2;lmA('white',lC(.002,.002,.03,4),px+Math.cos(a)*.019,.13,pz+Math.sin(a)*.019)}lmA(dm,lDome(.016,8),px,.16,pz);lmA('gold',lCone(.005,.02,6),px,.175,pz)}
+   y=.08}
+  lmA(mat,lC(rd*1.12,rd*1.12,.012,24),0,y,0);lmA(mat,lC(rd*1.02,rd*1.02,.07,24),0,y,0);for(let i=0;i<16;i++){const a=i/16*Math.PI*2;lmA('white',lC(.0035,.0035,.064,5),Math.cos(a)*rd*1.09,y+.006,Math.sin(a)*rd*1.09)}
+  lmA(mat,lC(rd*1.12,rd*1.12,.008,24),0,y+.07,0);for(let i=0;i<24;i++){const a=i/24*Math.PI*2;lmA(mat,lB(.003,.007,.003),Math.cos(a)*rd*1.1,y+.078,Math.sin(a)*rd*1.1)}
+  lmA(mat,lC(rd*.92,rd*.92,.03,24),0,y+.078,0);
+  for(let i=0;i<12;i++){const a=i/12*Math.PI*2;lmA('win',lB(.006,.016,.002).translate(0,0,rd*.92+.001),0,y+.083,0,a)}
+  lmA(dm,lDome(rd*.9,24),0,y+.108,0);for(let i=0;i<16;i++){const a=i/16*Math.PI;lmA('gold',new THREE.TorusGeometry(rd*.905,.0012,3,16,Math.PI).rotateY(a),0,y+.108,0)}
+  lmA(mat,lC(.012,.014,.04,8),0,y+.108+rd*.86,0);for(let i=0;i<8;i++){const a=i/8*Math.PI*2;lmA('white',lC(.0018,.0018,.03,4),Math.cos(a)*.014,y+.11+rd*.86,Math.sin(a)*.014)}
+  lmA(dm,lDome(.012,8),0,y+.148+rd*.86,0);lmA('gold',new THREE.SphereGeometry(.006,8,6),0,y+.166+rd*.86,0);lmA('gold',lB(.002,.02,.002),0,y+.17+rd*.86,0);lmA('gold',lB(.01,.002,.002),0,y+.182+rd*.86,0)},
+ shard(x,z,r,h=.55){lmAt(x,z,r);const t0=Math.PI/4+.2;
+  // eight leaning glass shards that stop at different heights, leaving the top split open
+  for(let i=0;i<4;i++){const a=t0+i*Math.PI/2,hh=h*(.93+.07*((i*37)%3)/2);lmA('glass',new THREE.ConeGeometry(.072,hh,3,1,false,a-.39,.78).translate(0,hh/2,0))}
+  lmA('glass',new THREE.ConeGeometry(.07,h*.9,4).rotateY(t0).translate(0,h*.45,0));
+  for(let y=.04;y<h*.85;y+=.035){const k=1-y/h;lmA('white',new THREE.CylinderGeometry(.0712*k*.995+.0005,.0712*k+.0005,.003,4,1,true).rotateY(t0).translate(0,y,0))}
+  for(let i=0;i<4;i++){const a=t0+i*Math.PI/2;lmA('steel',lB(.002,.09,.002),Math.cos(a)*.006,h*.86,Math.sin(a)*.006)}lmA('dglass',lB(.09,.035,.07),.0,0,0)},
+ gherkin(x,z,r,h=.3){lmAt(x,z,r);const P=[],rad=t=>.045*Math.sin(Math.PI*(.18+.82*t))*(1-.25*t)+.002;for(let i=0;i<=12;i++){const t=i/12;P.push([rad(t),t*h])}P.push([0,h]);lmA('glass',lLathe(P,20));
+  // dark glass spirals winding up the tower, and the black lens at the top
+  for(let s=0;s<6;s++)for(let i=0;i<14;i++){const t1=i/14,t2=(i+1)/14,a1=s/6*Math.PI*2+t1*4.4,a2=s/6*Math.PI*2+t2*4.4,r1=rad(t1)+.0012,r2=rad(t2)+.0012;lSeg('dglass',[Math.cos(a1)*r1,t1*h*.93,Math.sin(a1)*r1],[Math.cos(a2)*r2,t2*h*.93,Math.sin(a2)*r2],.006)}
+  lmA('dark',new THREE.SphereGeometry(rad(.94)+.001,12,4,0,Math.PI*2,0,Math.PI/2).scale(1,.6,1),0,h*.94,0)},
+ wheel(x,z,r,R=.13){lmAt(x,z,r);const hy=R+.03;
+  // rim: two rings tied by a zig-zag truss
+  for(const s of[-1,1]){lmA('white',new THREE.TorusGeometry(R,.0035,4,48),0,hy,s*.006);lmA('white',new THREE.TorusGeometry(R*.93,.0025,4,48),0,hy,s*.004)}
+  for(let i=0;i<48;i++){const a=i/48*Math.PI*2,b=(i+.5)/48*Math.PI*2;lSeg('white',[Math.cos(a)*R,hy+Math.sin(a)*R,(i%2?.006:-.006)],[Math.cos(b)*R*.93,hy+Math.sin(b)*R*.93,0],.0015)}
+  // cable spokes to both ends of the hub, and 32 egg-shaped capsules outside the rim
+  for(let i=0;i<32;i++){const a=i/32*Math.PI*2,cx=Math.cos(a),cy=Math.sin(a);for(const s of[-1,1])lSeg('steel',[0,hy,s*.014],[cx*R*.93,hy+cy*R*.93,0],.001);
+   lmA('glass',new THREE.SphereGeometry(.0075,8,5).scale(1.5,1,1).rotateY(Math.PI/2),cx*(R+.011),hy+cy*(R+.011),0);lmA('white',new THREE.TorusGeometry(.0075,.0012,3,8).rotateY(Math.PI/2),cx*(R+.011),hy+cy*(R+.011),0)}
+  lmA('white',lC(.009,.009,.03,10).rotateX(Math.PI/2).translate(0,0,.015),0,hy,0);
+  // A-frame legs on one side with back-stay cables, and a boarding platform at the base
+  for(const s of[-1,1]){lSeg('white',[s*.065,0,-.075],[0,hy,-.012],.007);lSeg('white',[s*.065,0,-.075],[s*.03,hy*.5,-.045],.004)}lSeg('white',[-.032,hy*.5,-.044],[.032,hy*.5,-.044],.004);
+  for(const s of[-1,1])lSeg('steel',[0,hy,-.012],[s*.03,0,-.16],.0012);lmA('white',lB(.08,.012,.04),0,.0,.0);lmA('glass',lB(.06,.012,.02),0,.012,0)},
+ towerBridge(x,z,r,len=.36){lmAt(x,z,r);
+  for(const s of[-1,1]){const tz=s*len*.22,tw=.06,td=.05;lmA('stone',lB(tw+.012,.03,td+.012),0,0,tz);lmA('stone',lB(tw,.17,td),0,0,tz);wins(tw,td,.06,.16,3,{kind:'arch',sp:.02,ww:.007,ox:0,oz:tz});
+   lmA('dark',lB(.03,.035,td+.002),0,.03,tz);lmA('slate',lPyr(.045,.05),0,.17,tz);lmA('gold',lC(.002,.002,.02,4),0,.22,tz);
+   for(const[a,b]of[[-1,-1],[1,-1],[-1,1],[1,1]]){lmA('stone',lC(.008,.008,.19,8),a*.03,0,tz+b*.025);lmA('slate',lCone(.0095,.028,8),a*.03,.19,tz+b*.025);lmA('gold',lC(.0012,.0012,.012,3),a*.03,.218,tz+b*.025)}
+   // suspension chains to the shore abutments, with hangers down to the deck
+   for(const sx of[-1,1]){const P0=[sx*.024,.12,tz+s*.026],P1=[sx*.024,.055,tz+s*len*.18],P2=[sx*.024,.08,s*len/2];lSeg('blue',P0,P1,.006);lSeg('blue',P1,P2,.006);for(let k=1;k<4;k++){const f=k/4,yy=P0[1]+(P1[1]-P0[1])*f,zz=P0[2]+(P1[2]-P0[2])*f;lSeg('steel',[sx*.024,yy,zz],[sx*.024,.048,zz],.0012)}}
+   lmA('stone',lB(.04,.08,.03),0,0,s*len/2);lmA('slate',lPyr(.035,.025),0,.08,s*len/2)}
+  // upper walkways: blue lattice girders
+  for(const sx of[-1,1]){const zz=len*.22-.025;lmA('blue',lB(.008,.004,zz*2),sx*.018,.142,0);lmA('blue',lB(.008,.004,zz*2),sx*.018,.162,0);for(let i=0;i<10;i++){const a=-zz+i*zz*2/10,b=a+zz*2/10;lSeg('blue',[sx*.018,.144,a],[sx*.018,.162,b],.0018)}}
+  lmA('dark',lB(.05,.01,len),0,.04,0);for(const sx of[-1,1])lmA('blue',lB(.003,.008,len),sx*.025,.05,0);for(let i=0;i<12;i++)lmA('white',lB(.002,.0015,.012),0,.0505,-len/2+(i+.5)*len/12)},
+ castle(x,z,r,s=1,mat='gran',rock=0){lmAt(x,z,r);let y=0;
+  if(rock){y=rock;const P=[];for(let i=0;i<=6;i++){const t=i/6;P.push([(.17-.05*t*t)*s*(1+.06*Math.sin(i*2.3)),rock*t])}P.push([0,rock]);lmA('rock',lLathe(P,11));
+   for(let i=0;i<7;i++){const a=i*.9,rr=(.14+.03*Math.sin(i))*s;lmA('rock',new THREE.DodecahedronGeometry(.03*s,0).scale(1,.7,1),Math.cos(a)*rr,rock*(.3+.12*(i%3)),Math.sin(a)*rr)}
+   for(let i=0;i<5;i++){const a=i*1.3+.5;K.tree(Math.cos(a)*.17*s,Math.sin(a)*.17*s,.8);lmAt(x,z,r)}}
+  const W=.2*s,D=.15*s;for(const[a,b,L,o]of[[0,-1,W,0],[0,1,W,0],[-1,0,D,1],[1,0,D,1]]){lmA(mat,lB(o?.014:L,.05,o?L:.014),a*W/2,y,b*D/2);crenel(mat,o?.016:L,o?L:.016,y+.05,.009)}
+  for(const[a,b]of[[-1,-1],[1,-1],[-1,1],[1,1]]){const px=a*W/2,pz=b*D/2;lmA(mat,lC(.02*s,.023*s,.085,12),px,y,pz);for(let i=0;i<8;i++){const t=i/8*Math.PI*2;lmA(mat,lB(.008,.01,.008),px+Math.cos(t)*.02*s,y+.085,pz+Math.sin(t)*.02*s)}
+   for(let k=0;k<3;k++)lmA('dark',lB(.004,.012,.002).translate(0,0,.0225*s),px,y+.02+k*.022,pz,Math.atan2(a,b))}
+  // gatehouse with a dark arch and portcullis, a great hall with a steep roof, and the keep with a flag
+  lmA(mat,lB(.05*s,.075,.03),0,y,D/2+.002);door(.018*s,.025,D/2+.017,0,y);crenel(mat,.05*s,.03,y+.075,.008);for(const sx of[-1,1])lmA(mat,lC(.011,.011,.09,8),sx*.027*s,y,D/2+.008);
+  lmA(mat,lB(.09*s,.05,.045*s),.05*s,y,.02*s);lmA('slate',lGable(.045*s,.09*s,.035).rotateY(Math.PI/2),.05*s,y+.05,.02*s);wins(.09*s,.045*s,y+.012,y+.045,1,{kind:'arch',sp:.016,ww:.006,faces:2,ox:.05*s,oz:.02*s});
+  lmA(mat,lB(.08*s,.12,.07*s),-.04*s,y,-.02*s);wins(.08*s,.07*s,y+.03,y+.115,3,{kind:'arch',sp:.025,ww:.006,ox:-.04*s,oz:-.02*s});crenel(mat,.08*s,.07*s,y+.12,.009);
+  for(const[a,b]of[[-1,-1],[1,-1],[-1,1],[1,1]])lmA(mat,lC(.008,.008,.14,6),-.04*s+a*.04*s,y,-.02*s+b*.035*s);flag(-.04*s,y+.13,-.02*s,'blue')},
+ keep(x,z,r,mat='stone'){lmAt(x,z,r);lmA('lawn',lLathe([[.13,0],[.1,.04],[.08,.05],[0,.05]],14));lmA('path',lB(.02,.002,.08).rotateX(-.45),0,.02,.08);
+  lmA(mat,lB(.11,.11,.11),0,.05,0);for(const f of FACES(.11,.11))for(const u of[-.5,-.17,.17,.5])lmA(mat,lB(.008,.11,.005).translate(u*.11,0,.002),f.x,.05,f.z,f.r);
+  wins(.11,.11,.075,.155,2,{kind:'arch',sp:.035,ww:.007});crenel(mat,.11,.11,.16,.011);for(const[a,b]of[[-1,-1],[1,-1],[-1,1],[1,1]])lmA(mat,lB(.02,.13,.02),a*.05,.05,b*.05);flag(0,.17,0,'red')},
+ liver(x,z,r){lmAt(x,z,r);const w=.22,d=.11,h=.12;lmA('stone',lB(w,h,d));lmA('stone',lB(w*1.02,.015,d*1.02));wins(w,d,.018,h-.01,6,{sp:.014,ww:.006});
+  for(const f of FACES(w,d).slice(0,2))for(const u of[-.4,-.2,0,.2,.4])lmA('stone',lB(.006,h,.006).translate(u*w,0,.002),f.x,0,f.z,f.r);door(.02,.03,d/2,0,0);
+  lmA('stone',lB(w*.6,.02,d*.7),0,h,0);
+  for(const s of[-1,1]){const tx=s*.075;lmA('stone',lB(.05,.08,.05),tx,h,0);wins(.05,.05,h+.005,h+.03,1,{kind:'arch',sp:.016,ww:.007,ox:tx});clockF(.015,h+.052,.026,tx,0);
+   lmA('stone',lB(.054,.008,.054),tx,h+.08,0);lmA('stone',lC(.02,.022,.035,12),tx,h+.088,0);for(let i=0;i<10;i++){const a=i/10*Math.PI*2;lmA('white',lC(.002,.002,.033,4),tx+Math.cos(a)*.023,h+.088,Math.sin(a)*.023)}
+   lmA('copper',lDome(.022,12),tx,h+.123,0);lmA('copper',lC(.004,.004,.012,6),tx,h+.143,0);
+   // the Liver Birds: a body and spread wings
+   lmA('copper',new THREE.SphereGeometry(.006,6,4).scale(1,1.4,1),tx,h+.16,0);for(const sw of[-1,1])lmA('copper',lB(.016,.003,.006).rotateZ(sw*.5),tx+sw*.008,h+.163,0)}},
+ hall(x,z,r,len=.22,mat='stone',clock=true){lmAt(x,z,r);const d=.1,h=.08;lmA(mat,lB(len,h,d));lmA(mat,lB(len*1.02,.012,d*1.03));wins(len,d,.014,h-.006,2,{sp:.016,ww:.007});
+  lmA(mat,lB(len*.4,.012,.03),0,0,d/2+.012);for(let i=0;i<3;i++)lmA(mat,lB(len*.4,.004,.012-i*.004),0,.012+i*.004,d/2+.022);
+  colonnade(len*.36,.016,d/2+.018,.055,6);lmA(mat,lB(len*.4,.008,.022),0,.07,d/2+.012);lmA(mat,new THREE.ExtrudeGeometry(new THREE.Shape([new THREE.Vector2(-len*.2,0),new THREE.Vector2(len*.2,0),new THREE.Vector2(0,.022)]),{depth:.02,bevelEnabled:false}).translate(0,.078,d/2+.002));
+  lmA('slate',lGable(d,len,.03).rotateY(Math.PI/2),0,h,0);for(let i=0;i<9;i++)lmA(mat,lB(.006,.008,.004),-len/2+(i+.5)*len/9,h,d/2);
+  if(clock){lmA(mat,lB(.05,.18,.05),0,0,-.01);wins(.05,.05,h+.01,.135,2,{kind:'arch',sp:.025,ww:.007,oz:-.01});clockF(.013,.152,.026,0,-.01);
+   lmA(mat,lB(.056,.008,.056),0,.17,-.01);for(let i=0;i<8;i++){const a=i/8*Math.PI*2;lmA('white',lC(.002,.002,.022,4),Math.cos(a)*.02,.178,-.01+Math.sin(a)*.02)}lmA(mat,lC(.021,.021,.006,10),0,.2,-.01);
+   lmA('lead',lDome(.022,12),0,.206,-.01);lmA('gold',lCone(.005,.03,6),0,.226,-.01)}},
+ stadium(x,z,r,R=.13){lmAt(x,z,r);
+  // stepped stands round a pitch with markings, a white roof ring hung from four masts
+  lmA('lawn',new THREE.CircleGeometry(R*.62,28).rotateX(-Math.PI/2),0,.003,0);lmA('white',new THREE.RingGeometry(R*.3,R*.31,24).rotateX(-Math.PI/2),0,.004,0);lmA('white',lB(.002,.001,R*1.1),0,.003,0);
+  for(let i=0;i<4;i++){const r1=R*(.62+i*.1);lmA(i%2?'red':'white',new THREE.CylinderGeometry(r1+.1*R,r1,.012,32,1,true).translate(0,.006+i*.012,0));lmA('dark',new THREE.RingGeometry(r1,r1+.1*R,32).rotateX(-Math.PI/2),0,.012+i*.012,0)}
+  lmA('white',new THREE.CylinderGeometry(R,R*.98,.06,32,1,true).translate(0,.03,0));
+  lmA('white',new THREE.RingGeometry(R*.8,R*1.02,32).rotateX(-Math.PI/2),0,.064,0);lmA('glass',new THREE.RingGeometry(R*.72,R*.8,32).rotateX(-Math.PI/2),0,.0645,0);
+  for(let i=0;i<4;i++){const a=Math.PI/4+i*Math.PI/2,mx=Math.cos(a)*R*1.08,mz=Math.sin(a)*R*1.08;lmA('white',lC(.004,.005,.15,6),mx,0,mz);for(const dd of[-.5,.5])lSeg('steel',[mx,.15,mz],[Math.cos(a+dd)*R*.9,.064,Math.sin(a+dd)*R*.9],.0012)}},
+ lighthouse(x,z,r,h=.2){lmAt(x,z,r);lmA('white',lB(.07,.025,.05),.04,0,0);lmA('slate',lGable(.05,.07,.02).rotateY(Math.PI/2),.04,.025,0);
+  const n=6;for(let i=0;i<n;i++){const t=i/n,t2=(i+1)/n;lmA(i%2?'white':'red',new THREE.CylinderGeometry(.03-.012*t2,.03-.012*t,h/n,14).translate(0,h*(t+.5/n),0))}
+  for(let k=0;k<3;k++)lmA('win',lB(.006,.01,.003).translate(0,0,.026-.004*k),0,.04+k*.05,0,k*1.3);door(.01,.018,.03,0,0);
+  lmA('dark',lC(.024,.024,.004,14),0,h,0);for(let i=0;i<12;i++){const a=i/12*Math.PI*2;lmA('dark',lC(.0008,.0008,.012,3),Math.cos(a)*.023,h+.004,Math.sin(a)*.023)}
+  lmA('lamp',lC(.014,.014,.022,10),0,h+.004,0);for(let i=0;i<6;i++){const a=i/6*Math.PI*2;lmA('dark',lB(.0015,.022,.0015),Math.cos(a)*.0145,h+.004,Math.sin(a)*.0145)}lmA('red',lDome(.017,10),0,h+.026,0);lmA('dark',lC(.001,.001,.015,3),0,h+.04,0)},
+ pavilion(x,z,r){lmAt(x,z,r);const w=.24,d=.08;lmA('white',lB(w,.05,d));lmA('stone',lB(w*1.02,.008,d*1.04));
+  for(const f of FACES(w,d).slice(0,2)){const n=11;for(let i=0;i<n;i++){const u=-w/2+(i+.5)*w/n;lmA('win',lB(.008,.022,.003).translate(u,0,.0015),f.x,.012,f.z,f.r);lmA('win',new THREE.CircleGeometry(.004,5,0,Math.PI).translate(u,.022,.0031),f.x,.012,f.z,f.r)}}
+  for(const[ox,s]of[[0,1.5],[-.075,1],[.075,1],[-.11,.7],[.11,.7]]){lmA('white',lC(.018*s,.018*s,.022,12),ox,.05,0);for(let i=0;i<8;i++){const a=i/8*Math.PI*2;lmA('win',lB(.003,.01,.001).translate(0,0,.018*s+.001),ox,.055,0,a)}
+   lmA('white',lLathe([[.019*s,0],[.025*s,.012*s],[.022*s,.026*s],[.01*s,.038*s],[.002*s,.05*s],[0,.05*s]],12),ox,.072,0);lmA('gold',lC(.0012,.0012,.012*s,3),ox,.072+.05*s,0)}
+  for(const sx of[-1,1])for(const sz of[-1,1]){lmA('white',lC(.004,.004,.08,6),sx*.12,0,sz*.035);lmA('white',lLathe([[.006,0],[.008,.006],[.003,.014],[0,.016]],8),sx*.12,.08,sz*.035)}},
+ slim(x,z,r,h=.34,w=.05,mat='glass',cant=false){lmAt(x,z,r);lmA(mat,lB(w,h,w*.7));for(let y=.03;y<h;y+=.03)lmA('white',lB(w*1.01,.0025,w*.71),0,y,0);
+  for(const f of FACES(w,w*.7))for(const u of[-.3,0,.3])lmA('white',lB(.0018,h,.002).translate(u*f.len,0,.001),f.x,0,f.z,f.r);
+  wins(w,w*.7,.015,h-.01,Math.round(h/.06),{kind:'band'});if(cant){lmA(mat,lB(w*1.4,.03,w*.95),w*.18,h*.62,0);wins(w*1.4,w*.95,h*.62+.005,h*.62+.025,1,{kind:'band',ox:w*.18})}
+  lmA('white',lB(w*1.04,.012,w*.74),0,h,0);lmA('steel',lC(.0015,.0015,.05,4),w*.2,h+.012,0)},
+ kingsChapel(x,z,r){lmAt(x,z,r);const L=.26,d=.07,h=.12;lmA('stone',lB(L,h,d));lmA('stone',lB(L*1.02,.012,d*1.06));
+  for(let i=0;i<=8;i++)for(const s of[-1,1]){const px=-L/2+i*L/8;lmA('stone',lB(.008,h*.95,.012),px,0,s*(d/2+.004));pin('stone',px,h-.01,s*(d/2+.004),.045,.0035)}
+  for(let i=0;i<8;i++)for(const s of[-1,1]){const px=-L/2+(i+.5)*L/8;lmA('win',lB(.018,.075,.003).translate(0,0,.0015),px,.025,s*d/2,s>0?0:Math.PI);lmA('win',new THREE.CircleGeometry(.009,6,0,Math.PI).translate(0,.075,.0031),px,.025,s*d/2,s>0?0:Math.PI)}
+  for(const sx of[-1,1]){lmA('win',lB(.003,.07,.035).translate(0,0,0),sx*(L/2+.0015),.03,0);lmA('win',new THREE.CircleGeometry(.0175,8,0,Math.PI).rotateY(sx*Math.PI/2).translate(sx*(L/2+.003),.1,0))}
+  for(const[a,c]of[[-1,-1],[1,-1],[-1,1],[1,1]]){lmA('stone',lC(.011,.011,.17,8),a*L/2,0,c*d/2);lmA('stone',lCone(.012,.045,8),a*L/2,.17,c*d/2);for(let k=0;k<3;k++)lmA('stone',lC(.0125,.0125,.004,8),a*L/2,.05+k*.04,c*d/2)}
+  lmA('slate',lB(L*.99,.008,d*.95),0,h,0);for(let i=0;i<30;i++)lmA('stone',lB(.004,.006,.004),-L/2+(i+.5)*L/30,h,d/2-.002)},
+ libraryB(x,z,r){lmAt(x,z,r);lmA('dark',lB(.16,.05,.13));wins(.16,.13,.008,.045,1,{kind:'band'});lmA('gold',lB(.14,.06,.11),0,.05,0);
+  // the filigree: rings of gold over the glass
+  for(const f of FACES(.14,.11))for(let i=0;i<6;i++)for(let j=0;j<2;j++)lmA('dark',new THREE.TorusGeometry(.007,.0012,3,10).translate(-f.len/2+(i+.5)*f.len/6,.015+j*.03,.0015),f.x,.05,f.z,f.r);
+  lmA('glass',lB(.12,.05,.1),0,.11,0);for(const f of FACES(.12,.1))for(let i=0;i<5;i++)lmA('steel',new THREE.TorusGeometry(.008,.0012,3,10).translate(-f.len/2+(i+.5)*f.len/5,.025,.0015),f.x,.11,f.z,f.r);
+  lmA('gold',lC(.035,.035,.04,16),.02,.16,0);lmA('dark',lC(.036,.036,.004,16),.02,.2,0);lmA('lawn',lB(.07,.002,.05),-.03,.16,-.02)},
+ market(x,z,r){lmAt(x,z,r);lmA('stone',lB(.14,.05,.09));for(const f of FACES(.14,.09).slice(0,2))for(let i=0;i<5;i++)door(.013,.02,.045,-.056+i*.028,0,f.r);
+  wins(.14,.09,.03,.048,1,{kind:'arch',sp:.02,ww:.006});lmA('red',lGable(.1,.15,.04).rotateY(Math.PI/2),0,.05,0);lmA('stone',lB(.03,.04,.03),0,.08,0);clockF(.009,.1,.016);lmA('lead',lPyr(.035,.04),0,.12,0);lmA('gold',lC(.0012,.0012,.02,3),0,.16,0)},
+ modern(x,z,r,w=.12,h=.09){lmAt(x,z,r);lmA('dglass',lB(w,h,w*.7));wins(w,w*.7,.005,h-.004,Math.max(2,Math.round(h/.025)),{kind:'band'});for(const f of FACES(w,w*.7))for(let i=1;i<6;i++)lmA('white',lB(.002,h,.002).translate(-f.len/2+i*f.len/6,0,.002),f.x,0,f.z,f.r);
+  lmA('white',lB(w*1.04,.008,w*.74),0,h,0);lmA('steel',lB(w*.3,.015,w*.2),w*.2,h+.008,0)},
+ kiln(x,z,r,s=1){lmAt(x,z,r);lmA('brick',lLathe([[.035*s,0],[.04*s,.04*s],[.033*s,.09*s],[.014*s,.13*s],[.016*s,.16*s],[0,.16*s]],14));
+  for(let k=0;k<3;k++)lmA('dark',new THREE.TorusGeometry(.0385*s-.002*k,.0012,3,14).rotateX(Math.PI/2),0,(.02+k*.025)*s,0);door(.012*s,.02*s,.036*s);lmA('dark',lC(.012*s,.012*s,.004,10),0,.16*s,0)},
+ scott(x,z,r,h=.3){lmAt(x,z,r);const b=.04;lmA('dark',lB(.1,.015,.1));
+  for(const[a,c]of[[-1,-1],[1,-1],[-1,1],[1,1]]){lmA('dark',lB(.016,h*.28,.016),a*b,.015,c*b);pin('dark',a*b,.015+h*.28,c*b,.05,.006)}
+  for(const f of FACES(b*2,b*2))lmA('dark',new THREE.CircleGeometry(b*.8,8,0,Math.PI).translate(0,.015+h*.2,.0),f.x,0,f.z,f.r);lmA('white',lC(.008,.01,.035,8),0,.015,0);
+  // three tiers of arches and pinnacles tapering to the top
+  for(let k=0;k<3;k++){const yy=.015+h*(.28+k*.16),ww=b*2*(.8-k*.2);lmA('dark',lB(ww,h*.16,ww),0,yy,0);for(const[a,c]of[[-1,-1],[1,-1],[-1,1],[1,1]])pin('dark',a*ww/2,yy+h*.16,c*ww/2,.03,.003);for(const f of FACES(ww,ww))lmA('win',lB(ww*.3,h*.1,.002).translate(0,0,.0012),f.x,yy+h*.03,f.z,f.r)}
+  lmA('dark',lPyr(b*.8,h*.3),0,.015+h*.76,0);lmA('dark',lC(.0015,.0015,.02,3),0,.015+h*1.06,0)}
+});
+// plaza furniture: lamp posts round the walk, benches and flower beds by the walk
+function plazaKit(){LM.s=1;for(let i=0;i<20;i++){const a=i/20*Math.PI*2;lmAt(Math.cos(a)*.45,Math.sin(a)*.45);lmA('dark',lC(.0018,.0022,.03,5),0,.03,0);lmA('lamp',new THREE.SphereGeometry(.004,6,4),0,.062,0);
+  if(i%2){lmAt(Math.cos(a+.08)*.415,Math.sin(a+.08)*.415,-a);lmA('trunk',lB(.016,.003,.006),0,.036,0);lmA('trunk',lB(.016,.006,.0015),0,.039,.003)}}
+ for(let i=0;i<10;i++){const a=(i+.5)/10*Math.PI*2;lmAt(Math.cos(a)*.48,Math.sin(a)*.48);lmA(i%2?'flower':'flower2',lC(.008,.008,.004,8),0,.03,0)}}
 // each place: a list of [kit item, x, z, turn, ...extra]; the plaza frame has radius .5, north is -z
 const LANDMARKS={
  'London':[['river',[[-.48,.06],[-.2,.1],[.05,.0],[.25,.04],[.48,.02]],.07],['clockTower',-.3,-.05,0],['gothicHall',-.2,-.02,.15,.2,.07,.07],['victoria',-.08,0,0],['wheel',-.2,.18,.3],
@@ -1375,6 +1562,7 @@ function buildPlaza(name,cx,cz,R){
  // plinth: stone sides, lawn top, a paved ring walk and a kerb
  lmA('conc',new THREE.CylinderGeometry(.5,.51,dep,40,1,true).translate(0,.03-dep/2,0));lmA('lawn',new THREE.CircleGeometry(.5,40).rotateX(-Math.PI/2).translate(0,.03,0));
  lmA('path',new THREE.RingGeometry(.43,.47,40).rotateX(-Math.PI/2).translate(0,.032,0));lmA('path',new THREE.RingGeometry(.5-.012,.5,40).rotateX(-Math.PI/2).translate(0,.034,0));
+ plazaKit();
  // landmarks in small towns are drawn larger so they still stand above the houses
  LM.s=clamp(1.9-.75*R,1,1.5);
  for(const it of(LANDMARKS[name]||LM_GENERIC)){const[f,...a]=it;K[f](...a)}
@@ -2079,7 +2267,7 @@ function applyTod(el,az){const[A,B,t]=lerpKey(el),f=k=>A[k]+(B[k]-A[k])*t;
  // sun direction (elevation compressed so midday stays a low, modelling light); hands over to moonlight after dusk
  const le=Math.min(Math.max(el,5),14+el*.45)*DEG2;_sv.set(Math.sin(az*DEG2)*Math.cos(le),Math.sin(le),-Math.cos(az*DEG2)*Math.cos(le));
  const mk=clamp((-el-2)/6,0,1);_sv.lerp(_mv,mk).normalize();sun.position.copy(_sv).multiplyScalar(110);
- const n=f('n');bMat.emissiveIntensity=f('em');if(typeof SM!=='undefined')SM.win.emissiveIntensity=f('em')*.7;SKYU.uN.value=f('n');if(typeof tMat!=='undefined')tMat.emissiveIntensity=f('em')*.8;if(STEAM)STEAM.material.uniforms.uC.value=1-.62*n;U_NIGHT.value=n;U_AMB.value=1-.5*n;if(typeof wxLight==='function')wxLight()}
+ const n=f('n');bMat.emissiveIntensity=f('em');if(typeof SM!=='undefined')SM.win.emissiveIntensity=f('em')*.7;SKYU.uN.value=f('n');if(typeof tMat!=='undefined')tMat.emissiveIntensity=f('em')*.8;if(typeof LMM!=='undefined'&&LMM.win){LMM.win.emissiveIntensity=f('em')*.75;LMM.lamp.emissiveIntensity=f('em')*1.2}if(STEAM)STEAM.material.uniforms.uC.value=1-.62*n;U_NIGHT.value=n;U_AMB.value=1-.5*n;if(typeof wxLight==='function')wxLight()}
 function setMood(){const g=todTarget();todTgt.el=g.el;todTgt.az=g.az;if(!todCur.set){todCur.el=g.el;todCur.az=g.az;todCur.set=true;applyTod(g.el,g.az)}}
 let todT=performance.now();
 function stepTod(){const now=performance.now(),dt=Math.min(.5,(now-todT)/1e3);todT=now;const de=todTgt.el-todCur.el,da=((todTgt.az-todCur.az+540)%360)-180;if(Math.abs(de)<.02&&Math.abs(da)<.05)return;
