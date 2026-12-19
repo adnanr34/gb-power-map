@@ -14,7 +14,9 @@ Planned updates, in suggested order. Nothing here is built yet. Tick items off a
    - [x] 2D "lite" map for low-end devices (offered automatically when the 3D map stays slow)
    - [x] No-WebGL fallback: the app loads with the 2D map and text view, and explains why
 
-2. **Cel-shaded art style**: clean, crisp cel-shaded animation look, offered as a switchable style first
+2. **Cel-shaded art style**: clean, crisp cel-shaded animation look, offered as a switchable style first (started 2026-12-19)
+   - [x] *Illustrated* style in Layers → Display: banded light and hard-edged shadows on every model, ink outlines from depth edges, flatter terrain detail, deeper blue sea, cool blue shade, flat cartoon steam. Kept in share links (`style=cel`). Miniature stays the default
+   - [ ] Possible next steps: stylised water (foam edges), a hand-painted sky, line thickness that grows close up
 
 3. **Loading and welcome screens**
    - Loading screen, menu, and a short explanation of what the app shows

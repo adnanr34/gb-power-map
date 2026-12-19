@@ -34,6 +34,9 @@ Live at **https://adnanr34.github.io/gb-power-map/**
   canvas: lines coloured by load with flow dots, stations filled by output, and the carbon overlay. The 3D renderer
   pauses while it's on. It's offered automatically if the 3D map stays slow at its lowest quality, and remembered on
   the device. Browsers without WebGL get the 2D map automatically, with a short note explaining why.
+- **Art style:** *Layers → Display → Art style* switches between *Miniature* (the default tilt-shift look) and
+  *Illustrated*: flat banded colour, crisp shadows and ink outlines, like a cel-shaded animation. Share links keep the
+  style you're using. The 2D map keeps its own flat look.
 - **Accessibility:** *Layers → Display → Colour-blind-friendly colours* switches the carbon map and line
   loads to a blue-to-brown palette that stays readable with red-, green- or blue-weak colour vision (remembered
   on your device). The map works from the keyboard: arrow keys or WASD pan, + and − zoom, / searches, Esc closes panels.

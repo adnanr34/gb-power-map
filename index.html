@@ -54,6 +54,7 @@ details:not([open]) summary::after{transform:rotate(-90deg)}
 .tg input{width:17px;height:17px;accent-color:var(--acc);margin:0;flex:none}
 .tg i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
 .tg small{margin-left:auto;color:var(--mute)}
+.tg.off{opacity:.55;cursor:default}
 .sw{width:34px;height:10px;flex:none;position:relative}
 .sw.oh{background:linear-gradient(#b9bcb7,#b9bcb7) 0 3px/100% 2px no-repeat}
 .sw.oh::before,.sw.oh::after{content:"";position:absolute;bottom:0;width:3px;height:10px;border-radius:2px;background:#8a929a;left:3px}.sw.oh::after{left:auto;right:3px}
@@ -299,7 +300,7 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
  <div class="tvin"><div class="tvhead"><h2 id="tvH" tabindex="-1">GB power grid: the figures</h2><button id="tvClose" class="tvx">Back to the map</button></div>
  <div id="tvBody"></div></div></section>
 
-<aside id="sky" class="panel" role="dialog" aria-labelledby="skyH" hidden>
+<section id="sky" class="panel" role="dialog" aria-labelledby="skyH" hidden>
  <button class="grab" aria-label="Close sky panel" tabindex="-1"></button>
  <div class="head row"><h2 id="skyH" style="font:600 18px var(--round);margin:0;flex:1">Sky</h2><button class="icon" data-close="sky" aria-label="Close">×</button></div>
  <div class="lab" id="todL">Time of day</div>
@@ -307,9 +308,9 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
  <div class="lab" id="wxL">Weather</div>
  <div class="wgrid" id="wxGrid" role="radiogroup" aria-labelledby="wxL"></div>
  <p class="note" id="wxNote" aria-live="polite"></p>
-</aside>
+</section>
 
-<aside id="layers" class="panel drawer" role="dialog" aria-labelledby="layersH" hidden>
+<section id="layers" class="panel drawer" role="dialog" aria-labelledby="layersH" hidden>
  <button class="grab" aria-label="Close layers" tabindex="-1"></button>
  <div class="head"><h2 id="layersH">Layers and key</h2><button class="icon" data-close="layers" aria-label="Close">×</button></div>
  <div class="ltabs" role="tablist" aria-label="Layer groups">
@@ -334,11 +335,12 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
   <label class="tg"><span class="nm">Colour-blind-friendly colours<small style="display:block">Carbon map and line loads</small></span><input type="checkbox" class="switch" id="cbT"></label>
   <label class="tg">Labels <select id="lblMode" aria-label="Labels" style="margin-left:auto"><option value="key">Key places</option><option value="all">More places</option><option value="off">None</option></select></label>
   <label class="tg"><span class="nm">Animate power flow</span><input type="checkbox" class="switch" id="flowT" checked></label>
+  <label class="tg"><span class="nm">Art style<small style="display:block">Illustrated: flat colour and ink outlines</small></span><select id="styleMode" aria-label="Art style" style="margin-left:auto"><option value="mini">Miniature</option><option value="cel">Illustrated</option></select></label>
   <label class="tg"><span class="nm">Miniature focus (soft edges)</span><input type="checkbox" class="switch" id="tilt" checked></label>
   <label class="tg"><span class="nm">Quality<small id="qNow"></small></span><select id="qMode" aria-label="Graphics quality" style="margin-left:auto"><option value="auto">Auto</option><option value="high">High</option><option value="low">Low (faster)</option></select></label></div>
-</aside>
+</section>
 
-<aside id="help" class="panel drawer" role="dialog" aria-labelledby="helpH" hidden>
+<section id="help" class="panel drawer" role="dialog" aria-labelledby="helpH" hidden>
  <button class="grab" aria-label="Close help" tabindex="-1"></button>
  <div class="head"><h2 id="helpH">Help</h2><button class="icon" data-close="help" aria-label="Close">×</button></div>
  <details open><summary>Getting around</summary>
@@ -352,7 +354,7 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
   <p>The other scenarios use approximate capacities and locations (c. 2025) and let you set wind and demand.</p>
   <p>The landscape is real relief and sea-floor depth, exaggerated about 20 times vertically. Northern Ireland and the rest of Ireland are shown for context: they run on the all-island electricity market, so only the Moyle and other interconnector flows come from GB data.</p>
   <p class="note">Contains BMRS data © Elexon Limited copyright and database right. Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0). Carbon intensity from the <a href="https://carbonintensity.org.uk/">Carbon Intensity API</a> (NESO, CC BY 4.0). Relief from AWS Terrain Tiles (Mapzen; SRTM, GMTED, ETOPO1 and others). Coastlines and lakes from Natural Earth.</p></details>
-</aside>
+</section>
 
 <section id="card" class="panel" hidden aria-live="polite"><div class="tools"><button id="cardShare" aria-label="Share a link to this" title="Share a link to this"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button><button id="cardFly" aria-label="Fly to this" title="Fly to this"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button><button id="cardMin" aria-expanded="true" aria-label="Collapse details">▴</button><button id="close" aria-label="Close">×</button></div><div id="cardBody"></div></section>
 
@@ -535,7 +537,7 @@ const REGIONS=[['All GB',-1,-8,150],['Northern Ireland',-26,3,42],['Scotland',-1
 const UG=new Set(['IVER-ELST','ELST-BARK','BARK-ROWD']);
 
 /* ---------- state ---------- */
-const state={scen:'live',wind:50,demand:30,f:{},lf:{oh:1,ug:1,ss:1},labels:'key',flow:true,heat:true,ci:false,tilt:true,tod:'auto',wx:'live',quality:'auto',ui:{hud:innerWidth>=700,bar:true}};
+const state={scen:'live',wind:50,demand:30,f:{},lf:{oh:1,ug:1,ss:1},labels:'key',flow:true,heat:true,ci:false,style:'mini',tilt:true,tod:'auto',wx:'live',quality:'auto',ui:{hud:innerWidth>=700,bar:true}};
 Object.keys(TYPES).forEach(k=>state.f[k]=1);
 
 /* ---------- renderer: full resolution, soft shadows, glossy toy materials, tilt-shift pass ---------- */
@@ -586,6 +588,75 @@ function hexCap(r,h,bev=.07,n=6){const s=new THREE.Shape();for(let k=0;k<n;k++){
  const g=new THREE.ExtrudeGeometry(s,{depth:h,bevelEnabled:true,bevelThickness:bev,bevelSize:bev,bevelSegments:3,curveSegments:1});g.rotateX(-Math.PI/2);g.translate(0,-(h+bev),0);g.computeVertexNormals();return g}
 function rbox(w,h,d,r=.06){const s=new THREE.Shape(),x=-w/2+r,y=-d/2+r,W=w-2*r,D=d-2*r;s.moveTo(x,y);s.lineTo(x+W,y);s.lineTo(x+W,y+D);s.lineTo(x,y+D);s.lineTo(x,y);
  const g=new THREE.ExtrudeGeometry(s,{depth:Math.max(.001,h-2*r),bevelEnabled:true,bevelThickness:r,bevelSize:r,bevelSegments:3,curveSegments:2});g.rotateX(-Math.PI/2);g.translate(0,r,0);g.computeVertexNormals();return g}
+/* ---------- illustrated (cel-shaded) style: banded light, crisp shadows, ink outlines, clean bright colour ---------- */
+// lighting: every built-in material gets a CEL branch, switched on by a define (so each style compiles its own programs)
+{const C=THREE.ShaderChunk;const sw=(k,a,b)=>{if(!C[k].includes(a))throw new Error('cel chunk '+k);C[k]=C[k].replace(a,b)};
+ sw('lights_physical_pars_fragment','void RE_Direct_Physical(',`#ifdef CEL
+ #define CEL_SH(x) smoothstep(.32,.58,x)
+#else
+ #define CEL_SH(x) (x)
+#endif
+void RE_Direct_Physical(`);
+ // three flat bands of direct light: shade, half-lit, lit
+ sw('lights_physical_pars_fragment','float dotNL = saturate( dot( geometry.normal, directLight.direction ) );\n\tvec3 irradiance = dotNL * directLight.color;',
+  `float dotNL = saturate( dot( geometry.normal, directLight.direction ) );
+	#ifdef CEL
+	dotNL = .22 + smoothstep( .0, .07, dotNL ) * .43 + smoothstep( .4, .47, dotNL ) * .35;
+	#endif
+	vec3 irradiance = dotNL * directLight.color;`);
+ // flatter texture detail: read maps a little blurred
+ sw('map_fragment','vec4 texelColor = texture2D( map, vUv );','#ifdef CEL\n\tvec4 texelColor = texture2D( map, vUv, 1.5 );\n\t#else\n\tvec4 texelColor = texture2D( map, vUv );\n\t#endif');
+ // highlights become small hard glints instead of soft plastic sheen
+ sw('lights_physical_pars_fragment','reflectedLight.directSpecular += ( 1.0 - clearcoatDHR ) * irradiance * BRDF_Specular_GGX( directLight, geometry.viewDir, geometry.normal, material.specularColor, material.specularRoughness);',
+  `#ifdef CEL
+		vec3 celSp = irradiance * BRDF_Specular_GGX( directLight, geometry.viewDir, geometry.normal, material.specularColor, material.specularRoughness);
+		reflectedLight.directSpecular += ( 1.0 - clearcoatDHR ) * step( .55, dot( celSp, vec3( .333 ) ) ) * irradiance * .22;
+		#else
+		reflectedLight.directSpecular += ( 1.0 - clearcoatDHR ) * irradiance * BRDF_Specular_GGX( directLight, geometry.viewDir, geometry.normal, material.specularColor, material.specularRoughness);
+		#endif`);
+ // sky and ground light in two flat steps
+ sw('lights_pars_begin','float hemiDiffuseWeight = 0.5 * dotNL + 0.5;','float hemiDiffuseWeight = 0.5 * dotNL + 0.5;\n\t\t#ifdef CEL\n\t\themiDiffuseWeight = .35 + .5 * smoothstep( -.25, .05, dotNL );\n\t\t#endif');
+ // shadows with a hard edge
+ sw('lights_fragment_begin','? getShadow( directionalShadowMap[ i ], directionalLightShadow.shadowMapSize, directionalLightShadow.shadowBias, directionalLightShadow.shadowRadius, vDirectionalShadowCoord[ i ] ) : 1.0;',
+  '? CEL_SH( getShadow( directionalShadowMap[ i ], directionalLightShadow.shadowMapSize, directionalLightShadow.shadowBias, directionalLightShadow.shadowRadius, vDirectionalShadowCoord[ i ] ) ) : 1.0;');
+ // softer environment reflections, so surfaces read as flat colour
+ sw('lights_fragment_maps','radiance += getLightProbeIndirectRadiance( geometry.viewDir, geometry.normal, material.specularRoughness, maxMipLevel );',
+  `#ifdef CEL
+	radiance += getLightProbeIndirectRadiance( geometry.viewDir, geometry.normal, material.specularRoughness, maxMipLevel ) * .3;
+	#else
+	radiance += getLightProbeIndirectRadiance( geometry.viewDir, geometry.normal, material.specularRoughness, maxMipLevel );
+	#endif`)}
+// outline and colour pass: ink where depth jumps (silhouettes, ridges, building edges), a lighter line on strong colour edges, then a clean grade
+const celDepthOK=!NOGL&&(renderer.capabilities.isWebGL2||!!renderer.extensions.get('WEBGL_depth_texture'));
+const rtC=new THREE.WebGLRenderTarget(2,2);if(celDepthOK){rtC.depthTexture=new THREE.DepthTexture(2,2);rtC.depthTexture.type=THREE.UnsignedIntType}
+const celMat=new THREE.ShaderMaterial({uniforms:{tC:{value:null},tD:{value:null},res:{value:new THREE.Vector2(2,2)},near:{value:.5},far:{value:700},px:{value:1},ink:{value:new THREE.Color(0x18202e)},night:{value:0},hasD:{value:celDepthOK?1:0}},
+ vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',
+ fragmentShader:`uniform sampler2D tC,tD;uniform vec2 res;uniform float near,far,px,night,hasD;uniform vec3 ink;varying vec2 vUv;
+ float lz(vec2 uv){float d=texture2D(tD,uv).x;return near*far/(far-d*(far-near));}
+ float lum(vec3 c){return dot(c,vec3(.299,.587,.114));}
+ void main(){vec2 o=px/res;vec3 c=texture2D(tC,vUv).rgb;float e=0.;
+  if(hasD>.5){float z=lz(vUv),zl=lz(vUv-vec2(o.x,0.)),zr=lz(vUv+vec2(o.x,0.)),zu=lz(vUv+vec2(0.,o.y)),zd=lz(vUv-vec2(0.,o.y));
+   // second-difference test: picks out creases and silhouettes, ignores smooth slopes; relative to distance so far edges stay thin
+   float dz=max(abs(zl+zr-2.*z),abs(zu+zd-2.*z))/z,jz=max(max(abs(zl-z),abs(zr-z)),max(abs(zu-z),abs(zd-z)))/z;
+   e=max(smoothstep(.010,.028,dz),smoothstep(.05,.12,jz));}
+  float l=lum(c),gx=lum(texture2D(tC,vUv+vec2(o.x,0.)).rgb)-lum(texture2D(tC,vUv-vec2(o.x,0.)).rgb),gy=lum(texture2D(tC,vUv+vec2(0.,o.y)).rgb)-lum(texture2D(tC,vUv-vec2(0.,o.y)).rgb);
+  e=max(e,smoothstep(.16,.34,length(vec2(gx,gy)))*.55);
+  // grade: a touch more saturation and contrast, gently stepped tones
+  vec3 g=mix(vec3(l),c,1.04);float q=floor(l*6.+.5)/6.;g*=mix(1.,q/max(l,.001),.25);
+  g=mix(g,g*vec3(.74,.84,1.08)+vec3(.0,.015,.05),smoothstep(.42,.12,l)*(1.-night));g=(g-.5)*1.05+.52;
+  gl_FragColor=vec4(mix(g,ink*(1.+night*.6),e*.82),1.);}`,depthTest:false,depthWrite:false});
+const celScene=new THREE.Scene();celScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),celMat));
+const CEL={on:false,t:0};
+function celSize(){const v=renderer.getDrawingBufferSize(new THREE.Vector2());rtC.setSize(v.x,v.y);celMat.uniforms.res.value.copy(v);celMat.uniforms.px.value=Math.max(1,Math.round(v.y/900))}
+function celRender(){celMat.uniforms.tC.value=rtC.texture;celMat.uniforms.tD.value=rtC.depthTexture;celMat.uniforms.near.value=camera.near;celMat.uniforms.far.value=camera.far;celMat.uniforms.night.value=typeof U_NIGHT!=='undefined'?U_NIGHT.value:0;
+ renderer.setRenderTarget(rtC);renderer.render(scene,camera);renderer.setRenderTarget(null);renderer.render(celScene,postCam)}
+// switch styles: flag every material in the scene, which recompiles them once
+function celFlag(on){const seen=new Set();scene.traverse(o=>{const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];for(const m of ms){if(seen.has(m)||m.isShaderMaterial)continue;seen.add(m);const has=!!(m.defines&&'CEL' in m.defines);if(has===on)continue;m.defines=m.defines||{};if(on)m.defines.CEL='';else delete m.defines.CEL;m.needsUpdate=true}})}
+function setStyle(s,quiet){s=s==='cel'&&!NOGL?'cel':'mini';state.style=s;const on=s==='cel';CEL.on=on;celFlag(on);
+ sun.shadow.radius=on?1:3;if(typeof STEAM!=='undefined'&&STEAM){STEAM.material.uniforms.uCel.value=on?1:0;STEAM.material.depthWrite=on}if(M.sea){if(!CEL.sea)CEL.sea=M.sea.opacity;M.sea.opacity=on?.6:CEL.sea}if(typeof applyTod==='function'&&todCur.set)applyTod(todCur.el,todCur.az);renderer.shadowMap.needsUpdate=true;if(on)celSize();
+ const sel=$('styleMode');if(sel){sel.value=s;sel.disabled=NOGL}const tt=$('tilt');if(tt){tt.disabled=on;tt.closest('label').classList.toggle('off',on)}
+ if(!quiet){if(typeof linkSync==='function')linkSync();snap()}}
+addEventListener('resize',()=>{if(CEL.on)celSize()});
 /* ---------- relief terrain: a smooth, exaggerated miniature relief model from real elevation ---------- */
 // geometry from the HM grid; fine detail from baked textures (terrain_c.webp colour with a JPEG fallback, terrain_n.jpg normals; see tools/relief.py)
 const HB=Uint8Array.from(atob(HM.d),c=>c.charCodeAt(0)),HW=HM.w,HH=HM.h,HST=HM.st;
@@ -648,10 +719,19 @@ function buildTerrain(){
 uniform sampler2D nMap;uniform float uSnow,uWet;varying vec3 vWP;
 float th(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float tn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(th(i),th(i+vec2(1,0)),f.x),mix(th(i+vec2(0,1)),th(i+vec2(1,1)),f.x),f.y);}`)
-   .replace('#include <map_fragment>','#include <map_fragment>\n float dn=tn(vWP.xz*9.)*.6+tn(vWP.xz*31.)*.4;diffuseColor.rgb*=.92+.16*dn;')
+   .replace('#include <map_fragment>','#include <map_fragment>\n #ifdef CEL\n {float cl=dot(diffuseColor.rgb,vec3(.3,.59,.11));diffuseColor.rgb=mix(diffuseColor.rgb,cl*vec3(.86,1.06,.8),.4*step(.05,vWP.y));}\n #endif\n #ifndef CEL\n float dn=tn(vWP.xz*9.)*.6+tn(vWP.xz*31.)*.4;diffuseColor.rgb*=.92+.16*dn;\n #endif\n')
    .replace('#include <normal_fragment_begin>',`#include <normal_fragment_begin>
- vec3 tnr=texture2D(nMap,vUv).xyz;vec3 nw=normalize(vec3(tnr.r*2.-1.,tnr.b,tnr.g*2.-1.));
+
+ #ifdef CEL
+ vec3 tnr=texture2D(nMap,vUv,3.5).xyz;
+ #else
+ vec3 tnr=texture2D(nMap,vUv).xyz;
+ #endif
+vec3 nw=normalize(vec3(tnr.r*2.-1.,tnr.b,tnr.g*2.-1.));
+
+ #ifndef CEL
  float e=.06;vec2 q=vWP.xz*26.;nw=normalize(nw+vec3(tn(q+vec2(e,0.))-tn(q-vec2(e,0.)),0.,tn(q+vec2(0.,e))-tn(q-vec2(0.,e)))*.9*step(.05,vWP.y));
+ #endif
  normal=normalize((viewMatrix*vec4(nw,0.)).xyz);
  float land=step(.05,vWP.y);
  float sn=uSnow*smoothstep(.72,1.12,vWP.y+(tn(vWP.xz*3.)-.5)*.35)*smoothstep(.45,.8,nw.y);
@@ -774,9 +854,9 @@ function syncLines(){if(!LB)return;const d=LB.data,k=LB.flt?1:255;
 let STEAM=null;const _v2=new THREE.Vector2();
 function buildSteam(tex){const N=Math.max(1,emitters.length*4),g=new THREE.BufferGeometry();
  g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(N*3),3).setUsage(THREE.DynamicDrawUsage));g.setAttribute('aSA',new THREE.BufferAttribute(new Float32Array(N*2),2).setUsage(THREE.DynamicDrawUsage));
- const m=new THREE.ShaderMaterial({uniforms:{uT:{value:tex},uS:{value:1},uC:{value:1}},transparent:true,depthWrite:false,
+ const m=new THREE.ShaderMaterial({uniforms:{uT:{value:tex},uS:{value:1},uC:{value:1},uCel:{value:0}},transparent:true,depthWrite:false,
   vertexShader:`attribute vec2 aSA;uniform float uS;varying float vA;void main(){vec4 mv=modelViewMatrix*vec4(position,1.);vA=aSA.y;gl_PointSize=aSA.y<.01?0.:aSA.x*uS/-mv.z;gl_Position=projectionMatrix*mv;}`,
-  fragmentShader:`uniform sampler2D uT;uniform float uC;varying float vA;void main(){float a=texture2D(uT,gl_PointCoord).a*vA;if(a<.004)discard;gl_FragColor=vec4(vec3(uC),a);}`});
+  fragmentShader:`uniform sampler2D uT;uniform float uC,uCel;varying float vA;void main(){float t=texture2D(uT,gl_PointCoord).a,a=uCel>.5?step(.55,t)*step(.12,vA):t*vA;if(a<.004)discard;vec2 pc=gl_PointCoord-.5;float sh=uCel>.5?mix(.84,1.,step(length(pc+vec2(.07)),.27)):1.;gl_FragColor=vec4(vec3(uC*sh),a);}`});
  const p=new THREE.Points(g,m);p.frustumCulled=false;p.renderOrder=3;scene.add(p);return p}
 function stepSteam(anim,time){if(!STEAM)return;const P=STEAM.geometry.attributes.position.array,A=STEAM.geometry.attributes.aSA.array;let i=0;
  for(const e of emitters){const a=state.f[e.site.t]?clamp(e.site.out/e.site.mw,0,1):0;
@@ -1315,14 +1395,14 @@ function linkState(){const q=[],off=camera.position.clone().sub(controls.target)
  q.push('v='+[r1(controls.target.x),r1(controls.target.z),r1(d),Math.round(Math.atan2(off.x,off.z)/DEG2),Math.round(Math.acos(clamp(off.y/d,-1,1))/DEG2)].join(','));
  const S_=selected;if(S_){const k=S_.ci?'r:'+S_.id:S_.mw!==undefined&&S_.t?'s:'+S_.name:S_.kv===undefined&&S_.id&&NI[S_.id]===S_?'n:'+S_.id:Array.isArray(S_)?'c:'+S_[0]:null;if(k)q.push('sel='+encodeURIComponent(k))}
  if(state.scen!=='live')q.push('sc='+state.scen,'w='+state.wind,'d='+state.demand);else if(VIEW)q.push('t='+VIEW.at.slice(0,16)+'Z');
- if(state.ci)q.push('ci=1');if(typeof TV!=='undefined'&&TV.open)q.push('text=1');if(typeof LITE!=='undefined'&&LITE.on)q.push('lite=1');if(!state.heat)q.push('heat=0');
+ if(state.ci)q.push('ci=1');if(state.style==='cel')q.push('style=cel');if(typeof TV!=='undefined'&&TV.open)q.push('text=1');if(typeof LITE!=='undefined'&&LITE.on)q.push('lite=1');if(!state.heat)q.push('heat=0');
  const hid=Object.keys(TYPES).filter(k=>!state.f[k]);if(hid.length)q.push('hide='+hid.join('.'));
  if(state.tod&&state.tod!=='auto')q.push('tod='+state.tod);if(state.wx!=='live')q.push('wx='+state.wx);
  return q.join('&')}
 function parseLink(h=location.hash){const o={};for(const kv of h.replace(/^#/,'').split('&')){const i=kv.indexOf('=');if(i>0)o[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1))}return o.v||o.sel||o.sc||o.t?o:null}
 // settings first (before the scene is built), so the link wins over saved preferences
 function linkSettings(o){if(!o)return;if(o.sc&&SCEN[o.sc]){state.scen=o.sc;if(o.w)state.wind=clamp(+o.w||0,0,100);if(o.d)state.demand=clamp(+o.d||30,15,48)}else if(o.v||o.sel||o.t)state.scen='live';
- state.ci=o.ci==='1';state.heat=o.heat!=='0';const hid=(o.hide||'').split('.');for(const k in TYPES)state.f[k]=hid.includes(k)?0:1;
+ state.ci=o.ci==='1';state.style=o.style==='cel'?'cel':'mini';state.heat=o.heat!=='0';const hid=(o.hide||'').split('.');for(const k in TYPES)state.f[k]=hid.includes(k)?0:1;
  if(o.tod&&TOD_FIXED[o.tod])state.tod=o.tod;else state.tod='auto';if(o.wx&&(o.wx==='live'||WX_PRESETS[o.wx]))state.wx=o.wx}
 // then the camera, the selection and the replay time; returns true when the link set the camera
 function linkView(o){if(!o)return false;let cam=false;
@@ -1610,7 +1690,7 @@ const mixHex=(a,b,t,out)=>out.setHex(a).lerp(_cb.setHex(b),t);
 function applyTod(el,az){const[A,B,t]=lerpKey(el),f=k=>A[k]+(B[k]-A[k])*t;
  const sky=mixHex(A.sky,B.sky,t,new THREE.Color());scene.background=sky;scene.fog.color.copy(sky);document.body.style.background='#'+sky.getHexString();
  hemi.intensity=f('hemi');mixHex(A.hc,B.hc,t,hemi.color);mixHex(A.hg,B.hg,t,hemi.groundColor);
- sun.intensity=f('sun');mixHex(A.sc,B.sc,t,sun.color);M.sea.color.copy(mixHex(A.sea,B.sea,t,_ca));M.sea.envMapIntensity=.9*(1-.75*f('n'));
+ sun.intensity=f('sun');mixHex(A.sc,B.sc,t,sun.color);M.sea.color.copy(mixHex(A.sea,B.sea,t,_ca));if(typeof CEL!=='undefined'&&CEL.on)M.sea.color.lerp(_cb.setHex(0x1d5fae),.75*(1-f('n')));M.sea.envMapIntensity=.9*(1-.75*f('n'));
  // sun direction (elevation compressed so midday stays a low, modelling light); hands over to moonlight after dusk
  const le=Math.min(Math.max(el,5),14+el*.45)*DEG2;_sv.set(Math.sin(az*DEG2)*Math.cos(le),Math.sin(le),-Math.cos(az*DEG2)*Math.cos(le));
  const mk=clamp((-el-2)/6,0,1);_sv.lerp(_mv,mk).normalize();sun.position.copy(_sv).multiplyScalar(110);
@@ -2001,7 +2081,7 @@ function buildUI(){
  $('dem').oninput=e=>{state.demand=+e.target.value;syncUI();update()};
  $('lblMode').onchange=e=>{state.labels=e.target.value;snap()};
  $('flowT').onchange=e=>{state.flow=e.target.checked;snap()};
- $('tilt').onchange=e=>{state.tilt=e.target.checked;snap()};
+ $('tilt').onchange=e=>{state.tilt=e.target.checked;snap()};$('styleMode').onchange=e=>setStyle(e.target.value);
  $('qMode').onchange=e=>{setQuality(e.target.value);snap()};
  radios($('todSeg'),TOD_OPTS,state.tod,setTod,true);radios($('wxGrid'),WX_OPTS,state.wx,setWx,true);
  $('hudMin').onclick=()=>{state.ui.hud=!state.ui.hud;syncUI();snap()};$('barMin').onclick=()=>{state.ui.bar=!state.ui.bar;syncUI();snap()};
@@ -2054,7 +2134,7 @@ const snap=()=>window.claude?.hot?.snapshot?.(()=>({...state}));
 
 /* ---------- boot ---------- */
 function start(data){
- if(data&&data.scen&&SCEN[data.scen]){Object.assign(state,data);if(typeof state.labels!=='string')state.labels='key';if(!state.ui)state.ui={hud:innerWidth>=700,bar:true};if(state.tilt===undefined)state.tilt=true;if(!TOD_FIXED[state.tod])state.tod='auto';if(!WX_PRESETS[state.wx])state.wx='off';if(!state.lf||!('oh'in state.lf))state.lf={oh:1,ug:1,ss:1}}
+ if(data&&data.scen&&SCEN[data.scen]){Object.assign(state,data);if(typeof state.labels!=='string')state.labels='key';if(!state.ui)state.ui={hud:innerWidth>=700,bar:true};if(state.tilt===undefined)state.tilt=true;if(state.style!=='cel')state.style='mini';if(!TOD_FIXED[state.tod])state.tod='auto';if(!WX_PRESETS[state.wx])state.wx='off';if(!state.lf||!('oh'in state.lf))state.lf={oh:1,ug:1,ss:1}}
  const LINK=parseLink();linkSettings(LINK);
  const terr=buildTerrain();
  SITES=RAW.map(([t,name,lon,lat,mw,o])=>({t,name,lon,lat,mw,...o}));
@@ -2078,11 +2158,11 @@ function start(data){
  const sc=document.createElement('canvas');sc.width=sc.height=64;{const g=sc.getContext('2d'),gr=g.createRadialGradient(32,32,4,32,32,30);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.6,'rgba(255,255,255,.8)');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,64,64)}
  const steamTex=new THREE.CanvasTexture(sc);
  STEAM=buildSteam(steamTex);
- buildNight();buildWeather();buildUI();buildReplay();buildCI();buildShare();buildTV();buildLite();syncUI();applyFilters();setMood();setWeather();setQuality(state.quality);update();setInterval(setMood,60e3);
+ buildNight();buildWeather();buildUI();buildReplay();buildCI();buildShare();buildTV();buildLite();setStyle(state.style,true);syncUI();applyFilters();setMood();setWeather();setQuality(state.quality);update();setInterval(setMood,60e3);
  refreshLive();setInterval(refreshLive,5*60e3);setInterval(liveStatus,60e3);watchDb();
  camera.position.set(-1,95,62);controls.target.set(-1,0,-6);controls.update();
  if(!linkView(LINK))flyTo(-1,14,105,.75);
- const resize=()=>{const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);rtA.setSize(w*DPR,h*DPR);rtB.setSize(w*DPR,h*DPR);tilt.uniforms.res.value.set(w*DPR,h*DPR);camera.aspect=w/h;camera.updateProjectionMatrix();U_PIX.value=2*Math.tan(camera.fov*DEG/2)/h};
+ const resize=()=>{const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);rtA.setSize(w*DPR,h*DPR);rtB.setSize(w*DPR,h*DPR);if(CEL.on)celSize();tilt.uniforms.res.value.set(w*DPR,h*DPR);camera.aspect=w/h;camera.updateProjectionMatrix();U_PIX.value=2*Math.tan(camera.fov*DEG/2)/h};
  addEventListener('resize',resize);resize();renderer.shadowMap.autoUpdate=false;
  $('loading').style.opacity=0;setTimeout(()=>$('loading').remove(),700);
  const clock=new THREE.Clock(),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let time=0,frame=0;
@@ -2103,7 +2183,8 @@ function start(data){
   stepSteam(anim,time);
   syncLines();watchQuality();stepTod(dt);stepWeather();stepNight(time);
   if(selected&&selected.kv!==undefined){const L=selected;lineLbl.el.textContent=`${fmt(Math.abs(L.flow))} MW`;lineLbl.w=0;lineLbl.pos.set((L.a.x+L.b.x)/2,2,(L.a.z+L.b.z)/2)}
-  if(state.tilt&&!Q.noTilt){renderer.setRenderTarget(rtA);renderer.render(scene,camera);tilt.uniforms.t.value=rtA.texture;tilt.uniforms.dir.value.set(1,0);tilt.uniforms.fin.value=0;renderer.setRenderTarget(rtB);renderer.render(postScene,postCam);
+  if(CEL.on&&performance.now()-CEL.t>1e3){CEL.t=performance.now();celFlag(true)}
+  if(CEL.on){celRender()}else if(state.tilt&&!Q.noTilt){renderer.setRenderTarget(rtA);renderer.render(scene,camera);tilt.uniforms.t.value=rtA.texture;tilt.uniforms.dir.value.set(1,0);tilt.uniforms.fin.value=0;renderer.setRenderTarget(rtB);renderer.render(postScene,postCam);
    tilt.uniforms.t.value=rtB.texture;tilt.uniforms.dir.value.set(0,1);tilt.uniforms.fin.value=1;renderer.setRenderTarget(null);renderer.render(postScene,postCam)}else{renderer.setRenderTarget(null);renderer.render(scene,camera)}
   updateLabels()});
 }
