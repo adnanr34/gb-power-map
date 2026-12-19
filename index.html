@@ -136,6 +136,7 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
 #sky:not(.sheet){top:70px;left:12px}
 .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#f1ecdd;border-radius:12px;padding:3px}
 .seg button{background:transparent;box-shadow:none;font-size:13px;padding:5px 4px;min-height:32px}
+#todSeg button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 5px;min-height:52px;font-size:12px}#todSeg button svg{width:24px;height:24px;flex:none}
 .seg button[aria-checked=true]{background:#fff;color:#24553f;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .wgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
 .wgrid button[data-k=live]{grid-column:span 2}
@@ -1217,9 +1218,11 @@ function stepWeather(){const now=performance.now(),dt=Math.min(.5,(now-wxLast)/1
   for(const s of WX.slots){let x=s.bx+WX.ox,z=s.bz+WX.oz;x=WX_X0+((x-WX_X0)%W+W)%W;z=WX_Z0+((z-WX_Z0)%H+H)%H;s.wx=x;s.wz=z;
    // fade at the wrap-around edges so clouds never pop
    const edge=Math.min(x-WX_X0,WX_X1-x,z-WX_Z0,WX_Z1-z),ef=clamp(edge/6,0,1);
-   const L=live?wxlAt(x,z):null,cv=live?L.cv:C.cover,f=wxField(s.bx*1.7+s.bz*.3,s.bz*1.7,wxTime),tgt=cv<.01?0:clamp((f-(1-cv)+.08)/.11,0,1)*ef;s.a+=(tgt-s.a)*Math.min(1,dt*.9);
+   const L=live?wxlAt(x,z):null,cv=live?L.cv:C.cover,f=wxField(s.bx*1.7+s.bz*.3,s.bz*1.7,wxTime),cvE=Math.min(cv,.44),tgt=cvE<.01?0:clamp((f-(1-cvE)+.08)/.11,0,1)*ef;s.a+=(tgt-s.a)*Math.min(1,dt*.9);
    // clouds between the camera and what you're looking at dissolve away
-   const cd=Math.hypot(x-camera.position.x,s.y-camera.position.y,z-camera.position.z)/zoom,cf=clamp((cd-.5)/.35,0,1),cs=cf*cf*(3-2*cf);
+   const cd=Math.hypot(x-camera.position.x,s.y-camera.position.y,z-camera.position.z)/zoom,cf=clamp((cd-.5)/.35,0,1);let cs=cf*cf*(3-2*cf);
+   // in cloudier weather, open a clear view where you're looking: clouds thin towards the middle of the screen and frame the edges
+   if(cv>.16){_wv.set(x,s.y,z).project(camera);if(_wv.z<1){const rr=Math.hypot(_wv.x,_wv.y*.85),h=clamp((cv-.16)/.24,0,1),e=clamp((rr-.26)/.5,0,1);cs*=1-h*(1-e*e*(3-2*e))}}
    const g=s.a*s.sz*(.85+.1*C.grey)*cs;
    for(let i=0;i<s.puffs.length;i++){const p=s.puffs[i],c=Math.cos(s.yaw),sn=Math.sin(s.yaw),lx=(p.dx*c-p.dz*sn)*s.sz,lz=(p.dx*sn+p.dz*c)*s.sz,sc=p.s*g;
     _wv.set(x+lx,s.y+p.dy*s.sz*s.a,z+lz);_ws.set(sc*1.15,sc*(.85-.08*C.grey),sc);_wm.compose(_wv,_wq.setFromAxisAngle(_wy,s.yaw+i),_ws);im.setMatrixAt(s.i0+i,_wm);cen.set([x,s.y,z],(s.i0+i)*3)}
@@ -1245,11 +1248,11 @@ function wxLight(){const C=WX.cur,o=clamp(C.cover*.6+C.grey*.7,0,1),n=U_NIGHT.va
  // haze colour follows the sky: milky by day, dark blue-grey at night (town lights glow above it)
  WXU.hfc.value.copy(scene.background).lerp(_wc.setHex(0xeef2f4),.45*dy).multiplyScalar(.55+.45*dy+.25*n);WXU.hf.value.x=fogA*(.82-.25*n);WXU.hf.value.y=1.05+.35*C.fog;
  if(o<.001&&fogA<.001)return;
- sun.intensity*=(1-.75*o)*(1-.35*C.storm)*(1-.35*C.fog);hemi.intensity*=(1+.35*o*dy)*(1-.25*C.storm);M.sea.envMapIntensity*=1-.55*o;
+ sun.intensity*=(1-.55*o)*(1-.3*C.storm)*(1-.35*C.fog);hemi.intensity*=(1+.35*o*dy)*(1-.25*C.storm);M.sea.envMapIntensity*=1-.55*o;
  hemi.color.lerp(_wc.setHex(0xd6dde3),o*.6);sun.color.lerp(_wc.setHex(0xdfe6ee),o*.5);
  if(C.snow>.01){sun.color.lerp(_wc.setHex(0xe8f0ff),C.snow*.5);hemi.groundColor.lerp(_wc.setHex(0xc8d2dc),C.snow*.5*dy)}
- const grey=_wc.setHex(C.storm>.5?0x8a939b:0xaab3bb).multiplyScalar(.25+.75*dy);scene.background.lerp(grey,Math.min(1,o*.7+C.fog*.3));scene.fog.color.copy(scene.background);
- document.body.style.background='#'+scene.background.getHexString();M.sea.color.lerp(_wc.setHex(0x55707c).multiplyScalar(.3+.7*dy),o*.8);tilt.uniforms.sat.value=1.1-.5*o*dy}
+ const grey=_wc.setHex(C.storm>.5?0x8a939b:0xaab3bb).multiplyScalar(.25+.75*dy);scene.background.lerp(grey,Math.min(1,o*.55+C.fog*.3));scene.fog.color.copy(scene.background);
+ document.body.style.background='#'+scene.background.getHexString();M.sea.color.lerp(_wc.setHex(0x55707c).multiplyScalar(.3+.7*dy),o*.8);tilt.uniforms.sat.value=1.1-.3*o*dy}
 /* ---------- live weather from Open-Meteo: a coarse regional field that clouds, rain and lightning follow ---------- */
 // [lon,lat] spread over GB and Northern Ireland, fetched in one request
 const WXL_PTS=[[-1.15,60.15],[-3.09,58.44],[-6.38,58.2],[-4.22,57.48],[-2.1,57.15],[-5.1,56.82],[-3.19,55.95],[-4.25,55.86],[-5.93,54.6],[-7.3,55],[-1.61,54.97],[-2.93,54.89],[-1.55,53.8],[-2.24,53.48],[-4.4,53.3],[-0.54,53.23],[1.3,52.63],[-1.9,52.48],[-4.08,52.41],[-3.18,51.48],[-2.6,51.45],[-0.13,51.51],[1.1,51.2],[-1.4,50.9],[-4.14,50.37]];
@@ -1412,7 +1415,7 @@ function buildUI(){
  $('flowT').onchange=e=>{state.flow=e.target.checked;snap()};
  $('tilt').onchange=e=>{state.tilt=e.target.checked;snap()};
  $('qMode').onchange=e=>{setQuality(e.target.value);snap()};
- radios($('todSeg'),TOD_OPTS,state.tod,setTod);radios($('wxGrid'),WX_OPTS,state.wx,setWx,true);
+ radios($('todSeg'),TOD_OPTS,state.tod,setTod,true);radios($('wxGrid'),WX_OPTS,state.wx,setWx,true);
  $('hudMin').onclick=()=>{state.ui.hud=!state.ui.hud;syncUI();snap()};$('barMin').onclick=()=>{state.ui.bar=!state.ui.bar;syncUI();snap()};
  $('mixTap').onclick=()=>mixOpen();$('mixTap').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();mixOpen()}};
  $('cardMin').onclick=()=>{const m=$('card').classList.toggle('min');$('cardMin').textContent=m?'▾':'▴';$('cardMin').setAttribute('aria-expanded',!m)};
