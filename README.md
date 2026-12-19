@@ -44,7 +44,7 @@ Live at **https://adnanr34.github.io/gb-power-map/**
   horizon shows a painted sky.
 - **Accessibility:** *Layers → Display → Colour-blind-friendly colours* switches the carbon map and line
   loads to a blue-to-brown palette that stays readable with red-, green- or blue-weak colour vision (remembered
-  on your device). The map works from the keyboard: arrow keys or WASD pan, + and − zoom, / searches, Esc closes panels.
+  on your device). The map works from the keyboard: arrow keys or WASD pan, + and − zoom, / searches, Esc closes panels. Over a town centre you can zoom much closer, to see the miniatures up close.
 
 Contains BMRS data © Elexon Limited copyright and database right.
 Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0).

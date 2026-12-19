@@ -1242,7 +1242,9 @@ const crenel=(mk,w,d,y,t=.012)=>{const n=Math.max(2,Math.round(w/(t*2.2))),m=Mat
 const K={
  tree(x,z,s=1){lmAt(x,z);lmA('trunk',lC(.004*s,.005*s,.02*s,5));lmA(rnd()<.5?'tree':'tree2',new THREE.SphereGeometry(.022*s,7,5).scale(1,1.15,1),0,.035*s,0)},
  trees(pts,s){for(const[x,z]of pts)K.tree(x,z,s)},
- river(pts,w){const s0=LM.s;LM.s=1;pts=pts.map(([x,z])=>{const d=Math.hypot(x,z),m=.47-w/2;return d>m?[x*m/d,z*m/d]:[x,z]});for(let i=0;i<pts.length-1;i++){const[a,b]=pts[i],[c,d]=pts[i+1],L=Math.hypot(c-a,d-b);lmAt((a+c)/2,(b+d)/2,Math.atan2(c-a,d-b));lmA('water',lB(w,.004,L),0,.031,0)}LM.s=s0},
+ river(pts,w){const s0=LM.s;LM.s=1;pts=pts.map(([x,z])=>{const d=Math.hypot(x,z),m=.47-w/2;return d>m?[x*m/d,z*m/d]:[x,z]});for(let i=0;i<pts.length-1;i++){const[a,b]=pts[i],[c,d]=pts[i+1],L=Math.hypot(c-a,d-b);lmAt((a+c)/2,(b+d)/2,Math.atan2(c-a,d-b));lmA('water',lB(w,.004,L),0,.031,0)}
+  // round joints where the river bends, so the segments meet without a notch
+  for(let i=1;i<pts.length-1;i++){lmAt(pts[i][0],pts[i][1]);lmA('water',lC(w/2,w/2,.004,16),0,.031,0)}LM.s=s0},
  clockTower(x,z,r,h=.42,mat='stone'){lmAt(x,z,r);const w=.06;lmA(mat,lB(w,h,w));lmA(mat,lB(w*1.25,.075,w*1.25),0,h,0);
   for(const a of[0,1,2,3])lmA('white',new THREE.CircleGeometry(w*.42,14).translate(0,0,w*.63).rotateY(a*Math.PI/2),0,h+.037,0);
   lmA(mat,lB(w*1.05,.05,w*1.05),0,h+.075,0);lmA('slate',lPyr(w*1.15,.13),0,h+.125,0);lmA('gold',lC(.003,.003,.03,4),0,h+.25,0)},
@@ -1508,34 +1510,77 @@ Object.assign(K,{
 function plazaKit(){LM.s=1;for(let i=0;i<20;i++){const a=i/20*Math.PI*2;lmAt(Math.cos(a)*.45,Math.sin(a)*.45);lmA('dark',lC(.0018,.0022,.03,5),0,.03,0);lmA('lamp',new THREE.SphereGeometry(.004,6,4),0,.062,0);
   if(i%2){lmAt(Math.cos(a+.08)*.415,Math.sin(a+.08)*.415,-a);lmA('trunk',lB(.016,.003,.006),0,.036,0);lmA('trunk',lB(.016,.006,.0015),0,.039,.003)}}
  for(let i=0;i<10;i++){const a=(i+.5)/10*Math.PI*2;lmAt(Math.cos(a)*.48,Math.sin(a)*.48);lmA(i%2?'flower':'flower2',lC(.008,.008,.004,8),0,.03,0)}}
+// Glasgow riverside: the Armadillo (SEC Clyde Auditorium), and the Gallery of Modern Art with the coned Duke of Wellington
+LMM.alu=toy(0xb7bec5,{roughness:.26,metalness:.55,envMapIntensity:.95,emissive:0x9fb6d6,emissiveIntensity:0});
+LMM.bronze=toy(0x48463f,{roughness:.45,metalness:.35});LMM.orange=toy(0xf26a1b,{roughness:.5});
+// one Armadillo shell: a pointed hull-like arch run along z, its front edge raked forward at the top like a ship's bow
+function hullShell(W,H,L,rake,n=18){const pos=[],idx=[],prof=[];
+ for(let i=0;i<=n;i++){const xp=-1+2*i/n;prof.push([xp*W/2,H*Math.pow(Math.max(0,1-Math.pow(Math.abs(xp),1.2)),.5)])}
+ for(let j=0;j<2;j++)for(const[x,y]of prof){const sc=j?.97:1;pos.push(x*sc,y*sc,j?L/2+rake*y/H:-L/2)}
+ for(let i=0;i<n;i++){const a=i,b=i+1,c=n+1+i,d=n+2+i;idx.push(a,c,b,b,c,d)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();return{g,prof}}
+// a flat fill of a shell's front opening (glazing), leaning with the rake
+function hullFace(prof,H,z,rake,sc){const sh=new THREE.Shape(prof.map(([x,y])=>new THREE.Vector2(x*sc,y*sc)));const g=new THREE.ShapeGeometry(sh),p=g.attributes.position;
+ for(let i=0;i<p.count;i++)p.setZ(i,z+rake*p.getY(i)/H);g.computeVertexNormals();return g}
+Object.assign(K,{
+ armadillo(x,z,r){lmAt(x,z,r);const N=7,st=.026,L=.04;
+  for(let i=0;i<N;i++){const t=i/(N-1),W=.135-.06*t,H=.1-.066*Math.pow(t,.9),zc=-.08+i*st,rk=.02;
+   const{g,prof}=hullShell(W,H,L,rk);lmA('alu',g,0,0,zc);
+   // glazed strip in the opening where the next, lower shell steps down
+   lmA('win',hullFace(prof,H,L/2-.004,rk,.955),0,0,zc);
+   // dark seam along each shell's leading edge
+   for(let k=0;k<prof.length-1;k++){const[a,b]=prof[k],[c,d]=prof[k+1];lSeg('dark',[a*.97,b*.97,zc+L/2+rk*b/H],[c*.97,d*.97,zc+L/2+rk*d/H],.0016)}
+   if(i===0)lmA('alu',hullFace(prof,H,0,0,1).rotateY(Math.PI),0,0,zc-L/2)}
+  // low glass entrance foyer at the front
+  const zf=-.08+(N-1)*st+L/2;lmA('glass',lB(.08,.018,.022),0,0,zf+.008);lmA('white',lB(.084,.003,.026),0,.018,zf+.008);lmA('win',lB(.072,.012,.003),0,.003,zf+.02);
+  for(let i=0;i<5;i++)lmA('white',lB(.002,.018,.002),-.032+i*.016,0,zf+.02)},
+ goma(x,z,r){lmAt(x,z,r);const w=.18,d=.09,h=.07;lmA('stone',lB(w,h,d));lmA('stone',lB(w*1.03,.008,d*1.04),0,h,0);lmA('slate',lB(w*.96,.006,d*.9),0,h+.008,0);
+  wins(w,d,.012,h-.008,2,{sp:.018,ww:.007});
+  // Corinthian portico on a raised step, entablature and pediment
+  lmA('stone',lB(.12,.01,.04),0,0,d/2+.02);colonnade(.11,.01,d/2+.032,.052,8,'stone');
+  lmA('stone',lB(.124,.01,.042),0,.062,d/2+.02);lmA('stone',lGable(.124,.042,.022),0,.072,d/2+.02);door(.014,.025,d/2,0,.01);
+  // lantern on the roof
+  lmA('stone',lC(.014,.014,.022,10),0,h+.01,-.015);lmA('lead',lDome(.015,10),0,h+.032,-.015);lmA('gold',lC(.0015,.0015,.012,4),0,h+.045,-.015)},
+ // the Duke of Wellington on horseback, with his traffic cone (drawn larger than life so it reads)
+ wellington(x,z,r,sc=1.6){lmAt(x,z,r);const b=(mk,w,h,d,px,py,pz,rx=0)=>lmA(mk,lB(w*sc,h*sc,d*sc).rotateX(rx),px*sc,py*sc,pz*sc);
+  b('stone',.03,.006,.04,0,0,0);b('stone',.022,.028,.032,0,.006,0);b('stone',.027,.004,.037,0,.032,0);
+  const y=.036;
+  for(const lx of[-.0026,.0026])for(const lz of[-.008,.008])b('bronze',.0022,.012,.0022,lx,y,lz);
+  b('bronze',.0085,.0085,.022,0,y+.011,0);b('bronze',.005,.011,.005,0,y+.014,.011,-.55);b('bronze',.0045,.0042,.009,0,y+.024,.016,.35);b('bronze',.002,.009,.002,0,y+.008,-.012,.5);
+  // rider
+  for(const lx of[-.005,.005])b('bronze',.002,.009,.004,lx,y+.012,.001);b('bronze',.0065,.012,.005,0,y+.019,-.001);b('bronze',.002,.009,.002,.0045,y+.022,.003,-.9);
+  lmA('bronze',new THREE.SphereGeometry(.003*sc,8,6),0,(y+.0345)*sc,0);
+  // the cone: orange with a white reflective band, set slightly askew
+  lmA('orange',lCone(.003*sc,.0095*sc,12).rotateZ(.14),0,(y+.036)*sc,0);lmA('white',lC(.0024*sc,.002*sc,.0016*sc,12).rotateZ(.14),.0003*sc,(y+.0405)*sc,0)}
+});
 // each place: a list of [kit item, x, z, turn, ...extra]; the plaza frame has radius .5, north is -z
 const LANDMARKS={
- 'London':[['river',[[-.48,.06],[-.2,.1],[.05,.0],[.25,.04],[.48,.02]],.07],['clockTower',-.3,-.05,0],['gothicHall',-.2,-.02,.15,.2,.07,.07],['victoria',-.08,0,0],['wheel',-.2,.18,.3],
-  ['dome',.0,-.16,0,.07],['gherkin',.16,-.22,0],['shard',.1,.14,0],['towerBridge',.3,.03,0],['slim',.3,-.2,0,.26,.05,'glass'],['slim',.22,-.3,0,.22,.04,'dglass'],['trees',[[-.38,.2],[-.32,.28],[-.1,.25],[.0,.3],[-.25,-.25],[.36,.2],[.42,-.12]],1]],
- 'Birmingham':[['libraryB',-.12,-.05,0],['blob',.14,.1,0],['hall',.05,-.2,0,.22],['slim',.22,-.12,0,.3,.05,'glass'],['river',[[-.45,.25],[.45,.22]],.04],['trees',[[-.3,.1],[-.25,.2],[.0,.12],[.3,.28]],1]],
+ 'London':[['river',[[-.48,.06],[-.2,.1],[.05,.0],[.25,.04],[.48,.02]],.07],['clockTower',-.3,-.05,0],['gothicHall',-.2,-.02,.15,.2,.07,.07],['victoria',-.08,0,0],['wheel',-.2,.23,.3],
+  ['dome',-.01,-.18,0,.07],['gherkin',.19,-.23,0],['shard',.1,.14,0],['towerBridge',.3,.03,0],['slim',.3,-.2,0,.26,.05,'glass'],['slim',.22,-.3,0,.22,.04,'dglass'],['trees',[[-.38,.2],[-.32,.28],[-.1,.25],[.0,.3],[-.25,-.25],[.36,.2],[.42,-.12]],1]],
+ 'Birmingham':[['libraryB',-.15,.0,0],['blob',.17,.12,0],['hall',.06,-.25,0,.22],['slim',.27,-.1,0,.3,.05,'glass'],['river',[[-.45,.34],[.45,.31]],.04],['trees',[[-.3,.1],[-.25,.2],[.0,.12],[.3,.28]],1]],
  'Manchester':[['hall',-.1,-.08,0,.24],['slim',.15,.05,0,.42,.05,'glass',true],['slim',.05,-.25,0,.25,.045,'dglass'],['river',[[-.45,.22],[-.1,.27],[.45,.2]],.045],['trees',[[-.3,.12],[-.2,.18],[.32,-.2],[0,.12]],1]],
- 'Leeds':[['hall',0,-.05,0,.26],['church',-.2,.15,.3,'spire',.18],['slim',.22,.12,0,.24,.045],['trees',[[-.25,-.15],[.25,-.15],[.05,.2]],1]],
+ 'Leeds':[['hall',0,-.05,0,.26],['church',-.15,.24,0,'spire',.18],['slim',.22,.12,0,.24,.045],['trees',[[-.25,-.15],[.25,-.15],[.05,.2]],1]],
  'Sheffield':[['hall',-.05,-.1,0,.22],['church',.15,.12,.2,'spire',.16],['kiln',-.2,.15,0,.8],['trees',[[.25,-.1],[-.25,.0],[0,.2]],1]],
  'Liverpool':[['liver',-.05,.05,0],['river',[[-.48,.22],[.48,.2]],.09],['church',.15,-.18,0,'central',.26,'sand'],['dome',-.2,-.18,0,.05,'stone','lead',false],['ship',.25,.21,1.5,.18],['trees',[[-.3,-.05],[.3,-.02],[.0,-.32]],1]],
- 'Newcastle':[['river',[[-.48,.12],[.48,.1]],.08],['archBridge',-.05,.11,0],['archBridge',.18,.11,0,.26,'white'],['keep',-.22,-.15,0],['angel',.25,.33,0],['church',.12,-.2,0,'spire',.16],['trees',[[-.3,.3],[.0,.3],[.32,-.15]],1]],
- 'Middlesbrough':[['river',[[-.48,-.02],[.48,.0]],.09],['transporter',0,0,0],['crane',-.25,.2,0,.15],['modern',.22,.2,0],['trees',[[-.25,-.2],[.25,-.2],[0,.28]],1]],
- 'Glasgow':[['river',[[-.48,.12],[.48,.08]],.08],['armadillo',.1,.25,0],['crane',-.12,.2,0,.24,'dark',.26],['slim',-.28,.25,0,.3,.035,'steel'],['church',.0,-.18,0,'spire',.2,'gran'],['hall',.25,-.12,0,.2,'sand'],['trees',[[-.3,-.1],[-.2,-.25],[.3,.32]],1]],
- 'Edinburgh':[['castle',-.12,-.02,.2,1.1,'gran',.12],['scott',.18,.1,0,.32],['church',.2,-.2,0,'central',.16,'gran'],['trees',[[0,.25],[-.3,.25],[.35,-.05],[.08,.18]],1]],
+ 'Newcastle':[['river',[[-.48,.12],[.48,.1]],.08],['archBridge',-.05,.11,0],['archBridge',.18,.11,0,.26,'white'],['keep',-.25,-.16,0],['angel',-.22,.27,0],['church',.12,-.2,0,'spire',.16],['trees',[[-.3,.3],[.0,.3],[.32,-.15]],1]],
+ 'Middlesbrough':[['river',[[-.48,-.02],[.48,.0]],.09],['transporter',0,0,0],['crane',-.3,.22,0,.15],['modern',.22,.2,0],['trees',[[-.25,-.2],[.25,-.2],[0,.28]],1]],
+ 'Glasgow':[['river',[[-.48,.2],[.0,.23],[.48,.2]],.08],['armadillo',.1,.07,Math.PI/2],['crane',-.3,.1,-Math.PI/2,.22,'dark',.24],['slim',.14,.37,0,.28,.035,'steel'],['goma',-.2,-.2,0],['wellington',-.2,.03,0,1.5],['church',.02,-.33,0,'spire',.2,'gran'],['hall',.2,-.15,0,.19,'sand'],['trees',[[-.05,-.1],[-.33,.0],[.37,.02],[-.18,.36],[.33,.32]],1]],
+ 'Edinburgh':[['castle',-.15,-.02,.2,.95,'gran',.12],['scott',.25,.16,0,.32],['church',.23,-.23,0,'central',.16,'gran'],['trees',[[0,.25],[-.3,.25],[.35,-.05],[.08,.18]],1]],
  'Aberdeen':[['gothicHall',0,-.02,0,.26,.09,.1,'gran'],['church',-.15,.18,.2,'spire',.16,'gran'],['ship',.2,.22,0,.18],['river',[[.0,.32],[.48,.28]],.08],['trees',[[-.3,-.1],[.25,-.2]],1]],
- 'Dundee':[['river',[[-.48,.2],[.48,.18]],.1],['vda',.0,.05,.3],['ship',.22,.19,1.6,.18,'discovery'],['church',-.2,-.15,0,'tall',.14],['trees',[[.25,-.2],[-.3,.05]],1]],
+ 'Dundee':[['river',[[-.48,.2],[.48,.18]],.1],['vda',.0,.05,.3],['ship',.22,.19,1.6,.18,'discovery'],['church',-.23,-.2,0,'tall',.14],['trees',[[.25,-.2],[-.3,.05]],1]],
  'Inverness':[['river',[[.05,-.48],[.05,.48]],.07],['castle',-.15,0,0,.8,'sand',.05],['church',.22,-.1,1.57,'twin',.16,'sand'],['trees',[[-.25,.25],[.25,.2],[-.2,-.28]],1]],
- 'Bristol':[['suspension',.05,.0,0],['river',[[.05,-.48],[.05,.48]],.06],['church',-.25,.1,0,'central',.22],['ship',.25,.28,0,.16,'discovery'],['trees',[[-.25,-.2],[.28,-.2],[-.3,.3]],1]],
- 'Cardiff':[['stadium',.1,.1,0],['castle',-.18,-.08,0,.9,'stone'],['hall',.15,-.2,0,.2,'white'],['river',[[.3,-.48],[.32,.48]],.05],['trees',[[-.25,.2],[-.05,.3],[.0,-.3]],1]],
+ 'Bristol':[['suspension',.05,.0,0],['river',[[.05,-.48],[.05,.48]],.06],['church',-.25,.1,0,'central',.22],['ship',.22,.25,0,.16,'discovery'],['trees',[[-.25,-.2],[.28,-.2],[-.3,.3]],1]],
+ 'Cardiff':[['stadium',.14,.14,0],['castle',-.24,-.06,0,.9,'stone'],['hall',.15,-.2,0,.2,'white'],['river',[[.3,-.48],[.32,.48]],.05],['trees',[[-.25,.2],[-.05,.3],[.0,-.3]],1]],
  'Swansea':[['hall',0,-.05,0,.22,'white'],['lighthouse',.25,.2,0,.16],['ship',-.18,.22,0,.16,'discovery'],['trees',[[-.25,-.15],[.25,-.18]],1]],
  'Plymouth':[['lighthouse',0,0,0,.24],['ship',.2,.22,.3,.2],['church',-.2,-.12,0,'tall',.14],['trees',[[-.25,.18],[.25,-.18],[0,-.25]],1]],
  'Southampton':[['hall',-.08,-.1,0,.24,'white'],['ship',.1,.2,0,.3],['church',.2,-.15,0,'spire',.14],['trees',[[-.3,.15],[.3,.0]],1]],
- 'Brighton':[['pavilion',-.05,-.12,0],['i360',.2,.0,0],['pier',.0,.12,0,.3],['trees',[[-.25,.0],[.2,-.22],[-.28,-.25]],1]],
- 'Nottingham':[['castle',-.18,.05,0,.8,'sand',.1],['dome',.15,-.05,0,.06,'stone','lead',true],['trees',[[0,.25],[.25,.22],[-.05,-.25]],1]],
- 'Leicester':[['church',-.12,-.05,0,'spire',.2],['rocket',.16,.12,0],['hall',.1,-.2,0,.16],['trees',[[-.25,.2],[.0,.25],[-.3,-.2]],1]],
- 'Norwich':[['church',-.1,.05,0,'tall',.28],['keep',.18,-.12,0],['market',.15,.18,0],['trees',[[-.25,-.2],[-.3,.22],[.0,-.25]],1]],
+ 'Brighton':[['pavilion',-.05,-.12,0],['i360',.2,.0,0],['pier',.0,.14,0,.22],['trees',[[-.25,.0],[.2,-.22],[-.28,-.25]],1]],
+ 'Nottingham':[['castle',-.18,.14,0,.7,'sand',.1],['dome',.19,-.22,0,.06,'stone','lead',true],['trees',[[0,.25],[.25,.22],[-.05,-.25]],1]],
+ 'Leicester':[['church',-.12,-.05,0,'spire',.2],['rocket',.08,.16,0],['hall',.14,-.23,0,.16],['trees',[[-.25,.2],[.0,.25],[-.3,-.2]],1]],
+ 'Norwich':[['church',-.1,-.17,0,'tall',.26],['keep',.19,.06,0],['market',-.16,.18,0],['trees',[[.05,.32],[-.33,.0],[.25,-.25]],1]],
  'Cambridge':[['kingsChapel',0,-.05,0],['river',[[-.3,-.48],[-.25,.48]],.05],['church',.2,.16,0,'twin',.14],['trees',[[-.12,.18],[.05,.22],[.25,-.18],[-.12,-.25]],1]],
- 'Oxford':[['dome',0,0,0,.08,'stone','lead',false],['church',-.2,-.15,0,'tall',.15],['church',.22,-.12,1.2,'spire',.14],['gothicHall',.15,.2,0,.2,.07,.07],['trees',[[-.2,.18],[-.3,.05],[.3,.05]],1]],
- 'Hull':[['river',[[-.48,.25],[.48,.25]],.1],['deep',.05,.12,0],['suspension',-.25,.15,0,.3,.16],['church',.15,-.18,0,'central',.18],['trees',[[-.15,-.15],[.3,-.05]],1]],
+ 'Oxford':[['dome',0,0,0,.08,'stone','lead',false],['church',-.25,-.2,0,'tall',.15],['church',.25,-.18,1.2,'spire',.14],['gothicHall',.12,.25,0,.2,.07,.07],['trees',[[-.2,.18],[-.3,.05],[.3,.05]],1]],
+ 'Hull':[['river',[[-.48,.25],[.48,.25]],.1],['deep',.05,.12,0],['suspension',-.22,.15,0,.3,.16],['church',.15,-.18,0,'central',.18],['trees',[[-.15,-.15],[.3,-.05]],1]],
  'Stoke':[['kiln',-.15,-.05,0],['kiln',-.02,-.1,0,1.1],['kiln',.12,-.02,0,.9],['kiln',-.05,.12,0],['hall',.2,.2,0,.16,'brick'],['trees',[[-.25,.2],[.25,-.2]],1]],
  'Exeter':[['church',0,0,0,'norman',.28],['trees',[[-.2,.18],[.2,.18],[-.22,-.15],[.22,-.15],[0,.25]],1]],
  'Ipswich':[['church',-.12,-.1,0,'tall',.16],['modern',.15,.08,0,.16,.07],['market',-.12,.15,0],['river',[[.0,.35],[.48,.3]],.06],['trees',[[.25,-.2],[-.3,.05]],1]],
@@ -1543,13 +1588,13 @@ const LANDMARKS={
  'Reading':[['church',-.12,-.05,0,'spire',.16],['keep',.18,.1,0,'rock'],['modern',.12,-.2,0,.14,.1],['river',[[-.48,.3],[.48,.28]],.05],['trees',[[-.25,.2],[.0,.2]],1]],
  'Milton Keynes':[['cows',0,.12,0],['modern',-.08,-.12,0,.2,.06],['church',.2,-.1,0,'none',.14],['trees',[[-.25,.15],[.25,.2],[.0,.3],[-.3,-.05],[.3,.05]],1]],
  'Preston':[['church',-.1,-.05,0,'tall',.18],['bus',.12,.15,0],['hall',.15,-.15,0,.16],['trees',[[-.25,.2],[-.28,-.2]],1]],
- 'Carlisle':[['castle',0,-.02,0,1,'sand'],['church',.22,.2,0,'central',.16,'sand'],['trees',[[-.25,.2],[0,.28]],1]],
+ 'Carlisle':[['castle',0,-.02,0,1,'sand'],['church',.23,.22,0,'central',.16,'sand'],['trees',[[-.25,.2],[0,.28]],1]],
  'Belfast':[['river',[[-.1,-.48],[.1,.48]],.07],['titanic',.2,.1,0],['gantry',.25,-.18,0],['gantry',.12,-.3,0],['hall',-.18,-.05,0,.22,'white'],['trees',[[-.25,.22],[-.3,-.25],[.35,.3]],1]],
- 'Derry/Londonderry':[['walls',-.05,0,0,.22],['hall',-.05,0,0,.14,'sand'],['river',[[.28,-.48],[.3,.48]],.08],['sBridge',.29,.05,0],['trees',[[.0,.3],[-.32,.25]],1]],
- 'Dublin':[['river',[[-.48,.05],[.48,.05]],.07],['needle',-.02,-.12,0,.5],['footArch',.12,.05,0],['dome',.25,-.15,0,.05,'stone','copper',true],['church',-.25,-.2,0,'tall',.14],['trees',[[-.2,.22],[.05,.25],[.3,.25]],1]]
+ 'Derry/Londonderry':[['walls',-.09,0,0,.2],['hall',-.09,0,0,.14,'sand'],['river',[[.28,-.48],[.3,.48]],.08],['sBridge',.29,.05,0],['trees',[[.0,.3],[-.32,.25]],1]],
+ 'Dublin':[['river',[[-.48,.05],[.48,.05]],.07],['needle',-.02,-.12,0,.5],['footArch',.12,.08,0],['dome',.2,-.18,0,.05,'stone','copper',true],['church',-.25,-.2,0,'tall',.14],['trees',[[-.2,.22],[.05,.25],[.3,.25]],1]]
 };
 const LM_GENERIC=[['church',-.08,-.05,0,'spire',.16],['market',.15,.12,0],['trees',[[-.22,.18],[.22,-.15],[0,.25]],1]];
-const lmMesh=[],PLAZAS=[];
+const lmMesh=[],PLAZAS=[],LM_REPORT={};
 // build one plaza: returns its top height (for the label)
 function buildPlaza(name,cx,cz,R){
  // coastal towns: slide the plaza inland until nearly all of it is on dry land
@@ -1564,9 +1609,18 @@ function buildPlaza(name,cx,cz,R){
  lmA('path',new THREE.RingGeometry(.43,.47,40).rotateX(-Math.PI/2).translate(0,.032,0));lmA('path',new THREE.RingGeometry(.5-.012,.5,40).rotateX(-Math.PI/2).translate(0,.034,0));
  plazaKit();
  // landmarks in small towns are drawn larger so they still stand above the houses
- LM.s=clamp(1.9-.75*R,1,1.5);
- for(const it of(LANDMARKS[name]||LM_GENERIC)){const[f,...a]=it;K[f](...a)}
+ LM.s=clamp(1.75-.7*R,1,1.3);
+ const inv=new THREE.Matrix4().copy(LM.F).invert(),rep=[];
+ for(const it of(LANDMARKS[name]||LM_GENERIC)){const[f,...a]=it;const before={};for(const k in LM.bins)before[k]=LM.bins[k].length;K[f](...a);
+  // footprint of this landmark in the plaza frame (used by the layout check in testing)
+  if(f!=='trees'&&f!=='river'&&f!=='tree'){const bb=new THREE.Box3(),v=new THREE.Vector3();for(const k in LM.bins)for(let i=before[k]||0;i<LM.bins[k].length;i++){const p=LM.bins[k][i].attributes.position;for(let j=0;j<p.count;j+=3){v.fromBufferAttribute(p,j).applyMatrix4(inv);bb.expandByPoint(v)}}rep.push([f,+bb.min.x.toFixed(3),+bb.min.z.toFixed(3),+bb.max.x.toFixed(3),+bb.max.z.toFixed(3),+bb.max.y.toFixed(3)])}}
+ LM_REPORT[name]=rep;
  return{y:y0,x:cx,z:cz}}
+// the zoom limit eases from 6 down to 1.4 when the view is centred on or near a town plaza, so the miniatures can be seen close up;
+// it rises slowly again away from them, so the camera drifts back out rather than jumping
+function zoomTick(){if(!PLAZAS.length)return;const t=controls.target;let e=1e9;for(const p of PLAZAS)e=Math.min(e,Math.hypot(t.x-p.x,t.z-p.z)-p.R);
+ const u=clamp((e-.3)/1.5,0,1),want=1.4+4.6*u*u*(3-2*u),md=controls.minDistance;controls.minDistance=want<md?want:md+(want-md)*.06;
+ const nr=clamp(camera.position.distanceTo(t)*.08,.06,.5);if(Math.abs(nr-camera.near)>.01){camera.near=nr;camera.updateProjectionMatrix()}}
 // substations that sit in a town centre move to the plaza's edge, so their lines and yards stay off it
 function plazaNodes(){for(const n of nodeList)for(const p of PLAZAS){const dx=n.x-p.x,dz=n.z-p.z,d=Math.hypot(dx,dz);if(d<p.R+.35){const a=d>1e-3?Math.atan2(dz,dx):hash(n.x,n.z)*6.283;n.x=p.x+Math.cos(a)*(p.R+.4);n.z=p.z+Math.sin(a)*(p.R+.4)}}}
 function finishPlazas(){for(const mk in LM.bins){const m=new THREE.Mesh(merge(LM.bins[mk]),LMM[mk]);m.castShadow=m.receiveShadow=true;scene.add(m);lmMesh.push(m)}LM.bins={}}
@@ -2267,7 +2321,7 @@ function applyTod(el,az){const[A,B,t]=lerpKey(el),f=k=>A[k]+(B[k]-A[k])*t;
  // sun direction (elevation compressed so midday stays a low, modelling light); hands over to moonlight after dusk
  const le=Math.min(Math.max(el,5),14+el*.45)*DEG2;_sv.set(Math.sin(az*DEG2)*Math.cos(le),Math.sin(le),-Math.cos(az*DEG2)*Math.cos(le));
  const mk=clamp((-el-2)/6,0,1);_sv.lerp(_mv,mk).normalize();sun.position.copy(_sv).multiplyScalar(110);
- const n=f('n');bMat.emissiveIntensity=f('em');if(typeof SM!=='undefined')SM.win.emissiveIntensity=f('em')*.7;SKYU.uN.value=f('n');if(typeof tMat!=='undefined')tMat.emissiveIntensity=f('em')*.8;if(typeof LMM!=='undefined'&&LMM.win){LMM.win.emissiveIntensity=f('em')*.75;LMM.lamp.emissiveIntensity=f('em')*1.2}if(STEAM)STEAM.material.uniforms.uC.value=1-.62*n;U_NIGHT.value=n;U_AMB.value=1-.5*n;if(typeof wxLight==='function')wxLight()}
+ const n=f('n');bMat.emissiveIntensity=f('em');if(typeof SM!=='undefined')SM.win.emissiveIntensity=f('em')*.7;SKYU.uN.value=f('n');if(typeof tMat!=='undefined')tMat.emissiveIntensity=f('em')*.8;if(typeof LMM!=='undefined'&&LMM.win){LMM.win.emissiveIntensity=f('em')*.75;if(LMM.alu)LMM.alu.emissiveIntensity=f('em')*.22;LMM.lamp.emissiveIntensity=f('em')*1.2}if(STEAM)STEAM.material.uniforms.uC.value=1-.62*n;U_NIGHT.value=n;U_AMB.value=1-.5*n;if(typeof wxLight==='function')wxLight()}
 function setMood(){const g=todTarget();todTgt.el=g.el;todTgt.az=g.az;if(!todCur.set){todCur.el=g.el;todCur.az=g.az;todCur.set=true;applyTod(g.el,g.az)}}
 let todT=performance.now();
 function stepTod(){const now=performance.now(),dt=Math.min(.5,(now-todT)/1e3);todT=now;const de=todTgt.el-todCur.el,da=((todTgt.az-todCur.az+540)%360)-180;if(Math.abs(de)<.02&&Math.abs(da)<.05)return;
@@ -2757,7 +2811,7 @@ function start(data){
   stepSteam(anim,time);
   syncLines();watchQuality();stepTod(dt);stepWeather();stepNight(time);
   if(selected&&selected.kv!==undefined){const L=selected;lineLbl.el.textContent=`${fmt(Math.abs(L.flow))} MW`;lineLbl.w=0;lineLbl.pos.set((L.a.x+L.b.x)/2,2,(L.a.z+L.b.z)/2)}
-  skyTick();if(CEL.on&&performance.now()-CEL.t>1e3){CEL.t=performance.now();celFlag()}
+  skyTick();zoomTick();if(CEL.on&&performance.now()-CEL.t>1e3){CEL.t=performance.now();celFlag()}
   if(CEL.on){celRender()}else if(state.tilt&&!Q.noTilt){renderer.setRenderTarget(rtA);renderer.render(scene,camera);tilt.uniforms.t.value=rtA.texture;tilt.uniforms.dir.value.set(1,0);tilt.uniforms.fin.value=0;renderer.setRenderTarget(rtB);renderer.render(postScene,postCam);
    tilt.uniforms.t.value=rtB.texture;tilt.uniforms.dir.value.set(0,1);tilt.uniforms.fin.value=1;renderer.setRenderTarget(null);renderer.render(postScene,postCam)}else{renderer.setRenderTarget(null);renderer.render(scene,camera)}
   updateLabels()});
