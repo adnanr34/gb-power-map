@@ -85,6 +85,27 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
 #stats b{display:block;font:600 19px var(--round);color:var(--ink)}
 #mix{flex:1 1 240px;display:flex;height:20px;border-radius:10px;overflow:hidden;background:#eee7d4}
 #mix span{display:flex;align-items:center;justify-content:center;font:600 12px var(--round);color:#1f2a2a;overflow:hidden;white-space:nowrap;transition:flex-basis .5s}
+#bar{flex-wrap:wrap}
+#mixTap{flex:1 1 420px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;cursor:pointer;border-radius:12px;margin:-4px;padding:4px;transition:background .15s}
+#mixTap:hover{background:rgba(120,100,40,.07)}#mixTap:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+#mixChev{flex:none;font-size:12px;color:var(--mute);transition:transform .2s;margin-left:-8px}
+#mixTap[aria-expanded=true] #mixChev{transform:rotate(180deg)}
+#bar.min #mixMore{display:none}
+#mixMore{flex:1 0 100%;max-height:min(62vh,520px);overflow:auto;padding:4px 2px 10px;border-bottom:1px solid #ece4cf;margin-bottom:2px}
+#mixMore h2{margin:0;font:600 17px var(--round);color:var(--ink)}
+#mixMore .sub{font-size:12.5px;color:var(--mute);margin:2px 0 10px}
+.mtiles{display:flex;gap:8px;margin:0 0 10px;flex-wrap:wrap}
+.mtiles div{flex:1 1 90px;background:#f6f0df;border-radius:10px;padding:6px 10px;font-size:12px;color:var(--mute);line-height:1.2}
+.mtiles b{display:block;font:600 18px var(--round);color:var(--ink)}
+.mrows{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:auto minmax(120px,200px) 1fr auto auto;gap:5px 10px;align-items:center}
+.mrows li{display:contents}
+.mrows .sw{width:12px;height:12px;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.mrows .nm{font-size:14px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrows .mt{height:8px;border-radius:4px;background:#eee7d4;overflow:hidden}.mrows .mt i{display:block;height:100%;border-radius:4px}
+.mrows .gw{font-size:13px;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.mrows .pc{font:600 14px var(--round);color:var(--ink);text-align:right;min-width:3.2em;font-variant-numeric:tabular-nums}
+.mrows li.zero .nm,.mrows li.zero .pc{color:var(--mute);font-weight:400}
+#mixMore .note{font-size:12px;color:var(--mute);margin:10px 0 0}#mixMore .note a{color:var(--mute)}
 #src{font-size:12px;color:var(--mute)}#src a{color:var(--mute)}
 #loading{position:fixed;inset:0;display:grid;place-items:center;font:600 24px var(--round);color:#24553f;background:#bfe6f2;z-index:9;transition:opacity .6s}
 .ic{width:18px;height:18px;flex:none;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
@@ -165,6 +186,7 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
  #skyBtn .st{display:none}#skyBtn{padding:5px 8px}
  .tabs button{font-size:12.5px;min-height:32px;padding:4px 6px}
  #barBody{gap:8px 12px}#stats{gap:12px}#stats b{font-size:16px}#src{display:none}
+ #mixTap{gap:8px 12px;flex-basis:100%}#mixMore{max-height:52vh}.mrows{grid-template-columns:auto 1fr 56px auto auto;gap:5px 8px}.mrows .nm{font-size:13.5px}
  #card{bottom:124px;left:12px;right:12px;width:auto}
  .drawer,#sky{left:0!important;right:0;top:auto!important;bottom:0;width:auto;max-height:78%;border-radius:20px 20px 0 0;padding-top:4px;transition:transform .22s ease;overflow:auto;z-index:4}
  .drawer.drag,#sky.drag{transition:none}
@@ -176,7 +198,7 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
  body.sheet #bar,body.sheet #card,body.sheet #hint{visibility:hidden}
 }
 @media(max-width:380px){#hud h1{font-size:17px;gap:5px}#skyBtn{padding:4px 6px;gap:2px}#skyBtn .si svg{width:18px;height:18px}#hud .icon,#hud .chev{min-width:33px;padding:6px 7px}}
-@media (prefers-reduced-motion:reduce){#mix span,summary::after,.switch,.switch::after,.drawer,#sky{transition:none!important}}
+@media (prefers-reduced-motion:reduce){#mix span,#mixChev,#mixTap,summary::after,.switch,.switch::after,.drawer,#sky{transition:none!important}}
 </style>
 </head>
 <body>
@@ -260,9 +282,13 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
 <div id="hint" class="panel" role="status" hidden><span id="hintTx"></span><button id="hintOk">Got it</button></div>
 
 <footer id="bar" class="panel">
+ <section id="mixMore" hidden aria-labelledby="mixH"></section>
  <div id="barBody">
-  <div id="stats"></div>
-  <div id="mix" aria-label="Generation mix"></div>
+  <div id="mixTap" role="button" tabindex="0" aria-expanded="false" aria-controls="mixMore" title="Show the full generation mix">
+   <div id="stats"></div>
+   <div id="mix" aria-label="Generation mix"></div>
+   <span id="mixChev" aria-hidden="true">▴</span>
+  </div>
   <div id="src">Data: <a href="https://bmrs.elexon.co.uk/">Elexon BMRS</a></div>
  </div>
  <button id="barMin" class="chev" aria-expanded="true" aria-controls="barBody" aria-label="Collapse stats">▾</button>
@@ -1261,7 +1287,21 @@ function toggle(id,open){const el=$(id),btn=$(id+'Btn'),o=open??el.hidden;
  syncSheet()}
 function syncSheet(){const any=PANELS.some(p=>!$(p).hidden);$('scrim').hidden=!(any&&mob());$('scrim').classList.toggle('clear',!$('layers').hidden);document.body.classList.toggle('sheet',any&&mob());PANELS.forEach(p=>$(p).classList.toggle('sheet',mob()))}
 function placeSky(){const p=$('sky');if(mob()){p.style.left=p.style.top='';return}const r=$('skyBtn').getBoundingClientRect();p.style.left=Math.max(12,Math.min(r.left-8,innerWidth-312))+'px';p.style.top=(r.bottom+10)+'px'}
-function escUI(){const open=PANELS.find(p=>!$(p).hidden);if(open){toggle(open,false);return}if(!$('results').hidden){closeResults();return}select(null)}
+function escUI(){const open=PANELS.find(p=>!$(p).hidden);if(open){toggle(open,false);return}if(!$('results').hidden){closeResults();return}if(!$('mixMore').hidden){mixOpen(false);$('mixTap').focus();return}select(null)}
+// full generation mix, opened from the stats bar
+function mixOpen(o){o=o??$('mixMore').hidden;$('mixMore').hidden=!o;$('mixTap').setAttribute('aria-expanded',o);$('mixTap').title=o?'Hide the full generation mix':'Show the full generation mix';if(o){if(!state.ui.bar){state.ui.bar=true;syncUI()}renderMix()}}
+function renderMix(){const el=$('mixMore');if(el.hidden||!R.byType)return;
+ const bt=R.byType,keys=[...order,...('coal' in META&&!order.includes('coal')?['coal']:[])],v=k=>Math.max(0,bt[k]||0);
+ const gen=keys.reduce((a,k)=>a+v(k),0)||1,pc=x=>x/gen*100,f1=x=>x<.05?'0':x<10?x.toFixed(1):x.toFixed(0);
+ const ren=['off','on','sol','hyd','bio'].reduce((a,k)=>a+v(k),0),low=ren+v('nuc'),rows=keys.slice().sort((a,b)=>v(b)-v(a));
+ const nm=k=>k==='ic'?'Imports':k==='coal'?'Coal':k==='hyd'?'Hydro':META[k].name;
+ const when=state.scen==='live'&&LIVE?`${liveSrc==='direct'?'Live':'Latest'} Elexon data for ${ukTime(LIVE.at,new Date(LIVE.at).toDateString()!==new Date().toDateString())} UK time`:`Scenario: ${esc(SCEN[state.scen].label)} (modelled)`;
+ const ic=R.ic||0;
+ el.innerHTML=`<h2 id="mixH">Generation mix</h2><p class="sub">${when}</p>
+ <div class="mtiles"><div><b>${f1(pc(low))}%</b>low-carbon</div><div><b>${f1(pc(ren))}%</b>renewable</div><div><b>${gw(gen)} GW</b>total supply</div></div>
+ <ul class="mrows">${rows.map(k=>{const p=pc(v(k));return`<li class="${v(k)>0?'':'zero'}"><span class="sw" style="background:${META[k].c}"></span><span class="nm">${nm(k)}</span><span class="mt"><i style="width:${Math.min(100,p)}%;background:${META[k].c}"></i></span><span class="gw">${gw(v(k))} GW</span><span class="pc">${f1(p)}%</span></li>`}).join('')}</ul>
+ <p class="note">Shares are of all power supplied${v('ic')>0?', imports via interconnectors included':''}. ${ic<0?`Britain is exporting ${gw(-ic)} GW, which isn't counted. `:''}Hydro includes pumped storage; low-carbon is renewables plus nuclear. Data: <a href="https://bmrs.elexon.co.uk/">Elexon BMRS</a>.</p>`}
+
 function sheetDrag(el){const h=el.querySelector('.grab');let y0=null,dy=0;
  h.addEventListener('pointerdown',e=>{if(!mob())return;y0=e.clientY;dy=0;h.setPointerCapture(e.pointerId);el.classList.add('drag')});
  h.addEventListener('pointermove',e=>{if(y0===null)return;dy=Math.max(0,e.clientY-y0);el.style.transform=`translateY(${dy}px)`});
@@ -1332,6 +1372,7 @@ function buildUI(){
  $('qMode').onchange=e=>{setQuality(e.target.value);snap()};
  radios($('todSeg'),TOD_OPTS,state.tod,setTod);radios($('wxGrid'),WX_OPTS,state.wx,setWx,true);
  $('hudMin').onclick=()=>{state.ui.hud=!state.ui.hud;syncUI();snap()};$('barMin').onclick=()=>{state.ui.bar=!state.ui.bar;syncUI();snap()};
+ $('mixTap').onclick=()=>mixOpen();$('mixTap').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();mixOpen()}};
  $('cardMin').onclick=()=>{const m=$('card').classList.toggle('min');$('cardMin').textContent=m?'▾':'▴';$('cardMin').setAttribute('aria-expanded',!m)};
  $('cardFly').onclick=cardFly;
  $('layersBtn').onclick=()=>toggle('layers');$('helpBtn').onclick=()=>toggle('help');$('skyBtn').onclick=()=>toggle('sky');
@@ -1370,7 +1411,7 @@ function paintLines(){for(const l of lines){if(l.planned)continue;for(const p of
 function update(){dispatch();paintLines();
  const bt=R.byType,gen=order.reduce((a,k)=>a+Math.max(0,bt[k]||0),0);
  const mxw=$('mix').clientWidth||600;$('mix').innerHTML=order.filter(k=>bt[k]>0).map(k=>{const p=bt[k]/gen*100,lbl=META[k].name.replace(' & pumped storage','').replace(' wind','')+' '+p.toFixed(0)+'%';return`<span style="flex-basis:${p}%;background:${META[k].c}" title="${META[k].name}: ${gw(bt[k])} GW">${p*mxw/100>lbl.length*7+8?lbl:''}</span>`}).join('');
- const windP=(bt.off+bt.on)/gen*100,ic=R.ic;
+ renderMix();const windP=(bt.off+bt.on)/gen*100,ic=R.ic;
  $('stats').innerHTML=`<div><b>${gw(R.demand)} GW</b>demand</div><div><b>${windP.toFixed(0)}%</b>wind</div><div><b>${gw(Math.abs(ic))} GW</b>${ic>=0?'imported':'exported'}</div><div><b>${gw(Math.abs(R.b6))} GW</b>${R.b6>=0?'Scotland → England':'England → Scotland'}</div>`;
  const cand={...bt,wind:bt.off+bt.on};delete cand.off;delete cand.on;delete cand.ic;const top=Object.keys(cand).sort((a,b)=>cand[b]-cand[a])[0],topName=top==='wind'?'wind':META[top].name.replace(' & pumped storage','').toLowerCase();
  $('headline').innerHTML=`${state.scen==='live'?'Right now':esc(SCEN[state.scen].label)}: <b>${topName}</b> supplies ${(cand[top]/gen*100).toFixed(0)}% of power, and ${R.b6>=0?'Scotland sends':'England sends'} <b>${gw(Math.abs(R.b6))} GW</b> ${R.b6>=0?'south':'north'}${state.scen==='live'?' (modelled)':''}.`;
