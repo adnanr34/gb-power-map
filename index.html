@@ -513,10 +513,17 @@ function nearestTile(x,z,land){const ci=Math.round((x-HM.x0)/HST),cj=Math.round(
  for(let r=0;r<40;r++)for(let dj=-r;dj<=r;dj++)for(let di=-r;di<=r;di++){if(Math.max(Math.abs(di),Math.abs(dj))!==r)continue;
   const px=HM.x0+(ci+di)*HST,pz=HM.z0+(cj+dj)*HST,y=groundY(px,pz);if(land?y>.15:y<-.15)return{x:px,z:pz,top:y}}
  return null}
+// hydro sites sit in steep hills: level the ground under each one (blending out into the slopes) so no peak pokes through its reservoir
+function flattenHydro(){for(const[t,,lon,lat,mw]of RAW){if(t!=='hyd')continue;const[x,z]=P(lon,lat),r=(.4+Math.sqrt(mw)/34)*.9;
+ let s=groundY(x,z),n=1;for(let a=0;a<12;a++){s+=groundY(x+Math.cos(a*.5236)*r*.85,z+Math.sin(a*.5236)*r*.85);n++}
+ const y=Math.max(s/n,.12),R0=r*1.08,R1=r*1.9,ci=(x-HM.x0)/HST,cj=(z-HM.z0)/HST,m=Math.ceil(R1/HST)+1;
+ for(let j=Math.floor(cj-m);j<=cj+m;j++)for(let i=Math.floor(ci-m);i<=ci+m;i++){if(i<0||j<0||i>=HW||j>=HH)continue;const k=j*HW+i;if(HB[k]<96)continue;
+  const d=Math.hypot(HM.x0+i*HST-x,HM.z0+j*HST-z);if(d>=R1)continue;const f=d<=R0?1:(e=>1-e*e*(3-2*e))((d-R0)/(R1-R0));HY[k]+=(y-HY[k])*f}}}
 function buildTerrain(){
  for(let k=0;k<HW*HH;k++)HY[k]=rawY(HB[k]);
  // sea floor falls away to deep water at the grid edges
  const EDGE=90;for(let j=0;j<HH;j++)for(let i=0;i<HW;i++){const k=j*HW+i;if(HB[k]>=64)continue;const t=Math.min(i,j,HW-1-i,HH-1-j)/EDGE;if(t<1){const f=t*t*(3-2*t);HY[k]=HY[k]*f-1.1*(1-f)}}
+ flattenHydro();
  const EX=(HW-1)*HST,EZ=(HH-1)*HST;
  // perimeter, walked clockwise, for a skirt that carries the sea floor out to the horizon
  const per=[];for(let i=0;i<HW;i++)per.push(i);for(let j=1;j<HH;j++)per.push(j*HW+HW-1);for(let i=HW-2;i>=0;i--)per.push((HH-1)*HW+i);for(let j=HH-2;j>0;j--)per.push(j*HW);
@@ -580,7 +587,7 @@ const SM={
  water:toy(0x23546e,{roughness:.3,envMapIntensity:.25}),panel:toy(0x1b2840,{roughness:.22,metalness:.45,envMapIntensity:.9}),
  steel:toy(0x8d959b,{roughness:.45,metalness:.35,envMapIntensity:.3}),yellow:toy(0xd9a92a,{roughness:.6,envMapIntensity:.15}),
  ghost:toy(0xd8d4cc,{transparent:true,opacity:.5,roughness:.9}),rubble:toy(0x948b7e,{roughness:1,envMapIntensity:.03}),
- glass:toy(0x34434e,{roughness:.25,metalness:.3,envMapIntensity:.6}),bank:toy(0x7f8a5c,{roughness:1,envMapIntensity:.04})};
+ rust:toy(0x7a5038,{roughness:.8,metalness:.2,envMapIntensity:.1}),glass:toy(0x34434e,{roughness:.25,metalness:.3,envMapIntensity:.6}),bank:toy(0x7f8a5c,{roughness:1,envMapIntensity:.04})};
 const SRING={};for(const k in TYPES){const c=new THREE.Color(TYPES[k].c).lerp(new THREE.Color(0x8c8c88),.3);SRING[k]=new THREE.MeshStandardMaterial({color:c,roughness:.8,envMapIntensity:.1})}
 // tower: a true hyperboloid shell (throat high up, slight flare at the lip) on a dark colonnade band
 const towerGeo=(()=>{const P=[];for(let i=0;i<=18;i++){const y=.045+i/18*.955;P.push(new THREE.Vector2(.27*Math.sqrt(1+((y-.78)/.655)**2),y))}
@@ -752,9 +759,23 @@ function buildSite(s){
   for(let i=0;i<n;i++){const px=-w/2+dx/2+i*dx,hh=coal&&i%2?.4:1,S=[sc*.62,sc*1.15*hh,sc*.62];
    for(const[geo,mt]of[[towerGeo,tm],[towerBase,SM.dark]]){const tw=mesh(geo,mt,px,.03,-.35*sc);tw.scale.set(...S);g.add(tw)}
    if(!coal)em(px,sc*1.15+.03,-.35*sc,1)}
-  if(coal){g.add(mesh(rbox(w*.55,.55*sc,.3*sc,.02*sc),SM.ruin,-w*.12,.03,.42*sc),mesh(rbox(w*.35,.3*sc,.3*sc,.02*sc),SM.rubble,w*.3,.03,.42*sc));
+  if(coal){// half-demolished: broken boiler house with its steel frame exposed, a part-stripped turbine hall, rubble heaps, demolition machines
+   const bw=w*.55,bx=-w*.12,bz=.42*sc,seg=5,sw=bw/seg*.6;
+   for(let i=0;i<seg;i++){const hh=(.2+.35*Math.abs(Math.sin(i*1.9+n)))*sc*(i<3?1:.7);g.add(mesh(rbox(sw*1.02,hh,.3*sc,.012*sc),SM.ruin,bx-bw/2+sw*(i+.5),.03,bz))}
+   const fx0=bx-bw/2+sw*seg,fx1=bx+bw/2,fh=.5*sc;
+   for(let i=0;i<4;i++){const fx=fx0+(fx1-fx0)*i/3;for(const dz of[-.14,.14]){const ch=fh*(1-.2*(i%2));g.add(mesh(box(.016*sc,ch,.016*sc),SM.rust,fx,.03,bz+dz*sc))}}
+   for(const lv of[.18,.34,.5])strut(g,SM.rust,[fx0,.03+lv*sc,bz-.14*sc],[fx1-(lv>.4?(fx1-fx0)*.35:0),.03+lv*sc,bz-.14*sc],.014*sc),strut(g,SM.rust,[fx0,.03+lv*sc,bz+.14*sc],[fx1,.03+lv*sc,bz+.14*sc],.014*sc);
+   for(let i=0;i<3;i++)strut(g,SM.rust,[fx0+(fx1-fx0)*i/3,.03+.04*sc,bz+.14*sc],[fx0+(fx1-fx0)*(i+1)/3,.03+.32*sc,bz+.14*sc],.01*sc);
+   // turbine hall: walls standing, roof only half on, bare roof trusses over the rest
+   const hw=w*.35,hx=w*.3;g.add(mesh(rbox(hw,.24*sc,.3*sc,.015*sc),SM.ruin,hx,.03,bz),mesh(vault(hw*.5,.06*sc,.3*sc),SM.roof,hx-hw*.25,.03+.24*sc,bz));
+   for(let i=0;i<4;i++)g.add(mesh(box(.012*sc,.012*sc,.31*sc),SM.rust,hx+hw*(.05+i*.12),.03+.25*sc,bz));
    stack(g,SM.ruin,w*.38,.03,.05*sc,.05*sc,.9*sc,1);
-   for(let i=0;i<6;i++)g.add(mesh(new THREE.DodecahedronGeometry(.07*sc*(.6+rnd()*.8)),SM.rubble,(rnd()-.5)*w*.8,.05,.75*sc+(rnd()-.5)*.25*sc))}
+   for(let i=0;i<4;i++){const rr=(.07+rnd()*.07)*sc,px=(rnd()-.5)*w*.75,pz=.74*sc+(rnd()-.5)*.2*sc;g.add(mesh(cyl(rr*.25,rr,rr*.6,7),SM.rubble,px,.03,pz))}
+   for(let i=0;i<7;i++)g.add(mesh(new THREE.DodecahedronGeometry(.035*sc*(.6+rnd()*.8)),SM.rubble,(rnd()-.5)*w*.8,.05,.66*sc+(rnd()-.5)*.35*sc));
+   // excavators: tracks, cab, boom and arm reaching for the rubble or the frame
+   for(const[ex,ez,yaw,reach]of[[w*.05,.72*sc,.6,.2],[fx1+.1*sc,bz+.05*sc,Math.PI*.9,.45]]){const eg=new THREE.Group();eg.position.set(ex,.03,ez);eg.rotation.y=yaw;g.add(eg);
+    eg.add(mesh(rbox(.1*sc,.03*sc,.08*sc,.01*sc),SM.dark,0,0,0),mesh(rbox(.08*sc,.04*sc,.07*sc,.008*sc),SM.yellow,-.005*sc,.03*sc,0),mesh(rbox(.03*sc,.035*sc,.03*sc,.006*sc),SM.yellow,.02*sc,.07*sc,.018*sc));
+    strut(eg,SM.yellow,[.02*sc,.06*sc,-.01*sc],[.12*sc,(.1+reach*.5)*sc,-.01*sc],.016*sc);strut(eg,SM.yellow,[.12*sc,(.1+reach*.5)*sc,-.01*sc],[.17*sc,(.02+reach*.25)*sc,-.01*sc],.012*sc)}}
   else{// boiler house (tall, glazed bands), turbine hall with a barrel roof, banded chimney, storage domes fed by a conveyor
    hall(g,w*.55,.55*sc,.3*sc,SM.dark,-w*.12,.42*sc,SM.roof,'flat');g.add(mesh(box(w*.556,.035*sc,.306*sc),SM.glass,-w*.12,.03+.3*sc,.42*sc));
    hall(g,w*.35,.3*sc,.3*sc,SM.clad,w*.3,.42*sc,SM.roof,'vault');
