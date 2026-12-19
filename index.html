@@ -327,7 +327,7 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
   <div id="heatKey" hidden><div class="key"><span class="grad" id="heatGrad"></span></div><div class="key ends"><span>Light load</span><span>Near limit</span></div></div></div>
  <div class="pane" id="pane-disp" role="tabpanel" aria-labelledby="tab-disp" hidden>
   <label class="tg"><span class="nm">Carbon intensity by region</span><input type="checkbox" class="switch" id="ciT"></label>
-  <div id="ciKey" hidden><div class="key"><span class="grad" id="ciGrad"></span></div><div class="key ends"><span>Clean (0 g)</span><span>340+ g CO₂/kWh</span></div><p class="note" style="margin:2px 0 8px">Tap a region for its mix. Live from the <a href="https://carbonintensity.org.uk/" target="_blank" rel="noopener">Carbon Intensity API</a>; Northern Ireland isn't covered.</p></div>
+  <div id="ciKey" hidden><div class="key"><span class="grad" id="ciGrad"></span></div><div class="key ends"><span>Clean (0 g)</span><span>340+ g CO₂/kWh</span></div><p class="note" style="margin:2px 0 8px">Tap a region for its mix. Live from the <a href="https://carbonintensity.org.uk/" target="_blank" rel="noopener">Carbon Intensity API</a>; Northern Ireland isn't covered.</p><p class="note" id="ciAge" role="status" hidden style="margin:0 0 8px"></p></div>
   <label class="tg"><span class="nm">2D map (lite)<small style="display:block">Flat and much lighter, for slower devices</small></span><input type="checkbox" class="switch" id="liteT"></label>
   <p class="note" id="liteWhy" hidden>This browser can’t show the 3D map (WebGL is unavailable or turned off), so the 2D map is always on.</p>
   <button id="tvBtn" class="tvopen">Show the figures as tables</button>
@@ -1249,7 +1249,14 @@ async function ciFetch(){const j=r=>{if(!r.ok)throw new Error('HTTP '+r.status);
  CI=ciBuild(n.data||[],r.data||[]);ciSrc='direct';ciRefresh()}
 // the half-hour slot for the time on screen (now, or the replayed moment)
 function ciSlot(){if(!CI||!CI.t.length)return-1;// a saved snapshot (no live fetch) shows carbon at the same time as its electricity figures
- const T=VIEW?Date.parse(VIEW.at):ciSrc==='embedded'&&typeof liveSrc!=='undefined'&&liveSrc!=='direct'&&LIVE&&LIVE.at?Date.parse(LIVE.at):Date.now();let k=CI.t.length-1;while(k>0&&CI.t[k]>T)k--;return CI.t[k]>T+18e5||T-CI.t[k]>36e5?-1:k}
+ const T=VIEW?Date.parse(VIEW.at):ciSrc==='embedded'&&typeof liveSrc!=='undefined'&&liveSrc!=='direct'&&LIVE&&LIVE.at?Date.parse(LIVE.at):Date.now();let k=CI.t.length-1;while(k>0&&CI.t[k]>T)k--;
+ // the API sometimes runs an hour or two behind: for now, show its latest half-hour (up to 6 hours old, labelled with its time); a replayed moment must match within the hour
+ const age=T-CI.t[k];ciSlot.age=age;return CI.t[k]>T+18e5||age>(VIEW?36e5:216e5)?-1:k}
+const ciAgo=ms=>{const m=Math.round(ms/6e4/5)*5;return m<60?m+' min':Math.floor(m/60)+' h'+(m%60?' '+m%60+' min':'')};
+// '' when current, else the time of the half-hour shown
+function ciAsOf(){const k=ciSlot();return k>=0&&!VIEW&&ciSlot.age>27e5?ukTime(new Date(CI.t[k]).toISOString()):''}
+function ciNote(){const el=$('ciAge');if(!el)return;const k=ciSlot(),a=ciAsOf();
+ el.textContent=state.scen!=='live'?'Carbon intensity is shown in Live now only.':k<0?(CI?'No carbon data for this time. ':'Carbon data isn’t available right now. ')+'It will appear when the Carbon Intensity API responds.':a?`Latest available: ${a} UK time (${ciAgo(ciSlot.age)} ago). The Carbon Intensity API is running behind.`:'';el.hidden=!el.textContent}
 const ciNat=()=>{const k=ciSlot();if(k<0)return null;let v=CI.nat[k],i=k;while(v==null&&i>0)v=CI.nat[--i];return v==null?null:{v,idx:CI.ni[i]}};
 const CI_STOPS=[[0,0x1f9e8f],[90,0x7fc35a],[170,0xf2c14e],[250,0xee7b3a],[340,0xc8423a]];
 // colour-blind-friendly option: blue to brown with steady steps in lightness, so neighbouring levels stay distinct with red-, green- or blue-weak sight
@@ -1276,22 +1283,22 @@ function ciPatch(m){if(!m||m.userData.ci)return;m.userData.ci=1;const prev=m.onB
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D ciMap;uniform float uCI,uCIn;')
    .replace('#include <map_fragment>','#include <map_fragment>\n vec4 ciT=texture2D(ciMap,vUv);float ciA=ciT.a*uCI;float ciL=dot(diffuseColor.rgb,vec3(.3,.55,.15));diffuseColor.rgb=mix(diffuseColor.rgb,ciT.rgb*(.62+.75*ciL),ciA*.92);')
    .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n totalEmissiveRadiance+=ciT.rgb*ciA*.42*uCIn;')};m.needsUpdate=true}
-function ciRefresh(){ciPaint();if(typeof renderCard==='function'&&selected&&selected.ci)renderCard();if(R.byType)update()}
-function setCI(on){state.ci=!!on;ciU.a.value=state.ci?1:0;syncCI();if(!state.ci&&selected&&selected.ci)select(null);snap()}
-function syncCI(){ciU.a.value=state.ci?1:0;$('ciT').checked=!!state.ci;$('ciKey').hidden=!state.ci}
+function ciRefresh(){ciPaint();ciNote();if(typeof renderCard==='function'&&selected&&selected.ci)renderCard();if(R.byType)update()}
+function setCI(on){state.ci=!!on;ciU.a.value=state.ci?1:0;syncCI();if(state.ci&&(state.scen!=='live'||ciSlot()<0)&&typeof toast==='function')toast(state.scen!=='live'?'Carbon intensity shows in Live now only.':'No carbon data available right now. It will appear when the feed responds.');if(!state.ci&&selected&&selected.ci)select(null);snap()}
+function syncCI(){ciU.a.value=state.ci?1:0;$('ciT').checked=!!state.ci;$('ciKey').hidden=!state.ci;ciNote()}
 // region under a screen ray: march to the ground
 function ciPick(){if(!state.ci||!CI)return null;const o=ray.ray.origin,d=ray.ray.direction,{g,cen}=ciGrid();let t=0;
  for(let n=0;n<600;n++){const x=o.x+d.x*t,y=o.y+d.y*t,z=o.z+d.z*t;if(y<=groundY(x,z)){const i=Math.round((x-HM.x0)/HST),j=Math.round((z-HM.z0)/HST);if(i<0||j<0||i>=HW||j>=HH)return null;
    const id=g[j*HW+i];return id?{region:{ci:true,id,name:CI_REG[id],x:cen[id][0],z:cen[id][1],foot:1.6}}:null}t+=Math.max(.15,(y-Math.max(groundY(x,z),0))*.5)}return null}
 const ciSwatch=v=>'#'+ciColor(v).getHexString();
-function ciStat(){ciPaint();ciU.a.value=state.ci&&state.scen==='live'?1:0;if(state.scen!=='live')return'';const n=ciNat();if(!n)return'';return`<div class="cis"><b><i style="background:${ciSwatch(n.v)}"></i>${n.v} g</b>CO₂ per kWh</div>`}
+function ciStat(){ciPaint();ciU.a.value=state.ci&&state.scen==='live'?1:0;if(state.scen!=='live')return'';const n=ciNat();if(!n)return'';const a=ciAsOf();return`<div class="cis"${a?` title="Latest available carbon data: ${a}"`:''}><b><i style="background:${ciSwatch(n.v)}"></i>${n.v} g</b>CO₂ per kWh${a?' · '+a:''}</div>`}
 function ciTile(){const n=state.scen==='live'&&ciNat();if(!n)return'';return`<div class="citile"><b><i style="background:${ciSwatch(n.v)}"></i>${n.v} g</b>CO₂/kWh, ${CI_IDX[n.idx]||'national'} <button type="button" class="ciShow" aria-pressed="${!!state.ci}">${state.ci?'Hide map':'Show on map'}</button></div>`}
 const CI_FN={biomass:'Biomass',coal:'Coal',imports:'Imports',gas:'Gas',nuclear:'Nuclear',other:'Other',hydro:'Hydro',solar:'Solar',wind:'Wind'},
  CI_FC={biomass:TYPES.bio.c,coal:TYPES.coal.c,imports:TYPES.ic.c,gas:TYPES.gas.c,nuclear:TYPES.nuc.c,other:'#b7b0a0',hydro:TYPES.hyd.c,solar:TYPES.sol.c,wind:TYPES.off.c};
 function ciCard(S_){const k=ciSlot(),id=S_.id;if(k<0)return`<div class="ct"><i></i>Carbon intensity</div><h2>${esc(S_.name)}</h2><p class="mute">No carbon data for this time.</p>`;
  const v=CI.r[k][id-1],ix=CI.ri[k][id-1],mix=CI.m[k][id-1].map((p,i)=>[CI.fuels[i],p]).filter(a=>a[1]>=.5).sort((a,b)=>b[1]-a[1]),n=ciNat();
  return`<div class="ct" style="--c:${ciSwatch(v)}"><i></i>Carbon intensity</div><h2>${esc(S_.name)}</h2>
-  <div class="kv"><span>${VIEW?'At '+ukTime(VIEW.at):'Now'}</span><b>${v} g CO₂/kWh</b></div><div class="kv"><span>Rating</span><b>${esc(CI_IDX[ix]||'–')}</b></div>
+  <div class="kv"><span>${VIEW?'At '+ukTime(VIEW.at):ciAsOf()?'At '+ciAsOf()+' (latest)':'Now'}</span><b>${v} g CO₂/kWh</b></div><div class="kv"><span>Rating</span><b>${esc(CI_IDX[ix]||'–')}</b></div>
   ${n?`<div class="kv"><span>GB average</span><b>${n.v} g CO₂/kWh</b></div>`:''}
   <div class="cimix" aria-label="Generation mix in this region">${mix.map(([f,p])=>`<span style="flex-basis:${p}%;background:${CI_FC[f]||'#ccc'}" title="${CI_FN[f]||f} ${p}%"></span>`).join('')}</div>
   <p class="mute">${mix.slice(0,4).map(([f,p])=>`${CI_FN[f]||f} ${Math.round(p)}%`).join(' · ')}</p>
@@ -1299,7 +1306,7 @@ function ciCard(S_){const k=ciSlot(),id=S_.id;if(k<0)return`<div class="ct"><i><
 function buildCI(){$('ciT').onchange=e=>setCI(e.target.checked);
  $('cbT').onchange=e=>setCB(e.target.checked,true);setCB(CB);
  document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.ciShow');if(b){e.stopPropagation();setCI(!state.ci);renderMix()}},true);
- syncCI();ciFetch().catch(()=>{});setInterval(()=>ciFetch().catch(()=>{}),15*60e3)}
+ syncCI();const loop=()=>ciFetch().catch(()=>{}).finally(()=>{const behind=ciSrc!=='direct'||ciSlot()<0||!!ciAsOf();setTimeout(loop,(behind?5:15)*60e3)});loop()}
 /* ---------- shareable links: the view lives in the URL fragment (#...), so nothing goes to a server ---------- */
 const SHARE_BASE='https://adnanr34.github.io/gb-power-map/';
 const shareBase=()=>/^https?:$/.test(location.protocol)&&!/(^|\.)claude\.(ai|site)$|claudeusercontent/.test(location.hostname)?location.origin+location.pathname:SHARE_BASE;
@@ -1386,7 +1393,7 @@ function tvRender(full){if(!TV.open||!R.byType)return;
   <div class="tvwrap" id="tvCiW" role="region" aria-labelledby="tvCiH" tabindex="0"><table>
    <thead><tr><th scope="col">Region</th><th scope="col" class="n">g CO₂ per kWh</th><th scope="col">Level</th></tr></thead>
    <tbody>${reg.map(([nm,g,lv])=>`<tr><th scope="row"><i class="sw" style="background:${ciSwatch(g)}" aria-hidden="true"></i>${esc(nm)}</th><td class="n">${g}</td><td>${esc(lv)}</td></tr>`).join('')}</tbody></table></div>
-  <p class="mute">Half-hourly regional estimates from the NESO Carbon Intensity API. Northern Ireland isn’t covered.</p>`:'<p class="mute">No regional carbon data for this time.</p>'}`:''}
+  <p class="mute">${ciAsOf()?`Latest available half-hour: ${ciAsOf()} UK time (the Carbon Intensity API is running behind). `:''}Half-hourly regional estimates from the NESO Carbon Intensity API. Northern Ireland isn’t covered.</p>`:'<p class="mute">No regional carbon data for this time.</p>'}`:''}
   <h3 id="tvStH">Power stations and wind farms</h3>
   <div class="tvctl" role="group" aria-label="Filter stations">
    <label>Type <select id="tvType"><option value="all">All types</option>${Object.keys(TYPES).filter(t=>t!=='ic'&&SITES.some(s=>s.t===t)).map(t=>`<option value="${t}"${TV.type===t?' selected':''}>${esc(TYPES[t].name)}</option>`).join('')}</select></label>
