@@ -114,7 +114,7 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
 #rpTime{font:600 14px var(--round);color:var(--ink);min-width:104px;text-align:right;font-variant-numeric:tabular-nums}
 #rp.past #rpTime{color:#a2581c}
 .rpl{border-radius:999px;padding:4px 12px;min-height:30px;font:600 13px var(--round)}
-.rpl:not(:disabled){background:#2f9e74;color:#fff;border-color:transparent}
+.rpl:not(:disabled){background:var(--acc);color:#fff;border-color:transparent}
 #rpNote{grid-column:1/-1;margin:0;font-size:12px;color:var(--mute)}
 .rpb{display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;font:600 13px var(--round);flex:none}
 .rpb.on{background:var(--ink);color:#fffaf0;border-color:transparent}
@@ -234,7 +234,7 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
 
 /* 2D lite map */
 #lite{position:fixed;inset:0;width:100%;height:100%;touch-action:none;outline:none;cursor:grab}#lite:active{cursor:grabbing}#lite:focus-visible{outline:3px solid #f2b33d;outline-offset:-4px}
-#liteAsk{left:50%;transform:translateX(-50%);bottom:calc(var(--barH,70px) + 22px);width:min(420px,calc(100% - 24px));padding:12px 14px;z-index:30;font-size:14px}#liteAsk p{margin:0 0 8px}#liteAsk .row{display:flex;gap:8px;flex-wrap:wrap}#liteAsk .row button{min-height:38px}#liteAsk .note{margin:8px 0 0}
+#liteAsk,#noGL{left:50%;transform:translateX(-50%);bottom:calc(var(--barH,70px) + 22px);width:min(420px,calc(100% - 24px));padding:12px 14px;z-index:30;font-size:14px}#liteAsk p,#noGL p{margin:0 0 8px}#liteAsk .row,#noGL .row{display:flex;gap:8px;flex-wrap:wrap}#liteAsk .row button,#noGL .row button{min-height:38px}#noGL{position:fixed;bottom:calc(var(--barH,70px) + 22px);width:min(440px,calc(100% - 24px));padding:12px 14px;z-index:30;font-size:14px}#liteAsk .note{margin:8px 0 0}
 /* text view */
 .skip{position:fixed;left:12px;top:-60px;z-index:60;background:var(--ink);color:#fffaf0;font:600 14px var(--round);padding:10px 14px;border-radius:10px;text-decoration:none}.skip:focus{top:12px;outline:3px solid #f2b33d;outline-offset:2px}
 #tv{position:fixed;inset:0;z-index:50;background:#fbf8ef;overflow:auto;color:var(--ink)}
@@ -269,6 +269,7 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
 <main id="map" aria-label="Map"><canvas id="c" tabindex="0" role="img" aria-label="3D map of the GB electricity system. Use the arrow keys to pan, plus and minus to zoom, or search for a station."></canvas>
 <canvas id="lite" tabindex="0" role="img" aria-label="2D map of the GB electricity system. Drag or use the arrow keys to pan, scroll or plus and minus to zoom, or search for a station." style="display:none"></canvas>
 <div id="labels" aria-hidden="true" tabindex="-1"></div></main>
+<div id="noGL" class="panel" role="region" aria-label="About this map" hidden><p><b>Showing the 2D map.</b> This browser can’t draw the 3D map, because WebGL is unavailable or turned off. Everything else works: the live figures, cards, replay and carbon layer.</p><div class="row"><button id="noGLok" class="tvx">OK</button><button id="noGLtv">Open the text view</button></div></div>
 <div id="liteAsk" class="panel" role="region" aria-label="Lighter map suggestion" hidden><p>The 3D map is running slowly on this device. A flat 2D map shows the same live data and is much lighter.</p><div class="row"><button id="liteYes" class="tvx">Switch to 2D map</button><button id="liteNo">Keep 3D</button></div><p class="note">You can switch any time in Layers → Display.</p></div>
 <div id="loading">Building the island…</div>
 
@@ -328,6 +329,7 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
   <label class="tg"><span class="nm">Carbon intensity by region</span><input type="checkbox" class="switch" id="ciT"></label>
   <div id="ciKey" hidden><div class="key"><span class="grad" id="ciGrad"></span></div><div class="key ends"><span>Clean (0 g)</span><span>340+ g CO₂/kWh</span></div><p class="note" style="margin:2px 0 8px">Tap a region for its mix. Live from the <a href="https://carbonintensity.org.uk/" target="_blank" rel="noopener">Carbon Intensity API</a>; Northern Ireland isn't covered.</p></div>
   <label class="tg"><span class="nm">2D map (lite)<small style="display:block">Flat and much lighter, for slower devices</small></span><input type="checkbox" class="switch" id="liteT"></label>
+  <p class="note" id="liteWhy" hidden>This browser can’t show the 3D map (WebGL is unavailable or turned off), so the 2D map is always on.</p>
   <button id="tvBtn" class="tvopen">Show the figures as tables</button>
   <label class="tg"><span class="nm">Colour-blind-friendly colours<small style="display:block">Carbon map and line loads</small></span><input type="checkbox" class="switch" id="cbT"></label>
   <label class="tg">Labels <select id="lblMode" aria-label="Labels" style="margin-left:auto"><option value="key">Key places</option><option value="all">More places</option><option value="off">None</option></select></label>
@@ -538,7 +540,12 @@ Object.keys(TYPES).forEach(k=>state.f[k]=1);
 
 /* ---------- renderer: full resolution, soft shadows, glossy toy materials, tilt-shift pass ---------- */
 const canvas=$('c');
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+// no WebGL (old device, or turned off): a stand-in renderer that draws nothing, so the data model still builds and the 2D map takes over
+let NOGL=(()=>{try{const c=document.createElement('canvas');return!(c.getContext('webgl2')||c.getContext('webgl')||c.getContext('experimental-webgl'))}catch(e){return true}})();
+const glStub=()=>({domElement:canvas,isStub:true,setPixelRatio(){},getPixelRatio:()=>1,setSize(){},render(){},setRenderTarget(){},setAnimationLoop(){},compile(){},dispose(){},
+ shadowMap:{enabled:false,autoUpdate:false,needsUpdate:false,type:0},capabilities:{isWebGL2:false,getMaxAnisotropy:()=>1},extensions:{get:()=>null},getDrawingBufferSize:v=>v.set(innerWidth,innerHeight),
+ info:{autoReset:true,reset(){},render:{calls:0,triangles:0,frame:0},memory:{geometries:0,textures:0},programs:[]}});
+let renderer;if(NOGL)renderer=glStub();else try{renderer=new THREE.WebGLRenderer({canvas,antialias:true})}catch(e){NOGL=true;renderer=glStub()}
 let DPR=Math.min(devicePixelRatio,2);renderer.setPixelRatio(DPR);
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();
@@ -550,7 +557,7 @@ const sun=new THREE.DirectionalLight(0xfff1d6,.95);sun.position.set(-45,85,50);s
 Object.assign(sun.shadow.camera,{left:-95,right:95,top:95,bottom:-95,near:10,far:330});sun.shadow.bias=-.0005;sun.shadow.normalBias=.02;scene.add(sun,sun.target);
 scene.fog=new THREE.Fog(0xcfe3ea,120,400);
 // soft studio environment so plastic surfaces pick up gentle highlights
-{const pm=new THREE.PMREMGenerator(renderer),es=new THREE.Scene(),g=new THREE.SphereGeometry(10,24,12),c=[],col=new THREE.Color();
+if(!NOGL){const pm=new THREE.PMREMGenerator(renderer),es=new THREE.Scene(),g=new THREE.SphereGeometry(10,24,12),c=[],col=new THREE.Color();
  for(let i=0;i<g.attributes.position.count;i++){const y=g.attributes.position.getY(i)/10;col.setHex(y>.2?0xdff3ff:y>-.1?0xfff4dc:0x9fb37a).multiplyScalar(y>.6?1.25:1);c.push(col.r,col.g,col.b)}
  g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));es.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({side:THREE.BackSide,vertexColors:true})));
  scene.environment=pm.fromScene(es,.02).texture;pm.dispose()}
@@ -580,7 +587,7 @@ function hexCap(r,h,bev=.07,n=6){const s=new THREE.Shape();for(let k=0;k<n;k++){
 function rbox(w,h,d,r=.06){const s=new THREE.Shape(),x=-w/2+r,y=-d/2+r,W=w-2*r,D=d-2*r;s.moveTo(x,y);s.lineTo(x+W,y);s.lineTo(x+W,y+D);s.lineTo(x,y+D);s.lineTo(x,y);
  const g=new THREE.ExtrudeGeometry(s,{depth:Math.max(.001,h-2*r),bevelEnabled:true,bevelThickness:r,bevelSize:r,bevelSegments:3,curveSegments:2});g.rotateX(-Math.PI/2);g.translate(0,r,0);g.computeVertexNormals();return g}
 /* ---------- relief terrain: a smooth, exaggerated miniature relief model from real elevation ---------- */
-// geometry from the HM grid; fine detail from baked textures (terrain_c.jpg colour, terrain_n.jpg normals; see tools/relief.py)
+// geometry from the HM grid; fine detail from baked textures (terrain_c.webp colour with a JPEG fallback, terrain_n.jpg normals; see tools/relief.py)
 const HB=Uint8Array.from(atob(HM.d),c=>c.charCodeAt(0)),HW=HM.w,HH=HM.h,HST=HM.st;
 const HY=new Float32Array(HW*HH);
 const yLand=e=>.3+1.75*Math.pow(Math.min(Math.max(e,0),1400)/1000,.85);
@@ -629,8 +636,10 @@ function buildTerrain(){
  // shown until the relief textures arrive
  const ter=new THREE.Mesh(g,toy(0xffffff,{vertexColors:true,roughness:.9,envMapIntensity:.1}));ter.receiveShadow=ter.castShadow=true;scene.add(ter);
  const ld=new THREE.TextureLoader(),aniso=renderer.capabilities.getMaxAnisotropy();let got=0;
- const tex=f=>ld.load(f,t=>{t.anisotropy=Math.min(8,aniso);t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;if(++got===2)ready()});
- const cT=tex('terrain_c.jpg'),nT=tex('terrain_n.jpg');
+ // colour as WebP (smaller, same look) with the JPEG as fallback; the normal map stays JPEG, since lossy WebP softens its fine relief
+ const done=t=>{t.anisotropy=Math.min(8,aniso);t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;if(++got===2)ready()};
+ const tex=(f,alt)=>{const t=ld.load(f,done,undefined,()=>alt&&new THREE.ImageLoader().load(alt,img=>{t.image=img;t.needsUpdate=true;done(t)}));return t};
+ const cT=tex('terrain_c.webp','terrain_c.jpg'),nT=tex('terrain_n.jpg');
  function ready(){
   const mat=toy(0xffffff,{map:cT,roughness:.88,envMapIntensity:.14});
   mat.onBeforeCompile=sh=>{sh.uniforms.nMap={value:nT};sh.uniforms.uSnow=WXU.snow;sh.uniforms.uWet=WXU.wet;
@@ -1471,7 +1480,7 @@ function liteLoop(t){if(!LITE.on)return;requestAnimationFrame(liteLoop);const dt
  if(kzm)liteZoom(1+kzm*1.4*dt,LITE.cv.clientWidth/2,LITE.cv.clientHeight/2);
  // redraw on change; while flows animate, about 25 frames a second (gentle on batteries), otherwise twice a second
  const anim=state.flow&&!wxReduce,gap=anim?40:500;if(LITE.dirty||t-LITE.drawn>gap)liteDraw(anim?Math.min(.1,(t-LITE.drawn)/1000):0)}
-function liteSet(on,save){on=!!on;if(save)try{localStorage.setItem('gbmap.lite',on?'1':'0')}catch(e){}LITE_PREF=on;const t=$('liteT');if(t)t.checked=on;if(on===LITE.on)return;
+function liteSet(on,save){on=!!on||NOGL;if(save)try{localStorage.setItem('gbmap.lite',on?'1':'0')}catch(e){}LITE_PREF=on;const t=$('liteT');if(t)t.checked=on;if(on===LITE.on)return;
  const fh=2*Math.tan(camera.fov*Math.PI/360),H=innerHeight;
  if(on){const d=camera.position.distanceTo(controls.target);tween=null;LITE.V.x=controls.target.x;LITE.V.z=controls.target.z;LITE.V.s=H/(d*fh);liteClamp();
   LITE.on=true;LITE.cv.style.display='block';canvas.style.display='none';$('labels').hidden=true;LITE.dirty=true;LITE.last=0;requestAnimationFrame(liteLoop);if(document.activeElement===canvas)LITE.cv.focus({preventScroll:true})}
@@ -1479,7 +1488,7 @@ function liteSet(on,save){on=!!on;if(save)try{localStorage.setItem('gbmap.lite',
   LITE.cv.style.display='none';canvas.style.display='';$('labels').hidden=false;dispatchEvent(new Event('resize'));if(document.activeElement===LITE.cv)canvas.focus({preventScroll:true})}
  $('liteAsk').hidden=true;if(typeof linkSync==='function')linkSync()}
 // offered once when the 3D map stays slow even at its lowest quality
-function liteOffer(){if(LITE.asked||LITE.on)return;LITE.asked=true;try{localStorage.setItem('gbmap.liteAsked','1')}catch(e){}$('liteAsk').hidden=false}
+function liteOffer(){if(LITE.asked||LITE.on||NOGL)return;LITE.asked=true;try{localStorage.setItem('gbmap.liteAsked','1')}catch(e){}$('liteAsk').hidden=false}
 function buildLite(){const cv=LITE.cv=$('lite');LITE.cx=cv.getContext('2d');
  $('liteT').onchange=e=>liteSet(e.target.checked,true);$('liteYes').onclick=()=>liteSet(true,true);$('liteNo').onclick=()=>{$('liteAsk').hidden=true};
  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);LITE.ptr.set(e.pointerId,[e.clientX,e.clientY]);LITE.moved=0;if(LITE.ptr.size===1)LITE.drag=[e.clientX,e.clientY];else LITE.drag=null});
@@ -1492,7 +1501,8 @@ function buildLite(){const cv=LITE.cv=$('lite');LITE.cx=cv.getContext('2d');
  cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect();liteZoom(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
  cv.addEventListener('dblclick',e=>{const r=cv.getBoundingClientRect();liteZoom(1.8,e.clientX-r.left,e.clientY-r.top)});
  addEventListener('resize',()=>{LITE.dirty=true});
- if(LITE_PREF)liteSet(true)}
+ if(NOGL){const t=$('liteT');t.checked=true;t.disabled=true;$('liteWhy').hidden=false;$('noGL').hidden=false;$('noGLtv').onclick=()=>{$('noGL').hidden=true;tvOpen(true,LITE.cv)};$('noGLok').onclick=()=>{$('noGL').hidden=true;LITE.cv.focus()}}
+ if(LITE_PREF||NOGL)liteSet(true)}
 
 
 /* ---------- labels: few, zoom-aware, never overlapping ---------- */

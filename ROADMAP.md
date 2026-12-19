@@ -9,10 +9,10 @@ Planned updates, in suggested order. Nothing here is built yet. Tick items off a
    - [x] Colour-blind-safe colours: optional blue-to-brown palette for the carbon map and line loads
    - [x] Text contrast to WCAG AA, visible keyboard focus on the map and search, keyboard zoom, map landmark (automated audit: 27 issues → 0)
    - [x] Carbon layer shows in the saved-snapshot view (artifact copy)
-   - [ ] Terrain images as WebP (about 390 KB smaller, needs a visual check of hill shading)
+   - [x] Terrain colour image as WebP with JPEG fallback (114 KB smaller, no visible change). The relief (normal) image stays JPEG: as WebP it saved another 220 KB but visibly softened the hill shading
    - [x] Text view: all figures as tables (key figures, mix, interconnectors, regional carbon, sortable station list), for screen readers and people without 3D graphics
    - [x] 2D "lite" map for low-end devices (offered automatically when the 3D map stays slow)
-   - [ ] Devices with no WebGL at all still can't load the app: fall back to the 2D map and text view
+   - [x] No-WebGL fallback: the app loads with the 2D map and text view, and explains why
 
 2. **Cel-shaded art style**: clean, crisp cel-shaded animation look, offered as a switchable style first
 
