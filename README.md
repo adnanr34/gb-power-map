@@ -30,6 +30,10 @@ Live at **https://adnanr34.github.io/gb-power-map/**
   flows, carbon intensity by region, and all stations with capacity, output and whether it's measured or estimated
   (sortable and filterable). Open it from *Layers → Display*, the help panel, or the *Skip to a text view* link
   that keyboard and screen-reader users reach first. It follows the replay and scenarios.
+- **2D lite map:** *Layers → Display → 2D map (lite)* swaps the 3D scene for a flat map drawn on a plain
+  canvas: lines coloured by load with flow dots, stations filled by output, and the carbon overlay. The 3D renderer
+  pauses while it's on. It's offered automatically if the 3D map stays slow at its lowest quality, and remembered on
+  the device.
 - **Accessibility:** *Layers → Display → Colour-blind-friendly colours* switches the carbon map and line
   loads to a blue-to-brown palette that stays readable with red-, green- or blue-weak colour vision (remembered
   on your device). The map works from the keyboard: arrow keys or WASD pan, + and − zoom, / searches, Esc closes panels.

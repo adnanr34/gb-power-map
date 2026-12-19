@@ -11,7 +11,8 @@ Planned updates, in suggested order. Nothing here is built yet. Tick items off a
    - [x] Carbon layer shows in the saved-snapshot view (artifact copy)
    - [ ] Terrain images as WebP (about 390 KB smaller, needs a visual check of hill shading)
    - [x] Text view: all figures as tables (key figures, mix, interconnectors, regional carbon, sortable station list), for screen readers and people without 3D graphics
-   - [ ] Simpler 2D "lite" mode for low-end devices
+   - [x] 2D "lite" map for low-end devices (offered automatically when the 3D map stays slow)
+   - [ ] Devices with no WebGL at all still can't load the app: fall back to the 2D map and text view
 
 2. **Cel-shaded art style**: clean, crisp cel-shaded animation look, offered as a switchable style first
 
