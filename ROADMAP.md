@@ -21,7 +21,9 @@ Planned updates, in suggested order. Nothing here is built yet. Tick items off a
    - [x] Crowded sites no longer cut into each other: neighbouring plots are nudged apart (at most about 20 km) or made a little smaller. Pylons are kept off station plots
    - [x] Substations are small fenced plots with finned transformers, gantries and a control building; pylons have girth bracing, insulator discs and an earth-wire peak; towns have gable-roofed houses with chimneys and office towers with glass bands in city centres
    - [x] Shore foam: a white edge and ripples rolling in along every coast. Painted sky: a gradient dome with brushy cloud streaks, a sun glow and stars at night, seen when the view is tilted towards the horizon
-   - [ ] Possible next steps: seasonal looks (autumn trees, snowy winter, spring flowers); route overhead lines around station plots
+   - [x] Hydro and pumped storage redrawn: the upper reservoir sits on a raised terrace; hydro schemes have a buttressed dam with a spillway, penstocks, a powerhouse and tailrace; pumped storage has a walled upper reservoir, a lower lake joined by penstocks, a tunnel portal, a surge shaft and a switchyard
+   - [x] Overhead lines bend around station plots, with no span crossing a plot (except lines that end at that station), and onshore wind turbines keep clear of plots
+   - [ ] Possible next steps: seasonal looks (autumn trees, snowy winter, spring flowers)
 
 3. **Loading and welcome screens**
    - Loading screen, menu, and a short explanation of what the app shows
