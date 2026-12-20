@@ -974,7 +974,7 @@ function plot(g,x,z,w,d,t){let hi=groundY(x,z),lo=hi;
  const top=new THREE.ShapeGeometry(rrect(w*.985,d*.985,cr*.95),4).rotateX(-Math.PI/2);g.add(mesh(top,SM.lawn,0,.031,0,false));
  const k=rrect(w,d,cr),hole=rrect(w-.05,d-.05,cr*.9);k.holes.push(hole);g.add(mesh(new THREE.ShapeGeometry(k,4).rotateX(-Math.PI/2),SRING[t],0,.034,0,false));
  const iw=w-.16,id=d-.16,rw=Math.min(.07,w*.03);
- for(const sz of[-1,1])road(g,-iw/2,sz*id/2,iw/2,sz*id/2,rw);for(const sx of[-1,1])road(g,sx*iw/2,-id/2,sx*iw/2,id/2,rw)}
+ for(const sz of[-1,1])road(g,-iw/2,sz*id/2,iw/2,sz*id/2,rw);for(const sx of[-1,1])road(g,sx*iw/2,-id/2,sx*iw/2,id/2,rw);g.userData.n0=g.children.length}
 // straight road (axis-aligned) with a dashed centre line
 function road(g,x1,z1,x2,z2,w){const L=Math.hypot(x2-x1,z2-z1),along=Math.abs(x2-x1)>Math.abs(z2-z1),cx=(x1+x2)/2,cz=(z1+z2)/2;
  g.add(mesh(along?box(L+w,.004,w):box(w,.004,L+w),SM.road,cx,.031,cz,false));
@@ -1073,7 +1073,8 @@ const TG={};
 function mergeByType(){const B={};
  for(const s of SITES){s.group.updateMatrixWorld(true);s.group.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||Array.isArray(o.material)||o.material===hitMat||o.material.map||o.material.vertexColors||!o.visible||o.children.length||Object.keys(o.userData).length)return;
   const k=s.t+'|'+o.material.uuid+'|'+o.castShadow+'|'+o.receiveShadow+'|'+o.renderOrder;(B[k]=B[k]||[]).push(o)})}
- for(const k in B){const t=k.split('|')[0],list=B[k];if(!TG[t]){TG[t]=new THREE.Group();scene.add(TG[t])}const mm=mergeList(list);for(const o of list)o.parent.remove(o);TG[t].add(mm)}}
+ for(const k in B){const t=k.split('|')[0],list=B[k];if(!TG[t]){TG[t]=new THREE.Group();scene.add(TG[t])}const R=[];let off=0;for(const o of list){const c=o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count;if(typeof HEROSET!=='undefined'&&HEROSET.has(o))R.push([off,c]);off+=c}
+  const mm=mergeList(list);for(const[a,c]of R)HERORANGES.push([mm,a,c]);for(const o of list)o.parent.remove(o);TG[t].add(mm)}}
 
 // lines: one mesh per cable style; each part's colour, flow pulse offset and visibility live in a small data texture
 let LB=null;
@@ -1275,7 +1276,7 @@ function buildSite(s){
   top=.55;
  }
  g.traverse(o=>{if(o.isMesh&&o.material!==hitMat)o.castShadow=o.receiveShadow=true});
- const hit=new THREE.Mesh(new THREE.CylinderGeometry(foot,foot,top+.6,6).translate(0,(top+.6)/2-.3,0),hitMat);hit.userData.site=s;g.add(hit);hits.push(hit);
+ const hit=new THREE.Mesh(new THREE.CylinderGeometry(foot,foot,top+.6,6).translate(0,(top+.6)/2-.3,0),hitMat);hit.userData.site=s;g.add(hit);hits.push(hit);if(HERO[s.name])heroPrep(s);
  s.foot=foot;s.top=g.position.y+top;
  if(s.t!=='off')occ(x,z,foot+.3);
 }
@@ -1845,15 +1846,18 @@ const LMC={};
 LMM.dial=toy(0xf4f0e2,{roughness:.35,emissive:0xffe7a6,emissiveIntensity:0});
 function lmPut(key,remap){if(LM.city)LM.city.q.push({key,remap:remap||{},M:LM.F.clone().multiply(LM.L)})}
 const CARCOL={BODY:1,glass:.22,dark:.12,white:1,lamp:1,red:.75,steel:.6};
+// fetch one packed model file (gzip, header JSON, then high and low bytes of 16-bit words) and rebuild its geometry
+async function lmGet(url){if(typeof DecompressionStream==='undefined')throw new Error('no gzip');
+ const r=await fetch(url);if(!r.ok)throw new Error('HTTP '+r.status);
+ const u=new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+ const hl=u[0]|u[1]<<8|u[2]<<16|u[3]<<24,H=JSON.parse(new TextDecoder().decode(u.subarray(4,4+hl))),base=4+hl,N=(u.length-base)/2,w=k=>u[base+k]<<8|u[base+N+k];
+ const G={};for(const key in H){const o=H[key];let k=o.o;G[key]=o.p.map(([mk,nv,ni])=>{const pos=new Float32Array(nv*3);
+   for(let ax=0;ax<3;ax++){const mn=o.bb[ax],sp=o.bb[ax+3]-mn;for(let i=0;i<nv;i++)pos[i*3+ax]=mn+w(k++)/16383*sp}
+   const idx=new Uint16Array(ni);let q=0;for(let i=0;i<ni;i++){q=(q+w(k++))&65535;idx[i]=q}
+   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setIndex(new THREE.BufferAttribute(idx,1));g.computeVertexNormals();return[mk,g.toNonIndexed()]})}
+ return{H,G}}
 async function lmCity(name){const C=LMC[name];if(!C||C.state)return;C.state='loading';
- try{if(typeof DecompressionStream==='undefined')throw new Error('no gzip');
-  const r=await fetch('lm/'+name.toLowerCase()+'.bin');if(!r.ok)throw new Error('HTTP '+r.status);
-  const u=new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
-  const hl=u[0]|u[1]<<8|u[2]<<16|u[3]<<24,H=JSON.parse(new TextDecoder().decode(u.subarray(4,4+hl))),base=4+hl,N=(u.length-base)/2,w=k=>u[base+k]<<8|u[base+N+k];
-  const G={};for(const key in H){const o=H[key];let k=o.o;G[key]=o.p.map(([mk,nv,ni])=>{const pos=new Float32Array(nv*3);
-    for(let ax=0;ax<3;ax++){const mn=o.bb[ax],sp=o.bb[ax+3]-mn;for(let i=0;i<nv;i++)pos[i*3+ax]=mn+w(k++)/16383*sp}
-    const idx=new Uint16Array(ni);let q=0;for(let i=0;i<ni;i++){q=(q+w(k++))&65535;idx[i]=q}
-    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setIndex(new THREE.BufferAttribute(idx,1));g.computeVertexNormals();return[mk,g.toNonIndexed()]})}
+ try{const{G}=await lmGet('lm/'+name.toLowerCase()+'.bin');
   const miss=C.q.filter(q=>!G[q.key]).map(q=>q.key);if(miss.length)throw new Error('missing '+[...new Set(miss)]);
   const bins={};for(const q of C.q)for(const[mk,g]of G[q.key]){const k=q.remap[mk]||mk;(bins[LMM[k]?k:'stone']||(bins[LMM[k]?k:'stone']=[])).push(g.clone().applyMatrix4(q.M))}
   for(const m of C.meshes){scene.remove(m);m.geometry.dispose();const i=lmMesh.indexOf(m);if(i>=0)lmMesh.splice(i,1)}C.meshes=[];
@@ -1864,6 +1868,31 @@ async function lmCity(name){const C=LMC[name];if(!C||C.state)return;C.state='loa
  catch(e){C.state='simple';C.err=String(e&&e.message||e)}}
 // fetch a detailed city once the camera comes within reach of it
 function lmNear(){for(const n in LMC){const C=LMC[n];if(!C.state&&camera.position.distanceTo(new THREE.Vector3(C.x,C.y,C.z))<C.R+24)lmCity(n)}}
+// hero power stations: their own buildings stay in one small group per site, swapped for a detailed Blender model when the camera comes close
+const HERO={'Drax':'drax','Sizewell B':'sizewell','Hinkley Point C':'hinkley','Pembroke':'pembroke','Dinorwig':'dinorwig'},HEROS={state:null,err:null,meshes:[]};
+// the hero sites' own buildings join the normal per-type merge; we only note where they sit in it, so they can be flattened away later
+const HEROSET=new Set(),HERORANGES=[];
+function heroPrep(s){s.hero={key:HERO[s.name]};for(const c of s.group.children.slice(s.group.userData.n0||0))c.traverse(o=>{if(o.isMesh&&o.material!==hitMat)HEROSET.add(o)})}
+async function heroLoad(){if(HEROS.state)return;HEROS.state='loading';
+ try{const{H,G}=await lmGet('lm/stations.bin');const S=SITES.filter(s=>s.hero);
+  const miss=S.filter(s=>!G[s.hero.key]).map(s=>s.hero.key);if(miss.length)throw new Error('missing '+miss);
+  const B={},avi={},M4=new THREE.Matrix4(),L4=new THREE.Matrix4();
+  for(const s of S){const k=s.hero.key;s.group.updateMatrixWorld(true);M4.copy(s.group.matrixWorld).multiply(L4.makeTranslation(0,.031,0)).multiply(new THREE.Matrix4().makeScale(s.sc,s.sc,s.sc));
+   for(const[mk,geo]of G[k]){const kk=s.t+'|'+(SM[mk]?mk:'clad');(B[kk]=B[kk]||[]).push(geo.clone().applyMatrix4(M4))}
+   const E=H[k].em||[];let i=0;
+   for(const e of emitters){if(e.site!==s||!E.length)continue;const p=E[i++%E.length];e.local.set(p[0]*s.sc,p[1]*s.sc+.031,p[2]*s.sc);e.pos=s.group.localToWorld(e.local.clone());
+    (avi[s.t]=avi[s.t]||[]).push([e.pos.x,e.pos.y+.08,e.pos.z,0xff2a1a,.2,(e.pos.x*.37)%1])}}
+  // flatten the old hero buildings inside the merged meshes
+  for(const[m,st,n]of HERORANGES){m.geometry.attributes.position.array.fill(0,st*3,(st+n)*3);m.geometry.attributes.position.needsUpdate=true}
+  // add the new models to the merged mesh of the same type and colour (no extra draw calls), or make one
+  for(const kk in B){const[t,mk]=kk.split('|');if(!TG[t]){TG[t]=new THREE.Group();scene.add(TG[t])}
+   const host=TG[t].children.find(m=>m.isMesh&&m.material===SM[mk]&&m.castShadow&&m.receiveShadow&&m.renderOrder===0);
+   if(host){const old=host.geometry;host.geometry=merge([old,...B[kk]]);host.geometry.computeBoundingSphere();old.dispose();HEROS.meshes.push(host)}
+   else{const m=new THREE.Mesh(merge(B[kk]),SM[mk]);m.castShadow=m.receiveShadow=true;m.userData.hero=1;TG[t].add(m);HEROS.meshes.push(m)}}
+  if(typeof nightPoints==='function')for(const t in avi)nightPoints(t+'_hero',avi[t]);
+  HEROS.state='detailed';if(typeof celFlag==='function')celFlag();renderer.shadowMap.needsUpdate=true}
+ catch(e){HEROS.state='simple';HEROS.err=String(e&&e.message||e)}}
+function heroNear(){if(HEROS.state)return;const c=camera.position;for(const s of SITES)if(s.hero&&Math.hypot(c.x-s.x,c.z-s.z)<34&&c.y<40){heroLoad();return}}
 Object.assign(K,{
  bigBen(x,z,r,mat='stone'){K.clockTower(x,z,r,.42,mat)},
  tbridge(x,z,r){K.towerBridge(x,z,r)},
@@ -1939,7 +1968,7 @@ function buildPlaza(name,cx,cz,R){
  return{y:y0,x:cx,z:cz}}
 // the zoom limit eases from 6 down to 1.4 when the view is centred on or near a town plaza, so the miniatures can be seen close up;
 // it rises slowly again away from them, so the camera drifts back out rather than jumping
-function zoomTick(){if(!PLAZAS.length)return;carTick(performance.now());lmNear();const t=controls.target;let e=1e9;for(const p of PLAZAS)e=Math.min(e,Math.hypot(t.x-p.x,t.z-p.z)-p.R);
+function zoomTick(){if(!PLAZAS.length)return;carTick(performance.now());lmNear();heroNear();const t=controls.target;let e=1e9;for(const p of PLAZAS)e=Math.min(e,Math.hypot(t.x-p.x,t.z-p.z)-p.R);
  const u=clamp((e-.3)/1.5,0,1),want=1.4+4.6*u*u*(3-2*u),md=controls.minDistance;controls.minDistance=want<md?want:md+(want-md)*.06;
  const nr=clamp(camera.position.distanceTo(t)*.08,.06,.5);if(Math.abs(nr-camera.near)>.01){camera.near=nr;camera.updateProjectionMatrix()}}
 // substations that sit in a town centre move to the plaza's edge, so their lines and yards stay off it
@@ -2686,13 +2715,13 @@ function buildNight(){const rnd=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)
  const per={};const add=(t,p)=>(per[t]=per[t]||[]).push(p);
  for(const s of SITES){if(s.t==='off'||s.t==='on')continue;const G=s.group.position,r=(s.foot||.6)*.85,y0=G.y+.16,k=s.t==='sol'?2:s.t==='nuc'?10:7;
   for(let i=0;i<k;i++){const a=i/k*6.283+rnd()*.4;add(s.t,[G.x+Math.cos(a)*r,y0,G.z+Math.sin(a)*r,s.t==='nuc'?0xdfeeff:0xffd8a0,.1,-1])}}
- for(const e of emitters)add(e.site.t,[e.pos.x,e.pos.y+.08,e.pos.z,0xff2a1a,.2,rnd()]);
+ for(const e of emitters)if(!e.site.hero)add(e.site.t,[e.pos.x,e.pos.y+.08,e.pos.z,0xff2a1a,.2,rnd()]);
  for(const k of['off','on'])for(const tb of turb[k])add(k,[tb.x,tb.y+1.25*tb.k+.08*tb.k,tb.z,0xff2a1a,.16,(tb.x*.013+tb.z*.007)%1*.12+(k==='off'?.0:.5)]);
  for(const t in per)nightPoints(t,per[t]);
  const subs=[];for(const n of nodeList){const y=Math.max(groundY(n.x,n.z),.1)+.3;for(let i=0;i<3;i++)subs.push([n.x+(i-1)*.18,y,n.z+(i%2?.1:-.1),0xe8f1ff,.08,-1])}
  nightPoints('sub',subs)}
 function stepNight(time){nightMat.uniforms.uT.value=time;nightMat.uniforms.uS.value=innerHeight/(2*Math.tan(camera.fov*DEG/2))*.7;
- const n=U_NIGHT.value,on=n>.01;for(const k in nightGrp)nightGrp[k].visible=on&&(k==='town'||k==='pools'||k==='sub'?true:!!state.f[k]);
+ const n=U_NIGHT.value,on=n>.01;for(const k in nightGrp)nightGrp[k].visible=on&&(k==='town'||k==='pools'||k==='sub'?true:!!state.f[k.split('_')[0]]);
  if(poolMat)poolMat.opacity=n*.55}
 /* ---------- weather (live from Open-Meteo, or presets): cotton-wool clouds, rain, storms, fog, snow, wind ---------- */
 // cover: share of sky with cloud; grey: how dark and heavy; wind 0..1 and the bearing it blows FROM; rain/snow/fog/storm 0..1

@@ -37,13 +37,15 @@ Planned updates, in suggested order. Tick items off as they're done. Reordered o
    - [x] First-visit welcome: what the map shows, how to move around (touch or mouse wording), replay and sky buttons, the GB-only note, and buttons to start, read about the data or open the text view. Shown once; skipped for shared links and the no-WebGL view; keyboard and screen-reader friendly
    - [x] About panel (from Help, the welcome, or "About" in the stats bar): Great Britain vs the UK and Northern Ireland's all-island market; where each number comes from, tagged measured, declared, estimated, modelled or illustrated; a glossary (MW vs GWh, capacity, load factor, interconnector, transmission vs distribution, rooftop solar, pumped storage, carbon intensity); a not-official note; credits and licences; a privacy note
    - [ ] Still to do: tap-to-explain words in station cards linking to the glossary; check Elexon's exact attribution wording on its licence page
-4. **Free automatic data refresh**: a GitHub Actions job that runs the snapshot script on a timer, so saved data and the 24-hour history stay fresh without using Claude usage (confirm GitHub's current free terms for public repos first)
+4. **Free automatic data refresh** (done 2026-12-20)
+   - [x] A GitHub Actions job (free for public repositories) runs the snapshot script every half hour and saves the latest figures, the last 24 hours and the carbon data to a separate `data` branch, replacing a single commit each time so the repository doesn't grow and the site isn't rebuilt
+   - [x] The map uses that saved file whenever it can't reach Elexon directly, including for the replay. No Claude usage involved
+   - [ ] Note: GitHub pauses scheduled jobs in a repository with no activity for 60 days; re-enable it from the Actions tab if the saved data stops updating
 
-
-5. **Power stations modelled in Blender** (new, 2026-12-20): detailed models for the stations themselves, now the least detailed part of the map compared with the city landmarks
-   - Hero sites first: Drax, Hinkley Point, Dinorwig, a few offshore wind farms, then a typical gas plant used across many sites
-   - Load them only when you fly close, as the city files do, and check drawing speed with each batch
-
+5. **Power stations modelled in Blender** (started 2026-12-20)
+   - [x] First five, made with Blender for their existing plots and loaded only when you fly close (one 170 KB file): Drax (twelve cooling towers, boiler house, turbine hall, 259 m chimney, four biomass domes, a pellet train), Sizewell B (the white dome, turbine hall, stack, and the closed Sizewell A blocks), Hinkley Point C under construction (two EPR reactors, the giant ring crane, tower cranes, steel turbine-hall frames, site cabins), Pembroke (five gas turbine units with boilers and stacks, seawater forebay), Dinorwig (the slate-quarried mountain with its reservoir on top and the lake below)
+   - [x] Steam and red aviation lights move to the new chimneys and towers; no extra drawing cost until you're near them; older browsers keep the simpler versions
+   - [ ] Next: offshore and onshore wind turbines (with item 6), a typical gas plant and nuclear station used across many sites, then more individual stations
 6. **Wind speed and direction indicator** (pairs with new Blender turbine models)
    - Wind readout with a compass
    - Local wind arrows on the map
@@ -109,7 +111,7 @@ Planned updates, in suggested order. Tick items off as they're done. Reordered o
 
 ## Why this order (2026-12-20)
 
-- Items 1 to 3 are done. The free data refresh comes next because it's quick and keeps the saved data fresh.
+- Items 1 to 4 are done and item 5 has started. The wind indicator comes next, with Blender turbine models.
 - Blender power stations, wind and batteries moved up: Blender makes these much better, and stations are what the map is about.
 - Town landmarks moved to the end: they're decoration, so they're added a town at a time alongside other work.
 - Future grid comes before history because it needs only a few new models.

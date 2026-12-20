@@ -26,6 +26,10 @@ Live at **https://adnanr34.github.io/gb-power-map/**
   every 15 minutes. Clouds, rain, snow, fog, wind and thunderstorms appear where they're reported.
   Weather presets are also available.
 - **Day and night** follow your clock, or the replayed time.
+- **Saved data:** a free GitHub Actions job (`.github/workflows/snapshot.yml`, running `tools/snapshot.py`) saves the
+  latest figures every half hour to the `data` branch; the map falls back to it when Elexon can't be reached.
+- **Detailed stations:** Drax, Sizewell B, Hinkley Point C, Pembroke and Dinorwig are Blender models (`lm/stations.bin`),
+  loaded only when you fly close.
 - **Welcome and About:** a loading screen, a one-time welcome for first visits, and an *About* panel (from Help or the
   stats bar) explaining Great Britain vs the UK, where each figure comes from, a glossary, credits, licences and privacy.
 - **Text view:** every figure on the map as plain tables: key figures, generation by source, interconnector
