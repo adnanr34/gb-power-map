@@ -44,14 +44,21 @@ Live at **https://adnanr34.github.io/gb-power-map/**
   finale where streams of light from every running source pour into a Blender-made example street that shows substations, the underground cable,
   the green street substation and homes with rooftop solar, with power flowing as glowing dots. Station cards show
   how many homes' average use each station covers (Ofgem's typical 2,500 kWh a year).
-  Fifteen steps (since 2026-12-20) cover demand and the mix, wind, solar, nuclear, biomass at Drax, gas, pumped hydro,
+  Sixteen steps (since 2026-12-20) open with what the journey covers, then demand and the mix, wind, solar, nuclear, biomass at Drax, gas, pumped hydro,
   links to other countries, the step-up to the transmission network, mains frequency, Scotland's wind heading south,
   the street, the home and the live mix, ending with the live carbon intensity when that service has data.
   The journey runs in a clear daytime presentation look with only a few major city labels. The camera moves in smooth
-  arcs and always ends north up (street and home shots use an isometric angle). Coloured columns show each source
+  arcs; whole-country and Scotland views look from the south-west so the columns stand up, other wide views end north up,
+  and the street and home use an isometric angle. Wide views dim the map so lit lines and columns stand out, and
+  "From station to grid" waits for the visitor to press "Pull back to see the network". Coloured columns show each source
   on the map, keys tie the text's colours to the map, the station steps explain how nuclear, gas, solar and pumped hydro
   make power, and the last step returns to the normal live view with every layer on. The visitor's own settings come
   back if they leave the journey early.
+- **Menu and Settings:** the ☰ Menu button on the map opens a small menu: back to the main menu, Settings or About.
+  Settings (also in the main menu) holds the 2D lite map, tables, colour-blind colours, labels, flow animation,
+  art style, soft-edge focus and quality. The Layers panel keeps sources, lines and the carbon map.
+- **Versions:** the release number shows in the main menu and About; [CHANGELOG.md](CHANGELOG.md) lists each release,
+  and each is tagged in git (for example `v0.10.0`).
 - **Imports and exports:** *Imports* in the bottom bar shows every interconnector's live flow, how full each cable
   is, which countries Britain is importing from or exporting to, and a 24-hour chart of net imports. The country
   labels at sea show each link's live flow.

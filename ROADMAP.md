@@ -15,6 +15,7 @@ Every item below goes through these steps before it's marked done. Items also li
 6. **Facts:** every new fact checked against a current official source; estimates and modelled figures labelled as such.
 7. **Leaves things as it found them:** features that change the view (the journey, for example) put the visitor's settings back afterwards.
 8. **Both copies updated:** the GitHub Pages site checked to be serving the new version, and the preview copy updated.
+9. **Version recorded** (added 2026-12-20): the version number raised, CHANGELOG.md updated, and the release tagged in git (for example `v0.10.0`).
 
 ### B. User testing (Claude plays the visitor)
 For every item people will see, Claude takes on each of these visitors in turn, tries a set of everyday tasks on the real page at their screen size, and reports what they liked, what confused them, what didn't work and what they'd change. Fixes are made and the test repeated before release, and a short summary goes to the owner.
@@ -31,7 +32,7 @@ For every item people will see, Claude takes on each of these visitors in turn, 
 Typical tasks: "Where does my power come from right now?", "Is now a good time to run the washing machine?", "Which countries are sending us power?", "Why is Scotland's power going south?", "Find Drax and say what it burns". This is a simulation: it catches most problems early but isn't a substitute for real visitors, so the feedback button (item 16) will add real views later.
 
 ### C. Every five items
-Next due now (items 5–9 have been built since item 1). A full check-up like item 1: speed on desktop and phone against the baseline, a full accessibility audit, and a review of the whole site as a first-time visitor.
+Done 2026-12-20 with the v0.10.0 release (see item 9). Next due after five more items. A full check-up like item 1: speed on desktop and phone against the baseline, a full accessibility audit, and a review of the whole site as a first-time visitor.
 
 ## Next up
 
@@ -115,8 +116,11 @@ Next due now (items 5–9 have been built since item 1). A full check-up like it
    - [x] Journey v3 (2026-12-20): clear daytime presentation look with only major city labels; smooth camera arcs that always end north up (isometric for the street and home); coloured columns for each source; colour keys tying the text to the map; how nuclear, gas and solar work; the list of connected countries; ends on the normal live view with all layers on; the visitor's settings come back if they leave early
    - [x] Journey v4 (2026-12-20): 15 steps from an outside review, checked and corrected: demand and mix together, wind, solar (wording for day, cloud and night), nuclear, a new biomass step at Drax (coal closed in 2024; Drax's 2027 contract), gas, pumped hydro (making power or not, other hydro, batteries), links to other countries (pink cables, exporting wording, Northern Ireland described correctly), step-up and the transmission network in one pull-back, mains frequency (accurate wording on 50 Hz), Scotland's wind heading south (or north), street, home, "mixed like water", and a live carbon figure at the end when the carbon service has data. Busiest running station shown if a named one is off; a note if live figures fail; no 0% slices; closed coal sites hidden; solar ring centred on the panels; a note on the 2D lite map where the 3D visuals don't show
    - [x] Checks (2026-12-20): section A passed (no errors; zero accessibility issues on desktop and phone; six widths; live, replay, what-if, night, exporting, reversed flow and missing data; settings restored when leaving early or via Menu; lite map); section B visitor test done, findings below
+   - [x] Journey v5 (2026-12-20, release v0.10.0): an opening stop explaining what the journey covers; no soft-edge blur while it runs; whole-country and Scotland views from the south-west so the columns stand up (wider columns there); the map dims behind lit lines and columns on wide views; "From station to grid" waits for "Pull back to see the network"; the street stop frames the substation, green box and cable to the houses; the home stop frames the last three houses; solar panels face south, turned slightly west
+   - [x] Settings in the main menu and from the map's ☰ Menu (Main menu, Settings, About); the Layers panel's Display tab is now just the carbon map; version number, CHANGELOG.md and git tags
+   - [ ] Other ways to show generators, to consider: fuel icons on the columns, sized circles, output halos, regional stacked bars, animated smoke or spinning parts scaled by output, a one-source spotlight, patterns for colour-blind visitors
    - [ ] From the visitor test: colour-blind visitors can't tell imports from "other", or nuclear from hydro, by colour alone (labels in the card still name them); consider patterns or a colour-blind palette for source colours
-   - [ ] From the visitor test: 15 steps is still long on a phone and most cards scroll there; consider a "short version" (about 6 steps)
+   - [ ] From the visitor test: 16 steps is still long on a phone and most cards scroll there; consider a "short version" (about 6 steps)
    - [ ] The live carbon figure depends on the Carbon Intensity service, which had no new data after 17:30 on 19 December 2026; it appears automatically when the service publishes again
    - [ ] Later: spoken narration, a glossary button in the card, and more example places (a farm, a factory)
 
