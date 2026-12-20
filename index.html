@@ -296,6 +296,7 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
 .tvhead{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;justify-content:space-between;background:#fbf8ef;padding:14px 0 10px;border-bottom:2px solid var(--line)}
 #tvH{margin:0;font:600 22px var(--round)}#tvH:focus{outline:none}
 .tvx{font:600 14px var(--round);padding:8px 14px;min-height:40px;border-radius:12px;background:var(--acc);color:#fff;border:0;flex-shrink:0}
+.tvx:hover{background:#1f6a4d}
 #tv h3{font:600 17px var(--round);margin:26px 0 8px}
 .tvwhen{margin:14px 0 4px;font-size:14px;color:var(--mute)}.tvlead{font-size:17px;margin:6px 0 0;line-height:1.45}
 .tvkv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:0}
@@ -460,7 +461,7 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
 </section>
 
 <section id="tour" class="panel" role="dialog" aria-labelledby="tourH" hidden>
- <div class="trow"><span id="tourN"></span><span id="tourDots" aria-hidden="true"></span><button id="tourX" class="icon" aria-label="End tour">×</button></div>
+ <div class="trow"><span id="tourN"></span><span id="tourDots" aria-hidden="true"></span><button id="tourX" class="icon" aria-label="Close Your power’s journey">×</button></div>
  <h2 id="tourH"></h2>
  <div id="tourBody" aria-live="polite"></div>
  <div id="tourProg" hidden><i></i></div>
@@ -504,7 +505,7 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
    <h2 id="wlH" tabindex="-1">GB Power Grid</h2><p class="wllead" id="wlLead">Britain’s electricity, live</p></div>
   <ul class="wlmenu" id="wlMenu">
    <li><button id="wlGo">Start exploring</button></li>
-   <li><button id="wlTour">Guided tour</button></li>
+   <li><button id="wlTour">Your power’s journey</button></li>
    <li><button id="wlHow">How it works</button></li>
    <li><button id="wlAbout">About the data</button></li>
    <li><button id="wlTv">Text view</button></li>
@@ -566,7 +567,7 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
   <ul>
    <li>Electricity data: <a href="https://bmrs.elexon.co.uk/" target="_blank" rel="noopener">Elexon BMRS</a>. Contains BMRS data © Elexon Limited copyright and database right.</li>
    <li>Carbon intensity: <a href="https://carbonintensity.org.uk/" target="_blank" rel="noopener">Carbon Intensity API</a> (NESO), CC BY 4.0.</li>
-   <li>Grid frequency in the tour: Elexon BMRS system frequency (FREQ), every 15 seconds.</li>
+   <li>Grid frequency in Your power’s journey: Elexon BMRS system frequency (FREQ), every 15 seconds.</li>
    <li>Household comparisons: Ofgem’s typical domestic consumption value for electricity, 2,500 kWh a year (from July 2026).</li>
    <li>Battery sites and their grid connections: NESO Transmission Entry Capacity register, <a href="https://www.neso.energy/data-portal" target="_blank" rel="noopener">NESO Data Portal</a>, NESO Open Data Licence.</li>
    <li>Weather: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>, CC BY 4.0, used under its free non-commercial terms.</li>
@@ -584,7 +585,7 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
  <button class="grab" aria-label="Close help" tabindex="-1"></button>
  <div class="head"><h2 id="helpH">Help</h2><button class="icon" data-close="help" aria-label="Close">×</button></div>
  <button id="wlHelp" class="aboutopen">Back to the main menu</button>
- <button id="tourBtn" class="aboutopen">Take the guided tour: how the grid works, from power station to your street</button>
+ <button id="tourBtn" class="aboutopen">Your power’s journey: how electricity gets from power stations to your home</button>
  <button id="aboutBtn" class="aboutopen" aria-expanded="false" aria-controls="about">About this map, the data and credits</button>
  <details open><summary>Getting around</summary>
   <p>Search for a station, town or substation to fly straight to it.</p>
@@ -1659,7 +1660,7 @@ function buildHome(){const b=homeSpot();Object.assign(HOME,{lon:b.lon,lat:b.lat,
   ['brick',new THREE.BoxGeometry(.826,.15,.15).translate(HOUSE_X[3]*.001,.075,-.115)],['roof',new THREE.BoxGeometry(.83,.03,.16).translate(HOUSE_X[3]*.001,.165,-.115)]];
  homeMesh(S);homeUpgrade();
  HOME.lbl=addLabel('Your street (example)','street',new THREE.Vector3(HOME.x,HOME.y+.35,HOME.z),70,z=>state.labels==='off'?0:z<45?1:0);
- HOME.lbl.el.title='Start the tour at this street';HOME.lbl.el.onclick=()=>tourStart(TOUR.street)}
+ HOME.lbl.el.title='See how power reaches this street';HOME.lbl.el.onclick=()=>tourStart(TOUR.street)}
 function homeMesh(G){const g=HOME.g,mats=HOME.mats||(HOME.mats=homeMats());for(const c of g.children.slice())if(c!==HOME.dots){g.remove(c);c.geometry.dispose()}
  for(const[mk,geo]of G){const m=new THREE.Mesh(geo,mats[mk]||SM.clad);m.castShadow=!/^(lawn|lawn2|road|paint|pave|trench|cable|gravel)$/.test(mk);m.receiveShadow=true;g.add(m)}if(CEL.on)celFlag()}
 async function homeUpgrade(){if(typeof STREET_GZ==='undefined')return;HOME.state='loading';
@@ -1777,7 +1778,7 @@ const TOUR_STEPS=[
  {ch:'Where your power comes from',h:'So where does your power come from?',cam:()=>[HOME.x,HOME.z,9,.7],then:{at:2.6,cam:()=>innerWidth>700?[HOME.x+9,HOME.z-9,100,.62]:[HOME.x,HOME.z+8,110,.6]},streams:true,
   b:()=>`<p>Watch every running source across Britain pour into this street, each in its own colour, sized by what it’s making ${tWhen()}.</p><p>Electricity doesn’t come labelled. Once it’s on the grid it mixes like water in a pool, so the honest answer is the live mix. <b>Of every 10 kettles boiled ${tWhen()}:</b></p>${vKettles()}`},
  {ch:'',h:'Over to you',cam:()=>[-1,14,105,.75],
-  b:()=>`<p>That’s the tour. Things to try:</p><ul><li>Click any station, line or town for live details.</li><li>Press <b>24h</b> to replay the last day.</li><li>Try a what-if, such as <b>Windy winter night</b>.</li><li>Press <b>Imports</b> to see every cable abroad.</li></ul><p>Press <b>Menu</b> at the top any time to return to the main menu.</p>`}];
+  b:()=>`<p>That’s your power’s journey. Things to try:</p><ul><li>Click any station, line or town for live details.</li><li>Press <b>24h</b> to replay the last day.</li><li>Try a what-if, such as <b>Windy winter night</b>.</li><li>Press <b>Imports</b> to see every cable abroad.</li></ul><p>Press <b>Menu</b> at the top any time to return to the main menu.</p>`}];
 
 /* ---------- map effects: pulsing marker, streams of light ---------- */
 function tourRing(x,y,z,r,c){if(!TOUR.ring){const m=new THREE.Mesh(new THREE.RingGeometry(.82,1,64).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,toneMapped:false,side:THREE.DoubleSide}));
