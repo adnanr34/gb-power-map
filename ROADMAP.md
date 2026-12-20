@@ -34,7 +34,7 @@ Planned updates, in suggested order. Tick items off as they're done. Reordered o
 
 3. **Loading and welcome screens** (done 2026-12-20)
    - [x] Loading screen: title, a spinning wind turbine and a moving bar that keep animating while the map is built, and short grid facts while it downloads
-   - [x] First-visit welcome: what the map shows, how to move around (touch or mouse wording), replay and sky buttons, the GB-only note, and buttons to start, read about the data or open the text view. Shown once; skipped for shared links and the no-WebGL view; keyboard and screen-reader friendly
+   - [x] First-visit welcome: what the map shows, how to move around (touch or mouse wording), replay and sky buttons, the GB-only note, and buttons to start, read about the data or open the text view. Shown as a main menu on every visit (since 2026-12-20), topped by a spinning close-up of a map turbine at live wind speed; skipped for shared links and the no-WebGL view; keyboard and screen-reader friendly
    - [x] About panel (from Help, the welcome, or "About" in the stats bar): Great Britain vs the UK and Northern Ireland's all-island market; where each number comes from, tagged measured, declared, estimated, modelled or illustrated; a glossary (MW vs GWh, capacity, load factor, interconnector, transmission vs distribution, rooftop solar, pumped storage, carbon intensity); a not-official note; credits and licences; a privacy note
    - [ ] Still to do: tap-to-explain words in station cards linking to the glossary; check Elexon's exact attribution wording on its licence page
 4. **Free automatic data refresh** (done 2026-12-20)
