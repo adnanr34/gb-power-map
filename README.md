@@ -32,6 +32,9 @@ Live at **https://adnanr34.github.io/gb-power-map/**
   loaded only when you fly close.
 - **Welcome and About:** a loading screen, a one-time welcome for first visits, and an *About* panel (from Help or the
   stats bar) explaining Great Britain vs the UK, where each figure comes from, a glossary, credits, licences and privacy.
+- **Batteries:** twelve of the largest battery storage sites, modelled in Blender, show live charging (blue light
+  strips) or discharging (green) from Elexon unit data; the stats bar shows the national battery figure from every
+  battery unit Elexon lists. Sites and connections from NESO's Transmission Entry Capacity register.
 - **Wind:** the wind chip in the top panel opens a compass with the current wind speed and direction, the windiest
   and calmest places, and how much the wind farms are making; optional wind arrows show it across the map. Every
   wind farm has Blender-made turbines (built into the page) that turn to face their local

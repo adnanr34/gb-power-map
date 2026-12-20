@@ -55,7 +55,13 @@ Planned updates, in suggested order. Tick items off as they're done. Reordered o
    - [x] The stats "wind" figure is now "wind share"
 
 
-7. **Battery storage**: battery sites and live charge/discharge, with Blender-made battery models (check first whether the live data separates batteries out clearly)
+7. **Battery storage** (done 2026-12-20)
+   - [x] Checked the data: Elexon's national fuel totals don't separate batteries (they sit inside "Other"), but every battery unit is listed individually and its half-hourly plan is signed (negative while charging). About 145 battery units, 7.7 GW
+   - [x] Twelve of the largest built battery sites on the map (from NESO's connection register, matched to their Elexon units), with Blender-made battery yards: rows of battery containers, inverter skids and a substation with its control building. Built into the page (8 KB)
+   - [x] Live charging and discharging for each site; roof light strips glow green when sending power and blue when charging, pulsing faster the harder they work; cables show the direction of flow
+   - [x] A "batteries charging / discharging" figure in the stats bar, from every battery unit Elexon lists; also in the replay and the free half-hourly snapshot
+   - [x] Battery storage layer chip; scenarios show illustrative battery behaviour (charging on windy nights and sunny afternoons, discharging on still winter evenings)
+   - [ ] Later: more battery sites as they're built; state of charge isn't published, so it isn't shown
 
 
 8. **Live imports and exports**: live interconnector flows to and from other countries
