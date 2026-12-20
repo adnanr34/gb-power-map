@@ -1246,7 +1246,7 @@ const crenel=(mk,w,d,y,t=.012)=>{const n=Math.max(2,Math.round(w/(t*2.2))),m=Mat
 // ---- landmark kit (each takes plaza-frame position and a turn) ----
 const K={
  tree(x,z,s=1){lmAt(x,z);lmA('trunk',lC(.004*s,.005*s,.02*s,5));lmA(rnd()<.5?'tree':'tree2',new THREE.SphereGeometry(.022*s,7,5).scale(1,1.15,1),0,.035*s,0)},
- trees(pts,s){for(const[x,z]of pts)K.tree(x,z,s)},
+ trees(pts,s){for(const[x,z]of pts)if(!LM.rich||Math.hypot(x,z)<.39)K.tree(x,z,s)},
  river(pts,w){const s0=LM.s;LM.s=1;pts=pts.map(([x,z])=>{const d=Math.hypot(x,z),m=.47-w/2;return d>m?[x*m/d,z*m/d]:[x,z]});for(let i=0;i<pts.length-1;i++){const[a,b]=pts[i],[c,d]=pts[i+1],L=Math.hypot(c-a,d-b);lmAt((a+c)/2,(b+d)/2,Math.atan2(c-a,d-b));lmA('water',lB(w,.004,L),0,.001,0)}
   // round joints where the river bends, so the segments meet without a notch
   for(let i=1;i<pts.length-1;i++){lmAt(pts[i][0],pts[i][1]);lmA('water',lC(w/2,w/2,.004,16),0,.001,0)}LM.s=s0},
@@ -1364,7 +1364,8 @@ Object.assign(K,{
   lmA('gold',lB(w*1.3,.006,w*1.3),0,h+.088,0);lmA(mat,lB(w*1.04,.055,w*1.04),0,h+.094,0);
   for(const f of FACES(w*1.04,w*1.04))for(const u of[-.22,.22])lmA('dark',lB(.011,.034,.003).translate(u*w,0,.0015),f.x,h+.104,f.z,f.r);
   for(const[a,b]of[[-1,-1],[1,-1],[-1,1],[1,1]])pin(mat,a*w*.58,h+.088,b*w*.58,.075,.005);
-  lmA('slate',lPyr(w*1.1,.14),0,h+.149,0);for(const f of FACES(w*.7,w*.7))lmA('slate',lPyr(.016,.022).translate(0,0,.004),f.x,h+.175,f.z,f.r);
+  lmA('dark',lPyr(w*1.1,.14),0,h+.149,0);for(const f of FACES(w*.7,w*.7)){lmA('dark',lPyr(.016,.022).translate(0,0,.004),f.x,h+.175,f.z,f.r);lmA('gold',lC(.0012,.0012,.008,4).translate(0,0,.004),f.x,h+.197,f.z,f.r)}
+  for(const[a,b]of[[-1,-1],[1,-1],[-1,1],[1,1]])lSeg('gold',[a*w*.55,h+.149,b*w*.55],[0,h+.289,0],.0018);for(const yy of[.03,.07])lmA('gold',lB(w*1.1*(1-yy/.14)+.002,.002,w*1.1*(1-yy/.14)+.002),0,h+.149+yy,0);
   lmA('gold',lB(w*1.12,.004,w*1.12),0,h+.149,0);lmA('gold',lC(.0028,.0028,.035,4),0,h+.288,0);lmA('gold',new THREE.SphereGeometry(.005,6,4),0,h+.326,0)},
  gothicHall(x,z,r,len=.3,d=.09,h=.08,mat='stone'){lmAt(x,z,r);lmA(mat,lB(len,h,d));lmA(mat,lB(len*1.02,.012,d*1.04));
   wins(len,d,.014,h-.008,3,{kind:'arch',sp:.016,ww:.006,faces:2});butts(mat,len,d,h,Math.round(len/.03));
@@ -1406,7 +1407,7 @@ Object.assign(K,{
   lmA(mat,lC(rd*1.12,rd*1.12,.008,24),0,y+.07,0);for(let i=0;i<24;i++){const a=i/24*Math.PI*2;lmA(mat,lB(.003,.007,.003),Math.cos(a)*rd*1.1,y+.078,Math.sin(a)*rd*1.1)}
   lmA(mat,lC(rd*.92,rd*.92,.03,24),0,y+.078,0);
   for(let i=0;i<12;i++){const a=i/12*Math.PI*2;lmA('win',lB(.006,.016,.002).translate(0,0,rd*.92+.001),0,y+.083,0,a)}
-  lmA(dm,lDome(rd*.9,24),0,y+.108,0);for(let i=0;i<16;i++){const a=i/16*Math.PI;lmA('gold',new THREE.TorusGeometry(rd*.905,.0012,3,16,Math.PI).rotateY(a),0,y+.108,0)}
+  lmA(dm,lDome(rd*.9,24),0,y+.108,0);for(let i=0;i<12;i++){const a=i/12*Math.PI;lmA('white',new THREE.TorusGeometry(rd*.905,.0014,3,18,Math.PI).rotateY(a),0,y+.108,0)}
   lmA(mat,lC(.012,.014,.04,8),0,y+.108+rd*.86,0);for(let i=0;i<8;i++){const a=i/8*Math.PI*2;lmA('white',lC(.0018,.0018,.03,4),Math.cos(a)*.014,y+.11+rd*.86,Math.sin(a)*.014)}
   lmA(dm,lDome(.012,8),0,y+.148+rd*.86,0);lmA('gold',new THREE.SphereGeometry(.006,8,6),0,y+.166+rd*.86,0);lmA('gold',lB(.002,.02,.002),0,y+.17+rd*.86,0);lmA('gold',lB(.01,.002,.002),0,y+.182+rd*.86,0)},
  shard(x,z,r,h=.55){lmAt(x,z,r);const t0=Math.PI/4+.2;
@@ -1632,9 +1633,91 @@ Object.assign(K,{
    lmA('steel',new THREE.CircleGeometry(.0058,8).applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(q)),sx*A*1.004,cy+sy*B*1.004,sz*C*1.004);k++}}
   lmA('dglass',lB(.05,.018,.004),0,0,C*.8)}
 });
+/* ---------- detailed town centres (pilot: London and Glasgow) ----------
+   A ring road with kerbs, centre dashes, pavements, lamps and moving cars; curved paths, hedges, bushes, flower beds,
+   mixed trees and people; stone embankments, bridges and boats on the rivers. Everything else is shared with the other plazas. */
+const RICH=new Set(['London','Glasgow']),CARS=[];
+LMM.road=toy(0x4a4e55,{roughness:.92});LMM.skin=toy(0xe2b48e,{roughness:.8});
+const carMat=toy(0xffffff,{vertexColors:true,roughness:.35,metalness:.15});
+// one small car: body (tinted per car), dark glass cabin and wheels, with vertex colours so a single instanced mesh draws them all
+const carGeo=(()=>{const parts=[[new THREE.BoxGeometry(.0105,.0042,.021).translate(0,.0036,0),1],[new THREE.BoxGeometry(.0094,.0034,.011).translate(0,.0072,-.0012),.22],[new THREE.BoxGeometry(.0098,.0006,.0105).translate(0,.0092,-.0012),1]];
+ for(const sx of[-1,1])for(const sz of[-1,1])parts.push([new THREE.CylinderGeometry(.0021,.0021,.0016,8).rotateZ(Math.PI/2).translate(sx*.0048,.0021,sz*.0068),.12]);
+ const pos=[],nor=[],col=[];for(const[g0,c]of parts){const g=g0.toNonIndexed();pos.push(...g.attributes.position.array);nor.push(...g.attributes.normal.array);for(let i=0;i<g.attributes.position.count;i++)col.push(c,c,c)}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));return g})();
+const RR={r0:.432,r1:.474,lane:[.443,.463]};
+function roadRing(){LM.s=1;LM.y0=0;lmAt(0,0);const{r0,r1}=RR;
+ lmA('road',new THREE.RingGeometry(r0,r1,72).rotateX(-Math.PI/2).translate(0,.0325,0));
+ lmA('path',new THREE.RingGeometry(r1,.497,72).rotateX(-Math.PI/2).translate(0,.0338,0));lmA('path',new THREE.RingGeometry(.416,r0,72).rotateX(-Math.PI/2).translate(0,.0338,0));
+ for(const r of[r0,r1])lmA('white',new THREE.RingGeometry(r-.0016,r+.0004,72).rotateX(-Math.PI/2).translate(0,.0342,0));
+ for(let i=0;i<56;i++){const a=i/56*Math.PI*2;lmAt(Math.cos(a)*.453,Math.sin(a)*.453,-a);lmA('white',lB(.0014,.0005,.009),0,.0328,0)}
+ // street lamps on both pavements
+ for(let i=0;i<28;i++){const a=i/28*Math.PI*2+(i%2)*.06,r=i%2?.424:.487;lmAt(Math.cos(a)*r,Math.sin(a)*r,-a);
+  lmA('dark',lC(.0013,.0018,.03,6),0,.034,0);lmA('dark',lB(.001,.001,.008).translate(0,0,(i%2?1:-1)*.004),0,.064,0);lmA('lamp',new THREE.SphereGeometry(.0028,6,4),0,.063,(i%2?1:-1)*.008)}}
+function addCars(n=18){const m=new THREE.InstancedMesh(carGeo,carMat,n),pal=[0xc0392b,0x2e6fb5,0xf2f2ee,0xb8bdc2,0xe8b830,0x3a8f5a,0x2b2e33,0xd46a2a];
+ m.matrixAutoUpdate=false;m.matrix.copy(LM.F);m.frustumCulled=false;m.castShadow=true;m.receiveShadow=true;const cars=[];
+ for(let i=0;i<n;i++){const lane=i%2,dir=lane?1:-1;cars.push({a:i/n*Math.PI*2+rnd()*.15,lane,dir,v:.035+rnd()*.02});m.setColorAt(i,new THREE.Color(pal[i%pal.length]))}
+ scene.add(m);lmMesh.push(m);CARS.push({m,cars});carTick(0)}
+const CQ={q:new THREE.Quaternion(),p:new THREE.Vector3(),s:new THREE.Vector3(1,1,1),m:new THREE.Matrix4(),Y:new THREE.Vector3(0,1,0)};
+let carT=0;function carTick(t){const dt=carT?Math.min((t-carT)/1e3,.1):0;carT=t;
+ for(const C of CARS){for(let i=0;i<C.cars.length;i++){const c=C.cars[i],r=RR.lane[c.lane];c.a+=c.dir*c.v*dt/r;
+   CQ.p.set(Math.cos(c.a)*r,.0325,Math.sin(c.a)*r);CQ.q.setFromAxisAngle(CQ.Y,-c.a+(c.dir>0?0:Math.PI));C.m.setMatrixAt(i,CQ.m.compose(CQ.p,CQ.q,CQ.s))}
+  C.m.instanceMatrix.needsUpdate=true}}
+// everything that fills a detailed plaza between and around the landmarks; rep holds the landmark footprints and rivers
+function richDetails(rep){LM.s=1;LM.y0=0;const lms=rep.filter(e=>e[0]!=='~river'),rivers=rep.filter(e=>e[0]==='~river').map(([,pts,w])=>[pts.map(([x,z])=>{const d=Math.hypot(x,z),m=.47-w/2;return d>m?[x*m/d,z*m/d]:[x,z]}),w]);
+ const rDist=(x,z,pts)=>{let best=1e9;for(let k=0;k<pts.length-1;k++){const[a,b]=pts[k],[c,d]=pts[k+1],dx=c-a,dz=d-b,t=clamp(((x-a)*dx+(z-b)*dz)/(dx*dx+dz*dz),0,1);best=Math.min(best,Math.hypot(x-a-t*dx,z-b-t*dz))}return best};
+ const inRiver=(x,z,m)=>rivers.some(([pts,w])=>rDist(x,z,pts)<w/2+m);
+ const free=(x,z,m)=>Math.hypot(x,z)<.405-m&&!inRiver(x,z,m)&&!lms.some(L=>x>L[1]-m&&x<L[3]+m&&z>L[2]-m&&z<L[4]+m);
+ // rivers: stone embankment walls (stopping short of the road), bridge parapets where the road crosses, and boats
+ for(const[pts,w]of rivers){for(let k=0;k<pts.length-1;k++){const[a,b]=pts[k],[c,d]=pts[k+1],L=Math.hypot(c-a,d-b),n=Math.ceil(L/.02),ang=Math.atan2(c-a,d-b);
+   for(let j=0;j<n;j++){const t=(j+.5)/n,x=a+(c-a)*t,z=b+(d-b)*t;if(Math.hypot(x,z)>.412)continue;lmAt(x,z,ang);for(const s of[-1,1])lmA('gran',lB(.0045,.011,L/n+.0006),s*(w/2+.002),.028,0)}}
+  for(let k=0;k<pts.length-1;k++){const[a,b]=pts[k],[c,d]=pts[k+1];for(let j=0;j<40;j++){const t1=j/40,t2=(j+1)/40,r1=Math.hypot(a+(c-a)*t1,b+(d-b)*t1),r2=Math.hypot(a+(c-a)*t2,b+(d-b)*t2);
+   if((r1-.453)*(r2-.453)<=0){const x=a+(c-a)*t1,z=b+(d-b)*t1,ang=Math.atan2(z,x);for(const r of[RR.r0-.002,RR.r1+.002]){lmAt(Math.cos(ang)*r,Math.sin(ang)*r,-ang);lmA('white',lB(.0028,.007,w+.03),0,.032,0)}}}}
+  let boats=0;for(let k=0;k<pts.length-1&&boats<3;k++){const[a,b]=pts[k],[c,d]=pts[k+1],ang=Math.atan2(c-a,d-b);for(const t of[.3,.72]){const x=a+(c-a)*t,z=b+(d-b)*t;if(Math.hypot(x,z)>.36||boats>=3)continue;
+   lmAt(x+Math.cos(ang)*w*.18*(boats%2?1:-1),z-Math.sin(ang)*w*.18*(boats%2?1:-1),ang);const hull=new THREE.Shape([new THREE.Vector2(-.0065,-.016),new THREE.Vector2(.0065,-.016),new THREE.Vector2(.0065,.006),new THREE.Vector2(0,.019),new THREE.Vector2(-.0065,.006)]);
+   lmA('white',new THREE.ExtrudeGeometry(hull,{depth:.005,bevelEnabled:false}).rotateX(Math.PI/2).translate(0,.034,0),0,0,0);lmA('dark',lB(.0132,.0012,.035).translate(0,0,.0015),0,.029,0);lmA(boats%2?'red':'blue',lB(.0095,.005,.014),0,.034,-.004);lmA('win',lB(.0097,.002,.012),0,.0362,-.004);lmA('white',lB(.01,.001,.015),0,.039,-.004);boats++}}}
+ // curved paths from the inner pavement towards the middle, with a round paved square where they meet
+ const pathPts=[],starts=[];lmAt(0,0);lmA('path',lC(.05,.05,.0012,24),0,.03,0);lmA('path',lC(.054,.054,.0008,24),0,.03,0);
+ for(let i=0;i<6;i++){let a=i/6*Math.PI*2+.25;if(inRiver(Math.cos(a)*.41,Math.sin(a)*.41,.02))a+=.35;starts.push(a);
+  const S=[Math.cos(a)*.418,Math.sin(a)*.418],C=[Math.cos(a+.45)*.27,Math.sin(a+.45)*.27],E=[Math.cos(a+.7)*.05,Math.sin(a+.7)*.05];let prev=S;
+  for(let j=1;j<=16;j++){const t=j/16,u=1-t,P=[u*u*S[0]+2*u*t*C[0]+t*t*E[0],u*u*S[1]+2*u*t*C[1]+t*t*E[1]],mx=(prev[0]+P[0])/2,mz=(prev[1]+P[1])/2;
+   if(!inRiver(mx,mz,.004)){const L=Math.hypot(P[0]-prev[0],P[1]-prev[1]);lmAt(mx,mz,Math.atan2(P[0]-prev[0],P[1]-prev[1]));lmA('path',lB(.02,.0012,L+.002),0,.03,0);lmAt(P[0],P[1]);lmA('path',lC(.01,.01,.0012,10),0,.03,0);pathPts.push([mx,mz,Math.atan2(P[0]-prev[0],P[1]-prev[1])])}prev=P}}
+ // a low hedge just inside the pavement, broken for the paths and rivers
+ for(let i=0;i<90;i++){const a=(i+.5)/90*Math.PI*2,x=Math.cos(a)*.407,z=Math.sin(a)*.407;if(starts.some(s=>Math.abs(Math.atan2(Math.sin(a-s),Math.cos(a-s)))<.07)||inRiver(x,z,.01)||lms.some(L=>x>L[1]-.005&&x<L[3]+.005&&z>L[2]-.005&&z<L[4]+.005))continue;
+  lmAt(x,z,-a);lmA('tree',lB(.006,.008,.0292),0,.03,0)}
+ // benches and people along the paths
+ pathPts.forEach(([x,z,ang],i)=>{if(i%5===2&&free(x+Math.cos(ang)*.016,z-Math.sin(ang)*.016,.004)){lmAt(x+Math.cos(ang)*.016,z-Math.sin(ang)*.016,ang+Math.PI/2);lmA('trunk',lB(.014,.0025,.005),0,.033,0);lmA('trunk',lB(.014,.005,.0012),0,.035,.0022)}});
+ const cl=['red','blue','yellow','white','dark','orange','copper'];
+ for(let i=0;i<70;i++){let x,z;if(i<46){const p=pathPts[Math.floor(rnd()*pathPts.length)];if(!p)continue;x=p[0]+(rnd()-.5)*.012;z=p[1]+(rnd()-.5)*.012;if(!free(x,z,.002)&&Math.hypot(x,z)<.4)continue}
+  else{const a=rnd()*Math.PI*2,r=i%2?.424:.486;x=Math.cos(a)*r;z=Math.sin(a)*r;if(inRiver(x,z,.004))continue}
+  lmAt(x,z);lmA(cl[i%cl.length],lC(.0017,.0021,.0072,6),0,.031,0);lmA('dark',lC(.0011,.0013,.0035,5),0,.031,0);lmA('skin',new THREE.SphereGeometry(.0017,6,5),0,.0402,0)}
+ // bushes, flower beds and a mix of round and conical trees in the free lawn
+ for(let i=0;i<140;i++){const a=rnd()*Math.PI*2,r=Math.sqrt(rnd())*.39,x=Math.cos(a)*r,z=Math.sin(a)*r;
+  if(pathPts.some(p=>Math.hypot(p[0]-x,p[1]-z)<.018))continue;
+  if(i%4===0){if(!free(x,z,.02))continue;lmAt(x,z);if(i%8===0){lmA('trunk',lC(.0022,.003,.012,6),0,.03,0);lmA('tree',lCone(.012,.034,9),0,.038,0);lmA('tree',lCone(.009,.022,9),0,.056,0)}else{lmA('trunk',lC(.0025,.0032,.016,6),0,.03,0);lmA(rnd()<.5?'tree':'tree2',new THREE.SphereGeometry(.014,8,6).scale(1,1.1,1),0,.056,0);lmA('tree2',new THREE.SphereGeometry(.009,7,5),.006,.064,.004)}}
+  else if(i%4===1){if(!free(x,z,.012))continue;lmAt(x,z);lmA('path',lC(.011,.012,.002,12),0,.03,0);lmA('lawn',lC(.0095,.0095,.0028,12),0,.03,0);for(let j=0;j<5;j++){const b=j/5*Math.PI*2;lmA(j%2?'flower':'flower2',new THREE.SphereGeometry(.0028,5,4),Math.cos(b)*.0055,.0345,Math.sin(b)*.0055)}}
+  else{if(!free(x,z,.008))continue;lmAt(x,z);lmA(i%3?'tree':'tree2',new THREE.SphereGeometry(.0075,7,5).scale(1.2,.8,1),0,.034,0)}}
+ lmAt(0,0);addCars()}
+// Westminster's honey-coloured limestone
+LMM.honey=toy(0xd2b783,{roughness:.8});
+Object.assign(K,{
+ // the Finnieston Crane: a lattice tower with a long cantilever truss jib, machinery house, counterweight and hook
+ fcrane(x,z,r,h=.22,len=.26){lmAt(x,z,r);const t=.0022,P=[[-1,-1],[1,-1],[-1,1],[1,1]],b0=.017,b1=.011,bays=5;
+  lmA('conc',lB(.05,.006,.05));
+  for(const[a,c]of P)lSeg('dark',[a*b0,.006,c*b0],[a*b1,h,c*b1],t*1.4);
+  for(let i=0;i<=bays;i++){const y=.006+(h-.006)*i/bays,bb=b0+(b1-b0)*i/bays;for(let f=0;f<4;f++){const[a,c]=P[[0,1,3,2][f]],[a2,c2]=P[[0,1,3,2][(f+1)%4]];lSeg('dark',[a*bb,y,c*bb],[a2*bb,y,c2*bb],t);
+   if(i<bays){const y2=.006+(h-.006)*(i+1)/bays,b2=b0+(b1-b0)*(i+1)/bays;lSeg('dark',[a*bb,y,c*bb],[a2*b2,y2,c2*b2],t*.8)}}}
+  // jib: top and bottom chords on both sides with zig-zag bracing, from the counterweight end to the tip
+  const x0=-len*.3,x1=len*.7,yb=h+.004,yt=h+.026,n=14;
+  for(const s of[-1,1]){lSeg('dark',[x0,yb,s*.009],[x1,yb,s*.009],t*1.3);lSeg('dark',[x0,yt,s*.009],[x1-.02,yt-.004,s*.009],t*1.3);
+   for(let i=0;i<n;i++){const xa=x0+(x1-x0)*i/n,xb=x0+(x1-x0)*(i+1)/n,ya=i%2?yb:yt-.004*(i/n),yc=i%2?yt-.004*((i+1)/n):yb;lSeg('dark',[xa,ya,s*.009],[xb,yc,s*.009],t*.8)}}
+  for(let i=0;i<=n;i+=2){const xa=x0+(x1-x0)*i/n;lSeg('dark',[xa,yb,-.009],[xa,yb,.009],t*.8);lSeg('dark',[xa,yt-.004*(i/n),-.009],[xa,yt-.004*(i/n),.009],t*.8)}
+  lmA('dark',lB(.034,.022,.026),-.004,yt,0);lmA('dark',lGable(.026,.034,.008).rotateY(Math.PI/2),-.004,yt+.022,0);for(let i=0;i<3;i++)lmA('win',lB(.006,.006,.002).translate(0,0,.0135),-.014+i*.01,yt+.009,0);
+  lmA('dark',lB(.03,.024,.024),x0+.014,yb-.022,0);
+  lSeg('steel',[x1*.82,yb,0],[x1*.82,h*.55,0],.0012);lmA('dark',lB(.006,.006,.006),x1*.82,h*.55-.006,0)}
+});
 // each place: a list of [kit item, x, z, turn, ...extra]; the plaza frame has radius .5, north is -z
 const LANDMARKS={
- 'London':[['river',[[-.48,.06],[-.2,.1],[.05,.0],[.25,.04],[.48,.02]],.07],['clockTower',-.3,-.07,0],['gothicHall',-.2,-.04,.15,.2,.07,.07],['victoria',-.09,-.035,0],['wheel',-.2,.23,.3],
+ 'London':[['river',[[-.48,.06],[-.2,.1],[.05,.0],[.25,.04],[.48,.02]],.07],['clockTower',-.3,-.07,0,.42,'honey'],['gothicHall',-.2,-.04,.15,.2,.07,.07,'honey'],['victoria',-.09,-.035,0,'honey'],['wheel',-.2,.23,.3],
   ['dome',-.01,-.2,0,.07],['gherkin',.19,-.23,0],['shard',.1,.14,0],['towerBridge',.3,.03,0],['slim',.3,-.2,0,.26,.05,'glass'],['slim',.22,-.3,0,.22,.04,'dglass'],['trees',[[-.38,.2],[-.32,.28],[-.1,.25],[.0,.3],[-.25,-.25],[.36,.2],[.42,-.12]],1]],
  'Birmingham':[['libraryB',-.15,.0,0],['blob',.17,.12,0],['hall',.06,-.25,0,.22],['slim',.27,-.1,0,.3,.05,'glass'],['river',[[-.45,.34],[.45,.31]],.04],['trees',[[-.3,.1],[-.25,.2],[.0,.12],[.3,.28]],1]],
  'Manchester':[['hall',-.1,-.08,0,.24],['slim',.15,.05,0,.42,.05,'glass',true],['slim',.05,-.25,0,.25,.045,'dglass'],['river',[[-.45,.22],[-.1,.27],[.45,.2]],.045],['trees',[[-.3,.12],[-.2,.18],[.32,-.2],[0,.12]],1]],
@@ -1643,7 +1726,7 @@ const LANDMARKS={
  'Liverpool':[['liver',-.05,.05,0],['river',[[-.48,.22],[.48,.2]],.09],['church',.15,-.18,0,'central',.26,'sand'],['dome',-.2,-.18,0,.05,'stone','lead',false],['ship',.25,.21,1.5,.18],['trees',[[-.3,-.05],[.3,-.02],[.0,-.32]],1]],
  'Newcastle':[['river',[[-.48,.12],[.48,.1]],.08],['archBridge',-.05,.11,0],['archBridge',.18,.11,0,.26,'white'],['keep',-.25,-.16,0],['angel',-.22,.27,0],['church',.12,-.2,0,'spire',.16],['trees',[[-.3,.3],[.0,.3],[.32,-.15]],1]],
  'Middlesbrough':[['river',[[-.48,-.02],[.48,.0]],.09],['transporter',0,0,0],['crane',-.3,.22,0,.15],['modern',.22,.2,0],['trees',[[-.25,-.2],[.25,-.2],[0,.28]],1]],
- 'Glasgow':[['river',[[-.48,.2],[.0,.23],[.48,.2]],.08],['armadillo',.1,.07,Math.PI/2],['crane',-.3,.1,-Math.PI/2,.22,'dark',.24],['slim',.14,.37,0,.28,.035,'steel'],['hydro',-.15,.065,-Math.PI/2],['goma',-.2,-.25,0],['wellington',-.2,-.06,0,1.5],['church',.07,-.33,0,'spire',.2,'gran'],['hall',.2,-.15,0,.19,'sand'],['trees',[[-.04,-.1],[-.36,-.06],[.37,.02],[-.18,.36],[.33,.32]],1]],
+ 'Glasgow':[['river',[[-.48,.2],[.0,.23],[.48,.2]],.08],['armadillo',.1,.07,Math.PI/2],['fcrane',-.3,.1,-Math.PI/2,.22,.26],['slim',.14,.37,0,.28,.035,'steel'],['hydro',-.15,.065,-Math.PI/2],['goma',-.18,-.23,0],['wellington',-.2,-.06,0,1.5],['church',.08,-.31,0,'spire',.2,'gran'],['hall',.2,-.15,0,.19,'sand'],['trees',[[-.04,-.1],[-.36,-.06],[.37,.02],[-.18,.36],[.33,.32]],1]],
  'Edinburgh':[['castle',-.15,-.02,.2,.95,'gran',.12],['scott',.25,.16,0,.32],['church',.23,-.23,0,'central',.16,'gran'],['trees',[[0,.25],[-.3,.25],[.35,-.05],[.08,.18]],1]],
  'Aberdeen':[['gothicHall',0,-.02,0,.26,.09,.1,'gran'],['church',-.15,.18,.2,'spire',.16,'gran'],['ship',.2,.22,0,.18],['river',[[.0,.32],[.48,.28]],.08],['trees',[[-.3,-.1],[.25,-.2]],1]],
  'Dundee':[['river',[[-.48,.2],[.48,.18]],.1],['vda',.0,.05,.3],['ship',.22,.19,1.6,.18,'discovery'],['church',-.23,-.2,0,'tall',.14],['trees',[[.25,-.2],[-.3,.05]],1]],
@@ -1686,19 +1769,20 @@ function buildPlaza(name,cx,cz,R){
  LM.s=1;LM.F.compose(new THREE.Vector3(cx,y0,cz),new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),rot),new THREE.Vector3(k,k,k));lmAt(0,0);
  // plinth: stone sides, lawn top, a paved ring walk and a kerb
  lmA('conc',new THREE.CylinderGeometry(.5,.51,dep,40,1,true).translate(0,.03-dep/2,0));lmA('lawn',new THREE.CircleGeometry(.5,40).rotateX(-Math.PI/2).translate(0,.03,0));
- lmA('path',new THREE.RingGeometry(.43,.47,40).rotateX(-Math.PI/2).translate(0,.032,0));lmA('path',new THREE.RingGeometry(.5-.012,.5,40).rotateX(-Math.PI/2).translate(0,.034,0));
- plazaKit();
+ const rich=RICH.has(name);LM.rich=rich;
+ lmA('path',new THREE.RingGeometry(.5-.012,.5,40).rotateX(-Math.PI/2).translate(0,.034,0));
+ if(rich)roadRing();else{lmA('path',new THREE.RingGeometry(.43,.47,40).rotateX(-Math.PI/2).translate(0,.032,0));plazaKit()}
  // landmarks in small towns are drawn larger so they still stand above the houses
  LM.s=clamp(1.75-.7*R,1,1.3);LM.y0=.03;
  const inv=new THREE.Matrix4().copy(LM.F).invert(),rep=[];
  for(const it of(LANDMARKS[name]||LM_GENERIC)){const[f,...a]=it;const before={};for(const k in LM.bins)before[k]=LM.bins[k].length;K[f](...a);
   // footprint of this landmark in the plaza frame (used by the layout check in testing)
   if(f==='river')rep.push(['~river',a[0],a[1]]);else if(f!=='trees'&&f!=='tree'){const bb=new THREE.Box3(),v=new THREE.Vector3();for(const k in LM.bins)for(let i=before[k]||0;i<LM.bins[k].length;i++){const p=LM.bins[k][i].attributes.position;for(let j=0;j<p.count;j+=3){v.fromBufferAttribute(p,j).applyMatrix4(inv);bb.expandByPoint(v)}}rep.push([f,+bb.min.x.toFixed(3),+bb.min.z.toFixed(3),+bb.max.x.toFixed(3),+bb.max.z.toFixed(3),+bb.max.y.toFixed(3)])}}
- LM_REPORT[name]=rep;LM.y0=0;
+ LM_REPORT[name]=rep;LM.y0=0;if(rich){richDetails(rep);LM.rich=false}
  return{y:y0,x:cx,z:cz}}
 // the zoom limit eases from 6 down to 1.4 when the view is centred on or near a town plaza, so the miniatures can be seen close up;
 // it rises slowly again away from them, so the camera drifts back out rather than jumping
-function zoomTick(){if(!PLAZAS.length)return;const t=controls.target;let e=1e9;for(const p of PLAZAS)e=Math.min(e,Math.hypot(t.x-p.x,t.z-p.z)-p.R);
+function zoomTick(){if(!PLAZAS.length)return;carTick(performance.now());const t=controls.target;let e=1e9;for(const p of PLAZAS)e=Math.min(e,Math.hypot(t.x-p.x,t.z-p.z)-p.R);
  const u=clamp((e-.3)/1.5,0,1),want=1.4+4.6*u*u*(3-2*u),md=controls.minDistance;controls.minDistance=want<md?want:md+(want-md)*.06;
  const nr=clamp(camera.position.distanceTo(t)*.08,.06,.5);if(Math.abs(nr-camera.near)>.01){camera.near=nr;camera.updateProjectionMatrix()}}
 // substations that sit in a town centre move to the plaza's edge, so their lines and yards stay off it
