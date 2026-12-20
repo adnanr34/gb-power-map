@@ -35,8 +35,9 @@ Live at **https://adnanr34.github.io/gb-power-map/**
 - **Batteries:** twelve of the largest battery storage sites, modelled in Blender, show live charging (blue light
   strips) or discharging (green) from Elexon unit data; the stats bar shows the national battery figure from every
   battery unit Elexon lists. Sites and connections from NESO's Transmission Entry Capacity register.
-- **Main menu:** shown each time the map opens (not for shared links), with a close-up of one of the map's wind turbines
-  spinning at Britain's live wind output and today's wind figure. Press the title, or *Back to the welcome screen* in Help, to open it again.
+- **Main menu:** a full-screen title screen shown each time the map opens (not for shared links): one of the map's wind
+  turbines on a hilltop, spinning at Britain's live wind output, with the menu (Start exploring, Guided tour, How it works,
+  About the data, Text view) on the right. Arrow keys move through the menu. Press the title, or *Back to the welcome screen* in Help, to open it again.
 - **Guided tour:** *Take the 2-minute tour* (welcome screen or Help) plays through four chapters with live figures in
   plain words: making power, moving it (the supergrid lit up, and the live 50 Hz frequency), delivering it, and a
   finale where streams of light from every running source pour into a Blender-made example street that shows substations, the underground cable,
