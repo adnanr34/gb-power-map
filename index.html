@@ -423,7 +423,7 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
   <p><span class="tag t-e">Estimated</span> Other stations share their fuel’s national total in proportion to their size. Rooftop solar is estimated. Regional carbon intensity is NESO’s estimate and forecast, from the Carbon Intensity API.</p>
   <p><span class="tag t-x">Modelled</span> Power flowing along each line, and the Scotland–England figure, come from a simplified model of the network, not from measurements.</p>
   <p><span class="tag t-i">Illustrated</span> Station locations and sizes are approximate (about 2025). Hills are exaggerated about 20 times. Buildings and landmarks are miniatures, not to scale. Clouds, rain and wind follow current weather at about 25 places, from Open-Meteo, every 15 minutes.</p>
-  <p>If the live data can’t be reached, the map shows the most recent saved figures and says how old they are. The other scenario tabs are made-up situations you can adjust.</p></details>
+  <p>If the live data can’t be reached, the map shows saved figures instead (refreshed about every half hour) and says how old they are. The other scenario tabs are made-up situations you can adjust.</p></details>
  <details><summary>Glossary</summary>
   <dl>
    <dt>Power: MW and GW</dt><dd>How fast electricity is being made or used right now. 1 gigawatt (GW) is 1,000 megawatts (MW). Britain usually uses somewhere between about 15 and 45 GW.</dd>
@@ -2153,9 +2153,12 @@ function liveStatus(){const el=$('live');if(state.scen!=='live'){el.hidden=true;
  const age=(Date.now()-new Date(LIVE.at))/60000,fresh=age<20,today=new Date(LIVE.at).toDateString()===new Date().toDateString();
  const ago=age<90?Math.round(age)+' min ago':Math.round(age/60)+' h ago';
  el.className=fresh?'on':'';$('liveDot').className=el.className;
- el.innerHTML=`<i></i><span>${liveSrc==='direct'?'Live':'Latest'} Elexon data for ${ukTime(LIVE.at,!today)} UK time (${ago})${liveSrc==='direct'?', refreshing every 5 minutes':fresh?'':'. This view can\u2019t fetch new data itself, so it shows the latest saved snapshot'}.</span>`}
+ el.innerHTML=`<i></i><span>${liveSrc==='direct'?'Live':'Latest'} Elexon data for ${ukTime(LIVE.at,!today)} UK time (${ago})${liveSrc==='direct'?', refreshing every 5 minutes':fresh?'':'. Live data can\u2019t be reached from here, so this shows the latest saved snapshot'}.</span>`}
 function applyLive(d,src){if(!d||!d.fuel||!d.at)return;if(src!=='direct'&&d.at<=LIVE.at&&liveSrc!=='embedded')return;if(d.at<LIVE.at)return;LIVE=d;liveSrc=src;if(state.scen==='live'){syncUI();update();setMood(liveMood())}else liveStatus()}
-async function refreshLive(){try{applyLive(await fetchLive(),'direct')}catch(e){}}
+// saved figures, refreshed every half hour by a free GitHub Actions job: used when Elexon can't be reached
+const SAVED_URL='https://raw.githubusercontent.com/adnanr34/gb-power-map/data/live.json';
+async function fetchSaved(){const r=await fetch(SAVED_URL,{cache:'no-cache'});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
+async function refreshLive(){try{applyLive(await fetchLive(),'direct')}catch(e){try{applyLive(await fetchSaved(),'saved')}catch(e2){}}}
 async function watchDb(){try{const db=await window.claude?.use?.('db');if(!db)return;db.doc('live/latest').onSnapshot(sn=>{if(sn.exists)applyLive(sn.data(),'db')},()=>{})}catch(e){}}
 function liveMood(){const d=new Date((VIEW||LIVE).at),h=+d.toLocaleString('en-GB',{timeZone:'Europe/London',hour:'numeric',hour12:false})+d.getUTCMinutes()/60,doy=(d-new Date(d.getUTCFullYear(),0,0))/864e5,len=12+4.5*Math.cos(2*Math.PI*(doy-172)/365),o=Math.abs(h-12.3)-len/2;return o<-.7?'day':o<.9?'dusk':'night'}
 /* ---------- 24-hour replay: the grid as it was at any 5-minute step over the last day ---------- */

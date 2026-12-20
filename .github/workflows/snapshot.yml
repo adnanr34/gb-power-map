@@ -1,0 +1,33 @@
+# Saves the latest GB electricity figures (and the last 24 hours) every half hour, for free.
+# The map uses this file only when it can't reach Elexon directly (and in the Claude preview copy).
+# It goes to a separate "data" branch as a single commit that is replaced each time, so the
+# repository doesn't grow and the GitHub Pages site isn't rebuilt on every run.
+name: Data snapshot
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: snapshot
+  cancel-in-progress: false
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the figures from Elexon and the Carbon Intensity API
+        run: |
+          python3 tools/snapshot.py > live.json
+          python3 -c "import json; d = json.load(open('live.json')); assert d['at'] and d['fuel'], 'empty snapshot'; print('snapshot for', d['at'])"
+      - name: Replace the data branch with the new file
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir out && mv live.json out/ && cd out
+          git init -q -b data
+          git add live.json
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Data snapshot $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data
