@@ -44,6 +44,9 @@ Live at **https://adnanr34.github.io/gb-power-map/**
   finale where streams of light from every running source pour into a Blender-made example street that shows substations, the underground cable,
   the green street substation and homes with rooftop solar, with power flowing as glowing dots. Station cards show
   how many homes' average use each station covers (Ofgem's typical 2,500 kWh a year).
+  Fifteen steps (since 2026-12-20) cover demand and the mix, wind, solar, nuclear, biomass at Drax, gas, pumped hydro,
+  links to other countries, the step-up to the transmission network, mains frequency, Scotland's wind heading south,
+  the street, the home and the live mix, ending with the live carbon intensity when that service has data.
   The journey runs in a clear daytime presentation look with only a few major city labels. The camera moves in smooth
   arcs and always ends north up (street and home shots use an isometric angle). Coloured columns show each source
   on the map, keys tie the text's colours to the map, the station steps explain how nuclear, gas, solar and pumped hydro

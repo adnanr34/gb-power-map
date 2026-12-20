@@ -2,6 +2,37 @@
 
 Planned updates, in suggested order. Tick items off as they're done. Reordered on 2026-12-20 now that detailed models can be made in Blender.
 
+## How every update is checked (added 2026-12-20)
+
+Every item below goes through these steps before it's marked done. Items also list their own extra checks.
+
+### A. Quality and performance checks (before every release)
+1. **No errors:** a scripted run through the main features (menu, map, journey, 24-hour replay, what-ifs, text view, 2D lite map) on a desktop-sized and a phone-sized screen, with no errors in the browser console.
+2. **Accessibility:** an automated WCAG 2.1 AA audit (axe) with zero issues on desktop and phone; everything usable by keyboard alone; labels for screen readers; reduced-motion respected; colours checked with the colour-blind palette.
+3. **Speed budget** (baseline re-measured 2026-12-20, every drawing pass in a frame added up, shadows included): the normal map view costs about 2.0 million triangles and 340–390 draw calls on desktop and phone; the page itself about 870 KB (350 KB compressed); detailed models load only when you fly close. A new feature shouldn't add more than about a third to that, or must say why. (Item 1 recorded 1.1 million triangles and 150 draw calls on 2026-12-19; the models added since then probably explain most of the rise, but the two may not have been measured the same way. A speed check-up is due, see C.)
+4. **Looks right at every size:** screenshots at six widths, from a small phone (320 px) to a large screen (1920 px), with nothing cut off or overlapping.
+5. **Data cases:** live, replay, what-ifs, night and day, zero and negative figures (for example no sun, exporting, power flowing north), and the live feed failing (the free saved snapshot takes over).
+6. **Facts:** every new fact checked against a current official source; estimates and modelled figures labelled as such.
+7. **Leaves things as it found them:** features that change the view (the journey, for example) put the visitor's settings back afterwards.
+8. **Both copies updated:** the GitHub Pages site checked to be serving the new version, and the preview copy updated.
+
+### B. User testing (Claude plays the visitor)
+For every item people will see, Claude takes on each of these visitors in turn, tries a set of everyday tasks on the real page at their screen size, and reports what they liked, what confused them, what didn't work and what they'd change. Fixes are made and the test repeated before release, and a short summary goes to the owner.
+
+| Visitor | Screen | What they're like |
+|---|---|---|
+| Curious adult | Phone | Knows nothing about electricity; short attention span; wants a simple answer |
+| School student (14–16) | Laptop | Doing homework; needs clear facts and units they can quote |
+| Energy-savvy visitor | Large screen | An engineer or journalist checking that figures and wording are accurate |
+| Keyboard and screen-reader user | Desktop | Can't use a mouse or can't see the map; relies on labels and the text view |
+| Older phone, slow connection | Small phone | Low patience for loading; checks the 2D lite map and the saved data |
+| Colour-blind visitor | Laptop | Red-green colour blindness; checks charts and keys can be read without colour |
+
+Typical tasks: "Where does my power come from right now?", "Is now a good time to run the washing machine?", "Which countries are sending us power?", "Why is Scotland's power going south?", "Find Drax and say what it burns". This is a simulation: it catches most problems early but isn't a substitute for real visitors, so the feedback button (item 16) will add real views later.
+
+### C. Every five items
+Next due now (items 5–9 have been built since item 1). A full check-up like item 1: speed on desktop and phone against the baseline, a full accessibility audit, and a review of the whole site as a first-time visitor.
+
 ## Next up
 
 1. **Performance, quality and accessibility review** (started 2026-12-19)
@@ -80,11 +111,20 @@ Planned updates, in suggested order. Tick items off as they're done. Reordered o
    - [x] Tour v2 (2026-12-20): four chapters (Making power, Moving power, Delivering power, Where your power comes from), 16 stops; auto-play with a progress bar (off for reduced motion; pauses when you take over the map); slow camera drifts, a pulsing marker on each subject, counting-up figures, a mix donut and a voltage ladder
    - [x] How the transmission network works: step-up at Drax with its lines lit, the 400 kV / 275 kV supergrid glowing with pulses in the direction of flow, balancing with Britain's live mains frequency from Elexon on a dial, and the Scotland–England lines
    - [x] Finale: streams of light from every running source flow into the example street, sized by live output, with "of every 10 kettles boiled right now" in the mix's colours
-   - [ ] Later: spoken narration, and more example places (a farm, a factory)
+   - [x] Renamed **Your power's journey** (2026-12-20), started from the main menu; Back/Play/Next with auto-play off by default; the subject kept clear of the card; a tidier screen while it runs
+   - [x] Journey v3 (2026-12-20): clear daytime presentation look with only major city labels; smooth camera arcs that always end north up (isometric for the street and home); coloured columns for each source; colour keys tying the text to the map; how nuclear, gas and solar work; the list of connected countries; ends on the normal live view with all layers on; the visitor's settings come back if they leave early
+   - [x] Journey v4 (2026-12-20): 15 steps from an outside review, checked and corrected: demand and mix together, wind, solar (wording for day, cloud and night), nuclear, a new biomass step at Drax (coal closed in 2024; Drax's 2027 contract), gas, pumped hydro (making power or not, other hydro, batteries), links to other countries (pink cables, exporting wording, Northern Ireland described correctly), step-up and the transmission network in one pull-back, mains frequency (accurate wording on 50 Hz), Scotland's wind heading south (or north), street, home, "mixed like water", and a live carbon figure at the end when the carbon service has data. Busiest running station shown if a named one is off; a note if live figures fail; no 0% slices; closed coal sites hidden; solar ring centred on the panels; a note on the 2D lite map where the 3D visuals don't show
+   - [x] Checks (2026-12-20): section A passed (no errors; zero accessibility issues on desktop and phone; six widths; live, replay, what-if, night, exporting, reversed flow and missing data; settings restored when leaving early or via Menu; lite map); section B visitor test done, findings below
+   - [ ] From the visitor test: colour-blind visitors can't tell imports from "other", or nuclear from hydro, by colour alone (labels in the card still name them); consider patterns or a colour-blind palette for source colours
+   - [ ] From the visitor test: 15 steps is still long on a phone and most cards scroll there; consider a "short version" (about 6 steps)
+   - [ ] The live carbon figure depends on the Carbon Intensity service, which had no new data after 17:30 on 19 December 2026; it appears automatically when the service publishes again
+   - [ ] Later: spoken narration, a glossary button in the card, and more example places (a farm, a factory)
 
 
 10. **Forecast mode (next 24 hours)**
    - Best time to use electricity: "Cleanest hours today: 1–5am"
+   - Checks: forecasts compared with what actually happened over a week; clearly labelled as a forecast; works when the forecast feed is down
+   - User test: "When should I charge my car today?" answered by each visitor in under a minute
 
 
 11. **Who runs the network: regions by operator**
@@ -92,20 +132,29 @@ Planned updates, in suggested order. Tick items off as they're done. Reordered o
    - Distribution network operators (local networks): the 14 licence areas, run by six companies, with outlines and names
    - Tap a region to see who runs it and what that means for you, e.g. who to call in a power cut (105 in GB)
    - Link to the carbon-intensity layer, which already uses these 14 regions
+   - Checks: region outlines and company names against official sources; region colours readable for colour-blind visitors; speed budget with outlines on
+   - User test: "Who do I call in a power cut where I live?"
 
 
 12. **Tea-time mode (the kettle effect)**: TV pickup spikes from simultaneous kettle boils during ad breaks, soap credits and match half-times
    - Live 50 Hz frequency dial showing supply and demand balanced second by second
    - How balancing works: why pumped storage and batteries matter
+   - Checks: frequency figures and spike sizes against Elexon and NESO; works in replay
+   - User test: the curious adult and the student explain the kettle effect back in their own words
 
 
 13. **Wind curtailment**: when wind farms are paid to switch off because the grid can't carry the power
+   - Checks: curtailment figures against Elexon balancing data; clearly says what's measured and what's estimated
+   - User test: the energy-savvy visitor checks the wording on payments is fair
 
 
 14. **Future grid**: what's planned, e.g. new transmission lines (Eastern Green Link), Hinkley Point C, Sizewell C, more offshore wind and batteries, the clean-power goals. Built first; history mode then reuses its timeline machinery.
+   - Checks: dates and capacities against official project sources; planned items look clearly different from built ones; speed budget with new models
 
 
 15. **History of the grid**: how the grid and generation have changed over the last century, with fly-bys, the changing energy mix, and new transmission lines and power stations being built
+   - Checks: historic figures against official statistics (DESNZ Energy Trends and DUKES); speed budget while the timeline plays
+   - User test: the student uses it for a homework question
 
 
 16. **Sharing and reach**
@@ -113,19 +162,25 @@ Planned updates, in suggested order. Tick items off as they're done. Reordered o
     - Save the current view as a picture
     - Schools mode: short lessons and quizzes built on the tour and history mode
     - Feedback button and privacy-friendly usage counts
+    - Checks: previews tested in common apps; no personal data collected; privacy note updated
 
 
 17. **Your bill explained**: why household bills don't move minute by minute with the wholesale market
+   - Checks: price-cap figures against Ofgem's latest published cap; date stamped
+   - User test: the curious adult reads it on a phone and explains their bill back
 
 
 18. **Demand side**: what uses electricity (homes, industry, EV charging, heat pumps) and how that's changing. City demand is currently shared out by population.
+   - Checks: demand figures against official statistics; estimates labelled
 
 
 19. **Polish and extras**
     - Mobile bar layout
     - Prices
+    - Checks: the six-width screenshot check on every bar change
 
 20. **Blender landmarks for other towns**: Cardiff, Edinburgh, Belfast, Manchester and others, added one town at a time alongside other work, since they're decoration rather than grid information. Seasonal looks (autumn trees, snowy winter, spring flowers) also fit here
+   - Checks: each town's file size and triangle count within the budget; loads only when you fly close
 
 ## Why this order (2026-12-20)
 
@@ -133,3 +188,4 @@ Planned updates, in suggested order. Tick items off as they're done. Reordered o
 - Blender power stations, wind and batteries moved up: Blender makes these much better, and stations are what the map is about.
 - Town landmarks moved to the end: they're decoration, so they're added a town at a time alongside other work.
 - Future grid comes before history because it needs only a few new models.
+- From 2026-12-20 every item goes through the quality, speed and user-testing checks above before it's ticked off.
