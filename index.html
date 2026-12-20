@@ -287,6 +287,7 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
 .skip{position:fixed;left:12px;top:-60px;z-index:60;background:var(--ink);color:#fffaf0;font:600 14px var(--round);padding:10px 14px;border-radius:10px;text-decoration:none}.skip:focus{top:12px;outline:3px solid #f2b33d;outline-offset:2px}
 #tv{position:fixed;inset:0;z-index:50;background:#fbf8ef;overflow:auto;color:var(--ink)}
 .tvin{max-width:900px;margin:0 auto;padding:0 18px 40px}
+.tvbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 .tvhead{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;justify-content:space-between;background:#fbf8ef;padding:14px 0 10px;border-bottom:2px solid var(--line)}
 #tvH{margin:0;font:600 22px var(--round)}#tvH:focus{outline:none}
 .tvx{font:600 14px var(--round);padding:8px 14px;min-height:40px;border-radius:12px;background:var(--acc);color:#fff;border:0;flex-shrink:0}
@@ -427,7 +428,7 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
 
 <div id="scrim" hidden></div>
 <section id="tv" role="dialog" aria-modal="true" aria-labelledby="tvH" hidden>
- <div class="tvin"><div class="tvhead"><h2 id="tvH" tabindex="-1">GB power grid: the figures</h2><button id="tvClose" class="tvx">Back to the map</button></div>
+ <div class="tvin"><div class="tvhead"><h2 id="tvH" tabindex="-1">GB power grid: the figures</h2><div class="tvbtns"><button id="tvMenu">◂ Back to menu</button><button id="tvClose" class="tvx">Go to the map</button></div></div>
  <div id="tvBody"></div></div></section>
 
 <section id="sky" class="panel" role="dialog" aria-labelledby="skyH" hidden>
@@ -1863,7 +1864,9 @@ async function menuTurbineStart(){let cv=$('wlTurb');if(!cv||MENU3D.on)return;ME
  const T=[],mk=(x,z)=>{const g=new THREE.Group(),near=!T.length;for(const[geo,m]of tower){const me=new THREE.Mesh(geo,m);me.castShadow=me.receiveShadow=near;g.add(me)}
   const ro=new THREE.Mesh(rot,white);ro.castShadow=near;ro.position.copy(hub);g.add(ro);g.position.set(x,0,z);g.rotation.y=-.35;sc.add(g);T.push({ro,ph:x*3.1+z*1.7})};
  // one turbine up close, then the rest of the farm in staggered rows out to the horizon
- mk(0,0);for(let row=1;row<8;row++)for(let c=-4;c<=4;c++){const x=c*2.8+(row%2)*1.4-1.2,z=-row*3.4;if(Math.abs(x)<1.4&&row<2||x>.5&&row<4)continue;mk(x,z)}
+ // (a smaller farm on tall phone screens)
+ const tall=cv.clientHeight>cv.clientWidth;
+ mk(0,0);for(let row=1;row<(tall?5:8);row++)for(let c=(tall?-2:-4);c<=(tall?2:4);c++){const x=c*2.8+(row%2)*1.4-1.2,z=-row*3.4;if(Math.abs(x)<1.4&&row<2||!tall&&x>.5&&row<4)continue;mk(x,z)}
  const sky=new THREE.Mesh(new THREE.SphereGeometry(60,24,12),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,
   vertexShader:'varying float h;void main(){h=normalize(position).y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
   fragmentShader:'varying float h;void main(){vec3 a=vec3(.66,.84,.94),b=vec3(.14,.42,.76);gl_FragColor=vec4(mix(a,b,pow(clamp(h*1.8+.05,0.,1.),.7)),1.);}'}));sc.add(sky);
@@ -1873,8 +1876,8 @@ async function menuTurbineStart(){let cv=$('wlTurb');if(!cv||MENU3D.on)return;ME
   g.position.set(x,y,z);g.scale.set(s,s*.8,s);sc.add(g);CL.push(g)}
  const size=()=>{const w=cv.clientWidth||400,h=cv.clientHeight||200;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
   // a fixed camera: low over the water, looking up at the nearest turbine (left of centre on wide screens, centred on phones)
-  const ph=cam.aspect<1,R0=ph?4.6:3.0,an=.2;cam.position.set(Math.sin(an)*R0,ph?1.25:.5,Math.cos(an)*R0);
-  const fx=ph?0:Math.min(1.7,.62*cam.aspect);cam.lookAt(Math.cos(an)*fx,ph?.55:1.32,-Math.sin(an)*fx)};size();
+  const ph=cam.aspect<1,R0=3.0,an=.2;cam.fov=ph?52:38;cam.updateProjectionMatrix();cam.position.set(Math.sin(an)*R0,ph?.35:.5,Math.cos(an)*R0);
+  const fx=ph?0:Math.min(1.7,.62*cam.aspect);cam.lookAt(Math.cos(an)*fx,ph?.5:1.32,-Math.sin(an)*fx)};size();
  const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;let a=0,last=performance.now(),t0=last;
  const loop=now=>{if(!MENU3D.on)return;MENU3D.raf=requestAnimationFrame(loop);const dt=Math.min(.1,(now-last)/1e3);last=now;
   const F=typeof windFarms==='function'&&R.byType?windFarms():{o:0,c:1},f=clamp(F.o/(F.c||1),0,1),w=rm?.25:(f<.01?.2:.45+3.1*f);a+=dt*w;
@@ -3072,7 +3075,7 @@ function tvRows(){const q=TV.q.trim().toLowerCase(),pct=s=>s.mw?Math.abs(s.out||
  $('tvCount').textContent=`${L.length} of ${SITES.filter(s=>s.t!=='ic').length} sites shown`}
 // refresh with the map, at most twice a second, without moving focus or wiping what's typed in the filter
 function tvSoon(){if(!TV.open)return;clearTimeout(TV.t);TV.t=setTimeout(()=>{const a=document.activeElement,inCtl=a&&(a.id==='tvQ'||a.id==='tvType'||a.closest&&a.closest('#tvSt thead'));if(inCtl){tvRows();return}const id=a&&a.id,sc=$('tv').scrollTop;tvRender(true);$('tv').scrollTop=sc;if(id&&$(id)&&document.activeElement!==$(id))$(id).focus({preventScroll:true})},500)}
-function buildTV(){$('tvClose').onclick=()=>tvOpen(false);
+function buildTV(){$('tvClose').onclick=()=>tvOpen(false);$('tvMenu').onclick=()=>{tvOpen(false);welcome(true)};
  for(const id of ['tvSkip','tvBtn','tvHelp'])$(id).onclick=e=>{e.preventDefault();const p=PANELS.find(p=>!$(p).hidden);if(p)toggle(p,false);tvOpen(true,e.currentTarget.id==='tvSkip'?$('c'):$('layersBtn'))};
  $('tv').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();tvOpen(false)}})}
 /* ---------- 2D lite map: a flat top-down map on a plain canvas, for slower devices; the 3D renderer pauses while it's on ---------- */
