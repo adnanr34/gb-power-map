@@ -35,6 +35,9 @@ Live at **https://adnanr34.github.io/gb-power-map/**
 - **Batteries:** twelve of the largest battery storage sites, modelled in Blender, show live charging (blue light
   strips) or discharging (green) from Elexon unit data; the stats bar shows the national battery figure from every
   battery unit Elexon lists. Sites and connections from NESO's Transmission Entry Capacity register.
+- **Imports and exports:** *Imports* in the bottom bar shows every interconnector's live flow, how full each cable
+  is, which countries Britain is importing from or exporting to, and a 24-hour chart of net imports. The country
+  labels at sea show each link's live flow.
 - **Wind:** the wind chip in the top panel opens a compass with the current wind speed and direction, the windiest
   and calmest places, and how much the wind farms are making; optional wind arrows show it across the map. Every
   wind farm has Blender-made turbines (built into the page) that turn to face their local

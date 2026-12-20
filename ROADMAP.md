@@ -64,7 +64,12 @@ Planned updates, in suggested order. Tick items off as they're done. Reordered o
    - [ ] Later: more battery sites as they're built; state of charge isn't published, so it isn't shown
 
 
-8. **Live imports and exports**: live interconnector flows to and from other countries
+8. **Live imports and exports** (done 2026-12-20)
+   - [x] An *Imports* button in the bottom bar opens a panel: the net figure and its share of the power in use, which countries Britain is importing from and exporting to, and every link with a two-way bar, its flow and how full the cable is
+   - [x] A 24-hour chart of net imports (fetched fresh from Elexon when the saved copy is over 30 minutes old), with the busiest import and export times
+   - [x] The country labels out at sea show each link's live flow ("France: sending 2.5 GW")
+   - [x] Follows the 24-hour replay and the what-if scenarios
+   - [ ] Later: prices on each side of the link, to show why power flows the way it does (needs a European price source)
 
 
 9. **Consumer guided fly-by**: an overview of how the grid and generation work, a tour of each energy source, aimed at everyday consumers, including a small Blender scene of substation to street to house
