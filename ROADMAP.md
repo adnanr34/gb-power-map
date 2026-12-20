@@ -77,7 +77,10 @@ Planned updates, in suggested order. Tick items off as they're done. Reordered o
    - [x] The hidden half of the grid: a Blender-made example street (built into the page, about 5,400 triangles) with a 33,000-volt pole line, a primary substation, an underground cable shown glowing, the green street substation, a terrace with two rooftop-solar houses, an electric car and a heat pump. Glowing dots show power flowing; on sunny days they also run from the panels into the homes. Placed automatically on the flattest clear spot in lowland England, labelled "Your street (example)"
    - [x] Rooftop solar explained in the tour and on the demand figure (it shows as lower demand, not generation)
    - [x] Household comparisons on every station card ("average use of about 8.6 million homes"), based on Ofgem's typical household figure of 2,500 kWh a year (from July 2026)
-   - [ ] Later: a narrated auto-play mode, and more example places (a farm, a factory)
+   - [x] Tour v2 (2026-12-20): four chapters (Making power, Moving power, Delivering power, Where your power comes from), 16 stops; auto-play with a progress bar (off for reduced motion; pauses when you take over the map); slow camera drifts, a pulsing marker on each subject, counting-up figures, a mix donut and a voltage ladder
+   - [x] How the transmission network works: step-up at Drax with its lines lit, the 400 kV / 275 kV supergrid glowing with pulses in the direction of flow, balancing with Britain's live mains frequency from Elexon on a dial, and the Scotland–England lines
+   - [x] Finale: streams of light from every running source flow into the example street, sized by live output, with "of every 10 kettles boiled right now" in the mix's colours
+   - [ ] Later: spoken narration, and more example places (a farm, a factory)
 
 
 10. **Forecast mode (next 24 hours)**
