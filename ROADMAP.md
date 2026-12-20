@@ -1,6 +1,6 @@
 # Roadmap
 
-Planned updates, in suggested order. Nothing here is built yet. Tick items off as they're done.
+Planned updates, in suggested order. Tick items off as they're done. Reordered on 2026-12-20 now that detailed models can be made in Blender.
 
 ## Next up
 
@@ -13,6 +13,7 @@ Planned updates, in suggested order. Nothing here is built yet. Tick items off a
    - [x] Text view: all figures as tables (key figures, mix, interconnectors, regional carbon, sortable station list), for screen readers and people without 3D graphics
    - [x] 2D "lite" map for low-end devices (offered automatically when the 3D map stays slow)
    - [x] No-WebGL fallback: the app loads with the 2D map and text view, and explains why
+
 
 2. **Cel-shaded art style**: clean, crisp cel-shaded animation look, offered as a switchable style first (started 2026-12-19)
    - [x] *Illustrated* style in Layers → Display (`style=cel`): banded light, soft lighter shadows (cloud shadows included), flatter terrain detail, deeper blue sea, cool blue shade, flat cartoon steam. Miniature stays the default
@@ -29,7 +30,7 @@ Planned updates, in suggested order. Nothing here is built yet. Tick items off a
    - [x] Detailed town centre pilot (2026-12-20, London and Glasgow): ring road with kerbs, centre dashes, pavements, lamps and moving cars; curved paths, a small square, hedges, flower beds, bushes, mixed trees, benches and people; stone river walls, bridge parapets and boats; Big Ben and Parliament in honey limestone with a black-and-gold spire, ribbed St Paul's dome, lattice Finnieston Crane. Next: roll out to other towns if liked, or try imported 3D models for hero landmarks
    - [x] Landmarks modelled in Blender (2026-12-20, London): Big Ben (Elizabeth Tower) and Tower Bridge rebuilt with the free 3D program Blender, run by script, with Gothic window tracery, gilded clock faces that glow at night, the belfry, the iron spire with dormers and the lantern, and for the bridge the Gothic towers with corner turrets, the arched road openings, the high-level lattice walkways, the bascules, the suspension chains and the shore towers; the Thames now widens into the Pool of London round the bridge piers. The models are packed small (about 150 KB together) and load a moment after the map; older browsers keep the simpler versions
    - [x] All London and Glasgow landmarks modelled in Blender (2026-12-20): London has the Houses of Parliament and Victoria Tower, the London Eye, St Paul's, the Gherkin with its spiral, the Shard, the Cheesegrater and the Walkie-Talkie. Glasgow has the Armadillo with its glazed bands, the Hydro, the Finnieston Crane, the Wellington statue with its cone, the Gallery of Modern Art, the City Chambers, a church and a tower. Both cities also have the ring road with kerbs, lines, lamps and bus shelters (London has red phone and post boxes), stone river walls with embankment lamps and bridge parapets, Blender-made cars, boats, people, trees, bushes, flower beds and benches. Each city is one small file (London about 560 KB, Glasgow about 320 KB) that downloads only when you fly close. Browsers that can't unpack it keep the simpler versions
-   - [ ] Possible next steps: Blender landmarks for other towns (Cardiff, Edinburgh, Belfast, Manchester), seasonal looks (autumn trees, snowy winter, spring flowers)
+
 
 3. **Loading and welcome screens**
    - Loading screen, menu, and a short explanation of what the app shows
@@ -40,60 +41,80 @@ Planned updates, in suggested order. Nothing here is built yet. Tick items off a
    - Data licences and credits (Elexon, NESO CC BY, Carbon Intensity API, Open-Meteo non-commercial terms)
    - Privacy note: visitors' browsers contact the data providers directly; no cookies or tracking
 
-4. **Consumer guided fly-by**: an overview of how the grid and generation work, a tour of each energy source, aimed at everyday consumers
-   - Include the hidden half of the grid: local distribution networks, substation to street to house
-   - Rooftop solar shows up as lower demand rather than generation; explain this where demand is shown
-   - Household-scale comparisons, e.g. "this station right now ≈ X million homes"
 
-5. **Who runs the network: regions by operator**
-   - Transmission owners (the high-voltage grid): National Grid Electricity Transmission (England and Wales), SP Energy Networks (southern Scotland), SSEN Transmission (northern Scotland), shown as coloured areas with their lines
-   - Distribution network operators (local networks): the 14 licence areas, run by six companies, with outlines and names
-   - Tap a region to see who runs it and what that means for you, e.g. who to call in a power cut (105 in GB)
-   - Link to the carbon-intensity layer, which already uses these 14 regions
+4. **Free automatic data refresh**: a GitHub Actions job that runs the snapshot script on a timer, so saved data and the 24-hour history stay fresh without using Claude usage (confirm GitHub's current free terms for public repos first)
 
-6. **Live imports and exports**: live interconnector flows to and from other countries
 
-7. **Wind speed and direction indicator**
+5. **Power stations modelled in Blender** (new, 2026-12-20): detailed models for the stations themselves, now the least detailed part of the map compared with the city landmarks
+   - Hero sites first: Drax, Hinkley Point, Dinorwig, a few offshore wind farms, then a typical gas plant used across many sites
+   - Load them only when you fly close, as the city files do, and check drawing speed with each batch
+
+6. **Wind speed and direction indicator** (pairs with new Blender turbine models)
    - Wind readout with a compass
    - Local wind arrows on the map
    - Turbines turn to face the local wind and spin at their farm's actual output
    - Rename the stats "wind" figure to "wind share"
 
-8. **Forecast mode (next 24 hours)**
+
+7. **Battery storage**: battery sites and live charge/discharge, with Blender-made battery models (check first whether the live data separates batteries out clearly)
+
+
+8. **Live imports and exports**: live interconnector flows to and from other countries
+
+
+9. **Consumer guided fly-by**: an overview of how the grid and generation work, a tour of each energy source, aimed at everyday consumers, including a small Blender scene of substation to street to house
+   - Include the hidden half of the grid: local distribution networks, substation to street to house
+   - Rooftop solar shows up as lower demand rather than generation; explain this where demand is shown
+   - Household-scale comparisons, e.g. "this station right now ≈ X million homes"
+
+
+10. **Forecast mode (next 24 hours)**
    - Best time to use electricity: "Cleanest hours today: 1–5am"
 
-9. **Tea-time mode (the kettle effect)**: TV pickup spikes from simultaneous kettle boils during ad breaks, soap credits and match half-times
+
+11. **Who runs the network: regions by operator**
+   - Transmission owners (the high-voltage grid): National Grid Electricity Transmission (England and Wales), SP Energy Networks (southern Scotland), SSEN Transmission (northern Scotland), shown as coloured areas with their lines
+   - Distribution network operators (local networks): the 14 licence areas, run by six companies, with outlines and names
+   - Tap a region to see who runs it and what that means for you, e.g. who to call in a power cut (105 in GB)
+   - Link to the carbon-intensity layer, which already uses these 14 regions
+
+
+12. **Tea-time mode (the kettle effect)**: TV pickup spikes from simultaneous kettle boils during ad breaks, soap credits and match half-times
    - Live 50 Hz frequency dial showing supply and demand balanced second by second
    - How balancing works: why pumped storage and batteries matter
 
-10. **Wind curtailment**: when wind farms are paid to switch off because the grid can't carry the power
 
-11. **Battery storage**: battery sites and live charge/discharge
+13. **Wind curtailment**: when wind farms are paid to switch off because the grid can't carry the power
 
-12. **History of the grid**: how the grid and generation have changed over the last century, with fly-bys, the changing energy mix, and new transmission lines and power stations being built
 
-13. **Future grid**: what's planned, e.g. new transmission lines (Eastern Green Link), Hinkley Point C, Sizewell C, more offshore wind and batteries, the clean-power goals. Reuses the history-mode machinery.
+14. **Future grid**: what's planned, e.g. new transmission lines (Eastern Green Link), Hinkley Point C, Sizewell C, more offshore wind and batteries, the clean-power goals. Built first; history mode then reuses its timeline machinery.
 
-14. **Your bill explained**: why household bills don't move minute by minute with the wholesale market
 
-15. **Demand side**: what uses electricity (homes, industry, EV charging, heat pumps) and how that's changing. City demand is currently shared out by population.
+15. **History of the grid**: how the grid and generation have changed over the last century, with fly-bys, the changing energy mix, and new transmission lines and power stations being built
+
 
 16. **Sharing and reach**
-    - Link previews: an image and description when the link is posted on social media or in messaging apps
+    - Link previews: an image and description when the link is posted on social media or in messaging apps, using a picture of the map rendered in Blender
     - Save the current view as a picture
     - Schools mode: short lessons and quizzes built on the tour and history mode
     - Feedback button and privacy-friendly usage counts
 
-17. **Free automatic data refresh**: a GitHub Actions job that runs the snapshot script on a timer, so saved data and the 24-hour history stay fresh without using Claude usage (confirm GitHub's current free terms for public repos first)
 
-18. **Polish and extras**
+17. **Your bill explained**: why household bills don't move minute by minute with the wholesale market
+
+
+18. **Demand side**: what uses electricity (homes, industry, EV charging, heat pumps) and how that's changing. City demand is currently shared out by population.
+
+
+19. **Polish and extras**
     - Mobile bar layout
     - Prices
 
-## Top priorities among the newer ideas
+20. **Blender landmarks for other towns**: Cardiff, Edinburgh, Belfast, Manchester and others, added one town at a time alongside other work, since they're decoration rather than grid information. Seasonal looks (autumn trees, snowy winter, spring flowers) also fit here
 
-1. GB vs UK labelling (with item 3)
-2. Best time to use electricity (with item 8)
-3. About the data, glossary and not-official note (with item 3)
-4. Colour-blind-safe colours and text view (with item 1)
-5. Free automatic data refresh (item 17)
+## Why this order (2026-12-20)
+
+- Items 1 and 2 are done. The welcome screen and the free data refresh come next because they're quick and make the map more trustworthy and up to date.
+- Blender power stations, wind and batteries moved up: Blender makes these much better, and stations are what the map is about.
+- Town landmarks moved to the end: they're decoration, so they're added a town at a time alongside other work.
+- Future grid comes before history because it needs only a few new models.
