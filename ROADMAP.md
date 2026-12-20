@@ -32,16 +32,11 @@ Planned updates, in suggested order. Tick items off as they're done. Reordered o
    - [x] All London and Glasgow landmarks modelled in Blender (2026-12-20): London has the Houses of Parliament and Victoria Tower, the London Eye, St Paul's, the Gherkin with its spiral, the Shard, the Cheesegrater and the Walkie-Talkie. Glasgow has the Armadillo with its glazed bands, the Hydro, the Finnieston Crane, the Wellington statue with its cone, the Gallery of Modern Art, the City Chambers, a church and a tower. Both cities also have the ring road with kerbs, lines, lamps and bus shelters (London has red phone and post boxes), stone river walls with embankment lamps and bridge parapets, Blender-made cars, boats, people, trees, bushes, flower beds and benches. Each city is one small file (London about 560 KB, Glasgow about 320 KB) that downloads only when you fly close. Browsers that can't unpack it keep the simpler versions
 
 
-3. **Loading and welcome screens**
-   - Loading screen, menu, and a short explanation of what the app shows
-   - "GB vs UK" labelling: live data covers Great Britain. Northern Ireland is part of the all-island market with Ireland, so either label it clearly as linked through the Moyle interconnector or add NI data if a usable feed exists.
-   - About the data: what's measured, what's estimated, what's modelled (line flows are a simplified model, not measured flows)
-   - Glossary (MW vs GWh, interconnector, load factor), with tap-to-explain labels
-   - "Not an official National Grid or NESO product" note
-   - Data licences and credits (Elexon, NESO CC BY, Carbon Intensity API, Open-Meteo non-commercial terms)
-   - Privacy note: visitors' browsers contact the data providers directly; no cookies or tracking
-
-
+3. **Loading and welcome screens** (done 2026-12-20)
+   - [x] Loading screen: title, a spinning wind turbine and a moving bar that keep animating while the map is built, and short grid facts while it downloads
+   - [x] First-visit welcome: what the map shows, how to move around (touch or mouse wording), replay and sky buttons, the GB-only note, and buttons to start, read about the data or open the text view. Shown once; skipped for shared links and the no-WebGL view; keyboard and screen-reader friendly
+   - [x] About panel (from Help, the welcome, or "About" in the stats bar): Great Britain vs the UK and Northern Ireland's all-island market; where each number comes from, tagged measured, declared, estimated, modelled or illustrated; a glossary (MW vs GWh, capacity, load factor, interconnector, transmission vs distribution, rooftop solar, pumped storage, carbon intensity); a not-official note; credits and licences; a privacy note
+   - [ ] Still to do: tap-to-explain words in station cards linking to the glossary; check Elexon's exact attribution wording on its licence page
 4. **Free automatic data refresh**: a GitHub Actions job that runs the snapshot script on a timer, so saved data and the 24-hour history stay fresh without using Claude usage (confirm GitHub's current free terms for public repos first)
 
 
@@ -114,7 +109,7 @@ Planned updates, in suggested order. Tick items off as they're done. Reordered o
 
 ## Why this order (2026-12-20)
 
-- Items 1 and 2 are done. The welcome screen and the free data refresh come next because they're quick and make the map more trustworthy and up to date.
+- Items 1 to 3 are done. The free data refresh comes next because it's quick and keeps the saved data fresh.
 - Blender power stations, wind and batteries moved up: Blender makes these much better, and stations are what the map is about.
 - Town landmarks moved to the end: they're decoration, so they're added a town at a time alongside other work.
 - Future grid comes before history because it needs only a few new models.

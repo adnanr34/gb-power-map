@@ -26,6 +26,8 @@ Live at **https://adnanr34.github.io/gb-power-map/**
   every 15 minutes. Clouds, rain, snow, fog, wind and thunderstorms appear where they're reported.
   Weather presets are also available.
 - **Day and night** follow your clock, or the replayed time.
+- **Welcome and About:** a loading screen, a one-time welcome for first visits, and an *About* panel (from Help or the
+  stats bar) explaining Great Britain vs the UK, where each figure comes from, a glossary, credits, licences and privacy.
 - **Text view:** every figure on the map as plain tables: key figures, generation by source, interconnector
   flows, carbon intensity by region, and all stations with capacity, output and whether it's measured or estimated
   (sortable and filterable). Open it from *Layers → Display*, the help panel, or the *Skip to a text view* link
