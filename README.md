@@ -40,7 +40,7 @@ Live at **https://adnanr34.github.io/gb-power-map/**
 - **Models:** each power station sits on its own small raised plot with roads, trees and buildings drawn for its
   type (domed reactors, gas turbine halls and stacks, biomass domes, converter halls, dams and pumped-storage
   reservoirs on raised terraces). Overhead lines bend around the plots. Substations are fenced
-  yards, each town has a raised centre with miniature landmarks (London's Big Ben and Tower Bridge are detailed models made with Blender) ringed by gable-roofed houses and glass office towers, the coast has foam, and tilting towards the
+  yards, each town has a raised centre with miniature landmarks (London's and Glasgow's landmarks, river walls, roads, cars and people are detailed models made with Blender, each city downloaded only when you fly close) ringed by gable-roofed houses and glass office towers, the coast has foam, and tilting towards the
   horizon shows a painted sky.
 - **Accessibility:** *Layers → Display → Colour-blind-friendly colours* switches the carbon map and line
   loads to a blue-to-brown palette that stays readable with red-, green- or blue-weak colour vision (remembered
