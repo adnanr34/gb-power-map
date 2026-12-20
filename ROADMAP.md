@@ -72,10 +72,12 @@ Planned updates, in suggested order. Tick items off as they're done. Reordered o
    - [ ] Later: prices on each side of the link, to show why power flows the way it does (needs a European price source)
 
 
-9. **Consumer guided fly-by**: an overview of how the grid and generation work, a tour of each energy source, aimed at everyday consumers, including a small Blender scene of substation to street to house
-   - Include the hidden half of the grid: local distribution networks, substation to street to house
-   - Rooftop solar shows up as lower demand rather than generation; explain this where demand is shown
-   - Household-scale comparisons, e.g. "this station right now ≈ X million homes"
+9. **Consumer guided fly-by** (done 2026-12-20)
+   - [x] A 13-stop guided tour (from the welcome screen or Help): the mix, wind, nuclear, gas, solar, pumped storage, batteries, imports, the pylon network, then down to a street and a home, each with live figures in plain words; Back/Next, arrow keys, Esc to leave; follows replay and what-ifs
+   - [x] The hidden half of the grid: a Blender-made example street (built into the page, about 5,400 triangles) with a 33,000-volt pole line, a primary substation, an underground cable shown glowing, the green street substation, a terrace with two rooftop-solar houses, an electric car and a heat pump. Glowing dots show power flowing; on sunny days they also run from the panels into the homes. Placed automatically on the flattest clear spot in lowland England, labelled "Your street (example)"
+   - [x] Rooftop solar explained in the tour and on the demand figure (it shows as lower demand, not generation)
+   - [x] Household comparisons on every station card ("average use of about 8.6 million homes"), based on Ofgem's typical household figure of 2,500 kWh a year (from July 2026)
+   - [ ] Later: a narrated auto-play mode, and more example places (a farm, a factory)
 
 
 10. **Forecast mode (next 24 hours)**
