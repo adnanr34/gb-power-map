@@ -1,44 +1,44 @@
 # Changelog
 
-Each release of the GB power map is listed here, newest first. Version numbers follow the pattern **major.minor.patch**: the middle number goes up for each batch of new features, the last for small fixes. Every release is also tagged in git (for example `v0.10.0`), so any past version can be looked at again.
+Each release of the GB power map is listed here, newest first. Version numbers follow the pattern **major.minor.patch**: the middle number goes up for each batch of new features, the last for small fixes. Each heading gives the commit the release was made at, so any past version can be looked at again on GitHub.
 
 The version shown in the map's main menu and About panel matches the newest entry here.
 
-## v0.10.0 (20 December 2026)
+## v0.10.0 (20 December 2026, commit [035f3ac](https://github.com/adnanr34/gb-power-map/commit/035f3ac))
 - Your power's journey: a new opening stop explains what the journey covers; no soft-edge blur during the journey; whole-country and Scotland views are seen at an angle from the south-west so the coloured columns stand up; the map dims behind lit lines and columns on wide views so they stand out; "From station to grid" waits for you to press "Pull back to see the network"; "Down to your street" frames the substation, green box and cables to the houses; "Inside your home" frames the last three houses.
 - Solar farm panels now face south, turned slightly west (they faced north before).
 - New **Settings**: in the main menu and from the ☰ Menu button on the map, which now opens a small menu with Main menu, Settings and About. The Layers panel's Display tab is now just the carbon map.
 - Version number and this changelog added.
 
-## v0.9.0 (20 December 2026)
+## v0.9.0 (20 December 2026, commit [025734f](https://github.com/adnanr34/gb-power-map/commit/025734f))
 - Main menu every visit, with a spinning turbine close-up, How it works and About screens, and a Menu button on the map.
 - Guided tour, renamed **Your power's journey**, rebuilt four times (chapters, auto-play, live figures, coloured source columns, biomass at Drax, pink undersea cables, 15 steps).
 - An example street showing the path from substation to home.
 
-## v0.8.0 (20 December 2026)
+## v0.8.0 (20 December 2026, commit [16b6dc1](https://github.com/adnanr34/gb-power-map/commit/16b6dc1))
 - Live imports and exports panel with a 24-hour chart and country labels.
 - Battery storage: twelve battery yards that charge and discharge live.
 - Wind compass, wind arrows, and turbines that face the wind.
 
-## v0.7.0 (20 December 2026)
+## v0.7.0 (20 December 2026, commit [513666a](https://github.com/adnanr34/gb-power-map/commit/513666a))
 - Detailed Blender models: London and Glasgow landmarks, rivers, roads and cars; Drax, Sizewell B, Hinkley Point C, Pembroke and Dinorwig.
 - Loading screen, first-visit welcome and About panel; half-hourly data snapshot as a backup.
 
-## v0.6.0 (19 December 2026)
+## v0.6.0 (19 December 2026, commit [e6d4e39](https://github.com/adnanr34/gb-power-map/commit/e6d4e39))
 - Illustrated art style; redesigned stations, grid and towns; landmark centres for every town and city.
 
-## v0.5.0 (19 December 2026)
+## v0.5.0 (19 December 2026, commit [68ac056](https://github.com/adnanr34/gb-power-map/commit/68ac056))
 - Text view of every figure, a 2D lite map for slower devices, a no-WebGL fallback, and an accessibility and performance pass.
 - Roadmap of planned updates added.
 
-## v0.4.0 (19 December 2026)
+## v0.4.0 (19 December 2026, commit [fdd90f1](https://github.com/adnanr34/gb-power-map/commit/fdd90f1))
 - Per-station live output from Elexon, a 24-hour replay slider, the carbon-intensity layer and shareable links.
 
-## v0.3.0 (19 December 2026)
+## v0.3.0 (19 December 2026, commit [e28d261](https://github.com/adnanr34/gb-power-map/commit/e28d261))
 - New interface: search, sky chip, Layers panel with key, phone bottom sheets; live weather from Open-Meteo; performance work.
 
-## v0.2.0 (18–19 December 2026)
+## v0.2.0 (18–19 December 2026, commit [6c0696a](https://github.com/adnanr34/gb-power-map/commit/6c0696a))
 - Miniature relief map with Northern Ireland, scale-model stations, pylons and cables, night lighting and weather.
 
-## v0.1.0 (18 December 2026)
+## v0.1.0 (18 December 2026, commit [2e0bbab](https://github.com/adnanr34/gb-power-map/commit/2e0bbab))
 - First live map of the GB grid using Elexon data.

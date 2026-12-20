@@ -57,8 +57,8 @@ Live at **https://adnanr34.github.io/gb-power-map/**
 - **Menu and Settings:** the ☰ Menu button on the map opens a small menu: back to the main menu, Settings or About.
   Settings (also in the main menu) holds the 2D lite map, tables, colour-blind colours, labels, flow animation,
   art style, soft-edge focus and quality. The Layers panel keeps sources, lines and the carbon map.
-- **Versions:** the release number shows in the main menu and About; [CHANGELOG.md](CHANGELOG.md) lists each release,
-  and each is tagged in git (for example `v0.10.0`).
+- **Versions:** the release number shows in the main menu and About; [CHANGELOG.md](CHANGELOG.md) lists each release
+  with the commit it was made at.
 - **Imports and exports:** *Imports* in the bottom bar shows every interconnector's live flow, how full each cable
   is, which countries Britain is importing from or exporting to, and a 24-hour chart of net imports. The country
   labels at sea show each link's live flow.

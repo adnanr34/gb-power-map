@@ -15,7 +15,7 @@ Every item below goes through these steps before it's marked done. Items also li
 6. **Facts:** every new fact checked against a current official source; estimates and modelled figures labelled as such.
 7. **Leaves things as it found them:** features that change the view (the journey, for example) put the visitor's settings back afterwards.
 8. **Both copies updated:** the GitHub Pages site checked to be serving the new version, and the preview copy updated.
-9. **Version recorded** (added 2026-12-20): the version number raised, CHANGELOG.md updated, and the release tagged in git (for example `v0.10.0`).
+9. **Version recorded** (added 2026-12-20): the version number raised and CHANGELOG.md updated with the release and its commit (plus a git tag such as `v0.10.0` when one can be pushed).
 
 ### B. User testing (Claude plays the visitor)
 For every item people will see, Claude takes on each of these visitors in turn, tries a set of everyday tasks on the real page at their screen size, and reports what they liked, what confused them, what didn't work and what they'd change. Fixes are made and the test repeated before release, and a short summary goes to the owner.
