@@ -39,7 +39,7 @@ Live at **https://adnanr34.github.io/gb-power-map/**
   built from the map's turbines, spinning at Britain's live wind output, with the menu (Start exploring, Your power’s journey, How it works,
   About the data, Text view) on the right. How it works and About the data open as screens in the menu, with Back to menu and
   Go to the map. Arrow keys move through the menu. Press *Menu* at the top left of the map, or *Back to the main menu* in Help, to open it again.
-- **Your power’s journey** (main menu or Help; formerly the guided tour) plays through four chapters with live figures in
+- **Your power’s journey** (main menu or Help; formerly the guided tour) steps (or, with Play, auto-plays) through four chapters with live figures in
   plain words: making power, moving it (the supergrid lit up, and the live 50 Hz frequency), delivering it, and a
   finale where streams of light from every running source pour into a Blender-made example street that shows substations, the underground cable,
   the green street substation and homes with rooftop solar, with power flowing as glowing dots. Station cards show

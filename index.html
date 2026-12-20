@@ -167,7 +167,11 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
 #results .none{color:var(--mute);cursor:default}
 #hudBody{margin-top:2px}
 .drawer,#sky,#wpanel,#icpanel{z-index:4}
-#tour{position:fixed;right:12px;bottom:calc(var(--barH,70px) + 22px);width:380px;max-width:calc(100% - 24px);max-height:calc(100% - 190px);overflow:auto;padding:12px 16px 14px;z-index:5}
+#tour{position:fixed;right:12px;bottom:calc(var(--barH,70px) + 22px);width:380px;max-width:calc(100% - 24px);max-height:calc(100% - 190px);overflow:hidden;padding:12px 16px 14px;z-index:5;display:flex;flex-direction:column}#tour[hidden]{display:none}
+#tour>*{flex:none}#tour #tourBody{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;margin-right:-8px;padding-right:8px}
+/* during the journey: the search and scenario panel fold away and the bottom bar turns grey */
+body.touring #hud .sbox,body.touring #hudBody,body.touring #hudMin{display:none}
+body.touring #bar{filter:grayscale(1);transition:filter .25s}body.touring #bar:hover,body.touring #bar:focus-within{filter:none}
 #tour .trow{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--mute)}#tour .trow .icon{margin-left:auto}
 #tourDots{display:flex;gap:4px}#tourDots i.gap{margin-left:5px}
 #tourProg{height:3px;border-radius:2px;background:rgba(127,140,150,.2);margin:10px 0 0;overflow:hidden}#tourProg i{display:block;height:100%;width:0;background:#277b5b}
@@ -1775,7 +1779,7 @@ const TOUR_STEPS=[
   b:()=>`<p>This is an example street. Near towns, substations step the voltage back down, to 132,000 and then 33,000 volts on wooden poles like those at the back.</p>${vLadder([4,5,6])}<p>The <b>substation on the left</b> makes 11,000 volts. A cable <b>under the pavement</b> (glowing) runs to the <b>green box</b> found on most streets, which makes the 230 volts at your sockets. The dots are the power flowing.</p>`},
  {ch:'Delivering power',h:'Your home',cam:()=>[HOME.x+.36,HOME.z-.04,2.2,.85],street:true,
   b:()=>{const sun=sunK(VIEW?new Date(VIEW.at):new Date())>.08;return`<p>A typical home uses about <b>2,500 kWh</b> a year, on average about 0.3 kW. A kettle uses ten times that while it boils, which is why demand jumps when millions put the kettle on at once.</p><p>Two houses have solar panels. Their power is used at home first${sun?' (see the dots from the roofs)':', in daylight'}, so the grid just sees less demand. The end house has an electric car and a heat pump.</p>`}},
- {ch:'Where your power comes from',h:'So where does your power come from?',cam:()=>[HOME.x,HOME.z,9,.7],then:{at:2.6,cam:()=>innerWidth>700?[HOME.x+9,HOME.z-9,100,.62]:[HOME.x,HOME.z+8,110,.6]},streams:true,
+ {ch:'Where your power comes from',h:'So where does your power come from?',cam:()=>[HOME.x,HOME.z,9,.7],then:{at:2.6,cam:()=>innerWidth>700?[HOME.x+9,HOME.z-9,100,.62]:[HOME.x,HOME.z,110,.6]},streams:true,
   b:()=>`<p>Watch every running source across Britain pour into this street, each in its own colour, sized by what it’s making ${tWhen()}.</p><p>Electricity doesn’t come labelled. Once it’s on the grid it mixes like water in a pool, so the honest answer is the live mix. <b>Of every 10 kettles boiled ${tWhen()}:</b></p>${vKettles()}`},
  {ch:'',h:'Over to you',cam:()=>[-1,14,105,.75],
   b:()=>`<p>That’s your power’s journey. Things to try:</p><ul><li>Click any station, line or town for live details.</li><li>Press <b>24h</b> to replay the last day.</li><li>Try a what-if, such as <b>Windy winter night</b>.</li><li>Press <b>Imports</b> to see every cable abroad.</li></ul><p>Press <b>Menu</b> at the top any time to return to the main menu.</p>`}];
@@ -1792,7 +1796,7 @@ function tourStreams(on){if(!on){if(TOUR.streams){TOUR.streams.m.visible=false;i
   while(k<Math.round(acc)&&k<N){const y0=groundY(s.x,s.z)+.4,d=Math.hypot(HOME.x-s.x,HOME.z-s.z);S.P.push({x:s.x,y:y0,z:s.z,d,h:1.5+d*.3,ph:hash(k*.37,s.x),j:(hash(s.z,k*.71)-.5)*.35});S.m.setColorAt(k,col.set(c));k++}}
  S.n=k;S.m.count=k;if(!S.beam){S.beam=new THREE.Mesh(new THREE.CylinderGeometry(.18,.5,14,16,1,true),new THREE.MeshBasicMaterial({color:0xffe08a,transparent:true,opacity:.35,depthWrite:false,toneMapped:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending}));scene.add(S.beam)}S.beam.position.set(HOME.x,HOME.y+7,HOME.z);S.beam.visible=true;S.m.instanceColor&&(S.m.instanceColor.needsUpdate=true);S.m.visible=true;S.t0=performance.now()}
 const _trm=new THREE.Matrix4(),_trq=new THREE.Quaternion(),_trs=new THREE.Vector3(),_trp=new THREE.Vector3();
-function tourTick(){const now=performance.now(),rt=Math.min(.5,(now-(TOUR.last||now))/1e3),dt=Math.min(.1,rt);TOUR.last=now;if(TOUR.i<0)return;const st=TOUR_STEPS[TOUR.i],t=now/1e3,rm=RM();
+function tourTick(){const now=performance.now(),rt=Math.min(.5,(now-(TOUR.last||now))/1e3),dt=Math.min(.1,rt);TOUR.last=now;if(TOUR.i<0)return;tourView(true);const st=TOUR_STEPS[TOUR.i],t=now/1e3,rm=RM();
  // the pulse on the marker, and lit lines breathing
  if(TOUR.ring&&TOUR.ringS>0){TOUR.ring.forEach((m,k)=>{const f=rm?.4:((t*.7+k*.5)%1);m.scale.setScalar(TOUR.ringS*(1+f*.45));m.material.opacity=.9*(1-f)})}
  if(GLOW.t)GLOW.t.value=rm?0:t;
@@ -1817,8 +1821,16 @@ async function tourFreq(){try{const iso=d=>new Date(d).toISOString().slice(0,19)
 /* ---------- running the tour ---------- */
 function tourOpen(){return !$('tour').hidden}
 function tourStart(i=0){for(const p of PANELS)if(!$(p).hidden)toggle(p,false);if(typeof select==='function')select(null);
- if(TOUR.min==null)TOUR.min=controls.minDistance;$('tour').hidden=false;document.body.classList.add('touring');tourPlay(!RM(),true);tourGo(i);$('tourNext').focus({preventScroll:true})}
-function tourEnd(){$('tour').hidden=true;document.body.classList.remove('touring');TOUR.i=-1;tourPlay(false,true);LHL.f=null;tourGlow(null);tourStreams(false);if(TOUR.ring)TOUR.ring.forEach(m=>m.visible=false);
+ if(TOUR.min==null)TOUR.min=controls.minDistance;$('tour').hidden=false;document.body.classList.add('touring');tourPlay(false,true);tourGo(i);$('tourNext').focus({preventScroll:true})}
+/* keep each step's subject in the part of the screen the card doesn't cover: the camera's view is shifted
+   (left of the card on wide screens; between the top bar and the card on phones), eased so it never jumps */
+const TVO={x:0,y:0,on:false};
+function tourView(on){const w=innerWidth,h=innerHeight;let tx=0,ty=0;
+ if(on){const c=$('tour').getBoundingClientRect();if(c.height){if(w>700)tx=(w-c.left)/2;else{const top=$('hud').getBoundingClientRect().bottom;ty=h/2-(top+c.top)/2}}}
+ const k=RM()||!TVO.on?1:.12;TVO.x+=(tx-TVO.x)*k;TVO.y+=(ty-TVO.y)*k;
+ if(Math.abs(TVO.x)<.5&&Math.abs(TVO.y)<.5&&!on){if(TVO.on){camera.clearViewOffset();TVO.on=false;TVO.x=TVO.y=0}return}
+ camera.setViewOffset(w,h,TVO.x,TVO.y,w,h);TVO.on=true}
+function tourEnd(){$('tour').hidden=true;TVO.x=TVO.y=0;tourView(false);document.body.classList.remove('touring');TOUR.i=-1;tourPlay(false,true);LHL.f=null;tourGlow(null);tourStreams(false);if(TOUR.ring)TOUR.ring.forEach(m=>m.visible=false);
  if(TOUR.min!=null){controls.minDistance=Math.max(controls.minDistance,TOUR.min);TOUR.min=null}
  const b=$('tourBtn');(b&&b.offsetParent?b:$('c')).focus({preventScroll:true})}
 function tourPlay(on,quiet){TOUR.play=!!on;const b=$('tourPlay');b.setAttribute('aria-pressed',TOUR.play);b.innerHTML=TOUR.play?'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4h3v12H6zM11 4h3v12h-3z"/></svg><span>Pause</span>':'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z"/></svg><span>Play</span>';
@@ -1827,7 +1839,7 @@ function tourGo(i){const S=TOUR_STEPS;i=clamp(i,0,S.length-1);TOUR.i=i;const st=
  if(st.site){site=st.site();if(site){const t=site.t;if(!state.f[t]){state.f[t]=1;applyFilters();syncUI()}cam=[site.x,site.z,st.dist||12,.9]}}
  if(!cam&&st.cam)cam=st.cam();
  if(st.street||st.streams){controls.minDistance=1.2}else if(TOUR.min!=null)controls.minDistance=TOUR.min;
- if(cam){flyTo(cam[0],cam[1],cam[2],cam[3]);if((st.street||st.streams)&&tween){const k=cam[2],sh=st.street&&innerWidth>700?k*.07:0;tween.tt.set(cam[0]+sh,HOME.y,cam[1]+(innerWidth>700?0:k*.12));
+ if(cam){flyTo(cam[0],cam[1],cam[2],cam[3]);if((st.street||st.streams)&&tween){const k=cam[2];tween.tt.set(cam[0],HOME.y,cam[1]);
   tween.tp.set(tween.tt.x,HOME.y+k*Math.cos(cam[3]),tween.tt.z+k*Math.sin(cam[3]))}}
  TOUR.stage2=st.then||null;
  // marker: the station's plot, or the street
