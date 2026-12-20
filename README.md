@@ -35,6 +35,7 @@ Live at **https://adnanr34.github.io/gb-power-map/**
 - **Batteries:** twelve of the largest battery storage sites, modelled in Blender, show live charging (blue light
   strips) or discharging (green) from Elexon unit data; the stats bar shows the national battery figure from every
   battery unit Elexon lists. Sites and connections from NESO's Transmission Entry Capacity register.
+- **Welcome screen:** shown on a first visit; press the title, or *Back to the welcome screen* in Help, to open it again.
 - **Guided tour:** *Take the 2-minute tour* (welcome screen or Help) flies around the map stop by stop with live
   figures in plain words, ending in a Blender-made example street that shows substations, the underground cable,
   the green street substation and homes with rooftop solar, with power flowing as glowing dots. Station cards show
