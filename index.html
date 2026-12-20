@@ -20,7 +20,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#bfe6f2;color:var(--in
 .lb.country{background:rgba(233,80,63,.92);color:#fff;font-size:12px}.lb.country::before{display:none}
 .lb.flow{background:#2d3a3a;color:#fff}.lb.flow::before{display:none}
 .panel{position:fixed;background:var(--card);border-radius:16px;box-shadow:0 3px 0 rgba(60,50,20,.13),0 10px 28px rgba(30,40,40,.18)}
-#hud{top:12px;left:12px;width:min(468px,calc(100% - 24px));padding:12px 14px}
+#hud{top:12px;left:12px;width:min(500px,calc(100% - 24px));padding:12px 14px}
 .row{display:flex;align-items:center;gap:6px}
 h1{font:600 23px/1 var(--round);margin:0;flex:1;color:#24553f}
 #headline{margin:10px 0 4px;font-size:15px}
@@ -140,7 +140,12 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
 .ic{width:18px;height:18px;flex:none;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
 #hud .row{gap:5px}
 #hud h1{display:flex;align-items:center;gap:7px;white-space:nowrap}
-#homeBtn{all:unset;cursor:pointer;border-radius:8px;padding:1px 3px;margin:-1px -3px}#homeBtn:hover{background:rgba(39,123,91,.1)}#homeBtn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+#menuBtn{display:flex;align-items:center;gap:5px;padding:5px 11px 5px 8px;border-radius:999px;font-size:13.5px;flex:none}#menuBtn .ic{width:18px;height:18px}
+@media(max-width:999px){#hud h1 .hp{display:none}}
+@media(min-width:1000px){#hud{width:540px}}
+@media(max-width:540px){#hud h1 .tt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+@media(max-width:340px){#wpanelBtn .st{display:none}#wpanelBtn{padding:5px 7px}}
+@media(max-width:460px){#menuBtn span{display:none}#menuBtn{padding:6px 8px;min-width:36px;justify-content:center}}
 #liveDot{width:9px;height:9px;border-radius:50%;background:#b8c2bf;flex:none}
 #liveDot.on{background:#34c07a;box-shadow:0 0 0 3px rgba(52,192,122,.22)}
 #skyBtn{display:flex;align-items:center;gap:5px;padding:5px 10px 5px 7px;border-radius:999px;font-size:13.5px;white-space:nowrap}
@@ -405,7 +410,7 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
 <script>(function(){var T=["Building the island…","Interconnectors are cables that link Britain’s grid to other countries. Power can flow either way.","The grid runs at 50 hertz: supply and demand are balanced second by second.","Wind farms in Scotland often send power south to England.","Kettles going on at half-time can make demand jump: the “TV pickup”."],i=0,el=document.getElementById('ldTip');var t=setInterval(function(){if(!document.getElementById('loading')){clearInterval(t);return}i=(i+1)%T.length;el.textContent=T[i]},3200)})();</script>
 
 <header id="hud" class="panel">
- <div class="row"><h1><span id="liveDot" aria-hidden="true"></span><button id="homeBtn" title="Back to the welcome screen">GB <span class="hp">power </span>grid</button></h1>
+ <div class="row"><button id="menuBtn" title="Main menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button><h1><span id="liveDot" aria-hidden="true"></span><span class="tt">GB <span class="hp">power </span>grid</span></h1>
   <button id="skyBtn" aria-expanded="false" aria-controls="sky" aria-label="Sky: time of day and weather"></button>
   <button id="wpanelBtn" aria-expanded="false" aria-controls="wpanel" aria-label="Wind"></button>
   <button id="layersBtn" class="icon" aria-expanded="false" aria-controls="layers" aria-label="Layers and key" title="Layers and key"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="m2 13 10 5 10-5"/></svg></button>
@@ -524,7 +529,7 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
   </div>
  </div>
  <p id="wlWind" class="wlwind"></p>
- <p class="wlfine">Press the <b>GB power grid</b> title to come back here. An independent project, not an official National Grid, NESO or Elexon product.</p>
+ <p class="wlfine">Use the <b>Menu</b> button on the map to come back here. An independent project, not an official National Grid, NESO or Elexon product.</p>
 </section>
 
 <section id="about" class="panel drawer" role="dialog" aria-labelledby="aboutH" hidden>
@@ -578,7 +583,7 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
 <section id="help" class="panel drawer" role="dialog" aria-labelledby="helpH" hidden>
  <button class="grab" aria-label="Close help" tabindex="-1"></button>
  <div class="head"><h2 id="helpH">Help</h2><button class="icon" data-close="help" aria-label="Close">×</button></div>
- <button id="wlHelp" class="aboutopen">Back to the welcome screen</button>
+ <button id="wlHelp" class="aboutopen">Back to the main menu</button>
  <button id="tourBtn" class="aboutopen">Take the guided tour: how the grid works, from power station to your street</button>
  <button id="aboutBtn" class="aboutopen" aria-expanded="false" aria-controls="about">About this map, the data and credits</button>
  <details open><summary>Getting around</summary>
@@ -1772,7 +1777,7 @@ const TOUR_STEPS=[
  {ch:'Where your power comes from',h:'So where does your power come from?',cam:()=>[HOME.x,HOME.z,9,.7],then:{at:2.6,cam:()=>innerWidth>700?[HOME.x+9,HOME.z-9,100,.62]:[HOME.x,HOME.z+8,110,.6]},streams:true,
   b:()=>`<p>Watch every running source across Britain pour into this street, each in its own colour, sized by what it’s making ${tWhen()}.</p><p>Electricity doesn’t come labelled. Once it’s on the grid it mixes like water in a pool, so the honest answer is the live mix. <b>Of every 10 kettles boiled ${tWhen()}:</b></p>${vKettles()}`},
  {ch:'',h:'Over to you',cam:()=>[-1,14,105,.75],
-  b:()=>`<p>That’s the tour. Things to try:</p><ul><li>Click any station, line or town for live details.</li><li>Press <b>24h</b> to replay the last day.</li><li>Try a what-if, such as <b>Windy winter night</b>.</li><li>Press <b>Imports</b> to see every cable abroad.</li></ul><p>Press the title at the top any time to return to the start.</p>`}];
+  b:()=>`<p>That’s the tour. Things to try:</p><ul><li>Click any station, line or town for live details.</li><li>Press <b>24h</b> to replay the last day.</li><li>Try a what-if, such as <b>Windy winter night</b>.</li><li>Press <b>Imports</b> to see every cable abroad.</li></ul><p>Press <b>Menu</b> at the top any time to return to the main menu.</p>`}];
 
 /* ---------- map effects: pulsing marker, streams of light ---------- */
 function tourRing(x,y,z,r,c){if(!TOUR.ring){const m=new THREE.Mesh(new THREE.RingGeometry(.82,1,64).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,toneMapped:false,side:THREE.DoubleSide}));
@@ -3647,7 +3652,7 @@ function hint(){let seen=null;try{seen=localStorage.getItem('gbmap.hint')}catch(
  let n=0;const f=()=>{if(++n>=4){setTimeout(done,1200);canvas.removeEventListener('pointerup',f)}};canvas.addEventListener('pointerup',f);setTimeout(done,45e3)}
 
 // the main menu: shown each time the map opens (not for shared links to a view, the text view or the no-WebGL path);
-// welcome(true) reopens it any time, from the title or from Help
+// welcome(true) reopens it any time, from the Menu button or from Help
 function welcome(force){let seen=null;try{seen=localStorage.getItem('gbmap.welcome')}catch(e){}
  if(force){for(const p of PANELS)if(!$(p).hidden)toggle(p,false);if(typeof tourOpen==='function'&&tourOpen())tourEnd()}
  else if(parseLink()||location.hash==='#tv'||(typeof NOGL!=='undefined'&&NOGL)||/[?&]nowelcome\b/.test(location.search))return false;
@@ -3666,6 +3671,8 @@ function welcome(force){let seen=null;try{seen=localStorage.getItem('gbmap.welco
  w.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();if(w.classList.contains('paged'))page(null);else close();return}
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){const m=[...w.querySelectorAll('.wlmenu button')],i=m.indexOf(document.activeElement);if(i>=0){e.preventDefault();m[(i+(e.key==='ArrowDown'?1:m.length-1))%m.length].focus()}return}
   if(e.key==='Tab'){const f=[...w.querySelectorAll('button,summary,a[href]')].filter(e=>e.offsetParent!==null),i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}};
+ // the lighter-map suggestion waits until the menu closes, so it never covers the menu
+ {const la=$('liteAsk');if(la&&!la.hidden&&typeof LITE!=='undefined'){la.hidden=true;LITE.asked=false;setTimeout(liteOffer,4e3)}}
  bg.forEach(e=>e.inert=true);w.hidden=false;menuTurbineStart();requestAnimationFrame(()=>$('wlGo').focus({preventScroll:true}));return true}
 
 function buildUI(){
@@ -3691,7 +3698,7 @@ function buildUI(){
  $('mixTap').onclick=()=>mixOpen();$('mixTap').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();mixOpen()}};
  $('cardMin').onclick=()=>{const m=$('card').classList.toggle('min');$('cardMin').textContent=m?'▾':'▴';$('cardMin').setAttribute('aria-expanded',!m)};
  $('cardFly').onclick=cardFly;
- $('layersBtn').onclick=()=>toggle('layers');$('helpBtn').onclick=()=>toggle('help');$('aboutBtn').onclick=()=>toggle('about');$('srcAbout').onclick=()=>toggle('about',true);$('homeBtn').onclick=()=>welcome(true);$('wlHelp').onclick=()=>welcome(true);$('skyBtn').onclick=()=>toggle('sky');windUI();imexUI();tourUI();
+ $('layersBtn').onclick=()=>toggle('layers');$('helpBtn').onclick=()=>toggle('help');$('aboutBtn').onclick=()=>toggle('about');$('srcAbout').onclick=()=>toggle('about',true);$('menuBtn').onclick=()=>welcome(true);$('wlHelp').onclick=()=>welcome(true);$('skyBtn').onclick=()=>toggle('sky');windUI();imexUI();tourUI();
  document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>toggle(b.dataset.close,false));
  $('scrim').onclick=()=>PANELS.forEach(p=>toggle(p,false));
  PANELS.forEach(p=>sheetDrag($(p)));
