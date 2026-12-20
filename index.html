@@ -160,9 +160,22 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
 #results .rh{font:600 12px var(--round);color:var(--mute);text-transform:uppercase;letter-spacing:.04em;padding:6px 9px 3px;cursor:default}
 #results .none{color:var(--mute);cursor:default}
 #hudBody{margin-top:2px}
-.drawer,#sky{z-index:4}
+.drawer,#sky,#wpanel{z-index:4}
 #sky{width:344px;padding:12px 14px}
 #sky:not(.sheet){top:70px;left:12px}
+#wpanel{width:330px;padding:12px 14px}
+#wpanel:not(.sheet){top:70px;left:12px}
+#skyBtn .st{display:none}#skyBtn{padding:5px 8px}
+#wpanelBtn{display:flex;align-items:center;gap:5px;padding:5px 10px 5px 6px;border-radius:999px;font-size:13.5px;white-space:nowrap}
+#wpanelBtn.wait .cmpA{opacity:.35}
+.cmp .cmpR{fill:var(--chip,rgba(127,140,150,.12));stroke:currentColor;stroke-opacity:.35;stroke-width:3}
+.cmp .cmpA{fill:#2b7bd0}.cmp .cmpT{stroke:currentColor;stroke-opacity:.45;stroke-width:2}
+.cmp text{font:700 13px var(--round);fill:currentColor;opacity:.75}
+.wtop{display:flex;align-items:center;gap:16px;margin:6px 0 4px}
+.wbig{font:700 34px var(--round);margin:0;line-height:1}.wbig small{font-size:16px;font-weight:600}
+.wsub{margin:4px 0 0;font-size:14px}
+.wchk{display:flex;align-items:center;gap:8px;margin:10px 0 2px;font-size:14px;cursor:pointer}
+.wchk input{width:18px;height:18px;accent-color:#2b7bd0}
 .seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#f1ecdd;border-radius:12px;padding:3px}
 .seg button{background:transparent;box-shadow:none;font-size:13px;padding:5px 4px;min-height:32px}
 #todSeg button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 5px;min-height:52px;font-size:12px}#todSeg button svg{width:24px;height:24px;flex:none}
@@ -213,16 +226,17 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
 #hint button{flex:none}
 #scrim{position:fixed;inset:0;background:rgba(20,32,32,.28);z-index:3}
 .vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:460px){h1 .hp{display:none}}
 @media(max-width:700px){
  #hud{padding:10px 12px}h1{font-size:20px}#headline{font-size:14px}
- #skyBtn .st{display:none}#skyBtn{padding:5px 8px}
+ #skyBtn .st{display:none}#skyBtn{padding:5px 8px}#wpanelBtn{padding:5px 9px 5px 6px}#wpanelBtn .u{display:none}
  .tabs button{font-size:12.5px;min-height:32px;padding:4px 6px}
  #barBody{gap:8px 12px}#stats{gap:12px}#stats b{font-size:16px}#src{display:none}
  #rp{grid-template-columns:auto 1fr auto auto;gap:4px 8px}#rpTime{grid-column:1/-1;grid-row:2;text-align:left;min-width:0;font-size:13px}#rpNote{grid-row:3}#rpClose{display:none!important}
  #mixTap{gap:8px 12px;flex-basis:100%}#mixMore{max-height:52vh}.mrows{grid-template-columns:auto 1fr 56px auto auto;gap:5px 8px}.mrows .nm{font-size:13.5px}
  #card{bottom:min(calc(var(--barH,100px) + 24px),55vh);left:12px;right:12px;width:auto}
- .drawer,#sky{left:0!important;right:0;top:auto!important;bottom:0;width:auto;max-height:78%;border-radius:20px 20px 0 0;padding-top:4px;transition:transform .22s ease;overflow:auto;z-index:4}
- .drawer.drag,#sky.drag{transition:none}
+ .drawer,#sky,#wpanel{left:0!important;right:0;top:auto!important;bottom:0;width:auto;max-height:78%;border-radius:20px 20px 0 0;padding-top:4px;transition:transform .22s ease;overflow:auto;z-index:4}
+ .drawer.drag,#sky.drag,#wpanel.drag{transition:none}
  #layers{max-height:56%}
  #scrim.clear{background:transparent}
  .grab{display:block;width:100%;height:22px;border:0;background:transparent;box-shadow:none;position:sticky;top:0;cursor:grab;padding:0;min-height:22px}
@@ -231,7 +245,7 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
  body.sheet #bar,body.sheet #card,body.sheet #hint{visibility:hidden}
 }
 @media(max-width:380px){#hud h1{font-size:17px;gap:5px}#skyBtn{padding:4px 6px;gap:2px}#skyBtn .si svg{width:18px;height:18px}#hud .icon,#hud .chev{min-width:33px;padding:6px 7px}}
-@media (prefers-reduced-motion:reduce){#mix span,#mixChev,#mixTap,summary::after,.switch,.switch::after,.drawer,#sky{transition:none!important}}
+@media (prefers-reduced-motion:reduce){#mix span,#mixChev,#mixTap,summary::after,.switch,.switch::after,.drawer,#sky,#wpanel{transition:none!important}}
 
 /* 2D lite map */
 #lite{position:fixed;inset:0;width:100%;height:100%;touch-action:none;outline:none;cursor:grab}#lite:active{cursor:grabbing}#lite:focus-visible{outline:3px solid #f2b33d;outline-offset:-4px}
@@ -331,8 +345,9 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
 <script>(function(){var T=["Building the island…","Interconnectors are cables that link Britain’s grid to other countries. Power can flow either way.","The grid runs at 50 hertz: supply and demand are balanced second by second.","Wind farms in Scotland often send power south to England.","Kettles going on at half-time can make demand jump: the “TV pickup”."],i=0,el=document.getElementById('ldTip');var t=setInterval(function(){if(!document.getElementById('loading')){clearInterval(t);return}i=(i+1)%T.length;el.textContent=T[i]},3200)})();</script>
 
 <header id="hud" class="panel">
- <div class="row"><h1><span id="liveDot" aria-hidden="true"></span>GB power grid</h1>
+ <div class="row"><h1><span id="liveDot" aria-hidden="true"></span>GB <span class="hp">power </span>grid</h1>
   <button id="skyBtn" aria-expanded="false" aria-controls="sky" aria-label="Sky: time of day and weather"></button>
+  <button id="wpanelBtn" aria-expanded="false" aria-controls="wpanel" aria-label="Wind"></button>
   <button id="layersBtn" class="icon" aria-expanded="false" aria-controls="layers" aria-label="Layers and key" title="Layers and key"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="m2 13 10 5 10-5"/></svg></button>
   <button id="helpBtn" class="icon" aria-expanded="false" aria-controls="help" aria-label="Help" title="Help">?</button>
   <button id="hudMin" class="chev" aria-expanded="true" aria-controls="hudBody" aria-label="Collapse panel">▴</button></div>
@@ -364,6 +379,13 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
  <div class="lab" id="wxL">Weather</div>
  <div class="wgrid" id="wxGrid" role="radiogroup" aria-labelledby="wxL"></div>
  <p class="note" id="wxNote" aria-live="polite"></p>
+</section>
+
+<section id="wpanel" class="panel" role="dialog" aria-labelledby="windH" hidden>
+ <button class="grab" aria-label="Close wind panel" tabindex="-1"></button>
+ <div class="head row"><h2 id="windH" style="font:600 18px var(--round);margin:0;flex:1">Wind</h2><button class="icon" data-close="wpanel" aria-label="Close">×</button></div>
+ <div id="windBody" aria-live="polite"></div>
+ <label class="wchk"><input type="checkbox" id="wArrows"> Show wind arrows on the map</label>
 </section>
 
 <section id="layers" class="panel drawer" role="dialog" aria-labelledby="layersH" hidden>
@@ -422,7 +444,7 @@ kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 
   <p><span class="tag t-d">Declared</span> Many large stations show their own figure: the plan they’ve sent the grid operator for this moment, updated when the operator asks them to change. Plans can differ a little from what is actually metered.</p>
   <p><span class="tag t-e">Estimated</span> Other stations share their fuel’s national total in proportion to their size. Rooftop solar is estimated. Regional carbon intensity is NESO’s estimate and forecast, from the Carbon Intensity API.</p>
   <p><span class="tag t-x">Modelled</span> Power flowing along each line, and the Scotland–England figure, come from a simplified model of the network, not from measurements.</p>
-  <p><span class="tag t-i">Illustrated</span> Station locations and sizes are approximate (about 2025). Hills are exaggerated about 20 times. Buildings and landmarks are miniatures, not to scale. Clouds, rain and wind follow current weather at about 25 places, from Open-Meteo, every 15 minutes.</p>
+  <p><span class="tag t-i">Illustrated</span> Station locations and sizes are approximate (about 2025). Hills are exaggerated about 20 times. Buildings and landmarks are miniatures, not to scale. Clouds, rain and wind follow current weather at about 25 places, from Open-Meteo, every 15 minutes. Turbines face that wind; how fast they spin follows each farm’s output.</p>
   <p>If the live data can’t be reached, the map shows saved figures instead (refreshed about every half hour) and says how old they are. The other scenario tabs are made-up situations you can adjust.</p></details>
  <details><summary>Glossary</summary>
   <dl>
@@ -1280,20 +1302,113 @@ function buildSite(s){
  s.foot=foot;s.top=g.position.y+top;
  if(s.t!=='off')occ(x,z,foot+.3);
 }
-// wind turbines: slim white towers with nacelle, tapered blades; offshore ones stand on yellow transition pieces
-const tG=merge([new THREE.CylinderGeometry(.018,.038,1.25,12).translate(0,.625,0),rbox(.15,.055,.06,.018).clone().translate(-.02,1.2225,0)]);
+/* wind turbine models made in Blender (tools/blender/turbines.py): gzip, base64 */
+const TURB_GZ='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';
+/* ---------- wind: Blender turbines that face the local wind and spin at their farm's real output; wind readout, compass and map arrows ---------- */
+// wind turbines: simple stand-ins first, swapped for the Blender models (parts/turbines.js) once unpacked
+const tG=merge([new THREE.CylinderGeometry(.018,.038,1.25,12).translate(0,.625,0),rbox(.06,.055,.15,.018).clone().translate(0,1.2225,.02)]);
 const rG=merge([new THREE.SphereGeometry(.03,12,8).scale(1,1,1.3),...[0,1,2].map(i=>{const b=new THREE.CylinderGeometry(.006,.026,.6,6).scale(1,1,.35);b.translate(0,.32,0);b.rotateZ(i*2.094);return b})]);
 const tpG=new THREE.CylinderGeometry(.045,.05,.16,12).translate(0,.04,0);
-const turbMesh={};
-function buildTurbines(){const tm=toy(0xf1f1ee,{roughness:.45,envMapIntensity:.25});for(const k of['off','on']){const L=turb[k];
- const tower=new THREE.InstancedMesh(tG,tm,L.length),rotor=new THREE.InstancedMesh(rG,tm,L.length);tower.castShadow=rotor.castShadow=true;tower.receiveShadow=true;
- const m=new THREE.Matrix4(),q=new THREE.Quaternion();
- L.forEach((t,i)=>{m.compose(new THREE.Vector3(t.x,t.y,t.z),q.identity(),new THREE.Vector3(t.k,t.k,t.k));tower.setMatrixAt(i,m)});
- scene.add(tower,rotor);turbMesh[k]={tower,rotor,L};
- if(k==='off'){const tp=new THREE.InstancedMesh(tpG,SM.yellow,L.length);L.forEach((t,i)=>{m.compose(new THREE.Vector3(t.x,t.y,t.z),q.identity(),new THREE.Vector3(t.k,t.k,t.k));tp.setMatrixAt(i,m)});scene.add(tp);turbMesh[k].tp=tp}}}
+const turbMesh={},TURB={state:null,err:null,near:0};
+const _tm=new THREE.Matrix4(),_tq=new THREE.Quaternion(),_tq2=new THREE.Quaternion(),_tp=new THREE.Vector3(),_ts=new THREE.Vector3(),_ty=new THREE.Vector3(0,1,0),_tz=new THREE.Vector3(0,0,1),_th=new THREE.Vector3();
+// one drawable set of turbines (tower parts plus rotor); a kind has a simple set for far away and, once unpacked, a detailed set for close by
+function turbSet(parts,rgeo,n,hub){const mk=(g,m)=>{const x=new THREE.InstancedMesh(g,m,n);x.castShadow=true;x.receiveShadow=true;x.count=0;x.frustumCulled=false;scene.add(x);return x};
+ return{meshes:parts.map(([g,m])=>mk(g,m)),rotor:mk(rgeo,TURB.white),hub}}
+function buildTurbines(){const tm=toy(0xf1f1ee,{roughness:.45,envMapIntensity:.25});TURB.white=tm;
+ for(const k of['off','on']){const L=turb[k];for(const t of L){t.yt=t.yaw=Math.PI-225*Math.PI/180+(t.ph-3.15)*.025;t.a=t.ph;t.w=0;t.near=false}
+  turbMesh[k]={L,s:turbSet(k==='off'?[[tG,tm],[tpG,SM.yellow]]:[[tG,tm]],rG,L.length,new THREE.Vector3(0,1.25,.08)),d:null,placed:false};turbPlace(k,true)}
+ turbUpgrade()}
+// near turbines (within about ten tower heights of the camera) use the detailed set
+function turbNear(k){const T=turbMesh[k];if(!T.d)return false;const c=camera.position;let ch=false;
+ for(const t of T.L){const d2=(t.x-c.x)**2+(t.y-c.y)**2+(t.z-c.z)**2,n=d2<(t.near?15*15:12.5*12.5);if(n!==t.near){t.near=n;ch=true}}return ch}
+// tower instances turn with the yaw; the rotor sits on the hub, spun about its own axis
+function turbPlace(k,towers){const T=turbMesh[k],L=T.L,ix={s:0,d:0};
+ for(const t of L){const key=t.near&&T.d?'d':'s',S=T[key],i=ix[key]++;_tq.setFromAxisAngle(_ty,t.yaw);_ts.set(t.k,t.k,t.k);
+  if(towers){_tp.set(t.x,t.y,t.z);_tm.compose(_tp,_tq,_ts);for(const m of S.meshes)m.setMatrixAt(i,_tm)}
+  _th.copy(S.hub).multiplyScalar(t.k).applyQuaternion(_tq);_tp.set(t.x+_th.x,t.y+_th.y,t.z+_th.z);_tq2.setFromAxisAngle(_tz,t.a);_tq.multiply(_tq2);_tm.compose(_tp,_tq,_ts);S.rotor.setMatrixAt(i,_tm)}
+ for(const key of['s','d']){const S=T[key];if(!S)continue;S.rotor.count=ix[key];S.rotor.instanceMatrix.needsUpdate=true;if(towers)for(const m of S.meshes){m.count=ix[key];m.instanceMatrix.needsUpdate=true}}
+}
+async function turbUpgrade(){if(typeof TURB_GZ==='undefined')return;TURB.state='loading';
+ try{const raw=Uint8Array.from(atob(TURB_GZ),c=>c.charCodeAt(0)),{G}=await lmGet(null,raw);
+  const mat={white:TURB.white,dark:SM.dark,yellow:SM.yellow,base:SM.conc2};
+  for(const k of['off','on']){const T=turbMesh[k];T.d=turbSet(G[k].map(([mk,g])=>[g,mat[mk]||TURB.white]),G.rot[0][1],T.L.length,new THREE.Vector3(0,1.24,.075));turbNear(k);turbPlace(k,true)}
+  TURB.state='detailed';turbVis();if(CEL.on)celFlag()}
+ catch(e){TURB.state='simple';TURB.err=String(e.message||e)}}
+function turbVis(){for(const k in turbMesh){const v=!!state.f[k],T=turbMesh[k];for(const S of[T.s,T.d])if(S){S.rotor.visible=v;for(const m of S.meshes)m.visible=v}}}
+// how fast a farm's rotors turn (radians a second on the map): parked when it isn't generating, faster as output rises
+function farmSpin(s){if(s.status==='closed')return 0;const f=clamp((s.out||0)/(s.mw||1),0,1);return f<.01?0:.45+3.1*f}
+
+/* the wind field: live Open-Meteo readings at about 25 places (weather on Live), or the preset's wind everywhere */
+const MPH=2.23694,WIND={key:'',aimed:false,arrows:false,am:null,ao:null,apts:null,azoom:0};
+function windAt(x,z){
+ if(state.wx==='live'){if(!WXL.ok||!WXL.pts.length)return null;let W=0,u=0,v=0,s=0;
+  for(const p of WXL.pts){const w=1/((x-p.x)**2+(z-p.z)**2+20)**1.5,b=p.wd*Math.PI/180;W+=w;u+=w*Math.sin(b)*p.ws;v+=w*Math.cos(b)*p.ws;s+=w*p.ws}
+  return{ws:s/W,from:(Math.atan2(u,v)*180/Math.PI+360)%360,live:true}}
+ const p=WX_PRESETS[state.wx]||WX_PRESETS.off;return{ws:p.wind*13,from:p.from,live:false}}
+function windAim(){for(const k in turbMesh){const memo=new Map();for(const t of turbMesh[k].L){let w=memo.get(t.site);if(w===undefined){w=windAt(t.site.x,t.site.z);memo.set(t.site,w)}
+  if(w){t.yt=Math.PI-w.from*Math.PI/180+(t.ph-3.15)*.025;if(!WIND.aimed)t.yaw=t.yt}}}
+ WIND.aimed=WIND.aimed||!!windNational();for(const k in turbMesh)turbMesh[k].placed=false;
+ windArrows(true);windChip()}
+let _tLast=0;
+function spinTurbines(time,anim){const dt=clamp(time-_tLast,0,.1);_tLast=time;
+ const key=state.wx+'|'+WXL.got+'|'+WXL.ok;if(key!==WIND.key){WIND.key=key;windAim()}
+ for(const k in turbMesh){const T=turbMesh[k];if(!state.f[k])continue;let yawed=false,spun=false;const lod=turbNear(k);
+  for(const t of T.L){
+   if(t.yaw!==t.yt){const d=((t.yt-t.yaw)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI,st=anim?.3*dt:9;t.yaw=Math.abs(d)<=st?t.yt:t.yaw+Math.sign(d)*st;yawed=true}
+   if(anim){const r=farmSpin(t.site);t.w+=(r-t.w)*Math.min(1,dt*.7);if(t.w>.002){t.a+=t.w*dt;spun=true}}}
+  if(yawed||spun||lod||!T.placed){turbPlace(k,yawed||lod||!T.placed);T.placed=true}}
+ if(WIND.arrows)windArrows(false)}
+
+/* wind arrows over land and sea: they point the way the wind blows, longer and warmer-coloured as it strengthens */
+function windArrowGeo(w,l){const s=new THREE.Shape();s.moveTo(-.5*l,-.07*w);s.lineTo(.12*l,-.07*w);s.lineTo(.12*l,-.22*w);s.lineTo(.5*l,0);s.lineTo(.12*l,.22*w);s.lineTo(.12*l,.07*w);s.lineTo(-.5*l,.07*w);s.closePath();return new THREE.ShapeGeometry(s).rotateX(-Math.PI/2)}
+function windArrows(force){
+ if(!WIND.am){if(!WIND.arrows)return;const pts=[],near=WXL_PTS.map(([lo,la])=>P(lo,la));
+  for(let z=-84;z<=76;z+=6.5)for(let x=-46;x<=46;x+=6.5){const jx=x+(z/6.5%2?3.2:0);if(near.some(([a,b])=>Math.hypot(a-jx,b-z)<11))pts.push([jx,z])}
+  WIND.apts=pts;const mk=(g,c,o)=>{const m=new THREE.InstancedMesh(g,new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:o,depthWrite:false,toneMapped:false}),pts.length);m.renderOrder=6;m.frustumCulled=false;scene.add(m);return m};
+  WIND.ao=mk(windArrowGeo(1.7,1.14),0x16222c,.42);WIND.am=mk(windArrowGeo(1,1),0xffffff,.92);WIND.am.material.vertexColors=false;force=true}
+ const on=WIND.arrows&&!!WIND.apts;WIND.am.visible=WIND.ao.visible=on;if(!on)return;
+ const zoom=camera.position.distanceTo(controls.target);if(!force&&Math.abs(zoom-WIND.azoom)<WIND.azoom*.08)return;WIND.azoom=zoom;
+ const sc=clamp(zoom/42,.5,2.6),c=new THREE.Color();let any=false;
+ WIND.apts.forEach(([x,z],i)=>{const w=windAt(x,z);if(!w){_ts.set(0,0,0);_tm.makeScale(0,0,0);WIND.am.setMatrixAt(i,_tm);WIND.ao.setMatrixAt(i,_tm);return}any=true;
+  const b=w.from*Math.PI/180,dx=-Math.sin(b),dz=Math.cos(b),mph=w.ws*MPH,len=sc*(1.1+Math.min(mph,45)/14);
+  _tq.setFromAxisAngle(_ty,Math.atan2(-dz,dx));_tp.set(x,Math.max(0,groundY(x,z))+1.2+.6*sc,z);_ts.set(len,1,sc*1.1);_tm.compose(_tp,_tq,_ts);WIND.am.setMatrixAt(i,_tm);
+  _tp.y-=.02;WIND.ao.setMatrixAt(i,_tm.compose(_tp,_tq,_ts));
+  WIND.am.setColorAt(i,c.setHex(mph<8?0xcfe8ff:mph<19?0xffffff:mph<32?0xffd27a:0xff9a66))});
+ WIND.am.instanceMatrix.needsUpdate=WIND.ao.instanceMatrix.needsUpdate=true;if(WIND.am.instanceColor)WIND.am.instanceColor.needsUpdate=true}
+
+/* readout: chip in the top panel and the Wind panel with a compass */
+const COMPASS16=['north','north-north-east','north-east','east-north-east','east','east-south-east','south-east','south-south-east','south','south-south-west','south-west','west-south-west','west','west-north-west','north-west','north-north-west'];
+const COMPASS_AB=['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
+const dirIdx=b=>Math.round(((b%360)+360)%360/22.5)%16;
+// Beaufort scale names (mph limits)
+function beaufort(mph){const B=[[1,'Calm'],[4,'Light air'],[8,'Light breeze'],[13,'Gentle breeze'],[19,'Moderate breeze'],[25,'Fresh breeze'],[32,'Strong breeze'],[39,'Near gale'],[47,'Gale'],[55,'Strong gale'],[64,'Storm'],[73,'Violent storm']];for(const[m,n]of B)if(mph<m)return n;return'Hurricane force'}
+function windNational(){if(state.wx==='live'){if(!WXL.ok)return null;const n=WXL.pts.length;let u=0,v=0,s=0;for(const p of WXL.pts){const b=p.wd*Math.PI/180;u+=Math.sin(b)*p.ws;v+=Math.cos(b)*p.ws;s+=p.ws}
+  return{ws:s/n,from:(Math.atan2(u,v)*180/Math.PI+360)%360,live:true}}return windAt(0,0)}
+function compassSVG(from,size,big){const a=(from+180)%360;// the arrow points where the wind is going
+ return`<svg viewBox="-50 -50 100 100" width="${size}" height="${size}" aria-hidden="true" class="cmp"><circle r="46" class="cmpR"/>${big?[0,90,180,270].map((d,i)=>`<text x="${Math.sin(d*Math.PI/180)*35}" y="${-Math.cos(d*Math.PI/180)*35+5}" text-anchor="middle">${'NESW'[i]}</text>`).join('')+Array.from({length:16},(_,i)=>i%4?`<line y1="-46" y2="-40" transform="rotate(${i*22.5})" class="cmpT"/>`:'').join(''):''}<g transform="rotate(${a.toFixed(0)})"><path d="M0 ${big?-27:-36} L${big?10:14} ${big?6:10} L${big?3.5:5} ${big?3:5} L${big?3.5:5} ${big?27:34} L${big?-3.5:-5} ${big?27:34} L${big?-3.5:-5} ${big?3:5} L${big?-10:-14} ${big?6:10}Z" class="cmpA"/></g></svg>`}
+function windFarms(){let o=0,c=0;for(const s of SITES)if((s.t==='off'||s.t==='on')&&s.status!=='build'&&s.status!=='closed'){o+=Math.max(0,s.out||0);c+=s.mw}return{o,c}}
+function windChip(){const b=$('wpanelBtn');if(!b)return;const w=windNational();
+ if(!w){b.innerHTML=`${compassSVG(225,20,false)}<span class="st">Wind</span>`;b.setAttribute('aria-label','Wind: waiting for live readings. Open the wind panel');b.classList.add('wait')}
+ else{const mph=Math.round(w.ws*MPH),d=COMPASS16[dirIdx(w.from)];b.classList.remove('wait');
+  b.innerHTML=`${compassSVG(w.from,20,false)}<span class="st">${mph}<span class="u"> mph</span></span>`;b.title=`Wind ${mph} mph from the ${d}${w.live?'':' (preset)'}`;
+  b.setAttribute('aria-label',`Wind: ${mph} miles an hour from the ${d}${w.live?', live average':', from the weather preset'}. Open the wind panel`)}
+ if(!$('wpanel').hidden)windPanel()}
+function windCard(s){const w=windAt(s.x,s.z);if(!w)return'';const mph=Math.round(w.ws*MPH),f=clamp((s.out||0)/(s.mw||1),0,1);
+ return`<div class="kv"><span>Local wind${w.live?'':' (preset)'}</span><b>${mph} mph from the ${COMPASS_AB[dirIdx(w.from)]}</b></div><p class="mute">${s.status==='build'&&!s.out?'Not yet generating.':f<.01?'Turbines parked: not generating right now.':`Turbines face into the wind and turn at a speed set by this farm’s output (${(f*100).toFixed(0)}% of capacity).`}</p>`}
+function windPanel(){const w=windNational(),F=windFarms(),el=$('windBody');
+ const farms=`<div class="kv"><span>Wind farms ${VIEW?'at '+ukTime(VIEW.at):'now'}</span><b>${gw(F.o)} GW</b></div><div class="kv"><span>Share of their capacity</span><b>${F.c?(F.o/F.c*100).toFixed(0):0}%</b></div>`;
+ if(!w){el.innerHTML=`<p class="note">Waiting for live wind readings from Open-Meteo. If they can’t be reached, choose a weather preset in the Sky panel.</p>${farms}`;return}
+ const mph=Math.round(w.ws*MPH),d=COMPASS16[dirIdx(w.from)];let ex='';
+ if(w.live&&WXL.pts.length){const ps=WXL.pts.map((p,i)=>({p,n:WXL_NAMES[i]})).filter(o=>o.n);ps.sort((a,b)=>b.p.ws-a.p.ws);const hi=ps[0],lo=ps[ps.length-1];
+  if(hi&&lo)ex=`<div class="kv"><span>Windiest</span><b>${esc(hi.n)}, ${Math.round(hi.p.ws*MPH)} mph</b></div><div class="kv"><span>Calmest</span><b>${esc(lo.n)}, ${Math.round(lo.p.ws*MPH)} mph</b></div>`}
+ el.innerHTML=`<div class="wtop">${compassSVG(w.from,112,true)}<div><p class="wbig">${mph} <small>mph</small></p><p class="wsub">${beaufort(mph)}</p><p class="wsub">from the <b>${d}</b></p></div></div>
+ <p class="note">${w.live?`Average of live readings at ${WXL.pts.length} places${WXL.at?', '+esc(String(WXL.at).slice(11,16))+' UTC':''}, 10 m above the ground (Open-Meteo). Turbine hubs are much higher, where the wind is usually stronger.`:'From the weather preset you chose in the Sky panel, not the real weather.'}</p>${ex}${farms}
+ <p class="note">The arrow shows where the wind is blowing <i>to</i>. On the map, each turbine turns to face into its local wind and spins at a speed set by its farm’s output from the grid data. Turbines stop in very light wind, or in storms (often above about 55 mph).</p>`}
+// short place names for the readings, in the same order as WXL_PTS
+const WXL_NAMES=['Shetland','Caithness','Lewis','Inverness','Aberdeen','Fort William','Edinburgh','Glasgow','Belfast','Derry','Newcastle','Carlisle','Leeds','Manchester','Anglesey','Lincoln','Norwich','Birmingham','Aberystwyth','Cardiff','Bristol','London','Kent','Southampton','Plymouth'];
+function windUI(){$('wpanelBtn').onclick=()=>toggle('wpanel');
+ const cb=$('wArrows');cb.checked=WIND.arrows;cb.onchange=()=>{WIND.arrows=cb.checked;windArrows(true)};windChip()}
 const _m=new THREE.Matrix4(),_q=new THREE.Quaternion(),_e=new THREE.Euler(0,0,0,'YXZ'),_p=new THREE.Vector3(),_s=new THREE.Vector3();
-function spinTurbines(time,speed){for(const k in turbMesh){const{rotor,L}=turbMesh[k];if(!rotor.visible)continue;
- L.forEach((t,i)=>{_e.set(0,t.yaw,t.ph+time*speed);_q.setFromEuler(_e);_p.set(t.x-.08*t.k,t.y+1.25*t.k,t.z);_s.set(t.k,t.k,t.k);_m.compose(_p,_q,_s);rotor.setMatrixAt(i,_m)});rotor.instanceMatrix.needsUpdate=true}}
 
 /* ---------- cities: little toy houses with pitched roofs ---------- */
 const winCanvas=document.createElement('canvas');winCanvas.width=winCanvas.height=32;{const g=winCanvas.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,32,32);for(let y=4;y<28;y+=10)for(let x=4;x<28;x+=10)if(rnd()<.7){g.fillStyle='#ffd27a';g.fillRect(x,y,5,6)}}
@@ -1847,9 +1962,9 @@ LMM.dial=toy(0xf4f0e2,{roughness:.35,emissive:0xffe7a6,emissiveIntensity:0});
 function lmPut(key,remap){if(LM.city)LM.city.q.push({key,remap:remap||{},M:LM.F.clone().multiply(LM.L)})}
 const CARCOL={BODY:1,glass:.22,dark:.12,white:1,lamp:1,red:.75,steel:.6};
 // fetch one packed model file (gzip, header JSON, then high and low bytes of 16-bit words) and rebuild its geometry
-async function lmGet(url){if(typeof DecompressionStream==='undefined')throw new Error('no gzip');
- const r=await fetch(url);if(!r.ok)throw new Error('HTTP '+r.status);
- const u=new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+async function lmGet(url,raw){if(typeof DecompressionStream==='undefined')throw new Error('no gzip');
+ let body;if(raw)body=new Blob([raw]).stream();else{const r=await fetch(url);if(!r.ok)throw new Error('HTTP '+r.status);body=r.body}
+ const u=new Uint8Array(await new Response(body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
  const hl=u[0]|u[1]<<8|u[2]<<16|u[3]<<24,H=JSON.parse(new TextDecoder().decode(u.subarray(4,4+hl))),base=4+hl,N=(u.length-base)/2,w=k=>u[base+k]<<8|u[base+N+k];
  const G={};for(const key in H){const o=H[key];let k=o.o;G[key]=o.p.map(([mk,nv,ni])=>{const pos=new Float32Array(nv*3);
    for(let ax=0;ax<3;ax++){const mn=o.bb[ax],sp=o.bb[ax+3]-mn;for(let i=0;i<nv;i++)pos[i*3+ax]=mn+w(k++)/16383*sp}
@@ -2615,7 +2730,7 @@ function renderCard(){const c=$('card'),b=$('cardBody');if(!selected){c.hidden=t
   <div class="kv"><span>${VIEW?'Output at '+ukTime(VIEW.at):'Output now'}</span><b>${S_.status==='closed'||S_.status==='build'?'None':outTxt}</b></div>
   <div class="meter" style="--c:${T.c}"><i style="width:${pct.toFixed(0)}%"></i></div>
   ${S_.status?`<div class="kv"><span>Status</span><b>${stName[S_.status]}</b></div>`:''}
-  ${S_.note?`<p>${esc(S_.note)}</p>`:''}${S_.cl?'<p class="mute">A regional cluster of many sites, shown as one.</p>':''}
+  ${S_.t==='off'||S_.t==='on'?windCard(S_):''}${S_.note?`<p>${esc(S_.note)}</p>`:''}${S_.cl?'<p class="mute">A regional cluster of many sites, shown as one.</p>':''}
   ${state.scen==='live'&&S_.t!=='coal'?(S_.t==='ic'?'<p class="mute">Live flow on this link from Elexon.</p>':S_.units?`<div class="kv"><span>Units running</span><b>${S_.units[0]} of ${S_.units[1]}</b></div><p class="mute">Live from Elexon unit data: each unit's declared output for this half-hour, updated with any National Grid instruction in force.</p>`:`<p class="mute">Estimated: no unit-level data for ${S_.cl||S_.t==='sol'?'these sites':'this station'}, so ${S_.t==='sol'?'it gets a share of the live national solar output by capacity':`it's shown running at the average rate of ${esc(T.name.toLowerCase())} stations that have it`}.</p>`):''}
   <p class="mute">${S_.t==='off'?'Export cable runs under the sea to ':S_.t==='ic'?'Subsea cable lands and runs underground to ':'Connects to '}${esc(NI[S_.n].name)} substation.</p>`}
  else if(S_.kv!==undefined){const f=Math.abs(S_.flow),from=S_.flow>=0?S_.a:S_.b,to=S_.flow>=0?S_.b:S_.a,ld=f/S_.rating*100;
@@ -2716,7 +2831,7 @@ function buildNight(){const rnd=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)
  for(const s of SITES){if(s.t==='off'||s.t==='on')continue;const G=s.group.position,r=(s.foot||.6)*.85,y0=G.y+.16,k=s.t==='sol'?2:s.t==='nuc'?10:7;
   for(let i=0;i<k;i++){const a=i/k*6.283+rnd()*.4;add(s.t,[G.x+Math.cos(a)*r,y0,G.z+Math.sin(a)*r,s.t==='nuc'?0xdfeeff:0xffd8a0,.1,-1])}}
  for(const e of emitters)if(!e.site.hero)add(e.site.t,[e.pos.x,e.pos.y+.08,e.pos.z,0xff2a1a,.2,rnd()]);
- for(const k of['off','on'])for(const tb of turb[k])add(k,[tb.x,tb.y+1.25*tb.k+.08*tb.k,tb.z,0xff2a1a,.16,(tb.x*.013+tb.z*.007)%1*.12+(k==='off'?.0:.5)]);
+ for(const k of['off','on'])for(const tb of turb[k])add(k,[tb.x,tb.y+1.3*tb.k,tb.z,0xff2a1a,.16,(tb.x*.013+tb.z*.007)%1*.12+(k==='off'?.0:.5)]);
  for(const t in per)nightPoints(t,per[t]);
  const subs=[];for(const n of nodeList){const y=Math.max(groundY(n.x,n.z),.1)+.3;for(let i=0;i<3;i++)subs.push([n.x+(i-1)*.18,y,n.z+(i%2?.1:-.1),0xe8f1ff,.08,-1])}
  nightPoints('sub',subs)}
@@ -2940,7 +3055,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&state.wx=
 
 /* ---------- UI: lean top panel, search, sky chip, layers with key, bottom sheets on phones ---------- */
 const order=['nuc','off','on','sol','hyd','bio','gas','oth','ic'];const META={...TYPES,oth:{name:'Other',c:'#9aa3a8'}};
-const PANELS=['sky','layers','help','about'],mob=()=>innerWidth<=700;let lastFocus=null;
+const PANELS=['sky','wpanel','layers','help','about'],mob=()=>innerWidth<=700;let lastFocus=null;
 const SVG=(b,v='0 0 32 32')=>`<svg viewBox="${v}" aria-hidden="true">${b}</svg>`;
 const CLOUD=(f='#fff',s='#9aa7ad',dy=0)=>`<path transform="translate(0 ${dy})" d="M9 23h14a5 5 0 0 0 .6-10 7.5 7.5 0 0 0-14.2 1.8A4.2 4.2 0 0 0 9 23z" fill="${f}" stroke="${s}" stroke-width="1.6" stroke-linejoin="round"/>`;
 const SUNP=(cx=16,cy=16,r=5.5)=>`<g stroke="#e39b1f" stroke-width="2" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>{const c=Math.cos(a*Math.PI/180),s=Math.sin(a*Math.PI/180);return`<line x1="${(cx+c*(r+3)).toFixed(1)}" y1="${(cy+s*(r+3)).toFixed(1)}" x2="${(cx+c*(r+5.5)).toFixed(1)}" y2="${(cy+s*(r+5.5)).toFixed(1)}"/>`}).join('')}</g><circle cx="${cx}" cy="${cy}" r="${r}" fill="#f6b73c" stroke="#e39b1f" stroke-width="1.6"/>`;
@@ -2971,12 +3086,12 @@ function toggle(id,open){const el=$(id),btn=$(id+'Btn'),o=open??el.hidden;
  if(o)for(const p of PANELS)if(p!==id&&!$(p).hidden)toggle(p,false);
  if(o!==el.hidden){syncSheet();return}
  el.hidden=!o;btn.setAttribute('aria-expanded',o);el.style.transform='';
- if(o){if(!el.contains(document.activeElement))lastFocus=document.activeElement;if(id==='sky')placeSky();
+ if(o){if(!el.contains(document.activeElement))lastFocus=document.activeElement;if(id==='sky'||id==='wpanel')placeSky(id);if(id==='wpanel')windPanel();
   requestAnimationFrame(()=>{const f=el.querySelector('[role=tab][aria-selected=true],[role=radio][aria-checked=true],input:not([type=checkbox]),.switch,button:not(.grab):not([data-close]),summary');f&&f.focus({preventScroll:true})})}
  else if(el.contains(document.activeElement)||document.activeElement===document.body){const vis=e=>e&&document.contains(e)&&e.offsetParent!==null;([lastFocus,btn,$('helpBtn')].find(vis)||$('c')).focus({preventScroll:true})}
  syncSheet()}
 function syncSheet(){const any=PANELS.some(p=>!$(p).hidden);$('scrim').hidden=!(any&&mob());$('scrim').classList.toggle('clear',!$('layers').hidden);document.body.classList.toggle('sheet',any&&mob());PANELS.forEach(p=>$(p).classList.toggle('sheet',mob()))}
-function placeSky(){const p=$('sky');if(mob()){p.style.left=p.style.top='';return}const r=$('skyBtn').getBoundingClientRect();p.style.left=Math.max(12,Math.min(r.left-8,innerWidth-312))+'px';p.style.top=(r.bottom+10)+'px'}
+function placeSky(id='sky'){const p=$(id);if(mob()){p.style.left=p.style.top='';return}const r=$(id+'Btn').getBoundingClientRect();p.style.left=Math.max(12,Math.min(r.left-8,innerWidth-312))+'px';p.style.top=(r.bottom+10)+'px'}
 function escUI(){const open=PANELS.find(p=>!$(p).hidden);if(open){toggle(open,false);return}if(!$('results').hidden){closeResults();return}if(!$('mixMore').hidden){mixOpen(false);$('mixTap').focus();return}select(null)}
 // full generation mix, opened from the stats bar
 function mixOpen(o){o=o??$('mixMore').hidden;$('mixMore').hidden=!o;$('mixTap').setAttribute('aria-expanded',o);$('mixTap').title=o?'Hide the full generation mix':'Show the full generation mix';if(o){if(!state.ui.bar){state.ui.bar=true;syncUI()}renderMix()}}
@@ -3083,7 +3198,7 @@ function buildUI(){
  $('mixTap').onclick=()=>mixOpen();$('mixTap').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();mixOpen()}};
  $('cardMin').onclick=()=>{const m=$('card').classList.toggle('min');$('cardMin').textContent=m?'▾':'▴';$('cardMin').setAttribute('aria-expanded',!m)};
  $('cardFly').onclick=cardFly;
- $('layersBtn').onclick=()=>toggle('layers');$('helpBtn').onclick=()=>toggle('help');$('aboutBtn').onclick=()=>toggle('about');$('srcAbout').onclick=()=>toggle('about',true);$('skyBtn').onclick=()=>toggle('sky');
+ $('layersBtn').onclick=()=>toggle('layers');$('helpBtn').onclick=()=>toggle('help');$('aboutBtn').onclick=()=>toggle('about');$('srcAbout').onclick=()=>toggle('about',true);$('skyBtn').onclick=()=>toggle('sky');windUI();
  document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>toggle(b.dataset.close,false));
  $('scrim').onclick=()=>PANELS.forEach(p=>toggle(p,false));
  PANELS.forEach(p=>sheetDrag($(p)));
@@ -3110,7 +3225,7 @@ function syncUI(){if(typeof rpSync==='function')rpSync();document.querySelectorA
  $('liveDot').className=state.scen==='live'&&$('live').className==='on'?'on':'';$('liveDot').title=state.scen==='live'?'Live data':''}
 const allParts=()=>[...lines.flatMap(l=>l.parts),...cables.flatMap(c=>c.site.parts)];
 function applyFilters(){for(const s of SITES)s.group.visible=!!state.f[s.t];for(const k in TG)TG[k].visible=!!state.f[k];
- for(const k in turbMesh){turbMesh[k].tower.visible=turbMesh[k].rotor.visible=!!state.f[k];if(turbMesh[k].tp)turbMesh[k].tp.visible=!!state.f[k]}
+ turbVis();
  for(const l of lines)for(const p of l.parts)p.vis=p.h.visible=!!state.lf[p.style];
  for(const c of cables)for(const p of c.site.parts)p.vis=p.h.visible=!!state.lf[p.style]&&!!state.f[c.site.t];
  if(selected&&selected.t&&!state.f[selected.t])select(null)}
@@ -3120,8 +3235,8 @@ function update(){dispatch();paintLines();
  const bt=R.byType,gen=order.reduce((a,k)=>a+Math.max(0,bt[k]||0),0);
  const mxw=$('mix').clientWidth||600;$('mix').innerHTML=order.filter(k=>bt[k]>0).map(k=>{const p=bt[k]/gen*100,lbl=META[k].name.replace(' & pumped storage','').replace(' wind','')+' '+p.toFixed(0)+'%';return`<span style="flex-basis:${p}%;background:${META[k].c}" title="${META[k].name}: ${gw(bt[k])} GW">${p*mxw/100>lbl.length*7+8?lbl:''}</span>`}).join('');
  renderMix();const windP=(bt.off+bt.on)/gen*100,ic=R.ic;
- $('stats').innerHTML=`<div><b>${gw(R.demand)} GW</b>demand</div><div><b>${windP.toFixed(0)}%</b>wind</div><div><b>${gw(Math.abs(ic))} GW</b>${ic>=0?'imported':'exported'}</div><div><b>${gw(Math.abs(R.b6))} GW</b>${R.b6>=0?'Scotland → England':'England → Scotland'}</div>${ciStat()}`;
- const cand={...bt,wind:bt.off+bt.on};delete cand.off;delete cand.on;delete cand.ic;const top=Object.keys(cand).sort((a,b)=>cand[b]-cand[a])[0],topName=top==='wind'?'wind':META[top].name.replace(' & pumped storage','').toLowerCase();
+ $('stats').innerHTML=`<div><b>${gw(R.demand)} GW</b>demand</div><div><b>${windP.toFixed(0)}%</b>wind share</div><div><b>${gw(Math.abs(ic))} GW</b>${ic>=0?'imported':'exported'}</div><div><b>${gw(Math.abs(R.b6))} GW</b>${R.b6>=0?'Scotland → England':'England → Scotland'}</div>${ciStat()}`;
+ windChip();const cand={...bt,wind:bt.off+bt.on};delete cand.off;delete cand.on;delete cand.ic;const top=Object.keys(cand).sort((a,b)=>cand[b]-cand[a])[0],topName=top==='wind'?'wind':META[top].name.replace(' & pumped storage','').toLowerCase();
  $('headline').innerHTML=`${state.scen==='live'?(VIEW?'At '+ukTime(VIEW.at,new Date(VIEW.at).toDateString()!==new Date().toDateString()):'Right now'):esc(SCEN[state.scen].label)}: <b>${topName}</b> supplies ${(cand[top]/gen*100).toFixed(0)}% of power, and ${R.b6>=0?'Scotland sends':'England sends'} <b>${gw(Math.abs(R.b6))} GW</b> ${R.b6>=0?'south':'north'}${state.scen==='live'?' (modelled)':''}.`;
  liveStatus();renderCard();if(typeof tvSoon==='function')tvSoon();if(typeof LITE!=='undefined')LITE.dirty=true;snap()}
 
@@ -3174,7 +3289,7 @@ function start(data){
   const anim=state.flow&&!reduce;
   if(anim){for(const l of lines){if(l.planned)continue;const f=l.flow/l.rating,v=Math.abs(l.flow)>5?Math.sign(f)*(.15+1.4*Math.min(Math.abs(f),1.3))*dt:0;for(const p of l.parts)p.off+=v}
    for(const c of cables){const s=c.site,f=s.mw?s.out/s.mw:0,v=(s.t==='off'?1:-1)*Math.sign(f)*(.15+1.2*Math.abs(f))*dt*(Math.abs(s.out)>5?1:0);for(const p of s.parts)p.off+=s.t==='ic'?-v:v}
-   spinTurbines(time,(state.wind/100)*4.5)}else if(frame===1)spinTurbines(0,0);
+   }spinTurbines(time,anim);
   stepSteam(anim,time);
   syncLines();watchQuality();stepTod(dt);stepWeather();stepNight(time);
   if(selected&&selected.kv!==undefined){const L=selected;lineLbl.el.textContent=`${fmt(Math.abs(L.flow))} MW`;lineLbl.w=0;lineLbl.pos.set((L.a.x+L.b.x)/2,2,(L.a.z+L.b.z)/2)}

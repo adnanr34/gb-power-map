@@ -45,12 +45,14 @@ Planned updates, in suggested order. Tick items off as they're done. Reordered o
 5. **Power stations modelled in Blender** (started 2026-12-20)
    - [x] First five, made with Blender for their existing plots and loaded only when you fly close (one 170 KB file): Drax (twelve cooling towers, boiler house, turbine hall, 259 m chimney, four biomass domes, a pellet train), Sizewell B (the white dome, turbine hall, stack, and the closed Sizewell A blocks), Hinkley Point C under construction (two EPR reactors, the giant ring crane, tower cranes, steel turbine-hall frames, site cabins), Pembroke (five gas turbine units with boilers and stacks, seawater forebay), Dinorwig (the slate-quarried mountain with its reservoir on top and the lake below)
    - [x] Steam and red aviation lights move to the new chimneys and towers; no extra drawing cost until you're near them; older browsers keep the simpler versions
-   - [ ] Next: offshore and onshore wind turbines (with item 6), a typical gas plant and nuclear station used across many sites, then more individual stations
-6. **Wind speed and direction indicator** (pairs with new Blender turbine models)
-   - Wind readout with a compass
-   - Local wind arrows on the map
-   - Turbines turn to face the local wind and spin at their farm's actual output
-   - Rename the stats "wind" figure to "wind share"
+   - [x] Onshore and offshore wind turbines (with item 6)
+   - [ ] Next: a typical gas plant and nuclear station used across many sites, then more individual stations
+6. **Wind speed and direction indicator** (done 2026-12-20)
+   - [x] Wind readout with a compass: a chip in the top panel and a Wind panel (speed in mph, Beaufort description, direction, windiest and calmest places, wind farm output and share of capacity)
+   - [x] Local wind arrows on the map (switch on in the Wind panel), longer and warmer-coloured in stronger wind
+   - [x] Blender turbines for every wind farm: tapered tower, nacelle, twisted three-blade rotor; offshore ones on yellow transition pieces with work decks and boat landings. Built into the page (15 KB), detailed close up and simple further away, so the overview costs the same as before
+   - [x] Turbines turn to face the local wind (live readings, or the weather preset) and spin at their own farm's output, parking when it makes nothing; a wind farm's card shows its local wind
+   - [x] The stats "wind" figure is now "wind share"
 
 
 7. **Battery storage**: battery sites and live charge/discharge, with Blender-made battery models (check first whether the live data separates batteries out clearly)
