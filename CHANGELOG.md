@@ -4,6 +4,13 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the map's main menu and About panel matches the newest entry here.
 
+## v0.11.0 (21 December 2026)
+- New **Low poly** art style (Settings → Art style): faceted land and sea in flat pastel colours, beaches, rock and snow on the hills, low-poly woods, and faceted models. The carbon map and snow/wet weather don't show on the low-poly ground yet.
+- Your power's journey: fuel pins (an icon per fuel, bigger for more output, with a minimum size) replace the coloured columns; whole-UK and Scotland views now look along the line from Land's End to John o' Groats; "Mixed like water" shows a glowing halo round the houses; "Fifty times a second" has a moving wave, a supply-and-demand balance, the lit network, and a "switch on half a million kettles" test that shows batteries and pumped hydro responding (a simplified example).
+- Phones: a slimmer top bar with search behind an icon, and a two-row stats bar with icon buttons, so more of the map shows. Help moved into the ☰ Menu (Main menu, Settings, Help, About); duplicate buttons removed.
+- Pylons no longer pile up where lines meet a substation or share a corridor.
+- The loading screen now matches the main menu.
+
 ## v0.10.0 (20 December 2026, commit [035f3ac](https://github.com/adnanr34/gb-power-map/commit/035f3ac))
 - Your power's journey: a new opening stop explains what the journey covers; no soft-edge blur during the journey; whole-country and Scotland views are seen at an angle from the south-west so the coloured columns stand up; the map dims behind lit lines and columns on wide views so they stand out; "From station to grid" waits for you to press "Pull back to see the network"; "Down to your street" frames the substation, green box and cables to the houses; "Inside your home" frames the last three houses.
 - Solar farm panels now face south, turned slightly west (they faced north before).

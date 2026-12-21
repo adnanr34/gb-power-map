@@ -179,6 +179,11 @@ body.touring #bar{filter:grayscale(1);transition:filter .25s}body.touring #bar:h
 .tvis{margin:8px 0}.tmix{display:flex;align-items:center;gap:14px}.tmix ul{list-style:none;margin:0;padding:0;flex:1;font-size:13.5px}.tmix li{display:flex;align-items:center;gap:7px;padding:2px 0}.tmix li b{margin-left:auto}
 .tmix i,.tkey i{width:10px;height:10px;border-radius:3px;flex:none;display:inline-block}.tdn{font:700 20px var(--round);fill:currentColor}.tdu{font-size:9.5px;fill:currentColor;opacity:.65}
 .tlad{list-style:none;padding:0;display:grid;gap:2px;font-size:12.5px}.tlad li{display:flex;justify-content:space-between;padding:3px 8px;border-radius:6px;color:var(--mute)}.tlad li.fade{opacity:.6}.tlad li.on{background:rgba(255,200,60,.22);color:var(--ink);font-weight:600}
+.tfq{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tbal text{font-size:9px}
+.twave{margin:6px 0 4px}.twave svg{width:100%;height:40px;display:block;overflow:hidden}.twave span{font-size:12px;color:var(--mute)}
+.twv{animation:twv 1.6s linear infinite}@keyframes twv{to{transform:translateX(-80px)}}
+.tfqmsg{min-height:3em}.fqgo:disabled{opacity:.55}
+@media (prefers-reduced-motion:reduce){.twv{animation:none}}
 .tfq{display:flex;align-items:center;gap:12px}.tfq p{margin:0!important;font-size:12.5px!important}.tfq .tbig{font:700 26px var(--round)!important}.tbig small{font-size:14px}.tneedle{transition:all .8s}
 .tket{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}.tket svg{width:100%;height:auto;animation:kpop .45s both;animation-delay:calc(var(--k)*.09s)}
 @keyframes kpop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
@@ -277,7 +282,11 @@ body.touring #bar{filter:grayscale(1);transition:filter .25s}body.touring #bar:h
  #hud{padding:10px 12px}h1{font-size:20px}#headline{font-size:14px}
  #skyBtn .st{display:none}#skyBtn{padding:5px 8px}#wpanelBtn{padding:5px 9px 5px 6px}#wpanelBtn .u{display:none}
  .tabs button{font-size:12.5px;min-height:32px;padding:4px 6px}
- #barBody{gap:8px 12px}#stats{gap:12px}#stats b{font-size:16px}#src{display:none}
+ #barBody{gap:6px 8px}#stats{gap:12px;flex:none}#stats b{font-size:16px}#src{display:none}
+ /* phones: keep the map in view: two headline figures beside the mix bar, icon-only buttons, search behind an icon */
+ #stats>div:nth-child(n+3){display:none}#mixTap{flex-wrap:nowrap!important}#mix{flex:1 1 auto;min-width:0}
+ #bar{padding:6px 8px 6px 10px;gap:6px}#barBody .rpb{padding:6px 9px;min-height:36px}#barBody .rpb .bl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ #hud .sbox{display:none}#hud.srch .sbox{display:block}#hud{padding:8px 10px!important}
  #rp{grid-template-columns:auto 1fr auto auto;gap:4px 8px}#rpTime{grid-column:1/-1;grid-row:2;text-align:left;min-width:0;font-size:13px}#rpNote{grid-row:3}#rpClose{display:none!important}
  #mixTap{gap:8px 12px;flex-basis:100%}#mixMore{max-height:52vh}.mrows{grid-template-columns:auto 1fr 56px auto auto;gap:5px 8px}.mrows .nm{font-size:13.5px}
  #card{bottom:min(calc(var(--barH,100px) + 24px),55vh);left:12px;right:12px;width:auto}
@@ -290,6 +299,7 @@ body.touring #bar{filter:grayscale(1);transition:filter .25s}body.touring #bar:h
  #hint{bottom:120px;width:calc(100% - 24px);font-size:13.5px}
  body.sheet #bar,body.sheet #card,body.sheet #hint{visibility:hidden}
 }
+@media(min-width:701px){#qBtn{display:none}}
 @media(max-width:380px){#hud h1{font-size:17px;gap:5px}#skyBtn{padding:4px 6px;gap:2px}#skyBtn .si svg{width:18px;height:18px}#hud .icon,#hud .chev{min-width:33px;padding:6px 7px}}
 @media (prefers-reduced-motion:reduce){#mix span,#mixChev,#mixTap,summary::after,.switch,.switch::after,.drawer,#sky,#wpanel,#icpanel{transition:none!important}}
 
@@ -337,7 +347,19 @@ body.touring #bar{filter:grayscale(1);transition:filter .25s}body.touring #bar:h
 #loading .ldbar{width:min(260px,70vw);height:8px;border-radius:999px;background:rgba(36,85,63,.15);overflow:hidden}
 #loading .ldbar i{display:block;width:40%;height:100%;border-radius:999px;background:#277b5b;animation:ldbar 1.5s ease-in-out infinite;will-change:transform}
 #loading .ldtip{font:500 14.5px/1.4 "Nunito",system-ui,sans-serif;color:#35514a;margin:16px 20px 0;max-width:420px;text-align:center;min-height:2.8em}
-#loading .lderr{font:600 17px var(--round);color:#8a2a1c;max-width:440px;text-align:center;margin:14px 20px 0}
+/* the loading screen wears the main menu's look: sky over sea, clouds, white capitals, orange accents */
+#loading{background:linear-gradient(#2369b8,#5fa3dc 52%,#9ccbe6 70%,#4a8fc8 70%,#2d6ea8);color:#fff;overflow:hidden}
+#loading::before,#loading::after{content:"";position:absolute;background:#fff;border-radius:999px;opacity:.92;box-shadow:40px -18px 0 6px #fff,86px 2px 0 -2px #fff}
+#loading::before{width:120px;height:38px;left:8%;top:16%}#loading::after{width:96px;height:30px;right:14%;top:27%;opacity:.8}
+#loading .ldtower *{fill:#fff;stroke:rgba(20,60,110,.3)}#loading .ldtower ellipse{fill:rgba(10,40,80,.25);stroke:none}
+#loading .ldrotor svg *{fill:#fff;stroke:rgba(20,60,110,.3)}
+#loading .ldt{font:700 40px/1 var(--round);letter-spacing:.06em;text-transform:uppercase;color:#fff;text-shadow:0 2px 12px rgba(10,40,80,.45);text-align:center}
+#loading .lds{font:600 13.5px/1.3 var(--round);letter-spacing:.14em;text-transform:uppercase;color:#e7f2fb;text-shadow:0 1px 6px rgba(10,40,80,.5);margin:8px 0 22px}
+#loading .ldbar{background:rgba(255,255,255,.28)}#loading .ldbar i{background:#ffb547}
+#loading .ldtip{color:#fff;font-weight:600;text-shadow:0 1px 6px rgba(10,40,80,.6)}
+#loading .ldart,#loading p,#loading .ldbar{position:relative;z-index:1}
+@media (max-width:700px){#loading .ldt{font-size:30px}#loading .lds{font-size:12px}}
+#loading .lderr{color:#fff!important;background:rgba(138,42,28,.85);padding:8px 14px;border-radius:12px;font:600 17px var(--round);color:#8a2a1c;max-width:440px;text-align:center;margin:14px 20px 0}
 @keyframes ldspin{to{transform:rotate(360deg)}}
 @keyframes ldbar{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
 @media (prefers-reduced-motion:reduce){#loading .ldrotor,#loading .ldbar i{animation:none}#loading .ldbar i{width:100%;opacity:.5}}
@@ -416,8 +438,8 @@ body.touring #bar{filter:grayscale(1);transition:filter .25s}body.touring #bar:h
   <svg class="ldtower" viewBox="0 0 120 150"><ellipse cx="60" cy="142" rx="34" ry="6" fill="#9cc9a2"/><path d="M57 46h6l3 96h-12z" fill="#fffdf6" stroke="#7d9a91" stroke-width="2" stroke-linejoin="round"/><rect x="53" y="40" width="14" height="9" rx="3" fill="#fffdf6" stroke="#7d9a91" stroke-width="2"/></svg>
   <div class="ldrotor"><svg viewBox="0 0 60 60"><g fill="#fffdf6" stroke="#7d9a91" stroke-width="1.8" stroke-linejoin="round"><path d="M30 30 27.5 4Q30 1 32.5 4z"/><path d="M30 30 27.5 4Q30 1 32.5 4z" transform="rotate(120 30 30)"/><path d="M30 30 27.5 4Q30 1 32.5 4z" transform="rotate(240 30 30)"/></g><circle cx="30" cy="30" r="4" fill="#277b5b"/></svg></div>
  </div>
- <p class="ldt">GB power map</p>
- <p class="lds">Great Britain’s electricity, live</p>
+ <p class="ldt">GB Power Grid</p>
+ <p class="lds">Britain’s electricity, live</p>
  <div class="ldbar" aria-hidden="true"><i></i></div>
  <p class="ldtip" id="ldTip">Building the island…</p>
  <noscript><p class="lderr">This map needs JavaScript turned on.</p></noscript>
@@ -429,14 +451,15 @@ body.touring #bar{filter:grayscale(1);transition:filter .25s}body.touring #bar:h
   <button id="skyBtn" aria-expanded="false" aria-controls="sky" aria-label="Sky: time of day and weather"></button>
   <button id="wpanelBtn" aria-expanded="false" aria-controls="wpanel" aria-label="Wind"></button>
   <button id="layersBtn" class="icon" aria-expanded="false" aria-controls="layers" aria-label="Layers and key" title="Layers and key"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="m2 13 10 5 10-5"/></svg></button>
-  <button id="helpBtn" class="icon" aria-expanded="false" aria-controls="help" aria-label="Help" title="Help">?</button>
+  <button id="qBtn" class="icon" aria-expanded="false" aria-controls="qbox" aria-label="Search" title="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
   <button id="hudMin" class="chev" aria-expanded="true" aria-controls="hudBody" aria-label="Collapse panel">▴</button></div>
  <div id="hamMenu" role="menu" aria-labelledby="menuBtn" hidden>
  <button role="menuitem" id="hmMain">Main menu</button>
  <button role="menuitem" id="hmSet">Settings</button>
+ <button role="menuitem" id="hmHelp">Help</button>
  <button role="menuitem" id="hmAbout">About</button>
 </div>
- <div class="sbox" role="search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+ <div class="sbox" id="qbox" role="search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
   <input id="q" type="text" autocomplete="off" spellcheck="false" placeholder="Search stations, places, substations" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" aria-label="Search the map (press / to focus)">
   <button id="qClear" aria-label="Clear search" hidden>×</button>
   <ul id="results" role="listbox" aria-label="Search results" hidden></ul></div>
@@ -518,7 +541,7 @@ body.touring #bar{filter:grayscale(1);transition:filter .25s}body.touring #bar:h
   <label class="tg"><span class="nm">Colour-blind-friendly colours<small style="display:block">Carbon map and line loads</small></span><input type="checkbox" class="switch" id="cbT"></label>
   <label class="tg">Labels <select id="lblMode" aria-label="Labels" style="margin-left:auto"><option value="key">Key places</option><option value="all">More places</option><option value="off">None</option></select></label>
   <label class="tg"><span class="nm">Animate power flow</span><input type="checkbox" class="switch" id="flowT" checked></label>
-  <label class="tg"><span class="nm">Art style<small style="display:block">Illustrated: flat colour and soft, simple shading</small></span><select id="styleMode" aria-label="Art style" style="margin-left:auto"><option value="mini">Miniature</option><option value="cel">Illustrated</option></select></label>
+  <label class="tg"><span class="nm">Art style<small style="display:block">Illustrated: soft, simple shading. Low poly: faceted land, sea and trees</small></span><select id="styleMode" aria-label="Art style" style="margin-left:auto"><option value="mini">Miniature</option><option value="cel">Illustrated</option><option value="low">Low poly (new)</option></select></label>
   <label class="tg"><span class="nm">Miniature focus (soft edges)</span><input type="checkbox" class="switch" id="tilt" checked></label>
   <label class="tg"><span class="nm">Quality<small id="qNow"></small></span><select id="qMode" aria-label="Graphics quality" style="margin-left:auto"><option value="auto">Auto</option><option value="high">High</option><option value="low">Low (faster)</option></select></label>
  </div>
@@ -617,9 +640,7 @@ body.touring #bar{filter:grayscale(1);transition:filter .25s}body.touring #bar:h
 <section id="help" class="panel drawer" role="dialog" aria-labelledby="helpH" hidden>
  <button class="grab" aria-label="Close help" tabindex="-1"></button>
  <div class="head"><h2 id="helpH">Help</h2><button class="icon" data-close="help" aria-label="Close">×</button></div>
- <button id="wlHelp" class="aboutopen">Back to the main menu</button>
  <button id="tourBtn" class="aboutopen">Your power’s journey: how electricity gets from power stations to your home</button>
- <button id="aboutBtn" class="aboutopen" aria-expanded="false" aria-controls="about">About this map, the data and credits</button>
  <details open><summary>Getting around</summary>
   <p>Search for a station, town or substation to fly straight to it.</p>
   <p>Drag to pan. Right-drag or two fingers to rotate. Scroll or pinch to zoom. <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or the arrow keys also pan, <kbd>+</kbd> and <kbd>−</kbd> zoom, <kbd>/</kbd> jumps to search and <kbd>Esc</kbd> closes panels.</p>
@@ -654,9 +675,9 @@ body.touring #bar{filter:grayscale(1);transition:filter .25s}body.touring #bar:h
    <div id="mix" aria-label="Generation mix"></div>
    <span id="mixChev" aria-hidden="true">▴</span>
   </div>
-  <button id="icpanelBtn" class="rpb" aria-expanded="false" aria-controls="icpanel" title="Imports and exports with other countries"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14M14 4l4 4-4 4"/><path d="M20 16H6M10 12l-4 4 4 4"/></svg><span>Imports</span></button>
-  <button id="rpBtn" class="rpb" aria-expanded="false" aria-controls="rp" title="Replay the last 24 hours"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3 4v4.5h4.5"/><path d="M12 7.5V12l3 2"/></svg><span>24h</span></button>
-  <button id="shareBtn" class="rpb" title="Share a link to this view"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span>Share</span></button>
+  <button id="icpanelBtn" class="rpb" aria-expanded="false" aria-controls="icpanel" title="Imports and exports with other countries"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14M14 4l4 4-4 4"/><path d="M20 16H6M10 12l-4 4 4 4"/></svg><span class="bl">Imports</span></button>
+  <button id="rpBtn" class="rpb" aria-expanded="false" aria-controls="rp" title="Replay the last 24 hours"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3 4v4.5h4.5"/><path d="M12 7.5V12l3 2"/></svg><span class="bl">24h</span></button>
+  <button id="shareBtn" class="rpb" title="Share a link to this view"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span class="bl">Share</span></button>
   <div id="src">Data: <a href="https://bmrs.elexon.co.uk/">Elexon BMRS</a> · <button id="srcAbout">About</button></div>
  </div>
  <button id="barMin" class="chev" aria-expanded="true" aria-controls="barBody" aria-label="Collapse stats">▾</button>
@@ -929,18 +950,82 @@ const celMat=new THREE.ShaderMaterial({uniforms:{tC:{value:null},night:{value:0}
 const celScene=new THREE.Scene();celScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),celMat));
 const CEL={on:false,t:0,def:null,seaC:0};
 // older links may name styles that have since been merged or retired
-const STYLES={mini:{},cel:{def:'CEL',sea:0x1d5fae,seaA:.6}},STYLE_ALIAS={flat:'cel'};
+const STYLES={mini:{},cel:{def:'CEL',sea:0x1d5fae,seaA:.6},low:{lp:1}},STYLE_ALIAS={flat:'cel'};
 function celSize(){const v=renderer.getDrawingBufferSize(new THREE.Vector2());rtC.setSize(v.x,v.y)}
 function celRender(){celMat.uniforms.tC.value=rtC.texture;celMat.uniforms.night.value=typeof U_NIGHT!=='undefined'?U_NIGHT.value:0;
  renderer.setRenderTarget(rtC);renderer.render(scene,camera);renderer.setRenderTarget(null);renderer.render(celScene,postCam)}
 // switch styles: flag every material in the scene with the style's define, which recompiles each once
 function celFlag(){const want=CEL.def,seen=new Set();scene.traverse(o=>{const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];for(const m of ms){if(seen.has(m)||m.isShaderMaterial)continue;seen.add(m);const d=m.defines||(m.defines={});
   const has='CEL' in d;if(has!==(want==='CEL')){if(has)delete d.CEL;else d.CEL='';m.needsUpdate=true}}})}
-function setStyle(s,quiet){s=STYLE_ALIAS[s]||s;if(!STYLES[s]||NOGL)s='mini';state.style=s;const S=STYLES[s],cel=s==='cel';CEL.on=cel;CEL.def=S.def||null;CEL.seaC=S.sea||0;celFlag();
+function setStyle(s,quiet){s=STYLE_ALIAS[s]||s;if(!STYLES[s]||NOGL)s='mini';state.style=s;const S=STYLES[s],cel=s==='cel';CEL.on=cel;CEL.def=S.def||null;CEL.seaC=S.sea||0;celFlag();if(typeof lowPoly==='function'&&(S.lp||LP.on))lowPoly(!!S.lp);
  if(typeof STEAM!=='undefined'&&STEAM)STEAM.material.uniforms.uCel.value=cel?1:0;if(M.sea){if(CEL.sea===undefined)CEL.sea=M.sea.opacity;M.sea.opacity=S.seaA||CEL.sea}if(typeof applyTod==='function'&&todCur.set)applyTod(todCur.el,todCur.az);renderer.shadowMap.needsUpdate=true;if(cel)celSize();
- const sel=$('styleMode');if(sel){sel.value=s;sel.disabled=NOGL}const tt=$('tilt');if(tt){tt.disabled=cel;tt.closest('label').classList.toggle('off',cel)}
+ const sel=$('styleMode');if(sel){sel.value=s;sel.disabled=NOGL}const tt=$('tilt');if(tt){tt.disabled=cel||!!S.lp;tt.closest('label').classList.toggle('off',cel||!!S.lp)}
  if(!quiet){if(typeof linkSync==='function')linkSync();snap()}}
 addEventListener('resize',()=>{if(CEL.on)celSize()});
+
+/* ---------- Low poly art style: faceted land and sea in flat pastel colours, low-poly trees, flat-shaded models ---------- */
+// built the first time the style is chosen; the relief terrain and its clear water are hidden while it's on
+const LP={on:false,t:0,built:false,ter:null,floor:null,sea:null,trees:[],flat:new Map(),u:{t:{value:0}}};
+function lpHash(x,z){const s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s)}
+function lpBuild(){
+ const ST=3,nx=Math.floor((HW-1)/ST),nz=Math.floor((HH-1)/ST),S=HST*ST,J=.32*S;
+ // grid points, nudged a little so the facets look hand-cut rather than ruled; heights follow the relief exactly
+ const V=[];for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){const edge=i===0||j===0||i===nx||j===nz;let x=HM.x0+i*S,z=HM.z0+j*S;
+  if(!edge){x+=(lpHash(i,j)-.5)*J;z+=(lpHash(j+.5,i+.3)-.5)*J}V.push([x,groundY(x,z),z])}
+ const pos=[],col=[],c=new THREE.Color(),tmp=new THREE.Color();
+ const SAND=0xf1dc9c,GRASS=[0xa6d35c,0x97c853,0x8bbf4c],FOREST=[0x6fae47,0x649f42],ROCK=[0xa3a39d,0x8f908c,0x9b9a94],SNOW=0xf3f5f7,
+  SHALLOW=0x8fe0dc,MID=0x4cbcd6,DEEP=0x2b86c0;
+ const tri=(a,b,d)=>{const ay=a[1],by=b[1],dy=d[1],y=(ay+by+dy)/3,ux=b[0]-a[0],uy=by-ay,uz=b[2]-a[2],vx=d[0]-a[0],vy=dy-ay,vz=d[2]-a[2];
+  const n=[uy*vz-uz*vy,uz*vx-ux*vz,ux*vy-uy*vx],L=Math.hypot(...n)||1,ny=Math.abs(n[1]/L),cx=(a[0]+b[0]+d[0])/3,cz=(a[2]+b[2]+d[2])/3,r=lpHash(cx*3.1,cz*2.7);
+  const lo=Math.min(ay,by,dy);
+  if(y<.05){if(y>-.25)c.setHex(SHALLOW).lerp(tmp.setHex(MID),clamp((-.05-y)/.2,0,1));else c.setHex(MID).lerp(tmp.setHex(DEEP),clamp((-.25-y)/.6,0,1))}
+  else if(lo<.2)c.setHex(SAND);// beaches only where a facet touches the shore
+  else if(y>1.95&&ny>.7)c.setHex(SNOW);
+  else if(ny<.82||y>1.35)c.setHex(ROCK[Math.floor(r*3)]);
+  else if(y>.95)c.setHex(FOREST[Math.floor(r*2)]);
+  else c.setHex(GRASS[Math.floor(r*3)]);
+  c.multiplyScalar(.95+r*.1);
+  for(const p of[a,b,d]){pos.push(p[0],p[1],p[2]);col.push(c.r,c.g,c.b)}};
+ for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){const a=V[j*(nx+1)+i],b=V[j*(nx+1)+i+1],d=V[(j+1)*(nx+1)+i],e=V[(j+1)*(nx+1)+i+1];
+  if((i+j)&1){tri(a,d,b);tri(b,d,e)}else{tri(a,d,e);tri(a,e,b)}}
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.computeVertexNormals();
+ LP.ter=new THREE.Mesh(g,toy(0xffffff,{vertexColors:true,flatShading:true,roughness:.95,envMapIntensity:.08}));LP.ter.receiveShadow=LP.ter.castShadow=true;LP.ter.userData.lpKeep=1;scene.add(LP.ter);
+ // open ocean beyond the relief grid
+ LP.floor=new THREE.Mesh(new THREE.PlaneGeometry(3000,3000).rotateX(-Math.PI/2),toy(0x2b86c0,{roughness:1,envMapIntensity:.05}));LP.floor.position.y=-1.25;LP.floor.userData.lpKeep=1;scene.add(LP.floor);
+ // the sea surface: a faceted sheet whose points rise and fall gently, so the facets catch the light differently
+ const sg=new THREE.PlaneGeometry(260,300,130,150).rotateX(-Math.PI/2).toNonIndexed(),sp=sg.attributes.position;
+ for(let k=0;k<sp.count;k++){const x=sp.getX(k),z=sp.getZ(k);sp.setX(k,x+(lpHash(Math.round(x*7),Math.round(z*7))-.5)*.9);sp.setZ(k,z+(lpHash(Math.round(z*5),Math.round(x*5))-.5)*.9)}
+ const sm=toy(0x46c6dc,{transparent:true,opacity:.62,flatShading:true,roughness:.35,envMapIntensity:.5});
+ sm.onBeforeCompile=sh=>{sh.uniforms.uT=LP.u.t;sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nuniform float uT;')
+  .replace('#include <begin_vertex>','#include <begin_vertex>\n transformed.y+=.045*sin(position.x*.9+uT*.8)*cos(position.z*.7+uT*.6)+.025*sin((position.x+position.z)*1.7+uT*1.3);')};
+ LP.sea=new THREE.Mesh(sg,sm);LP.sea.position.set(-5,.01,-5);LP.sea.receiveShadow=true;LP.sea.renderOrder=1;LP.sea.userData.lpKeep=1;
+ LP.sea.onBeforeRender=()=>{LP.u.t.value=RM()?0:performance.now()/1e3};scene.add(LP.sea);
+ lpTrees();LP.built=true}
+// low-poly woods: round broadleaf trees in the lowlands, cone conifers on higher ground, kept off towns, stations and roads
+function lpTrees(){const B=[],C=[],occ=(x,z)=>(typeof isOcc==='function'&&isOcc(x,z))||(typeof onPlot==='function'&&onPlot(x,z));
+ for(let k=0;k<40000&&B.length+C.length<7000;k++){const x=HM.x0+lpHash(k*.731,1.3)*(HW-1)*HST,z=HM.z0+lpHash(2.1,k*.517)*(HH-1)*HST,y=groundY(x,z);
+  if(y<.42||y>1.7)continue;const n=lpHash(Math.floor(x/3),Math.floor(z/3));if(n<.55)continue;// woods come in patches
+  if(occ(x,z))continue;(y>1.05?C:B).push([x,y,z,.7+lpHash(x,z)*.6])}
+ const trunk=new THREE.CylinderGeometry(.03,.04,.16,5).translate(0,.08,0),paint=(gm,hex)=>{const n=gm.attributes.position.count,a=new Float32Array(n*3),c=new THREE.Color(hex);for(let i=0;i<n;i++)a.set([c.r,c.g,c.b],i*3);gm.setAttribute('color',new THREE.BufferAttribute(a,3));return gm};
+ const M4=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),mat=toy(0xffffff,{vertexColors:true,flatShading:true,roughness:.9,envMapIntensity:.05});
+ // one batch per leaf colour: the leaves and trunk take their colours from the model itself
+ const mk=(list,cols,top)=>cols.forEach((hex,ci)=>{const L=list.filter((_,i)=>i%cols.length===ci);if(!L.length)return;
+  const geo=lpMerge([paint(trunk.clone(),0x8a5a36),paint(top(),hex)]),m=new THREE.InstancedMesh(geo,mat,L.length);
+  L.forEach(([x,y,z,s],i)=>{M4.compose(new THREE.Vector3(x,y,z),q.setFromEuler(e.set(0,lpHash(z,x)*6.3,0)),new THREE.Vector3(s,s,s));m.setMatrixAt(i,M4)});
+  m.castShadow=true;m.userData.lpKeep=1;scene.add(m);LP.trees.push(m)});
+ mk(B,[0x5fae45,0x4f9c3f,0x77bd4f],()=>new THREE.IcosahedronGeometry(.17,0).translate(0,.3,0));
+ mk(C,[0x3f8a4a,0x357a40,0x4c9a52],()=>new THREE.ConeGeometry(.15,.42,6).translate(0,.34,0))}
+function lpMerge(gs){let n=0;for(const g of gs)n+=g.toNonIndexed().attributes.position.count;const P=new Float32Array(n*3),N=new Float32Array(n*3),C=new Float32Array(n*3);let o=0;
+ for(let g of gs){g=g.toNonIndexed();g.computeVertexNormals();P.set(g.attributes.position.array,o*3);N.set(g.attributes.normal.array,o*3);C.set(g.attributes.color.array,o*3);o+=g.attributes.position.count}
+ const r=new THREE.BufferGeometry();r.setAttribute('position',new THREE.BufferAttribute(P,3));r.setAttribute('normal',new THREE.BufferAttribute(N,3));r.setAttribute('color',new THREE.BufferAttribute(C,3));return r}
+// switch the style on or off: swap the ground and water, and facet every model's shading
+function lowPoly(on){if(on===LP.on)return;if(on&&!LP.built)lpBuild();LP.on=on;
+ for(const o of[LP.ter,LP.floor,LP.sea,...LP.trees])if(o)o.visible=on;
+ if(M.ter)M.ter.visible=!on;scene.traverse(o=>{if(o.material===M.sea)o.visible=!on});
+ lpFlat(on);renderer.shadowMap.needsUpdate=true}
+// facet every model's shading (models that load later are caught by a check once a second while the style is on)
+function lpFlat(on){const seen=new Set();scene.traverse(o=>{if(o.userData.lpKeep||!o.material)return;const ms=Array.isArray(o.material)?o.material:[o.material];
+  for(const m of ms){if(seen.has(m)||!m.isMeshStandardMaterial)continue;seen.add(m);if(!LP.flat.has(m))LP.flat.set(m,m.flatShading);const f=on?true:LP.flat.get(m);if(m.flatShading!==f){m.flatShading=f;m.needsUpdate=true}}})}
 /* ---------- painted sky dome and shore foam ---------- */
 // FOAM: a height map of the sea floor lets the water shader draw surf where the sea meets the land
 const FOAM={t:{value:0},n:{value:0},map:{value:null},b:{value:new THREE.Vector4(0,0,1,0)},sz:{value:new THREE.Vector2(1,1)}};
@@ -1708,7 +1793,7 @@ function homeTick(time,anim){const d=HOME.dots;if(!d)return;HOME.mats&&(HOME.mat
   for(let j=0;j<p.n;j++){if(on){homeAt(p,j/p.n+t*sp,_hv);_hm.makeTranslation(_hv.x,_hv.y,_hv.z)}else _hm.makeScale(0,0,0);d.setMatrixAt(i++,_hm)}}
  d.instanceMatrix.needsUpdate=true}
 /* ---------- Your power's journey (v3): four chapters with live figures, still north-up or isometric camera shots,
-   a clear daytime "presentation" look with only a few labels, coloured columns showing each source on the map,
+   a clear daytime "presentation" look with only a few labels, fuel pins showing each source on the map,
    lit-up lines, Britain's live mains frequency, and a finale where streams of light from every running source flow
    into the example street.
    Household comparisons use Ofgem's typical household figure: 2,500 kWh of electricity a year (from July 2026),
@@ -1740,12 +1825,19 @@ function vDonut(){const M=tMix(),r=44,C=2*Math.PI*r;let o=0;
   <ul>${M.filter(m=>m.p>=.005).slice(0,6).map(m=>`<li><i style="background:${m.c}"></i>${m.n}<b>${Math.round(m.p*100)}%</b></li>`).join('')}</ul></div>`}
 const LADDER=[['Generator','about 20,000 V'],['Transmission','400,000 V'],['Transmission','275,000 V'],['Regional','132,000 V'],['Local','33,000 V'],['Street','11,000 V'],['Your sockets','230 V']];
 function vLadder(on,fade=[]){return`<ol class="tvis tlad" aria-label="Voltage steps">${LADDER.map(([a,b],k)=>`<li class="${on.includes(k)?'on':fade.includes(k)?'fade':''}"${on.includes(k)?' aria-current="step"':''}><span>${a}</span><b>${b}</b></li>`).join('')}</ol>`}
-function vFreq(){const f=TOUR.freq,v=f?f.v:50,a=clamp((v-50)/.5,-1,1)*80,x=60+44*Math.sin(a*Math.PI/180),y=62-44*Math.cos(a*Math.PI/180),arc=(a0,a1)=>{const p=t=>[60+46*Math.sin(t*Math.PI/180),62-46*Math.cos(t*Math.PI/180)];const[x0,y0]=p(a0),[x1,y1]=p(a1);return`M${x0.toFixed(1)} ${y0.toFixed(1)}A46 46 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`};
- return`<div class="tvis tfq"><svg viewBox="0 0 120 74" width="150" height="92" role="img" aria-label="Grid frequency ${v.toFixed(2)} hertz">
+function vFreq(){const f=TOUR.freq,v=f?f.v:50,a=clamp((v-50)/.5,-1,1)*80,arc=(a0,a1)=>{const p=t=>[60+46*Math.sin(t*Math.PI/180),62-46*Math.cos(t*Math.PI/180)];const[x0,y0]=p(a0),[x1,y1]=p(a1);return`M${x0.toFixed(1)} ${y0.toFixed(1)}A46 46 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`};
+ return`<div class="tvis tfq"><svg viewBox="0 0 120 74" width="138" height="85" role="img" aria-label="Grid frequency ${v.toFixed(2)} hertz">
   <path d="${arc(-80,80)}" fill="none" stroke="rgba(127,140,150,.3)" stroke-width="9"/><path d="${arc(-32,32)}" fill="none" stroke="#3fb37a" stroke-width="9"/>
-  <line x1="60" y1="62" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="currentColor" stroke-width="3" stroke-linecap="round" class="tneedle"/><circle cx="60" cy="62" r="4" fill="currentColor"/>
+  <line id="fqNeedle" x1="60" y1="62" x2="60" y2="18" transform="rotate(${a.toFixed(1)} 60 62)" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="62" r="4" fill="currentColor"/>
   <text x="8" y="72" class="tdu">49.5</text><text x="112" y="72" text-anchor="end" class="tdu">50.5</text></svg>
-  <div><p class="tbig">${v.toFixed(2)} <small>Hz</small></p><p class="mute">${f?`Live from Elexon, ${ukTime(f.at)}`:'Typical value (live reading unavailable)'}</p><p class="mute">Green: the normal range, 49.8–50.2 Hz</p></div></div>`}
+  <svg viewBox="0 0 120 74" width="120" height="74" aria-hidden="true" class="tbal"><path d="M52 70h16l-8-44z" fill="rgba(127,140,150,.45)"/>
+   <g id="fqBeam" transform="rotate(${(clamp((v-50)/.2,-1,1)*14).toFixed(1)} 60 26)"><rect x="12" y="24" width="96" height="4" rx="2" fill="currentColor"/>
+    <path d="M14 28v10M30 28v10" stroke="currentColor" stroke-width="1.2"/><rect x="8" y="38" width="28" height="5" rx="2" fill="#3fb37a"/><text x="22" y="54" text-anchor="middle" class="tdu">Supply</text>
+    <path d="M90 28v10M106 28v10" stroke="currentColor" stroke-width="1.2"/><rect x="84" y="38" width="28" height="5" rx="2" fill="#e2683c"/><text x="98" y="54" text-anchor="middle" class="tdu">Demand</text></g></svg>
+  <div><p class="tbig"><span id="fqVal">${v.toFixed(2)}</span> <small>Hz</small></p><p class="mute">${f?`Live from Elexon, ${ukTime(f.at)}`:'Typical value (live reading unavailable)'}</p><p class="mute">Green: the normal range, 49.8–50.2 Hz</p></div></div>`}
+// the alternating current, slowed right down: the wave slides along to show it swinging back and forth
+function vWave(){let d='M0 20';for(let x=0;x<=480;x+=4)d+=`L${x} ${(20-15*Math.sin(x/40*Math.PI)).toFixed(1)}`;
+ return`<div class="tvis twave" aria-hidden="true"><svg viewBox="0 0 240 40" preserveAspectRatio="none"><path d="M0 20H240" stroke="rgba(127,140,150,.35)" stroke-width="1"/><g class="twv"><path d="${d}" fill="none" stroke="#ffb547" stroke-width="2.4"/></g></svg><span>The current swings back and forth like this 50 times a second (slowed right down here)</span></div>`}
 const KETTLE='<path d="M7 9h13l2 13H5z"/><path d="M20 11c4 0 5 5 1 8" fill="none" stroke-width="2.2"/><path d="M9 9V7a4.5 4.5 0 0 1 9 0v2" fill="none" stroke-width="2"/><path d="M6 12 1 9"/>';
 function vKettles(){const M=tMix(),n=M.map(m=>({...m,q:m.p*10,f:Math.floor(m.p*10)}));let left=10-n.reduce((a,m)=>a+m.f,0);
  n.slice().sort((a,b)=>(b.q-b.f)-(a.q-a.f)).forEach(m=>{if(left>0){m.f++;left--}});const K=n.filter(m=>m.f>0).flatMap(m=>Array(m.f).fill(m));
@@ -1787,7 +1879,9 @@ const GLOWS={ic:()=>{const f=l=>l.ic?TYPES.ic.c:null;f.extra=tIcLines();f.solid=
    cam: [x, z, distance, tilt from straight down, turn (0 = north up), height looked at]. Wide shots pull back on phones. */
 const ISO=Math.PI/4,ISW=-Math.PI/4,ISOP=.95,PH=()=>innerWidth<=700;   // ISO looks from the south-east, ISW from the south-west
 const UKV=()=>PH()?[-3,5,290,.32,0]:[-2,6,168,.42,0];        // the whole UK, north up
-const UKI=()=>PH()?[5,1,330,.72,ISW]:[3,0,190,.8,ISW];        // the whole UK at an angle from the south-west, so columns stand up
+// the long view: from Land's End towards John o' Groats (south-south-west to north-north-east), so the fuel pins stand up
+const ISSW=()=>{const[a,b]=P(-5.71,50.07),[c,d]=P(-3.07,58.64);return-Math.atan2(c-a,b-d)};
+const UKI=()=>PH()?[0,5,325,.7,ISSW()]:[-1,6,182,.76,ISSW()];
 const MAJOR=new Set(['London','Birmingham','Manchester','Glasgow','Edinburgh','Cardiff','Belfast']);
 const tKey=K=>`<ul class="tkey tlines">${K.map(([c,t])=>`<li><i style="background:${c}"></i>${t}</li>`).join('')}</ul>`;
 const tWindCol=TYPES.off.c;
@@ -1810,8 +1904,8 @@ const tCI=()=>{if(state.scen!=='live'||typeof CI==='undefined'||!CI)return null;
 const TOUR_STEPS=[
  {ch:'',h:'Your power’s journey',cam:UKV,lbl:'cities',nofig:true,
   b:()=>`<p>Ever wondered where the electricity in your socket comes from? This short journey follows it, using live figures from Great Britain’s grid.</p><ul class="tlist"><li><b>Making power:</b> how much Britain is using now, and how wind, solar, nuclear, biomass, gas and hydro make it.</li><li><b>Moving power:</b> cables to other countries, the high-voltage network, and keeping supply and demand in balance.</li><li><b>Delivering power:</b> down to a street and inside a home.</li><li><b>Where your power comes from:</b> the honest answer, live.</li></ul><p>It takes about five minutes. Press <b>Next</b> to move on, or <b>Play</b> to let it run. You can move the map at any point.</p>`},
- {ch:'Making power',h:'Britain’s electricity, live',cam:UKI,beacons:['off','on','nuc','gas','sol','hyd','bio','oth','ic'],bw:1.7,veil:.2,
-  b:()=>`<p>${tWhenC()} Great Britain is using ${cnt(R.demand||0)} of electricity, about as much as <b>${kettles(R.demand||0)} kettles</b> boiling at once. One gigawatt (GW) is a billion watts, enough for about 330,000 kettles.</p>${vDonut()}<p>Each glowing column is a power station, wind farm or undersea cable working now, in its source’s colour: taller means more power. The chart adds them up, and the mix shifts all day with the weather and demand.</p><p>Let’s follow that power from where it’s made, across the country, to your socket.</p>`},
+ {ch:'Making power',h:'Britain’s electricity, live',cam:UKI,beacons:['off','on','nuc','gas','sol','hyd','bio','oth','ic'],veil:.2,
+  b:()=>`<p>${tWhenC()} Great Britain is using ${cnt(R.demand||0)} of electricity, about as much as <b>${kettles(R.demand||0)} kettles</b> boiling at once. One gigawatt (GW) is a billion watts, enough for about 330,000 kettles.</p>${vDonut()}<p>Each pin is a power station, wind farm or undersea cable working now, with its fuel’s icon and colour: the bigger the pin, the more power it’s making. The chart adds them up, and the mix shifts all day with the weather and demand.</p><p>Let’s follow that power from where it’s made, across the country, to your socket.</p>`},
  {ch:'Making power',h:'Wind out at sea',site:()=>tTop('off'),dist:16,only:['off','on'],
   b:s=>{const w=tB('off')+tB('on');return`<p>Out at sea the wind blows stronger and steadier than on land. These turbines at ${esc(s.name)} turn to face the wind and spin faster the more power they make.</p><p>${w<50?`${tWhenC()} the wind is almost still across Britain, and wind farms are making very little (${cnt(w)}).`:w<500?`${tWhenC()} calm weather keeps wind low: wind farms on land and at sea are making ${cnt(w)}, ${tPct(w)}% of the power.`:`${tWhenC()} wind farms on land and at sea are making ${cnt(w)}, <b>${tPct(w)}%</b> of all the electricity Great Britain is using, about as much as ${kettles(w)} kettles.`}</p><p>Because the wind changes hour by hour, the rest of the grid has to flex around it.</p>`}},
  {ch:'Making power',h:'Solar, day and night',site:()=>tPick('Wessex solar','sol'),dist:16,pol:.8,only:['sol'],
@@ -1830,10 +1924,10 @@ const TOUR_STEPS=[
  {ch:'Moving power',h:'From station to grid',site:()=>tSite('Drax')||tTop('gas'),dist:18,pol:.8,hl:s=>HL.node(new Set([s.n])),glow:s=>GLOWS.node(new Set([s.n])),
   then:{at:6,prompt:1,cam:UKV,ring:0,hl:()=>HL.kv(),glow:()=>GLOWS.kv(),gw:3,veil:.5},
   b:s=>!TOUR.s2done?`<p>Electricity leaves a station’s generators at about 20,000 volts (voltage is like electrical pressure). Beside ${esc(s.name)}, transformers raise it to 400,000 volts, or 400 kilovolts (kV), for the lines lit up here. At a higher voltage the same power needs less current, so far less is lost as heat on long journeys.</p><p>So where do those lines go?</p><p><button type="button" class="tvx t2go">Pull back to see the network ▸</button></p>`:`<p>This is Britain’s <b>transmission network</b>, the motorways of power, linking big stations to towns and cities. The map is dimmed so the lines stand out, and the moving glow shows which way power flows.</p>${tKey([['#ffd34d','400 kV lines on big steel pylons'],['#ff9a3c','275 kV lines'],['#4fd6ff','Undersea high-voltage cables down both coasts']])}<p>National Grid owns the lines in England and Wales; SP Energy Networks and SSEN Transmission own them in Scotland. NESO, the National Energy System Operator, runs the whole system.</p>`},
- {ch:'Moving power',h:'Fifty times a second',cam:UKV,freq:true,
-  b:()=>{const f=TOUR.freq,old=f&&Date.now()-Date.parse(f.at)>10*60e3,ok=f&&f.v>=49.8&&f.v<=50.2;return`<p>Electricity can’t easily be stored in the wires, so supply has to match demand every second. The sign is the grid’s <b>frequency</b>, measured in hertz (Hz): the current swings back and forth 50 times a second, and every big generator turns in step with it.</p>${vFreq()}<p>${!f?'The live reading isn’t available just now; it normally stays between 49.8 and 50.2 Hz.':`${old?`The latest reading, at ${ukTime(f.at)}, was`:'Right now it’s'} ${f.v.toFixed(2)} Hz, ${ok?'inside':'briefly outside'} the normal range of 49.8 to 50.2 Hz${ok?'':', while NESO brings supply and demand back into line'}.`} If demand outruns supply it dips; if supply outruns demand it rises. NESO’s control room keeps it close to 50 by asking stations and batteries to change their output.</p>`}},
- {ch:'Moving power',h:'Wind heading south',cam:()=>{const[x,z]=P(-3.8,56.7);return PH()?[x+4,z+2,150,.78,ISW]:[x+4,z+1,100,.85,ISW]},hl:()=>HL.b6(),glow:()=>GLOWS.b6(),gw:2.2,beacons:['off','on'],bw:2,veil:.45,only:['off','on'],lbl:'none',
-  b:()=>{const w=tScotWind(),f=R.b6||0;return`<p>Scotland has huge wind resources and far fewer people than England. The blue columns are its wind farms: ${tWhen()} ${w<500?`it’s calm, so they’re making about ${cnt(w)}`:`they’re making about ${cnt(w)}`}.</p>${tKey([[tWindCol,'Wind farms (taller = making more)'],['#ffd34d','Lines carrying power across the border']])}<p>${Math.abs(f)<50?`${tWhenC()} flows across the border are roughly balanced`:f>0?`${tWhenC()} Scotland is sending about ${cnt(f)} south on the lit lines`:`${tWhenC()} the flow has reversed, with about ${cnt(f)} heading north`} (estimated from a simple model, not measured).</p><p>When these lines are full on windy days, some wind farms have to switch off, which makes carrying power south one of the grid’s biggest challenges.</p>`}},
+ {ch:'Moving power',h:'Fifty times a second',cam:UKV,freq:true,hl:()=>HL.kv(),glow:()=>GLOWS.kv(),gw:2,veil:.35,lbl:'none',
+  b:()=>{const f=TOUR.freq,old=f&&Date.now()-Date.parse(f.at)>10*60e3,ok=f&&f.v>=49.8&&f.v<=50.2;return`<p>Electricity can’t easily be stored in the wires, so supply has to match demand every second. The sign is the grid’s <b>frequency</b>, measured in hertz (Hz): the current swings back and forth 50 times a second, and every big generator turns in step with it.</p>${vWave()}${vFreq()}<p class="tfqmsg" id="fqMsg" aria-live="polite">${!f?'The live reading isn’t available just now; it normally stays between 49.8 and 50.2 Hz.':`${old?`The latest reading, at ${ukTime(f.at)}, was`:'Right now it’s'} ${f.v.toFixed(2)} Hz, ${ok?'inside':'briefly outside'} the normal range of 49.8 to 50.2 Hz${ok?'':', while NESO brings supply and demand back into line'}.`} If demand outruns supply it dips; if supply outruns demand it rises. NESO’s control room keeps it close to 50 by asking stations and batteries to change their output.</p><p><button type="button" class="tvx fqgo">Try it: switch on half a million kettles ▸</button></p>`}},
+ {ch:'Moving power',h:'Wind heading south',cam:()=>{const[x,z]=P(-4.1,56.8);return PH()?[x+1,z+5,175,.68,ISSW()]:[x+3,z+1.5,118,.74,ISSW()]},hl:()=>HL.b6(),glow:()=>GLOWS.b6(),gw:2.2,beacons:['off','on'],bw:1.15,veil:.45,only:['off','on'],lbl:'none',
+  b:()=>{const w=tScotWind(),f=R.b6||0;return`<p>Scotland has huge wind resources and far fewer people than England. The blue pins are its wind farms: ${tWhen()} ${w<500?`it’s calm, so they’re making about ${cnt(w)}`:`they’re making about ${cnt(w)}`}.</p>${tKey([[tWindCol,'Wind farms (bigger pin = making more)'],['#ffd34d','Lines carrying power across the border']])}<p>${Math.abs(f)<50?`${tWhenC()} flows across the border are roughly balanced`:f>0?`${tWhenC()} Scotland is sending about ${cnt(f)} south on the lit lines`:`${tWhenC()} the flow has reversed, with about ${cnt(f)} heading north`} (estimated from a simple model, not measured).</p><p>When these lines are full on windy days, some wind farms have to switch off, which makes carrying power south one of the grid’s biggest challenges.</p>`}},
  {ch:'Delivering power',h:'Down to your street',cam:()=>[HOME.x-.36,HOME.z-.14,PH()?3.9:3.1,ISOP,ISW,HOME.y+.05],street:true,ring:[-.36,-.14,.48],lbl:'none',
   b:()=>`<p>Here’s an example street. Near towns and cities, substations step the voltage back down, from 400 or 275 kV to 132 kV, then to 33 kV on wooden poles like those behind these houses.</p>${vLadder([3,4,5,6],[0,1,2])}<p>The substation at one end makes 11 kV (11,000 volts). A cable under the pavement, glowing with moving dots, runs to the green box you’ve probably seen on real streets, which makes the 230 volts at your sockets.</p>`},
  {ch:'Delivering power',h:'Inside your home',cam:()=>[HOME.x+.44,HOME.z-.09,PH()?2.9:2.3,ISOP,ISO,HOME.y+.05],street:true,ring:[.44,-.09,.4],lbl:'none',
@@ -1863,22 +1957,62 @@ function tourLabels(st,site){if(st.last){LBLF=null;return}
 function tourLive(){if(TPM.saved){for(const k in TYPES)TPM.saved.f[k]=1;TPM.saved.lf={oh:1,ug:1,ss:1};TPM.saved.tod='auto';TPM.saved.wx='live'}tourPres(false);
  if(state.scen!=='live'){const b=document.querySelector('#scen [data-s="live"]');if(b)b.click()}else if(VIEW){const b=$('rpLive');if(b)b.click()}}
 
-/* ---------- coloured columns: one per running source, in its source's colour, taller for more output ---------- */
-const BEA={m:null,t0:0};
-function tourBeacons(types,w=1){if(BEA.m)BEA.m.visible=false;if(!types)return;
- if(!BEA.m){BEA.m=new THREE.InstancedMesh(new THREE.CylinderGeometry(1,1,1,12,1).translate(0,.5,0),new THREE.MeshBasicMaterial({toneMapped:false,transparent:true,opacity:.9}),600);BEA.m.frustumCulled=false;BEA.m.renderOrder=4;scene.add(BEA.m)}
- const col=new THREE.Color(),M=new THREE.Matrix4(),Q=new THREE.Quaternion(),V=new THREE.Vector3(),Sc=new THREE.Vector3();let k=0;
- for(const s of SITES){if(k>=600)break;if(!types.includes(s.t)||(s.out||0)<20||s.status==='build'||s.status==='closed')continue;
-  const key=s.t==='off'||s.t==='on'?'wind':s.t,c=key==='wind'?tWindCol:(META[key]||TYPES[s.t]).c,h=1.2+Math.sqrt(s.out)*.42,r=(.3+Math.sqrt(s.out)*.014)*w;
-  BEA.m.setMatrixAt(k,M.compose(V.set(s.x,Math.max(0,groundY(s.x,s.z)),s.z),Q,Sc.set(r,h,r)));BEA.m.setColorAt(k,col.set(c));k++}
- BEA.m.material.depthTest=!VEIL.t;BEA.m.count=k;BEA.m.instanceMatrix.needsUpdate=true;if(BEA.m.instanceColor)BEA.m.instanceColor.needsUpdate=true;BEA.m.visible=k>0;BEA.t0=performance.now();BEA.m.scale.y=RM()?1:.01}
+/* ---------- fuel pins: one per running source, with its fuel's icon and colour, bigger for more output ---------- */
+// drawn as camera-facing pins (one batch per fuel), sized against the camera distance so the smallest stays readable
+const BEA={ms:{},on:false,t0:0,w:1};
+function pinTex(key,col){const c=document.createElement('canvas');c.width=128;c.height=160;const g=c.getContext('2d');
+ g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(64,154,16,5,0,0,7);g.fill();
+ g.fillStyle=col;g.strokeStyle='#fff';g.lineWidth=7;g.beginPath();g.arc(64,60,52,Math.PI*.83,Math.PI*.17);g.lineTo(64,150);g.closePath();g.fill();g.stroke();
+ g.fillStyle='#fff';g.strokeStyle='#fff';g.lineCap='round';g.lineJoin='round';const cx=64,cy=60;
+ if(key==='wind'){g.lineWidth=6;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx,cy+40);g.stroke();for(let k=0;k<3;k++){const a=-Math.PI/2+k*2*Math.PI/3;g.save();g.translate(cx,cy);g.rotate(a);g.beginPath();g.ellipse(17,0,18,6,0,0,7);g.fill();g.restore()}g.beginPath();g.arc(cx,cy,6,0,7);g.fill()}
+ else if(key==='sol'){g.beginPath();g.arc(cx,cy,15,0,7);g.fill();g.lineWidth=6;for(let k=0;k<8;k++){const a=k*Math.PI/4;g.beginPath();g.moveTo(cx+Math.cos(a)*23,cy+Math.sin(a)*23);g.lineTo(cx+Math.cos(a)*33,cy+Math.sin(a)*33);g.stroke()}}
+ else if(key==='nuc'){g.lineWidth=4.5;for(let k=0;k<3;k++){g.beginPath();g.ellipse(cx,cy,32,12,k*Math.PI/3,0,7);g.stroke()}g.beginPath();g.arc(cx,cy,7,0,7);g.fill()}
+ else if(key==='gas'){g.beginPath();g.moveTo(cx,cy-34);g.bezierCurveTo(cx+30,cy-6,cx+28,cy+30,cx,cy+32);g.bezierCurveTo(cx-28,cy+30,cx-30,cy-2,cx-8,cy-14);g.bezierCurveTo(cx-6,cy-2,cx+2,cy,cx,cy-34);g.fill();g.fillStyle=col;g.beginPath();g.ellipse(cx,cy+16,9,13,0,0,7);g.fill()}
+ else if(key==='bio'){g.beginPath();g.moveTo(cx-26,cy+26);g.bezierCurveTo(cx-30,cy-20,cx+4,cy-34,cx+30,cy-30);g.bezierCurveTo(cx+32,cy+4,cx+8,cy+30,cx-26,cy+26);g.fill();g.strokeStyle=col;g.lineWidth=4;g.beginPath();g.moveTo(cx-24,cy+24);g.lineTo(cx+18,cy-18);g.stroke()}
+ else if(key==='hyd'){g.beginPath();g.moveTo(cx,cy-34);g.bezierCurveTo(cx+10,cy-14,cx+26,cy,cx+26,cy+12);g.arc(cx,cy+12,26,0,Math.PI);g.bezierCurveTo(cx-26,cy,cx-10,cy-14,cx,cy-34);g.fill()}
+ else if(key==='bat'){g.fillRect(cx-28,cy-16,52,34);g.fillRect(cx+24,cy-7,8,16);g.fillStyle=col;g.fillRect(cx-22,cy-10,12,22);g.fillRect(cx-6,cy-10,12,22)}
+ else if(key==='ic'){g.lineWidth=7;g.beginPath();g.moveTo(cx-28,cy-10);g.lineTo(cx+26,cy-10);g.moveTo(cx+14,cy-22);g.lineTo(cx+28,cy-10);g.lineTo(cx+14,cy+2);g.moveTo(cx+28,cy+12);g.lineTo(cx-26,cy+12);g.moveTo(cx-14,cy);g.lineTo(cx-28,cy+12);g.lineTo(cx-14,cy+24);g.stroke()}
+ else{g.beginPath();g.moveTo(cx+6,cy-34);g.lineTo(cx-18,cy+6);g.lineTo(cx-1,cy+6);g.lineTo(cx-8,cy+34);g.lineTo(cx+18,cy-6);g.lineTo(cx+1,cy-6);g.closePath();g.fill()}
+ const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t}
+// types: which fuels; w: size; cap: size by capacity rather than live output (used by the 50 Hz test)
+function tourBeacons(types,w=1,cap=false){for(const k in BEA.ms)BEA.ms[k].visible=false;BEA.on=false;if(!types)return;
+ const by={};for(const s of SITES){if(!types.includes(s.t)||s.status==='build'||s.status==='closed')continue;const v=cap?(s.mw||0):(s.out||0);if(v<20)continue;
+  const key=s.t==='off'||s.t==='on'?'wind':s.t;(by[key]=by[key]||[]).push({x:s.x,y:Math.max(0,groundY(s.x,s.z))+.05,z:s.z,v})}
+ for(const key in by){let m=BEA.ms[key];const L=by[key].sort((a,b)=>b.v-a.v);
+  if(!m){const col=key==='wind'?tWindCol:(META[key]||TYPES[key]).c;m=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1.25).translate(0,.625,0),new THREE.MeshBasicMaterial({map:pinTex(key,col),transparent:true,depthTest:false,depthWrite:false,toneMapped:false,fog:false}),700);
+   m.frustumCulled=false;m.renderOrder=5;m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(m);BEA.ms[key]=m}
+  m.L=L.slice(0,700);m.count=m.L.length;m.visible=true}
+ BEA.on=true;BEA.w=w;BEA.t0=performance.now();beaTick()}
+const _bm=new THREE.Matrix4(),_bv=new THREE.Vector3(),_bs=new THREE.Vector3();
+function beaTick(){if(!BEA.on)return;const d=camera.position.distanceTo(controls.target),k=RM()?1:clamp((performance.now()-BEA.t0)/900,0,1),grow=1-(1-k)**3;
+ for(const key in BEA.ms){const m=BEA.ms[key];if(!m.visible)continue;m.L.forEach((p,i)=>{const sz=Math.max(.01,d*(.013+Math.sqrt(p.v)*.00085)*BEA.w*grow);m.setMatrixAt(i,_bm.compose(_bv.set(p.x,p.y,p.z),camera.quaternion,_bs.set(sz,sz,sz)))});m.instanceMatrix.needsUpdate=true}}
 
-/* ---------- a dark veil over the map, so lit lines and columns stand out on wide views ---------- */
+/* ---------- a glowing halo round the example street's houses ---------- */
+const HALO={m:null};
+function tourHalo(on){if(!on){if(HALO.m)HALO.m.visible=false;return}
+ if(!HALO.m){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d'),r=g.createRadialGradient(128,128,0,128,128,128);
+  r.addColorStop(0,'rgba(255,236,160,.95)');r.addColorStop(.18,'rgba(255,214,90,.85)');r.addColorStop(.45,'rgba(255,190,60,.35)');r.addColorStop(1,'rgba(255,180,40,0)');g.fillStyle=r;g.fillRect(0,0,256,256);
+  const mat=new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false,depthWrite:false,toneMapped:false,fog:false,blending:THREE.AdditiveBlending});
+  HALO.m=new THREE.Sprite(mat);HALO.m.renderOrder=6;scene.add(HALO.m)}
+ HALO.m.position.set(HOME.x+.15,HOME.y+.12,HOME.z-.1);HALO.m.visible=true}
+
+/* ---------- the 50 Hz test: switch on half a million kettles (about 1.5 GW) and watch the grid respond ---------- */
+// a simplified picture, not a live event: frequency dips, batteries answer within a second, pumped hydro within seconds
+function fqStart(){if(TOUR.sim&&performance.now()-TOUR.sim.t0<11e3)return;TOUR.sim={t0:performance.now(),ph:-1};const b=$('tourBody').querySelector('.fqgo');if(b)b.disabled=true}
+function fqSim(){const S=TOUR.sim;if(!S)return null;const t=(performance.now()-S.t0)/1e3;if(t>12){TOUR.sim=null;const b=$('tourBody').querySelector('.fqgo');if(b)b.disabled=false;tourBeacons(null);return null}
+ const f=t<1.2?50-.17*(t/1.2):50-.17*Math.exp(-(t-1.2)/2.4),ph=t<1.2?0:t<3.5?1:t<8?2:3;
+ if(ph!==S.ph){S.ph=ph;const m=$('fqMsg');if(ph===1)tourBeacons(['bat'],1.1,true);if(ph===2)tourBeacons(['bat','hyd'],1.1,true);
+  if(m)m.textContent=['Half a million kettles switch on: about 1.5 GW more demand in a moment. Supply can’t keep up, so the frequency starts to fall.','Within a second, big batteries (green pins) push power into the grid, and the spinning generators slow a touch, giving up a little of their energy.','Within seconds, pumped hydro (blue drops) such as Dinorwig opens up, and gas stations raise their output.','Back to 50 Hz. This was a simplified example; the real grid handles events like this every day.'][ph]}
+ return f}
+function fqDraw(v){const n=document.getElementById('fqNeedle'),bm=document.getElementById('fqBeam'),t=document.getElementById('fqVal');if(!n)return;const a=clamp((v-50)/.5,-1,1)*80;
+ n.setAttribute('transform',`rotate(${a.toFixed(1)} 60 62)`);if(bm)bm.setAttribute('transform',`rotate(${(clamp((v-50)/.2,-1,1)*14).toFixed(1)} 60 26)`);if(t)t.textContent=v.toFixed(2)}
+
+/* ---------- a dark veil over the map, so lit lines and pins stand out on wide views ---------- */
 const VEIL={m:null,a:0,t:0};
 function tourVeil(a){VEIL.t=a||0;if(!VEIL.m&&a){let y=0;for(let x=-45;x<=45;x+=1.5)for(let z=-70;z<=62;z+=1.5)y=Math.max(y,groundY(x,z));
   VEIL.m=new THREE.Mesh(new THREE.PlaneGeometry(4000,4000).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0x07131c,transparent:true,opacity:0,depthWrite:false,toneMapped:false,fog:false}));
   VEIL.m.position.y=y+.6;VEIL.m.renderOrder=2;VEIL.m.frustumCulled=false;VEIL.m.visible=false;scene.add(VEIL.m)}
- if(GLOW.m)GLOW.m.material.depthTest=!VEIL.t;if(BEA.m)BEA.m.material.depthTest=!VEIL.t}
+ if(GLOW.m)GLOW.m.material.depthTest=!VEIL.t}
 // the second camera move of a stop, after a pause or when the visitor asks for it
 function tourStage2(){const s2=TOUR.stage2;if(!s2||TOUR.s2done)return;TOUR.s2done=true;if(s2.veil!=null)tourVeil(s2.veil);tourFly(s2.cam());
  if(s2.ring===0)tourRing(0,0,0,0,'#fff');if(s2.hl)LHL.f=s2.hl();if(s2.glow)tourGlow(s2.glow(),s2.gw||1);
@@ -1888,13 +2022,13 @@ function tourStage2(){const s2=TOUR.stage2;if(!s2||TOUR.s2done)return;TOUR.s2don
 function tourRing(x,y,z,r,c){if(!TOUR.ring){const m=new THREE.Mesh(new THREE.RingGeometry(.82,1,64).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,toneMapped:false,side:THREE.DoubleSide}));
   const m2=m.clone();m2.material=m.material.clone();scene.add(m,m2);TOUR.ring=[m,m2]}
  for(const m of TOUR.ring){m.visible=r>0;m.position.set(x,y,z);m.material.color.set(c)}TOUR.ringS=r}
-function tourStreams(on){if(!on){if(TOUR.streams){TOUR.streams.m.visible=false;if(TOUR.streams.beam)TOUR.streams.beam.visible=false}return}
+function tourStreams(on){if(!on){tourHalo(false);if(TOUR.streams)TOUR.streams.m.visible=false;return}
  const src=SITES.filter(s=>(s.out||0)>20&&s.status!=='build'&&s.status!=='closed'),tot=src.reduce((a,s)=>a+s.out,0)||1,N=2000;
  if(!TOUR.streams){const m=new THREE.InstancedMesh(new THREE.SphereGeometry(1,6,4),new THREE.MeshBasicMaterial({toneMapped:false}),N);m.frustumCulled=false;m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(m);TOUR.streams={m,P:[]}}
  const S=TOUR.streams,col=new THREE.Color();S.P=[];let acc=0,k=0;
  for(const s of src){acc+=s.out/tot*N;const c=s.t==='ic'?TYPES.ic.c:s.t==='bat'?TYPES.bat.c:TYPES[s.t].c;
   while(k<Math.round(acc)&&k<N){const y0=groundY(s.x,s.z)+.4,d=Math.hypot(HOME.x-s.x,HOME.z-s.z);S.P.push({x:s.x,y:y0,z:s.z,d,h:1.5+d*.3,ph:hash(k*.37,s.x),j:(hash(s.z,k*.71)-.5)*.35});S.m.setColorAt(k,col.set(c));k++}}
- S.n=k;S.m.count=k;if(!S.beam){S.beam=new THREE.Mesh(new THREE.CylinderGeometry(.18,.5,14,16,1,true),new THREE.MeshBasicMaterial({color:0xffe08a,transparent:true,opacity:.35,depthWrite:false,toneMapped:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending}));scene.add(S.beam)}S.beam.position.set(HOME.x,HOME.y+7,HOME.z);S.beam.visible=true;S.m.instanceColor&&(S.m.instanceColor.needsUpdate=true);S.m.visible=true;S.t0=performance.now()}
+ S.n=k;S.m.count=k;tourHalo(true);S.m.instanceColor&&(S.m.instanceColor.needsUpdate=true);S.m.visible=true;S.t0=performance.now()}
 const _trm=new THREE.Matrix4(),_trq=new THREE.Quaternion(),_trs=new THREE.Vector3(),_trp=new THREE.Vector3();
 function tourTick(){const now=performance.now(),rt=Math.min(.5,(now-(TOUR.last||now))/1e3),dt=Math.min(.1,rt);TOUR.last=now;if(TOUR.i<0)return;tourView(true);const st=TOUR_STEPS[TOUR.i],t=now/1e3,rm=RM();
  // the pulse on the marker, and lit lines breathing
@@ -1906,10 +2040,10 @@ function tourTick(){const now=performance.now(),rt=Math.min(.5,(now-(TOUR.last||
   for(let k=0;k<S.n;k++){const p=S.P[k],f=rm?(p.ph):((t*.16+p.ph)%1),e=f;
    _trp.set(p.x+(HOME.x-p.x)*e,p.y+(HOME.y-p.y)*e+Math.sin(Math.PI*e)*p.h,p.z+(HOME.z-p.z)*e+Math.sin(Math.PI*e)*p.j*p.d*.15);
    _trs.setScalar(r*(.55+.45*Math.sin(Math.PI*e)));S.m.setMatrixAt(k,_trm.compose(_trp,_trq,_trs))}S.m.instanceMatrix.needsUpdate=true}
- // the coloured columns rise when they appear
- if(BEA.m&&BEA.m.visible&&BEA.m.scale.y<1){const k=clamp((now-BEA.t0)/1400,0,1);BEA.m.scale.y=Math.max(.01,1-(1-k)**3)}
  // second camera move within a stop
  TOUR.el+=rt;{const s2=TOUR.stage2;if(s2&&!TOUR.s2done&&TOUR.el>s2.at&&(s2.prompt?TOUR.play:!TOUR.user))tourStage2()}
+ beaTick();if(HALO.m&&HALO.m.visible){const cd=camera.position.distanceTo(controls.target),sz=Math.max(.9,cd*.075)*(rm?1:1+.08*Math.sin(t*2.4));HALO.m.scale.set(sz,sz,1)}
+ {const fv=st.freq?fqSim():null;if(fv!=null)fqDraw(fv)}
  if(VEIL.m){VEIL.a+=(VEIL.t-VEIL.a)*Math.min(1,rm?1:dt*3);VEIL.m.material.opacity=VEIL.a;VEIL.m.visible=VEIL.a>.004}
  // live frequency every 15 seconds on that stop
  if(st.freq&&now-TOUR.fqAt>15e3){TOUR.fqAt=now;tourFreq()}
@@ -1917,7 +2051,7 @@ function tourTick(){const now=performance.now(),rt=Math.min(.5,(now-(TOUR.last||
  if(TOUR.play){const p=clamp(TOUR.el/TOUR.dur,0,1);$('tourProg').firstChild.style.width=(p*100).toFixed(1)+'%';if(p>=1){if(TOUR.i<TOUR_STEPS.length-1)tourGo(TOUR.i+1);else tourPlay(false)}}}
 async function tourFreq(){try{const iso=d=>new Date(d).toISOString().slice(0,19)+'Z',r=await fetch(`${API}/datasets/FREQ?measurementDateTimeFrom=${iso(Date.now()-3*60e3)}&measurementDateTimeTo=${iso(Date.now())}&format=json`);if(!r.ok)throw 0;
   const d=(await r.json()).data||[],x=d.sort((a,b)=>Date.parse(b.measurementTime)-Date.parse(a.measurementTime))[0];if(x)TOUR.freq={v:+x.frequency,at:x.measurementTime}}catch(e){}
- const st=TOUR_STEPS[TOUR.i];if(st&&st.freq)tourText(true)}
+ const st=TOUR_STEPS[TOUR.i];if(st&&st.freq&&!TOUR.sim)tourText(true)}
 
 /* ---------- running the tour ---------- */
 function tourOpen(){return !$('tour').hidden}
@@ -1943,7 +2077,7 @@ function tourGo(i){const S=TOUR_STEPS;i=clamp(i,0,S.length-1);TOUR.i=i;const st=
  if(!st.last)tourLayers(st,site);tourLabels(st,site);
  if(!cam&&st.cam)cam=st.cam();
  if(st.street||st.streams){controls.minDistance=1.2}else if(TOUR.min!=null)controls.minDistance=TOUR.min;
- TOUR.stage2=st.then||null;TOUR.s2done=false;tourVeil(st.veil||0);
+ TOUR.stage2=st.then||null;TOUR.s2done=false;TOUR.sim=null;tourVeil(st.veil||0);
  if(cam)tourFly(cam);tourBeacons(st.beacons||null,st.bw||1);
  // marker: the station's plot, or the street
  if(site){const[cx,cz]=tCentre(site);tourRing(cx,groundY(cx,cz)+.12,cz,clamp(Math.sqrt(site.mw)/22,.9,2.6),TYPES[site.t].c)}
@@ -1954,13 +2088,13 @@ function tourGo(i){const S=TOUR_STEPS;i=clamp(i,0,S.length-1);TOUR.i=i;const st=
  $('tourBack').disabled=i===0;$('tourNext').textContent=i===S.length-1?'Finish':'Next';
  $('tourDots').innerHTML=S.map((s,k)=>`<i class="${k===i?'on':k<i?'done':''}${k&&s.ch!==S[k-1].ch?' gap':''}"></i>`).join('');
  const words=$('tourBody').textContent.split(/\s+/).length;TOUR.dur=clamp(words/3.2+4,9,24)+(st.then?st.then.at:0);$('tourProg').firstChild.style.width='0%'}
-function tourText(force,anim){if(TOUR.i<0)return;const st=TOUR_STEPS[TOUR.i],s=st.site?st.site():null;let h;try{h=st.b(s||{name:'',out:0})}catch(e){h='<p>Figures are still loading.</p>'}
- if(typeof LITE!=='undefined'&&LITE.on&&(st.beacons||st.streams||st.street))h='<p class="mute">The simple 2D map doesn’t draw the columns, streams of light or example street described here; turn off “2D map (lite)” in Menu → Settings to see them.</p>'+h;
+function tourText(force,anim){if(TOUR.i<0||(TOUR.sim&&!force))return;const st=TOUR_STEPS[TOUR.i],s=st.site?st.site():null;let h;try{h=st.b(s||{name:'',out:0})}catch(e){h='<p>Figures are still loading.</p>'}
+ if(typeof LITE!=='undefined'&&LITE.on&&(st.beacons||st.streams||st.street))h='<p class="mute">The simple 2D map doesn’t draw the fuel pins, streams of light or example street described here; turn off “2D map (lite)” in Menu → Settings to see them.</p>'+h;
  if(!(R.demand>0)&&!st.last&&!st.nofig)h='<p class="mute">Live figures are temporarily unavailable, so some numbers may read zero. Try again shortly, or press 24h to replay the last day.</p>'+h;
  if(h===TOUR.html&&!force)return;TOUR.html=h;$('tourBody').innerHTML=h;
  if(anim&&!RM())$('tourBody').querySelectorAll('.cnt').forEach(el=>{const v=+el.dataset.v,t0=performance.now(),f=()=>{const k=Math.min(1,(performance.now()-t0)/900),e=1-(1-k)**3;el.textContent=(v*e).toFixed(1);if(k<1&&el.isConnected)requestAnimationFrame(f)};el.textContent='0.0';requestAnimationFrame(f)})}
 function tourUI(){$('tourBack').onclick=()=>tourGo(TOUR.i-1);$('tourNext').onclick=()=>TOUR.i>=TOUR_STEPS.length-1?tourEnd():tourGo(TOUR.i+1);$('tourX').onclick=tourEnd;
- $('tourPlay').onclick=()=>tourPlay(!TOUR.play);$('tourBody').addEventListener('click',e=>{if(e.target.closest('.t2go'))tourStage2()});$('tourBtn').onclick=()=>tourStart(0);tourPlay(false,true);
+ $('tourPlay').onclick=()=>tourPlay(!TOUR.play);$('tourBody').addEventListener('click',e=>{if(e.target.closest('.t2go'))tourStage2();if(e.target.closest('.fqgo'))fqStart()});$('tourBtn').onclick=()=>tourStart(0);tourPlay(false,true);
  // taking over the map pauses the drift and auto-play until the next stop
  const take=()=>{if(TOUR.i<0)return;TOUR.user=true;if(TOUR.play)tourPlay(false)};$('c').addEventListener('pointerdown',take);$('c').addEventListener('wheel',take,{passive:true});
  $('tour').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();tourEnd()}else if(e.key==='ArrowRight'&&!/INPUT|SELECT/.test(e.target.tagName)){tourGo(TOUR.i+1)}else if(e.key==='ArrowLeft'){tourGo(TOUR.i-1)}});
@@ -2745,6 +2879,14 @@ function ohPts(poly){if(!PR)PR=plotRects(.25);const[ax,az]=poly[0],[bx,bz]=poly[
  const clear=(a,b)=>{for(let f=.1;f<1;f+=.1){const x=a[0]+(b[0]-a[0])*f,z=a[1]+(b[1]-a[1])*f;for(const R of rs)if(inRect(R,x,z))return false}return true};
  const o=[pts[0]];let e=0;while(e<pts.length-1){let k=e+1;while(k+1<pts.length&&Math.hypot(pts[k+1][0]-pts[e][0],pts[k+1][1]-pts[e][1])<2.4&&clear(pts[e],pts[k+1]))k++;o.push(pts[k]);e=k}
  return o}
+
+// where several lines share a corridor or meet at a substation, towers land on top of each other: keep one tower in
+// each cluster (the tallest) and leave the substation's own gantry to carry lines into it
+function pylonThin(){const n0=pylons.length,keep=[],G=new Map(),D=.42,key=(x,z)=>Math.floor(x/D)+','+Math.floor(z/D);
+ const near=(x,z)=>{const gx=Math.floor(x/D),gz=Math.floor(z/D);for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)for(const q of G.get((gx+a)+','+(gz+b))||[])if(Math.hypot(q[0]-x,q[2]-z)<D)return true;return false};
+ const sorted=pylons.slice().sort((p,q)=>(q[4]-p[4])||(q[3]-p[3]));
+ let bn=0,bq=0;for(const p of sorted){if(nodeList.some(n=>Math.hypot(n.x-p[0],n.z-p[2])<.5)){bn++;continue}if(near(p[0],p[2])){bq++;continue}keep.push(p);const k=key(p[0],p[2]);if(!G.has(k))G.set(k,[]);G.get(k).push(p)}
+ pylons.length=0;pylons.push(...keep);pylons.thinned=[bn,bq]}
 /* ---------- cables and lines ---------- */
 const nodeList=Object.keys(NODES).map((id,i)=>{const[lon,lat,name]=NODES[id];const[x,z]=P(lon,lat);return{id,i,lon,lat,name,x,z,gen:0,dem:0}});
 const NI={};nodeList.forEach(n=>NI[n.id]=n);
@@ -2792,7 +2934,7 @@ function buildLines(){
  for(const s of SITES.filter(s=>s.t==='ic')){const n=NI[s.n];s.parts=[...route([[s.cx,s.cz],[s.x,s.z]],'dc',.05,1.2,{site:s}),...route([[s.x,s.z],[n.x,n.z]],'ug',.04,.9,{site:s})];cables.push({site:s,dir:1})}
  // pylons: lattice towers, hidden when zoomed out
  const pg=pylonGeo(),pm=toy(0x8e959a,{roughness:.55,metalness:.3,envMapIntensity:.3}),m=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler();
- pylons.mesh=new THREE.InstancedMesh(pg,pm,pylons.length);pylons.mesh.castShadow=true;pylons.forEach(([x,y,z,h,big,yaw],i)=>{const s=big?1.25:1;m.compose(new THREE.Vector3(x,y,z),q.setFromEuler(e.set(0,yaw||0,0)),new THREE.Vector3(s,h,s));pylons.mesh.setMatrixAt(i,m)});scene.add(pylons.mesh);
+ pylonThin();pylons.mesh=new THREE.InstancedMesh(pg,pm,pylons.length);pylons.mesh.castShadow=true;pylons.forEach(([x,y,z,h,big,yaw],i)=>{const s=big?1.25:1;m.compose(new THREE.Vector3(x,y,z),q.setFromEuler(e.set(0,yaw||0,0)),new THREE.Vector3(s,h,s));pylons.mesh.setMatrixAt(i,m)});scene.add(pylons.mesh);
  // substations: small fenced pads
  const SG=subGeos(),grav=toy(0xb7b1a3,{roughness:1,envMapIntensity:.04}),sm=[toy(0xa59f92,{roughness:.95}),grav,toy(0xa59f92)],dk=toy(0x4a5157,{roughness:.7}),st=toy(0x9aa1a6,{roughness:.45,metalness:.35}),hut=toy(0xd9d4c8,{roughness:.85});
  const SMAT={slab:SM.conc2,lawn:SM.lawn,grav,fence:st,dark:dk,white:SM.white,steel:st,hut,win:SM.win,roof:SM.roof};
@@ -3297,7 +3439,7 @@ function buildLite(){const cv=LITE.cv=$('lite');LITE.cx=cv.getContext('2d');
 
 /* ---------- labels: few, zoom-aware, never overlapping ---------- */
 const labelsEl=$('labels'),labels=[];
-const APPVER='0.10.0';   // the release number, shown in the menu and About; matches CHANGELOG.md
+const APPVER='0.11.0';   // the release number, shown in the menu and About; matches CHANGELOG.md
 let LBLF=null,FOGX=0;   // when set (by the journey), decides which labels show
 function addLabel(text,cls,pos,prio,show){const el=document.createElement('div');el.className='lb '+cls;el.textContent=text;labelsEl.appendChild(el);const L={el,pos,prio,show,vis:false,w:0,h:0,text,cls};labels.push(L);return L}
 const v3=new THREE.Vector3(),placed=[];
@@ -3810,12 +3952,14 @@ function hamUI(){const b=$('menuBtn'),m=$('hamMenu'),items=()=>[...m.querySelect
   else if(e.key==='Home'||e.key==='End'){e.preventDefault();it[e.key==='Home'?0:it.length-1].focus()}
   else if(e.key==='Tab')show(false,false)};
  const pick=f=>()=>{m.hidden=true;b.setAttribute('aria-expanded',false);f()};
- $('hmMain').onclick=pick(()=>welcome(true));$('hmSet').onclick=pick(()=>{lastFocus=b;toggle('settings',true)});$('hmAbout').onclick=pick(()=>{lastFocus=b;toggle('about',true)});
+ $('hmMain').onclick=pick(()=>welcome(true));$('hmHelp').onclick=pick(()=>{lastFocus=b;toggle('help',true)});$('hmSet').onclick=pick(()=>{lastFocus=b;toggle('settings',true)});$('hmAbout').onclick=pick(()=>{lastFocus=b;toggle('about',true)});
  document.addEventListener('pointerdown',e=>{if(!m.hidden&&!m.contains(e.target)&&!b.contains(e.target))show(false,false)},true);
  addEventListener('resize',()=>{if(!m.hidden)place()})
  // Esc closes whichever panel holds the focus
  document.addEventListener('keydown',e=>{if(e.key!=='Escape'||e.defaultPrevented)return;const p=PANELS.find(p=>!$(p).hidden&&$(p).contains(document.activeElement));if(p){e.preventDefault();toggle(p,false)}})}
 
+// phones: search sits behind an icon in the top bar, so the map gets the space
+function searchToggle(o){const h=$('hud'),b=$('qBtn');o=o??!h.classList.contains('srch');h.classList.toggle('srch',o);b.setAttribute('aria-expanded',o);if(o)$('q').focus();else if(document.activeElement===$('q'))b.focus()}
 function buildUI(){
  $('scen').innerHTML=Object.entries(SCEN).map(([k,s])=>`<button data-s="${k}">${s.label}</button>`).join('');
  $('scen').onclick=e=>{const k=e.target.dataset.s;if(!k)return;state.scen=k;state.wind=SCEN[k].wind;state.demand=SCEN[k].demand;syncUI();update();setMood(SCEN[k].mood);skyChip()};
@@ -3839,7 +3983,7 @@ function buildUI(){
  $('mixTap').onclick=()=>mixOpen();$('mixTap').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();mixOpen()}};
  $('cardMin').onclick=()=>{const m=$('card').classList.toggle('min');$('cardMin').textContent=m?'▾':'▴';$('cardMin').setAttribute('aria-expanded',!m)};
  $('cardFly').onclick=cardFly;
- $('layersBtn').onclick=()=>toggle('layers');$('helpBtn').onclick=()=>toggle('help');$('aboutBtn').onclick=()=>toggle('about');$('srcAbout').onclick=()=>toggle('about',true);hamUI();{const v=`Version ${APPVER}`,cl='https://github.com/adnanr34/gb-power-map/blob/main/CHANGELOG.md';$('wlVer').textContent=v+'.';$('aboutVer').innerHTML=`${v}. <a href="${cl}" target="_blank" rel="noopener">What’s changed</a>`}$('wlHelp').onclick=()=>welcome(true);$('skyBtn').onclick=()=>toggle('sky');windUI();imexUI();tourUI();
+ $('layersBtn').onclick=()=>toggle('layers');$('srcAbout').onclick=()=>toggle('about',true);hamUI();{const v=`Version ${APPVER}`,cl='https://github.com/adnanr34/gb-power-map/blob/main/CHANGELOG.md';$('wlVer').textContent=v+'.';$('aboutVer').innerHTML=`${v}. <a href="${cl}" target="_blank" rel="noopener">What’s changed</a>`}$('skyBtn').onclick=()=>toggle('sky');windUI();imexUI();tourUI();
  document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>toggle(b.dataset.close,false));
  $('scrim').onclick=()=>PANELS.forEach(p=>toggle(p,false));
  PANELS.forEach(p=>sheetDrag($(p)));
@@ -3852,7 +3996,8 @@ function buildUI(){
   else if(e.key==='Enter'){e.preventDefault();choose(act>=0?act:0)}else if(e.key==='Escape'){e.preventDefault();if(q.value){q.value='';runSearch()}else{closeResults();q.blur()}}});
  $('results').addEventListener('pointerdown',e=>{const li=e.target.closest('[role=option]');if(li){e.preventDefault();choose(+li.dataset.i)}});
  $('qClear').onclick=()=>{q.value='';q.focus();runSearch()};
- addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();q.focus()}});
+ addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();if(mob())searchToggle(true);else q.focus()}});
+ $('qBtn').onclick=()=>searchToggle();q.addEventListener('blur',()=>{if(mob()&&!q.value)setTimeout(()=>{const a=document.activeElement;if(a!==q&&!$('results').contains(a)&&a!==$('qBtn'))searchToggle(false)},250)});q.addEventListener('keydown',e=>{if(e.key==='Escape'&&mob()&&!q.value)searchToggle(false)});
  setInterval(skyChip,30e3);if(!welcome())hint();
 }
 function syncUI(){if(typeof rpSync==='function')rpSync();document.querySelectorAll('#scen button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===state.scen));
@@ -3937,7 +4082,8 @@ function start(data){
   syncLines();watchQuality();stepTod(dt);stepWeather();stepNight(time);
   if(selected&&selected.kv!==undefined){const L=selected;lineLbl.el.textContent=`${fmt(Math.abs(L.flow))} MW`;lineLbl.w=0;lineLbl.pos.set((L.a.x+L.b.x)/2,2,(L.a.z+L.b.z)/2)}
   skyTick();zoomTick();if(CEL.on&&performance.now()-CEL.t>1e3){CEL.t=performance.now();celFlag()}
-  if(CEL.on){celRender()}else if(state.tilt&&!Q.noTilt){renderer.setRenderTarget(rtA);renderer.render(scene,camera);tilt.uniforms.t.value=rtA.texture;tilt.uniforms.dir.value.set(1,0);tilt.uniforms.fin.value=0;renderer.setRenderTarget(rtB);renderer.render(postScene,postCam);
+  if(LP.on&&performance.now()-LP.t>1e3){LP.t=performance.now();lpFlat(true)}
+  if(CEL.on){celRender()}else if(state.tilt&&!Q.noTilt&&!LP.on){renderer.setRenderTarget(rtA);renderer.render(scene,camera);tilt.uniforms.t.value=rtA.texture;tilt.uniforms.dir.value.set(1,0);tilt.uniforms.fin.value=0;renderer.setRenderTarget(rtB);renderer.render(postScene,postCam);
    tilt.uniforms.t.value=rtB.texture;tilt.uniforms.dir.value.set(0,1);tilt.uniforms.fin.value=1;renderer.setRenderTarget(null);renderer.render(postScene,postCam)}else{renderer.setRenderTarget(null);renderer.render(scene,camera)}
   updateLabels()});
 }

@@ -118,7 +118,8 @@ Done 2026-12-20 with the v0.10.0 release (see item 9). Next due after five more 
    - [x] Checks (2026-12-20): section A passed (no errors; zero accessibility issues on desktop and phone; six widths; live, replay, what-if, night, exporting, reversed flow and missing data; settings restored when leaving early or via Menu; lite map); section B visitor test done, findings below
    - [x] Journey v5 (2026-12-20, release v0.10.0): an opening stop explaining what the journey covers; no soft-edge blur while it runs; whole-country and Scotland views from the south-west so the columns stand up (wider columns there); the map dims behind lit lines and columns on wide views; "From station to grid" waits for "Pull back to see the network"; the street stop frames the substation, green box and cable to the houses; the home stop frames the last three houses; solar panels face south, turned slightly west
    - [x] Settings in the main menu and from the map's ☰ Menu (Main menu, Settings, About); the Layers panel's Display tab is now just the carbon map; version number, CHANGELOG.md and git tags
-   - [ ] Other ways to show generators, to consider: fuel icons on the columns, sized circles, output halos, regional stacked bars, animated smoke or spinning parts scaled by output, a one-source spotlight, patterns for colour-blind visitors
+   - [x] Journey v6 (2026-12-21, release v0.11.0): fuel pins replace the columns (icon per fuel, sized by output with a minimum); long views along Land's End to John o' Groats; a halo round the houses in "Mixed like water"; an interactive 50 Hz stop (moving wave, supply-and-demand balance, a "half a million kettles" test with batteries and pumped hydro responding)
+   - [ ] Other ways to show generators, still to consider: sized circles, regional stacked bars, animated smoke or spinning parts scaled by output, a one-source spotlight, patterns for colour-blind visitors
    - [ ] From the visitor test: colour-blind visitors can't tell imports from "other", or nuclear from hydro, by colour alone (labels in the card still name them); consider patterns or a colour-blind palette for source colours
    - [ ] From the visitor test: 16 steps is still long on a phone and most cards scroll there; consider a "short version" (about 6 steps)
    - [ ] The live carbon figure depends on the Carbon Intensity service, which had no new data after 17:30 on 19 December 2026; it appears automatically when the service publishes again
@@ -185,6 +186,13 @@ Done 2026-12-20 with the v0.10.0 release (see item 9). Next due after five more 
 
 20. **Blender landmarks for other towns**: Cardiff, Edinburgh, Belfast, Manchester and others, added one town at a time alongside other work, since they're decoration rather than grid information. Seasonal looks (autumn trees, snowy winter, spring flowers) also fit here
    - Checks: each town's file size and triangle count within the budget; loads only when you fly close
+
+## Also done 2026-12-21 (release v0.11.0)
+- [x] Phone layout: slimmer top bar (search behind an icon), two-row stats bar with icon buttons; Help moved into the ☰ Menu and duplicate buttons removed
+- [x] Pylons thinned where lines meet a substation or share a corridor
+- [x] Loading screen restyled to match the main menu
+- [x] Low poly art style, first version (Settings → Art style)
+- [ ] Low poly follow-ups: carbon map and snow/wet weather on the low-poly ground; low-poly versions of towns and landmarks if the style is kept
 
 ## Why this order (2026-12-20)
 

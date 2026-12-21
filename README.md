@@ -48,15 +48,16 @@ Live at **https://adnanr34.github.io/gb-power-map/**
   links to other countries, the step-up to the transmission network, mains frequency, Scotland's wind heading south,
   the street, the home and the live mix, ending with the live carbon intensity when that service has data.
   The journey runs in a clear daytime presentation look with only a few major city labels. The camera moves in smooth
-  arcs; whole-country and Scotland views look from the south-west so the columns stand up, other wide views end north up,
+  arcs; whole-country and Scotland views look along the line from Land's End to John o' Groats so the fuel pins stand up, other wide views end north up,
   and the street and home use an isometric angle. Wide views dim the map so lit lines and columns stand out, and
-  "From station to grid" waits for the visitor to press "Pull back to see the network". Coloured columns show each source
+  "From station to grid" waits for the visitor to press "Pull back to see the network". Fuel pins (an icon per fuel, bigger for more output, never smaller than a readable minimum) show each source
   on the map, keys tie the text's colours to the map, the station steps explain how nuclear, gas, solar and pumped hydro
   make power, and the last step returns to the normal live view with every layer on. The visitor's own settings come
   back if they leave the journey early.
-- **Menu and Settings:** the ☰ Menu button on the map opens a small menu: back to the main menu, Settings or About.
+- **Menu and Settings:** the ☰ Menu button on the map opens a small menu: back to the main menu, Settings, Help or About.
   Settings (also in the main menu) holds the 2D lite map, tables, colour-blind colours, labels, flow animation,
-  art style, soft-edge focus and quality. The Layers panel keeps sources, lines and the carbon map.
+  art style (Miniature, Illustrated or the new Low poly), soft-edge focus and quality. Low poly redraws the land and sea as flat-coloured
+  facets with low-poly woods; the carbon map and snow/wet weather don't show on its ground yet. The Layers panel keeps sources, lines and the carbon map.
 - **Versions:** the release number shows in the main menu and About; [CHANGELOG.md](CHANGELOG.md) lists each release
   with the commit it was made at.
 - **Imports and exports:** *Imports* in the bottom bar shows every interconnector's live flow, how full each cable
