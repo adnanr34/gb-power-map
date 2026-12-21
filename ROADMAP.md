@@ -18,7 +18,9 @@ Every item below goes through these steps before it's marked done. Items also li
 9. **Version recorded** (added 2026-12-20): the version number raised and CHANGELOG.md updated with the release and its commit (plus a git tag such as `v0.10.0` when one can be pushed).
 
 ### B. User testing (Claude plays the visitor)
-For every item people will see, Claude takes on each of these visitors in turn, tries a set of everyday tasks on the real page at their screen size, and reports what they liked, what confused them, what didn't work and what they'd change. Fixes are made and the test repeated before release, and a short summary goes to the owner.
+For every release people will see, Claude takes on these visitors, tries a set of everyday tasks on the real page at their screen size, and reports what they liked, what confused them, what didn't work and what they'd change. Fixes are made and the test repeated before release, and a short summary goes to the owner.
+
+**Focused testing (agreed 2026-12-21):** checks run once per release, not once per item. Section A always runs in full. In section B, the visitors a release could affect get a full walk-through and the others a quick look; a release that changes the interface (menus, panels, buttons, the bar) gets all six in full. For example, a colour change gets the colour-blind visitor in full, and heavier scenery gets the older-phone visitor in full.
 
 | Visitor | Screen | What they're like |
 |---|---|---|
