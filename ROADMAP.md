@@ -128,6 +128,56 @@ Done 2026-12-20 with the v0.10.0 release (see item 9). Next due after five more 
    - [ ] Later: spoken narration, a glossary button in the card, and more example places (a farm, a factory)
 
 
+**Visual design update (next; from the design review of 2026-12-21).** An expert-style review of the look, the interface and the 3D models (the Low poly style was left out) found that the scenery, especially the clouds, terrain and red labels, competes with the electricity data. Five releases, in this order, before item 10:
+
+   **v0.12.0: Calmer, grounded map.** Testing: A in full; B in full for the colour-blind, older-phone and curious-adult visitors
+   - [ ] 1. Clouds: about half as many, thinner and slightly see-through, mostly offshore and at the edges; they fade when zooming in or when a card or journey step is open
+   - [ ] 5. Water: rivers, reservoirs and ponds in the sea's blue family (darker middle, lighter edge, pale shoreline) instead of bright cyan
+   - [ ] 7. Thinner station bases: about a fifth of the height, with land-coloured sides; set into slopes; no overhang over the sea or overlaps
+   - [ ] 8. Ground shadows: a soft dark patch under buildings, trees and turbines
+   - [ ] 21. Country labels: white pills like the cities, with a two-way-arrow icon and a pink accent; "idle" in quiet grey, not alarm red
+   - [ ] 22. City label dots: neutral green instead of gas orange
+   - [ ] 23. Colour-blind-safe fuel colours: hydro deep teal (apart from wind blue), imports magenta-grey (apart from nuclear purple), biomass olive (apart from gas orange)
+   - [ ] 29. Text scale: four sizes only (title, heading, body, caption), captions at least 12 px in a darker grey
+
+   **v0.13.0: Models carry the data.** Testing: A in full with extra focus on speed; B in full for the colour-blind, energy-savvy and older-phone visitors
+   - [ ] 9. Fuel-colour accents on every station (roof stripe or chimney band) matching the key, bar and pins
+   - [ ] 10. Gas station variety: chimney count by capacity, varied hall length and rotation, one or two layout variants
+   - [ ] 11. Lighter industrial palette: light warm concrete cooling towers, mid-grey roofs, dark only at chimney tips
+   - [ ] 14. Smoke plumes: thinner and wispier, sized by live output
+   - [ ] 15. Battery status lights: green while charging, amber while discharging
+   - [ ] 16. Solar panels catch a slight blue glint in daylight
+   - [ ] 17. Sea cables: thinner and lighter than the current dark dashes
+   - [ ] 24. Mix bar: tiny icons for the slices and labels on the top three
+   - [ ] 25. Line hierarchy: 400 kV lines thicker with a slight glow
+
+   **v0.14.0: Base map and night.** Testing: A in full with extra focus on speed and phones; B in full for the older-phone, curious-adult and colour-blind visitors
+   - [ ] 2. Terrain colour: softer and cooler by about 20–30%, muted sandy brown for hills (not gas orange), lower relief contrast
+   - [ ] 3. Calmer sea texture
+   - [ ] 4. Close-up terrain detail: a fine grass and rock pattern fades in near the ground
+   - [ ] 6. Night land: faint coastline outline, slightly lifted land tone, warmer and denser city lights
+   - [ ] 12. Consistent sizes: onshore turbines about a third smaller up close; one size ratio for turbines, pylons and buildings
+   - [ ] 13. Lines that look like cables: constant on-screen thickness while zooming, visibly carried by the pylons
+
+   **v0.15.0: One finished product.** Testing: A in full; B in full for all six visitors (interface change); C full check-up due here
+   - [ ] 26. One brand system: the menu and loading screen keep the sky scene but use the map's rounded font in sentence case and its green main button; orange only for focus rings
+   - [ ] 27. Smaller top-left card: scenarios in a "Scenarios ▾" chip, a one-sentence live line, collapsed to the title bar after the first visit
+   - [ ] 28. The current scenario shown as a selected tab, not a green action button
+   - [ ] 30. Bottom bar grouped as figures | mix bar | actions; the data credit moves into About
+   - [ ] 31. Info card header: a fuel-colour top stripe or the pin icon as a badge
+   - [ ] 32. Hint toast moved above the bar on the left, off the map centre
+   - [ ] 33. Gentle 150 ms fade or slide for cards and panels
+
+   **v0.16.0: Polish.** Testing: A in full; B in full for the curious-adult and school-student visitors
+   - [ ] 18. Hero stations: Hinkley Point C with a smaller base and grass and car-park patches; Dinorwig's mountain matched to the land with deeper reservoirs; Drax domes in warm pellet beige; Sizewell B's dome the brightest white on the map
+   - [ ] 19. Landmarks: floor lines on the Shard; thin edges on the round city bases
+   - [ ] 20. Your street: a few neighbouring streets or a park around it
+   - [ ] 34. Illustrated style: the cloud fix, made softer than solid white
+   - [ ] 35. Illustrated style: a soft ink outline on coastlines and terrain flattened to 3–4 tones
+
+   These also cover two open items under item 9: colour-blind source colours (23) and "patterns for colour-blind visitors" (24).
+
+
 10. **Forecast mode (next 24 hours)**
    - Best time to use electricity: "Cleanest hours today: 1–5am"
    - Checks: forecasts compared with what actually happened over a week; clearly labelled as a forecast; works when the forecast feed is down
