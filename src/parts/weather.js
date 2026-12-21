@@ -82,7 +82,7 @@ const gustMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:T
   a*=uAmt*.42;if(a<.005)discard;gl_FragColor=vec4(vec3(1.),a);}`});
 const WX_X0=-62,WX_X1=58,WX_Z0=-92,WX_Z1=82,WX_SP=6.2,GUSTS=36;
 function buildWeather(){const geo=puffGeo();
- const mat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:1,metalness:0,envMapIntensity:.35});
+ const mat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:1,metalness:0,envMapIntensity:.35,transparent:true,opacity:.8});
  mat.onBeforeCompile=sh=>{
   // blend each puff's normal towards its cloud's centre so overlapping puffs shade as one mass; darker flat base
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 aCen;varying float vRel;').replace('#include <begin_vertex>',`#include <begin_vertex>
@@ -96,7 +96,7 @@ function buildWeather(){const geo=puffGeo();
    .replace('gl_FragColor = vec4( outgoingLight, diffuseColor.a );','float rim=1.-abs(dot(normalize(vNormal),normalize(vViewPosition)));outgoingLight+=diffuseColor.rgb*(pow(rim,2.)*.22+.06)*(.4+.6*hemiFill);outgoingLight*=mix(.74,1.,smoothstep(-.5,.7,vRel/1.6));\ngl_FragColor = vec4( outgoingLight, diffuseColor.a );');
   sh.uniforms.hemiFill=WX.fill};
  const slots=[];let n=0;
- for(let x=WX_X0;x<WX_X1;x+=WX_SP)for(let z=WX_Z0;z<WX_Z1;z+=WX_SP){const r=wxHash(x,z),k=4+Math.floor(r*5),puffs=[];
+ for(let x=WX_X0;x<WX_X1;x+=WX_SP)for(let z=WX_Z0;z<WX_Z1;z+=WX_SP){const r=wxHash(x,z),k=3+Math.floor(r*3),puffs=[];
   for(let i=0;i<k;i++){const a=wxHash(x+i,z-i)*6.283,d=(i?.6+wxHash(z+i,x)*1.3:0);puffs.push({dx:Math.cos(a)*d*1.3,dz:Math.sin(a)*d*.8,dy:(i?wxHash(i,x+z)*.5:.25),s:(i?.75+wxHash(x*i,z)*.6:1.35)})}
   slots.push({bx:x+(wxHash(z,x)-.5)*WX_SP*.8,bz:z+(wxHash(x*3,z)-.5)*WX_SP*.8,y:7.6+wxHash(x,z*2)*2.2,sz:1.05+wxHash(z*2,x)*.8,yaw:r*6.283,puffs,i0:n,a:0,j:slots.length,wx:0,wz:0});n+=k}
  geo.setAttribute('aCen',new THREE.InstancedBufferAttribute(new Float32Array(n*3),3).setUsage(THREE.DynamicDrawUsage));
@@ -112,7 +112,7 @@ function buildWeather(){const geo=puffGeo();
  const bm=new THREE.MeshBasicMaterial({color:0xf2f6ff,fog:false,transparent:true,opacity:0});
  WX.mesh=im;WX.mat=mat;WX.slots=slots;WX.pr=pr;WX.gm=gm;WX.flash=fl;WX.boltMat=bm;WX.bolt=null;WX.next=3;WX.strike=-1;
  waterPatch(M.sea);scene.traverse(o=>{if(o.isMesh&&o.material&&(o.material.isMeshStandardMaterial||o.material.isMeshBasicMaterial)&&o.material!==mat&&o.material!==bm&&o.material.fog!==false&&o.material.blending===THREE.NormalBlending)hfPatch(o.material)})}
-WX.fill={value:1};
+WX.fill={value:1};WX.q=0;let wxFrame=0;
 const _wm=new THREE.Matrix4(),_wq=new THREE.Quaternion(),_wv=new THREE.Vector3(),_ws=new THREE.Vector3(),_wy=new THREE.Vector3(0,1,0),_wc=new THREE.Color(),_wz=new THREE.Matrix4().makeScale(0,0,0);
 let wxTime=0,wxLast=performance.now();const wxMQ=matchMedia('(prefers-reduced-motion: reduce)');let wxReduce=wxMQ.matches;wxMQ.addEventListener?.('change',e=>wxReduce=e.matches);
 const WX_GREY=new THREE.Color(0x9aa3ad);
@@ -136,21 +136,25 @@ function stepWeather(){const now=performance.now(),dt=Math.min(.5,(now-wxLast)/1
  WXU.snow.value=C.snow;WXU.wet.value=Math.max(C.rain,C.storm);
  const zoom=camera.position.distanceTo(controls.target);
  const live=wxLive(),on=C.cover>.01||WX.slots.some(s=>s.a>.01);im.visible=on;
+ const cardOpen=(typeof selected!=='undefined'&&selected)||(typeof TOUR!=='undefined'&&TOUR.i>=0);WX.q+=((cardOpen?1:0)-WX.q)*Math.min(1,dt*2.5);wxFrame++;
+ const zs=clamp((zoom-25)/45,0,1),hush=zs*zs*(3-2*zs)*(1-.92*WX.q);
  const W=WX_X1-WX_X0,H=WX_Z1-WX_Z0,thr=1-C.cover,pAmt=Math.max(C.rain,C.snow),pr=WX.pr;pr.visible=on&&pAmt>.01;
  if(on){_wc.setHex(0xffffff).lerp(WX_GREY,C.grey);WX.mat.color.copy(_wc).multiplyScalar(1-.42*n);WX.fill.value=(1-.5*C.grey)*(1-.55*n);
   const cen=im.geometry.attributes.aCen.array;let k=0;
   for(const s of WX.slots){let x=s.bx+WX.ox,z=s.bz+WX.oz;x=WX_X0+((x-WX_X0)%W+W)%W;z=WX_Z0+((z-WX_Z0)%H+H)%H;s.wx=x;s.wz=z;
    // fade at the wrap-around edges so clouds never pop
    const edge=Math.min(x-WX_X0,WX_X1-x,z-WX_Z0,WX_Z1-z),ef=clamp(edge/6,0,1);
-   const L=live?wxlAt(x,z):null,cv=live?L.cv:C.cover,f=wxField(s.bx*1.7+s.bz*.3,s.bz*1.7,wxTime),cvE=Math.min(cv,.44),tgt=cvE<.01?0:clamp((f-(1-cvE)+.08)/.11,0,1)*ef;s.a+=(tgt-s.a)*Math.min(1,dt*.9);
+   if(((wxFrame+s.j)&15)===0)s.land=groundY(x,z)>.08;
+   const L=live?wxlAt(x,z):null,cv=live?L.cv:C.cover,f=wxField(s.bx*1.7+s.bz*.3,s.bz*1.7,wxTime),cvE=Math.min(cv,.25)*(s.land?.55:1),tgt=cvE<.01?0:clamp((f-(1-cvE)+.08)/.11,0,1)*ef;s.a+=(tgt-s.a)*Math.min(1,dt*.9);
    // clouds between the camera and what you're looking at dissolve away
    const cd=Math.hypot(x-camera.position.x,s.y-camera.position.y,z-camera.position.z)/zoom,cf=clamp((cd-.5)/.35,0,1);let cs=cf*cf*(3-2*cf);
    // in cloudier weather, open a clear view where you're looking: clouds thin towards the middle of the screen and frame the edges
-   if(cv>.16){_wv.set(x,s.y,z).project(camera);if(_wv.z<1){const rr=Math.hypot(_wv.x,_wv.y*.85),h=clamp((cv-.16)/.24,0,1),e=clamp((rr-.26)/.5,0,1);cs*=1-h*(1-e*e*(3-2*e))}}
+   if(cv>.03){_wv.set(x,s.y,z).project(camera);if(_wv.z<1){const rr=Math.hypot(_wv.x,_wv.y*.85),h=Math.max(.65,clamp((cv-.16)/.24,0,1)),e=clamp((rr-.26)/.5,0,1);cs*=1-h*(1-e*e*(3-2*e))}}
+   cs*=hush
    const g=s.a*s.sz*(.85+.1*C.grey)*cs;
    // only visible puffs are drawn: hidden ones used to be shrunk to nothing but still cost their triangles
    if(g>.004)for(let i=0;i<s.puffs.length;i++){const p=s.puffs[i],c=Math.cos(s.yaw),sn=Math.sin(s.yaw),lx=(p.dx*c-p.dz*sn)*s.sz,lz=(p.dx*sn+p.dz*c)*s.sz,sc=p.s*g;
-    _wv.set(x+lx,s.y+p.dy*s.sz*s.a,z+lz);_ws.set(sc*1.15,sc*(.85-.08*C.grey),sc);_wm.compose(_wv,_wq.setFromAxisAngle(_wy,s.yaw+i),_ws);im.setMatrixAt(k,_wm);cen[k*3]=x;cen[k*3+1]=s.y;cen[k*3+2]=z;k++}
+    _wv.set(x+lx,s.y+p.dy*s.sz*s.a,z+lz);_ws.set(sc*1.1,sc*(.62-.06*C.grey),sc*.95);_wm.compose(_wv,_wq.setFromAxisAngle(_wy,s.yaw+i),_ws);im.setMatrixAt(k,_wm);cen[k*3]=x;cen[k*3+1]=s.y;cen[k*3+2]=z;k++}
    // rain or snow falls from the heavier clouds only (and keeps falling under clouds that dissolve near the camera)
    if(pr.visible){const ps=clamp((s.a-.45)/.4,0,1)*(live?clamp(Math.max(L.r,L.s)*1.6,0,1):1);if(ps>.02){_wv.set(x,s.y-.25,z);_ws.set(1.7*s.sz*ps,s.y-.25,1.7*s.sz*ps);_wm.compose(_wv,_wq.identity(),_ws);pr.setMatrixAt(s.j,_wm)}else pr.setMatrixAt(s.j,_wz)}}
   im.count=k;im.instanceMatrix.needsUpdate=true;im.geometry.attributes.aCen.needsUpdate=true;

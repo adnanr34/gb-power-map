@@ -6,7 +6,7 @@ const LMM={stone:toy(0xe8dcc4,{roughness:.8}),sand:toy(0xc0745a,{roughness:.85})
  copper:toy(0x6fae98,{roughness:.55}),gold:toy(0xd8b04a,{roughness:.35,metalness:.4}),white:toy(0xf4f2ec,{roughness:.5}),red:toy(0xc9473b,{roughness:.6}),
  blue:toy(0x5c8fc2,{roughness:.5}),steel:toy(0x9aa1a6,{roughness:.45,metalness:.35}),dark:toy(0x3b4148,{roughness:.7}),rust:toy(0x8a4b30,{roughness:.8}),
  yellow:toy(0xe8b830,{roughness:.55}),lead:toy(0x8c939a,{roughness:.5}),brick:toy(0xa45a44,{roughness:.9}),rock:toy(0x8b857b,{roughness:1}),
- water:toy(0x4a9bd4,{roughness:.1,envMapIntensity:.8}),lawn:toy(0x9dbb69,{roughness:.95}),path:toy(0xd8cfbd,{roughness:.95}),conc:toy(0x9a958b,{roughness:.95}),
+ water:toy(0x26709b,{roughness:.3,envMapIntensity:.3}),lawn:toy(0x9dbb69,{roughness:.95}),path:toy(0xd8cfbd,{roughness:.95}),conc:toy(0x9a958b,{roughness:.95}),
  tree:toy(0x5f9a4a,{roughness:.9}),tree2:toy(0x7aa84c,{roughness:.9}),trunk:toy(0x6b4a33,{roughness:.9})};
 const LM={y0:0,bins:{},F:new THREE.Matrix4(),L:new THREE.Matrix4(),s:1,S:new THREE.Matrix4()};
 // add a geometry (already shaped) in the current landmark frame

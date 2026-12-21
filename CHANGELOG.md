@@ -4,6 +4,16 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the map's main menu and About panel matches the newest entry here.
 
+## v0.12.0 (21 December 2026, commit [aac2858](https://github.com/adnanr34/gb-power-map/commit/aac2858))
+Calmer, grounded map: the scenery is quieter so the electricity data stands out.
+- **Clouds:** about half as many, thinner and slightly see-through, gathered offshore and towards the edges of the screen; they fade away when you zoom in, or while a card or the journey is open.
+- **Water:** reservoirs, ponds, tanks and rivers are now in the sea's blue family (darker middle, lighter edge, pale shoreline) instead of bright cyan.
+- **Station bases:** the ground under each station is levelled into its slope, so the base stands only a little above the land. The base sides are land-coloured instead of concrete.
+- **Ground shadows:** a soft dark patch under station buildings, trees and onshore wind turbines (one extra drawing step in total).
+- **Labels:** country labels are white pills like the city labels, with a two-way-arrow icon in a pink-purple accent, and "idle" in quiet grey instead of alarm red. City label dots are green instead of gas orange.
+- **Colour-blind-safe fuel colours:** hydro is deep teal (was blue, close to wind), imports are a muted magenta (was pink, close to nuclear's purple), biomass is olive (was tan, close to gas orange). The journey's wording now says "mauve cables".
+- **Text sizes:** four sizes only (title 22 px, heading 17 px, body 14 px, caption 12 px). Captions are never smaller than 12 px and use a darker grey. The big titles on the main menu and loading screen, the large numerals and the labels inside charts keep their own sizes for now.
+
 ## v0.11.0 (21 December 2026, commit [91eba7d](https://github.com/adnanr34/gb-power-map/commit/91eba7d))
 - New **Low poly** art style (Settings → Art style): faceted land and sea in flat pastel colours, beaches, rock and snow on the hills, low-poly woods, and faceted models. The carbon map and snow/wet weather don't show on the low-poly ground yet.
 - Your power's journey: fuel pins (an icon per fuel, bigger for more output, with a minimum size) replace the coloured columns; whole-UK and Scotland views now look along the line from Land's End to John o' Groats; "Mixed like water" shows a glowing halo round the houses; "Fifty times a second" has a moving wave, a supply-and-demand balance, the lit network, and a "switch on half a million kettles" test that shows batteries and pumped hydro responding (a simplified example).

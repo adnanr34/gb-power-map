@@ -36,7 +36,7 @@ const U_PIX={value:.003};
 const toy=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.42,metalness:0,envMapIntensity:.28,...o});
 const std=toy;
 const M={slab:toy(0xf3ead2,{roughness:.55}),earth:toy(0x9b7652,{roughness:.7}),concrete:toy(0xf4efe2),white:toy(0xffffff,{roughness:.3}),grey:toy(0xa9b1b8),ruin:toy(0x7d7a76,{roughness:.8}),dark:toy(0x5d5a58,{roughness:.8}),
- water:toy(0x46c3e6,{roughness:.08,envMapIntensity:.6}),panel:toy(0x2c58b8,{roughness:.15,metalness:.2,envMapIntensity:.6}),yellow:toy(0xffcf3a),red:toy(0xe9503f),
+ water:toy(0x26709b,{roughness:.3,envMapIntensity:.3}),panel:toy(0x2c58b8,{roughness:.15,metalness:.2,envMapIntensity:.6}),yellow:toy(0xffcf3a),red:toy(0xe9503f),
  ghost:toy(0xffffff,{transparent:true,opacity:.45}),trunk:toy(0x9a6a43,{roughness:.7}),rock:toy(0xc2a07c,{roughness:.6}),snow:toy(0xffffff,{roughness:.35})};
 const TM={};for(const k in TYPES)TM[k]=toy(new THREE.Color(TYPES[k].c));
 const merge=geos=>{const gs=geos.map(g=>g.index?g.toNonIndexed():g);let n=0;for(const g of gs)n+=g.attributes.position.array.length;const pos=new Float32Array(n),nor=new Float32Array(n);let o=0;for(const g of gs){pos.set(g.attributes.position.array,o);nor.set(g.attributes.normal.array,o);o+=g.attributes.position.array.length}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('normal',new THREE.BufferAttribute(nor,3));return g};

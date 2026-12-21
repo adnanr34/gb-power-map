@@ -12,9 +12,9 @@ const SM={
  ghost:toy(0xd8d4cc,{transparent:true,opacity:.5,roughness:.9}),rubble:toy(0x948b7e,{roughness:1,envMapIntensity:.03}),
  rust:toy(0x7a5038,{roughness:.8,metalness:.2,envMapIntensity:.1}),glass:toy(0x34434e,{roughness:.25,metalness:.3,envMapIntensity:.6}),bank:toy(0x7f8a5c,{roughness:1,envMapIntensity:.04}),
  // plot dressing
- lawn:toy(0x9dbb69,{roughness:1,envMapIntensity:.03}),road:toy(0x8b8d8c,{roughness:.95,envMapIntensity:.04}),line:toy(0xf2efe6,{roughness:.9}),
+ lawn:toy(0x9dbb69,{roughness:1,envMapIntensity:.03}),landside:toy(0x82a058,{roughness:1,envMapIntensity:.03}),road:toy(0x8b8d8c,{roughness:.95,envMapIntensity:.04}),line:toy(0xf2efe6,{roughness:.9}),
  tree:toy(0x5f9a46,{roughness:.9,envMapIntensity:.05}),tree2:toy(0x7aa84f,{roughness:.9,envMapIntensity:.05}),trunk:toy(0x7a5a3c,{roughness:.9}),
- red:toy(0xc9473b,{roughness:.6,envMapIntensity:.15}),band:toy(0x3f6ea8,{roughness:.5,envMapIntensity:.2}),pond:toy(0x4a9bd4,{roughness:.12,envMapIntensity:.7}),
+ red:toy(0xc9473b,{roughness:.6,envMapIntensity:.15}),band:toy(0x3f6ea8,{roughness:.5,envMapIntensity:.2}),pond:toy(0x26709b,{roughness:.3,envMapIntensity:.3}),pondE:toy(0x62a9c9,{roughness:.2,envMapIntensity:.4}),shore:toy(0xe2ecea,{roughness:.9,envMapIntensity:.1}),
  // window bands glow at night (see applyTod)
  win:toy(0x35506a,{roughness:.2,metalness:.3,envMapIntensity:.7,emissive:0xffc36b,emissiveIntensity:0})};
 const SRING={};for(const k in TYPES){const c=new THREE.Color(TYPES[k].c).lerp(new THREE.Color(0x8c8c88),.3);SRING[k]=new THREE.MeshStandardMaterial({color:c,roughness:.8,envMapIntensity:.1})}
@@ -47,6 +47,22 @@ function stack(g,mat,x,y,z,r,h,bands=2){g.add(mesh(cyl(r,r*1.25,h,24),mat,x,y,z)
 function striped(g,x,z,r,h,G=m=>m){g.add(mesh(cyl(r,r*1.18,h,20),G(SM.white),x,.03,z));
  for(let i=0;i<3;i++)g.add(mesh(cyl(r*1.03,r*1.03,h*.075,20),G(SM.red),x,.03+h*(.62+i*.13),z));
  g.add(mesh(cyl(r*1.1,r*1.1,h*.02,20),G(SM.dark),x,.03+h*.995,z))}
+// soft ground shadows: a dark, feathered patch under buildings, trees and turbines, all drawn as one instanced mesh
+const BLOBQ=[];
+function blob(g,x,z,w,d){BLOBQ.push({g,x,z,w,d})}
+function buildBlobs(terr){
+ const cv=document.createElement('canvas');cv.width=cv.height=64;const c=cv.getContext('2d'),gr=c.createRadialGradient(32,32,2,32,32,31);
+ gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(.45,'rgba(0,0,0,.6)');gr.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=gr;c.fillRect(0,0,64,64);
+ const tex=new THREE.CanvasTexture(cv);tex.minFilter=THREE.LinearFilter;tex.generateMipmaps=false;
+ const L=[],v=new THREE.Vector3(),q=new THREE.Quaternion(),yA=new THREE.Vector3(0,1,0),sc=new THREE.Vector3(),m=new THREE.Matrix4();
+ for(const b of BLOBQ){b.g.updateMatrixWorld(true);v.set(b.x,.036,b.z);b.g.localToWorld(v);L.push([v.x,v.y,v.z,b.g.rotation.y,b.w*1.7,b.d*1.7])}
+ for(const t of turb.on)L.push([t.x,t.y+.02,t.z,0,.55*t.k,.55*t.k]);
+ for(const t of terr.trees){if(isOcc(t.x,t.z))continue;L.push([t.x,t.top+.02,t.z,0,.34,.34])}
+ const mat=new THREE.MeshBasicMaterial({map:tex,color:0x101a0a,transparent:true,opacity:.5,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
+ const im=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),mat,L.length);im.renderOrder=1;im.frustumCulled=false;
+ L.forEach(([x,y,z,r,w,d],i)=>{q.setFromAxisAngle(yA,r);sc.set(w,1,d);m.compose(v.set(x,y,z),q,sc);im.setMatrixAt(i,m)});
+ scene.add(im);BLOB.mesh=im}
+const BLOB={mesh:null};
 // rounded-rectangle outline
 function rrect(w,d,r){const s=new THREE.Shape(),x=w/2,z=d/2;r=Math.min(r,x*.9,z*.9);
  s.moveTo(-x+r,-z);s.lineTo(x-r,-z);s.quadraticCurveTo(x,-z,x,-z+r);s.lineTo(x,z-r);s.quadraticCurveTo(x,z,x-r,z);s.lineTo(-x+r,z);s.quadraticCurveTo(-x,z,-x,z-r);s.lineTo(-x,-z+r);s.quadraticCurveTo(-x,-z,-x+r,-z);return s}
@@ -55,8 +71,8 @@ function plot(g,x,z,w,d,t){let hi=groundY(x,z),lo=hi;
  // sit the slab on the highest ground under it so hills never poke through the lawn
  const c=Math.cos(g.rotation.y),sn=Math.sin(g.rotation.y);
  for(let i=0;i<=6;i++)for(let j=0;j<=6;j++){const u=(i/6-.5)*w*.96,v=(j/6-.5)*d*.96,y=groundY(x+u*c+v*sn,z-u*sn+v*c);hi=Math.max(hi,y);lo=Math.min(lo,y)}
- const y=Math.max(hi+.01,.12);g.position.y=y;const dep=y-Math.min(lo,y)+.6,cr=Math.min(w,d)*.08;
- g.add(mesh(new THREE.ExtrudeGeometry(rrect(w,d,cr),{depth:dep,bevelEnabled:false,curveSegments:4}).rotateX(-Math.PI/2).translate(0,.03-dep,0),SM.conc2,0,0,0,false));
+ const y=Math.max(hi+.01,.1);g.position.y=y;const dep=y-Math.min(lo,y)+.6,cr=Math.min(w,d)*.08;
+ g.add(mesh(new THREE.ExtrudeGeometry(rrect(w,d,cr),{depth:dep,bevelEnabled:false,curveSegments:4}).rotateX(-Math.PI/2).translate(0,.03-dep,0),SM.landside,0,0,0,false));
  const top=new THREE.ShapeGeometry(rrect(w*.985,d*.985,cr*.95),4).rotateX(-Math.PI/2);g.add(mesh(top,SM.lawn,0,.031,0,false));
  const k=rrect(w,d,cr),hole=rrect(w-.05,d-.05,cr*.9);k.holes.push(hole);g.add(mesh(new THREE.ShapeGeometry(k,4).rotateX(-Math.PI/2),SRING[t],0,.034,0,false));
  const iw=w-.16,id=d-.16,rw=Math.min(.07,w*.03);
@@ -68,18 +84,18 @@ function road(g,x1,z1,x2,z2,w){const L=Math.hypot(x2-x1,z2-z1),along=Math.abs(x2
 // paved pad under a group of buildings
 const pad=(g,x,z,w,d)=>g.add(mesh(box(w,.005,d),SM.conc,x,.031,z,false));
 // round-topped trees in two greens
-function tree(g,x,z,s){const k=rnd()<.5?SM.tree:SM.tree2;g.add(mesh(cyl(.008*s,.011*s,.04*s,6),SM.trunk,x,.03,z),mesh(new THREE.SphereGeometry(.045*s,8,6).scale(1,1.15,1),k,x,.03+.075*s,z))}
+function tree(g,x,z,s){blob(g,x,z,.1*s,.1*s);const k=rnd()<.5?SM.tree:SM.tree2;g.add(mesh(cyl(.008*s,.011*s,.04*s,6),SM.trunk,x,.03,z),mesh(new THREE.SphereGeometry(.045*s,8,6).scale(1,1.15,1),k,x,.03+.075*s,z))}
 function trees(g,pts,s){for(const[x,z]of pts)tree(g,x+(rnd()-.5)*.04*s,z+(rnd()-.5)*.04*s,s*(.8+rnd()*.45))}
 // building with stacked window bands and a flat roof
-function office(g,w,h,d,x,z,mat=SM.white,floors=2,G=m=>m){g.add(mesh(rbox(w,h,d,Math.min(w,d)*.05),G(mat),x,.03,z));
+function office(g,w,h,d,x,z,mat=SM.white,floors=2,G=m=>m){blob(g,x,z,w,d);g.add(mesh(rbox(w,h,d,Math.min(w,d)*.05),G(mat),x,.03,z));
  for(let i=0;i<floors;i++)g.add(mesh(box(w*1.01,h*.12,d*1.01),G(SM.win),x,.03+h*(.25+i*(.6/Math.max(floors,1))),z));
  g.add(mesh(rbox(w*1.02,h*.06,d*1.02,h*.02),G(SM.roof),x,.03+h*.97,z))}
 // circular settling tank: concrete wall, water, a bridge across
-function tank(g,x,z,r){g.add(mesh(new THREE.CylinderGeometry(r,r,.05,28,1,true).translate(0,.025,0),SM.conc,x,.03,z),mesh(new THREE.CircleGeometry(r*.97,28).rotateX(-Math.PI/2),SM.pond,x,.07,z,false),
+function tank(g,x,z,r){g.add(mesh(new THREE.CylinderGeometry(r,r,.05,28,1,true).translate(0,.025,0),SM.conc,x,.03,z),mesh(new THREE.CircleGeometry(r*.97,28).rotateX(-Math.PI/2),SM.pondE,x,.07,z,false),mesh(new THREE.CircleGeometry(r*.68,28).rotateX(-Math.PI/2),SM.pond,x,.072,z,false),
  mesh(new THREE.RingGeometry(r,r*1.12,28).rotateX(-Math.PI/2),SM.conc,x,.08,z,false),mesh(box(r*2.1,.012,.018),SM.steel,x,.08,z),mesh(cyl(r*.12,r*.12,.06,12),SM.conc,x,.03,z))}
 // rectangular pond in a concrete edge
 function pond(g,x,z,w,d){g.add(mesh(new THREE.ExtrudeGeometry(rrect(w,d,Math.min(w,d)*.2),{depth:.03,bevelEnabled:false,curveSegments:5}).rotateX(-Math.PI/2),SM.conc,x,.03,z),
- mesh(new THREE.ShapeGeometry(rrect(w*.92,d*.9,Math.min(w,d)*.17),5).rotateX(-Math.PI/2),SM.pond,x,.062,z,false))}
+ mesh(new THREE.ShapeGeometry(rrect(w*.92,d*.9,Math.min(w,d)*.17),5).rotateX(-Math.PI/2),SM.pondE,x,.062,z,false),mesh(new THREE.ShapeGeometry(rrect(w*.7,d*.68,Math.min(w,d)*.13),5).rotateX(-Math.PI/2),SM.pond,x,.064,z,false))}
 // transformer yard with a pair of gantries
 function yard(g,sc,cx,cz,w,d,n){pad(g,cx,cz,w,d);for(let i=0;i<n;i++){const px=cx+((i%3)/2-.5)*w*.7,pz=cz+(Math.floor(i/3)%2-.5)*d*.5;
   g.add(mesh(rbox(.07*sc,.06*sc,.05*sc),SM.dark,px,.03,pz),mesh(box(.08*sc,.045*sc,.01*sc),SM.dark,px,.035,pz+.03*sc),mesh(box(.08*sc,.045*sc,.01*sc),SM.dark,px,.035,pz-.03*sc));
@@ -87,13 +103,13 @@ function yard(g,sc,cx,cz,w,d,n){pad(g,cx,cz,w,d);for(let i=0;i<n;i++){const px=c
  for(const s of[-1,1]){const gx=cx+s*w*.42;for(const dz of[-.3,.3])g.add(mesh(box(.012*sc,.17*sc,.012*sc),SM.steel,gx,.03,cz+dz*d));g.add(mesh(box(.012*sc,.012*sc,d*.66),SM.steel,gx,.03+.17*sc,cz))}}
 // building: bevelled block on a plinth, a glazed band, then a barrel, pitched or flat roof
 function hall(g,w,h,d,mat,x,z,roof=SM.roof,kind='vault',glass=true){
- g.add(mesh(rbox(w,h,d,Math.min(w,d)*.035),mat,x,.03,z),mesh(box(w*1.012,h*.07,d*1.012),SM.conc2,x,.03,z));
+ blob(g,x,z,w,d);g.add(mesh(rbox(w,h,d,Math.min(w,d)*.035),mat,x,.03,z),mesh(box(w*1.012,h*.07,d*1.012),SM.conc2,x,.03,z));
  if(glass)g.add(mesh(box(w*1.006,h*.09,d*1.006),SM.win,x,.03+h*.68,z));
  if(kind==='vault')g.add(mesh(vault(w*.99,Math.min(d*.2,h*.32),d*.99),roof,x,.03+h*.985,z));
  else if(kind==='ridge')g.add(mesh(ridge(w*1.015,Math.min(d*.28,h*.4),d*1.05),roof,x,.03+h*.985,z));
  else g.add(mesh(rbox(w*1.012,h*.06,d*1.012,h*.025),roof,x,.03+h*.98,z))}
 // PWR reactor building: square base, white cylinder, dome with a blue ring and two crossing arcs
-function reactor(g,px,pz,sc,G){const r=.25*sc,h=.32*sc;
+function reactor(g,px,pz,sc,G){const r=.25*sc,h=.32*sc;blob(g,px,pz,r*2.4,r*2.4);
  g.add(mesh(rbox(.62*sc,.17*sc,.62*sc,.02*sc),G(SM.white),px,.03,pz),mesh(box(.63*sc,.025*sc,.63*sc),G(SM.win),px,.03+.11*sc,pz));
  g.add(mesh(cyl(r,r,h,48),G(SM.dome),px,.03,pz),mesh(new THREE.SphereGeometry(r,48,16,0,Math.PI*2,0,Math.PI/2),G(SM.dome),px,.03+h,pz));
  g.add(mesh(cyl(r*1.012,r*1.012,.022*sc,48),G(SM.band),px,.03+h-.01*sc,pz));
@@ -210,7 +226,7 @@ function buildSite(s){
   // cooling towers in a compact block at the back
   const bx0=-hw+.18*sc+dx/2;
   for(let i=0;i<n;i++){const c=i%cols,r=Math.floor(i/cols),px=bx0+c*dx,pz=-hd+.16*sc+dx/2+r*dx,hh=coal&&i%2?.4:1,S=[sc*.62,sc*1.15*hh,sc*.62];
-   for(const[geo,mt]of[[towerGeo,tm],[towerBase,SM.dark]]){const tw=mesh(geo,mt,px,.03,pz);tw.scale.set(...S);g.add(tw)}
+   for(const[geo,mt]of[[towerGeo,tm],[towerBase,SM.dark]]){const tw=mesh(geo,mt,px,.03,pz);tw.scale.set(...S);g.add(tw)}blob(g,px,pz,S[0]*.62,S[2]*.62);
    if(!coal)em(px,sc*1.15+.03,pz,1)}
   const fz=hd-.42*sc,fw=cols*dx;// front row: buildings
   if(coal){// half-demolished: broken boiler house with its steel frame exposed, a part-stripped turbine hall, rubble heaps, demolition machines
@@ -243,7 +259,7 @@ function buildSite(s){
   // a raised grassy terrace with rounded shoulders holds the upper reservoir; the valley floor in front is the plot itself
   const terrace=(cx,cz,tw,td,H,bs)=>{const t=new THREE.ExtrudeGeometry(rrect(tw,td,Math.min(tw,td)*.22),{depth:.01,bevelEnabled:true,bevelThickness:H,bevelSize:bs,bevelSegments:1,curveSegments:6})
     .rotateX(-Math.PI/2).translate(0,.03+H-H-.01+H,0);t.translate(0,-H,0);g.add(mesh(t,SM.bank,cx,0,cz))};
-  const water=(cx,y,cz,tw,td)=>g.add(mesh(new THREE.ShapeGeometry(rrect(tw,td,Math.min(tw,td)*.2),6).rotateX(-Math.PI/2),SM.pond,cx,y,cz,false));
+  const water=(cx,y,cz,tw,td)=>{const L=(k,m,dy)=>mesh(new THREE.ShapeGeometry(rrect(tw*k,td*k,Math.min(tw,td)*.2*k),6).rotateX(-Math.PI/2),m,cx,y+dy,cz,false);g.add(L(1,SM.shore,0),L(.94,SM.pondE,.002),L(.74,SM.pond,.004))};
   const rim=(cx,y,cz,tw,td,t,h)=>{const k=rrect(tw,td,Math.min(tw,td)*.2);k.holes.push(rrect(tw-t*2,td-t*2,Math.min(tw,td)*.2-t));g.add(mesh(new THREE.ExtrudeGeometry(k,{depth:h,bevelEnabled:false,curveSegments:6}).rotateX(-Math.PI/2),SM.conc,cx,y,cz))};
   if(!ps){
    // conventional scheme: a loch behind a concrete dam, penstocks down to the powerhouse, tailrace back to the river

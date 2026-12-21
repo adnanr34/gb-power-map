@@ -163,7 +163,7 @@ rep("p.m.visible=p.h.visible=", "p.vis=p.h.visible=", 2)
 rep("const u=p.m.material.uniforms;if(state.heat)loadColor(Math.abs(l.flow)/l.rating,u.uCol.value);else u.uCol.value.setHex(STYLE[p.style].c)", "if(state.heat)loadColor(Math.abs(l.flow)/l.rating,p.col);else p.col.setHex(STYLE[p.style].c)")
 rep("for(const p of l.parts)p.m.material.uniforms.uOff.value+=v}", "for(const p of l.parts)p.off+=v}")
 rep("for(const p of s.parts)p.m.material.uniforms.uOff.value+=s.t==='ic'?-v:v}", "for(const p of s.parts)p.off+=s.t==='ic'?-v:v}")
-rep("buildTurbines();buildLines();buildNature(terr);", "buildTurbines();buildLines();buildNature(terr);buildLineBatches();mergeByType();")
+rep("buildTurbines();buildLines();buildNature(terr);", "buildTurbines();buildLines();buildNature(terr);buildBlobs(terr);buildLineBatches();mergeByType();")
 rep(" for(const e of emitters)for(let i=0;i<4;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:steamTex,transparent:true,depthWrite:false,opacity:0}));sp.userData.ph=i/4;scene.add(sp);e.parts.push(sp)}", " STEAM=buildSteam(steamTex);")
 t, n = re.subn(r"  for\(const e of emitters\)\{const a=state\.f\[e\.site\.t\].*?\n", "  stepSteam(anim,time);\n", t, count=1); assert n==1
 rep("  stepTod(dt);stepWeather();stepNight(time);", "  syncLines();watchQuality();stepTod(dt);stepWeather();stepNight(time);")
@@ -201,7 +201,7 @@ rep("heat:true,ci:false,tilt:true,", "heat:true,ci:false,style:'mini',tilt:true,
 rep("if(state.tilt===undefined)state.tilt=true;", "if(state.tilt===undefined)state.tilt=true;if(state.style==='flat')state.style='cel';if(state.style!=='cel')state.style='mini';")
 rep("buildTV();buildLite();", "buildTV();buildLite();setStyle(state.style,true);")
 rep(" $('tilt').onchange=e=>{state.tilt=e.target.checked;snap()};", " $('tilt').onchange=e=>{state.tilt=e.target.checked;snap()};$('styleMode').onchange=e=>setStyle(e.target.value);")
-rep(" SITES.forEach(s=>{buildSite(s);"," declump();SITES.forEach(s=>{buildSite(s);")
+rep(" SITES.forEach(s=>{buildSite(s);"," declump();flattenSites();SITES.forEach(s=>{buildSite(s);")
 assert 'tiles.' not in t, 'hex tiles left'
 assert 'postScene' in t and 'PX=' not in t, 'leftover pixel code'
 rep("buildLineBatches();mergeByType();", "buildLineBatches();mergeByType();buildBatteries();buildHome();")

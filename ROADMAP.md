@@ -122,7 +122,7 @@ Done 2026-12-20 with the v0.10.0 release (see item 9). Next due after five more 
    - [x] Settings in the main menu and from the map's ☰ Menu (Main menu, Settings, About); the Layers panel's Display tab is now just the carbon map; version number, CHANGELOG.md and git tags
    - [x] Journey v6 (2026-12-21, release v0.11.0): fuel pins replace the columns (icon per fuel, sized by output with a minimum); long views along Land's End to John o' Groats; a halo round the houses in "Mixed like water"; an interactive 50 Hz stop (moving wave, supply-and-demand balance, a "half a million kettles" test with batteries and pumped hydro responding)
    - [ ] Other ways to show generators, still to consider: sized circles, regional stacked bars, animated smoke or spinning parts scaled by output, a one-source spotlight, patterns for colour-blind visitors
-   - [ ] From the visitor test: colour-blind visitors can't tell imports from "other", or nuclear from hydro, by colour alone (labels in the card still name them); consider patterns or a colour-blind palette for source colours
+   - [x] From the visitor test: colour-blind source colours done in v0.12.0 (item 23: hydro teal, imports muted magenta, biomass olive). Still open: gas orange and battery lime look alike under red-green colour blindness; small mix-bar slices still need labels or patterns (item 24)
    - [ ] From the visitor test: 16 steps is still long on a phone and most cards scroll there; consider a "short version" (about 6 steps)
    - [ ] The live carbon figure depends on the Carbon Intensity service, which had no new data after 17:30 on 19 December 2026; it appears automatically when the service publishes again
    - [ ] Later: spoken narration, a glossary button in the card, and more example places (a farm, a factory)
@@ -132,15 +132,15 @@ Done 2026-12-20 with the v0.10.0 release (see item 9). Next due after five more 
 
 **Visual design update (next; from the design review of 2026-12-21).** An expert-style review of the look, the interface and the 3D models (the Low poly style was left out) found that the scenery, especially the clouds, terrain and red labels, competes with the electricity data. Five releases, in this order, before item 10:
 
-   **v0.12.0: Calmer, grounded map.** Testing: A in full; B in full for the colour-blind, older-phone and curious-adult visitors **Suggested model: Sonnet** (clearly specified tuning).
-   - [ ] 1. Clouds: about half as many, thinner and slightly see-through, mostly offshore and at the edges; they fade when zooming in or when a card or journey step is open
-   - [ ] 5. Water: rivers, reservoirs and ponds in the sea's blue family (darker middle, lighter edge, pale shoreline) instead of bright cyan
-   - [ ] 7. Thinner station bases: about a fifth of the height, with land-coloured sides; set into slopes; no overhang over the sea or overlaps
-   - [ ] 8. Ground shadows: a soft dark patch under buildings, trees and turbines
-   - [ ] 21. Country labels: white pills like the cities, with a two-way-arrow icon and a pink accent; "idle" in quiet grey, not alarm red
-   - [ ] 22. City label dots: neutral green instead of gas orange
-   - [ ] 23. Colour-blind-safe fuel colours: hydro deep teal (apart from wind blue), imports magenta-grey (apart from nuclear purple), biomass olive (apart from gas orange)
-   - [ ] 29. Text scale: four sizes only (title, heading, body, caption), captions at least 12 px in a darker grey
+   **v0.12.0: Calmer, grounded map (done 2026-12-21).** Testing: A in full; B in full for the colour-blind, older-phone and curious-adult visitors **Suggested model: Sonnet** (clearly specified tuning).
+   - [x] 1. Clouds: about half as many, thinner and slightly see-through, mostly offshore and at the edges; they fade when zooming in or when a card or journey step is open
+   - [x] 5. Water: rivers, reservoirs and ponds in the sea's blue family (darker middle, lighter edge, pale shoreline) instead of bright cyan
+   - [x] 7. Thinner station bases: about a fifth of the height, with land-coloured sides; set into slopes; no overhang over the sea or overlaps
+   - [x] 8. Ground shadows: a soft dark patch under buildings, trees and turbines
+   - [x] 21. Country labels: white pills like the cities, with a two-way-arrow icon and a pink accent; "idle" in quiet grey, not alarm red
+   - [x] 22. City label dots: neutral green instead of gas orange
+   - [x] 23. Colour-blind-safe fuel colours: hydro deep teal (apart from wind blue), imports magenta-grey (apart from nuclear purple), biomass olive (apart from gas orange)
+   - [x] 29. Text scale: four sizes only (title, heading, body, caption), captions at least 12 px in a darker grey
 
    **v0.13.0: Models carry the data.** Testing: A in full with extra focus on speed; B in full for the colour-blind, energy-savvy and older-phone visitors **Suggested model: Opus** (new model variants and live-data links).
    - [ ] 9. Fuel-colour accents on every station (roof stripe or chimney band) matching the key, bar and pins

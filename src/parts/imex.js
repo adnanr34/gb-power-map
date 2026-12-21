@@ -7,7 +7,7 @@ function placeIC(){const p=$('icpanel'),b=$('icpanelBtn');if(mob()||!b){p.style.
  const r=b.getBoundingClientRect();p.style.left=clamp(r.left-8,12,innerWidth-372)+'px';p.style.bottom=(innerHeight-Math.min(r.top,($('bar')||b).getBoundingClientRect().top)+10)+'px'}
 // live text on the country labels out at sea, from the other country's side: "France: sending 2.1 GW"
 function icLabels(){for(const[s,L]of IMEX.lbl){const v=s.out||0,t=Math.abs(v)<20?`${s.country}: idle`:`${s.country}: ${v>0?'sending':'receiving'} ${gw(Math.abs(v))} GW`;
-  if(L.el.textContent!==t){L.el.textContent=t;L.w=0;L.el.title=`${s.name}: ${v>=20?'Britain is importing':v<=-20?'Britain is exporting':'no power flowing'}`}}}
+  L.el.classList.toggle('idle',Math.abs(v)<20);if(L.el.textContent!==t){L.el.textContent=t;L.w=0;L.el.title=`${s.name}: ${v>=20?'Britain is importing':v<=-20?'Britain is exporting':'no power flowing'}`}}}
 // net imports over the last 24 hours (MW every 5 minutes) from whichever history is to hand
 // the freshest of: the replay's history, our own fetch, the hourly saved snapshot, the copy built into the page
 function icSeries(){const C0=icCodes(),end=H=>H.t0+(H.n-1)*H.step;

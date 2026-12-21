@@ -26,6 +26,18 @@ function flattenHydro(){for(const[t,,lon,lat,mw]of RAW){if(t!=='hyd')continue;co
  const y=Math.max(s/n,.12),R0=r*1.08,R1=r*1.9,ci=(x-HM.x0)/HST,cj=(z-HM.z0)/HST,m=Math.ceil(R1/HST)+1;
  for(let j=Math.floor(cj-m);j<=cj+m;j++)for(let i=Math.floor(ci-m);i<=ci+m;i++){if(i<0||j<0||i>=HW||j>=HH)continue;const k=j*HW+i;if(HB[k]<96)continue;
   const d=Math.hypot(HM.x0+i*HST-x,HM.z0+j*HST-z);if(d>=R1)continue;const f=d<=R0?1:(e=>1-e*e*(3-2*e))((d-R0)/(R1-R0));HY[k]+=(y-HY[k])*f}}}
+// every station plot is set into its slope: after the sites are placed, the ground under each plot is levelled (blending out into the hillside)
+// so the plot stands only a hand's breadth above the land instead of on a tall stilt of wall
+let TERG=null;
+function flattenSites(){if(!TERG)return;const P3=TERG.attributes.position,touched=new Set();
+ for(const s of SITES){if(s.x0===undefined)continue;const L=siteLayout(s,s.sc0);if(!L)continue;
+  const a=siteRot(s),ca=Math.cos(a),sa=Math.sin(a),x=s.x0,z=s.z0;let sum=0,n=0,hi=-9;
+  for(let i=0;i<=6;i++)for(let j=0;j<=6;j++){const u=(i/6-.5)*L.w,v=(j/6-.5)*L.d,y=groundY(x+u*ca+v*sa,z-u*sa+v*ca);if(y>.05){sum+=y;n++;hi=Math.max(hi,y)}}
+  if(!n)continue;const y=Math.max(sum/n,.1),R0=Math.hypot(L.w,L.d)/2*.82,R1=R0+Math.min(1.1,.35+R0*.5),ci=(x-HM.x0)/HST,cj=(z-HM.z0)/HST,m=Math.ceil(R1/HST)+1;
+  for(let j=Math.floor(cj-m);j<=cj+m;j++)for(let i=Math.floor(ci-m);i<=ci+m;i++){if(i<0||j<0||i>=HW||j>=HH)continue;const k=j*HW+i;if(HB[k]<96)continue;
+   const d=Math.hypot(HM.x0+i*HST-x,HM.z0+j*HST-z);if(d>=R1)continue;const f=d<=R0?1:(e=>1-e*e*(3-2*e))((d-R0)/(R1-R0));
+   HY[k]+=(y-HY[k])*f;touched.add(k)}}
+ for(const k of touched)P3.setY(k,HY[k]);P3.needsUpdate=true;TERG.computeVertexNormals()}
 function buildTerrain(){
  for(let k=0;k<HW*HH;k++)HY[k]=rawY(HB[k]);
  // sea floor falls away to deep water at the grid edges
@@ -44,7 +56,7 @@ function buildTerrain(){
  for(let j=0;j<HH-1;j++)for(let i=0;i<HW-1;i++){const a=j*HW+i,b=a+1,c=a+HW,d=c+1;
   if((i+j)&1){idx[p++]=a;idx[p++]=c;idx[p++]=b;idx[p++]=b;idx[p++]=c;idx[p++]=d}else{idx[p++]=a;idx[p++]=c;idx[p++]=d;idx[p++]=a;idx[p++]=d;idx[p++]=b}}
  per.forEach((v,n)=>{const w=per[(n+1)%per.length],f=HW*HH+n,f2=HW*HH+(n+1)%per.length;idx[p++]=v;idx[p++]=w;idx[p++]=f;idx[p++]=w;idx[p++]=f2;idx[p++]=f});
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2));g.setAttribute('color',new THREE.BufferAttribute(colA,3));g.setIndex(new THREE.BufferAttribute(idx,1));g.computeVertexNormals();
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2));g.setAttribute('color',new THREE.BufferAttribute(colA,3));g.setIndex(new THREE.BufferAttribute(idx,1));g.computeVertexNormals();TERG=g;
  // shown until the relief textures arrive
  const ter=new THREE.Mesh(g,toy(0xffffff,{vertexColors:true,roughness:.9,envMapIntensity:.1}));ter.receiveShadow=ter.castShadow=true;scene.add(ter);
  const ld=new THREE.TextureLoader(),aniso=renderer.capabilities.getMaxAnisotropy();let got=0;
