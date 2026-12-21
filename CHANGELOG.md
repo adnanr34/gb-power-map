@@ -4,7 +4,7 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the map's main menu and About panel matches the newest entry here.
 
-## v0.13.0 (21 December 2026, commit pending)
+## v0.13.0 (21 December 2026, commit [0f1bcc5](https://github.com/adnanr34/gb-power-map/commit/0f1bcc5))
 Models carry the data: the station models and lines now say more about what's happening on the grid.
 - **Fuel colours on every station:** each station carries a band in its fuel's colour from the key and mix bar: gas chimneys have an orange band, the biomass chimney an olive one, nuclear domes and reactor blocks purple, hydro powerhouses and pumped-storage portals teal, interconnector converter halls mauve, battery control buildings indigo, offshore substations blue and solar-farm rails yellow. (Onshore wind farms have no buildings, so their turbines speak for themselves. The five Blender-made hero stations keep their own models.)
 - **Gas stations look less alike:** one boiler and chimney for roughly every 420 MW, a turbine hall as long as its units, four mirrored or turned-round layouts, and either an air-cooled condenser on stilts or a row of fan cooling cells.
