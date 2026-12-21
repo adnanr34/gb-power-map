@@ -4,7 +4,7 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the map's main menu and About panel matches the newest entry here.
 
-## v0.15.0 (21 December 2026)
+## v0.15.0 (21 December 2026, commit [c53ab9c](https://github.com/adnanr34/gb-power-map/commit/c53ab9c))
 One finished product: the menu, the map and its panels now look and behave like one thing, with the controls together on the right.
 - **Main menu and loading screen:** the same rounded lettering as the map, in ordinary sentence case, with a green "Start exploring" button. Orange is only used for the keyboard focus outline, which no longer appears round the map for people using touch or a mouse.
 - **Top card:** moved to the top right on wide screens, with Menu, Sky, Wind and Layers opening directly beneath their buttons. It says one live sentence ("At 21:15, wind is supplying 37% of Britain's power."). It's open on a first visit and folded to its title bar after that, unless you choose otherwise. When folded, search is behind an icon.
