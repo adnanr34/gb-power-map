@@ -167,6 +167,7 @@ Done 2026-12-20 with the v0.10.0 release (see item 9). Next due after five more 
    - [ ] 31. Info card header: a fuel-colour top stripe or the pin icon as a badge
    - [ ] 32. Hint toast moved above the bar on the left, off the map centre
    - [ ] 33. Gentle 150 ms fade or slide for cards and panels
+   - [ ] 36. Desktop layout (owner's testing, 2026-12-21): the menu bar sits top left but some of its buttons (Layers, for example) open their panel in the top right, so mouse users keep crossing the screen. Move the menu to the right-hand side with its panels opening directly beneath it; the stats bar stays at the bottom. Check the phone layout still works and the keyboard order follows the new position
 
    **v0.16.0: Polish.** Testing: A in full; B in full for the curious-adult and school-student visitors
    - [ ] 18. Hero stations: Hinkley Point C with a smaller base and grass and car-park patches; Dinorwig's mountain matched to the land with deeper reservoirs; Drax domes in warm pellet beige; Sizewell B's dome the brightest white on the map
@@ -174,8 +175,18 @@ Done 2026-12-20 with the v0.10.0 release (see item 9). Next due after five more 
    - [ ] 20. Your street: a few neighbouring streets or a park around it
    - [ ] 34. Illustrated style: the cloud fix, made softer than solid white
    - [ ] 35. Illustrated style: a soft ink outline on coastlines and terrain flattened to 3–4 tones
+   - [ ] 37. Wind gust animation (owner's request, 2026-12-21): each gust line ends in a small curl, like the curl in the "windy" weather icon
 
    These also cover two open items under item 9: colour-blind source colours (23) and "patterns for colour-blind visitors" (24).
+
+
+**Wind speed what-if (owner's request, 2026-12-21; after the visual design update).** A new scenario with a dial or slider to change the wind speed live and watch the grid respond.
+   - [ ] Dial from calm to storm (in mph, with the Beaufort name, e.g. "fresh breeze"), next to the existing scenarios
+   - [ ] Wind output follows a typical turbine power curve (nothing below about 3 m/s, rising to full output around 12–13 m/s, shutting down for safety above about 25 m/s), applied to onshore and offshore farms; labelled as a modelled estimate
+   - [ ] As the dial moves: turbines spin faster or stop, wind pins and the mix bar grow or shrink, gas and imports fill the gap or are pushed out, Scotland-to-England flow and the carbon figure update, and wind farms may need to switch off when lines are full (links to item 13, wind curtailment)
+   - [ ] A short line explains what changed, e.g. "At 25 mph wind supplies 41%; gas falls to 18%"
+   - [ ] A reset back to live; works in the 2D lite map and the text view too
+   - Testing: A in full; B in full for the curious adult, school student and energy-savvy visitor (fair modelling and wording), and the keyboard user (the dial must work with arrow keys and be announced to screen readers)
 
 
 10. **Forecast mode (next 24 hours)**
