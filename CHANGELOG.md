@@ -4,7 +4,7 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the map's main menu and About panel matches the newest entry here.
 
-## v0.12.0 (21 December 2026, commit [aac2858](https://github.com/adnanr34/gb-power-map/commit/aac2858))
+## v0.12.0 (21 December 2026, commit [29b4808](https://github.com/adnanr34/gb-power-map/commit/29b4808))
 Calmer, grounded map: the scenery is quieter so the electricity data stands out.
 - **Clouds:** about half as many, thinner and slightly see-through, gathered offshore and towards the edges of the screen; they fade away when you zoom in, or while a card or the journey is open.
 - **Water:** reservoirs, ponds, tanks and rivers are now in the sea's blue family (darker middle, lighter edge, pale shoreline) instead of bright cyan.
