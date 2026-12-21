@@ -180,13 +180,16 @@ Done 2026-12-20 with the v0.10.0 release (see item 9). Next due after five more 
    These also cover two open items under item 9: colour-blind source colours (23) and "patterns for colour-blind visitors" (24).
 
 
-**Wind speed what-if (owner's request, 2026-12-21; after the visual design update).** A new scenario with a dial or slider to change the wind speed live and watch the grid respond.
-   - [ ] Dial from calm to storm (in mph, with the Beaufort name, e.g. "fresh breeze"), next to the existing scenarios
-   - [ ] Wind output follows a typical turbine power curve (nothing below about 3 m/s, rising to full output around 12–13 m/s, shutting down for safety above about 25 m/s), applied to onshore and offshore farms; labelled as a modelled estimate
-   - [ ] As the dial moves: turbines spin faster or stop, wind pins and the mix bar grow or shrink, gas and imports fill the gap or are pushed out, Scotland-to-England flow and the carbon figure update, and wind farms may need to switch off when lines are full (links to item 13, wind curtailment)
-   - [ ] A short line explains what changed, e.g. "At 25 mph wind supplies 41%; gas falls to 18%"
-   - [ ] A reset back to live; works in the 2D lite map and the text view too
-   - Testing: A in full; B in full for the curious adult, school student and energy-savvy visitor (fair modelling and wording), and the keyboard user (the dial must work with arrow keys and be announced to screen readers)
+**Build your own mix (owner's request, 2026-12-21; after the visual design update; replaces the earlier wind-speed-only idea).** A hypothetical scenario where every source has its own dial and the visitor shares out Britain's demand between them, seeing the result on the map.
+   - [ ] A "Build your own mix" panel next to the existing scenarios, starting from the live mix, with one dial per source: offshore wind, onshore wind, solar, nuclear, gas, biomass, hydro, batteries and pumped storage, and imports (coal left out: Britain's last coal plant closed in 2024)
+   - [ ] Getting to 100%: demand stays at the live figure and the dials share it out. A running total shows "100%" in green, or how much is missing or over. Two ways to balance: "auto-balance" (raising one source nudges the unlocked others down in proportion; a padlock keeps a source fixed) or manual, where the map shows a gap or surplus until it adds up
+   - [ ] Realism limits: each dial stops at what Britain's installed capacity could deliver (e.g. nuclear can't exceed its fleet; solar is zero at night), shown as a mark on the dial with a short reason, plus an optional "ignore limits" switch for imaginary futures, clearly labelled
+   - [ ] Optional weather helpers: a wind-speed dial (calm to storm, in mph with the Beaufort name) that sets both wind dials from a typical turbine power curve (nothing below about 3 m/s, full output around 12–13 m/s, safety shutdown above about 25 m/s), and a sunshine dial for solar
+   - [ ] On the map: each station's output scales with its source's dial, fuel pins and the mix bar resize, turbines spin faster or stop, smoke grows or fades, line and interconnector flows and the Scotland-to-England flow update, and lines show strain when too much power must travel south (links to item 13, wind curtailment)
+   - [ ] Results line and card: carbon per kWh, the share of low-carbon power, and a plain summary, e.g. "With 60% wind, carbon falls to 45 g/kWh, but on a calm day you'd need X GW of backup"
+   - [ ] Presets to start from: live now, a windy night, a still winter evening, a sunny spring afternoon, and "clean power 2030"-style targets (figures checked against official sources when built)
+   - [ ] Clearly marked as hypothetical (a banner and different bar styling); a reset back to live; shareable as a link; works in the 2D lite map and the text view
+   - Testing: A in full; B in full for the curious adult and school student (is it understandable and fun?), the energy-savvy visitor (fair modelling, limits and wording), the keyboard and screen-reader user (every dial works with arrow keys and is announced with its value) and the colour-blind visitor (dials labelled, not just coloured)
 
 
 10. **Forecast mode (next 24 hours)**
