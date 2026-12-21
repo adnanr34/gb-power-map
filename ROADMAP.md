@@ -171,7 +171,7 @@ Done 2026-12-20 with the v0.10.0 release (see item 9). Next due after five more 
    - [ ] 33. Gentle 150 ms fade or slide for cards and panels
    - [ ] 36. Desktop layout (owner's testing, 2026-12-21): the menu bar sits top left but some of its buttons (Layers, for example) open their panel in the top right, so mouse users keep crossing the screen. Move the menu to the right-hand side with its panels opening directly beneath it; the stats bar stays at the bottom. Check the phone layout still works and the keyboard order follows the new position
 
-   **v0.16.0: Polish.** Testing: A in full; B in full for the curious-adult and school-student visitors **Suggested model: Sonnet**, switching to Opus for the hero-station Blender work if it struggles.
+   **v0.16.0: Polish.** Testing: A in full; B in full for the curious-adult and school-student visitors. **Suggested model: Sonnet**, switching to Opus for the hero-station Blender work if it struggles.
    - [ ] 18. Hero stations: Hinkley Point C with a smaller base and grass and car-park patches; Dinorwig's mountain matched to the land with deeper reservoirs; Drax domes in warm pellet beige; Sizewell B's dome the brightest white on the map
    - [ ] 19. Landmarks: floor lines on the Shard; thin edges on the round city bases
    - [ ] 20. Your street: a few neighbouring streets or a park around it
