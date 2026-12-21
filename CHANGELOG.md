@@ -4,6 +4,9 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the map's main menu and About panel matches the newest entry here.
 
+## v0.12.1 (21 December 2026, commit COMMIT)
+- Battery storage is now indigo-blue instead of lime green, so it can no longer be mistaken for gas orange by visitors with red-green colour blindness (the two were almost identical to them). Every source colour is now at least about 30 steps apart on a standard colour-difference scale under red-green colour blindness simulations, or clearly different in lightness.
+
 ## v0.12.0 (21 December 2026, commit [29b4808](https://github.com/adnanr34/gb-power-map/commit/29b4808))
 Calmer, grounded map: the scenery is quieter so the electricity data stands out.
 - **Clouds:** about half as many, thinner and slightly see-through, gathered offshore and towards the edges of the screen; they fade away when you zoom in, or while a card or the journey is open.
