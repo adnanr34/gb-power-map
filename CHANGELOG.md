@@ -4,7 +4,7 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the map's main menu and About panel matches the newest entry here.
 
-## v0.14.0 (21 December 2026)
+## v0.14.0 (21 December 2026, commit [c0e2bc1](https://github.com/adnanr34/gb-power-map/commit/c0e2bc1))
 Base map and night: the land and sea step back, the night map can be read, and the power lines look like cables.
 - **Land colours:** softer, cooler greens and muted sandy hills instead of orange-gold ones, with gentler hill shading. The shape and height of the hills are unchanged. Station lawns are toned to match.
 - **Calmer sea:** a smoother sea floor, quieter surf and fewer flecks in strong wind, so sea cables and wind farms are easier to see.
