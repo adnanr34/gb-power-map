@@ -1,0 +1,92 @@
+/* ---------- 2D lite map: a flat top-down map on a plain canvas, for slower devices; the 3D renderer pauses while it's on ---------- */
+const LITE={on:false,cv:null,cx:null,land:null,V:{x:-1,z:-6,s:8},dirty:true,last:0,drawn:0,ptr:new Map(),drag:null,moved:0,asked:false};
+let LITE_PREF=false;try{LITE_PREF=localStorage.getItem('gbmap.lite')==='1';LITE.asked=localStorage.getItem('gbmap.liteAsked')==='1'}catch(e){}
+const LITE_KV={400:3,275:2,HVDC:3};
+// land and sea, painted once from the height grid
+function liteLand(){if(LITE.land)return LITE.land;const c=document.createElement('canvas');c.width=HW;c.height=HH;const x=c.getContext('2d'),im=x.createImageData(HW,HH),d=im.data;
+ const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),SEA0=[126,190,214],SEA1=[184,226,238],SAND=[233,224,192],L0=[205,226,163],L1=[170,200,128],L2=[164,150,118],L3=[226,222,212];
+ for(let k=0;k<HW*HH;k++){const v=HB[k];let c3;
+  if(v<64)c3=mix(SEA0,SEA1,Math.pow(v/63,2));else if(v<96)c3=mix(SEA1,SAND,(v-64)/31);
+  else{const e=hmElev(v);c3=e<250?mix(L0,L1,e/250):e<700?mix(L1,L2,(e-250)/450):mix(L2,L3,Math.min(1,(e-700)/500))}
+  d[k*4]=c3[0];d[k*4+1]=c3[1];d[k*4+2]=c3[2];d[k*4+3]=255}
+ x.putImageData(im,0,0);return LITE.land=c}
+const liteS=(x,z)=>{const V=LITE.V,W=LITE.cv.clientWidth,H=LITE.cv.clientHeight;return[W/2+(x-V.x)*V.s,H/2+(z-V.z)*V.s]};
+const liteW=(sx,sy)=>{const V=LITE.V,W=LITE.cv.clientWidth,H=LITE.cv.clientHeight;return[V.x+(sx-W/2)/V.s,V.z+(sy-H/2)/V.s]};
+const liteR=s=>clamp(Math.sqrt(s.mw)*.11*Math.sqrt(LITE.V.s/8),2.5,28);
+function liteClamp(){const V=LITE.V;V.s=clamp(V.s,3,90);V.x=clamp(V.x,-45,45);V.z=clamp(V.z,-80,70)}
+// every visible cable or line part, with its owner, colour, width and flow direction
+function liteParts(){const out=[];
+ for(const l of lines)for(const p of l.parts){if(!p.vis||!p.xz)continue;out.push({p,own:{line:l},w:LITE_KV[l.kv]||2,dir:l.flow>=0?1:-1,load:l.planned?0:Math.min(1,Math.abs(l.flow)/l.rating),planned:l.planned,sel:selected===l})}
+ for(const c of cables){const s=c.site;if(!state.f[s.t])continue;for(const p of s.parts){if(!p.vis||!p.xz)continue;const sg=s.t==='ic'||s.t==='bat',f=sg?(s.out||0):Math.max(0,s.out||0);out.push({p,own:{site:s},w:1.5,dir:sg&&f<0?-1:1,load:Math.min(1,Math.abs(f)/(s.mw||1)),sel:selected===s})}}
+ return out}
+function liteDraw(dt){const cv=LITE.cv,x=LITE.cx,dpr=Math.min(devicePixelRatio,2),W=cv.clientWidth,H=cv.clientHeight;
+ if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+ x.setTransform(dpr,0,0,dpr,0,0);x.fillStyle='#9ccfe2';x.fillRect(0,0,W,H);const V=LITE.V;
+ const[ox,oy]=liteS(HM.x0-HST/2,HM.z0-HST/2);x.imageSmoothingEnabled=true;x.drawImage(liteLand(),ox,oy,HW*HST*V.s,HH*HST*V.s);
+ if(state.ci&&state.scen==='live'&&ciTex){ciPaint();x.globalAlpha=.55;x.drawImage(liteCI(),ox,oy,HW*HST*V.s,HH*HST*V.s);x.globalAlpha=1}
+ // lines: a dark casing, then the colour (load colour when "colour by how full" is on)
+ const P=liteParts(),anim=state.flow&&!wxReduce,zw=clamp(Math.sqrt(V.s/8),.8,2.2);x.lineCap=x.lineJoin='round';
+ for(const q of P){q.pts=q.p.xz.map(([a,b])=>liteS(a,b))}
+ const path=q=>{x.beginPath();q.pts.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b))};
+ for(const q of P){path(q);x.strokeStyle=q.sel?'#ffcf3a':'rgba(30,40,40,.55)';x.lineWidth=q.w*zw+(q.sel?5:2);x.setLineDash([]);x.stroke()}
+ for(const q of P){path(q);x.strokeStyle=q.planned?'#9aa4a8':'#'+q.p.col.getHexString();x.lineWidth=q.w*zw;x.setLineDash(q.planned||q.p.style!=='oh'?[6,4]:[]);x.stroke()}
+ x.setLineDash([]);
+ // flow dots travel the way power flows, faster on busier lines
+ if(anim){x.fillStyle='rgba(255,255,255,.92)';for(const q of P){if(q.planned||q.load<.02)continue;q.p.lo=((q.p.lo||0)+dt*(.5+1.6*q.load)*q.dir)%1;
+  let acc=0;const gap=18,segs=[];for(let i=1;i<q.pts.length;i++){const[a,b]=q.pts[i-1],[c,d]=q.pts[i],L=Math.hypot(c-a,d-b);segs.push([a,b,c,d,L,acc]);acc+=L}
+  if(acc<8)continue;for(let t=((q.p.lo+1)%1)*gap;t<acc;t+=gap){const s=segs.find(s=>t<=s[5]+s[4])||segs[segs.length-1],f=(t-s[5])/(s[4]||1);x.beginPath();x.arc(s[0]+(s[2]-s[0])*f,s[1]+(s[3]-s[1])*f,Math.max(1.2,q.w*zw*.42),0,6.283);x.fill()}}}
+ // cities
+ const nCity=state.labels==='off'?0:V.s<6?6:V.s<12?(state.labels==='all'?24:12):99;x.font='600 12px Fredoka,Nunito,system-ui,sans-serif';x.textBaseline='middle';
+ CITIES.slice(0,nCity).forEach(c=>{const[a,b]=liteS(...P_(c));if(a<-60||b<-20||a>W+60||b>H+20)return;x.fillStyle='#2d3a3a';x.beginPath();x.arc(a,b,2.5,0,6.283);x.fill();liteText(c[0],a+5,b,'#2d3a3a')});
+ // stations: a disc sized by capacity, filled in the fuel's colour by how much of it is running
+ const S=SITES.filter(s=>state.f[s.t]).sort((a,b)=>b.mw-a.mw);
+ for(const s of S){const[a,b]=liteS(s.x,s.z),r=liteR(s);if(a<-r||b<-r||a>W+r||b>H+r)continue;const T=TYPES[s.t],off=s.status==='closed'||s.status==='build',f=off?0:clamp(Math.abs(s.out||0)/(s.mw||1),0,1);
+  x.beginPath();x.arc(a,b,r,0,6.283);x.fillStyle=off?'rgba(255,255,255,.55)':'#fffdf6';x.fill();
+  if(f>.005){x.beginPath();x.moveTo(a,b);x.arc(a,b,r,-Math.PI/2,-Math.PI/2+f*6.283);x.closePath();x.fillStyle=T.c;x.fill()}
+  x.beginPath();x.arc(a,b,r,0,6.283);x.lineWidth=selected===s?3.5:1.6;x.strokeStyle=selected===s?'#ffcf3a':off?'#8a8f96':'rgba(30,40,40,.75)';if(off)x.setLineDash([3,2]);x.stroke();x.setLineDash([])}
+ if(V.s>=14){x.font='600 11.5px Fredoka,Nunito,system-ui,sans-serif';const min=V.s>=30?0:V.s>=20?400:900;for(const s of S){if(s.mw<min||s.cl)continue;const[a,b]=liteS(s.x,s.z),r=liteR(s);if(a<0||b<0||a>W||b>H)continue;liteText(s.name,a+r+4,b,'#2d3a3a')}}
+ if(selected&&selected.ci){const[a,b]=liteS(selected.x,selected.z);x.beginPath();x.arc(a,b,7,0,6.283);x.strokeStyle='#ffcf3a';x.lineWidth=3;x.stroke()}
+ LITE.dirty=false;LITE.drawn=performance.now()}
+const P_=c=>P(c[1],c[2]);
+// the region tint, upscaled and softened once per carbon update so its edges don't show as steps
+function liteCI(){const k=ciPaint.k+'|'+(CI&&CI.t.length)+'|'+CB;if(LITE.ciK===k&&LITE.ciD===CI&&LITE.ciC)return LITE.ciC;LITE.ciD=CI;const c=LITE.ciC||document.createElement('canvas'),F=3;c.width=HW*F;c.height=HH*F;const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.filter='blur(2px)';x.imageSmoothingEnabled=true;x.drawImage(ciTex.image,0,0,c.width,c.height);x.filter='none';LITE.ciK=k;return LITE.ciC=c}
+function liteText(t,a,b,col){const x=LITE.cx;x.lineWidth=3.5;x.strokeStyle='rgba(255,253,246,.92)';x.strokeText(t,a,b);x.fillStyle=col;x.fillText(t,a,b)}
+// what's under a point on screen: a station, then a line or cable, then a carbon region
+function litePick(sx,sy){let best=null,bd=1e9;
+ for(const s of SITES){if(!state.f[s.t])continue;const[a,b]=liteS(s.x,s.z),d=Math.hypot(a-sx,b-sy),r=Math.max(liteR(s)+3,10);if(d<r&&d-liteR(s)<bd){bd=d-liteR(s);best={site:s}}}
+ if(best)return best;let lb=8,lo=null;
+ for(const q of liteParts()){const pts=q.p.xz.map(([a,b])=>liteS(a,b));for(let i=1;i<pts.length;i++){const[a,b]=pts[i-1],[c,d]=pts[i],L2=(c-a)**2+(d-b)**2||1,t=clamp(((sx-a)*(c-a)+(sy-b)*(d-b))/L2,0,1),dd=Math.hypot(a+(c-a)*t-sx,b+(d-b)*t-sy);if(dd<lb){lb=dd;lo=q.own}}}
+ if(lo)return lo;
+ if(state.ci&&state.scen==='live'){const[wx,wz]=liteW(sx,sy),i=Math.round((wx-HM.x0)/HST),j=Math.round((wz-HM.z0)/HST);if(i>=0&&j>=0&&i<HW&&j<HH){const id=ciGrid().g[j*HW+i];if(id&&CI_REG[id])return{region:{ci:true,id,name:CI_REG[id],x:wx,z:wz,foot:1.6}}}}
+ return null}
+function liteZoom(k,sx,sy){const[wx,wz]=liteW(sx,sy),V=LITE.V;V.s*=k;liteClamp();const[nx,nz]=liteW(sx,sy);V.x+=wx-nx;V.z+=wz-nz;liteClamp();LITE.dirty=true}
+function liteFly(x,z,dist){const H=LITE.cv.clientHeight||innerHeight;LITE.V.x=x;LITE.V.z=z;LITE.V.s=H/(2*dist*Math.tan(camera.fov*Math.PI/360));liteClamp();LITE.dirty=true}
+function liteLoop(t){if(!LITE.on)return;requestAnimationFrame(liteLoop);const dt=Math.min(.1,(t-(LITE.last||t))/1000);LITE.last=t;
+ const kx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),kz=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0),kzm=(keys['+']||keys['=']?1:0)-(keys['-']||keys['_']?1:0);
+ if(kx||kz){const sp=LITE.cv.clientWidth/LITE.V.s*.6*dt;LITE.V.x+=kx*sp;LITE.V.z+=kz*sp;liteClamp();LITE.dirty=true}
+ if(kzm)liteZoom(1+kzm*1.4*dt,LITE.cv.clientWidth/2,LITE.cv.clientHeight/2);
+ // redraw on change; while flows animate, about 25 frames a second (gentle on batteries), otherwise twice a second
+ const anim=state.flow&&!wxReduce,gap=anim?40:500;if(LITE.dirty||t-LITE.drawn>gap)liteDraw(anim?Math.min(.1,(t-LITE.drawn)/1000):0)}
+function liteSet(on,save){on=!!on||NOGL;if(save)try{localStorage.setItem('gbmap.lite',on?'1':'0')}catch(e){}LITE_PREF=on;const t=$('liteT');if(t)t.checked=on;if(on===LITE.on)return;
+ const fh=2*Math.tan(camera.fov*Math.PI/360),H=innerHeight;
+ if(on){const d=camera.position.distanceTo(controls.target);tween=null;LITE.V.x=controls.target.x;LITE.V.z=controls.target.z;LITE.V.s=H/(d*fh);liteClamp();
+  LITE.on=true;LITE.cv.style.display='block';canvas.style.display='none';$('labels').hidden=true;LITE.dirty=true;LITE.last=0;requestAnimationFrame(liteLoop);if(document.activeElement===canvas)LITE.cv.focus({preventScroll:true})}
+ else{LITE.on=false;const d=clamp(H/(LITE.V.s*fh),controls.minDistance,controls.maxDistance),off=camera.position.clone().sub(controls.target).setLength(d);controls.target.set(LITE.V.x,0,LITE.V.z);camera.position.copy(controls.target).add(off);controls.update();
+  LITE.cv.style.display='none';canvas.style.display='';$('labels').hidden=false;dispatchEvent(new Event('resize'));if(document.activeElement===LITE.cv)canvas.focus({preventScroll:true})}
+ $('liteAsk').hidden=true;if(typeof linkSync==='function')linkSync()}
+// offered once when the 3D map stays slow even at its lowest quality
+function liteOffer(){if(LITE.asked||LITE.on||NOGL)return;if(!$('welcome').hidden||(typeof tourOpen==='function'&&tourOpen())){setTimeout(liteOffer,4e3);return}LITE.asked=true;try{localStorage.setItem('gbmap.liteAsked','1')}catch(e){}$('liteAsk').hidden=false}
+function buildLite(){const cv=LITE.cv=$('lite');LITE.cx=cv.getContext('2d');
+ $('liteT').onchange=e=>liteSet(e.target.checked,true);$('liteYes').onclick=()=>liteSet(true,true);$('liteNo').onclick=()=>{$('liteAsk').hidden=true};
+ cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);LITE.ptr.set(e.pointerId,[e.clientX,e.clientY]);LITE.moved=0;if(LITE.ptr.size===1)LITE.drag=[e.clientX,e.clientY];else LITE.drag=null});
+ cv.addEventListener('pointermove',e=>{if(!LITE.ptr.has(e.pointerId))return;const pr=LITE.ptr.get(e.pointerId);
+  if(LITE.ptr.size===2){const [o]=[...LITE.ptr.entries()].filter(([k])=>k!==e.pointerId),q=o[1],d0=Math.hypot(pr[0]-q[0],pr[1]-q[1]),d1=Math.hypot(e.clientX-q[0],e.clientY-q[1]);if(d0>0)liteZoom(d1/d0,(e.clientX+q[0])/2,(e.clientY+q[1])/2);LITE.moved+=99}
+  else{const dx=e.clientX-pr[0],dy=e.clientY-pr[1];LITE.V.x-=dx/LITE.V.s;LITE.V.z-=dy/LITE.V.s;liteClamp();LITE.moved+=Math.abs(dx)+Math.abs(dy);LITE.dirty=true}
+  LITE.ptr.set(e.pointerId,[e.clientX,e.clientY])});
+ const up=e=>{if(!LITE.ptr.has(e.pointerId))return;LITE.ptr.delete(e.pointerId);if(LITE.ptr.size===0&&LITE.moved<6&&e.type==='pointerup'){const r=cv.getBoundingClientRect(),p=litePick(e.clientX-r.left,e.clientY-r.top);select(p);LITE.dirty=true}};
+ cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect();liteZoom(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+ cv.addEventListener('dblclick',e=>{const r=cv.getBoundingClientRect();liteZoom(1.8,e.clientX-r.left,e.clientY-r.top)});
+ addEventListener('resize',()=>{LITE.dirty=true});
+ if(NOGL){const t=$('liteT');t.checked=true;t.disabled=true;$('liteWhy').hidden=false;$('noGL').hidden=false;$('noGLtv').onclick=()=>{$('noGL').hidden=true;tvOpen(true,LITE.cv)};$('noGLok').onclick=()=>{$('noGL').hidden=true;LITE.cv.focus()}}
+ if(LITE_PREF||NOGL)liteSet(true)}

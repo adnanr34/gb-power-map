@@ -1,0 +1,204 @@
+/* ---------- UI: lean top panel, search, sky chip, layers with key, bottom sheets on phones ---------- */
+const order=['nuc','off','on','sol','hyd','bio','gas','oth','ic'];const META={...TYPES,oth:{name:'Other',c:'#9aa3a8'}};
+const PANELS=['sky','wpanel','icpanel','layers','help','about','settings'],mob=()=>innerWidth<=700;let lastFocus=null;
+const SVG=(b,v='0 0 32 32')=>`<svg viewBox="${v}" aria-hidden="true">${b}</svg>`;
+const CLOUD=(f='#fff',s='#9aa7ad',dy=0)=>`<path transform="translate(0 ${dy})" d="M9 23h14a5 5 0 0 0 .6-10 7.5 7.5 0 0 0-14.2 1.8A4.2 4.2 0 0 0 9 23z" fill="${f}" stroke="${s}" stroke-width="1.6" stroke-linejoin="round"/>`;
+const SUNP=(cx=16,cy=16,r=5.5)=>`<g stroke="#e39b1f" stroke-width="2" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>{const c=Math.cos(a*Math.PI/180),s=Math.sin(a*Math.PI/180);return`<line x1="${(cx+c*(r+3)).toFixed(1)}" y1="${(cy+s*(r+3)).toFixed(1)}" x2="${(cx+c*(r+5.5)).toFixed(1)}" y2="${(cy+s*(r+5.5)).toFixed(1)}"/>`}).join('')}</g><circle cx="${cx}" cy="${cy}" r="${r}" fill="#f6b73c" stroke="#e39b1f" stroke-width="1.6"/>`;
+const ICO={
+ day:SVG(SUNP()),
+ dusk:SVG(`<clipPath id="hz"><rect width="32" height="21"/></clipPath><g clip-path="url(#hz)">${SUNP(16,21,6)}</g><path d="M4 21h24M8 25h16" stroke="#e0793a" stroke-width="2" stroke-linecap="round"/>`),
+ night:SVG(`<path d="M24 19.5A9.5 9.5 0 1 1 12.5 8a7.6 7.6 0 0 0 11.5 11.5z" fill="#ffe7a3" stroke="#c9a54a" stroke-width="1.6" stroke-linejoin="round"/><circle cx="24" cy="8" r="1.2" fill="#c9a54a"/>`),
+ auto:SVG(`<circle cx="16" cy="16" r="10" fill="#fff" stroke="#6b7a76" stroke-width="1.8"/><path d="M16 10v6l4 2.5" stroke="#2f8f6b" stroke-width="2" fill="none" stroke-linecap="round"/>`),
+ live:SVG(`${CLOUD('#fff','#8d9aa1',-1)}<circle cx="25" cy="8.5" r="4.2" fill="#34c07a" stroke="#fff" stroke-width="1.6"/>`),
+ off:SVG(`<circle cx="16" cy="16" r="9" fill="none" stroke="#9aa3a8" stroke-width="1.8"/><path d="m10 22 12-12" stroke="#9aa3a8" stroke-width="1.8"/>`),
+ clear:SVG(SUNP()),
+ fair:SVG(`${SUNP(12,12,4.5)}${CLOUD('#fff','#9aa7ad',3)}`),
+ cloudy:SVG(`${CLOUD('#e4e9ec','#9aa7ad',-4)}${CLOUD('#fff','#8d9aa1',2)}`),
+ overcast:SVG(`${CLOUD('#b9c2c8','#7f8b92',-4)}${CLOUD('#cfd6da','#7f8b92',2)}`),
+ windy:SVG(`<path d="M4 12h15a3.5 3.5 0 1 0-3.5-3.5M4 18h21a3.5 3.5 0 1 1-3.5 3.5M4 24h10" fill="none" stroke="#5d8ca8" stroke-width="2" stroke-linecap="round"/>`),
+ rain:SVG(`${CLOUD('#dfe5e8','#7f8b92',-4)}<path d="M11 23l-2 5M17 23l-2 5M23 23l-2 5" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"/>`),
+ storm:SVG(`${CLOUD('#9ea8ae','#5f6a70',-4)}<path d="M17 19l-4 6h4l-3 6 7-8h-4l3-4z" fill="#ffd23f" stroke="#d49b12" stroke-width="1.2" stroke-linejoin="round"/>`),
+ fog:SVG(`${CLOUD('#eef1f2','#9aa7ad',-5)}<path d="M5 22h22M8 26h18M5 30h16" stroke="#9aa7ad" stroke-width="2" stroke-linecap="round"/>`),
+ snow:SVG(`${CLOUD('#fff','#8d9aa1',-4)}<g fill="#7fb4d8"><circle cx="11" cy="25" r="1.6"/><circle cx="17" cy="28" r="1.6"/><circle cx="23" cy="25" r="1.6"/><circle cx="14" cy="30.5" r="1.3"/></g>`)};
+const TOD_OPTS=[['auto','Your clock'],['day','Day'],['dusk','Dusk'],['night','Night']];
+const WX_OPTS=[['live','Live'],['off','Off'],['clear','Clear'],['fair','Fair'],['cloudy','Cloudy'],['overcast','Overcast'],['windy','Windy'],['rain','Rain'],['storm','Storm'],['fog','Fog'],['snow','Snow']];
+const SHORT={hyd:'Hydro & storage',coal:'Coal (closed)'};
+function tabs(){const tl=document.querySelector('.ltabs'),T=[...tl.children];const go=(t,f)=>{T.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$(x.getAttribute('aria-controls')).hidden=!on});if(f)t.focus()};
+ tl.onclick=e=>{const t=e.target.closest('[role=tab]');if(t)go(t)};tl.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();const i=T.findIndex(x=>x.getAttribute('aria-selected')==='true');go(T[(i+d+T.length)%T.length],1)}}
+const KIND={off:'Offshore wind farm',on:'Onshore wind farm',nuc:'Nuclear power station',gas:'Gas power station',bio:'Biomass power station',hyd:'Hydro station',sol:'Solar farm',ic:'Interconnector',bat:'Battery storage site',coal:'Coal station (closed)'};
+
+function toggle(id,open){const el=$(id),btn=$(id+'Btn'),o=open??el.hidden;
+ if(o)for(const p of PANELS)if(p!==id&&!$(p).hidden)toggle(p,false);
+ if(o!==el.hidden){syncSheet();return}
+ el.hidden=!o;if(btn)btn.setAttribute('aria-expanded',o);el.style.transform='';
+ if(o){if(!el.contains(document.activeElement))lastFocus=document.activeElement;if(id==='sky'||id==='wpanel')placeSky(id);if(id==='wpanel')windPanel();if(id==='icpanel'){placeIC();icPanel()}
+  requestAnimationFrame(()=>{const f=el.querySelector('[role=tab][aria-selected=true],[role=radio][aria-checked=true],input:not([type=checkbox]),.switch,button:not(.grab):not([data-close]),summary');f&&f.focus({preventScroll:true})})}
+ else if(el.contains(document.activeElement)||document.activeElement===document.body){const vis=e=>e&&document.contains(e)&&e.offsetParent!==null;([lastFocus,btn,$('menuBtn'),$('helpBtn')].find(vis)||$('c')).focus({preventScroll:true})}
+ syncSheet()}
+function syncSheet(){const any=PANELS.some(p=>!$(p).hidden);$('scrim').hidden=!(any&&mob());$('scrim').classList.toggle('clear',!$('layers').hidden);document.body.classList.toggle('sheet',any&&mob());PANELS.forEach(p=>$(p).classList.toggle('sheet',mob()))}
+function placeSky(id='sky'){const p=$(id);if(mob()){p.style.left=p.style.top='';return}const r=$(id+'Btn').getBoundingClientRect();p.style.left=Math.max(12,Math.min(r.left-8,innerWidth-312))+'px';p.style.top=(r.bottom+10)+'px'}
+function escUI(){const open=PANELS.find(p=>!$(p).hidden);if(open){toggle(open,false);return}if(!$('results').hidden){closeResults();return}if(!$('mixMore').hidden){mixOpen(false);$('mixTap').focus();return}select(null)}
+// full generation mix, opened from the stats bar
+function mixOpen(o){o=o??$('mixMore').hidden;$('mixMore').hidden=!o;$('mixTap').setAttribute('aria-expanded',o);$('mixTap').title=o?'Hide the full generation mix':'Show the full generation mix';if(o){if(!state.ui.bar){state.ui.bar=true;syncUI()}renderMix()}}
+function renderMix(){const el=$('mixMore');if(el.hidden||!R.byType)return;
+ const bt=R.byType,keys=[...order,...('coal' in META&&!order.includes('coal')?['coal']:[])],v=k=>Math.max(0,bt[k]||0);
+ const gen=keys.reduce((a,k)=>a+v(k),0)||1,pc=x=>x/gen*100,f1=x=>x<.05?'0':x<10?x.toFixed(1):x.toFixed(0);
+ const ren=['off','on','sol','hyd','bio'].reduce((a,k)=>a+v(k),0),low=ren+v('nuc'),rows=keys.slice().sort((a,b)=>v(b)-v(a));
+ const nm=k=>k==='ic'?'Imports':k==='coal'?'Coal':k==='hyd'?'Hydro':META[k].name;
+ const when=state.scen==='live'&&VIEW?`Replay: Elexon data for ${ukTime(VIEW.at,new Date(VIEW.at).toDateString()!==new Date().toDateString())} UK time`:state.scen==='live'&&LIVE?`${liveSrc==='direct'?'Live':'Latest'} Elexon data for ${ukTime(LIVE.at,new Date(LIVE.at).toDateString()!==new Date().toDateString())} UK time`:`Scenario: ${esc(SCEN[state.scen].label)} (modelled)`;
+ const ic=R.ic||0;
+ el.innerHTML=`<h2 id="mixH">Generation mix</h2><p class="sub">${when}</p>
+ <div class="mtiles"><div><b>${f1(pc(low))}%</b>low-carbon</div><div><b>${f1(pc(ren))}%</b>renewable</div><div><b>${gw(gen)} GW</b>total supply</div>${ciTile()}</div>
+ <ul class="mrows">${rows.map(k=>{const p=pc(v(k));return`<li class="${v(k)>0?'':'zero'}"><span class="sw" style="background:${META[k].c}"></span><span class="nm">${nm(k)}</span><span class="mt"><i style="width:${Math.min(100,p)}%;background:${META[k].c}"></i></span><span class="gw">${gw(v(k))} GW</span><span class="pc">${f1(p)}%</span></li>`}).join('')}</ul>
+ <p class="note">Shares are of all power supplied${v('ic')>0?', imports via interconnectors included':''}. ${ic<0?`Britain is exporting ${gw(-ic)} GW, which isn't counted. `:''}Hydro includes pumped storage; low-carbon is renewables plus nuclear. Data: <a href="https://bmrs.elexon.co.uk/">Elexon BMRS</a>.</p>`}
+
+function sheetDrag(el){const h=el.querySelector('.grab');let y0=null,dy=0;
+ h.addEventListener('pointerdown',e=>{if(!mob())return;y0=e.clientY;dy=0;h.setPointerCapture(e.pointerId);el.classList.add('drag')});
+ h.addEventListener('pointermove',e=>{if(y0===null)return;dy=Math.max(0,e.clientY-y0);el.style.transform=`translateY(${dy}px)`});
+ const end=()=>{if(y0===null)return;y0=null;el.classList.remove('drag');el.style.transform='';if(dy>60||dy<4)toggle(el.id,false)};
+ h.addEventListener('pointerup',end);h.addEventListener('pointercancel',()=>{y0=null;el.classList.remove('drag');el.style.transform=''})}
+// radio groups: one tab stop, arrow keys move and choose
+function radios(box,opts,cur,on,icons){box.innerHTML=opts.map(([k,n])=>`<button role="radio" data-k="${k}" aria-checked="${k===cur}" tabindex="${k===cur?0:-1}">${icons?ICO[k]:''}<span>${n}</span></button>`).join('');
+ box.onclick=e=>{const b=e.target.closest('[role=radio]');if(b)on(b.dataset.k)};
+ box.onkeydown=e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!d)return;e.preventDefault();const bs=[...box.children],i=bs.indexOf(document.activeElement),n=bs[(i+d+bs.length)%bs.length];n.focus();on(n.dataset.k)}}
+function markRadios(box,cur){for(const b of box.children){const on=b.dataset.k===cur;b.setAttribute('aria-checked',on);b.tabIndex=on?0:-1}}
+function setTod(v){state.tod=v;setMood();syncUI();snap()}
+function setWx(v){state.wx=v;setWeather();syncUI();snap()}
+const wxName=k=>WX_OPTS.find(o=>o[0]===k)[1];
+function wxNote(){const el=$('wxNote');if(!el)return;const cred='Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0).';
+ if(state.wx!=='live'){el.innerHTML=`${wxName(state.wx)==='Off'?'Weather is off.':'This is a preset, not the real weather.'} Choose <b>Live</b> for current conditions. Wind turbines always follow the grid data.`;return}
+ if(WXL.ok){const t=WXL.at?ukTime(WXL.at+'Z'):'';el.innerHTML=`Current conditions at ${WXL.pts.length} places across GB and Northern Ireland${t?`, as of ${t} UK time`:''}: <b>${wxName(WXL.kind).toLowerCase()}</b> overall. Clouds, rain and storms sit where they're reported. ${cred}`}
+ else el.innerHTML=WXL.busy||!WXL.tried?`Loading live weather… ${cred}`:`Live weather couldn't load in this view, so it shows fair weather instead. ${cred}`}
+function skyChip(){const g=todTarget(),k=g.el>4?'day':g.el>-6?'dusk':'night',clock=g.k==='clock';
+ const txt=clock?(VIEW?new Date(VIEW.at):new Date()).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):{day:'Day',dusk:'Dusk',night:'Night'}[g.k]||'';
+ const live=state.wx==='live',wk=live?(WXL.ok?WXL.kind:'fair'):state.wx,w=state.wx!=='off'?wxName(wk)+(live?(WXL.ok?' (live)':' (live weather unavailable)'):' (preset)'):'';
+ $('skyBtn').innerHTML=`<span class="si">${ICO[k]}</span>${w?`<span class="si">${ICO[wk]}</span>`:''}<span class="st">${txt}</span>`;
+ $('skyBtn').title=(clock?(VIEW?'Replay time':'Your clock'):txt)+(w?' · '+w:'');$('skyBtn').setAttribute('aria-label',`Sky: ${clock?(VIEW?'following the replay, ':'following your clock, ')+txt:txt+(state.tod==='auto'?' (set by the scenario)':'')}${w?', weather '+w:''}. Change time of day and weather`);wxNote()}
+
+/* search: stations, towns, substations, links and regions */
+let SX=[],hits_=[],act=-1;
+function buildSearch(){SX=[];const add=(name,kind,c,go,extra='',w=0)=>SX.push({name,kind,c,go,w,l:(name+' '+extra).toLowerCase()});
+ REGIONS.forEach(r=>add(r[0],'Region','#2f8f6b',()=>flyTo(r[1],r[2],r[3],r[0]==='All GB'?.62:.9),'',1e6));
+ SITES.forEach(s=>add(s.name,s.sub==='ps'?'Pumped storage':s.t==='ic'?`Interconnector to ${s.country}`:KIND[s.t],TYPES[s.t].c,()=>{if(!state.f[s.t]){state.f[s.t]=1;applyFilters();syncUI();snap()}flyTo(s.x,s.z,s.t==='off'||s.t==='ic'?30:20);select({site:s})},s.country||'',s.mw));
+ CITIES.forEach(c=>add(c[0],'Town or city','#f2b33d',()=>{flyTo(c.x,c.z,26);select({city:Object.assign(c,{foot:1.1,y:groundY(c.x,c.z)})})},'',c[3]*1e3));
+ XTOWNS.forEach(c=>add(c[0],'Town or city (Ireland)','#f2b33d',()=>flyTo(c.x,c.z,30),'',c[3]*1e3));
+ nodeList.forEach(n=>add(n.name,'Substation','#a7acb0',()=>{flyTo(n.x,n.z,18);select({node:n})},'',0));
+ lines.filter(l=>l.name).forEach(l=>add(l.name,l.planned?'HVDC link (being built)':'HVDC link','#163a4e',()=>{flyTo((l.a.x+l.b.x)/2,(l.a.z+l.b.z)/2,Math.max(30,(l.len||30)*1.1),.75);select({line:l})},'',0))}
+const escR=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function runSearch(){const q=$('q').value.trim().toLowerCase();$('qClear').hidden=!q;
+ if(!q){hits_=SX.filter(x=>x.kind==='Region');act=-1;renderResults('Jump to a region');return}
+ const sc=x=>x.l.startsWith(q)?0:x.l.includes(' '+q)||x.l.includes('('+q)?1:x.l.includes(q)?2:9;
+ hits_=SX.map(x=>[sc(x),x]).filter(a=>a[0]<9).sort((a,b)=>a[0]-b[0]||b[1].w-a[1].w).slice(0,8).map(a=>a[1]);act=hits_.length?0:-1;renderResults()}
+function renderResults(head){const ul=$('results'),q=$('q').value.trim();
+ const hl=n=>q?esc(n).replace(new RegExp('('+escR(esc(q))+')','i'),'<mark>$1</mark>'):esc(n);
+ ul.innerHTML=(head?`<li class="rh" role="presentation">${head}</li>`:'')+(hits_.length?hits_.map((x,i)=>`<li role="option" id="sr${i}" data-i="${i}" aria-selected="${i===act}" style="--c:${x.c}"><i></i><span>${hl(x.name)}</span><small>${esc(x.kind)}</small></li>`).join(''):`<li class="none" role="presentation">Nothing called “${esc(q)}” on the map</li>`);
+ ul.hidden=false;$('q').setAttribute('aria-expanded','true');$('q').setAttribute('aria-activedescendant',act>=0?'sr'+act:'')}
+function closeResults(){$('results').hidden=true;$('q').setAttribute('aria-expanded','false');$('q').removeAttribute('aria-activedescendant')}
+function choose(i){const x=hits_[i];if(!x)return;closeResults();$('q').value='';$('qClear').hidden=true;if(mob()||matchMedia('(pointer:coarse)').matches)$('q').blur();PANELS.forEach(p=>toggle(p,false));x.go()}
+function moveAct(d){if(!hits_.length)return;act=(act+d+hits_.length)%hits_.length;for(const li of $('results').querySelectorAll('[role=option]'))li.setAttribute('aria-selected',+li.dataset.i===act);$('q').setAttribute('aria-activedescendant','sr'+act);$('sr'+act)?.scrollIntoView({block:'nearest'})}
+
+function cardDeco(){const c=$('card'),ct=c.querySelector('.ct');c.style.setProperty('--c',ct?ct.style.getPropertyValue('--c'):'');
+ const S_=selected;$('cardFly').hidden=!S_||(S_.x===undefined&&!(S_.a&&S_.b))}
+function cardFly(){const S_=selected;if(!S_)return;if(S_.x!==undefined)flyTo(S_.x,S_.z,S_.t==='off'||S_.t==='ic'?30:20);else if(S_.a)flyTo((S_.a.x+S_.b.x)/2,(S_.a.z+S_.b.z)/2,Math.max(26,(S_.len||20)*1.1),.75)}
+
+function hint(){let seen=null;try{seen=localStorage.getItem('gbmap.hint')}catch(e){}if(seen)return;
+ const touch=matchMedia('(pointer:coarse)').matches;
+ $('hintTx').innerHTML=touch?'<b>Drag</b> to move, <b>pinch</b> to zoom, <b>two fingers</b> to rotate. Tap anything for details.':'<b>Drag</b> to move, <b>scroll</b> to zoom, <b>right-drag</b> to rotate. Click anything for details.';
+ const h=$('hint'),done=()=>{if(h.hidden)return;h.hidden=true;try{localStorage.setItem('gbmap.hint','1')}catch(e){}};h.hidden=false;$('hintOk').onclick=done;
+ let n=0;const f=()=>{if(++n>=4){setTimeout(done,1200);canvas.removeEventListener('pointerup',f)}};canvas.addEventListener('pointerup',f);setTimeout(done,45e3)}
+
+// the main menu: shown each time the map opens (not for shared links to a view, the text view or the no-WebGL path);
+// welcome(true) reopens it any time, from the Menu button or from Help
+function welcome(force){let seen=null;try{seen=localStorage.getItem('gbmap.welcome')}catch(e){}
+ if(force){for(const p of PANELS)if(!$(p).hidden)toggle(p,false);if(typeof tourOpen==='function'&&tourOpen())tourEnd()}
+ else if(parseLink()||location.hash==='#tv'||(typeof NOGL!=='undefined'&&NOGL)||/[?&]nowelcome\b/.test(location.search))return false;
+ const w=$('welcome'),bg=['map','hud','bar'].map($).filter(Boolean);
+ if(matchMedia('(pointer:coarse)').matches)$('wlMove').innerHTML='<b>Drag to move, pinch to zoom</b> and use two fingers to rotate. Tap anything for details.';
+ // How it works and About the data open as screens inside the menu, each with Back to menu and Go to the map
+ const ab=$('about'),abB=$('wlAboutBody'),sb=$('setBody'),sbB=$('wlSetBody'),PG={wlHow:'wlHowBox',wlAbout:'wlAboutBox',wlSet:'wlSetBox'};let from=null;
+ const page=id=>{const box=id&&PG[id];for(const k in PG)$(PG[k]).hidden=PG[k]!==box;$('wlMenu').hidden=!!box;w.classList.toggle('paged',!!box);
+  if(box==='wlAboutBox'&&!abB.firstChild)[...ab.children].filter(e=>e.tagName==='DETAILS').forEach(e=>abB.appendChild(e));
+  if(box!=='wlAboutBox')[...abB.children].forEach(e=>ab.appendChild(e));
+  // Settings uses the same controls as the Settings panel on the map: they move into the menu page and back
+  if(box==='wlSetBox'&&!sbB.firstChild)[...sb.children].forEach(e=>sbB.appendChild(e));if(box!=='wlSetBox')[...sbB.children].forEach(e=>sb.appendChild(e));
+  if(box){from=id;requestAnimationFrame(()=>$(box).querySelector('h3').focus({preventScroll:true}))}else if(from){const f=$(from);from=null;requestAnimationFrame(()=>f.focus({preventScroll:true}))}};
+ const close=then=>{if(w.hidden)return;page(null);w.hidden=true;menuTurbineStop();bg.forEach(e=>e.inert=false);try{localStorage.setItem('gbmap.welcome','1');localStorage.setItem('gbmap.hint','1')}catch(e){}
+  if(then)then();else{const m=typeof LITE!=='undefined'&&LITE.on?$('lite'):$('c');m.focus({preventScroll:true})}};
+ $('wlGo').onclick=()=>close();$('wlTv').onclick=()=>close(()=>tvOpen(true));$('wlTour').onclick=()=>close(()=>tourStart(0));
+ $('wlHow').onclick=()=>page('wlHow');$('wlAbout').onclick=()=>page('wlAbout');$('wlSet').onclick=()=>page('wlSet');w.querySelectorAll('.wlBack').forEach(b=>b.onclick=()=>page(null));w.querySelectorAll('.wlMap').forEach(b=>b.onclick=()=>close());page(null);
+ w.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();if(w.classList.contains('paged'))page(null);else close();return}
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){const m=[...w.querySelectorAll('.wlmenu button')],i=m.indexOf(document.activeElement);if(i>=0){e.preventDefault();m[(i+(e.key==='ArrowDown'?1:m.length-1))%m.length].focus()}return}
+  if(e.key==='Tab'){const f=[...w.querySelectorAll('button,summary,a[href],input,select')].filter(e=>e.offsetParent!==null),i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}};
+ // the lighter-map suggestion waits until the menu closes, so it never covers the menu
+ {const la=$('liteAsk');if(la&&!la.hidden&&typeof LITE!=='undefined'){la.hidden=true;LITE.asked=false;setTimeout(liteOffer,4e3)}}
+ bg.forEach(e=>e.inert=true);w.hidden=false;menuTurbineStart();requestAnimationFrame(()=>$('wlGo').focus({preventScroll:true}));return true}
+
+// the ☰ button on the map opens a small menu: back to the main menu, Settings, About
+function hamUI(){const b=$('menuBtn'),m=$('hamMenu'),items=()=>[...m.querySelectorAll('[role=menuitem]')];
+ const place=()=>{const r=b.getBoundingClientRect();m.style.left=Math.max(8,r.left)+'px';m.style.top=(r.bottom+6)+'px'};
+ const show=(o,focus=true)=>{if(o===!m.hidden)return;m.hidden=!o;b.setAttribute('aria-expanded',o);if(o){place();if(focus)items()[0].focus()}else if(m.contains(document.activeElement))b.focus({preventScroll:true})};
+ b.onclick=()=>{for(const p of PANELS)if(!$(p).hidden)toggle(p,false);show(m.hidden)};
+ b.onkeydown=e=>{if(e.key==='ArrowDown'){e.preventDefault();show(true)}};
+ m.onkeydown=e=>{const it=items(),i=it.indexOf(document.activeElement);
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();show(false)}
+  else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();it[(i+(e.key==='ArrowDown'?1:it.length-1))%it.length].focus()}
+  else if(e.key==='Home'||e.key==='End'){e.preventDefault();it[e.key==='Home'?0:it.length-1].focus()}
+  else if(e.key==='Tab')show(false,false)};
+ const pick=f=>()=>{m.hidden=true;b.setAttribute('aria-expanded',false);f()};
+ $('hmMain').onclick=pick(()=>welcome(true));$('hmHelp').onclick=pick(()=>{lastFocus=b;toggle('help',true)});$('hmSet').onclick=pick(()=>{lastFocus=b;toggle('settings',true)});$('hmAbout').onclick=pick(()=>{lastFocus=b;toggle('about',true)});
+ document.addEventListener('pointerdown',e=>{if(!m.hidden&&!m.contains(e.target)&&!b.contains(e.target))show(false,false)},true);
+ addEventListener('resize',()=>{if(!m.hidden)place()})
+ // Esc closes whichever panel holds the focus
+ document.addEventListener('keydown',e=>{if(e.key!=='Escape'||e.defaultPrevented)return;const p=PANELS.find(p=>!$(p).hidden&&$(p).contains(document.activeElement));if(p){e.preventDefault();toggle(p,false)}})}
+
+// phones: search sits behind an icon in the top bar, so the map gets the space
+function searchToggle(o){const h=$('hud'),b=$('qBtn');o=o??!h.classList.contains('srch');h.classList.toggle('srch',o);b.setAttribute('aria-expanded',o);if(o)$('q').focus();else if(document.activeElement===$('q'))b.focus()}
+function buildUI(){
+ $('scen').innerHTML=Object.entries(SCEN).map(([k,s])=>`<button data-s="${k}">${s.label}</button>`).join('');
+ $('scen').onclick=e=>{const k=e.target.dataset.s;if(!k)return;state.scen=k;state.wind=SCEN[k].wind;state.demand=SCEN[k].demand;syncUI();update();setMood(SCEN[k].mood);skyChip()};
+ $('types').innerHTML=Object.entries(TYPES).map(([k,t])=>{const S=SITES.filter(s=>s.t===k),cap=S.reduce((a,s)=>a+s.mw,0),nm=SHORT[k]||t.name;
+  return`<button class="chip" data-t="${k}" aria-pressed="true" style="--c:${t.c}" title="${t.name}: ${S.length} ${S.length===1?'site':'sites'}"><i></i><span>${nm}<small>${gw(cap)} GW</small></span></button>`}).join('');
+ $('types').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.t;state.f[k]=state.f[k]?0:1;applyFilters();syncUI();snap()};
+ document.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{for(const k in TYPES)state.f[k]=+b.dataset.all;applyFilters();syncUI();snap()});
+ $('ltypes').innerHTML=[['oh','Overhead lines','On pylons'],['ug','Underground cables','Mostly under cities'],['ss','Subsea cables','HVDC, wind farms, Europe']].map(([k,n,d])=>`<button class="chip" data-l="${k}" aria-pressed="true"><span class="sw ${k}"></span><span>${n}<small>${d}</small></span></button>`).join('');
+ $('ltypes').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.l;state.lf[k]=state.lf[k]?0:1;applyFilters();syncUI();snap()};
+ tabs();
+ {const c=new THREE.Color();$('heatGrad').style.background=`linear-gradient(90deg,${[0,.2,.4,.6,.8,1].map(f=>'#'+loadColor(f,c).getHexString()).join(',')})`}
+ $('heat').onchange=e=>{state.heat=e.target.checked;paintLines();syncUI();snap()};
+ $('wind').oninput=e=>{state.wind=+e.target.value;syncUI();update()};
+ $('dem').oninput=e=>{state.demand=+e.target.value;syncUI();update()};
+ $('lblMode').onchange=e=>{state.labels=e.target.value;snap()};
+ $('flowT').onchange=e=>{state.flow=e.target.checked;snap()};
+ $('tilt').onchange=e=>{state.tilt=e.target.checked;snap()};
+ $('qMode').onchange=e=>{setQuality(e.target.value);snap()};
+ radios($('todSeg'),TOD_OPTS,state.tod,setTod,true);radios($('wxGrid'),WX_OPTS,state.wx,setWx,true);
+ $('hudMin').onclick=()=>{state.ui.hud=!state.ui.hud;syncUI();snap()};$('barMin').onclick=()=>{state.ui.bar=!state.ui.bar;syncUI();snap()};
+ $('mixTap').onclick=()=>mixOpen();$('mixTap').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();mixOpen()}};
+ $('cardMin').onclick=()=>{const m=$('card').classList.toggle('min');$('cardMin').textContent=m?'▾':'▴';$('cardMin').setAttribute('aria-expanded',!m)};
+ $('cardFly').onclick=cardFly;
+ $('layersBtn').onclick=()=>toggle('layers');$('srcAbout').onclick=()=>toggle('about',true);hamUI();{const v=`Version ${APPVER}`,cl='https://github.com/adnanr34/gb-power-map/blob/main/CHANGELOG.md';$('wlVer').textContent=v+'.';$('aboutVer').innerHTML=`${v}. <a href="${cl}" target="_blank" rel="noopener">What’s changed</a>`}$('skyBtn').onclick=()=>toggle('sky');windUI();imexUI();tourUI();
+ document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>toggle(b.dataset.close,false));
+ $('scrim').onclick=()=>PANELS.forEach(p=>toggle(p,false));
+ PANELS.forEach(p=>sheetDrag($(p)));
+ addEventListener('resize',()=>{syncSheet();if(!$('sky').hidden)placeSky()});
+ // search
+ buildSearch();const q=$('q');
+ q.addEventListener('input',runSearch);q.addEventListener('focus',runSearch);
+ q.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==q)closeResults()},120));
+ q.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();if($('results').hidden)runSearch();else moveAct(1)}else if(e.key==='ArrowUp'){e.preventDefault();moveAct(-1)}
+  else if(e.key==='Enter'){e.preventDefault();choose(act>=0?act:0)}else if(e.key==='Escape'){e.preventDefault();if(q.value){q.value='';runSearch()}else{closeResults();q.blur()}}});
+ $('results').addEventListener('pointerdown',e=>{const li=e.target.closest('[role=option]');if(li){e.preventDefault();choose(+li.dataset.i)}});
+ $('qClear').onclick=()=>{q.value='';q.focus();runSearch()};
+ addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();if(mob())searchToggle(true);else q.focus()}});
+ $('qBtn').onclick=()=>searchToggle();q.addEventListener('blur',()=>{if(mob()&&!q.value)setTimeout(()=>{const a=document.activeElement;if(a!==q&&!$('results').contains(a)&&a!==$('qBtn'))searchToggle(false)},250)});q.addEventListener('keydown',e=>{if(e.key==='Escape'&&mob()&&!q.value)searchToggle(false)});
+ setInterval(skyChip,30e3);if(!welcome())hint();
+}
+function syncUI(){document.querySelectorAll('#scen button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===state.scen));
+ $('whatif').hidden=state.scen==='live';
+ $('wind').value=state.wind;$('windv').textContent=state.wind+'%';$('dem').value=state.demand;$('demv').textContent=state.demand.toFixed(1)+' GW';
+ document.querySelectorAll('#types .chip').forEach(b=>b.setAttribute('aria-pressed',!!state.f[b.dataset.t]));document.querySelectorAll('#ltypes .chip').forEach(b=>b.setAttribute('aria-pressed',!!state.lf[b.dataset.l]));
+ $('hudBody').hidden=!state.ui.hud;$('hudMin').textContent=state.ui.hud?'▴':'▾';$('hudMin').setAttribute('aria-expanded',state.ui.hud);$('hudMin').setAttribute('aria-label',state.ui.hud?'Collapse panel':'Expand panel');
+ $('bar').classList.toggle('min',!state.ui.bar);$('barMin').textContent=state.ui.bar?'▾':'▴ Stats';$('barMin').setAttribute('aria-expanded',state.ui.bar);$('barMin').setAttribute('aria-label',state.ui.bar?'Collapse stats':'Show stats');
+ $('tilt').checked=state.tilt;$('qMode').value=state.quality||'auto';$('lblMode').value=state.labels;$('flowT').checked=state.flow;$('heat').checked=state.heat;$('heatKey').hidden=!state.heat;
+ markRadios($('todSeg'),state.tod);markRadios($('wxGrid'),state.wx);skyChip();
+ $('liveDot').className=state.scen==='live'&&$('live').className==='on'?'on':'';$('liveDot').title=state.scen==='live'?'Live data':''}

@@ -1,0 +1,72 @@
+# GB power grid map: instructions for Claude Code
+
+An explorable 3D map of Great Britain's electricity system, with live Elexon data.
+It's a single-file three.js (r128) app served by GitHub Pages:
+https://adnanr34.github.io/gb-power-map/
+
+The owner is not a developer. Explain things in plain English, lead every update report with the Pages link, and put any approval question in its own paragraph at the end.
+
+## Where things are
+- `index.html`: the built site (generated; never edit by hand).
+- `terrain_*.jpg/webp`, `lm/*.bin`, `thumb.jpg`: site assets.
+- `src/`: the source code. Edit here.
+  - `template.html`: the base page (data and logic). `APPVER` holds the version number.
+  - `parts/*.js`, `parts/head.html`: the features, styles and HTML. `build.py` splices them into the template.
+  - `tools/build.py`: builds `index.html` at the repo root. It asserts each replacement matches exactly once.
+  - `tools/blender/*.py`: Blender (bpy) model scripts that write `lm/*.bin`.
+    - `python3 src/tools/blender/city.py london glasgow`
+    - `python3 src/tools/blender/stations.py`
+  - `tools/terrain.py`, `tools/relief.py`: rebuild the height map and terrain images. They need downloaded Natural Earth files; rarely needed.
+  - `tests/`: Playwright test kit (see below).
+- `tools/snapshot.py` and `.github/workflows/snapshot.yml`: the free scheduled data snapshot.
+- `ROADMAP.md`: the plan, and how every update is checked (sections A, B and C). Read it before starting work.
+- `CHANGELOG.md`: one entry per release, linked to its commit.
+
+## Build
+```
+python3 src/tools/build.py          # writes index.html
+```
+
+## Test
+```
+cd src/tests && npm install         # once per session (three 0.128 and axe-core; Playwright is preinstalled)
+src/tests/build_audit.sh            # from the repo root: builds index.html and audit.html (adds the __W() test hook)
+python3 -m http.server 8765 &       # from the repo root; stop it afterwards with: pkill -f "http.server 8765"
+cd src/tests && node smoke.js 1280 800 d
+```
+
+Each script takes `width height tag`. It writes screenshots to `src/tests/out/` (git-ignored) and prints `errors []` when clean.
+
+| Script | What it checks |
+|---|---|
+| `smoke.js` | Main features: replay, scenarios, text view, share |
+| `journey.js` | All journey steps; the Next button stays visible |
+| `journey_a11y.js` | Restoring settings after the journey, and an axe accessibility audit |
+| `menu_return.js` | ☰ → Main menu mid-journey, restoring settings, and axe |
+| `widths.js` | Six screen widths, for overflow |
+| `settings_a11y.js` | Settings in the menu and panel, axe, Tab trap, Esc |
+| `perf.js` | Triangles and draw calls against the speed budget in ROADMAP.md |
+| `replay_text.js` | Replay text and the no-data note |
+| `lite_map.js` | The 2D lite map |
+
+Testing tips:
+- Use `reducedMotion:'reduce'` in screenshot scripts: the software GPU is slow, so camera flights are caught mid-move otherwise.
+- Keep screenshots few and small (contact sheets), because they use a lot of usage.
+
+## Release steps (check A, step 9, and the publish rules)
+1. Raise `APPVER` in `src/template.html`, add a `CHANGELOG.md` entry, and build.
+2. Run the checks the release needs (ROADMAP.md, "How every update is checked").
+   - Check A always runs in full.
+   - Check B is focused on the visitors the change affects; all six for interface changes.
+   - Check C runs every five items.
+3. Commit with `git -c user.name=adnanr34 commit`. Don't put model names or IDs in commits or files.
+4. Push with `git -c push.negotiate=true push -q origin main`, retrying up to 4 times. Tag pushes are refused by the cloud proxy, so CHANGELOG links commits instead.
+5. Wait for Pages: compare `curl "https://adnanr34.github.io/gb-power-map/index.html?nc=$RANDOM" | md5sum` with `md5sum index.html` every 20 s.
+6. Optionally update the preview artifact "GB power map" (slug `0a7d957d-6551-49ab-b900-9e4d507835d9`, shared publicly).
+   - Use publish_files with `index.html` only, `shared_live:"public"` and `artifact_title:"GB power map"`.
+   - Call it "updated", not "published".
+
+## Working style
+- One fresh session per release keeps usage down. Everything needed is in this repo.
+- Batch the owner's requests; send the rewrite and assumptions first if a hook asks for it.
+- Check outside facts (capacities, dates, rules) against official sources; label modelled figures as estimates.

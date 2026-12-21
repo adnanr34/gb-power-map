@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GB power map</title>
+<link rel="artifact-thumbnail" href="thumb.jpg">
+<meta name="claude:search" content="An explorable 3D map of Great Britain's electricity system styled as a hyper-realistic miniature relief model photographed with a tilt-shift lens: exaggerated real terrain of Great Britain and Ireland in low warm sunlight, with a turquoise sea over real sea-floor depth. Live mode shows real-time GB generation by fuel and interconnector flows from Elexon. Power stations, wind farms, hydro, solar and interconnectors are sized by capacity; overhead lines, underground cables and subsea cables carry animated power flows. Pan, rotate, zoom, switch scenarios, collapse panels and click anything for details.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--card:#fffdf6;--line:#e7dfc9;--ink:#2d3a3a;--mute:#5f6d69;--acc:#277b5b;--acc2:#c93c2b;--round:"Fredoka","Nunito",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#bfe6f2;color:var(--ink);font:500 15px/1.45 "Nunito",system-ui,sans-serif}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+#labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.lb{position:absolute;left:0;top:0;white-space:nowrap;font:600 13px/1 var(--round);color:var(--ink);background:rgba(255,253,246,.94);padding:4px 9px 4px 7px;border-radius:999px;box-shadow:0 2px 0 rgba(0,0,0,.12),0 3px 10px rgba(0,0,0,.12);display:none}
+.lb::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c,#f2b33d);margin-right:6px;vertical-align:0}
+.lb.city{font-size:14px;pointer-events:auto;cursor:pointer;--c:#f2b33d}
+.lb.country{background:rgba(233,80,63,.92);color:#fff;font-size:12px}.lb.country::before{display:none}
+.lb.flow{background:#2d3a3a;color:#fff}.lb.flow::before{display:none}
+.panel{position:fixed;background:var(--card);border-radius:16px;box-shadow:0 3px 0 rgba(60,50,20,.13),0 10px 28px rgba(30,40,40,.18)}
+#hud{top:12px;left:12px;width:min(500px,calc(100% - 24px));padding:12px 14px}
+.row{display:flex;align-items:center;gap:6px}
+h1{font:600 23px/1 var(--round);margin:0;flex:1;color:#24553f}
+#headline{margin:10px 0 4px;font-size:15px}
+#headline b{color:var(--acc2)}
+#live{font-size:12.5px;color:var(--mute);display:flex;gap:7px;align-items:baseline;margin:0 0 10px}
+#live i{width:8px;height:8px;border-radius:50%;background:#b8c2bf;flex:none;align-self:center}
+#live.on i{background:#34c07a;box-shadow:0 0 0 3px rgba(52,192,122,.25)}
+button,select{font:600 14px var(--round);color:var(--ink);background:#f1ecdd;border:0;border-radius:11px;padding:7px 12px;min-height:36px;cursor:pointer;box-shadow:inset 0 -2px 0 rgba(0,0,0,.08)}
+button:hover,select:hover{background:#e8e1cc}
+button[aria-pressed=true],button.on{background:var(--acc);color:#fff}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #f2b33d;outline-offset:2px}
+.icon{min-width:36px;padding:6px 10px}
+.chev{min-width:36px;padding:6px 8px;font-size:16px;line-height:1}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.tabs button{padding:6px 8px;font-size:13.5px}
+#whatif{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;margin-top:10px}
+#whatif[hidden],[hidden]{display:none!important}
+.sl span{display:flex;justify-content:space-between;font:600 13px var(--round);color:var(--mute)}
+.sl output{color:var(--acc)}
+input[type=range]{width:100%;accent-color:var(--acc);height:24px;margin:0}
+#goto{margin-top:8px;width:100%}
+.drawer{top:12px;right:12px;width:290px;max-height:calc(100% - 110px);overflow:auto;padding:12px 14px;z-index:3}
+.drawer .head{display:flex;align-items:center;margin-bottom:4px}
+.drawer .head h2{font:600 18px var(--round);margin:0;flex:1}
+details{border-top:1px solid var(--line);padding:4px 0}
+summary{font:600 15px var(--round);color:#24553f;cursor:pointer;list-style:none;display:flex;align-items:center;min-height:36px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"▾";margin-left:auto;color:var(--mute);transition:transform .2s}
+details:not([open]) summary::after{transform:rotate(-90deg)}
+.tg{display:flex;align-items:center;gap:8px;min-height:30px;font-size:14px;cursor:pointer}
+.tg input{width:17px;height:17px;accent-color:var(--acc);margin:0;flex:none}
+.tg i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+.tg small{margin-left:auto;color:var(--mute)}
+.tg.off{opacity:.55;cursor:default}
+.sw{width:34px;height:10px;flex:none;position:relative}
+.sw.oh{background:linear-gradient(#b9bcb7,#b9bcb7) 0 3px/100% 2px no-repeat}
+.sw.oh::before,.sw.oh::after{content:"";position:absolute;bottom:0;width:3px;height:10px;border-radius:2px;background:#8a929a;left:3px}.sw.oh::after{left:auto;right:3px}
+.sw.ug{background:repeating-linear-gradient(90deg,#8a6a48 0 7px,transparent 7px 10px) 0 4px/100% 3px no-repeat,linear-gradient(#cdbb98,#cdbb98) 0 3px/100% 5px no-repeat}
+.sw.ss{background:linear-gradient(#163a4e,#163a4e) 0 4px/100% 3px no-repeat,#7fcfe0;border-radius:3px}
+.note{font-size:13px;color:var(--mute);margin:6px 0}
+#help p{margin:0 0 8px;font-size:14px}
+kbd{font:600 12px var(--round);background:#f1ecdd;border-radius:5px;padding:1px 6px}
+#card{left:12px;bottom:min(calc(var(--barH,64px) + 24px),55vh);width:min(320px,calc(100% - 24px));padding:12px 14px;z-index:2}
+#card h2{font:600 20px/1.1 var(--round);margin:4px 0 8px;padding-right:76px}
+#card .ct{display:flex;align-items:center;gap:7px;font:600 13px var(--round);color:var(--mute)}
+#card .ct i{width:11px;height:11px;border-radius:50%;background:var(--c)}
+#card .tools{position:absolute;top:8px;right:8px;display:flex;gap:4px}
+#card .tools button{min-height:30px;padding:2px 9px}
+#card.min #cardBody>:not(.ct):not(h2){display:none}
+#card.min h2{margin-bottom:0}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid var(--line);font-size:14px}
+.kv b{font-weight:800;text-align:right}
+.meter{height:9px;border-radius:5px;background:#eee7d4;margin:8px 0;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:5px;background:var(--c,var(--acc))}
+#card p{margin:8px 0 0;font-size:14px}
+#card .mute{color:var(--mute);font-size:13px}
+#bar{left:12px;right:12px;bottom:12px;padding:8px 10px 8px 14px;display:flex;align-items:center;gap:16px}
+#barBody{flex:1;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+#bar.min{left:auto;right:12px;padding:6px}
+#bar.min #barBody{display:none}
+#stats{display:flex;gap:16px;flex-wrap:wrap}
+#stats div{font-size:12px;color:var(--mute);line-height:1.15}
+#stats b{display:block;font:600 19px var(--round);color:var(--ink)}
+#mix{flex:1 1 240px;display:flex;height:20px;border-radius:10px;overflow:hidden;background:#eee7d4}
+#mix span{display:flex;align-items:center;justify-content:center;font:600 12px var(--round);color:#1f2a2a;overflow:hidden;white-space:nowrap;transition:flex-basis .5s}
+#bar{flex-wrap:wrap}
+#mixTap{flex:1 1 420px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;cursor:pointer;border-radius:12px;margin:-4px;padding:4px;transition:background .15s}
+#mixTap:hover{background:rgba(120,100,40,.07)}#mixTap:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+#mixChev{flex:none;font-size:12px;color:var(--mute);transition:transform .2s;margin-left:-8px}
+#mixTap[aria-expanded=true] #mixChev{transform:rotate(180deg)}
+#bar.min #mixMore{display:none}
+#bar.min #rp{display:none}
+#toast{left:50%;transform:translateX(-50%);top:16px;padding:10px 16px;z-index:6;font-size:14px;display:flex;flex-direction:column;gap:6px;max-width:min(520px,calc(100% - 24px))}
+#toast[hidden]{display:none}#toast input{font:13px var(--ui,inherit);padding:6px 8px;border:1px solid #e1d9c3;border-radius:8px;width:100%;min-width:260px;background:#fffdf6}
+.cis b i,.citile b i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:1px;box-shadow:0 0 0 1.5px #fffaf0,0 0 0 2.5px rgba(0,0,0,.12)}
+.citile{position:relative}.ciShow{display:block;margin-top:5px;font:600 12px var(--round);padding:3px 10px;border-radius:999px;min-height:26px}
+.ciShow[aria-pressed=true]{background:var(--ink);color:#fffaf0;border-color:transparent}
+.cimix{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:10px 0 4px;background:#eee7d4}
+#rp{flex:1 0 100%;display:grid;grid-template-columns:auto 1fr auto auto auto;align-items:center;gap:4px 10px;padding:2px 0 8px;border-bottom:1px solid #ece4cf;margin-bottom:2px}
+#rp[hidden]{display:none}
+#rp .rpc{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0;font-size:18px}
+#rpPlay{background:var(--ink);color:#fffaf0;border-color:transparent}#rpPlay:disabled{opacity:.45}
+#rpTrack{position:relative;height:34px}
+#rpSpark{position:absolute;left:9px;right:9px;top:3px;height:24px;width:calc(100% - 18px);border-radius:6px;background:#f3ecda}
+#rpRange{position:absolute;inset:0;width:100%;height:34px;margin:0;background:transparent;-webkit-appearance:none;appearance:none;cursor:pointer}
+#rpRange::-webkit-slider-runnable-track{height:34px;background:transparent}
+#rpRange::-moz-range-track{height:34px;background:transparent}
+#rpRange::-webkit-slider-thumb{-webkit-appearance:none;width:6px;height:34px;border-radius:3px;background:var(--ink);box-shadow:0 0 0 2px #fffaf0,0 2px 6px rgba(0,0,0,.25)}
+#rpRange::-moz-range-thumb{width:6px;height:34px;border-radius:3px;background:var(--ink);border:0;box-shadow:0 0 0 2px #fffaf0,0 2px 6px rgba(0,0,0,.25)}
+#rpRange:focus-visible{outline:3px solid var(--acc);outline-offset:2px;border-radius:8px}
+#rpRange:disabled{cursor:progress;opacity:.6}
+#rpTime{font:600 14px var(--round);color:var(--ink);min-width:104px;text-align:right;font-variant-numeric:tabular-nums}
+#rp.past #rpTime{color:#a2581c}
+.rpl{border-radius:999px;padding:4px 12px;min-height:30px;font:600 13px var(--round)}
+.rpl:not(:disabled){background:var(--acc);color:#fff;border-color:transparent}
+#rpNote{grid-column:1/-1;margin:0;font-size:12px;color:var(--mute)}
+.rpb{display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:999px;font:600 13px var(--round);flex:none}
+.rpb.on,#icpanelBtn[aria-expanded=true]{background:var(--ink);color:#fffaf0;border-color:transparent}
+#live.past i{background:#e08a3a}
+#mixMore{flex:1 0 100%;max-height:min(62vh,520px);overflow:auto;padding:4px 2px 10px;border-bottom:1px solid #ece4cf;margin-bottom:2px}
+#mixMore h2{margin:0;font:600 17px var(--round);color:var(--ink)}
+#mixMore .sub{font-size:12.5px;color:var(--mute);margin:2px 0 10px}
+.mtiles{display:flex;gap:8px;margin:0 0 10px;flex-wrap:wrap}
+.mtiles div{flex:1 1 90px;background:#f6f0df;border-radius:10px;padding:6px 10px;font-size:12px;color:var(--mute);line-height:1.2}
+.mtiles b{display:block;font:600 18px var(--round);color:var(--ink)}
+.mrows{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:auto minmax(120px,200px) 1fr auto auto;gap:5px 10px;align-items:center}
+.mrows li{display:contents}
+.mrows .sw{width:12px;height:12px;border-radius:4px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.mrows .nm{font-size:14px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrows .mt{height:8px;border-radius:4px;background:#eee7d4;overflow:hidden}.mrows .mt i{display:block;height:100%;border-radius:4px}
+.mrows .gw{font-size:13px;color:var(--mute);text-align:right;font-variant-numeric:tabular-nums}
+.mrows .pc{font:600 14px var(--round);color:var(--ink);text-align:right;min-width:3.2em;font-variant-numeric:tabular-nums}
+.mrows li.zero .nm,.mrows li.zero .pc{color:var(--mute);font-weight:400}
+#mixMore .note{font-size:12px;color:var(--mute);margin:10px 0 0}#mixMore .note a{color:var(--mute)}
+#src{font-size:12px;color:var(--mute)}#src a{color:var(--mute)}
+#loading{position:fixed;inset:0;display:grid;place-items:center;font:600 24px var(--round);color:#24553f;background:#bfe6f2;z-index:9;transition:opacity .6s}
+.ic{width:18px;height:18px;flex:none;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#hud .row{gap:5px}
+#hud h1{display:flex;align-items:center;gap:7px;white-space:nowrap}
+#menuBtn{display:flex;align-items:center;gap:5px;padding:5px 11px 5px 8px;border-radius:999px;font-size:13.5px;flex:none}#menuBtn .ic{width:18px;height:18px}
+@media(max-width:999px){#hud h1 .hp{display:none}}
+@media(min-width:1000px){#hud{width:540px}}
+@media(max-width:540px){#hud h1 .tt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+@media(max-width:340px){#wpanelBtn .st{display:none}#wpanelBtn{padding:5px 7px}}
+@media(max-width:460px){#menuBtn span{display:none}#menuBtn{padding:6px 8px;min-width:36px;justify-content:center}}
+#liveDot{width:9px;height:9px;border-radius:50%;background:#b8c2bf;flex:none}
+#liveDot.on{background:#34c07a;box-shadow:0 0 0 3px rgba(52,192,122,.22)}
+#skyBtn{display:flex;align-items:center;gap:5px;padding:5px 10px 5px 7px;border-radius:999px;font-size:13.5px;white-space:nowrap}
+#skyBtn .si svg{width:20px;height:20px;display:block}
+.sbox{position:relative;margin-top:10px}
+.sbox .ic{position:absolute;left:11px;top:9px;color:var(--mute);pointer-events:none}
+#q{width:100%;font:600 14.5px var(--round);color:var(--ink);background:#f6f2e6;border:2px solid transparent;border-radius:12px;padding:7px 34px 7px 36px;min-height:38px}
+#q::placeholder{color:#8a948f}
+#q:focus{outline:none;border-color:#f2b33d;background:#fff}#q:focus-visible{box-shadow:0 0 0 2px #8a5a00}#c:focus-visible{outline:3px solid #f2b33d;outline-offset:-4px}
+#qClear{position:absolute;right:4px;top:4px;min-height:30px;min-width:30px;padding:0;background:transparent;box-shadow:none;color:var(--mute);font-size:18px}
+#results{list-style:none;margin:6px 0 0;padding:4px;max-height:min(330px,52vh);overflow:auto;background:#fff;border-radius:12px;box-shadow:0 6px 20px rgba(30,40,40,.16);position:absolute;left:0;right:0;z-index:5}
+#results li{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:9px;cursor:pointer;font-size:14.5px}
+#results li[aria-selected=true]{background:#f1ecdd}
+#results li i{width:11px;height:11px;border-radius:50%;background:var(--c);flex:none}
+#results li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#results li small{color:var(--mute);font-size:12.5px;white-space:nowrap}
+#results li mark{background:none;color:var(--acc);font-weight:800}
+#results .rh{font:600 12px var(--round);color:var(--mute);text-transform:uppercase;letter-spacing:.04em;padding:6px 9px 3px;cursor:default}
+#results .none{color:var(--mute);cursor:default}
+#hudBody{margin-top:2px}
+.drawer,#sky,#wpanel,#icpanel{z-index:4}
+#tour{position:fixed;right:12px;bottom:calc(var(--barH,70px) + 22px);width:380px;max-width:calc(100% - 24px);max-height:calc(100% - 190px);overflow:hidden;padding:12px 16px 14px;z-index:5;display:flex;flex-direction:column}#tour[hidden]{display:none}
+#tour>*{flex:none}#tour #tourBody{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;margin-right:-8px;padding-right:8px}
+/* during the journey: the search and scenario panel fold away and the bottom bar turns grey */
+body.touring #hud .sbox,body.touring #hudBody,body.touring #hudMin{display:none}
+body.touring #bar{filter:grayscale(1);transition:filter .25s}body.touring #bar:hover,body.touring #bar:focus-within{filter:none}
+#tour .trow{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--mute)}#tour .trow .icon{margin-left:auto}
+#tourDots{display:flex;gap:4px}#tourDots i.gap{margin-left:5px}
+#tourProg{height:3px;border-radius:2px;background:rgba(127,140,150,.2);margin:10px 0 0;overflow:hidden}#tourProg i{display:block;height:100%;width:0;background:#277b5b}
+#tourPlay{display:flex;align-items:center;gap:6px;min-width:0!important}#tourPlay svg{width:14px;height:14px;fill:currentColor}
+.tvis{margin:8px 0}.tmix{display:flex;align-items:center;gap:14px}.tmix ul{list-style:none;margin:0;padding:0;flex:1;font-size:13.5px}.tmix li{display:flex;align-items:center;gap:7px;padding:2px 0}.tmix li b{margin-left:auto}
+.tmix i,.tkey i{width:10px;height:10px;border-radius:3px;flex:none;display:inline-block}.tdn{font:700 20px var(--round);fill:currentColor}.tdu{font-size:9.5px;fill:currentColor;opacity:.65}
+.tlad{list-style:none;padding:0;display:grid;gap:2px;font-size:12.5px}.tlad li{display:flex;justify-content:space-between;padding:3px 8px;border-radius:6px;color:var(--mute)}.tlad li.fade{opacity:.6}.tlad li.on{background:rgba(255,200,60,.22);color:var(--ink);font-weight:600}
+.tfq{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.tbal text{font-size:9px}
+.twave{margin:6px 0 4px}.twave svg{width:100%;height:40px;display:block;overflow:hidden}.twave span{font-size:12px;color:var(--mute)}
+.twv{animation:twv 1.6s linear infinite}@keyframes twv{to{transform:translateX(-80px)}}
+.tfqmsg{min-height:3em}.fqgo:disabled{opacity:.55}
+@media (prefers-reduced-motion:reduce){.twv{animation:none}}
+.tfq{display:flex;align-items:center;gap:12px}.tfq p{margin:0!important;font-size:12.5px!important}.tfq .tbig{font:700 26px var(--round)!important}.tbig small{font-size:14px}.tneedle{transition:all .8s}
+.tket{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}.tket svg{width:100%;height:auto;animation:kpop .45s both;animation-delay:calc(var(--k)*.09s)}
+@keyframes kpop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.tkey{list-style:none;padding:0;margin:4px 0;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px}.tkey li{display:flex;align-items:center;gap:5px}
+.tkey.tlines{flex-direction:column;gap:5px;margin:6px 0 10px;font-size:13.5px}.tkey.tlines i{width:22px;height:7px;border-radius:4px}
+.tcty{list-style:none;margin:6px 0 10px;padding:0}.tcty li{display:flex;justify-content:space-between;gap:10px;font-size:14px;border-bottom:1px solid var(--line);padding:4px 0}.tcty li:last-child{border-bottom:0}.tcty span{color:var(--mute);text-align:right}
+@media (prefers-reduced-motion:reduce){.tket svg{animation:none}.tneedle{transition:none}}#tourDots i{width:7px;height:7px;border-radius:50%;background:rgba(127,140,150,.3)}#tourDots i.done{background:rgba(39,123,91,.5)}#tourDots i.on{background:#277b5b;width:16px;border-radius:4px}
+#tourH{font:600 20px var(--round);margin:4px 0 2px}
+#tourBody .tlist li{margin:3px 0}#tourBody .t2go{margin-top:2px}
+#tourBody p{margin:6px 0;font-size:14.5px;line-height:1.45}#tourBody ul{margin:4px 0;padding-left:20px;font-size:14.5px;line-height:1.5}
+#tour .tbtns{display:flex;justify-content:space-between;gap:10px;margin-top:10px}#tour .tbtns button{min-width:96px;padding:8px 14px}
+.lb.street{--c:#277b5b;font-size:12.5px;pointer-events:auto;cursor:pointer}
+@media (min-width:701px) and (max-width:904px){#tour{max-height:calc(100% - var(--barH,70px) - 112px)}}
+@media (max-width:700px){#tour{left:0!important;right:0;bottom:0;width:auto;max-width:none;max-height:52%;border-radius:20px 20px 0 0}body.touring #bar{visibility:hidden}}
+#icpanel{width:360px;padding:12px 14px;max-height:calc(100% - 150px);overflow:auto}
+#icpanel:not(.sheet){top:auto}
+.icby{margin:6px 0 0;font-size:13.5px;font-weight:600}.icby span{display:block;font-size:12px;font-weight:400;color:var(--mute)}
+.icl{list-style:none;margin:10px 0 4px;padding:0}
+.icl li{display:grid;grid-template-columns:1fr 84px 92px;align-items:center;gap:8px;padding:5px 0;border-top:1px solid var(--line,rgba(127,127,127,.18));font-size:13.5px}
+.icl small{display:block;font-size:11.5px;color:var(--mute);font-weight:400}
+.icl b{text-align:right;font-weight:600}
+.icbar{position:relative;height:10px;border-radius:5px;background:var(--chip,rgba(127,140,150,.14))}
+.icbar::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:currentColor;opacity:.35}
+.icbar i,.ickey i{position:absolute;top:0;bottom:0;border-radius:5px}
+.im{background:#4b8fd6}.ex{background:#e98b3a}
+.ickey{display:flex;gap:14px;font-size:12px;color:var(--mute);margin:4px 0 8px}.ickey i{position:static;display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
+.icfig{margin:8px 0 0}.icfig svg{width:100%;height:auto;display:block}.icfig .ict{font-size:10px;fill:currentColor;opacity:.6}
+.icfig figcaption{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute);margin-top:2px}
+#sky{width:344px;padding:12px 14px}
+#sky:not(.sheet){top:70px;left:12px}
+#wpanel{width:330px;padding:12px 14px}
+#wpanel:not(.sheet){top:70px;left:12px}
+#skyBtn .st{display:none}#skyBtn{padding:5px 8px}
+#wpanelBtn{display:flex;align-items:center;gap:5px;padding:5px 10px 5px 6px;border-radius:999px;font-size:13.5px;white-space:nowrap}
+#wpanelBtn.wait .cmpA{opacity:.35}
+.cmp .cmpR{fill:var(--chip,rgba(127,140,150,.12));stroke:currentColor;stroke-opacity:.35;stroke-width:3}
+.cmp .cmpA{fill:#2b7bd0}.cmp .cmpT{stroke:currentColor;stroke-opacity:.45;stroke-width:2}
+.cmp text{font:700 13px var(--round);fill:currentColor;opacity:.75}
+.wtop{display:flex;align-items:center;gap:16px;margin:6px 0 4px}
+.wbig{font:700 34px var(--round);margin:0;line-height:1}.wbig small{font-size:16px;font-weight:600}
+.wsub{margin:4px 0 0;font-size:14px}
+.wchk{display:flex;align-items:center;gap:8px;margin:10px 0 2px;font-size:14px;cursor:pointer}
+.wchk input{width:18px;height:18px;accent-color:#2b7bd0}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#f1ecdd;border-radius:12px;padding:3px}
+.seg button{background:transparent;box-shadow:none;font-size:13px;padding:5px 4px;min-height:32px}
+#todSeg button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 5px;min-height:52px;font-size:12px}#todSeg button svg{width:24px;height:24px;flex:none}
+.seg button[aria-checked=true]{background:#fff;color:#24553f;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.wgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.wgrid button[data-k=live]{grid-column:span 2}
+@media(max-width:420px){.wgrid{grid-template-columns:repeat(4,1fr)}}
+.wgrid button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 5px;font-size:11.5px;min-height:56px;background:#f6f2e6}
+.wgrid button svg{width:26px;height:26px}
+.wgrid button[aria-checked=true]{background:#dff0e7;box-shadow:inset 0 0 0 2px var(--acc);color:#1f5a40}
+.ltabs{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:#f1ecdd;border-radius:12px;padding:3px;margin:6px 0 8px}
+.ltabs button{background:transparent;box-shadow:none;font-size:13.5px;min-height:32px;padding:4px}
+.ltabs button[aria-selected=true]{background:#fff;color:#24553f;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.pane .tg{min-height:38px}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.chips.one{grid-template-columns:1fr}
+.chip{display:flex;align-items:center;gap:7px;text-align:left;padding:5px 8px;min-height:40px;font:600 13px/1.15 var(--round);background:#f6f2e6;border-radius:10px}
+.chip i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none;box-shadow:0 0 0 2px var(--c)}
+.chip .sw{width:26px}
+.chip span{display:flex;flex-direction:column;overflow:hidden}
+.chip small{font:500 11.5px/1.2 "Nunito",system-ui,sans-serif;color:var(--mute)}
+.chip[aria-pressed=true]{color:var(--ink);background:#fff;box-shadow:inset 0 0 0 1.5px #d9d0b8,inset 0 -2px 0 rgba(0,0,0,.06)}
+.chip[aria-pressed=false]{color:#98a29e}
+.chip[aria-pressed=false] i{background:transparent;box-shadow:inset 0 0 0 2px #b9c0bd}
+.chip[aria-pressed=false] .sw{opacity:.3}
+.mini{align-items:center}
+.lab{font:600 13px var(--round);color:var(--mute);margin:12px 0 6px}
+.grab{display:none}
+.tg.lg{min-height:40px;gap:10px}
+.tg .nm{display:flex;flex-direction:column;line-height:1.2}
+.tg .nm small{margin:0;font-size:12px;color:var(--mute)}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--c);flex:none;box-shadow:inset 0 -2px 0 rgba(0,0,0,.15)}
+.switch{appearance:none;-webkit-appearance:none;width:36px!important;height:21px!important;border-radius:999px;background:#d8d1bd;position:relative;margin-left:auto!important;cursor:pointer;transition:background .15s}
+.switch::after{content:"";position:absolute;left:2px;top:2px;width:17px;height:17px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .15s}
+.switch:checked{background:var(--acc)}.switch:checked::after{transform:translateX(15px)}
+.switch:focus-visible{outline:3px solid #f2b33d;outline-offset:2px}
+.mini{display:flex;gap:6px;margin:2px 0 4px}.mini button{min-height:28px;padding:3px 10px;font-size:12.5px}
+.key{display:flex;align-items:center;gap:10px;font-size:13.5px;margin:6px 0;color:var(--ink)}
+.key .th{width:34px;display:flex;flex-direction:column;gap:4px;flex:none}
+.key .th i{display:block;background:#b9bcb7;border-radius:2px}
+.key .grad{height:9px;border-radius:5px;flex:1}
+.key.ends{margin-top:2px;display:flex;justify-content:space-between;font-size:12px;color:var(--mute)}
+.pulse{width:34px;height:6px;border-radius:3px;flex:none;background:repeating-linear-gradient(90deg,#d3d6d1 0 6px,#fff 6px 10px)}
+#card{box-shadow:inset 0 5px 0 var(--c,#e7dfc9),0 3px 0 rgba(60,50,20,.13),0 10px 28px rgba(30,40,40,.18);padding-top:16px}
+#card .tools button{display:flex;align-items:center;justify-content:center}
+#hint{left:50%;transform:translateX(-50%);bottom:84px;padding:10px 12px 10px 16px;display:flex;align-items:center;gap:12px;z-index:3;max-width:calc(100% - 24px);font-size:14px}
+#hint b{font-family:var(--round);font-weight:600}
+#hint button{flex:none}
+#scrim{position:fixed;inset:0;background:rgba(20,32,32,.28);z-index:3}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media(max-width:460px){h1 .hp{display:none}}
+@media(max-width:700px){
+ #hud{padding:10px 12px}h1{font-size:20px}#headline{font-size:14px}
+ #skyBtn .st{display:none}#skyBtn{padding:5px 8px}#wpanelBtn{padding:5px 9px 5px 6px}#wpanelBtn .u{display:none}
+ .tabs button{font-size:12.5px;min-height:32px;padding:4px 6px}
+ #barBody{gap:6px 8px}#stats{gap:12px;flex:none}#stats b{font-size:16px}#src{display:none}
+ /* phones: keep the map in view: two headline figures beside the mix bar, icon-only buttons, search behind an icon */
+ #stats>div:nth-child(n+3){display:none}#mixTap{flex-wrap:nowrap!important}#mix{flex:1 1 auto;min-width:0}
+ #bar{padding:6px 8px 6px 10px;gap:6px}#barBody .rpb{padding:6px 9px;min-height:36px}#barBody .rpb .bl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ #hud .sbox{display:none}#hud.srch .sbox{display:block}#hud{padding:8px 10px!important}
+ #rp{grid-template-columns:auto 1fr auto auto;gap:4px 8px}#rpTime{grid-column:1/-1;grid-row:2;text-align:left;min-width:0;font-size:13px}#rpNote{grid-row:3}#rpClose{display:none!important}
+ #mixTap{gap:8px 12px;flex-basis:100%}#mixMore{max-height:52vh}.mrows{grid-template-columns:auto 1fr 56px auto auto;gap:5px 8px}.mrows .nm{font-size:13.5px}
+ #card{bottom:min(calc(var(--barH,100px) + 24px),55vh);left:12px;right:12px;width:auto}
+ .drawer,#sky,#wpanel,#icpanel{left:0!important;bottom:0!important;max-height:78%!important;right:0;top:auto!important;bottom:0;width:auto;max-height:78%;border-radius:20px 20px 0 0;padding-top:4px;transition:transform .22s ease;overflow:auto;z-index:4}
+ .drawer.drag,#sky.drag,#wpanel.drag,#icpanel.drag{transition:none}
+ #layers{max-height:56%}
+ #scrim.clear{background:transparent}
+ .grab{display:block;width:100%;height:22px;border:0;background:transparent;box-shadow:none;position:sticky;top:0;cursor:grab;padding:0;min-height:22px}
+ .grab::before{content:"";display:block;margin:8px auto 0;width:42px;height:5px;border-radius:3px;background:#d8d1bd}
+ #hint{bottom:120px;width:calc(100% - 24px);font-size:13.5px}
+ body.sheet #bar,body.sheet #card,body.sheet #hint{visibility:hidden}
+}
+@media(min-width:701px){#qBtn{display:none}}
+@media(max-width:380px){#hud h1{font-size:17px;gap:5px}#skyBtn{padding:4px 6px;gap:2px}#skyBtn .si svg{width:18px;height:18px}#hud .icon,#hud .chev{min-width:33px;padding:6px 7px}}
+@media (prefers-reduced-motion:reduce){#mix span,#mixChev,#mixTap,summary::after,.switch,.switch::after,.drawer,#sky,#wpanel,#icpanel{transition:none!important}}
+
+/* 2D lite map */
+#lite{position:fixed;inset:0;width:100%;height:100%;touch-action:none;outline:none;cursor:grab}#lite:active{cursor:grabbing}#lite:focus-visible{outline:3px solid #f2b33d;outline-offset:-4px}
+#liteAsk,#noGL{left:50%;transform:translateX(-50%);bottom:calc(var(--barH,70px) + 22px);width:min(420px,calc(100% - 24px));padding:12px 14px;z-index:30;font-size:14px}#liteAsk p,#noGL p{margin:0 0 8px}#liteAsk .row,#noGL .row{display:flex;gap:8px;flex-wrap:wrap}#liteAsk .row button,#noGL .row button{min-height:38px}#noGL{position:fixed;bottom:calc(var(--barH,70px) + 22px);width:min(440px,calc(100% - 24px));padding:12px 14px;z-index:30;font-size:14px}#liteAsk .note{margin:8px 0 0}
+/* text view */
+.skip{position:fixed;left:12px;top:-60px;z-index:60;background:var(--ink);color:#fffaf0;font:600 14px var(--round);padding:10px 14px;border-radius:10px;text-decoration:none}.skip:focus{top:12px;outline:3px solid #f2b33d;outline-offset:2px}
+#tv{position:fixed;inset:0;z-index:50;background:#fbf8ef;overflow:auto;color:var(--ink)}
+.tvin{max-width:900px;margin:0 auto;padding:0 18px 40px}
+.tvbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.tvhead{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;justify-content:space-between;background:#fbf8ef;padding:14px 0 10px;border-bottom:2px solid var(--line)}
+#tvH{margin:0;font:600 22px var(--round)}#tvH:focus{outline:none}
+.tvx{font:600 14px var(--round);padding:8px 14px;min-height:40px;border-radius:12px;background:var(--acc);color:#fff;border:0;flex-shrink:0}
+.tvx:hover{background:#1f6a4d}
+#tv h3{font:600 17px var(--round);margin:26px 0 8px}
+.tvwhen{margin:14px 0 4px;font-size:14px;color:var(--mute)}.tvlead{font-size:17px;margin:6px 0 0;line-height:1.45}
+.tvkv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin:0}
+.tvkv div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px}.tvkv dt{font-size:13px;color:var(--mute)}.tvkv dd{margin:2px 0 0;font:600 16px var(--round)}
+.tvwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}.tvwrap:focus-visible{outline:3px solid #f2b33d;outline-offset:2px}
+#tv table{border-collapse:collapse;width:100%;font-size:14px}
+#tv th,#tv td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+#tv tbody th{font-weight:600}#tv tbody tr:nth-child(even){background:rgba(231,223,201,.25)}#tv tfoot th,#tv tfoot td{font-weight:700;border-bottom:0}
+#tv thead th{font-size:13px;color:var(--mute);font-weight:600;white-space:nowrap}
+#tv .n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+#tvSt td:last-child{min-width:190px}#tvSt td:nth-child(2){min-width:96px}
+#tv .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px;vertical-align:0}
+#tv thead button{all:unset;cursor:pointer;color:inherit;font:inherit;padding:2px 0;border-radius:4px}#tv thead button:focus-visible{outline:3px solid #f2b33d;outline-offset:2px}
+#tv thead .n button{text-align:right}
+.tvctl{display:flex;flex-wrap:wrap;gap:10px 16px;margin:0 0 6px}.tvctl label{display:flex;align-items:center;gap:8px;font-size:14px}
+.tvctl input{font:500 14px var(--round);padding:6px 10px;border:2px solid var(--line);border-radius:10px;min-height:36px;background:#fff;color:var(--ink)}
+#tv .mute{font-size:13px;color:var(--mute);margin:8px 0}
+.tvopen{width:100%;margin:2px 0 10px;font:600 14px var(--round);min-height:38px;border-radius:12px}
+.tvopen.inl{width:auto;margin:0;min-height:30px;padding:2px 10px;font-size:13.5px}
+@media (max-width:700px){.tvin{padding:0 12px 30px}#tvH{font-size:18px}#tv th,#tv td{padding:6px 8px}}
+
+/* loading screen: the turbine and bar animate with transforms so they keep moving while the map is built */
+#loading{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;background:radial-gradient(ellipse at 50% 38%,#d9f1f7 0,#bfe6f2 55%,#a9dbe9 100%)}
+#loading .ldart{position:relative;width:120px;height:150px;margin-bottom:6px}
+#loading .ldtower{position:absolute;left:0;top:0;width:120px;height:150px}
+#loading .ldrotor{position:absolute;left:30px;top:16px;width:60px;height:60px;animation:ldspin 2.4s linear infinite;will-change:transform}
+#loading .ldrotor svg{width:100%;height:100%;display:block}
+#loading .ldt{font:600 30px/1.1 var(--round);color:#24553f;margin:0}
+#loading .lds{font:600 16px var(--round);color:#3c6b58;margin:4px 0 18px}
+#loading .ldbar{width:min(260px,70vw);height:8px;border-radius:999px;background:rgba(36,85,63,.15);overflow:hidden}
+#loading .ldbar i{display:block;width:40%;height:100%;border-radius:999px;background:#277b5b;animation:ldbar 1.5s ease-in-out infinite;will-change:transform}
+#loading .ldtip{font:500 14.5px/1.4 "Nunito",system-ui,sans-serif;color:#35514a;margin:16px 20px 0;max-width:420px;text-align:center;min-height:2.8em}
+/* the loading screen wears the main menu's look: sky over sea, clouds, white capitals, orange accents */
+#loading{background:linear-gradient(#2369b8,#5fa3dc 52%,#9ccbe6 70%,#4a8fc8 70%,#2d6ea8);color:#fff;overflow:hidden}
+#loading::before,#loading::after{content:"";position:absolute;background:#fff;border-radius:999px;opacity:.92;box-shadow:40px -18px 0 6px #fff,86px 2px 0 -2px #fff}
+#loading::before{width:120px;height:38px;left:8%;top:16%}#loading::after{width:96px;height:30px;right:14%;top:27%;opacity:.8}
+#loading .ldtower *{fill:#fff;stroke:rgba(20,60,110,.3)}#loading .ldtower ellipse{fill:rgba(10,40,80,.25);stroke:none}
+#loading .ldrotor svg *{fill:#fff;stroke:rgba(20,60,110,.3)}
+#loading .ldt{font:700 40px/1 var(--round);letter-spacing:.06em;text-transform:uppercase;color:#fff;text-shadow:0 2px 12px rgba(10,40,80,.45);text-align:center}
+#loading .lds{font:600 13.5px/1.3 var(--round);letter-spacing:.14em;text-transform:uppercase;color:#e7f2fb;text-shadow:0 1px 6px rgba(10,40,80,.5);margin:8px 0 22px}
+#loading .ldbar{background:rgba(255,255,255,.28)}#loading .ldbar i{background:#ffb547}
+#loading .ldtip{color:#fff;font-weight:600;text-shadow:0 1px 6px rgba(10,40,80,.6)}
+#loading .ldart,#loading p,#loading .ldbar{position:relative;z-index:1}
+@media (max-width:700px){#loading .ldt{font-size:30px}#loading .lds{font-size:12px}}
+#loading .lderr{color:#fff!important;background:rgba(138,42,28,.85);padding:8px 14px;border-radius:12px;font:600 17px var(--round);color:#8a2a1c;max-width:440px;text-align:center;margin:14px 20px 0}
+@keyframes ldspin{to{transform:rotate(360deg)}}
+@keyframes ldbar{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
+@media (prefers-reduced-motion:reduce){#loading .ldrotor,#loading .ldbar i{animation:none}#loading .ldbar i{width:100%;opacity:.5}}
+/* main menu: a full-screen title screen, like a video game */
+#welcome{position:fixed;inset:0;z-index:8;overflow:hidden;background:linear-gradient(#2369b8,#5fa3dc 55%,#9ccbe6 75%,#6f9a45 75%);color:#fff}
+#welcome[hidden]{display:none}
+#wlTurb{position:absolute;inset:0;width:100%;height:100%;display:block}
+#welcome::after{content:"";position:absolute;top:0;bottom:0;right:0;width:60%;background:radial-gradient(closest-side at 62% 50%,rgba(8,30,60,.32),rgba(8,30,60,0));pointer-events:none}
+#welcome .wlin,.wlwind,.wlfine{z-index:1}
+#welcome .wlin{position:absolute;right:max(5vw,24px);top:24px;bottom:64px;width:min(380px,44vw);overflow:auto;text-align:center;padding:8px;display:flex;flex-direction:column}
+#welcome .wlin>:first-child{margin-top:auto}#welcome .wlin>:last-child{margin-bottom:auto}
+.wllogo{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0 0 18px}
+.wllogo svg{width:58px;height:58px;filter:drop-shadow(0 2px 6px rgba(10,40,80,.35))}
+#wlH{font:700 44px/.95 var(--round);letter-spacing:.06em;text-transform:uppercase;margin:0;color:#fff;text-shadow:0 2px 12px rgba(10,40,80,.45)}
+#wlH:focus{outline:none}
+.wllead{margin:6px 0 0;font:600 13.5px/1.3 var(--round);letter-spacing:.14em;text-transform:uppercase;color:#e7f2fb;text-shadow:0 1px 6px rgba(10,40,80,.5)}
+.wlmenu{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0;padding:0;list-style:none}
+.wlmenu button{all:unset;box-sizing:border-box;cursor:pointer;position:relative;font:600 19px/1 var(--round);letter-spacing:.12em;text-transform:uppercase;color:#fff;padding:9px 26px;min-height:40px;text-shadow:0 1px 8px rgba(10,40,80,.55);transition:color .15s,transform .15s}
+.wlmenu button::before{content:"";position:absolute;left:6px;top:50%;width:0;height:0;border:6px solid transparent;border-left:9px solid #ffb547;transform:translateY(-50%);opacity:0;transition:opacity .15s}
+.wlmenu button:hover,.wlmenu button:focus-visible,.wlmenu button[aria-expanded="true"]{color:#ffb547;transform:scale(1.04)}
+.wlmenu button:focus-visible::before,.wlmenu button:hover::before{opacity:1}
+.wlmenu button:focus-visible{outline:none}
+.wlmenu button::after{content:"";position:absolute;left:26px;right:26px;bottom:3px;height:2px;border-radius:2px;background:#ffb547;transform:scaleX(0);transition:transform .2s}
+.wlmenu button:focus-visible::after{transform:scaleX(1)}
+.wlpage{text-align:left;background:rgba(255,253,246,.96);color:var(--ink);border-radius:16px;box-shadow:0 18px 48px rgba(10,30,60,.35);padding:16px 18px 14px;display:flex;flex-direction:column;min-height:0;max-height:100%}
+.wlpage h3{font:700 19px var(--round);letter-spacing:.1em;text-transform:uppercase;color:#24553f;margin:0 0 10px}.wlpage h3:focus{outline:none}
+.wlpbody{overflow:auto;font-size:14px;line-height:1.45;min-height:0;flex:1 1 auto;padding-right:4px}
+.wlpbtns{display:flex;gap:8px;margin-top:12px}.wlpbtns button{flex:1;font:600 14.5px var(--round);min-height:42px;border-radius:12px}
+.wlpage[hidden],.wlmenu[hidden]{display:none}
+#welcome.paged .wlin{width:min(560px,60vw);right:max(4vw,20px)}#welcome.paged .wllogo{margin-bottom:10px}#welcome.paged .wllogo svg{width:40px;height:40px}#welcome.paged #wlH{font-size:30px}
+.wllist{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:9px}
+.wllist li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}
+.wllist svg{width:30px;height:30px;display:block}
+.wlnote{font-size:13px;color:var(--mute);background:#f4efe1;border-radius:12px;padding:8px 11px;margin:0}
+.wlwind{position:absolute;left:max(3vw,16px);bottom:18px;margin:0;font:600 13px/1.3 var(--round);letter-spacing:.06em;text-transform:uppercase;color:#fff;text-shadow:0 1px 6px rgba(10,40,80,.7)}.wlwind:empty{display:none}
+.wlwind b{color:#ffb547;font-size:15px}
+.wlfine{position:absolute;right:max(3vw,16px);bottom:18px;margin:0;max-width:420px;text-align:right;font-size:11.5px;color:#eef5fb;text-shadow:0 1px 5px rgba(10,40,80,.8)}
+@media (max-width:700px){
+ #welcome::after{display:none}
+ #welcome .wlin{left:0;right:0;top:auto;bottom:0;width:auto;max-height:72%;display:block;padding:20px 16px 52px;background:linear-gradient(rgba(12,34,60,0),rgba(12,34,60,.55) 22%,rgba(12,34,60,.78))}
+ .wllogo{margin-bottom:12px}.wllogo svg{width:44px;height:44px}#wlH{font-size:32px}.wllead{font-size:12px}
+ .wlmenu button{font-size:17px;padding:8px 24px}
+ #welcome.paged .wlin{width:auto;right:0;max-height:88%;display:flex;flex-direction:column}#welcome.paged .wllogo{display:none}
+ .wlwind{left:0;right:0;top:14px;bottom:auto;text-align:center}
+ .wlfine{left:16px;right:16px;bottom:10px;text-align:center;max-width:none;font-size:11px}}
+@media (max-height:560px) and (min-width:701px){#wlH{font-size:34px}.wllogo svg{width:42px;height:42px}.wlmenu button{padding:6px 24px;min-height:34px}}
+/* about panel */
+#about.drawer{width:380px}
+#settings.drawer{width:340px}#setBody .tg,#wlSetBody .tg{min-height:40px}#wlSetBody .tvopen{max-width:340px}
+#hamMenu{position:fixed;z-index:30;min-width:190px;padding:6px;display:flex;flex-direction:column;gap:2px;background:var(--card,#fffdf6);border-radius:14px;box-shadow:0 10px 30px rgba(10,30,60,.28);border:1px solid var(--line)}
+#hamMenu[hidden]{display:none}
+#hamMenu button{text-align:left;border:0;background:none;font:600 15px var(--round);padding:10px 12px;min-height:44px;border-radius:10px;color:var(--ink)}
+#hamMenu button:hover,#hamMenu button:focus-visible{background:#e8f3ec;outline:none}
+.ver{font-size:12px;color:var(--mute)}
+:is(#about,#wlAboutBody) details{border-top:1px solid var(--line);padding:2px 0}
+:is(#about,#wlAboutBody) details:first-of-type{border-top:0}
+:is(#about,#wlAboutBody) summary{font:600 15.5px var(--round);padding:9px 0;cursor:pointer}
+:is(#about,#wlAboutBody) p,:is(#about,#wlAboutBody) li{font-size:14px;margin:0 0 8px}
+:is(#about,#wlAboutBody) ul{padding-left:18px;margin:0 0 8px}
+:is(#about,#wlAboutBody) dl{margin:0 0 8px}:is(#about,#wlAboutBody) dt{font-weight:800;font-size:14px}:is(#about,#wlAboutBody) dd{margin:0 0 8px;font-size:14px}
+:is(#about,#wlAboutBody) .tag{display:inline-block;font:600 11.5px/1 var(--round);text-transform:uppercase;letter-spacing:.04em;padding:3px 7px;border-radius:999px;margin-right:4px;vertical-align:1px;color:#fff}
+:is(#about,#wlAboutBody) .t-m{background:#277b5b}:is(#about,#wlAboutBody) .t-d{background:#2f6f9a}:is(#about,#wlAboutBody) .t-e{background:#8a5a12}:is(#about,#wlAboutBody) .t-x{background:#6b4f8f}:is(#about,#wlAboutBody) .t-i{background:#5f6d69}
+.aboutopen{width:100%;margin:2px 0 10px;font:600 14px var(--round);min-height:38px;border-radius:12px}
+#srcAbout{all:unset;cursor:pointer;color:var(--mute);text-decoration:underline;font-size:12px}#srcAbout:focus-visible{outline:3px solid #f2b33d;outline-offset:2px;border-radius:3px}
+</style>
+</head>
+<body>
+<a href="#tv" class="skip" id="tvSkip">Skip to a text view of the data</a>
+<main id="map" aria-label="Map"><canvas id="c" tabindex="0" role="img" aria-label="3D map of the GB electricity system. Use the arrow keys to pan, plus and minus to zoom, or search for a station."></canvas>
+<canvas id="lite" tabindex="0" role="img" aria-label="2D map of the GB electricity system. Drag or use the arrow keys to pan, scroll or plus and minus to zoom, or search for a station." style="display:none"></canvas>
+<div id="labels" aria-hidden="true" tabindex="-1"></div></main>
+<div id="noGL" class="panel" role="region" aria-label="About this map" hidden><p><b>Showing the 2D map.</b> This browser can’t draw the 3D map, because WebGL is unavailable or turned off. Everything else works: the live figures, cards, replay and carbon layer.</p><div class="row"><button id="noGLok" class="tvx">OK</button><button id="noGLtv">Open the text view</button></div></div>
+<div id="liteAsk" class="panel" role="region" aria-label="Lighter map suggestion" hidden><p>The 3D map is running slowly on this device. A flat 2D map shows the same live data and is much lighter.</p><div class="row"><button id="liteYes" class="tvx">Switch to 2D map</button><button id="liteNo">Keep 3D</button></div><p class="note">You can switch any time in Menu → Settings.</p></div>
+<div id="loading" role="status" aria-label="Loading the map">
+ <div class="ldart" aria-hidden="true">
+  <svg class="ldtower" viewBox="0 0 120 150"><ellipse cx="60" cy="142" rx="34" ry="6" fill="#9cc9a2"/><path d="M57 46h6l3 96h-12z" fill="#fffdf6" stroke="#7d9a91" stroke-width="2" stroke-linejoin="round"/><rect x="53" y="40" width="14" height="9" rx="3" fill="#fffdf6" stroke="#7d9a91" stroke-width="2"/></svg>
+  <div class="ldrotor"><svg viewBox="0 0 60 60"><g fill="#fffdf6" stroke="#7d9a91" stroke-width="1.8" stroke-linejoin="round"><path d="M30 30 27.5 4Q30 1 32.5 4z"/><path d="M30 30 27.5 4Q30 1 32.5 4z" transform="rotate(120 30 30)"/><path d="M30 30 27.5 4Q30 1 32.5 4z" transform="rotate(240 30 30)"/></g><circle cx="30" cy="30" r="4" fill="#277b5b"/></svg></div>
+ </div>
+ <p class="ldt">GB Power Grid</p>
+ <p class="lds">Britain’s electricity, live</p>
+ <div class="ldbar" aria-hidden="true"><i></i></div>
+ <p class="ldtip" id="ldTip">Building the island…</p>
+ <noscript><p class="lderr">This map needs JavaScript turned on.</p></noscript>
+</div>
+<script>(function(){var T=["Building the island…","Interconnectors are cables that link Britain’s grid to other countries. Power can flow either way.","The grid runs at 50 hertz: supply and demand are balanced second by second.","Wind farms in Scotland often send power south to England.","Kettles going on at half-time can make demand jump: the “TV pickup”."],i=0,el=document.getElementById('ldTip');var t=setInterval(function(){if(!document.getElementById('loading')){clearInterval(t);return}i=(i+1)%T.length;el.textContent=T[i]},3200)})();</script>
+
+<header id="hud" class="panel">
+ <div class="row"><button id="menuBtn" title="Menu" aria-haspopup="menu" aria-expanded="false" aria-controls="hamMenu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button><h1><span id="liveDot" aria-hidden="true"></span><span class="tt">GB <span class="hp">power </span>grid</span></h1>
+  <button id="skyBtn" aria-expanded="false" aria-controls="sky" aria-label="Sky: time of day and weather"></button>
+  <button id="wpanelBtn" aria-expanded="false" aria-controls="wpanel" aria-label="Wind"></button>
+  <button id="layersBtn" class="icon" aria-expanded="false" aria-controls="layers" aria-label="Layers and key" title="Layers and key"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="m2 13 10 5 10-5"/></svg></button>
+  <button id="qBtn" class="icon" aria-expanded="false" aria-controls="qbox" aria-label="Search" title="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+  <button id="hudMin" class="chev" aria-expanded="true" aria-controls="hudBody" aria-label="Collapse panel">▴</button></div>
+ <div id="hamMenu" role="menu" aria-labelledby="menuBtn" hidden>
+ <button role="menuitem" id="hmMain">Main menu</button>
+ <button role="menuitem" id="hmSet">Settings</button>
+ <button role="menuitem" id="hmHelp">Help</button>
+ <button role="menuitem" id="hmAbout">About</button>
+</div>
+ <div class="sbox" id="qbox" role="search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+  <input id="q" type="text" autocomplete="off" spellcheck="false" placeholder="Search stations, places, substations" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" aria-label="Search the map (press / to focus)">
+  <button id="qClear" aria-label="Clear search" hidden>×</button>
+  <ul id="results" role="listbox" aria-label="Search results" hidden></ul></div>
+ <div id="hudBody">
+  <p id="headline">Loading the national grid…</p>
+  <p id="live"></p>
+  <div class="tabs" id="scen" role="group" aria-label="Scenario"></div>
+  <div id="whatif" hidden>
+   <label class="sl"><span>Wind <output id="windv"></output></span><input id="wind" type="range" min="0" max="100" step="1"></label>
+   <label class="sl"><span>Demand <output id="demv"></output></span><input id="dem" type="range" min="15" max="48" step="0.5"></label>
+  </div>
+ </div>
+</header>
+
+<div id="scrim" hidden></div>
+<section id="tv" role="dialog" aria-modal="true" aria-labelledby="tvH" hidden>
+ <div class="tvin"><div class="tvhead"><h2 id="tvH" tabindex="-1">GB power grid: the figures</h2><div class="tvbtns"><button id="tvMenu">◂ Back to menu</button><button id="tvClose" class="tvx">Go to the map</button></div></div>
+ <div id="tvBody"></div></div></section>
+
+<section id="sky" class="panel" role="dialog" aria-labelledby="skyH" hidden>
+ <button class="grab" aria-label="Close sky panel" tabindex="-1"></button>
+ <div class="head row"><h2 id="skyH" style="font:600 18px var(--round);margin:0;flex:1">Sky</h2><button class="icon" data-close="sky" aria-label="Close">×</button></div>
+ <div class="lab" id="todL">Time of day</div>
+ <div class="seg" id="todSeg" role="radiogroup" aria-labelledby="todL"></div>
+ <div class="lab" id="wxL">Weather</div>
+ <div class="wgrid" id="wxGrid" role="radiogroup" aria-labelledby="wxL"></div>
+ <p class="note" id="wxNote" aria-live="polite"></p>
+</section>
+
+<section id="wpanel" class="panel" role="dialog" aria-labelledby="windH" hidden>
+ <button class="grab" aria-label="Close wind panel" tabindex="-1"></button>
+ <div class="head row"><h2 id="windH" style="font:600 18px var(--round);margin:0;flex:1">Wind</h2><button class="icon" data-close="wpanel" aria-label="Close">×</button></div>
+ <div id="windBody" aria-live="polite"></div>
+ <label class="wchk"><input type="checkbox" id="wArrows"> Show wind arrows on the map</label>
+</section>
+
+<section id="icpanel" class="panel" role="dialog" aria-labelledby="icH" hidden>
+ <button class="grab" aria-label="Close imports and exports" tabindex="-1"></button>
+ <div class="head row"><h2 id="icH" style="font:600 18px var(--round);margin:0;flex:1">Imports and exports</h2><button class="icon" data-close="icpanel" aria-label="Close">×</button></div>
+ <div id="icBody" aria-live="polite"></div>
+</section>
+
+<section id="tour" class="panel" role="dialog" aria-labelledby="tourH" hidden>
+ <div class="trow"><span id="tourN"></span><span id="tourDots" aria-hidden="true"></span><button id="tourX" class="icon" aria-label="Close Your power’s journey">×</button></div>
+ <h2 id="tourH"></h2>
+ <div id="tourBody" aria-live="polite" tabindex="0" role="region" aria-label="Journey text"></div>
+ <div id="tourProg" hidden><i></i></div>
+ <div class="tbtns"><button id="tourBack">Back</button><button id="tourPlay" aria-pressed="false"></button><button id="tourNext" class="tvx">Next</button></div>
+</section>
+
+<section id="layers" class="panel drawer" role="dialog" aria-labelledby="layersH" hidden>
+ <button class="grab" aria-label="Close layers" tabindex="-1"></button>
+ <div class="head"><h2 id="layersH">Layers and key</h2><button class="icon" data-close="layers" aria-label="Close">×</button></div>
+ <div class="ltabs" role="tablist" aria-label="Layer groups">
+  <button role="tab" id="tab-src" aria-controls="pane-src" aria-selected="true">Sources</button>
+  <button role="tab" id="tab-lines" aria-controls="pane-lines" aria-selected="false" tabindex="-1">Lines</button>
+  <button role="tab" id="tab-disp" aria-controls="pane-disp" aria-selected="false" tabindex="-1">Carbon map</button></div>
+ <div class="pane" id="pane-src" role="tabpanel" aria-labelledby="tab-src">
+  <div class="mini"><span class="note" style="margin:0;flex:1">Bigger models, more capacity</span><button data-all="1">All</button><button data-all="0">None</button></div>
+  <div class="chips" id="types" role="group" aria-label="Power sources"></div></div>
+ <div class="pane" id="pane-lines" role="tabpanel" aria-labelledby="tab-lines" hidden>
+  <div class="chips one" id="ltypes" role="group" aria-label="Cable and line types"></div>
+  <div class="key"><span class="th"><i style="height:4px"></i><i style="height:2px"></i></span><span>Thicker: 400 kV, thinner: 275 kV</span></div>
+  <div class="key"><span class="pulse"></span><span>Pulses run the way power flows</span></div>
+  <label class="tg"><span class="nm">Colour by how full</span><input type="checkbox" class="switch" id="heat"></label>
+  <div id="heatKey" hidden><div class="key"><span class="grad" id="heatGrad"></span></div><div class="key ends"><span>Light load</span><span>Near limit</span></div></div></div>
+ <div class="pane" id="pane-disp" role="tabpanel" aria-labelledby="tab-disp" hidden>
+  <label class="tg"><span class="nm">Carbon intensity by region</span><input type="checkbox" class="switch" id="ciT"></label>
+  <div id="ciKey" hidden><div class="key"><span class="grad" id="ciGrad"></span></div><div class="key ends"><span>Clean (0 g)</span><span>340+ g CO₂/kWh</span></div><p class="note" style="margin:2px 0 8px">Tap a region for its mix. Live from the <a href="https://carbonintensity.org.uk/" target="_blank" rel="noopener">Carbon Intensity API</a>; Northern Ireland isn't covered.</p><p class="note" id="ciAge" role="status" hidden style="margin:0 0 8px"></p></div></div>
+</section>
+
+<section id="settings" class="panel drawer" role="dialog" aria-labelledby="setH" hidden>
+ <button class="grab" aria-label="Close settings" tabindex="-1"></button>
+ <div class="head"><h2 id="setH">Settings</h2><button class="icon" data-close="settings" aria-label="Close">×</button></div>
+ <div id="setBody">
+  <label class="tg"><span class="nm">2D map (lite)<small style="display:block">Flat and much lighter, for slower devices</small></span><input type="checkbox" class="switch" id="liteT"></label>
+  <p class="note" id="liteWhy" hidden>This browser can’t show the 3D map (WebGL is unavailable or turned off), so the 2D map is always on.</p>
+  <button id="tvBtn" class="tvopen">Show the figures as tables</button>
+  <label class="tg"><span class="nm">Colour-blind-friendly colours<small style="display:block">Carbon map and line loads</small></span><input type="checkbox" class="switch" id="cbT"></label>
+  <label class="tg">Labels <select id="lblMode" aria-label="Labels" style="margin-left:auto"><option value="key">Key places</option><option value="all">More places</option><option value="off">None</option></select></label>
+  <label class="tg"><span class="nm">Animate power flow</span><input type="checkbox" class="switch" id="flowT" checked></label>
+  <label class="tg"><span class="nm">Art style<small style="display:block">Illustrated: soft, simple shading. Low poly: faceted land, sea and trees</small></span><select id="styleMode" aria-label="Art style" style="margin-left:auto"><option value="mini">Miniature</option><option value="cel">Illustrated</option><option value="low">Low poly (new)</option></select></label>
+  <label class="tg"><span class="nm">Miniature focus (soft edges)</span><input type="checkbox" class="switch" id="tilt" checked></label>
+  <label class="tg"><span class="nm">Quality<small id="qNow"></small></span><select id="qMode" aria-label="Graphics quality" style="margin-left:auto"><option value="auto">Auto</option><option value="high">High</option><option value="low">Low (faster)</option></select></label>
+ </div>
+</section>
+
+<section id="welcome" role="dialog" aria-modal="true" aria-labelledby="wlH" aria-describedby="wlLead" hidden>
+ <canvas id="wlTurb" aria-hidden="true"></canvas>
+ <div class="wlin">
+  <div class="wllogo"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="none" stroke="#fff" stroke-width="3.5"/><path d="M30 31V52" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><g fill="#fff"><path d="M30 29c-1.5-6-1.2-13 .3-19 1.6 5.5 1.7 12.5-.3 19z"/><path d="M30 29c-1.5-6-1.2-13 .3-19 1.6 5.5 1.7 12.5-.3 19z" transform="rotate(120 30 29)"/><path d="M30 29c-1.5-6-1.2-13 .3-19 1.6 5.5 1.7 12.5-.3 19z" transform="rotate(240 30 29)"/></g><circle cx="30" cy="29" r="3" fill="#ffb547"/></svg>
+   <h2 id="wlH" tabindex="-1">GB Power Grid</h2><p class="wllead" id="wlLead">Britain’s electricity, live</p></div>
+  <ul class="wlmenu" id="wlMenu">
+   <li><button id="wlGo">Start exploring</button></li>
+   <li><button id="wlTour">Your power’s journey</button></li>
+   <li><button id="wlHow">How it works</button></li>
+   <li><button id="wlSet">Settings</button></li>
+   <li><button id="wlAbout">About the data</button></li>
+   <li><button id="wlTv">Text view</button></li>
+  </ul>
+  <div id="wlHowBox" class="wlpage" role="region" aria-labelledby="wlHowH" hidden>
+   <h3 id="wlHowH" tabindex="-1">How it works</h3>
+   <div class="wlpbody">
+   <ul class="wllist">
+    <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#e8f3ec"/><circle cx="11" cy="13" r="4" fill="#3aa0c8"/><circle cx="22" cy="12" r="4" fill="#f2b33d"/><circle cx="12" cy="23" r="4" fill="#9b6fd0"/><circle cx="23" cy="23" r="4" fill="#e9503f"/></svg><span>A miniature model of Great Britain’s power system with live output from Elexon, updated every five minutes. <b>Colours show the source:</b> wind, solar, nuclear, gas and more. Lines animate to show power flowing.</span></li>
+    <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#e8f3ec"/><path d="M13 25v-9.5a2 2 0 0 1 4 0V19m0-1.5a2 2 0 0 1 4 0V19m0-.5a2 2 0 0 1 4 0V23c0 2.5-2 4.5-4.5 4.5H17c-1.5 0-2.7-.7-3.5-1.9L10 20.5a1.8 1.8 0 0 1 3-2" fill="#fffdf6" stroke="#277b5b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="wlMove"><b>Drag to move, scroll to zoom</b> and right-drag to rotate. Click anything for details.</span></li>
+    <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#e8f3ec"/><path d="M9.5 17a7.5 7.5 0 1 0 2.3-5.4" fill="none" stroke="#277b5b" stroke-width="2" stroke-linecap="round"/><path d="M9 10v4h4" fill="none" stroke="#277b5b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 13v4l2.7 1.8" fill="none" stroke="#277b5b" stroke-width="2" stroke-linecap="round"/></svg><span><b>Replay the last 24 hours</b> with the 24h button, and change the time of day or weather with the sky button at the top.</span></li>
+   </ul>
+   <p class="wlnote">The live figures cover <b>Great Britain</b>: England, Scotland and Wales. Northern Ireland is shown too, but it’s part of a separate all-island market with Ireland.</p>
+   </div>
+   <div class="wlpbtns"><button class="wlBack">◂ Back to menu</button><button class="wlMap tvx">Go to the map</button></div>
+  </div>
+  <div id="wlSetBox" class="wlpage" role="region" aria-labelledby="wlSetH" hidden>
+   <h3 id="wlSetH" tabindex="-1">Settings</h3>
+   <div class="wlpbody" id="wlSetBody"></div>
+   <div class="wlpbtns"><button class="wlBack">◂ Back to menu</button><button class="wlMap tvx">Go to the map</button></div>
+  </div>
+  <div id="wlAboutBox" class="wlpage" role="region" aria-labelledby="wlAboutH" hidden>
+   <h3 id="wlAboutH" tabindex="-1">About the data</h3>
+   <div class="wlpbody" id="wlAboutBody"></div>
+   <div class="wlpbtns"><button class="wlBack">◂ Back to menu</button><button class="wlMap tvx">Go to the map</button></div>
+  </div>
+  </div>
+ </div>
+ <p id="wlWind" class="wlwind"></p>
+ <p class="wlfine"><span id="wlVer"></span> Use the <b>Menu</b> button on the map to come back here. An independent project, not an official National Grid, NESO or Elexon product.</p>
+</section>
+
+<section id="about" class="panel drawer" role="dialog" aria-labelledby="aboutH" hidden>
+ <button class="grab" aria-label="Close about" tabindex="-1"></button>
+ <div class="head"><h2 id="aboutH">About this map</h2><button class="icon" data-close="about" aria-label="Close">×</button></div>
+ <details open><summary>Great Britain, not the whole UK</summary>
+  <p>The live electricity figures cover <b>Great Britain</b>: England, Scotland and Wales, which share one grid and one market.</p>
+  <p><b>Northern Ireland</b> is part of the UK but runs a single all-island electricity market with Ireland. The map shows it for context. Its link to Britain is the Moyle interconnector from Scotland, and Ireland connects through the East–West and Greenlink cables. From Britain’s data the map can only see what flows through those cables, so Northern Ireland’s own stations aren’t live, and the carbon map doesn’t cover it.</p></details>
+ <details><summary>Where the numbers come from</summary>
+  <p><span class="tag t-m">Measured</span> Total output for each fuel across Great Britain, and the flow on each interconnector, from Elexon every five minutes. Elexon’s half-hourly wind and solar figures split wind into onshore and offshore.</p>
+  <p><span class="tag t-d">Declared</span> Many large stations show their own figure: the plan they’ve sent the grid operator for this moment, updated when the operator asks them to change. Plans can differ a little from what is actually metered. Batteries are shown the same way: each battery site from its own units, and the national battery figure in the stats bar from every battery unit Elexon lists (about 145). Elexon’s fuel totals don’t separate batteries, so that figure is a sum of these plans.</p>
+  <p><span class="tag t-e">Estimated</span> Other stations share their fuel’s national total in proportion to their size. Rooftop solar is estimated. Regional carbon intensity is NESO’s estimate and forecast, from the Carbon Intensity API.</p>
+  <p><span class="tag t-x">Modelled</span> Power flowing along each line, and the Scotland–England figure, come from a simplified model of the network, not from measurements.</p>
+  <p><span class="tag t-i">Illustrated</span> Station locations and sizes are approximate (about 2025). Hills are exaggerated about 20 times. Buildings and landmarks are miniatures, not to scale. Clouds, rain and wind follow current weather at about 25 places, from Open-Meteo, every 15 minutes. Turbines face that wind; how fast they spin follows each farm’s output.</p>
+  <p>If the live data can’t be reached, the map shows saved figures instead (refreshed about every half hour) and says how old they are. The other scenario tabs are made-up situations you can adjust.</p></details>
+ <details><summary>Glossary</summary>
+  <dl>
+   <dt>Power: MW and GW</dt><dd>How fast electricity is being made or used right now. 1 gigawatt (GW) is 1,000 megawatts (MW). Britain usually uses somewhere between about 15 and 45 GW.</dd>
+   <dt>Energy: MWh and GWh</dt><dd>Power over time. Running at 1 GW for one hour makes 1 gigawatt-hour (GWh). Household bills count kilowatt-hours (kWh), a millionth of a GWh.</dd>
+   <dt>Capacity</dt><dd>The most a station can produce at full power.</dd>
+   <dt>Load factor</dt><dd>How hard something is running compared with its capacity. A 1,000 MW wind farm making 400 MW is at 40%.</dd>
+   <dt>Demand</dt><dd>How much electricity Britain is using at that moment.</dd>
+   <dt>Interconnector</dt><dd>A high-voltage cable, mostly under the sea, linking Britain’s grid to another country’s. Power can flow either way. Press <b>Imports</b> in the bottom bar to see each one’s live flow.</dd>
+   <dt>Transmission network</dt><dd>The national high-voltage grid on tall pylons (400,000 and 275,000 volts), carrying power long distances.</dd>
+   <dt>Distribution network</dt><dd>The local lower-voltage networks that take power from substations to streets and homes.</dd>
+   <dt>Rooftop solar and small wind</dt><dd>Connected to local networks, so the national grid sees them as lower demand rather than as generation.</dd>
+   <dt>Pumped storage</dt><dd>Pumps water uphill when power is plentiful and lets it run back down through turbines when it’s needed.</dd>
+   <dt>Carbon intensity</dt><dd>How much CO₂ is released per unit of electricity, in grams per kWh. Lower is cleaner.</dd>
+  </dl></details>
+ <details><summary>Not an official product</summary>
+  <p>This is an independent, non-commercial project. It isn’t made by or endorsed by National Grid, NESO, Elexon or the Carbon Intensity API.</p>
+  <p>Figures can be delayed, estimated or simply wrong. Don’t rely on them for safety, trading or money decisions.</p></details>
+ <p class="ver" id="aboutVer"></p>
+ <details><summary>Credits and licences</summary>
+  <ul>
+   <li>Electricity data: <a href="https://bmrs.elexon.co.uk/" target="_blank" rel="noopener">Elexon BMRS</a>. Contains BMRS data © Elexon Limited copyright and database right.</li>
+   <li>Carbon intensity: <a href="https://carbonintensity.org.uk/" target="_blank" rel="noopener">Carbon Intensity API</a> (NESO), CC BY 4.0.</li>
+   <li>Grid frequency in Your power’s journey: Elexon BMRS system frequency (FREQ), every 15 seconds.</li>
+   <li>Household comparisons: Ofgem’s typical domestic consumption value for electricity, 2,500 kWh a year (from July 2026).</li>
+   <li>Battery sites and their grid connections: NESO Transmission Entry Capacity register, <a href="https://www.neso.energy/data-portal" target="_blank" rel="noopener">NESO Data Portal</a>, NESO Open Data Licence.</li>
+   <li>Weather: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a>, CC BY 4.0, used under its free non-commercial terms.</li>
+   <li>Relief: AWS Terrain Tiles (Mapzen; SRTM, GMTED, ETOPO1 and others). Coastlines and lakes: Natural Earth (public domain).</li>
+   <li>3D: three.js (MIT licence). Fonts: Fredoka and Nunito (SIL Open Font Licence).</li>
+   <li>Station models and the London and Glasgow landmarks were made for this map, partly with Blender.</li>
+  </ul></details>
+ <details><summary>Privacy</summary>
+  <p>No cookies, ads, tracking or analytics. Settings such as the 2D map or colour-blind colours are saved only on this device.</p>
+  <p>To show live figures, your browser fetches data directly from Elexon, the Carbon Intensity API and Open-Meteo. The page loads its 3D library from cdnjs and jsDelivr and its fonts from Google Fonts. Like any website, these services and the page’s host can see your IP address.</p>
+  <p>Share links only contain the map view in the address.</p></details>
+</section>
+
+<section id="help" class="panel drawer" role="dialog" aria-labelledby="helpH" hidden>
+ <button class="grab" aria-label="Close help" tabindex="-1"></button>
+ <div class="head"><h2 id="helpH">Help</h2><button class="icon" data-close="help" aria-label="Close">×</button></div>
+ <button id="tourBtn" class="aboutopen">Your power’s journey: how electricity gets from power stations to your home</button>
+ <details open><summary>Getting around</summary>
+  <p>Search for a station, town or substation to fly straight to it.</p>
+  <p>Drag to pan. Right-drag or two fingers to rotate. Scroll or pinch to zoom. <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or the arrow keys also pan, <kbd>+</kbd> and <kbd>−</kbd> zoom, <kbd>/</kbd> jumps to search and <kbd>Esc</kbd> closes panels.</p>
+  <p>Click a station, line, cable, substation or city for details. Double-click to fly to it.</p>
+  <p>Prefer numbers to a 3D map, or using a screen reader? <button id="tvHelp" class="tvopen inl">Open the text view</button> lists every figure as tables. On a slower device, turn on <b>2D map (lite)</b> in Menu → Settings for a flat map with the same live data.</p></details>
+ <details><summary>What you're seeing</summary>
+  <p>Live now uses Elexon's national totals by fuel (every 5 minutes) and each interconnector's flow. Station outputs share those totals by capacity, and line flows come from a simplified power-flow model.</p>
+  <p>In Live now the light follows your clock: the sun's height for Britain today at your local time, so evenings bring town lights, lit stations and blinking aviation lights on chimneys and turbines. Change it, or try demo weather, with the sky button at the top.</p>
+  <p>The other scenarios use approximate capacities and locations (c. 2025) and let you set wind and demand.</p>
+  <p>The landscape is real relief and sea-floor depth, exaggerated about 20 times vertically. Northern Ireland and the rest of Ireland are shown for context: they run on the all-island electricity market, so only the Moyle and other interconnector flows come from GB data.</p>
+  <p class="note">Contains BMRS data © Elexon Limited copyright and database right. Other sources and licences are listed under About.</p></details>
+</section>
+
+<section id="card" class="panel" hidden aria-live="polite"><div class="tools"><button id="cardShare" aria-label="Share a link to this" title="Share a link to this"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button><button id="cardFly" aria-label="Fly to this" title="Fly to this"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button><button id="cardMin" aria-expanded="true" aria-label="Collapse details">▴</button><button id="close" aria-label="Close">×</button></div><div id="cardBody"></div></section>
+
+<div id="toast" class="panel" role="status" hidden></div>
+<div id="hint" class="panel" role="status" hidden><span id="hintTx"></span><button id="hintOk">Got it</button></div>
+
+<footer id="bar" class="panel">
+ <section id="mixMore" hidden aria-labelledby="mixH"></section>
+ <section id="rp" hidden aria-label="Replay the last 24 hours">
+  <button id="rpPlay" class="rpc" aria-label="Play the last 24 hours" disabled></button>
+  <div id="rpTrack"><canvas id="rpSpark" aria-hidden="true"></canvas><input id="rpRange" type="range" min="0" max="287" step="1" value="287" disabled aria-label="Replay time"></div>
+  <span id="rpTime" aria-live="off">Live</span>
+  <button id="rpLive" class="rpl" disabled>Live</button>
+  <button id="rpClose" class="rpc" aria-label="Close replay" title="Close replay">×</button>
+  <p id="rpNote" aria-live="polite"></p>
+ </section>
+ <div id="barBody">
+  <div id="mixTap" role="button" tabindex="0" aria-expanded="false" aria-controls="mixMore" title="Show the full generation mix">
+   <div id="stats"></div>
+   <div id="mix" aria-label="Generation mix"></div>
+   <span id="mixChev" aria-hidden="true">▴</span>
+  </div>
+  <button id="icpanelBtn" class="rpb" aria-expanded="false" aria-controls="icpanel" title="Imports and exports with other countries"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14M14 4l4 4-4 4"/><path d="M20 16H6M10 12l-4 4 4 4"/></svg><span class="bl">Imports</span></button>
+  <button id="rpBtn" class="rpb" aria-expanded="false" aria-controls="rp" title="Replay the last 24 hours"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3 4v4.5h4.5"/><path d="M12 7.5V12l3 2"/></svg><span class="bl">24h</span></button>
+  <button id="shareBtn" class="rpb" title="Share a link to this view"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg><span class="bl">Share</span></button>
+  <div id="src">Data: <a href="https://bmrs.elexon.co.uk/">Elexon BMRS</a> · <button id="srcAbout">About</button></div>
+ </div>
+ <button id="barMin" class="chev" aria-expanded="true" aria-controls="barBody" aria-label="Collapse stats">▾</button>
+</footer>
+

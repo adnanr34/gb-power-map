@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "axe-core": "^4.14.1",
+    "three": "^0.128.0"
+  }
+}

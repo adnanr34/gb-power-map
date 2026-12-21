@@ -1,0 +1,91 @@
+/* ---------- relief terrain: a smooth, exaggerated miniature relief model from real elevation ---------- */
+// geometry from the HM grid; fine detail from baked textures (terrain_c.webp colour with a JPEG fallback, terrain_n.jpg normals; see tools/relief.py)
+const HB=Uint8Array.from(atob(HM.d),c=>c.charCodeAt(0)),HW=HM.w,HH=HM.h,HST=HM.st;
+const HY=new Float32Array(HW*HH);
+const yLand=e=>.3+1.75*Math.pow(Math.min(Math.max(e,0),1400)/1000,.85);
+const ySea=d=>-.12-.85*Math.pow(Math.min(Math.max(d,0),400)/400,.55);
+const hmElev=v=>((v-96)/159)**2*1345;
+function rawY(v){
+ if(v<64)return ySea(((63-v)/63)**2*400);
+ if(v<96){const c=(v-64)/31;return c*yLand(3)+(1-c)*ySea(2)}
+ return yLand(hmElev(v))}
+const hIdx=(i,j)=>clamp(j,0,HH-1)*HW+clamp(i,0,HW-1);
+const groundY=(x,z)=>{const fx=(x-HM.x0)/HST,fz=(z-HM.z0)/HST;if(fx<0||fz<0||fx>HW-1||fz>HH-1)return-1.3;
+ const i=Math.floor(fx),j=Math.floor(fz),u=fx-i,w=fz-j,a=HY[hIdx(i,j)],b=HY[hIdx(i+1,j)],c=HY[hIdx(i,j+1)],d=HY[hIdx(i+1,j+1)];
+ return a+(b-a)*u+(c-a)*w+(a-b-c+d)*u*w};
+const isLand=(x,z)=>groundY(x,z)>.05;
+const onLand=isLand;
+const tileAt=(x,z)=>{const y=groundY(x,z);return{land:y>.05,top:Math.max(y,0)}};
+function nearestTile(x,z,land){const ci=Math.round((x-HM.x0)/HST),cj=Math.round((z-HM.z0)/HST);
+ for(let r=0;r<40;r++)for(let dj=-r;dj<=r;dj++)for(let di=-r;di<=r;di++){if(Math.max(Math.abs(di),Math.abs(dj))!==r)continue;
+  const px=HM.x0+(ci+di)*HST,pz=HM.z0+(cj+dj)*HST,y=groundY(px,pz);if(land?y>.15:y<-.15)return{x:px,z:pz,top:y}}
+ return null}
+// hydro sites sit in steep hills: level the ground under each one (blending out into the slopes) so no peak pokes through its reservoir
+function flattenHydro(){for(const[t,,lon,lat,mw]of RAW){if(t!=='hyd')continue;const[x,z]=P(lon,lat),r=Math.min(.4+Math.sqrt(mw)/34,1.6)*1.3;
+ let s=groundY(x,z),n=1;for(let a=0;a<12;a++){s+=groundY(x+Math.cos(a*.5236)*r*.85,z+Math.sin(a*.5236)*r*.85);n++}
+ const y=Math.max(s/n,.12),R0=r*1.08,R1=r*1.9,ci=(x-HM.x0)/HST,cj=(z-HM.z0)/HST,m=Math.ceil(R1/HST)+1;
+ for(let j=Math.floor(cj-m);j<=cj+m;j++)for(let i=Math.floor(ci-m);i<=ci+m;i++){if(i<0||j<0||i>=HW||j>=HH)continue;const k=j*HW+i;if(HB[k]<96)continue;
+  const d=Math.hypot(HM.x0+i*HST-x,HM.z0+j*HST-z);if(d>=R1)continue;const f=d<=R0?1:(e=>1-e*e*(3-2*e))((d-R0)/(R1-R0));HY[k]+=(y-HY[k])*f}}}
+function buildTerrain(){
+ for(let k=0;k<HW*HH;k++)HY[k]=rawY(HB[k]);
+ // sea floor falls away to deep water at the grid edges
+ const EDGE=90;for(let j=0;j<HH;j++)for(let i=0;i<HW;i++){const k=j*HW+i;if(HB[k]>=64)continue;const t=Math.min(i,j,HW-1-i,HH-1-j)/EDGE;if(t<1){const f=t*t*(3-2*t);HY[k]=HY[k]*f-1.1*(1-f)}}
+ flattenHydro();
+ const EX=(HW-1)*HST,EZ=(HH-1)*HST;
+ // perimeter, walked clockwise, for a skirt that carries the sea floor out to the horizon
+ const per=[];for(let i=0;i<HW;i++)per.push(i);for(let j=1;j<HH;j++)per.push(j*HW+HW-1);for(let i=HW-2;i>=0;i--)per.push((HH-1)*HW+i);for(let j=HH-2;j>0;j--)per.push(j*HW);
+ const NV=HW*HH+per.length;
+ const pos=new Float32Array(NV*3),uv=new Float32Array(NV*2),colA=new Float32Array(NV*3);
+ for(let j=0;j<HH;j++)for(let i=0;i<HW;i++){const k=j*HW+i,x=HM.x0+i*HST,z=HM.z0+j*HST,y=HY[k];pos.set([x,y,z],k*3);uv.set([i/(HW-1),1-j/(HH-1)],k*2);
+  colA.set(HB[k]>=80?[.42,.6,.26]:[.18,.55,.72],k*3)}
+ const cx=HM.x0+EX/2,cz=HM.z0+EZ/2;
+ per.forEach((v,n)=>{const k=HW*HH+n,x=pos[v*3],z=pos[v*3+2],dx=x-cx,dz=z-cz,L=Math.hypot(dx,dz);pos.set([x+dx/L*480,pos[v*3+1],z+dz/L*480],k*3);uv.set([uv[v*2],uv[v*2+1]],k*2);colA.set([.18,.55,.72],k*3)});
+ const idx=new Uint32Array((HW-1)*(HH-1)*6+per.length*6);let p=0;
+ for(let j=0;j<HH-1;j++)for(let i=0;i<HW-1;i++){const a=j*HW+i,b=a+1,c=a+HW,d=c+1;
+  if((i+j)&1){idx[p++]=a;idx[p++]=c;idx[p++]=b;idx[p++]=b;idx[p++]=c;idx[p++]=d}else{idx[p++]=a;idx[p++]=c;idx[p++]=d;idx[p++]=a;idx[p++]=d;idx[p++]=b}}
+ per.forEach((v,n)=>{const w=per[(n+1)%per.length],f=HW*HH+n,f2=HW*HH+(n+1)%per.length;idx[p++]=v;idx[p++]=w;idx[p++]=f;idx[p++]=w;idx[p++]=f2;idx[p++]=f});
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2));g.setAttribute('color',new THREE.BufferAttribute(colA,3));g.setIndex(new THREE.BufferAttribute(idx,1));g.computeVertexNormals();
+ // shown until the relief textures arrive
+ const ter=new THREE.Mesh(g,toy(0xffffff,{vertexColors:true,roughness:.9,envMapIntensity:.1}));ter.receiveShadow=ter.castShadow=true;scene.add(ter);
+ const ld=new THREE.TextureLoader(),aniso=renderer.capabilities.getMaxAnisotropy();let got=0;
+ // colour as WebP (smaller, same look) with the JPEG as fallback; the normal map stays JPEG, since lossy WebP softens its fine relief
+ const done=t=>{t.anisotropy=Math.min(8,aniso);t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;if(++got===2)ready()};
+ const tex=(f,alt)=>{const t=ld.load(f,done,undefined,()=>alt&&new THREE.ImageLoader().load(alt,img=>{t.image=img;t.needsUpdate=true;done(t)}));return t};
+ const cT=tex('terrain_c.webp','terrain_c.jpg'),nT=tex('terrain_n.jpg');
+ function ready(){
+  const mat=toy(0xffffff,{map:cT,roughness:.88,envMapIntensity:.14});
+  mat.onBeforeCompile=sh=>{sh.uniforms.nMap={value:nT};sh.uniforms.uSnow=WXU.snow;sh.uniforms.uWet=WXU.wet;
+   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;').replace('#include <worldpos_vertex>','#include <worldpos_vertex>\nvWP=(modelMatrix*vec4(transformed,1.)).xyz;');
+   sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
+uniform sampler2D nMap;uniform float uSnow,uWet;varying vec3 vWP;
+float th(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float tn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(th(i),th(i+vec2(1,0)),f.x),mix(th(i+vec2(0,1)),th(i+vec2(1,1)),f.x),f.y);}`)
+   .replace('#include <map_fragment>','#include <map_fragment>\n #ifdef CEL\n {float cl=dot(diffuseColor.rgb,vec3(.3,.59,.11));diffuseColor.rgb=mix(diffuseColor.rgb,cl*vec3(.86,1.06,.8),.4*step(.05,vWP.y));}\n #endif\n #ifndef CEL\n float dn=tn(vWP.xz*9.)*.6+tn(vWP.xz*31.)*.4;diffuseColor.rgb*=.92+.16*dn;\n #endif\n')
+   .replace('#include <normal_fragment_begin>',`#include <normal_fragment_begin>
+
+ #ifdef CEL
+ vec3 tnr=texture2D(nMap,vUv,3.5).xyz;
+ #else
+ vec3 tnr=texture2D(nMap,vUv).xyz;
+ #endif
+vec3 nw=normalize(vec3(tnr.r*2.-1.,tnr.b,tnr.g*2.-1.));
+
+ #ifndef CEL
+ float e=.06;vec2 q=vWP.xz*26.;nw=normalize(nw+vec3(tn(q+vec2(e,0.))-tn(q-vec2(e,0.)),0.,tn(q+vec2(0.,e))-tn(q-vec2(0.,e)))*.9*step(.05,vWP.y));
+ #endif
+ normal=normalize((viewMatrix*vec4(nw,0.)).xyz);
+ float land=step(.05,vWP.y);
+ float sn=uSnow*smoothstep(.72,1.12,vWP.y+(tn(vWP.xz*3.)-.5)*.35)*smoothstep(.45,.8,nw.y);
+ sn=max(sn,uSnow*land*.3*smoothstep(.65,.9,nw.y)*smoothstep(.45,.75,tn(vWP.xz*6.)));
+ diffuseColor.rgb=mix(diffuseColor.rgb*(1.-.25*uWet*land),vec3(.93,.95,.98),sn);
+ roughnessFactor=mix(roughnessFactor,.42,uWet*.65*land*(1.-sn));`)};
+  ter.material.dispose();ter.material=mat;M.ter=ter;if(typeof hfPatch==='function')hfPatch(mat);if(typeof ciPatch==='function')ciPatch(mat)}
+ // water: a clear sheet over the sea floor, catching the low sun
+ const water=new THREE.Mesh(new THREE.PlaneGeometry(1000,1000),toy(0x2aa6cc,{transparent:true,opacity:.34,roughness:.06,envMapIntensity:.9}));
+ water.rotation.x=-Math.PI/2;water.receiveShadow=true;scene.add(water);M.sea=water.material;foamMap(HY,HW,HH,HM.x0,HM.z0,HST);
+ // Northern Ireland border: a fine dashed line
+ if(NI_BORDER.length){const pts=[];for(let k=0;k<NI_BORDER.length-2;k+=2){const[a,b]=P(NI_BORDER[k],NI_BORDER[k+1]),[c,d]=P(NI_BORDER[k+2],NI_BORDER[k+3]),n=Math.ceil(Math.hypot(c-a,d-b)/.15);
+   for(let s=0;s<n;s++){const x=a+(c-a)*s/n,z=b+(d-b)*s/n;pts.push(new THREE.Vector3(x,groundY(x,z)+.06,z))}}
+  const bl=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),new THREE.LineDashedMaterial({color:0xfff6dc,dashSize:.3,gapSize:.22,transparent:true,opacity:.75}));bl.computeLineDistances();scene.add(bl)}
+ return{trees:[]};
+}

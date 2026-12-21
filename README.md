@@ -92,3 +92,7 @@ Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0).
 Carbon intensity from the [Carbon Intensity API](https://carbonintensity.org.uk/) (NESO, CC BY 4.0).
 
 Open `index.html` in a browser, or serve the folder with any static host.
+
+## Source code
+
+The site is built from the files in `src/` (`python3 src/tools/build.py` writes `index.html`). See `CLAUDE.md` for how to build, test and release.
