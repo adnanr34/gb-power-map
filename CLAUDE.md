@@ -79,7 +79,8 @@ When the owner says a version is verified and they're ready to move on, do not s
 3. Give them a ready-to-copy starting prompt in its own code block, filled in from ROADMAP.md, using this template:
 
 ```
-Read CLAUDE.md and ROADMAP.md, then build release vX.Y.Z ("Name") from the Visual design update section: items N, N, N. Run the checks the roadmap gives for this release (check A in full; full visitor walk-throughs for <the visitors listed for that release>), report the findings in plain English, then push to GitHub Pages and update the preview artifact.
+Read CLAUDE.md and ROADMAP.md for release vX.Y.Z ("Name") from the Visual design update section: items N, N, N. Before changing anything, tell me in plain English what this version will change on the map (one short line per item, plus anything else you plan to touch), which checks you'll run, and anything you're unsure about. Then stop and wait for me to agree. Once I agree, build it, run the checks the roadmap gives for this release (check A in full; full visitor walk-throughs for <the visitors listed for that release>), report the findings in plain English, then push to GitHub Pages and update the preview artifact.
 ```
+Every starting prompt must ask the new session to explain the planned changes and wait for the owner's go-ahead before building (the owner asked for this on 2026-12-21). When a session receives such a prompt, it reads the roadmap, gives that plain-English summary with the approval question in its own paragraph at the end, and changes no files until the owner agrees.
 4. Before finishing the release, make sure ROADMAP.md items are ticked and CHANGELOG.md has the entry, so the new session starts from an accurate plan. If a release needs a different shape of prompt (for example the "Build your own mix" feature, which has no version number yet), adapt the template to match.
 

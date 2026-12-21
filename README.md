@@ -98,5 +98,5 @@ Open `index.html` in a browser, or serve the folder with any static host.
 The site is built from the files in `src/` (`python3 src/tools/build.py` writes `index.html`). See `CLAUDE.md` for how to build, test and release.
 
 ## For the owner: moving to the next version
-Each release is built in its own fresh session. When you've checked a release and are ready for the next, Claude will remind you to open a new session and will give you a prompt to paste (the rule is in `CLAUDE.md`, under "Hand-off to the next version").
+Each release is built in its own fresh session. When you've checked a release and are ready for the next, Claude will remind you to open a new session and will give you a prompt to paste (the rule is in `CLAUDE.md`, under "Hand-off to the next version"). The new session first tells you what that version will change and waits for you to agree before it builds anything.
 
