@@ -68,5 +68,6 @@ Testing tips:
 
 ## Working style
 - One fresh session per release keeps usage down. Everything needed is in this repo.
+- Each release in ROADMAP.md names a suggested model (see "Choosing a model" there). If the session is on a stronger model than suggested, that's fine. If it's on a lighter one and the work stalls, tell the owner to switch with `/model`.
 - Batch the owner's requests; send the rewrite and assumptions first if a hook asks for it.
 - Check outside facts (capacities, dates, rules) against official sources; label modelled figures as estimates.

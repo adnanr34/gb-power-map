@@ -128,9 +128,11 @@ Done 2026-12-20 with the v0.10.0 release (see item 9). Next due after five more 
    - [ ] Later: spoken narration, a glossary button in the card, and more example places (a farm, a factory)
 
 
+**Choosing a model (added 2026-12-21).** Each release suggests one, to save usage. Rule of thumb: if the change is already clearly specified and mostly mechanical (colours, sizes, wording, moving a label), use **Sonnet**. If Claude must work out how (new 3D models, new graphics techniques, new features with calculations, layout redesigns, app-wide accessibility, stubborn bugs), use **Opus**. **Haiku** is for questions and text-only edits such as roadmap notes, not releases. Switch with `/model`. Switch up to Opus mid-session if the same fix takes two or more tries, a result looks wrong without a clear reason, tests or the speed check keep failing, or Claude starts guessing. Switching down for the changelog and publishing steps is fine.
+
 **Visual design update (next; from the design review of 2026-12-21).** An expert-style review of the look, the interface and the 3D models (the Low poly style was left out) found that the scenery, especially the clouds, terrain and red labels, competes with the electricity data. Five releases, in this order, before item 10:
 
-   **v0.12.0: Calmer, grounded map.** Testing: A in full; B in full for the colour-blind, older-phone and curious-adult visitors
+   **v0.12.0: Calmer, grounded map.** Testing: A in full; B in full for the colour-blind, older-phone and curious-adult visitors **Suggested model: Sonnet** (clearly specified tuning).
    - [ ] 1. Clouds: about half as many, thinner and slightly see-through, mostly offshore and at the edges; they fade when zooming in or when a card or journey step is open
    - [ ] 5. Water: rivers, reservoirs and ponds in the sea's blue family (darker middle, lighter edge, pale shoreline) instead of bright cyan
    - [ ] 7. Thinner station bases: about a fifth of the height, with land-coloured sides; set into slopes; no overhang over the sea or overlaps
@@ -140,7 +142,7 @@ Done 2026-12-20 with the v0.10.0 release (see item 9). Next due after five more 
    - [ ] 23. Colour-blind-safe fuel colours: hydro deep teal (apart from wind blue), imports magenta-grey (apart from nuclear purple), biomass olive (apart from gas orange)
    - [ ] 29. Text scale: four sizes only (title, heading, body, caption), captions at least 12 px in a darker grey
 
-   **v0.13.0: Models carry the data.** Testing: A in full with extra focus on speed; B in full for the colour-blind, energy-savvy and older-phone visitors
+   **v0.13.0: Models carry the data.** Testing: A in full with extra focus on speed; B in full for the colour-blind, energy-savvy and older-phone visitors **Suggested model: Opus** (new model variants and live-data links).
    - [ ] 9. Fuel-colour accents on every station (roof stripe or chimney band) matching the key, bar and pins
    - [ ] 10. Gas station variety: chimney count by capacity, varied hall length and rotation, one or two layout variants
    - [ ] 11. Lighter industrial palette: light warm concrete cooling towers, mid-grey roofs, dark only at chimney tips
@@ -151,7 +153,7 @@ Done 2026-12-20 with the v0.10.0 release (see item 9). Next due after five more 
    - [ ] 24. Mix bar: tiny icons for the slices and labels on the top three
    - [ ] 25. Line hierarchy: 400 kV lines thicker with a slight glow
 
-   **v0.14.0: Base map and night.** Testing: A in full with extra focus on speed and phones; B in full for the older-phone, curious-adult and colour-blind visitors
+   **v0.14.0: Base map and night.** Testing: A in full with extra focus on speed and phones; B in full for the older-phone, curious-adult and colour-blind visitors **Suggested model: Opus** (hardest graphics work, phone speed).
    - [ ] 2. Terrain colour: softer and cooler by about 20–30%, muted sandy brown for hills (not gas orange), lower relief contrast
    - [ ] 3. Calmer sea texture
    - [ ] 4. Close-up terrain detail: a fine grass and rock pattern fades in near the ground
@@ -159,7 +161,7 @@ Done 2026-12-20 with the v0.10.0 release (see item 9). Next due after five more 
    - [ ] 12. Consistent sizes: onshore turbines about a third smaller up close; one size ratio for turbines, pylons and buildings
    - [ ] 13. Lines that look like cables: constant on-screen thickness while zooming, visibly carried by the pylons
 
-   **v0.15.0: One finished product.** Testing: A in full; B in full for all six visitors (interface change); C full check-up due here
+   **v0.15.0: One finished product.** Testing: A in full; B in full for all six visitors (interface change); C full check-up due here **Suggested model: Opus** (layout rework affecting every visitor).
    - [ ] 26. One brand system: the menu and loading screen keep the sky scene but use the map's rounded font in sentence case and its green main button; orange only for focus rings
    - [ ] 27. Smaller top-left card: scenarios in a "Scenarios ▾" chip, a one-sentence live line, collapsed to the title bar after the first visit
    - [ ] 28. The current scenario shown as a selected tab, not a green action button
@@ -169,7 +171,7 @@ Done 2026-12-20 with the v0.10.0 release (see item 9). Next due after five more 
    - [ ] 33. Gentle 150 ms fade or slide for cards and panels
    - [ ] 36. Desktop layout (owner's testing, 2026-12-21): the menu bar sits top left but some of its buttons (Layers, for example) open their panel in the top right, so mouse users keep crossing the screen. Move the menu to the right-hand side with its panels opening directly beneath it; the stats bar stays at the bottom. Check the phone layout still works and the keyboard order follows the new position
 
-   **v0.16.0: Polish.** Testing: A in full; B in full for the curious-adult and school-student visitors
+   **v0.16.0: Polish.** Testing: A in full; B in full for the curious-adult and school-student visitors **Suggested model: Sonnet**, switching to Opus for the hero-station Blender work if it struggles.
    - [ ] 18. Hero stations: Hinkley Point C with a smaller base and grass and car-park patches; Dinorwig's mountain matched to the land with deeper reservoirs; Drax domes in warm pellet beige; Sizewell B's dome the brightest white on the map
    - [ ] 19. Landmarks: floor lines on the Shard; thin edges on the round city bases
    - [ ] 20. Your street: a few neighbouring streets or a park around it
@@ -181,6 +183,7 @@ Done 2026-12-20 with the v0.10.0 release (see item 9). Next due after five more 
 
 
 **Build your own mix (owner's request, 2026-12-21; after the visual design update; replaces the earlier wind-speed-only idea).** A hypothetical scenario where every source has its own dial and the visitor shares out Britain's demand between them, seeing the result on the map.
+   **Suggested model: Opus** (new feature with calculations that must be fair and accurate).
    - [ ] A "Build your own mix" panel next to the existing scenarios, starting from the live mix, with one dial per source: offshore wind, onshore wind, solar, nuclear, gas, biomass, hydro, batteries and pumped storage, and imports (coal left out: Britain's last coal plant closed in 2024)
    - [ ] Getting to 100%: demand stays at the live figure and the dials share it out. A running total shows "100%" in green, or how much is missing or over. Two ways to balance: "auto-balance" (raising one source nudges the unlocked others down in proportion; a padlock keeps a source fixed) or manual, where the map shows a gap or surplus until it adds up
    - [ ] Realism limits: each dial stops at what Britain's installed capacity could deliver (e.g. nuclear can't exceed its fleet; solar is zero at night), shown as a mark on the dial with a short reason, plus an optional "ignore limits" switch for imaginary futures, clearly labelled
