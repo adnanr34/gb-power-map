@@ -27,27 +27,35 @@ function tabs(){const tl=document.querySelector('.ltabs'),T=[...tl.children];con
  tl.onclick=e=>{const t=e.target.closest('[role=tab]');if(t)go(t)};tl.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();const i=T.findIndex(x=>x.getAttribute('aria-selected')==='true');go(T[(i+d+T.length)%T.length],1)}}
 const KIND={off:'Offshore wind farm',on:'Onshore wind farm',nuc:'Nuclear power station',gas:'Gas power station',bio:'Biomass power station',hyd:'Hydro station',sol:'Solar farm',ic:'Interconnector',bat:'Battery storage site',coal:'Coal station (closed)'};
 
+// the top card: open on a first visit, folded to its title bar after that (and on small screens), unless the visitor chose otherwise
+function hudStart(){let c=null,seen=null;try{c=localStorage.getItem('gbmap.hud');seen=localStorage.getItem('gbmap.welcome')}catch(e){}
+ if(innerWidth<=700||innerHeight<=500)return false;return c?c==='1':!seen}
+const tight=()=>mob()||!state.ui.hud; // search is behind its icon
 function toggle(id,open){const el=$(id),btn=$(id+'Btn'),o=open??el.hidden;
  if(o)for(const p of PANELS)if(p!==id&&!$(p).hidden)toggle(p,false);
  if(o!==el.hidden){syncSheet();return}
  el.hidden=!o;if(btn)btn.setAttribute('aria-expanded',o);el.style.transform='';
- if(o){if(!el.contains(document.activeElement))lastFocus=document.activeElement;if(id==='sky'||id==='wpanel')placeSky(id);if(id==='wpanel')windPanel();if(id==='icpanel'){placeIC();icPanel()}
+ if(o){if(!el.contains(document.activeElement))lastFocus=document.activeElement;if(id==='wpanel')windPanel();if(id==='icpanel'){placeIC();icPanel()}
   requestAnimationFrame(()=>{const f=el.querySelector('[role=tab][aria-selected=true],[role=radio][aria-checked=true],input:not([type=checkbox]),.switch,button:not(.grab):not([data-close]),summary');f&&f.focus({preventScroll:true})})}
- else if(el.contains(document.activeElement)||document.activeElement===document.body){const vis=e=>e&&document.contains(e)&&e.offsetParent!==null;([lastFocus,btn,$('menuBtn'),$('helpBtn')].find(vis)||$('c')).focus({preventScroll:true})}
- syncSheet()}
-function syncSheet(){const any=PANELS.some(p=>!$(p).hidden);$('scrim').hidden=!(any&&mob());$('scrim').classList.toggle('clear',!$('layers').hidden);document.body.classList.toggle('sheet',any&&mob());PANELS.forEach(p=>$(p).classList.toggle('sheet',mob()))}
-function placeSky(id='sky'){const p=$(id);if(mob()){p.style.left=p.style.top='';return}const r=$(id+'Btn').getBoundingClientRect();p.style.left=Math.max(12,Math.min(r.left-8,innerWidth-312))+'px';p.style.top=(r.bottom+10)+'px'}
-function escUI(){const open=PANELS.find(p=>!$(p).hidden);if(open){toggle(open,false);return}if(!$('results').hidden){closeResults();return}if(!$('mixMore').hidden){mixOpen(false);$('mixTap').focus();return}select(null)}
+ else if(el.contains(document.activeElement)||document.activeElement===document.body){const vis=e=>e&&document.contains(e)&&e.offsetParent!==null;syncSheet();([lastFocus,btn,$('menuBtn'),$('helpBtn')].find(vis)||$('c')).focus({preventScroll:true})}
+ syncSheet();if(o&&id!=='icpanel')placePanel(id)}
+function syncSheet(){const any=PANELS.some(p=>!$(p).hidden);$('scrim').hidden=!(any&&mob());$('scrim').classList.toggle('clear',!$('layers').hidden);document.body.classList.toggle('sheet',any&&mob());document.body.classList.toggle('paned',!mob()&&PANELS.some(p=>p!=='icpanel'&&!$(p).hidden));PANELS.forEach(p=>$(p).classList.toggle('sheet',mob()))}
+// each panel opens directly beneath the button that opens it (Settings, Help and About beneath Menu), kept within the top card's width where it fits
+function placePanel(id){const p=$(id);if(mob()){p.style.removeProperty('--pt');p.style.removeProperty('--pl');return}
+ const h=$('hud').getBoundingClientRect(),b=($(id+'Btn')||$('menuBtn')).getBoundingClientRect(),w=p.offsetWidth;
+ p.style.setProperty('--pt',Math.round(h.bottom+8)+'px');p.style.setProperty('--pl',Math.round(Math.max(12,Math.min(b.left-8,h.right-w)))+'px')}
+function escUI(){const open=PANELS.find(p=>!$(p).hidden);if(open){toggle(open,false);return}if(!$('scen').hidden&&$('hudBody').contains(document.activeElement)){scenOpen(false);$('scenBtn').focus();return}if(!$('results').hidden){closeResults();return}if(!$('mixMore').hidden){mixOpen(false);$('mixTap').focus();return}select(null)}
 // full generation mix, opened from the stats bar
 function mixOpen(o){o=o??$('mixMore').hidden;$('mixMore').hidden=!o;$('mixTap').setAttribute('aria-expanded',o);$('mixTap').title=o?'Hide the full generation mix':'Show the full generation mix';if(o){if(!state.ui.bar){state.ui.bar=true;syncUI()}renderMix()}}
 // mix bar icons: a tiny pictogram per source, in dark or white ink depending on the slice's colour
 const MIXP={w:'<path d="M12 12v9M12 12 9 3.5M12 12l7.5 3.5M12 12 4.5 15.5" fill="none" stroke-width="2.6"/>',sol:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" fill="none" stroke-width="2.2"/>',
  nuc:'<g fill="none" stroke-width="1.9"><ellipse cx="12" cy="12" rx="9.5" ry="3.6"/><ellipse cx="12" cy="12" rx="9.5" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.6" transform="rotate(-60 12 12)"/></g><circle cx="12" cy="12" r="2"/>',
  gas:'<path d="M12 2.5c4 5 6.5 7.5 6.5 11.5a6.5 6.5 0 0 1-13 0c0-3 1.6-5 3.3-6.5.2 2 1 3.2 2.2 3.8C10.6 8.5 11 5.5 12 2.5z"/>',bio:'<path d="M4 20C3 10 9 4 20.5 4 20.5 15 14 21 4 20z"/>',hyd:'<path d="M12 2.5c3.5 5 6.5 8.5 6.5 12a6.5 6.5 0 0 1-13 0c0-3.5 3-7 6.5-12z"/>',
- ic:'<path d="M3 8h16M15 4l4 4-4 4M21 16H5M9 12l-4 4 4 4" fill="none" stroke-width="2.4"/>',oth:'<path d="M13.5 2 5 13.5h6L10 22l9-12h-6z"/>'};
+ ic:'<path d="M3 8h16M15 4l4 4-4 4M21 16H5M9 12l-4 4 4 4" fill="none" stroke-width="2.4"/>',bat:'<path d="M10 2.5h4v2.5h-4z"/><rect x="6.5" y="5" width="11" height="16.5" rx="2" fill="none" stroke-width="2.2"/><path d="M12.8 8.5 9.5 13.6h5l-3.3 5" fill="none" stroke-width="1.9"/>',coal:'<path d="M4 14 8 6l7-2 5 6-2 8-9 2z"/>',
+ oth:'<path d="M13.5 2 5 13.5h6L10 22l9-12h-6z"/>'};
 const MIXI=k=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${MIXP[k==='off'||k==='on'?'w':k]||MIXP.oth}</svg>`;
 const mixInk=c=>{const C=new THREE.Color(c),L=v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4,y=.2126*L(C.r)+.7152*L(C.g)+.0722*L(C.b);return 1.05/(y+.05)>=4.5?'#fff':(y+.05)/.0711>=4.5?'#1f2a2a':'#000'};
-// show each slice's icon only when it fits; the top three get a label (name and share, or just the share) when it fits beside the icon; re-checked when the bar changes size
+// each slice shows its icon, and its name and share (or just the share) when they fit; re-checked when the bar changes size
 function mixFit(){const bar=$('mix');if(!bar)return;for(const s of bar.children)s.classList.remove('nl','nn','ni');for(const s of bar.children){const w=s.clientWidth,em=s.querySelector('em');s.classList.toggle('ni',w<17);if(!em)continue;
   if(w<em.scrollWidth+25)s.classList.add('nn');if(w<em.scrollWidth+25)s.classList.add('nl')}
  if(!mixFit.ro&&window.ResizeObserver){mixFit.ro=new ResizeObserver(()=>requestAnimationFrame(mixFit));mixFit.ro.observe(bar)}}
@@ -59,7 +67,7 @@ function renderMix(){const el=$('mixMore');if(el.hidden||!R.byType)return;
  const when=state.scen==='live'&&VIEW?`Replay: Elexon data for ${ukTime(VIEW.at,new Date(VIEW.at).toDateString()!==new Date().toDateString())} UK time`:state.scen==='live'&&LIVE?`${liveSrc==='direct'?'Live':'Latest'} Elexon data for ${ukTime(LIVE.at,new Date(LIVE.at).toDateString()!==new Date().toDateString())} UK time`:`Scenario: ${esc(SCEN[state.scen].label)} (modelled)`;
  const ic=R.ic||0;
  el.innerHTML=`<h2 id="mixH">Generation mix</h2><p class="sub">${when}</p>
- <div class="mtiles"><div><b>${f1(pc(low))}%</b>low-carbon</div><div><b>${f1(pc(ren))}%</b>renewable</div><div><b>${gw(gen)} GW</b>total supply</div>${ciTile()}</div>
+ <div class="mtiles"><div><b>${f1(pc(low))}%</b>low-carbon</div><div><b>${f1(pc(ren))}%</b>renewable</div><div><b>${gw(gen)} GW</b>total supply</div><div><b>${gw(Math.abs(R.b6||0))} GW</b>${R.b6>=0?'Scotland → England':'England → Scotland'} (modelled)</div>${ciTile()}</div>
  <ul class="mrows">${rows.map(k=>{const p=pc(v(k));return`<li class="${v(k)>0?'':'zero'}"><span class="sw" style="background:${META[k].c}"></span><span class="nm">${nm(k)}</span><span class="mt"><i style="width:${Math.min(100,p)}%;background:${META[k].c}"></i></span><span class="gw">${gw(v(k))} GW</span><span class="pc">${f1(p)}%</span></li>`}).join('')}</ul>
  <p class="note">Shares are of all power supplied${v('ic')>0?', imports via interconnectors included':''}. ${ic<0?`Britain is exporting ${gw(-ic)} GW, which isn't counted. `:''}Hydro includes pumped storage; low-carbon is renewables plus nuclear. Data: <a href="https://bmrs.elexon.co.uk/">Elexon BMRS</a>.</p>`}
 
@@ -105,11 +113,12 @@ function renderResults(head){const ul=$('results'),q=$('q').value.trim();
  ul.innerHTML=(head?`<li class="rh" role="presentation">${head}</li>`:'')+(hits_.length?hits_.map((x,i)=>`<li role="option" id="sr${i}" data-i="${i}" aria-selected="${i===act}" style="--c:${x.c}"><i></i><span>${hl(x.name)}</span><small>${esc(x.kind)}</small></li>`).join(''):`<li class="none" role="presentation">Nothing called “${esc(q)}” on the map</li>`);
  ul.hidden=false;$('q').setAttribute('aria-expanded','true');$('q').setAttribute('aria-activedescendant',act>=0?'sr'+act:'')}
 function closeResults(){$('results').hidden=true;$('q').setAttribute('aria-expanded','false');$('q').removeAttribute('aria-activedescendant')}
-function choose(i){const x=hits_[i];if(!x)return;closeResults();$('q').value='';$('qClear').hidden=true;if(mob()||matchMedia('(pointer:coarse)').matches)$('q').blur();PANELS.forEach(p=>toggle(p,false));x.go()}
+function choose(i){const x=hits_[i];if(!x)return;closeResults();$('q').value='';$('qClear').hidden=true;if(mob()||matchMedia('(pointer:coarse)').matches)$('q').blur();else if(tight())searchToggle(false);PANELS.forEach(p=>toggle(p,false));x.go()}
 function moveAct(d){if(!hits_.length)return;act=(act+d+hits_.length)%hits_.length;for(const li of $('results').querySelectorAll('[role=option]'))li.setAttribute('aria-selected',+li.dataset.i===act);$('q').setAttribute('aria-activedescendant','sr'+act);$('sr'+act)?.scrollIntoView({block:'nearest'})}
 
 function cardDeco(){const c=$('card'),ct=c.querySelector('.ct');c.style.setProperty('--c',ct?ct.style.getPropertyValue('--c'):'');
- const S_=selected;$('cardFly').hidden=!S_||(S_.x===undefined&&!(S_.a&&S_.b))}
+ const S_=selected;const T=S_&&S_.t&&S_.mw!==undefined&&TYPES[S_.t],i=T&&ct&&ct.querySelector('i');if(i){const b=document.createElement('span');b.className='badge';b.style.color=mixInk(T.c);b.innerHTML=MIXI(S_.t);i.replaceWith(b)}
+ $('cardFly').hidden=!S_||(S_.x===undefined&&!(S_.a&&S_.b))}
 function cardFly(){const S_=selected;if(!S_)return;if(S_.x!==undefined)flyTo(S_.x,S_.z,S_.t==='off'||S_.t==='ic'?30:20);else if(S_.a)flyTo((S_.a.x+S_.b.x)/2,(S_.a.z+S_.b.z)/2,Math.max(26,(S_.len||20)*1.1),.75)}
 
 function hint(){let seen=null;try{seen=localStorage.getItem('gbmap.hint')}catch(e){}if(seen)return;
@@ -162,9 +171,15 @@ function hamUI(){const b=$('menuBtn'),m=$('hamMenu'),items=()=>[...m.querySelect
  // Esc closes whichever panel holds the focus
  document.addEventListener('keydown',e=>{if(e.key!=='Escape'||e.defaultPrevented)return;const p=PANELS.find(p=>!$(p).hidden&&$(p).contains(document.activeElement));if(p){e.preventDefault();toggle(p,false)}})}
 
-// phones: search sits behind an icon in the top bar, so the map gets the space
+// phones, and the folded top card: search sits behind an icon, so the map gets the space
+function searchClear(){$('hud').classList.remove('srch');$('qBtn').setAttribute('aria-expanded',false)}
 function searchToggle(o){const h=$('hud'),b=$('qBtn');o=o??!h.classList.contains('srch');h.classList.toggle('srch',o);b.setAttribute('aria-expanded',o);if(o)$('q').focus();else if(document.activeElement===$('q'))b.focus()}
+function scenOpen(o){$('scen').hidden=!o;$('scenBtn').setAttribute('aria-expanded',o)}
 function buildUI(){
+ // the big focus frame round the map (and the ring on the menu's first button) is for keyboard users: hidden while someone is using touch or a mouse
+ {const b=document.body.classList;b.toggle('ptr',matchMedia('(pointer:coarse)').matches);addEventListener('pointerdown',()=>b.add('ptr'),true);addEventListener('keydown',()=>b.remove('ptr'),true)}
+ document.querySelectorAll('.cyr').forEach(e=>e.textContent=new Date().getFullYear()); // Elexon's licence asks for the year in its credit
+ $('scenBtn').onclick=()=>scenOpen($('scen').hidden);$('hudLive').onclick=()=>{$('scen').querySelector('[data-s=live]').click();$('hudMin').focus()};
  $('scen').innerHTML=Object.entries(SCEN).map(([k,s])=>`<button data-s="${k}">${s.label}</button>`).join('');
  $('scen').onclick=e=>{const k=e.target.dataset.s;if(!k)return;state.scen=k;state.wind=SCEN[k].wind;state.demand=SCEN[k].demand;syncUI();update();setMood(SCEN[k].mood);skyChip()};
  $('types').innerHTML=Object.entries(TYPES).map(([k,t])=>{const S=SITES.filter(s=>s.t===k),cap=S.reduce((a,s)=>a+s.mw,0),nm=SHORT[k]||t.name;
@@ -183,15 +198,15 @@ function buildUI(){
  $('tilt').onchange=e=>{state.tilt=e.target.checked;snap()};
  $('qMode').onchange=e=>{setQuality(e.target.value);snap()};
  radios($('todSeg'),TOD_OPTS,state.tod,setTod,true);radios($('wxGrid'),WX_OPTS,state.wx,setWx,true);
- $('hudMin').onclick=()=>{state.ui.hud=!state.ui.hud;syncUI();snap()};$('barMin').onclick=()=>{state.ui.bar=!state.ui.bar;syncUI();snap()};
+ $('hudMin').onclick=()=>{state.ui.hud=!state.ui.hud;searchClear();if(!mob()&&innerHeight>500)try{localStorage.setItem('gbmap.hud',state.ui.hud?'1':'0')}catch(e){}syncUI();snap()};$('barMin').onclick=()=>{state.ui.bar=!state.ui.bar;syncUI();snap()};
  $('mixTap').onclick=()=>mixOpen();$('mixTap').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();mixOpen()}};
  $('cardMin').onclick=()=>{const m=$('card').classList.toggle('min');$('cardMin').textContent=m?'▾':'▴';$('cardMin').setAttribute('aria-expanded',!m)};
  $('cardFly').onclick=cardFly;
- $('layersBtn').onclick=()=>toggle('layers');$('srcAbout').onclick=()=>toggle('about',true);hamUI();{const v=`Version ${APPVER}`,cl='https://github.com/adnanr34/gb-power-map/blob/main/CHANGELOG.md';$('wlVer').textContent=v+'.';$('aboutVer').innerHTML=`${v}. <a href="${cl}" target="_blank" rel="noopener">What’s changed</a>`}$('skyBtn').onclick=()=>toggle('sky');windUI();imexUI();tourUI();
+ $('layersBtn').onclick=()=>toggle('layers');hamUI();{const v=`Version ${APPVER}`,cl='https://github.com/adnanr34/gb-power-map/blob/main/CHANGELOG.md';$('wlVer').textContent=v+'.';$('aboutVer').innerHTML=`${v}. <a href="${cl}" target="_blank" rel="noopener">What’s changed</a>`}$('skyBtn').onclick=()=>toggle('sky');windUI();imexUI();tourUI();
  document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>toggle(b.dataset.close,false));
  $('scrim').onclick=()=>PANELS.forEach(p=>toggle(p,false));
  PANELS.forEach(p=>sheetDrag($(p)));
- addEventListener('resize',()=>{syncSheet();if(!$('sky').hidden)placeSky()});
+ addEventListener('resize',()=>{syncSheet();for(const p of PANELS)if(!$(p).hidden)p==='icpanel'?placeIC():placePanel(p)});
  // search
  buildSearch();const q=$('q');
  q.addEventListener('input',runSearch);q.addEventListener('focus',runSearch);
@@ -200,12 +215,13 @@ function buildUI(){
   else if(e.key==='Enter'){e.preventDefault();choose(act>=0?act:0)}else if(e.key==='Escape'){e.preventDefault();if(q.value){q.value='';runSearch()}else{closeResults();q.blur()}}});
  $('results').addEventListener('pointerdown',e=>{const li=e.target.closest('[role=option]');if(li){e.preventDefault();choose(+li.dataset.i)}});
  $('qClear').onclick=()=>{q.value='';q.focus();runSearch()};
- addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();if(mob())searchToggle(true);else q.focus()}});
- $('qBtn').onclick=()=>searchToggle();q.addEventListener('blur',()=>{if(mob()&&!q.value)setTimeout(()=>{const a=document.activeElement;if(a!==q&&!$('results').contains(a)&&a!==$('qBtn'))searchToggle(false)},250)});q.addEventListener('keydown',e=>{if(e.key==='Escape'&&mob()&&!q.value)searchToggle(false)});
+ addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)){e.preventDefault();for(const p of PANELS)if(!$(p).hidden)toggle(p,false);if(tight())searchToggle(true);else q.focus()}});
+ $('qBtn').onclick=()=>searchToggle();q.addEventListener('blur',()=>{if(tight()&&!q.value)setTimeout(()=>{const a=document.activeElement;if(a!==q&&!$('results').contains(a)&&a!==$('qBtn'))searchToggle(false)},250)});q.addEventListener('keydown',e=>{if(e.key==='Escape'&&tight()&&!q.value)searchToggle(false)});
  setInterval(skyChip,30e3);if(!welcome())hint();
 }
 function syncUI(){document.querySelectorAll('#scen button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===state.scen));
- $('whatif').hidden=state.scen==='live';
+ $('whatif').hidden=state.scen==='live';$('hud').classList.toggle('min',!state.ui.hud);
+ $('hudWhat').hidden=state.ui.hud||state.scen==='live';$('hudWhat').firstChild.textContent='Scenario: '+SCEN[state.scen].label;
  $('wind').value=state.wind;$('windv').textContent=state.wind+'%';$('dem').value=state.demand;$('demv').textContent=state.demand.toFixed(1)+' GW';
  document.querySelectorAll('#types .chip').forEach(b=>b.setAttribute('aria-pressed',!!state.f[b.dataset.t]));document.querySelectorAll('#ltypes .chip').forEach(b=>b.setAttribute('aria-pressed',!!state.lf[b.dataset.l]));
  $('hudBody').hidden=!state.ui.hud;$('hudMin').textContent=state.ui.hud?'▴':'▾';$('hudMin').setAttribute('aria-expanded',state.ui.hud);$('hudMin').setAttribute('aria-label',state.ui.hud?'Collapse panel':'Expand panel');

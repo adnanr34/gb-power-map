@@ -89,13 +89,13 @@ rep("const sc=document.createElement('canvas');sc.width=sc.height=16;{const g=sc
 rep("const steamTex=new THREE.CanvasTexture(sc);steamTex.magFilter=THREE.NearestFilter;", "const steamTex=new THREE.CanvasTexture(sc);")
 
 # state: collapsible panels + tilt-shift toggle
-rep("labels:'key',flow:true,heat:false};", "labels:'key',flow:true,heat:false,tilt:true,ui:{hud:innerWidth>=700,bar:true}};")
+rep("labels:'key',flow:true,heat:false};", "labels:'key',flow:true,heat:false,tilt:true,ui:{hud:hudStart(),bar:true}};")
 rep(" $('layersBtn').onclick=()=>toggle('layers');",
     " $('tilt').onchange=e=>{state.tilt=e.target.checked;snap()};\n $('hudMin').onclick=()=>{state.ui.hud=!state.ui.hud;syncUI();snap()};$('barMin').onclick=()=>{state.ui.bar=!state.ui.bar;syncUI();snap()};\n $('cardMin').onclick=()=>{const m=$('card').classList.toggle('min');$('cardMin').textContent=m?'▾':'▴';$('cardMin').setAttribute('aria-expanded',!m)};\n $('layersBtn').onclick=()=>toggle('layers');")
 rep(" $('lblMode').value=state.labels;",
     " $('hudBody').hidden=!state.ui.hud;$('hudMin').textContent=state.ui.hud?'▴':'▾';$('hudMin').setAttribute('aria-expanded',state.ui.hud);$('hudMin').setAttribute('aria-label',state.ui.hud?'Collapse panel':'Expand panel');\n $('bar').classList.toggle('min',!state.ui.bar);$('barMin').textContent=state.ui.bar?'▾':'▴ Stats';$('barMin').setAttribute('aria-expanded',state.ui.bar);$('tilt').checked=state.tilt;\n $('lblMode').value=state.labels;")
 rep("if(typeof state.labels!=='string')state.labels='key';",
-    "if(typeof state.labels!=='string')state.labels='key';if(!state.ui)state.ui={hud:innerWidth>=700,bar:true};if(state.tilt===undefined)state.tilt=true;")
+    "if(typeof state.labels!=='string')state.labels='key';if(!state.ui)state.ui={hud:hudStart(),bar:true};if(state.tilt===undefined)state.tilt=true;")
 
 # boot: full-resolution sizing and the tilt-shift passes
 a = t.index(" const resize=()=>{"); b = t.index("\n", a)
@@ -192,7 +192,6 @@ rep(" const windP=(bt.off+bt.on)/gen*100,ic=R.ic;", " renderMix();const windP=(b
 rep("if(state.scen!=='live'){el.hidden=true;return}", "if(state.scen!=='live'){el.hidden=true;$('liveDot').className='';return}")
 rep('<div class="kv"><span>Output now</span>','<div class="kv"><span>${VIEW?\'Output at \'+ukTime(VIEW.at):\'Output now\'}</span>')
 rep("function syncUI(){","function syncUI(){if(typeof rpSync==='function')rpSync();")
-rep("${state.scen==='live'?'Right now':esc(SCEN[state.scen].label)}:","${state.scen==='live'?(VIEW?'At '+ukTime(VIEW.at,new Date(VIEW.at).toDateString()!==new Date().toDateString()):'Right now'):esc(SCEN[state.scen].label)}:")
 rep("const ls=ray.intersectObjects(lineHits.filter(h=>h.visible),false);return ls.length?ls[0].object.userData:null}","const ls=ray.intersectObjects(lineHits.filter(h=>h.visible),false);return ls.length?ls[0].object.userData:ciPick()}")
 rep("selected=p?(p.site||p.node||p.line||p.city):null","selected=p?(p.site||p.node||p.line||p.city||p.region):null")
 rep("let h='';const S_=selected;\n if(S_.mw!==undefined&&S_.t){","let h='';const S_=selected;\n if(S_.ci)h=ciCard(S_);else if(S_.mw!==undefined&&S_.t){")

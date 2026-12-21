@@ -52,7 +52,7 @@ function tvRender(full){if(!TV.open||!R.byType)return;
    <thead><tr>${[['name','Name',''],['type','Type',''],['mw','Capacity','n'],['out','Output','n'],['pct','Of capacity','n'],['src','Source','']].map(([k,l,c])=>`<th scope="col" class="${c}" aria-sort="${TV.sort===k?(TV.dir>0?'ascending':'descending'):'none'}"><button data-sort="${k}">${l}<span aria-hidden="true">${TV.sort===k?(TV.dir>0?' ▲':' ▼'):''}</span></button></th>`).join('')}</tr></thead>
    <tbody id="tvStB"></tbody></table></div>
   <p class="mute">Measured outputs come from Elexon unit data (each unit’s declared output for the half-hour, updated with any National Grid instruction). Estimated sites share the national total for their fuel by capacity. Line flows on the map come from a simplified model.</p>
-  <p class="mute">Contains BMRS data © Elexon Limited copyright and database right. Carbon intensity from the Carbon Intensity API (NESO, CC BY 4.0).</p>`;
+  <p class="mute">Contains BMRS data © Elexon Limited copyright and database right ${new Date().getFullYear()} (<a href="https://www.elexon.co.uk/bsc/data/balancing-mechanism-reporting-agent/copyright-licence-bmrs-data/" target="_blank" rel="noopener">licence</a>). Carbon intensity from the Carbon Intensity API (NESO, CC BY 4.0).</p>`;
   $('tvType').onchange=e=>{TV.type=e.target.value;tvRows()};$('tvQ').oninput=e=>{TV.q=e.target.value;tvRows()};
   $('tvSt').querySelector('thead').onclick=e=>{const b=e.target.closest('[data-sort]');if(!b)return;const k=b.dataset.sort;TV.dir=TV.sort===k?-TV.dir:(k==='name'||k==='type'||k==='src'?1:-1);TV.sort=k;tvRender(true);const nb=$('tvSt').querySelector(`[data-sort="${k}"]`);nb&&nb.focus()}}
  tvRows()}

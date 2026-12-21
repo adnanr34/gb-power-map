@@ -8,12 +8,12 @@ Live at **https://adnanr34.github.io/gb-power-map/**
 
 - **Live generation:** *Live now* mode fetches real-time generation by fuel type and per-interconnector
   flows from Elexon's BMRS API every 5 minutes, straight from the browser. Line flows come from a simplified DC power-flow model. The other
-  scenarios use approximate data (c. 2025). Tap the stats bar for the full generation mix.
+  scenarios use approximate data (c. 2025). Tap the mix bar for the full generation mix.
 - **Per-station output:** in *Live now* mode, 57 stations and wind farms (about 190 Elexon BM units) show
   their own output: each unit's physical notification for the current half-hour, overridden by any
   accepted National Grid instruction (BOALF). Stations without unit data, such as the regional onshore
   wind clusters and solar, are estimated and labelled as such.
-- **24-hour replay:** press *24h* on the stats bar to scrub or play back the last day in 5-minute
+- **24-hour replay:** press *24h* in the bottom bar to scrub or play back the last day in 5-minute
   steps: the mix, line flows, per-station output and the lighting all follow the replayed time
   (weather stays live). Press *Live* to return to now.
 - **Carbon intensity:** the stats bar shows GB's grid carbon intensity (g CO₂/kWh), and *Layers →
@@ -30,15 +30,14 @@ Live at **https://adnanr34.github.io/gb-power-map/**
   latest figures every half hour to the `data` branch; the map falls back to it when Elexon can't be reached.
 - **Detailed stations:** Drax, Sizewell B, Hinkley Point C, Pembroke and Dinorwig are Blender models (`lm/stations.bin`),
   loaded only when you fly close.
-- **Welcome and About:** a loading screen, a one-time welcome for first visits, and an *About* panel (from Help or the
-  stats bar) explaining Great Britain vs the UK, where each figure comes from, a glossary, credits, licences and privacy.
+- **Welcome and About:** a loading screen, and an *About* panel (from the main menu or ☰ Menu) explaining Great Britain vs the UK, where each figure comes from, a glossary, credits, licences and privacy.
 - **Batteries:** twelve of the largest battery storage sites, modelled in Blender, show live charging (blue light
   strips) or discharging (green) from Elexon unit data; the stats bar shows the national battery figure from every
   battery unit Elexon lists. Sites and connections from NESO's Transmission Entry Capacity register.
 - **Main menu:** a full-screen title screen shown each time the map opens (not for shared links): an offshore wind farm
   built from the map's turbines, spinning at Britain's live wind output, with the menu (Start exploring, Your power’s journey, How it works,
   About the data, Text view) on the right. How it works and About the data open as screens in the menu, with Back to menu and
-  Go to the map. Arrow keys move through the menu. Press *Menu* at the top left of the map, or *Back to the main menu* in Help, to open it again.
+  Go to the map. Arrow keys move through the menu. Press *Menu* at the top of the map (top right on wide screens), then *Main menu*, to open it again.
 - **Your power’s journey** (main menu or Help; formerly the guided tour) steps (or, with Play, auto-plays) through four chapters with live figures in
   plain words: making power, moving it (the supergrid lit up, and the live 50 Hz frequency), delivering it, and a
   finale where streams of light from every running source pour into a Blender-made example street that shows substations, the underground cable,
@@ -87,7 +86,7 @@ Live at **https://adnanr34.github.io/gb-power-map/**
   loads to a blue-to-brown palette that stays readable with red-, green- or blue-weak colour vision (remembered
   on your device). The map works from the keyboard: arrow keys or WASD pan, + and − zoom, / searches, Esc closes panels. Over a town centre you can zoom much closer, to see the miniatures up close.
 
-Contains BMRS data © Elexon Limited copyright and database right.
+Contains BMRS data © Elexon Limited copyright and database right 2026 ([licence](https://www.elexon.co.uk/bsc/data/balancing-mechanism-reporting-agent/copyright-licence-bmrs-data/)).
 Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0).
 Carbon intensity from the [Carbon Intensity API](https://carbonintensity.org.uk/) (NESO, CC BY 4.0).
 

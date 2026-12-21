@@ -48,9 +48,11 @@ Each script takes `width height tag`. It writes screenshots to `src/tests/out/` 
 | `perf.js` | Triangles and draw calls against the speed budget in ROADMAP.md |
 | `replay_text.js` | Replay text and the no-data note |
 | `lite_map.js` | The 2D lite map |
+| `layout.js` | Seven screen sizes: panels under their buttons, the bar's groups, the folding top card, the hint (skips 3D drawing, so it's quick) |
 
 Testing tips:
 - Use `reducedMotion:'reduce'` in screenshot scripts: the software GPU is slow, so camera flights are caught mid-move otherwise.
+- `settings_a11y.js` takes about six minutes at desktop size here (the software GPU draws under one frame a second), so run it in the background. That isn't a fault.
 - Keep screenshots few and small (contact sheets), because they use a lot of usage.
 
 ## Release steps (check A, step 9, and the publish rules)

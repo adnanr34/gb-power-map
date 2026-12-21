@@ -48,11 +48,16 @@ function liveDispatch(){
  state.demand=Math.round(R.demand/500)/2;
 }
 const ukTime=(iso,date)=>new Date(iso).toLocaleString('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',...(date?{day:'numeric',month:'short'}:{})});
+// the top card's one live sentence: "At 21:15, wind is supplying 37% of Britain's power."
+function headline(top,pc){const s=`<b>${top}</b>`,tail=` ${pc}% of Britain’s power.`;if(state.scen!=='live')return`${esc(SCEN[state.scen].label)}: ${s} supplies${tail}`;
+ const at=(VIEW||LIVE).at,today=new Date(at).toDateString()===new Date().toDateString(),old=VIEW||(Date.now()-new Date(at))/6e4>=60;
+ return`${today?`At ${ukTime(at)}`:`On ${new Date(at).toLocaleDateString('en-GB',{timeZone:'Europe/London',day:'numeric',month:'long'})} at ${ukTime(at)}`}, ${s} ${old?'was':'is'} supplying${tail}`}
+// the line under it only appears when there's something to say: a replay, or figures that aren't live
 function liveStatus(){const el=$('live');if(state.scen!=='live'){el.hidden=true;return}el.hidden=false;
  if(VIEW){el.className='past';el.innerHTML=`<i></i><span>Replaying Elexon data for ${ukTime(VIEW.at,new Date(VIEW.at).toDateString()!==new Date().toDateString())} UK time. Press Live to return to now.</span>`;return}
  const age=(Date.now()-new Date(LIVE.at))/60000,fresh=age<20,today=new Date(LIVE.at).toDateString()===new Date().toDateString();
  const ago=age<90?Math.round(age)+' min ago':Math.round(age/60)+' h ago';
- el.className=fresh?'on':'';
+ el.className=fresh?'on':'';el.hidden=fresh&&liveSrc==='direct';
  el.innerHTML=`<i></i><span>${liveSrc==='direct'?'Live':'Latest'} Elexon data for ${ukTime(LIVE.at,!today)} UK time (${ago})${liveSrc==='direct'?', refreshing every 5 minutes':fresh?'':'. Live data can\u2019t be reached from here, so this shows the latest saved snapshot'}.</span>`}
 function applyLive(d,src){if(!d||!d.fuel||!d.at)return;if(src!=='direct'&&d.at<=LIVE.at&&liveSrc!=='embedded')return;if(d.at<LIVE.at)return;LIVE=d;liveSrc=src;if(state.scen==='live'){syncUI();update();setMood(liveMood())}else liveStatus()}
 // saved figures, refreshed every half hour by a free GitHub Actions job: used when Elexon can't be reached

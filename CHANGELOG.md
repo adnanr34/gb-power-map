@@ -4,6 +4,19 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the map's main menu and About panel matches the newest entry here.
 
+## v0.15.0 (21 December 2026)
+One finished product: the menu, the map and its panels now look and behave like one thing, with the controls together on the right.
+- **Main menu and loading screen:** the same rounded lettering as the map, in ordinary sentence case, with a green "Start exploring" button. Orange is only used for the keyboard focus outline, which no longer appears round the map for people using touch or a mouse.
+- **Top card:** moved to the top right on wide screens, with Menu, Sky, Wind and Layers opening directly beneath their buttons. It says one live sentence ("At 21:15, wind is supplying 37% of Britain's power."). It's open on a first visit and folded to its title bar after that, unless you choose otherwise. When folded, search is behind an icon.
+- **Scenarios:** behind a "Scenarios" button, with the chosen one outlined and ticked. If the card is folded while a scenario is on, it still says which one and offers "Back to live".
+- **Bottom bar:** three groups: figures, mix bar and buttons. The mix bar is taller and names every source that fits, not just the top three. The Scotland-to-England figure is also in the full mix panel, marked as modelled, so phones can see it.
+- **Data credit:** moved from the bar into About, Help and the text view, now with the year and a link to the licence, as Elexon's licence asks.
+- **Station cards:** the fuel's icon as a coloured badge.
+- **Hint:** how to move around now appears at the bottom left, above the bar.
+- **Movement:** cards and panels fade in over 150 ms; nothing moves for visitors who ask for reduced motion.
+- **Short screens, such as a phone on its side:** the menu fits without overlapping the small print, and the bottom bar no longer covers the top card.
+- Fixed: Settings and About fill the width on phones, the "Art style" box is no longer cut off, and the main menu's wind figure can be read where it crosses the turbine.
+
 ## v0.14.0 (21 December 2026, commit [c0e2bc1](https://github.com/adnanr34/gb-power-map/commit/c0e2bc1))
 Base map and night: the land and sea step back, the night map can be read, and the power lines look like cables.
 - **Land colours:** softer, cooler greens and muted sandy hills instead of orange-gold ones, with gentler hill shading. The shape and height of the hills are unchanged. Station lawns are toned to match.

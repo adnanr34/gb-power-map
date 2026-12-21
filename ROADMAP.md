@@ -34,7 +34,7 @@ For every release people will see, Claude takes on these visitors, tries a set o
 Typical tasks: "Where does my power come from right now?", "Is now a good time to run the washing machine?", "Which countries are sending us power?", "Why is Scotland's power going south?", "Find Drax and say what it burns". This is a simulation: it catches most problems early but isn't a substitute for real visitors, so the feedback button (item 16) will add real views later.
 
 ### C. Every five items
-Done 2026-12-20 with the v0.10.0 release (see item 9). Next due after five more items. A full check-up like item 1: speed on desktop and phone against the baseline, a full accessibility audit, and a review of the whole site as a first-time visitor.
+Done 2026-12-20 with the v0.10.0 release (see item 9) and 2026-12-21 with v0.15.0 (speed the same as v0.14.0: about 2.0 million triangles and 360–410 draw calls in the normal view; zero accessibility issues on 14 screens at desktop and phone sizes). Next due after five more items. A full check-up like item 1: speed on desktop and phone against the baseline, a full accessibility audit, and a review of the whole site as a first-time visitor.
 
 ## Next up
 
@@ -70,7 +70,7 @@ Done 2026-12-20 with the v0.10.0 release (see item 9). Next due after five more 
    - [x] Loading screen: title, a spinning wind turbine and a moving bar that keep animating while the map is built, and short grid facts while it downloads
    - [x] First-visit welcome: what the map shows, how to move around (touch or mouse wording), replay and sky buttons, the GB-only note, and buttons to start, read about the data or open the text view. Shown as a main menu on every visit (since 2026-12-20), styled as a full-screen game-style title screen with an offshore wind farm spinning at live wind speed, and How it works and About the data as in-menu screens; skipped for shared links and the no-WebGL view; keyboard and screen-reader friendly
    - [x] About panel (from Help, the welcome, or "About" in the stats bar): Great Britain vs the UK and Northern Ireland's all-island market; where each number comes from, tagged measured, declared, estimated, modelled or illustrated; a glossary (MW vs GWh, capacity, load factor, interconnector, transmission vs distribution, rooftop solar, pumped storage, carbon intensity); a not-official note; credits and licences; a privacy note
-   - [ ] Still to do: tap-to-explain words in station cards linking to the glossary; check Elexon's exact attribution wording on its licence page
+   - [ ] Still to do: tap-to-explain words in station cards linking to the glossary; Elexon's attribution wording was checked on its licence page in v0.15.0 (year and licence link added)
 4. **Free automatic data refresh** (done 2026-12-20)
    - [x] A GitHub Actions job (free for public repositories) runs the snapshot script every half hour and saves the latest figures, the last 24 hours and the carbon data to a separate `data` branch, replacing a single commit each time so the repository doesn't grow and the site isn't rebuilt
    - [x] The map uses that saved file whenever it can't reach Elexon directly, including for the replay. No Claude usage involved
@@ -161,16 +161,16 @@ Done 2026-12-20 with the v0.10.0 release (see item 9). Next due after five more 
    - [x] 12. Consistent sizes: onshore turbines about a third smaller up close; one size ratio for turbines, pylons and buildings
    - [x] 13. Lines that look like cables: constant on-screen thickness while zooming, visibly carried by the pylons
 
-   **v0.15.0: One finished product.** Testing: A in full; B in full for all six visitors (interface change); C full check-up due here **Suggested model: Opus** (layout rework affecting every visitor).
-   - [ ] 26. One brand system: the menu and loading screen keep the sky scene but use the map's rounded font in sentence case and its green main button; orange only for focus rings
-   - [ ] 27. Smaller top-left card: scenarios in a "Scenarios ▾" chip, a one-sentence live line, collapsed to the title bar after the first visit
-   - [ ] 28. The current scenario shown as a selected tab, not a green action button
-   - [ ] 30. Bottom bar grouped as figures | mix bar | actions; the data credit moves into About. Found in v0.13.0: on wide screens in live mode the figures beside the mix bar squeeze it, so smaller slices show only their icon (Nuclear 12% had no label at 1280 px); give the mix bar more room
-   - [ ] 31. Info card header: a fuel-colour top stripe or the pin icon as a badge
-   - [ ] 32. Hint toast moved above the bar on the left, off the map centre
-   - [ ] 33. Gentle 150 ms fade or slide for cards and panels
-   - [ ] 38. Main menu at short screen heights (found in v0.13.0; already there before it): at about 420 px tall, such as a phone turned sideways, the version and "independent project" small print overlaps the Settings button. Let the menu scroll or tighten its spacing
-   - [ ] 36. Desktop layout (owner's testing, 2026-12-21): the menu bar sits top left but some of its buttons (Layers, for example) open their panel in the top right, so mouse users keep crossing the screen. Move the menu to the right-hand side with its panels opening directly beneath it; the stats bar stays at the bottom. Check the phone layout still works and the keyboard order follows the new position
+   **v0.15.0: One finished product (done 2026-12-21).** Testing: A in full; B in full for all six visitors (interface change); C full check-up due here **Suggested model: Opus** (layout rework affecting every visitor).
+   - [x] 26. One brand system: the menu and loading screen keep the sky scene but use the map's rounded font in sentence case and its green main button; orange only for focus rings
+   - [x] 27. Smaller top-left card: scenarios in a "Scenarios ▾" chip, a one-sentence live line, collapsed to the title bar after the first visit
+   - [x] 28. The current scenario shown as a selected tab, not a green action button
+   - [x] 30. Bottom bar grouped as figures | mix bar | actions; the data credit moves into About. Found in v0.13.0: on wide screens in live mode the figures beside the mix bar squeeze it, so smaller slices show only their icon (Nuclear 12% had no label at 1280 px); give the mix bar more room
+   - [x] 31. Info card header: a fuel-colour top stripe or the pin icon as a badge
+   - [x] 32. Hint toast moved above the bar on the left, off the map centre
+   - [x] 33. Gentle 150 ms fade or slide for cards and panels
+   - [x] 38. Main menu at short screen heights (found in v0.13.0; already there before it): at about 420 px tall, such as a phone turned sideways, the version and "independent project" small print overlaps the Settings button. Let the menu scroll or tighten its spacing
+   - [x] 36. Desktop layout (owner's testing, 2026-12-21): the menu bar sits top left but some of its buttons (Layers, for example) open their panel in the top right, so mouse users keep crossing the screen. Move the menu to the right-hand side with its panels opening directly beneath it; the stats bar stays at the bottom. Check the phone layout still works and the keyboard order follows the new position
 
    **v0.16.0: Polish.** Testing: A in full; B in full for the curious-adult and school-student visitors. **Suggested model: Sonnet**, switching to Opus for the hero-station Blender work if it struggles.
    - [ ] 18. Hero stations: Hinkley Point C with a smaller base and grass and car-park patches; Dinorwig's mountain matched to the land with deeper reservoirs; Drax domes in warm pellet beige; Sizewell B's dome the brightest white on the map; give the five Blender hero stations the fuel-colour band the other stations got in v0.13.0 (item 9)
@@ -179,6 +179,7 @@ Done 2026-12-20 with the v0.10.0 release (see item 9). Next due after five more 
    - [ ] 34. Illustrated style: the cloud fix, made softer than solid white
    - [ ] 35. Illustrated style: a soft ink outline on coastlines and terrain flattened to 3–4 tones. Found in v0.14.0: the smoother sea now shows a faint straight-edged step in blue off the east coast in this style; soften it here
    - [ ] 39. Low poly style: the clouds don't appear, because their drawing code fails with this style's flat shading (found in v0.14.0; already there in v0.13.0)
+   - [ ] 40. From the v0.15.0 check-up: "Is now a good time to run the washing machine?" can't be answered on the map while the Carbon Intensity service is down (still returning errors on 2026-12-21). Say so plainly where the carbon figure would be, and consider an estimate worked out from the live mix, labelled as an estimate
    - [ ] 37. Wind gust animation (owner's request, 2026-12-21): each gust line ends in a small curl, like the curl in the "windy" weather icon
 
    These also cover two open items under item 9: colour-blind source colours (23) and "patterns for colour-blind visitors" (24).
