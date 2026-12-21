@@ -71,3 +71,15 @@ Testing tips:
 - Each release in ROADMAP.md names a suggested model (see "Choosing a model" there). If the session is on a stronger model than suggested, that's fine. If it's on a lighter one and the work stalls, tell the owner to switch with `/model`.
 - Batch the owner's requests; send the rewrite and assumptions first if a hook asks for it.
 - Check outside facts (capacities, dates, rules) against official sources; label modelled figures as estimates.
+
+## Hand-off to the next version (standing rule)
+When the owner says a version is verified and they're ready to move on, do not start the next version in this session. Instead, in your reply:
+1. Remind them, in plain English, to open a **new session** for the next version (one fresh session per release).
+2. Say which model ROADMAP.md suggests for it, and how to switch with `/model` (Opus for new models, graphics and calculations; Sonnet for clearly specified tuning).
+3. Give them a ready-to-copy starting prompt in its own code block, filled in from ROADMAP.md, using this template:
+
+```
+Read CLAUDE.md and ROADMAP.md, then build release vX.Y.Z ("Name") from the Visual design update section: items N, N, N. Run the checks the roadmap gives for this release (check A in full; full visitor walk-throughs for <the visitors listed for that release>), report the findings in plain English, then push to GitHub Pages and update the preview artifact.
+```
+4. Before finishing the release, make sure ROADMAP.md items are ticked and CHANGELOG.md has the entry, so the new session starts from an accurate plan. If a release needs a different shape of prompt (for example the "Build your own mix" feature, which has no version number yet), adapt the template to match.
+
