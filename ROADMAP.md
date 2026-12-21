@@ -165,14 +165,15 @@ Done 2026-12-20 with the v0.10.0 release (see item 9). Next due after five more 
    - [ ] 26. One brand system: the menu and loading screen keep the sky scene but use the map's rounded font in sentence case and its green main button; orange only for focus rings
    - [ ] 27. Smaller top-left card: scenarios in a "Scenarios ▾" chip, a one-sentence live line, collapsed to the title bar after the first visit
    - [ ] 28. The current scenario shown as a selected tab, not a green action button
-   - [ ] 30. Bottom bar grouped as figures | mix bar | actions; the data credit moves into About
+   - [ ] 30. Bottom bar grouped as figures | mix bar | actions; the data credit moves into About. Found in v0.13.0: on wide screens in live mode the figures beside the mix bar squeeze it, so smaller slices show only their icon (Nuclear 12% had no label at 1280 px); give the mix bar more room
    - [ ] 31. Info card header: a fuel-colour top stripe or the pin icon as a badge
    - [ ] 32. Hint toast moved above the bar on the left, off the map centre
    - [ ] 33. Gentle 150 ms fade or slide for cards and panels
+   - [ ] 38. Main menu at short screen heights (found in v0.13.0; already there before it): at about 420 px tall, such as a phone turned sideways, the version and "independent project" small print overlaps the Settings button. Let the menu scroll or tighten its spacing
    - [ ] 36. Desktop layout (owner's testing, 2026-12-21): the menu bar sits top left but some of its buttons (Layers, for example) open their panel in the top right, so mouse users keep crossing the screen. Move the menu to the right-hand side with its panels opening directly beneath it; the stats bar stays at the bottom. Check the phone layout still works and the keyboard order follows the new position
 
    **v0.16.0: Polish.** Testing: A in full; B in full for the curious-adult and school-student visitors. **Suggested model: Sonnet**, switching to Opus for the hero-station Blender work if it struggles.
-   - [ ] 18. Hero stations: Hinkley Point C with a smaller base and grass and car-park patches; Dinorwig's mountain matched to the land with deeper reservoirs; Drax domes in warm pellet beige; Sizewell B's dome the brightest white on the map
+   - [ ] 18. Hero stations: Hinkley Point C with a smaller base and grass and car-park patches; Dinorwig's mountain matched to the land with deeper reservoirs; Drax domes in warm pellet beige; Sizewell B's dome the brightest white on the map; give the five Blender hero stations the fuel-colour band the other stations got in v0.13.0 (item 9)
    - [ ] 19. Landmarks: floor lines on the Shard; thin edges on the round city bases
    - [ ] 20. Your street: a few neighbouring streets or a park around it
    - [ ] 34. Illustrated style: the cloud fix, made softer than solid white
