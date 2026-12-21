@@ -153,13 +153,13 @@ Done 2026-12-20 with the v0.10.0 release (see item 9). Next due after five more 
    - [x] 24. Mix bar: tiny icons for the slices and labels on the top three
    - [x] 25. Line hierarchy: 400 kV lines thicker with a slight glow
 
-   **v0.14.0: Base map and night.** Testing: A in full with extra focus on speed and phones; B in full for the older-phone, curious-adult and colour-blind visitors **Suggested model: Opus** (hardest graphics work, phone speed).
-   - [ ] 2. Terrain colour: softer and cooler by about 20–30%, muted sandy brown for hills (not gas orange), lower relief contrast
-   - [ ] 3. Calmer sea texture
-   - [ ] 4. Close-up terrain detail: a fine grass and rock pattern fades in near the ground
-   - [ ] 6. Night land: faint coastline outline, slightly lifted land tone, warmer and denser city lights
-   - [ ] 12. Consistent sizes: onshore turbines about a third smaller up close; one size ratio for turbines, pylons and buildings
-   - [ ] 13. Lines that look like cables: constant on-screen thickness while zooming, visibly carried by the pylons
+   **v0.14.0: Base map and night (done 2026-12-21).** Testing: A in full with extra focus on speed and phones; B in full for the older-phone, curious-adult and colour-blind visitors **Suggested model: Opus** (hardest graphics work, phone speed).
+   - [x] 2. Terrain colour: softer and cooler by about 20–30%, muted sandy brown for hills (not gas orange), lower relief contrast
+   - [x] 3. Calmer sea texture
+   - [x] 4. Close-up terrain detail: a fine grass and rock pattern fades in near the ground
+   - [x] 6. Night land: faint coastline outline, slightly lifted land tone, warmer and denser city lights
+   - [x] 12. Consistent sizes: onshore turbines about a third smaller up close; one size ratio for turbines, pylons and buildings
+   - [x] 13. Lines that look like cables: constant on-screen thickness while zooming, visibly carried by the pylons
 
    **v0.15.0: One finished product.** Testing: A in full; B in full for all six visitors (interface change); C full check-up due here **Suggested model: Opus** (layout rework affecting every visitor).
    - [ ] 26. One brand system: the menu and loading screen keep the sky scene but use the map's rounded font in sentence case and its green main button; orange only for focus rings
@@ -177,7 +177,8 @@ Done 2026-12-20 with the v0.10.0 release (see item 9). Next due after five more 
    - [ ] 19. Landmarks: floor lines on the Shard; thin edges on the round city bases
    - [ ] 20. Your street: a few neighbouring streets or a park around it
    - [ ] 34. Illustrated style: the cloud fix, made softer than solid white
-   - [ ] 35. Illustrated style: a soft ink outline on coastlines and terrain flattened to 3–4 tones
+   - [ ] 35. Illustrated style: a soft ink outline on coastlines and terrain flattened to 3–4 tones. Found in v0.14.0: the smoother sea now shows a faint straight-edged step in blue off the east coast in this style; soften it here
+   - [ ] 39. Low poly style: the clouds don't appear, because their drawing code fails with this style's flat shading (found in v0.14.0; already there in v0.13.0)
    - [ ] 37. Wind gust animation (owner's request, 2026-12-21): each gust line ends in a small curl, like the curl in the "windy" weather icon
 
    These also cover two open items under item 9: colour-blind source colours (23) and "patterns for colour-blind visitors" (24).

@@ -57,3 +57,19 @@ function pylonThin(){const n0=pylons.length,keep=[],G=new Map(),D=.42,key=(x,z)=
  const sorted=pylons.slice().sort((p,q)=>(q[4]-p[4])||(q[3]-p[3]));
  let bn=0,bq=0;for(const p of sorted){if(nodeList.some(n=>Math.hypot(n.x-p[0],n.z-p[2])<.5)){bn++;continue}if(near(p[0],p[2])){bq++;continue}keep.push(p);const k=key(p[0],p[2]);if(!G.has(k))G.set(k,[]);G.get(k).push(p)}
  pylons.length=0;pylons.push(...keep);pylons.thinned=[bn,bq]}
+
+// overhead conductors: two cables (one per side of the tower), clipped to the arms at each pylon and sagging in between.
+// 'ys' is the tower-top height at each pylon; 'arm' is the sideways offset the line shader opens up as you zoom in
+function ohTube(pts,ys,big){const S=[],n=pts.length,w=.22*(big?1.25:1);let len=0;
+ const dir=i=>{const a=pts[Math.max(i-1,0)],b=pts[Math.min(i+1,n-1)],L=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return[(b[1]-a[1])/L,-(b[0]-a[0])/L]};
+ const hang=i=>{const g=groundY(...pts[i]);return g+(ys[i]-g)*.915};
+ for(let i=0;i<n-1;i++){const[x0,z0]=pts[i],[x1,z1]=pts[i+1],L=Math.hypot(x1-x0,z1-z0),m=Math.max(2,Math.min(8,Math.ceil(L/.3))),[a0,b0]=dir(i),[a1,b1]=dir(i+1),h0=hang(i),h1=hang(i+1),sag=Math.min(.26,.045*L*L);
+  for(let k=i?1:0;k<=m;k++){const f=k/m,x=x0+(x1-x0)*f,z=z0+(z1-z0)*f,e=(n===2?Math.min(1,4*Math.min(f,1-f)):i===0?f:i===n-2?1-f:1)*w;
+   S.push([x,Math.max(h0+(h1-h0)*f-4*sag*f*(1-f),groundY(x,z)+.14),z,(a0+(a1-a0)*f)*e,(b0+(b1-b0)*f)*e])}}
+ const N=S.length,Rn=5,at=[0];for(let i=1;i<N;i++)at.push(len+=Math.hypot(S[i][0]-S[i-1][0],S[i][1]-S[i-1][1],S[i][2]-S[i-1][2]));
+ const pos=[],nor=[],uv=[],ctr=[],arm=[],ix=[],t=new THREE.Vector3(),u=new THREE.Vector3(),v=new THREE.Vector3();
+ for(const sd of[-1,1]){const o=ctr.length/3;
+  for(let i=0;i<N;i++){const A=S[Math.max(i-1,0)],B=S[Math.min(i+1,N-1)],c=S[i];t.set(B[0]-A[0],B[1]-A[1],B[2]-A[2]).normalize();u.set(-t.z,0,t.x).normalize();v.crossVectors(u,t).normalize();
+   for(let k=0;k<Rn;k++){const a=k/Rn*Math.PI*2,p=Math.cos(a),q=Math.sin(a),nx=u.x*p+v.x*q,ny=u.y*p+v.y*q,nz=u.z*p+v.z*q;nor.push(nx,ny,nz);ctr.push(c[0],c[1],c[2]);pos.push(c[0]+nx,c[1]+ny,c[2]+nz);uv.push(at[i]/len,k/Rn);arm.push(c[3]*sd,0,c[4]*sd)}
+   if(i<N-1)for(let k=0;k<Rn;k++){const a=o+i*Rn+k,b=o+i*Rn+(k+1)%Rn;ix.push(a,a+Rn,b,b,a+Rn,b+Rn)}}}
+ const g=new THREE.BufferGeometry();for(const[k,d,s]of[['position',pos,3],['normal',nor,3],['uv',uv,2],['ctr',ctr,3],['arm',arm,3]])g.setAttribute(k,new THREE.BufferAttribute(new Float32Array(d),s));g.setIndex(ix);return g}

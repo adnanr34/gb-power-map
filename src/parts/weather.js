@@ -41,9 +41,9 @@ function waterPatch(m){const prev=m.onBeforeCompile;
  m.onBeforeCompile=function(sh,r){if(prev)prev.call(this,sh,r);sh.uniforms.uWC=WXU.wc;foamPatch(sh);
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vWCw;').replace('#include <begin_vertex>','#include <begin_vertex>\nvWCw=(modelMatrix*vec4(transformed,1.)).xz;');
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec2 vWCw;uniform vec4 uWC;\n'+FOAM_GLSL+GLSL_N.replace(/wx([hn])/g,'wc$1')).replace('gl_FragColor = vec4( outgoingLight, diffuseColor.a );',`gl_FragColor = vec4( outgoingLight, diffuseColor.a );
-  if(uWC.x>.001){float wn=wcn(vWCw*1.1+uWC.yz)*.55+wcn(vWCw*2.9-uWC.yz*1.9+uWC.w*.25)*.45;float th=.9-.12*uWC.x;
-   float cap=smoothstep(th,th+.035,wn)*uWC.x;gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.93),cap*.6);gl_FragColor.a=max(gl_FragColor.a,cap*.7);}
-  {float fn=wcn(vWCw*2.2+vec2(uFT*.04,0.));float fo=foamAt(vWCw,fn);gl_FragColor.rgb=mix(gl_FragColor.rgb,mix(vec3(.96,.98,1.),vec3(.32,.38,.48),uFN),fo);gl_FragColor.a=max(gl_FragColor.a,fo*.92);}`)};
+  if(uWC.x>.001){float wn=wcn(vWCw*1.1+uWC.yz)*.55+wcn(vWCw*2.9-uWC.yz*1.9+uWC.w*.25)*.45;float th=.93-.12*uWC.x;
+   float cap=smoothstep(th,th+.035,wn)*uWC.x;gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.93),cap*.4);gl_FragColor.a=max(gl_FragColor.a,cap*.55);}
+  {float fn=wcn(vWCw*2.2+vec2(uFT*.04,0.));float fo=foamAt(vWCw,fn);gl_FragColor.rgb=mix(gl_FragColor.rgb,mix(vec3(.96,.98,1.),vec3(.42,.56,.7),uFN),fo);gl_FragColor.a=max(gl_FragColor.a,fo*.92);}`)};
  m.customProgramCacheKey=()=>'wc|'+(prev?prev.toString():'');m.needsUpdate=true}
 
 // one lumpy cumulus puff: a squashed sphere, flat underneath, bumpy on top

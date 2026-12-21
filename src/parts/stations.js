@@ -12,7 +12,7 @@ const SM={
  ghost:toy(0xd8d4cc,{transparent:true,opacity:.5,roughness:.9}),rubble:toy(0x948b7e,{roughness:1,envMapIntensity:.03}),
  rust:toy(0x7a5038,{roughness:.8,metalness:.2,envMapIntensity:.1}),glass:toy(0x34434e,{roughness:.25,metalness:.3,envMapIntensity:.6}),bank:toy(0x7f8a5c,{roughness:1,envMapIntensity:.04}),
  // plot dressing
- lawn:toy(0x9dbb69,{roughness:1,envMapIntensity:.03}),landside:toy(0x82a058,{roughness:1,envMapIntensity:.03}),road:toy(0x8b8d8c,{roughness:.95,envMapIntensity:.04}),line:toy(0xf2efe6,{roughness:.9}),
+ lawn:toy(0x97ad78,{roughness:1,envMapIntensity:.03}),landside:toy(0x80956a,{roughness:1,envMapIntensity:.03}),road:toy(0x8b8d8c,{roughness:.95,envMapIntensity:.04}),line:toy(0xf2efe6,{roughness:.9}),
  tree:toy(0x5f9a46,{roughness:.9,envMapIntensity:.05}),tree2:toy(0x7aa84f,{roughness:.9,envMapIntensity:.05}),trunk:toy(0x7a5a3c,{roughness:.9}),
  red:toy(0xc9473b,{roughness:.6,envMapIntensity:.15}),band:toy(0x3f6ea8,{roughness:.5,envMapIntensity:.2}),pond:toy(0x26709b,{roughness:.3,envMapIntensity:.3}),pondE:toy(0x62a9c9,{roughness:.2,envMapIntensity:.4}),shore:toy(0xe2ecea,{roughness:.9,envMapIntensity:.1}),
  // window bands glow at night (see applyTod)
@@ -176,7 +176,7 @@ function buildSite(s){
  const ghost=s.status==='build',em=(lx,ly,lz,sz)=>emitters.push({site:s,local:new THREE.Vector3(lx,ly,lz),sz});
  const L=siteLayout(s,sc);if(L)foot=Math.hypot(L.w,L.d)/2;
  if(s.t==='off'||s.t==='on'){
-  const off=s.t==='off',n=off?clamp(Math.round(s.mw/100),4,26):clamp(Math.round(s.mw/70),3,14),sp=off?1.0:.9,k=off?.9:.75;
+  const off=s.t==='off',n=off?clamp(Math.round(s.mw/100),4,26):clamp(Math.round(s.mw/70),3,14),sp=off?1.0:.9,k=off?.9:.5; // onshore tips about 1.25 times a pylon's height; offshore machines are bigger, as in life
   let rmax=0;g.rotation.y=0;
   for(let i=0,placed=0;placed<n&&i<n*4;i++){const r=.55*Math.sqrt(i+.5)*sp*1.25,a=i*2.39996,px=x+Math.cos(a)*r,pz=z+Math.sin(a)*r,tt=tileAt(px,pz);
    if(!tt||tt.land===off)continue;if(!off&&(isOcc(px,pz)||onPlot0(px,pz)))continue;

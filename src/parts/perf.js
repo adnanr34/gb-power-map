@@ -20,15 +20,16 @@ function buildLineBatches(){const P=allParts(),W=Math.max(2,P.length*2),flt=rend
  tex.magFilter=tex.minFilter=THREE.NearestFilter;tex.generateMipmaps=false;P.forEach((p,i)=>{p.id=i;const L=p.h&&p.h.userData&&p.h.userData.line;p.hi=L&&L.kv===400&&!L.planned?1:0});
  const by={},mesh={};P.forEach(p=>(by[p.style]=by[p.style]||[]).push(p));
  for(const st in by){const list=by[st];let nv=0,ni=0;for(const p of list){nv+=p.g.attributes.position.count;ni+=p.g.index.count}
-  const pos=new Float32Array(nv*3),nor=new Float32Array(nv*3),uv=new Float32Array(nv*2),ctr=new Float32Array(nv*3),aI=new Float32Array(nv*4),idx=new Uint32Array(ni);let v=0,q=0;
-  for(const p of list){const g=p.g,c=g.attributes.position.count;pos.set(g.attributes.position.array,v*3);nor.set(g.attributes.normal.array,v*3);uv.set(g.attributes.uv.array,v*2);ctr.set(g.attributes.ctr.array,v*3);
+  const pos=new Float32Array(nv*3),nor=new Float32Array(nv*3),uv=new Float32Array(nv*2),ctr=new Float32Array(nv*3),aI=new Float32Array(nv*4),arm=new Float32Array(nv*3),idx=new Uint32Array(ni);let v=0,q=0;
+  for(const p of list){const g=p.g,c=g.attributes.position.count;pos.set(g.attributes.position.array,v*3);nor.set(g.attributes.normal.array,v*3);uv.set(g.attributes.uv.array,v*2);ctr.set(g.attributes.ctr.array,v*3);if(g.attributes.arm)arm.set(g.attributes.arm.array,v*3);
    for(let i=0;i<c;i++){const j=(v+i)*4;aI[j]=p.id;aI[j+1]=p.r;aI[j+2]=p.minPx;aI[j+3]=p.len/1.6}
    const ix=g.index.array;for(let i=0;i<ix.length;i++)idx[q+i]=ix[i]+v;v+=c;q+=ix.length;g.dispose();p.g=null}
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('normal',new THREE.BufferAttribute(nor,3));geo.setAttribute('uv',new THREE.BufferAttribute(uv,2));
-  geo.setAttribute('ctr',new THREE.BufferAttribute(ctr,3));geo.setAttribute('aI',new THREE.BufferAttribute(aI,4));geo.setIndex(new THREE.BufferAttribute(idx,1));
+  geo.setAttribute('ctr',new THREE.BufferAttribute(ctr,3));geo.setAttribute('aI',new THREE.BufferAttribute(aI,4));geo.setAttribute('arm',new THREE.BufferAttribute(arm,3));geo.setIndex(new THREE.BufferAttribute(idx,1));
   const m=new THREE.ShaderMaterial({uniforms:{uPix:U_PIX,uAmb:U_AMB,uT:{value:tex},uW:{value:W},uDash:{value:STYLE[st].dash},uGlow:{value:new THREE.Color(STYLE[st].g)}},
-   vertexShader:`attribute vec3 ctr;attribute vec4 aI;uniform float uPix;varying vec2 vUv;varying vec3 vN;varying float vId,vRep;
-    void main(){float d=distance(cameraPosition,ctr);float r=max(aI.y,d*uPix*aI.z*.5);vUv=uv;vN=normal;vId=aI.x;vRep=aI.w;gl_Position=projectionMatrix*viewMatrix*vec4(ctr+normal*r,1.);}`,
+   vertexShader:`attribute vec3 ctr,arm;attribute vec4 aI;uniform float uPix;varying vec2 vUv;varying vec3 vN;varying float vId,vRep;
+    // the same thickness on screen at every zoom; close up, an overhead line parts into two cables, one on each side of the pylons' arms
+    void main(){float d=distance(cameraPosition,ctr);float r=max(aI.y,d*uPix*aI.z*.5);vec3 c=ctr+arm*(1.-smoothstep(16.,38.,d));vUv=uv;vN=normal;vId=aI.x;vRep=aI.w;gl_Position=projectionMatrix*viewMatrix*vec4(c+normal*r,1.);}`,
    fragmentShader:`uniform sampler2D uT;uniform float uW,uDash,uAmb;uniform vec3 uGlow;varying vec2 vUv;varying vec3 vN;varying float vId,vRep;
     void main(){float id=floor(vId+.5);vec4 A=texture2D(uT,vec2((id*2.+.5)/uW,.5)),B=texture2D(uT,vec2((id*2.+1.5)/uW,.5));if(B.g<.5)discard;
      float x=vUv.x*vRep;if(uDash>0.&&fract(x*1.5)>.62)discard;float s=fract(x*.5-B.r);float p=step(.78,s)*A.a;float l=.62+.38*max(dot(normalize(vN),normalize(vec3(-.4,.85,.5))),0.);float nt=1.-uAmb;

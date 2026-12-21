@@ -159,7 +159,10 @@ rep("renderer.setAnimationLoop(()=>{const dt=Math.min(.05,clock.getDelta());time
 rep("else if(S_.city){const c_=S_.city;", "else if(CITIES.includes(S_)){const c_=S_;")
 # performance 2: batched lines, per-type station meshes, steam particles, adaptive quality
 t=re.sub(r"const m=lineMat\.clone\(\);.*?\n const me=new THREE\.Mesh\(g,m\);me\.frustumCulled=false;scene\.add\(me\);\n", "", t, count=1, flags=re.S)
-rep("return{m:me,h,style,len}}", "return{g,h,style,len,r,minPx,col:new THREE.Color(STYLE[style].c),off:0,flow:1,vis:true,xz:pts.map(p=>[p[0],p[2]])}}")
+# v0.14: lines keep one thickness on screen at every zoom (only a hair's breadth of real size), overhead ones hang from the pylons' arms
+rep("L.mode,kv===400?.062:.03,kv===400?2.4:1.1,{line:L});", "L.mode,kv===400?.062:.03,kv===400?2.8:1.7,{line:L});")
+rep("return[tubePart(P3,'oh',r,minPx,owner)]}", "const T=tubePart(P3,'oh',r,minPx,owner);T.g.dispose();T.g=ohTube(pts,ys,r>.04);return[T]}")
+rep("return{m:me,h,style,len}}", "return{g,h,style,len,r:.004,minPx,col:new THREE.Color(STYLE[style].c),off:0,flow:1,vis:true,xz:pts.map(p=>[p[0],p[2]])}}")
 rep("p.m.material.uniforms.uCol.value.setHex(0x7d8a90);p.m.material.uniforms.uFlow.value=0", "p.col.setHex(0x7d8a90);p.flow=0")
 rep("p.m.visible=p.h.visible=", "p.vis=p.h.visible=", 2)
 rep("const u=p.m.material.uniforms;if(state.heat)loadColor(Math.abs(l.flow)/l.rating,u.uCol.value);else u.uCol.value.setHex(STYLE[p.style].c)", "if(state.heat)loadColor(Math.abs(l.flow)/l.rating,p.col);else p.col.setHex(STYLE[p.style].c)")

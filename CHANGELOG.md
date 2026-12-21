@@ -4,6 +4,16 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the map's main menu and About panel matches the newest entry here.
 
+## v0.14.0 (21 December 2026)
+Base map and night: the land and sea step back, the night map can be read, and the power lines look like cables.
+- **Land colours:** softer, cooler greens and muted sandy hills instead of orange-gold ones, with gentler hill shading. The shape and height of the hills are unchanged. Station lawns are toned to match.
+- **Calmer sea:** a smoother sea floor, quieter surf and fewer flecks in strong wind, so sea cables and wind farms are easier to see.
+- **Close-up detail:** a fine grass and rock pattern fades in as you zoom in, where the hills used to look blurry. It isn't drawn from further out.
+- **Night:** a faint outline of the coast, a slightly lighter land tone, and warmer city lights (more than twice as many).
+- **Consistent sizes:** onshore wind turbines are about a third smaller, so they stand about a quarter taller than a typical pylon instead of nearly twice as tall. Offshore turbines are still bigger.
+- **Lines that look like cables:** lines keep the same thickness on screen at every zoom instead of swelling into ribbons. Close up, each overhead line parts into two cables that hang from the pylons' arms and sag between them.
+- The land pictures are about a quarter smaller to download.
+
 ## v0.13.0 (21 December 2026, commit [0f1bcc5](https://github.com/adnanr34/gb-power-map/commit/0f1bcc5))
 Models carry the data: the station models and lines now say more about what's happening on the grid.
 - **Fuel colours on every station:** each station carries a band in its fuel's colour from the key and mix bar: gas chimneys have an orange band, the biomass chimney an olive one, nuclear domes and reactor blocks purple, hydro powerhouses and pumped-storage portals teal, interconnector converter halls mauve, battery control buildings indigo, offshore substations blue and solar-farm rails yellow. (Onshore wind farms have no buildings, so their turbines speak for themselves. The five Blender-made hero stations keep their own models.)

@@ -15,8 +15,9 @@ float foamAt(vec2 w,float nz){vec2 fu=((w-uFB.xy)/uFB.z+.5)/uFS;float c=texture2
  // c: 1 on land, about .8 at the shoreline, falling to 0 five cells (12 km) out to sea
  float edge=smoothstep(.64+.08*nz,.78,c);
  float band=smoothstep(.28,.62,c)*(1.-edge);
- float wv=sin(c*48.-uFT*1.3+nz*5.);
- return max(edge*.8,band*smoothstep(.6,.92,wv)*(.35+.65*nz)*.6);}`;
+ float wv=sin(c*30.-uFT*.7+nz*3.);
+ // by day a soft pale shoreline with one faint swell; at night the shoreline becomes a thin, dim outline of the coast
+ return mix(max(edge*.6,band*smoothstep(.55,1.,wv)*(.35+.65*nz)*.22),max(edge*.85,smoothstep(.45,.72,c)*.22),uFN);}`;
 function foamPatch(sh){sh.uniforms.uFM=FOAM.map;sh.uniforms.uFB=FOAM.b;sh.uniforms.uFS=FOAM.sz;sh.uniforms.uFT=FOAM.t;sh.uniforms.uFN=FOAM.n}
 
 // sky: a dome drawn first behind everything; horizon colour = fog colour so the land melts into it,

@@ -49,9 +49,9 @@ function buildTerrain(){
  const NV=HW*HH+per.length;
  const pos=new Float32Array(NV*3),uv=new Float32Array(NV*2),colA=new Float32Array(NV*3);
  for(let j=0;j<HH;j++)for(let i=0;i<HW;i++){const k=j*HW+i,x=HM.x0+i*HST,z=HM.z0+j*HST,y=HY[k];pos.set([x,y,z],k*3);uv.set([i/(HW-1),1-j/(HH-1)],k*2);
-  colA.set(HB[k]>=80?[.42,.6,.26]:[.18,.55,.72],k*3)}
+  colA.set(HB[k]>=80?[.5,.58,.4]:[.24,.5,.64],k*3)}
  const cx=HM.x0+EX/2,cz=HM.z0+EZ/2;
- per.forEach((v,n)=>{const k=HW*HH+n,x=pos[v*3],z=pos[v*3+2],dx=x-cx,dz=z-cz,L=Math.hypot(dx,dz);pos.set([x+dx/L*480,pos[v*3+1],z+dz/L*480],k*3);uv.set([uv[v*2],uv[v*2+1]],k*2);colA.set([.18,.55,.72],k*3)});
+ per.forEach((v,n)=>{const k=HW*HH+n,x=pos[v*3],z=pos[v*3+2],dx=x-cx,dz=z-cz,L=Math.hypot(dx,dz);pos.set([x+dx/L*480,pos[v*3+1],z+dz/L*480],k*3);uv.set([uv[v*2],uv[v*2+1]],k*2);colA.set([.24,.5,.64],k*3)});
  const idx=new Uint32Array((HW-1)*(HH-1)*6+per.length*6);let p=0;
  for(let j=0;j<HH-1;j++)for(let i=0;i<HW-1;i++){const a=j*HW+i,b=a+1,c=a+HW,d=c+1;
   if((i+j)&1){idx[p++]=a;idx[p++]=c;idx[p++]=b;idx[p++]=b;idx[p++]=c;idx[p++]=d}else{idx[p++]=a;idx[p++]=c;idx[p++]=d;idx[p++]=a;idx[p++]=d;idx[p++]=b}}
@@ -66,13 +66,25 @@ function buildTerrain(){
  const cT=tex('terrain_c.webp','terrain_c.jpg'),nT=tex('terrain_n.jpg');
  function ready(){
   const mat=toy(0xffffff,{map:cT,roughness:.88,envMapIntensity:.14});
-  mat.onBeforeCompile=sh=>{sh.uniforms.nMap={value:nT};sh.uniforms.uSnow=WXU.snow;sh.uniforms.uWet=WXU.wet;
+  mat.onBeforeCompile=sh=>{sh.uniforms.nMap={value:nT};sh.uniforms.uSnow=WXU.snow;sh.uniforms.uWet=WXU.wet;sh.uniforms.uNt=U_NIGHT;
    sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;').replace('#include <worldpos_vertex>','#include <worldpos_vertex>\nvWP=(modelMatrix*vec4(transformed,1.)).xyz;');
    sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
-uniform sampler2D nMap;uniform float uSnow,uWet;varying vec3 vWP;
+uniform sampler2D nMap;uniform float uSnow,uWet,uNt;varying vec3 vWP;float gNear,gRock,gGrain;
 float th(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float tn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(th(i),th(i+vec2(1,0)),f.x),mix(th(i+vec2(0,1)),th(i+vec2(1,1)),f.x),f.y);}`)
-   .replace('#include <map_fragment>','#include <map_fragment>\n #ifdef CEL\n {float cl=dot(diffuseColor.rgb,vec3(.3,.59,.11));diffuseColor.rgb=mix(diffuseColor.rgb,cl*vec3(.86,1.06,.8),.4*step(.05,vWP.y));}\n #endif\n #ifndef CEL\n float dn=tn(vWP.xz*9.)*.6+tn(vWP.xz*31.)*.4;diffuseColor.rgb*=.92+.16*dn;\n #endif\n')
+   .replace('#include <map_fragment>','#include <map_fragment>\n #ifdef CEL\n {float cl=dot(diffuseColor.rgb,vec3(.3,.59,.11));diffuseColor.rgb=mix(diffuseColor.rgb,cl*vec3(.86,1.06,.8),.4*step(.05,vWP.y));}\n #endif\n'+` gNear=0.;gRock=0.;gGrain=.5;
+ #ifndef CEL
+ {float cd=distance(cameraPosition,vWP);gNear=step(.05,vWP.y)*(1.-smoothstep(12.,34.,cd));
+ // close-up detail: grass tufts on soft ground, layered rock where it is steep or bare; it fades in below about 34 units and is skipped further out
+ if(gNear>.004){float sl=1.-texture2D(nMap,vUv).b,fine=1.-smoothstep(5.,16.,cd);vec3 tc=diffuseColor.rgb;
+  float patchy=tn(vWP.xz*2.3),tuft=tn(vWP.xz*13.)*.55+tn(vWP.xz*37.)*.45,blade=tn(vWP.xz*vec2(120.,74.));
+  gRock=clamp(smoothstep(.10,.30,sl)+smoothstep(.02,-.05,tc.g-tc.r)*.45,0.,1.)*smoothstep(.25,.6,patchy*.5+tuft*.5+.12);
+  vec2 rq=vWP.xz*mat2(.8,.6,-.6,.8);float layer=tn(rq*vec2(7.,19.)+vWP.y*2.),crack=tn(rq*43.)*.6+tn(rq*97.)*.4;
+  gGrain=mix(mix(tuft,blade,.4*fine),layer*.55+crack*.45,gRock);
+  vec3 g=tc*mix(vec3(.86,.9,.84),vec3(1.12,1.12,1.02),gGrain)*(.95+.1*patchy),rk=mix(tc,vec3(dot(tc,vec3(.34,.46,.2)))*vec3(1.05,1.,.93),.45)*(.74+.5*gGrain);
+  diffuseColor.rgb=mix(tc,mix(g,rk,gRock),gNear);}}
+ #endif
+`)
    .replace('#include <normal_fragment_begin>',`#include <normal_fragment_begin>
 
  #ifdef CEL
@@ -83,17 +95,19 @@ float tn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(th(i)
 vec3 nw=normalize(vec3(tnr.r*2.-1.,tnr.b,tnr.g*2.-1.));
 
  #ifndef CEL
- float e=.06;vec2 q=vWP.xz*26.;nw=normalize(nw+vec3(tn(q+vec2(e,0.))-tn(q-vec2(e,0.)),0.,tn(q+vec2(0.,e))-tn(q-vec2(0.,e)))*.9*step(.05,vWP.y));
+ if(gNear>.004){float e=.3;vec2 q=vWP.xz*21.;nw=normalize(nw+vec3(tn(q+vec2(e,0.))-tn(q-vec2(e,0.)),0.,tn(q+vec2(0.,e))-tn(q-vec2(0.,e)))*mix(.4,.75,gRock)*gNear);float nf=gNear*(1.-smoothstep(5.,14.,distance(cameraPosition,vWP)));if(nf>.01){q=vWP.xz*67.;nw=normalize(nw+vec3(tn(q+vec2(e,0.))-tn(q-vec2(e,0.)),0.,tn(q+vec2(0.,e))-tn(q-vec2(0.,e)))*mix(.45,.7,gRock)*nf);}}
  #endif
  normal=normalize((viewMatrix*vec4(nw,0.)).xyz);
  float land=step(.05,vWP.y);
  float sn=uSnow*smoothstep(.72,1.12,vWP.y+(tn(vWP.xz*3.)-.5)*.35)*smoothstep(.45,.8,nw.y);
  sn=max(sn,uSnow*land*.3*smoothstep(.65,.9,nw.y)*smoothstep(.45,.75,tn(vWP.xz*6.)));
  diffuseColor.rgb=mix(diffuseColor.rgb*(1.-.25*uWet*land),vec3(.93,.95,.98),sn);
- roughnessFactor=mix(roughnessFactor,.42,uWet*.65*land*(1.-sn));`)};
+ roughnessFactor=mix(roughnessFactor,.42,uWet*.65*land*(1.-sn));`)
+   // night: lift the land a little above the sea so its shape can be read
+   .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n totalEmissiveRadiance+=(diffuseColor.rgb*.6+vec3(.16,.2,.26))*.1*uNt*step(.05,vWP.y);')};
   ter.material.dispose();ter.material=mat;M.ter=ter;if(typeof hfPatch==='function')hfPatch(mat);if(typeof ciPatch==='function')ciPatch(mat)}
  // water: a clear sheet over the sea floor, catching the low sun
- const water=new THREE.Mesh(new THREE.PlaneGeometry(1000,1000),toy(0x2aa6cc,{transparent:true,opacity:.34,roughness:.06,envMapIntensity:.9}));
+ const water=new THREE.Mesh(new THREE.PlaneGeometry(1000,1000),toy(0x4490ae,{transparent:true,opacity:.42,roughness:.16,envMapIntensity:.7}));
  water.rotation.x=-Math.PI/2;water.receiveShadow=true;scene.add(water);M.sea=water.material;foamMap(HY,HW,HH,HM.x0,HM.z0,HST);
  // Northern Ireland border: a fine dashed line
  if(NI_BORDER.length){const pts=[];for(let k=0;k<NI_BORDER.length-2;k+=2){const[a,b]=P(NI_BORDER[k],NI_BORDER[k+1]),[c,d]=P(NI_BORDER[k+2],NI_BORDER[k+3]),n=Math.ceil(Math.hypot(c-a,d-b)/.15);

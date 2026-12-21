@@ -51,7 +51,7 @@ function nightPoints(key,P){if(!P.length)return;const g=new THREE.BufferGeometry
  g.computeBoundingSphere();const m=new THREE.Points(g,nightMat);m.frustumCulled=false;m.renderOrder=5;scene.add(m);nightGrp[key]=m}
 // soft warm glow pools lying on the ground under each town
 function glowPools(){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),gr=x.createRadialGradient(64,64,0,64,64,64);
- gr.addColorStop(0,'rgba(255,190,110,1)');gr.addColorStop(.35,'rgba(255,160,80,.45)');gr.addColorStop(1,'rgba(255,140,60,0)');x.fillStyle=gr;x.fillRect(0,0,128,128);
+ gr.addColorStop(0,'rgba(255,178,92,1)');gr.addColorStop(.35,'rgba(255,160,80,.45)');gr.addColorStop(1,'rgba(255,140,60,0)');x.fillStyle=gr;x.fillRect(0,0,128,128);
  const tex=new THREE.CanvasTexture(c),mat=new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0,fog:false,polygonOffset:true,polygonOffsetFactor:-4});
  const geo=new THREE.PlaneGeometry(1,1,6,6).rotateX(-Math.PI/2),grp=new THREE.Group();
  for(const c of CITIES.concat(XTOWNS)){if(c.x===undefined)continue;const w=c[3]||.5,r=1.4+Math.sqrt(w)*2.3,g=geo.clone(),p=g.attributes.position;
@@ -61,10 +61,10 @@ function glowPools(){const c=document.createElement('canvas');c.width=c.height=1
 let poolMat=null;
 function buildNight(){const rnd=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647})(),gauss=()=>(rnd()+rnd()+rnd()-1.5)/1.5;
  const town=[];
- for(const c of CITIES.concat(XTOWNS)){if(c.x===undefined)continue;const w=c[3]||.5,n=Math.round(18+w*26),sp=.9+Math.sqrt(w)*1.25;
-  town.push([c.x,c.top+.25,c.z,0xffd59a,.5+Math.min(w,4)*.08,-1]);
+ for(const c of CITIES.concat(XTOWNS)){if(c.x===undefined)continue;const w=c[3]||.5,n=Math.round(40+w*62),sp=.9+Math.sqrt(w)*1.25;
+  town.push([c.x,c.top+.25,c.z,0xffc47c,.5+Math.min(w,4)*.08,-1]);
   for(let i=0;i<n;i++){const a=rnd()*6.283,r=Math.abs(gauss())*sp,x=c.x+Math.cos(a)*r,z=c.z+Math.sin(a)*r;if(!isLand(x,z))continue;
-   town.push([x,groundY(x,z)+.08,z,rnd()<.75?0xffb15c:0xfff0d0,.07+rnd()*.06,-1])}
+   town.push([x,groundY(x,z)+.08,z,rnd()<.82?0xffa64a:0xffe2b0,.06+rnd()*.06,-1])}
   // a few lit roads leading out of town
   for(let k=0;k<3+Math.min(3,w|0);k++){const a=rnd()*6.283;for(let j=1;j<9;j++){const r=sp*.6+j*.32,x=c.x+Math.cos(a)*r+gauss()*.05,z=c.z+Math.sin(a)*r+gauss()*.05;if(!isLand(x,z))break;town.push([x,groundY(x,z)+.07,z,0xffa94d,.05,-1])}}}
  nightPoints('town',town);poolMat=glowPools();
@@ -78,4 +78,4 @@ function buildNight(){const rnd=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)
  nightPoints('sub',subs)}
 function stepNight(time){nightMat.uniforms.uT.value=time;nightMat.uniforms.uS.value=innerHeight/(2*Math.tan(camera.fov*DEG/2))*.7;
  const n=U_NIGHT.value,on=n>.01;for(const k in nightGrp)nightGrp[k].visible=on&&(k==='town'||k==='pools'||k==='sub'?true:!!state.f[k.split('_')[0]]);
- if(poolMat)poolMat.opacity=n*.55}
+ if(poolMat)poolMat.opacity=n*.68}

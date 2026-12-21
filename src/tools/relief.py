@@ -1,5 +1,5 @@
 """Bake the relief textures for the terrain mesh: terrain_n.jpg (world-space normals) and
-terrain_c.jpg (painted colour with baked cavity shading), covering the same extent as HM.
+terrain_c.jpg/.webp (painted colour with baked cavity shading), covering the same extent as HM.
 
 Usage: python3 tools/relief.py <download-folder>   (needs the Natural Earth files there; fetches AWS terrarium z8 tiles)
 The height mapping here must match rawY() in parts/terrain.js.
@@ -97,48 +97,52 @@ def mix(a, b, t): return a + (b - a) * t[..., None]
 # ---------- height field and normals ----------
 yl, ys = y_land(e), y_sea(d)
 Y = cov * yl + (1 - cov) * ys
+# the sea floor is smoothed so the sea reads as one calm surface; the land keeps its detail
+yb = blur(np.where(cov < .5, Y, y_sea(3.)), 9); Y = np.where(cov < .5, yb, Y)
+d = np.where(cov < .5, blur(d, 9), d)
 Y = np.where(lake > .5, np.minimum(Y, blur(Y, 2)) - .03, Y)
 gx = np.gradient(Y, TS, axis=1); gz = np.gradient(Y, TS, axis=0)
-k = np.where(cov > .5, 1.35, 2.4)[...]                      # a little extra relief in the normals; more on the sea floor
+k = np.where(cov > .5, .72, .8)[...]                        # true relief on land, gentler on the sea floor (v0.14: calmer base map)
 nx, nz, ny = -gx * k, -gz * k, np.ones_like(Y)
 L = np.sqrt(nx * nx + ny * ny + nz * nz); nx, ny, nz = nx / L, ny / L, nz / L
 slope = 1 - (1 / np.sqrt(1 + gx * gx + gz * gz))
 
-# ---------- colour ----------
+# ---------- colour (v0.14: soft cool greens, muted sandy hills, low contrast, so the grid stands out) ----------
 n1, n2, n3 = noise(2.2), noise(.6), noise(.16)
 nn = n1 * .5 + n2 * .3 + n3 * .2
-c = mix(hexc(0x4f8f2f)[None, None], hexc(0x84ad47)[None, None], np.clip(nn * 1.6 - .3, 0, 1))
-c = mix(c, hexc(0x8d9447)[None, None], sstep(150, 420, e))
-c = mix(c, hexc(0x9c7f52)[None, None], sstep(380, 720, e) * .85)
-c = mix(c, hexc(0xa39d93)[None, None], sstep(700, 1000, e) * .9)
-c = mix(c, hexc(0xc58a42)[None, None], sstep(.12, .42, slope) * (.35 + .65 * sstep(60, 400, e)) * (.75 + .5 * n2))
-c = mix(c, hexc(0x8a5f36)[None, None], sstep(.4, .7, slope) * sstep(150, 600, e) * .7)
+c = mix(hexc(0x5f8656)[None, None], hexc(0x8ba36c)[None, None], np.clip(nn * 1.6 - .3, 0, 1))
+c = mix(c, hexc(0x959a70)[None, None], sstep(150, 420, e))
+c = mix(c, hexc(0x9a9080)[None, None], sstep(380, 720, e) * .85)
+c = mix(c, hexc(0xa5a099)[None, None], sstep(700, 1000, e) * .9)
+c = mix(c, hexc(0xa99c84)[None, None], sstep(.12, .42, slope) * (.35 + .65 * sstep(60, 400, e)) * (.75 + .5 * n2))
+c = mix(c, hexc(0x8b7c69)[None, None], sstep(.4, .7, slope) * sstep(150, 600, e) * .7)
 forest = sstep(.58, .66, n1 * .7 + n2 * .3) * (1 - sstep(.18, .3, slope)) * sstep(5, 30, e) * (1 - sstep(380, 520, e))
-c = mix(c, hexc(0x2f5e22)[None, None] * (.8 + .4 * n3[..., None]), forest * .85)
+c = mix(c, hexc(0x456650)[None, None] * (.8 + .4 * n3[..., None]), forest * .85)
 snow = sstep(880, 1120, e + n2 * 120) * (1 - sstep(.3, .55, slope))
 c = mix(c, hexc(0xf2f1ec)[None, None], snow)
 rim = sstep(.02, .3, cov) * (1 - sstep(.75, .98, cov)) * (1 - sstep(8, 25, e))
-c = mix(c, hexc(0xe3cf98)[None, None], rim)
+c = mix(c, hexc(0xd9ceb0)[None, None], rim)
 # sea floor
-sea = mix(hexc(0xcfe7c8)[None, None], hexc(0x56c6cf)[None, None], sstep(0, 12, d))
-sea = mix(sea, hexc(0x2a9ec6)[None, None], sstep(10, 70, d))
-sea = mix(sea, hexc(0x1b6aa6)[None, None], sstep(60, 200, d))
-sea = mix(sea, hexc(0x123f78)[None, None], sstep(180, 600, d))
+sea = mix(hexc(0x8fc3c6)[None, None], hexc(0x5fabbd)[None, None], sstep(0, 12, d))
+sea = mix(sea, hexc(0x3d8db0)[None, None], sstep(10, 70, d))
+sea = mix(sea, hexc(0x2b6c9c)[None, None], sstep(60, 200, d))
+sea = mix(sea, hexc(0x1f5285)[None, None], sstep(180, 600, d))
 c = mix(sea, c, sstep(.35, .65, cov))
-c = mix(c, hexc(0x2b84b8)[None, None], sstep(.3, .6, lake))
+c = mix(c, hexc(0x3b82a8)[None, None], sstep(.3, .6, lake))
 # baked cavity: ridges catch light, valleys and gullies go soft and dark
 cav = Y - blur(Y, 6)
 cav2 = Y - blur(Y, 2)
-shade = np.clip(1 + cav * 1.1 + cav2 * 1.8, .55, 1.3)
+shade = np.where(cov > .5, np.clip(1 + cav * .7 + cav2 * 1.1, .72, 1.18), np.clip(1 + cav * .3, .94, 1.05))
 c = c * shade[..., None]
 # fade the sea to one deep blue towards the edges of the grid, matching the floor beyond it
 XX, ZZ = np.meshgrid(xs, zs)
 edge = sstep(.5, 24, np.minimum.reduce([XX - X0, X0 + EX - XX, ZZ - Z0, Z0 + EZ - ZZ])) 
 ef = np.where(cov < .5, edge, 1.)
-c = mix(hexc(0x1a5a92)[None, None], c, ef)
+c = mix(hexc(0x265f91)[None, None], c, ef)
 nx, nz = nx * ef, nz * ef; ny = np.sqrt(np.clip(1 - nx * nx - nz * nz, 0, 1))
 c = np.clip(c * 255, 0, 255).astype(np.uint8)
 Image.fromarray(c).save(os.path.join(ROOT, '..', 'terrain_c.jpg'), quality=88)
 n = np.stack([(nx + 1) / 2, (nz + 1) / 2, ny], -1)
 Image.fromarray(np.clip(n * 255, 0, 255).astype(np.uint8)).save(os.path.join(ROOT, '..', 'terrain_n.jpg'), quality=92)
-for f in ('terrain_c.jpg', 'terrain_n.jpg'): print(f, os.path.getsize(os.path.join(ROOT, '..', f)))
+Image.fromarray(c).save(os.path.join(ROOT, '..', 'terrain_c.webp'), quality=88, method=6)
+for f in ('terrain_c.jpg', 'terrain_c.webp', 'terrain_n.jpg'): print(f, os.path.getsize(os.path.join(ROOT, '..', f)))
