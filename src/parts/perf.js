@@ -17,7 +17,7 @@ function mergeByType(){const B={};
 let LB=null;
 function buildLineBatches(){const P=allParts(),W=Math.max(2,P.length*2),flt=renderer.capabilities.isWebGL2||!!renderer.extensions.get('OES_texture_float');
  const data=flt?new Float32Array(W*4):new Uint8Array(W*4),tex=new THREE.DataTexture(data,W,1,THREE.RGBAFormat,flt?THREE.FloatType:THREE.UnsignedByteType);
- tex.magFilter=tex.minFilter=THREE.NearestFilter;tex.generateMipmaps=false;P.forEach((p,i)=>p.id=i);
+ tex.magFilter=tex.minFilter=THREE.NearestFilter;tex.generateMipmaps=false;P.forEach((p,i)=>{p.id=i;const L=p.h&&p.h.userData&&p.h.userData.line;p.hi=L&&L.kv===400&&!L.planned?1:0});
  const by={},mesh={};P.forEach(p=>(by[p.style]=by[p.style]||[]).push(p));
  for(const st in by){const list=by[st];let nv=0,ni=0;for(const p of list){nv+=p.g.attributes.position.count;ni+=p.g.index.count}
   const pos=new Float32Array(nv*3),nor=new Float32Array(nv*3),uv=new Float32Array(nv*2),ctr=new Float32Array(nv*3),aI=new Float32Array(nv*4),idx=new Uint32Array(ni);let v=0,q=0;
@@ -32,13 +32,13 @@ function buildLineBatches(){const P=allParts(),W=Math.max(2,P.length*2),flt=rend
    fragmentShader:`uniform sampler2D uT;uniform float uW,uDash,uAmb;uniform vec3 uGlow;varying vec2 vUv;varying vec3 vN;varying float vId,vRep;
     void main(){float id=floor(vId+.5);vec4 A=texture2D(uT,vec2((id*2.+.5)/uW,.5)),B=texture2D(uT,vec2((id*2.+1.5)/uW,.5));if(B.g<.5)discard;
      float x=vUv.x*vRep;if(uDash>0.&&fract(x*1.5)>.62)discard;float s=fract(x*.5-B.r);float p=step(.78,s)*A.a;float l=.62+.38*max(dot(normalize(vN),normalize(vec3(-.4,.85,.5))),0.);float nt=1.-uAmb;
-     gl_FragColor=vec4(A.rgb*l*uAmb*(.85+.15*p)+p*uGlow*(.55+nt)+uGlow*nt*.16+pow(max(vN.y,0.),8.)*.18*A.rgb*uAmb,1.);}`});
+     float hi=B.b;gl_FragColor=vec4(A.rgb*l*uAmb*(.85+.15*p)*(1.+.12*hi)+p*uGlow*(.55+nt)+uGlow*nt*.16+pow(max(vN.y,0.),8.)*.18*A.rgb*uAmb+hi*vec3(1.,.93,.75)*(.06+.12*nt),1.);}`});
   const me=new THREE.Mesh(geo,m);me.frustumCulled=false;scene.add(me);mesh[st]=me}
  LB={P,data,tex,flt,mesh};syncLines()}
 // LHL.f, when set (by the guided tour), recolours lines: lit ones glow, the rest dim
 const LHL={f:null};
 function syncLines(){if(!LB)return;const d=LB.data,k=LB.flt?1:255,H=LHL.f;
- for(const p of LB.P){const j=p.id*8;p.off-=Math.floor(p.off);const C=H?H(p):p.col;d[j]=C.r*k;d[j+1]=C.g*k;d[j+2]=C.b*k;d[j+3]=p.flow*k;d[j+4]=p.off*k;d[j+5]=p.vis?k:0}
+ for(const p of LB.P){const j=p.id*8;p.off-=Math.floor(p.off);const C=H?H(p):p.col;d[j]=C.r*k;d[j+1]=C.g*k;d[j+2]=C.b*k;d[j+3]=p.flow*k;d[j+4]=p.off*k;d[j+5]=p.vis?k:0;d[j+6]=p.hi*k}
  LB.tex.needsUpdate=true}
 
 // steam: all puffs in one particle system
@@ -51,7 +51,9 @@ function buildSteam(tex){const N=Math.max(1,emitters.length*4),g=new THREE.Buffe
  const p=new THREE.Points(g,m);p.frustumCulled=false;p.renderOrder=3;scene.add(p);return p}
 function stepSteam(anim,time){if(!STEAM)return;const P=STEAM.geometry.attributes.position.array,A=STEAM.geometry.attributes.aSA.array;let i=0;
  for(const e of emitters){const a=state.f[e.site.t]?clamp(e.site.out/e.site.mw,0,1):0;
-  for(let k=0;k<4;k++,i++){const t=anim?(k/4+time*.25)%1:k/4;P[i*3]=e.pos.x+t*.7*e.sz;P[i*3+1]=e.pos.y+t*2*e.sz;P[i*3+2]=e.pos.z-t*.3;A[i*2]=(.35+t*1.2)*e.sz;A[i*2+1]=a>.02?a*(1-t)*.9:0}}
+  const k0=.4+.6*Math.sqrt(a),hh=(.55+.45*a)*e.sz;
+  for(let k=0;k<4;k++,i++){const t=anim?(k/4+time*.22)%1:k/4,sw=Math.sin(t*5+e.pos.x*3)*.12*t*e.sz;P[i*3]=e.pos.x+t*.8*e.sz+sw;P[i*3+1]=e.pos.y+t*2.1*hh;P[i*3+2]=e.pos.z-t*.35+sw*.5;
+   A[i*2]=(.16+t*.7)*e.sz*k0;A[i*2+1]=a>.02?(.22+.4*a)*(1-t)*Math.min(1,t*6+.25):0}}
  STEAM.geometry.attributes.position.needsUpdate=STEAM.geometry.attributes.aSA.needsUpdate=true;
  STEAM.material.uniforms.uS.value=renderer.getDrawingBufferSize(_v2).y/(2*Math.tan(camera.fov*Math.PI/360))}
 

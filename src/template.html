@@ -457,7 +457,7 @@ const loadColor=(f,out)=>f<.6?out.copy(cLo).lerp(cMid,f/.6):out.copy(cMid).lerp(
 
 /* ---------- labels: few, zoom-aware, never overlapping ---------- */
 const labelsEl=$('labels'),labels=[];
-const APPVER='0.12.1';   // the release number, shown in the menu and About; matches CHANGELOG.md
+const APPVER='0.13.0';   // the release number, shown in the menu and About; matches CHANGELOG.md
 let LBLF=null,FOGX=0;   // when set (by the journey), decides which labels show
 function addLabel(text,cls,pos,prio,show){const el=document.createElement('div');el.className='lb '+cls;el.textContent=text;labelsEl.appendChild(el);const L={el,pos,prio,show,vis:false,w:0,h:0,text,cls};labels.push(L);return L}
 const v3=new THREE.Vector3(),placed=[];
@@ -565,7 +565,9 @@ const tmpC=new THREE.Color();
 function paintLines(){for(const l of lines){if(l.planned)continue;for(const p of l.parts){const u=p.m.material.uniforms;if(state.heat)loadColor(Math.abs(l.flow)/l.rating,u.uCol.value);else u.uCol.value.setHex(STYLE[p.style].c)}}}
 function update(){dispatch();paintLines();
  const bt=R.byType,gen=order.reduce((a,k)=>a+Math.max(0,bt[k]||0),0);
- const mxw=$('mix').clientWidth||600;$('mix').innerHTML=order.filter(k=>bt[k]>0).map(k=>{const p=bt[k]/gen*100,lbl=META[k].name.replace(' & pumped storage','').replace(' wind','')+' '+p.toFixed(0)+'%';return`<span style="flex-basis:${p}%;background:${META[k].c}" title="${META[k].name}: ${gw(bt[k])} GW">${p*mxw/100>lbl.length*7+8?lbl:''}</span>`}).join('');
+ const live=order.filter(k=>bt[k]>0),top3=live.slice().sort((a,b)=>bt[b]-bt[a]).slice(0,3);
+ $('mix').innerHTML=live.map(k=>{const p=bt[k]/gen*100,nm=k==='ic'?'Imports':META[k].name.replace(' & pumped storage','').replace(' wind',''),lbl=nm+' '+p.toFixed(0)+'%';
+  return`<span style="flex-basis:${p}%;background:${META[k].c};color:${mixInk(META[k].c)}" title="${META[k].name}: ${gw(bt[k])} GW (${p.toFixed(0)}%)">${MIXI(k)}${top3.includes(k)?`<em aria-hidden="true"><i>${nm} </i>${p.toFixed(0)}%</em>`:''}<b class="sr">${lbl}</b></span>`}).join('');mixFit();
  const windP=(bt.off+bt.on)/gen*100,ic=R.ic;
  $('stats').innerHTML=`<div><b>${gw(R.demand)} GW</b>demand</div><div><b>${windP.toFixed(0)}%</b>wind</div><div><b>${gw(Math.abs(ic))} GW</b>${ic>=0?'imported':'exported'}</div><div><b>${gw(Math.abs(R.b6))} GW</b>${R.b6>=0?'Scotland → England':'England → Scotland'}</div>`;
  const cand={...bt,wind:bt.off+bt.on};delete cand.off;delete cand.on;delete cand.ic;const top=Object.keys(cand).sort((a,b)=>cand[b]-cand[a])[0],topName=top==='wind'?'wind':META[top].name.replace(' & pumped storage','').toLowerCase();

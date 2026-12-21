@@ -122,7 +122,7 @@ Done 2026-12-20 with the v0.10.0 release (see item 9). Next due after five more 
    - [x] Settings in the main menu and from the map's ☰ Menu (Main menu, Settings, About); the Layers panel's Display tab is now just the carbon map; version number, CHANGELOG.md and git tags
    - [x] Journey v6 (2026-12-21, release v0.11.0): fuel pins replace the columns (icon per fuel, sized by output with a minimum); long views along Land's End to John o' Groats; a halo round the houses in "Mixed like water"; an interactive 50 Hz stop (moving wave, supply-and-demand balance, a "half a million kettles" test with batteries and pumped hydro responding)
    - [ ] Other ways to show generators, still to consider: sized circles, regional stacked bars, animated smoke or spinning parts scaled by output, a one-source spotlight, patterns for colour-blind visitors
-   - [x] From the visitor test: colour-blind source colours done in v0.12.0 (item 23: hydro teal, imports muted magenta, biomass olive). Gas and battery fixed in v0.12.1 (battery is now indigo). Still open: small mix-bar slices still need labels or patterns (item 24)
+   - [x] From the visitor test: colour-blind source colours done in v0.12.0 (item 23: hydro teal, imports muted magenta, biomass olive). Gas and battery fixed in v0.12.1 (battery is now indigo). Mix-bar slices got icons and the top three labels in v0.13.0 (item 24)
    - [ ] From the visitor test: 16 steps is still long on a phone and most cards scroll there; consider a "short version" (about 6 steps)
    - [ ] The live carbon figure depends on the Carbon Intensity service, which had no new data after 17:30 on 19 December 2026; it appears automatically when the service publishes again
    - [ ] Later: spoken narration, a glossary button in the card, and more example places (a farm, a factory)
@@ -142,16 +142,16 @@ Done 2026-12-20 with the v0.10.0 release (see item 9). Next due after five more 
    - [x] 23. Colour-blind-safe fuel colours: hydro deep teal (apart from wind blue), imports magenta-grey (apart from nuclear purple), biomass olive (apart from gas orange)
    - [x] 29. Text scale: four sizes only (title, heading, body, caption), captions at least 12 px in a darker grey
 
-   **v0.13.0: Models carry the data.** Testing: A in full with extra focus on speed; B in full for the colour-blind, energy-savvy and older-phone visitors **Suggested model: Opus** (new model variants and live-data links).
-   - [ ] 9. Fuel-colour accents on every station (roof stripe or chimney band) matching the key, bar and pins
-   - [ ] 10. Gas station variety: chimney count by capacity, varied hall length and rotation, one or two layout variants
-   - [ ] 11. Lighter industrial palette: light warm concrete cooling towers, mid-grey roofs, dark only at chimney tips
-   - [ ] 14. Smoke plumes: thinner and wispier, sized by live output
-   - [ ] 15. Battery status lights: green while charging, amber while discharging
-   - [ ] 16. Solar panels catch a slight blue glint in daylight
-   - [ ] 17. Sea cables: thinner and lighter than the current dark dashes
-   - [ ] 24. Mix bar: tiny icons for the slices and labels on the top three
-   - [ ] 25. Line hierarchy: 400 kV lines thicker with a slight glow
+   **v0.13.0: Models carry the data (done 2026-12-21).** Testing: A in full with extra focus on speed; B in full for the colour-blind, energy-savvy and older-phone visitors **Suggested model: Opus** (new model variants and live-data links).
+   - [x] 9. Fuel-colour accents on every station (roof stripe or chimney band) matching the key, bar and pins
+   - [x] 10. Gas station variety: chimney count by capacity, varied hall length and rotation, one or two layout variants
+   - [x] 11. Lighter industrial palette: light warm concrete cooling towers, mid-grey roofs, dark only at chimney tips
+   - [x] 14. Smoke plumes: thinner and wispier, sized by live output
+   - [x] 15. Battery status lights: green while charging, amber while discharging
+   - [x] 16. Solar panels catch a slight blue glint in daylight
+   - [x] 17. Sea cables: thinner and lighter than the current dark dashes
+   - [x] 24. Mix bar: tiny icons for the slices and labels on the top three
+   - [x] 25. Line hierarchy: 400 kV lines thicker with a slight glow
 
    **v0.14.0: Base map and night.** Testing: A in full with extra focus on speed and phones; B in full for the older-phone, curious-adult and colour-blind visitors **Suggested model: Opus** (hardest graphics work, phone speed).
    - [ ] 2. Terrain colour: softer and cooler by about 20–30%, muted sandy brown for hills (not gas orange), lower relief contrast

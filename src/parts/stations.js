@@ -1,12 +1,12 @@
 /* ---------- station models: scale-model sites on square plots (grass, roads, trees, a kerb in the fuel's colour) ---------- */
 const SM={
- conc:toy(0xd9d4c9,{roughness:.9,envMapIntensity:.08}),conc2:toy(0xa9a396,{roughness:.95,envMapIntensity:.05}),
+ conc:toy(0xd9d4c9,{roughness:.9,envMapIntensity:.08}),conc2:toy(0xb4afa4,{roughness:.95,envMapIntensity:.05}),
  gravel:toy(0xb3ad9f,{roughness:1,envMapIntensity:.04}),tarmac:toy(0x6d6c68,{roughness:1,envMapIntensity:.04}),
  clad:toy(0xb4bbbf,{roughness:.6,metalness:.1,envMapIntensity:.25}),cladB:toy(0x7d95a6,{roughness:.6,metalness:.12,envMapIntensity:.25}),
- cladG:toy(0x8a9a86,{roughness:.65,metalness:.1,envMapIntensity:.2}),roof:toy(0x6a7075,{roughness:.75,envMapIntensity:.1}),
+ cladG:toy(0x8a9a86,{roughness:.65,metalness:.1,envMapIntensity:.2}),roof:toy(0x969a9c,{roughness:.75,envMapIntensity:.1}),
  dark:toy(0x474d52,{roughness:.8,envMapIntensity:.08}),brick:toy(0x9a5a44,{roughness:.95,envMapIntensity:.05}),
  dome:toy(0xeeece6,{roughness:.5,envMapIntensity:.25}),white:toy(0xf0efea,{roughness:.55,envMapIntensity:.2}),
- tower:toy(0xd3cec3,{roughness:.95,envMapIntensity:.06,side:THREE.DoubleSide}),ruin:toy(0x8b857b,{roughness:1,envMapIntensity:.04,side:THREE.DoubleSide}),
+ tower:toy(0xe9e2d4,{roughness:.95,envMapIntensity:.06,side:THREE.DoubleSide}),ruin:toy(0x8b857b,{roughness:1,envMapIntensity:.04,side:THREE.DoubleSide}),
  water:toy(0x23546e,{roughness:.3,envMapIntensity:.25}),panel:toy(0x1b2840,{roughness:.22,metalness:.45,envMapIntensity:.9}),
  steel:toy(0x8d959b,{roughness:.45,metalness:.35,envMapIntensity:.3}),yellow:toy(0xd9a92a,{roughness:.6,envMapIntensity:.15}),
  ghost:toy(0xd8d4cc,{transparent:true,opacity:.5,roughness:.9}),rubble:toy(0x948b7e,{roughness:1,envMapIntensity:.03}),
@@ -16,7 +16,11 @@ const SM={
  tree:toy(0x5f9a46,{roughness:.9,envMapIntensity:.05}),tree2:toy(0x7aa84f,{roughness:.9,envMapIntensity:.05}),trunk:toy(0x7a5a3c,{roughness:.9}),
  red:toy(0xc9473b,{roughness:.6,envMapIntensity:.15}),band:toy(0x3f6ea8,{roughness:.5,envMapIntensity:.2}),pond:toy(0x26709b,{roughness:.3,envMapIntensity:.3}),pondE:toy(0x62a9c9,{roughness:.2,envMapIntensity:.4}),shore:toy(0xe2ecea,{roughness:.9,envMapIntensity:.1}),
  // window bands glow at night (see applyTod)
+ tband:toy(0xa8a49b,{roughness:.95,envMapIntensity:.05,side:THREE.DoubleSide}),
  win:toy(0x35506a,{roughness:.2,metalness:.3,envMapIntensity:.7,emissive:0xffc36b,emissiveIntensity:0})};
+SM.panel.onBeforeCompile=sh=>{sh.uniforms.uNight=U_NIGHT;sh.fragmentShader='uniform float uNight;\n'+sh.fragmentShader.replace('#include <dithering_fragment>',
+ 'vec3 gv=normalize(vViewPosition);float gf=pow(1.-clamp(abs(dot(normal,gv)),0.,1.),2.5);gl_FragColor.rgb+=vec3(.14,.3,.6)*(.12+.5*gf)*(1.-uNight);\n#include <dithering_fragment>')};
+const SACC={};for(const k in TYPES){const c=new THREE.Color(TYPES[k].c);SACC[k]=new THREE.MeshStandardMaterial({color:c,roughness:.6,envMapIntensity:.15,emissive:c,emissiveIntensity:.3})}
 const SRING={};for(const k in TYPES){const c=new THREE.Color(TYPES[k].c).lerp(new THREE.Color(0x8c8c88),.3);SRING[k]=new THREE.MeshStandardMaterial({color:c,roughness:.8,envMapIntensity:.1})}
 // tower: a true hyperboloid shell (throat high up, slight flare at the lip) on a dark colonnade band
 const towerGeo=(()=>{const P=[];for(let i=0;i<=18;i++){const y=.045+i/18*.955;P.push(new THREE.Vector2(.27*Math.sqrt(1+((y-.78)/.655)**2),y))}
@@ -40,8 +44,8 @@ function strut(g,mat,a,b,t,round){const dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],L
  const geo=round?new THREE.CylinderGeometry(t,t,L,10).rotateX(Math.PI/2):new THREE.BoxGeometry(t,t*.8,L);
  const m=mesh(geo,mat,(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);m.rotation.set(-Math.atan2(dy,Math.hypot(dx,dz)),Math.atan2(dx,dz),0,'YXZ');g.add(m)}
 // banded chimney or stack, with a platform ring near the top and a dark lip
-function stack(g,mat,x,y,z,r,h,bands=2){g.add(mesh(cyl(r,r*1.25,h,24),mat,x,y,z));
- for(let i=1;i<=bands;i++)g.add(mesh(cyl(r*1.12,r*1.12,h*.025,24),SM.dark,x,y+h*(1-i*.11),z));
+function stack(g,mat,x,y,z,r,h,bands=2,acc){g.add(mesh(cyl(r,r*1.25,h,24),mat,x,y,z));
+ for(let i=1;i<=bands;i++)g.add(mesh(cyl(r*1.12,r*1.12,h*(acc&&i===1?.1:.025),24),acc&&i===1?acc:SM.conc2,x,y+h*(acc&&i===1?.8:1-i*.11),z));
  g.add(mesh(cyl(r*1.05,r*1.02,h*.03,24),SM.dark,x,y+h*.985,z))}
 // red-and-white striped vent stack, as on the reference plant
 function striped(g,x,z,r,h,G=m=>m){g.add(mesh(cyl(r,r*1.18,h,20),G(SM.white),x,.03,z));
@@ -112,8 +116,8 @@ function hall(g,w,h,d,mat,x,z,roof=SM.roof,kind='vault',glass=true){
 function reactor(g,px,pz,sc,G){const r=.25*sc,h=.32*sc;blob(g,px,pz,r*2.4,r*2.4);
  g.add(mesh(rbox(.62*sc,.17*sc,.62*sc,.02*sc),G(SM.white),px,.03,pz),mesh(box(.63*sc,.025*sc,.63*sc),G(SM.win),px,.03+.11*sc,pz));
  g.add(mesh(cyl(r,r,h,48),G(SM.dome),px,.03,pz),mesh(new THREE.SphereGeometry(r,48,16,0,Math.PI*2,0,Math.PI/2),G(SM.dome),px,.03+h,pz));
- g.add(mesh(cyl(r*1.012,r*1.012,.022*sc,48),G(SM.band),px,.03+h-.01*sc,pz));
- for(const a of[0,Math.PI/2]){const t=mesh(new THREE.TorusGeometry(r*1.006,.006*sc,6,40,Math.PI),G(SM.band),px,.03+h,pz);t.rotation.y=a;g.add(t)}}
+ g.add(mesh(cyl(r*1.012,r*1.012,.022*sc,48),G(SACC.nuc),px,.03+h-.01*sc,pz));
+ for(const a of[0,Math.PI/2]){const t=mesh(new THREE.TorusGeometry(r*1.006,.006*sc,6,40,Math.PI),G(SACC.nuc),px,.03+h,pz);t.rotation.y=a;g.add(t)}}
 // overall plot size for each kind of site (also used to keep neighbouring sites apart)
 function siteLayout(s,sc){const t=s.t;
  if(t==='nuc')return{w:2.1*sc,d:1.7*sc};
@@ -180,7 +184,7 @@ function buildSite(s){
   foot=rmax+.6;top=1.8;
   if(off){// offshore substation: yellow jacket legs, grey topside with windows, helideck
    for(const[a,b]of[[-1,-1],[1,-1],[-1,1],[1,1]])g.add(mesh(cyl(.025,.035,.42,8),SM.yellow,a*.13,-.1,b*.11));
-   g.add(mesh(box(.42,.2,.34),SM.clad,0,.32,0),mesh(box(.425,.035,.345),SM.win,0,.42,0),mesh(box(.44,.03,.36),SM.white,0,.52,0),mesh(cyl(.12,.12,.02,24),SM.dark,.08,.55,.04),mesh(new THREE.RingGeometry(.07,.085,24).rotateX(-Math.PI/2),SM.yellow,.08,.572,.04,false));top=.7}
+   g.add(mesh(box(.42,.2,.34),SM.clad,0,.32,0),mesh(box(.425,.035,.345),SM.win,0,.42,0),mesh(box(.426,.025,.346),SACC.off,0,.49,0),mesh(box(.44,.03,.36),SM.white,0,.52,0),mesh(cyl(.12,.12,.02,24),SM.dark,.08,.55,.04),mesh(new THREE.RingGeometry(.07,.085,24).rotateX(-Math.PI/2),SM.yellow,.08,.572,.04,false));top=.7}
   else g.position.y=groundY(x,z);
  }else if(s.t==='bat'){plot(g,x,z,L.w,L.d,'bat');batPlace(s,g,L,sc);top=.35*sc
  }else if(s.t==='nuc'){
@@ -191,7 +195,7 @@ function buildSite(s){
    hall(g,(nd===1?.7:1.3)*sc,.24*sc,.3*sc,G(SM.clad),(nd===1?-.4:-.34)*sc,.04*sc,G(SM.roof),'flat',!ghost)}
   else{// AGR: twin tall reactor blocks, turbine hall in front
    for(const px of[-.62,-.12]){pad(g,px*sc,-.3*sc,.46*sc,.46*sc);g.add(mesh(rbox(.42*sc,.56*sc,.42*sc,.025*sc),G(SM.conc),px*sc,.03,-.3*sc),mesh(rbox(.34*sc,.08*sc,.34*sc,.02*sc),G(SM.conc),px*sc,.03+.56*sc,-.3*sc));
-    g.add(mesh(rbox(.36*sc,.02*sc,.36*sc,.008*sc),G(SM.roof),px*sc,.03+.635*sc,-.3*sc));for(const f of[.18,.36])g.add(mesh(box(.425*sc,.025*sc,.425*sc),G(SM.win),px*sc,.03+f*sc,-.3*sc))}
+    g.add(mesh(rbox(.36*sc,.02*sc,.36*sc,.008*sc),G(SM.roof),px*sc,.03+.635*sc,-.3*sc));for(const f of[.18,.36])g.add(mesh(box(.425*sc,.025*sc,.425*sc),G(SM.win),px*sc,.03+f*sc,-.3*sc));g.add(mesh(box(.428*sc,.035*sc,.428*sc),G(SACC.nuc),px*sc,.03+.48*sc,-.3*sc))}
    hall(g,.2*sc,.36*sc,.3*sc,G(SM.cladB),-.37*sc,-.3*sc,G(SM.roof),'flat',false);stack(g,G(SM.white),-.37*sc,.03+.36*sc,-.38*sc,.02*sc,.4*sc,1);
    hall(g,1.0*sc,.22*sc,.28*sc,G(SM.clad),-.37*sc,.04*sc,G(SM.roof),'flat',!ghost)}
   // cooling-water basin, settling tanks, offices, workshop, switchyard, trees
@@ -202,31 +206,38 @@ function buildSite(s){
   if(ghost){for(const[a,h]of[[.25,2.1],[-1.0,1.7]]){g.add(mesh(box(.04*sc,h*sc,.04*sc),SM.yellow,a*sc,.03,-.68*sc),mesh(box(.9*sc,.035*sc,.035*sc),SM.yellow,(a+.3)*sc,.03+h*sc,-.68*sc))}}
   top=pwr?.85*sc:.7*sc;
  }else if(s.t==='gas'){
-  const{w,d}=L,hw=w/2,hd=d/2;plot(g,x,z,w,d,'gas');const u=clamp(Math.round(s.mw/450),1,4),dx=1.25*sc/u;
+  // variety: four layouts (mirrored and/or turned round), one boiler and chimney per ~420 MW unit, the turbine hall as long as its units,
+  // and either an air-cooled condenser on stilts or a row of fan-assisted cooling cells; hero sites keep the plain layout for their Blender model
+  const{w,d}=L,hw=w/2,hd=d/2;plot(g,x,z,w,d,'gas');const hv=HERO[s.name]?0:Math.floor(hash(s.lon*3.1,s.lat*1.7)*4)%4,fx=hv&1?-1:1,X=v=>v*fx;if(hv&2)g.rotation.y+=Math.PI;
+  const u=clamp(Math.round(s.mw/420),1,4),hl=(.55+.2*u)*sc,x0=-.03*sc-hl/2,dx=hl/u,sh=(.86+.07*u)*sc,cells=!HERO[s.name]&&hash(s.lat*2.3,s.lon*.7)<.5;
   road(g,-hw+.08,.6*sc,hw-.08,.6*sc,.06);
-  pad(g,-.03*sc,-.15*sc,1.36*sc,.8*sc);hall(g,1.3*sc,.28*sc,.34*sc,SM.cladB,-.03*sc,.3*sc,SM.roof,'vault');
-  for(let i=0;i<u;i++){const px=-.68*sc+dx*(i+.5),hwu=dx*.55;
-   // HRSG boiler: tall bevelled casing with a dark roof, ribbed by a mid band; inlet duct from the turbine hall; steel stack behind
-   g.add(mesh(rbox(hwu,.4*sc,.34*sc,.02*sc),SM.clad,px,.03,-.15*sc),mesh(rbox(hwu*1.03,.03*sc,.35*sc,.01*sc),SM.roof,px,.03+.4*sc,-.15*sc),mesh(box(hwu*1.01,.02*sc,.345*sc),SM.dark,px,.03+.22*sc,-.15*sc));
+  pad(g,X(-.03*sc),-.15*sc,hl+.06*sc,.8*sc);hall(g,hl,.28*sc,.34*sc,SM.cladB,X(-.03*sc),.3*sc,SM.roof,'vault');
+  for(let i=0;i<u;i++){const px=X(x0+dx*(i+.5)),hwu=Math.min(dx*.55,.34*sc);
+   // HRSG boiler: tall bevelled casing with a roof, ribbed by a mid band; inlet duct from the turbine hall; steel stack behind with a band in gas orange
+   g.add(mesh(rbox(hwu,.4*sc,.34*sc,.02*sc),SM.clad,px,.03,-.15*sc),mesh(rbox(hwu*1.03,.03*sc,.35*sc,.01*sc),SM.roof,px,.03+.4*sc,-.15*sc),mesh(box(hwu*1.01,.02*sc,.345*sc),SM.conc2,px,.03+.22*sc,-.15*sc));
    g.add(mesh(rbox(hwu*.7,.12*sc,.1*sc),SM.steel,px,.03+.1*sc,.05*sc));
    strut(g,SM.steel,[px,.03+.34*sc,-.32*sc],[px,.03+.34*sc,-.42*sc],.07*sc);
-   stack(g,SM.steel,px,.03,-.46*sc,.035*sc,1.05*sc,1);em(px,1.08*sc+.03,-.46*sc,.55)}
-  // air-cooled condenser: a raised deck of fans on stilts
-  const ax=.38*sc,az=-.72*sc;g.add(mesh(rbox(.6*sc,.05*sc,.24*sc,.01*sc),SM.clad,ax,.03+.1*sc,az));
-  for(const[a,b]of[[-1,-1],[1,-1],[-1,1],[1,1],[0,-1],[0,1]])g.add(mesh(box(.02*sc,.1*sc,.02*sc),SM.steel,ax+a*.27*sc,.03,az+b*.1*sc));
-  for(let i=0;i<4;i++)for(let j=0;j<2;j++)g.add(mesh(cyl(.045*sc,.045*sc,.012*sc,16),SM.dark,ax+(-.21+i*.14)*sc,.03+.15*sc,az+(j-.5)*.11*sc));
+   stack(g,SM.clad,px,.03,-.46*sc,.035*sc,sh,1,SACC.gas);em(px,sh+.06*sc,-.46*sc,.55)}
+  const ax=X(.38*sc),az=-.72*sc;
+  if(cells){// a row of fan-assisted cooling cells: a low concrete block with fan stacks on top
+   g.add(mesh(rbox(.62*sc,.11*sc,.22*sc,.012*sc),SM.conc,ax,.03,az));blob(g,ax,az,.62*sc,.22*sc);
+   for(let i=0;i<4;i++)g.add(mesh(cyl(.06*sc,.055*sc,.05*sc,16),SM.conc2,ax+(-.225+i*.15)*sc,.03+.11*sc,az),mesh(cyl(.045*sc,.045*sc,.005*sc,16),SM.dark,ax+(-.225+i*.15)*sc,.03+.16*sc,az))}
+  else{// air-cooled condenser: a raised deck of fans on stilts
+   g.add(mesh(rbox(.6*sc,.05*sc,.24*sc,.01*sc),SM.clad,ax,.03+.1*sc,az));
+   for(const[a,b]of[[-1,-1],[1,-1],[-1,1],[1,1],[0,-1],[0,1]])g.add(mesh(box(.02*sc,.1*sc,.02*sc),SM.steel,ax+a*.27*sc,.03,az+b*.1*sc));
+   for(let i=0;i<4;i++)for(let j=0;j<2;j++)g.add(mesh(cyl(.045*sc,.045*sc,.012*sc,16),SM.conc2,ax+(-.21+i*.14)*sc,.03+.15*sc,az+(j-.5)*.11*sc))}
   // pipe rack, fuel-gas reception, tanks, offices, switchyard, trees
-  for(let k=0;k<2;k++)strut(g,SM.steel,[-.68*sc,.03+(.05+k*.03)*sc,.52*sc+k*.025*sc],[.62*sc,.03+(.05+k*.03)*sc,.52*sc+k*.025*sc],.012*sc,true);
-  for(const tx of[-.72,-.52])g.add(mesh(cyl(.08*sc,.08*sc,.12*sc,20),SM.white,tx*sc,.03,-.72*sc),mesh(new THREE.SphereGeometry(.08*sc,20,6,0,Math.PI*2,0,Math.PI/2).scale(1,.3,1),SM.white,tx*sc,.03+.12*sc,-.72*sc));
-  office(g,.3*sc,.13*sc,.18*sc,-.66*sc,.74*sc,SM.white,2);yard(g,sc,.6*sc,.74*sc,.42*sc,.2*sc,3);
-  trees(g,[[-hw+.14*sc,-.35*sc],[-hw+.14*sc,.1*sc],[hw-.14*sc,-.2*sc],[hw-.14*sc,.25*sc],[-.2*sc,.75*sc],[.05*sc,.76*sc],[-.1*sc,-hd+.13*sc]],sc);
-  top=1.15*sc;
+  for(let k=0;k<2;k++)strut(g,SM.steel,[X(-.68*sc),.03+(.05+k*.03)*sc,.52*sc+k*.025*sc],[X(.62*sc),.03+(.05+k*.03)*sc,.52*sc+k*.025*sc],.012*sc,true);
+  for(const tx of[-.72,-.52])g.add(mesh(cyl(.08*sc,.08*sc,.12*sc,20),SM.white,X(tx*sc),.03,-.72*sc),mesh(new THREE.SphereGeometry(.08*sc,20,6,0,Math.PI*2,0,Math.PI/2).scale(1,.3,1),SM.white,X(tx*sc),.03+.12*sc,-.72*sc));
+  office(g,.3*sc,.13*sc,.18*sc,X(-.66*sc),.74*sc,SM.white,2);yard(g,sc,X(.6*sc),.74*sc,.42*sc,.2*sc,3);
+  trees(g,[[-hw+.14*sc,-.35*sc],[-hw+.14*sc,.1*sc],[hw-.14*sc,-.2*sc],[hw-.14*sc,.25*sc],[-.2*sc,.75*sc],[.05*sc,.76*sc],[-.1*sc,-hd+.13*sc]].map(([a,b])=>[X(a),b]),sc);
+  top=sh+.1*sc;
  }else if(s.t==='bio'||s.t==='coal'){
   const coal=s.t==='coal',{w,d,n,cols,rows}=L,hw=w/2,hd=d/2;plot(g,x,z,w,d,s.t);const tm=coal?SM.ruin:SM.tower,dx=.62*sc;
   // cooling towers in a compact block at the back
   const bx0=-hw+.18*sc+dx/2;
   for(let i=0;i<n;i++){const c=i%cols,r=Math.floor(i/cols),px=bx0+c*dx,pz=-hd+.16*sc+dx/2+r*dx,hh=coal&&i%2?.4:1,S=[sc*.62,sc*1.15*hh,sc*.62];
-   for(const[geo,mt]of[[towerGeo,tm],[towerBase,SM.dark]]){const tw=mesh(geo,mt,px,.03,pz);tw.scale.set(...S);g.add(tw)}blob(g,px,pz,S[0]*.62,S[2]*.62);
+   for(const[geo,mt]of[[towerGeo,tm],[towerBase,coal?SM.dark:SM.tband]]){const tw=mesh(geo,mt,px,.03,pz);tw.scale.set(...S);g.add(tw)}blob(g,px,pz,S[0]*.62,S[2]*.62);
    if(!coal)em(px,sc*1.15+.03,pz,1)}
   const fz=hd-.42*sc,fw=cols*dx;// front row: buildings
   if(coal){// half-demolished: broken boiler house with its steel frame exposed, a part-stripped turbine hall, rubble heaps, demolition machines
@@ -246,8 +257,8 @@ function buildSite(s){
    top=1.1*sc}
   else{// boiler house (tall, glazed bands), turbine hall with a barrel roof, banded chimney, storage domes fed by a conveyor
    const bx=bx0-dx/2+fw*.3;pad(g,bx0-dx/2+fw/2,fz,fw,.42*sc);
-   office(g,fw*.55,.55*sc,.3*sc,bx,fz,SM.dark,3);hall(g,fw*.38,.3*sc,.3*sc,SM.clad,bx0-dx/2+fw*.79,fz,SM.roof,'vault');
-   stack(g,SM.conc,bx0-dx/2+fw+.18*sc,.03,fz-.35*sc,.05*sc,1.6*sc,3);
+   office(g,fw*.55,.55*sc,.3*sc,bx,fz,SM.clad,3);hall(g,fw*.38,.3*sc,.3*sc,SM.clad,bx0-dx/2+fw*.79,fz,SM.roof,'vault');
+   stack(g,SM.conc,bx0-dx/2+fw+.18*sc,.03,fz-.35*sc,.05*sc,1.6*sc,3,SACC.bio);
    const dxs=hw-.35*sc,nd=Math.min(4,Math.max(2,rows*2));
    for(let i=0;i<nd;i++){const dzp=-hd+.3*sc+i*.36*sc;if(dzp>hd-.3*sc)break;g.add(mesh(cyl(.16*sc,.16*sc,.035*sc,32),SM.conc,dxs,.03,dzp),mesh(new THREE.SphereGeometry(.16*sc,32,10,0,Math.PI*2,0,Math.PI/2).scale(1,.85,1),SM.dome,dxs,.03+.035*sc,dzp))}
    strut(g,SM.steel,[dxs,.03+.2*sc,-hd+.3*sc],[bx0-dx/2+fw*.5,.03+.5*sc,fz-.12*sc],.035*sc);
@@ -271,7 +282,7 @@ function buildSite(s){
    g.add(mesh(box(.15*sc,H*.96,.008*sc),SM.white,tx,.03+H*.02,dz+.04*sc));// spillway sheet of water
    g.add(mesh(box(.22*sc,.006,.16*sc),SM.white,tx,.033,dz+.13*sc));// churned water at the foot
    g.add(mesh(cyl(.035*sc,.035*sc,.07*sc,12),SM.conc,tx+.42*sc,.03+H,tz-.05*sc),mesh(cyl(.04*sc,.04*sc,.012*sc,12),SM.roof,tx+.42*sc,.03+H+.07*sc,tz-.05*sc));// intake tower
-   const phx=-.45*sc,phz=hd-.45*sc;hall(g,.42*sc,.15*sc,.22*sc,SM.conc,phx,phz,SM.roof,'ridge');
+   const phx=-.45*sc,phz=hd-.45*sc;hall(g,.42*sc,.15*sc,.22*sc,SM.conc,phx,phz,SM.roof,'ridge');g.add(mesh(box(.426*sc,.022*sc,.224*sc),SACC.hyd,phx,.03+.13*sc,phz));
    for(const ox of[-.07,.07])strut(g,SM.steel,[phx+ox*sc,.03+H+.01,dz-.03*sc],[phx+ox*sc,.03+.09*sc,phz-.11*sc],.028*sc,true);
    g.add(mesh(box(.12*sc,.005,.2*sc),SM.pond,phx,.033,phz+.2*sc),mesh(box(.12*sc,.005,hd-phz-.28*sc),SM.pond,tx,.033,(dz+.2*sc+hd)/2));// tailraces
    yard(g,sc,.5*sc,hd-.36*sc,.44*sc,.2*sc,3);office(g,.2*sc,.1*sc,.13*sc,.22*sc,hd-.2*sc,SM.white,2);
@@ -287,9 +298,9 @@ function buildSite(s){
    const ix=lx-.2*sc,iz=lz-ld/2+.02*sc;g.add(mesh(rbox(.16*sc,.06*sc,.08*sc,.01*sc),SM.conc,ix,.03,iz));
    for(const ox of[-.05,.05])strut(g,SM.steel,[tx+tw/2-.12*sc,.03+H+.02,tz+.1*sc+ox*sc],[ix+ox*sc,.03+.05*sc,iz-.02*sc],.026*sc,true);
    // tunnel portal in the terrace's front face: a concrete headwall with a dark arched mouth
-   const px=tx-.2*sc,pz=tz+td/2+bs*.85;g.add(mesh(rbox(.26*sc,.17*sc,.05*sc,.01*sc),SM.conc,px,.03,pz));
+   const px=tx-.2*sc,pz=tz+td/2+bs*.85;g.add(mesh(rbox(.26*sc,.17*sc,.05*sc,.01*sc),SM.conc,px,.03,pz),mesh(box(.264*sc,.024*sc,.054*sc),SACC.hyd,px,.03+.14*sc,pz));
    g.add(mesh(new THREE.CylinderGeometry(.06*sc,.06*sc,.02*sc,16,1,false,-Math.PI/2,Math.PI).rotateX(Math.PI/2).translate(0,.065*sc,0),SM.dark,px,.03,pz+.026*sc),mesh(box(.12*sc,.065*sc,.02*sc),SM.dark,px,.03,pz+.026*sc));
-   g.add(mesh(cyl(.05*sc,.05*sc,.09*sc,16),SM.conc,tx+.3*sc,.03+H,tz+.3*sc),mesh(cyl(.055*sc,.055*sc,.012*sc,16),SM.roof,tx+.3*sc,.03+H+.09*sc,tz+.3*sc));// surge shaft head
+   g.add(mesh(cyl(.05*sc,.05*sc,.09*sc,16),SM.conc,tx+.3*sc,.03+H,tz+.3*sc),mesh(cyl(.053*sc,.053*sc,.02*sc,16),SACC.hyd,tx+.3*sc,.03+H+.06*sc,tz+.3*sc),mesh(cyl(.055*sc,.055*sc,.012*sc,16),SM.roof,tx+.3*sc,.03+H+.09*sc,tz+.3*sc));// surge shaft head
    road(g,px,pz+.04*sc,px,hd-.08,.05);
    yard(g,sc,-.55*sc,hd-.25*sc,.42*sc,.2*sc,3);office(g,.26*sc,.11*sc,.15*sc,.0,hd-.2*sc,SM.white,2);
    trees(g,[[hw-.14*sc,-hd+.16*sc],[hw-.15*sc,-.2*sc],[hw-.36*sc,-hd+.14*sc],[-hw+.13*sc,.3*sc],[hw-.13*sc,hd-.13*sc]],sc);
@@ -299,13 +310,13 @@ function buildSite(s){
   g.position.y=groundY(x,z);const row=rbox(.7,.018,.09,.004),rail=new THREE.BoxGeometry(.7,.012,.012),leg=new THREE.BoxGeometry(.01,.05,.01);
   let i=0;for(let r=0;i<n;r++)for(let c=0;c<cols&&i<n;c++,i++){const bx=(c-(cols-1)/2)*.8,bz=(r-n/cols/2)*.6;
    for(let k=0;k<3;k++){const px=bx,pz=bz-.18+k*.15,ty=tileAt(x+px,z+pz);if(!ty||!ty.land||isOcc(x+px,z+pz))continue;const y0=ty.top-g.position.y;
-    const p=mesh(row,SM.panel,px,y0+.042,pz,false);p.rotation.order='YXZ';p.rotation.set(.5,-.2,0);g.add(p);const rl=mesh(rail,SM.steel,px,y0+.03,pz-.01,false);rl.rotation.y=-.2;g.add(rl);   // panels tilt to face south, turned slightly west
+    const p=mesh(row,SM.panel,px,y0+.042,pz,false);p.rotation.order='YXZ';p.rotation.set(.5,-.2,0);g.add(p);const rl=mesh(rail,SACC.sol,px,y0+.03,pz-.01,false);rl.rotation.y=-.2;g.add(rl);   // panels tilt to face south, turned slightly west
     for(const lx of[-.3,0,.3])g.add(mesh(leg,SM.steel,px+lx,y0+.01,pz-.01+lx*.2,false))}}
   foot=cols*.45+.3;top=.5;
  }else if(s.t==='ic'){
   const{w,d}=L,hw=w/2,hd=d/2;plot(g,x,z,w,d,'ic');const[cx,cz]=P(...s.to);s.cx=cx;s.cz=cz;
   // converter station: two tall windowless valve halls, a control building, transformers and a switchyard
-  pad(g,-.18,-.2,1.05,.55);hall(g,.48,.32,.36,SM.white,-.42,-.2,SM.steel,'flat',false);hall(g,.48,.32,.36,SM.white,.08,-.2,SM.steel,'flat',false);
+  pad(g,-.18,-.2,1.05,.55);hall(g,.48,.32,.36,SM.white,-.42,-.2,SM.steel,'flat',false);hall(g,.48,.32,.36,SM.white,.08,-.2,SM.steel,'flat',false);for(const hx of[-.42,.08])g.add(mesh(box(.486,.03,.366),SACC.ic,hx,.03+.27,-.2));
   office(g,.3,.14,.18,-.5,.36,SM.clad,2);yard(g,1,.32,.3,.42,.26,6);
   for(let i=0;i<4;i++)g.add(mesh(cyl(.008,.01,.16,8),SM.steel,.5,.03,-.42+i*.12),mesh(cyl(.02,.02,.008,10),SM.white,.5,.03+.12,-.42+i*.12));
   trees(g,[[-hw+.13,hd-.13],[-.1,hd-.13],[hw-.13,-hd+.13],[-hw+.13,-hd+.13]],1);

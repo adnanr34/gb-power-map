@@ -40,6 +40,17 @@ function placeSky(id='sky'){const p=$(id);if(mob()){p.style.left=p.style.top='';
 function escUI(){const open=PANELS.find(p=>!$(p).hidden);if(open){toggle(open,false);return}if(!$('results').hidden){closeResults();return}if(!$('mixMore').hidden){mixOpen(false);$('mixTap').focus();return}select(null)}
 // full generation mix, opened from the stats bar
 function mixOpen(o){o=o??$('mixMore').hidden;$('mixMore').hidden=!o;$('mixTap').setAttribute('aria-expanded',o);$('mixTap').title=o?'Hide the full generation mix':'Show the full generation mix';if(o){if(!state.ui.bar){state.ui.bar=true;syncUI()}renderMix()}}
+// mix bar icons: a tiny pictogram per source, in dark or white ink depending on the slice's colour
+const MIXP={w:'<path d="M12 12v9M12 12 9 3.5M12 12l7.5 3.5M12 12 4.5 15.5" fill="none" stroke-width="2.6"/>',sol:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" fill="none" stroke-width="2.2"/>',
+ nuc:'<g fill="none" stroke-width="1.9"><ellipse cx="12" cy="12" rx="9.5" ry="3.6"/><ellipse cx="12" cy="12" rx="9.5" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.6" transform="rotate(-60 12 12)"/></g><circle cx="12" cy="12" r="2"/>',
+ gas:'<path d="M12 2.5c4 5 6.5 7.5 6.5 11.5a6.5 6.5 0 0 1-13 0c0-3 1.6-5 3.3-6.5.2 2 1 3.2 2.2 3.8C10.6 8.5 11 5.5 12 2.5z"/>',bio:'<path d="M4 20C3 10 9 4 20.5 4 20.5 15 14 21 4 20z"/>',hyd:'<path d="M12 2.5c3.5 5 6.5 8.5 6.5 12a6.5 6.5 0 0 1-13 0c0-3.5 3-7 6.5-12z"/>',
+ ic:'<path d="M3 8h16M15 4l4 4-4 4M21 16H5M9 12l-4 4 4 4" fill="none" stroke-width="2.4"/>',oth:'<path d="M13.5 2 5 13.5h6L10 22l9-12h-6z"/>'};
+const MIXI=k=>`<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${MIXP[k==='off'||k==='on'?'w':k]||MIXP.oth}</svg>`;
+const mixInk=c=>{const C=new THREE.Color(c),L=v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4,y=.2126*L(C.r)+.7152*L(C.g)+.0722*L(C.b);return 1.05/(y+.05)>=4.5?'#fff':(y+.05)/.0711>=4.5?'#1f2a2a':'#000'};
+// show each slice's icon only when it fits; the top three get a label (name and share, or just the share) when it fits beside the icon; re-checked when the bar changes size
+function mixFit(){const bar=$('mix');if(!bar)return;for(const s of bar.children)s.classList.remove('nl','nn','ni');for(const s of bar.children){const w=s.clientWidth,em=s.querySelector('em');s.classList.toggle('ni',w<17);if(!em)continue;
+  if(w<em.scrollWidth+25)s.classList.add('nn');if(w<em.scrollWidth+25)s.classList.add('nl')}
+ if(!mixFit.ro&&window.ResizeObserver){mixFit.ro=new ResizeObserver(()=>requestAnimationFrame(mixFit));mixFit.ro.observe(bar)}}
 function renderMix(){const el=$('mixMore');if(el.hidden||!R.byType)return;
  const bt=R.byType,keys=[...order,...('coal' in META&&!order.includes('coal')?['coal']:[])],v=k=>Math.max(0,bt[k]||0);
  const gen=keys.reduce((a,k)=>a+v(k),0)||1,pc=x=>x/gen*100,f1=x=>x<.05?'0':x<10?x.toFixed(1):x.toFixed(0);

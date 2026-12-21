@@ -85,7 +85,7 @@ kbd{font:600 var(--t-cap) var(--round);background:#f1ecdd;border-radius:5px;padd
 #stats div{font-size:var(--t-cap);color:var(--mute);line-height:1.15}
 #stats b{display:block;font:600 var(--t-head) var(--round);color:var(--ink)}
 #mix{flex:1 1 240px;display:flex;height:20px;border-radius:10px;overflow:hidden;background:#eee7d4}
-#mix span{display:flex;align-items:center;justify-content:center;font:600 var(--t-cap) var(--round);color:#1f2a2a;overflow:hidden;white-space:nowrap;transition:flex-basis .5s}
+#mix span{display:flex;align-items:center;justify-content:center;gap:3px;font:600 var(--t-cap) var(--round);color:#1f2a2a;overflow:hidden;white-space:nowrap;transition:flex-basis .5s}#mix span svg{width:12px;height:12px;flex:none}#mix span em{font-style:normal}#mix span.ni svg,#mix span.ni em,#mix span.nl em,#mix span.nn em i{display:none}#mix span em i{font-style:normal}#mix .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 #bar{flex-wrap:wrap}
 #mixTap{flex:1 1 420px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;cursor:pointer;border-radius:12px;margin:-4px;padding:4px;transition:background .15s}
 #mixTap:hover{background:rgba(120,100,40,.07)}#mixTap:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
@@ -599,7 +599,7 @@ body.touring #bar{filter:grayscale(1);transition:filter .25s}body.touring #bar:h
   <p><span class="tag t-d">Declared</span> Many large stations show their own figure: the plan they’ve sent the grid operator for this moment, updated when the operator asks them to change. Plans can differ a little from what is actually metered. Batteries are shown the same way: each battery site from its own units, and the national battery figure in the stats bar from every battery unit Elexon lists (about 145). Elexon’s fuel totals don’t separate batteries, so that figure is a sum of these plans.</p>
   <p><span class="tag t-e">Estimated</span> Other stations share their fuel’s national total in proportion to their size. Rooftop solar is estimated. Regional carbon intensity is NESO’s estimate and forecast, from the Carbon Intensity API.</p>
   <p><span class="tag t-x">Modelled</span> Power flowing along each line, and the Scotland–England figure, come from a simplified model of the network, not from measurements.</p>
-  <p><span class="tag t-i">Illustrated</span> Station locations and sizes are approximate (about 2025). Hills are exaggerated about 20 times. Buildings and landmarks are miniatures, not to scale. Clouds, rain and wind follow current weather at about 25 places, from Open-Meteo, every 15 minutes. Turbines face that wind; how fast they spin follows each farm’s output.</p>
+  <p><span class="tag t-i">Illustrated</span> Station locations and sizes are approximate (about 2025). Hills are exaggerated about 20 times. Buildings and landmarks are miniatures, not to scale; the number of chimneys on a gas station is a rough guide to its size (about one per 420 MW), not a count of its real units. Smoke and steam grow and fade with each station’s output. Clouds, rain and wind follow current weather at about 25 places, from Open-Meteo, every 15 minutes. Turbines face that wind; how fast they spin follows each farm’s output.</p>
   <p>If the live data can’t be reached, the map shows saved figures instead (refreshed about every half hour) and says how old they are. The other scenario tabs are made-up situations you can adjust.</p></details>
  <details><summary>Glossary</summary>
   <dl>

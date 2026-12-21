@@ -4,6 +4,20 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the map's main menu and About panel matches the newest entry here.
 
+## v0.13.0 (21 December 2026, commit pending)
+Models carry the data: the station models and lines now say more about what's happening on the grid.
+- **Fuel colours on every station:** each station carries a band in its fuel's colour from the key and mix bar: gas chimneys have an orange band, the biomass chimney an olive one, nuclear domes and reactor blocks purple, hydro powerhouses and pumped-storage portals teal, interconnector converter halls mauve, battery control buildings indigo, offshore substations blue and solar-farm rails yellow. (Onshore wind farms have no buildings, so their turbines speak for themselves. The five Blender-made hero stations keep their own models.)
+- **Gas stations look less alike:** one boiler and chimney for roughly every 420 MW, a turbine hall as long as its units, four mirrored or turned-round layouts, and either an air-cooled condenser on stilts or a row of fan cooling cells.
+- **Lighter industrial colours:** pale warm-concrete cooling towers, mid-grey roofs, light chimney bands, and dark only at the chimney tips.
+- **Smoke and steam:** thinner and wispier, and now sized by each station's live output as well as fading with it.
+- **Battery lights:** steady green while charging, pulsing amber while sending power to the grid (they were green and blue). Amber is much lighter than green and only amber pulses, so the two stay distinct for red-green colour-blind visitors.
+- **Solar panels** catch a faint blue sheen in daylight.
+- **Sea cables** are thinner and a paler sea-blue, so they no longer read as dark dashes.
+- **Mix bar:** every slice wide enough has a tiny icon (turbine, sun, atom, flame, leaf, drop, arrows, lightning bolt), and the three biggest sources are labelled ("Gas 38%", or just "24%" beside the icon when the slice is narrow). The labels re-fit when the window changes size, and icon and text colours are picked per slice for contrast. Screen readers hear every slice's name and share.
+- **About:** says the number of chimneys on a gas station is a rough guide to its size, and that smoke follows each station's output.
+- **400 kV lines** are about twice as thick as 275 kV lines and have a slight glow, so the backbone of the network stands out.
+- Fixed: the 50 Hz stop of the journey called the battery pins "green"; they're indigo since v0.12.1.
+
 ## v0.12.1 (21 December 2026, commit [5c8af43](https://github.com/adnanr34/gb-power-map/commit/5c8af43))
 - Battery storage is now indigo-blue instead of lime green, so it can no longer be mistaken for gas orange by visitors with red-green colour blindness (the two were almost identical to them). Every source colour is now at least about 30 steps apart on a standard colour-difference scale under red-green colour blindness simulations, or clearly different in lightness.
 
