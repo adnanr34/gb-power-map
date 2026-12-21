@@ -4,7 +4,7 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the map's main menu and About panel matches the newest entry here.
 
-## v0.11.0 (21 December 2026)
+## v0.11.0 (21 December 2026, commit [91eba7d](https://github.com/adnanr34/gb-power-map/commit/91eba7d))
 - New **Low poly** art style (Settings → Art style): faceted land and sea in flat pastel colours, beaches, rock and snow on the hills, low-poly woods, and faceted models. The carbon map and snow/wet weather don't show on the low-poly ground yet.
 - Your power's journey: fuel pins (an icon per fuel, bigger for more output, with a minimum size) replace the coloured columns; whole-UK and Scotland views now look along the line from Land's End to John o' Groats; "Mixed like water" shows a glowing halo round the houses; "Fifty times a second" has a moving wave, a supply-and-demand balance, the lit network, and a "switch on half a million kettles" test that shows batteries and pumped hydro responding (a simplified example).
 - Phones: a slimmer top bar with search behind an icon, and a two-row stats bar with icon buttons, so more of the map shows. Help moved into the ☰ Menu (Main menu, Settings, Help, About); duplicate buttons removed.
