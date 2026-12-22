@@ -41,7 +41,7 @@ Each was asked, before seeing the map: *"Where does the electricity that powers 
 | Touch or words | Most: tap and drag | Tom: the same story in words | Every action has a spoken version with the same choices |
 
 ## Faults found on the map (real, seen on the page)
-- Six of the 13 home towns tried aren't found by search: Stornoway, Aberystwyth, Doncaster, Barnsley, Bradford and Warwick. Postcodes aren't understood either
+- Six of the panel’s 12 home towns aren’t found by search: Stornoway, Aberystwyth, Doncaster, Barnsley, Bradford and Warwick. Postcodes aren't understood either
 - Belfast and Derry/Londonderry are labelled "Town or city (Ireland)" in search. They're in Northern Ireland
 - Choosing Belfast or Derry/Londonderry, or a region, leaves the last place's card open, so the card is about the wrong place
 - A town's card gives its demand and substation, but not where its power comes from
