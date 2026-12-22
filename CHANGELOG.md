@@ -4,7 +4,7 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the map's main menu and About panel matches the newest entry here.
 
-## v0.18.0 (22 December 2026)
+## v0.18.0 (22 December 2026, commit [ffeebd5](https://github.com/adnanr34/gb-power-map/commit/ffeebd5))
 Hands on the grid: the journey is now eight short scenes you can finish in about 12 presses, instead of 16 steps and about 40.
 - **The eight scenes:** Your kettle, Who's making it, A day in seconds, Look inside, Power on the move, Keep the lights on, Down to your street, and Your kettle now. Captions are 20 words or fewer, and change when it's calm, dark, exporting or when power is flowing north. The longer explanations are still there behind "Read more".
 - **Switch the kettle on:** a button in the first scene lights the kitchen, then power pours in from all over Britain.
