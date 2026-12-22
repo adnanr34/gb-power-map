@@ -52,22 +52,36 @@ function stack(g,mat,x,y,z,r,h,bands=2,acc){g.add(mesh(cyl(r,r*1.25,h,24),mat,x,
 function striped(g,x,z,r,h,G=m=>m){g.add(mesh(cyl(r,r*1.18,h,20),G(SM.white),x,.03,z));
  for(let i=0;i<3;i++)g.add(mesh(cyl(r*1.03,r*1.03,h*.075,20),G(SM.red),x,.03+h*(.62+i*.13),z));
  g.add(mesh(cyl(r*1.1,r*1.1,h*.02,20),G(SM.dark),x,.03+h*.995,z))}
-// soft ground shadows: a dark, feathered patch under buildings, trees and turbines, all drawn as one instanced mesh
+// soft ground shadows: a dark, feathered patch under buildings, trees and turbines: one instanced mesh per kind of source, so the source buttons hide them too,
+// and one for the countryside's trees
 const BLOBQ=[];
 function blob(g,x,z,w,d){BLOBQ.push({g,x,z,w,d})}
 function buildBlobs(terr){
  const cv=document.createElement('canvas');cv.width=cv.height=64;const c=cv.getContext('2d'),gr=c.createRadialGradient(32,32,2,32,32,31);
  gr.addColorStop(0,'rgba(0,0,0,1)');gr.addColorStop(.45,'rgba(0,0,0,.6)');gr.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=gr;c.fillRect(0,0,64,64);
  const tex=new THREE.CanvasTexture(cv);tex.minFilter=THREE.LinearFilter;tex.generateMipmaps=false;
- const L=[],v=new THREE.Vector3(),q=new THREE.Quaternion(),yA=new THREE.Vector3(0,1,0),sc=new THREE.Vector3(),m=new THREE.Matrix4();
- for(const b of BLOBQ){b.g.updateMatrixWorld(true);v.set(b.x,.036,b.z);b.g.localToWorld(v);L.push([v.x,v.y,v.z,b.g.rotation.y,b.w*1.7,b.d*1.7])}
- for(const t of turb.on)L.push([t.x,t.y+.02,t.z,0,.55*t.k,.55*t.k]);
- for(const t of terr.trees){if(isOcc(t.x,t.z))continue;L.push([t.x,t.top+.02,t.z,0,.34,.34])}
+ const by={},v=new THREE.Vector3(),q=new THREE.Quaternion(),yA=new THREE.Vector3(0,1,0),sc=new THREE.Vector3(),m=new THREE.Matrix4();
+ const put=(t,a)=>(by[t]=by[t]||[]).push(a),own=new Map(SITES.map(s=>[s.group,s]));
+ for(const b of BLOBQ){const s=own.get(b.g);b.g.updateMatrixWorld(true);v.set(b.x,.036,b.z);b.g.localToWorld(v);put(s.t,[v.x,v.y,v.z,b.g.rotation.y,b.w*1.7,b.d*1.7,s.hero])}
+ for(const t of turb.on)put('on',[t.x,t.y+.02,t.z,0,.55*t.k,.55*t.k]);
+ for(const t of terr.trees){if(isOcc(t.x,t.z))continue;put('land',[t.x,t.top+.02,t.z,0,.34,.34])}
  const mat=new THREE.MeshBasicMaterial({map:tex,color:0x101a0a,transparent:true,opacity:.5,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
- const im=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),mat,L.length);im.renderOrder=1;im.frustumCulled=false;
- L.forEach(([x,y,z,r,w,d],i)=>{q.setFromAxisAngle(yA,r);sc.set(w,1,d);m.compose(v.set(x,y,z),q,sc);im.setMatrixAt(i,m)});
- scene.add(im);BLOB.mesh=im}
-const BLOB={mesh:null};
+ for(const t in by){const L=by[t],im=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),mat,L.length);im.renderOrder=1;im.frustumCulled=false;
+  L.forEach(([x,y,z,r,w,d,hero],i)=>{q.setFromAxisAngle(yA,r);sc.set(w,1,d);m.compose(v.set(x,y,z),q,sc);im.setMatrixAt(i,m);if(hero)BLOB.hero.push([im,i])});
+  if(t==='land')scene.add(im);else{if(!TG[t]){TG[t]=new THREE.Group();scene.add(TG[t])}TG[t].add(im)}BLOB.by[t]=im}
+ BLOB.mat=mat}
+const BLOB={by:{},hero:[],soft:{},mat:null};
+// when the detailed stations load, the patches of the buildings they replace go, and each gets one soft patch traced from its new model's footprint
+function heroBlobs(S,G){const m=new THREE.Matrix4().makeScale(0,0,0);for(const[im,i]of BLOB.hero){im.setMatrixAt(i,m);im.instanceMatrix.needsUpdate=true}
+ const N=128;for(const s of S){const{w,d}=siteLayout(s,s.sc),cv=document.createElement('canvas');cv.width=cv.height=N;const c=cv.getContext('2d',{willReadFrequently:true}),k=s.sc;c.beginPath();
+  for(const[,g]of G[s.hero.key]){const p=g.attributes.position.array;for(let i=0;i<p.length;i+=9){if((p[i+1]+p[i+4]+p[i+7])*k/3<.03)continue;
+   for(let j=0;j<9;j+=3){const x=(p[i+j]*k/w+.5)*N,y=(p[i+j+2]*k/d+.5)*N;j?c.lineTo(x,y):c.moveTo(x,y)}c.closePath()}}
+  c.fill();c.lineWidth=1;c.stroke();const im=c.getImageData(0,0,N,N),D=im.data;let a=new Float32Array(N*N);for(let i=0;i<a.length;i++)a[i]=D[i*4+3];
+  // blur it (three passes each way)
+  for(let n=0;n<6;n++){const o=new Float32Array(N*N),st=n%2?N:1,R=4;for(let y=0;y<N;y++)for(let x=0;x<N;x++){let t=0;const q=n%2?y:x;for(let r=-R;r<=R;r++)if(q+r>=0&&q+r<N)t+=a[y*N+x+r*st];o[y*N+x]=t/(2*R+1)}a=o}
+  for(let i=0;i<a.length;i++){D[i*4]=D[i*4+1]=D[i*4+2]=0;D[i*4+3]=Math.min(255,a[i]*1.6)}c.putImageData(im,0,0);
+  const mt=BLOB.mat.clone();mt.map=new THREE.CanvasTexture(cv);const o=new THREE.Mesh(new THREE.PlaneGeometry(w,d).rotateX(-Math.PI/2).translate(0,.036,0),mt);
+  o.matrixAutoUpdate=false;o.matrix.copy(s.group.matrixWorld);o.renderOrder=1;TG[s.t].add(o);BLOB.soft[s.name]=o}}
 // rounded-rectangle outline
 function rrect(w,d,r){const s=new THREE.Shape(),x=w/2,z=d/2;r=Math.min(r,x*.9,z*.9);
  s.moveTo(-x+r,-z);s.lineTo(x-r,-z);s.quadraticCurveTo(x,-z,x,-z+r);s.lineTo(x,z-r);s.quadraticCurveTo(x,z,x-r,z);s.lineTo(-x+r,z);s.quadraticCurveTo(-x,z,-x,z-r);s.lineTo(-x,-z+r);s.quadraticCurveTo(-x,-z,-x+r,-z);return s}

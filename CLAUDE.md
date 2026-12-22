@@ -42,6 +42,7 @@ Each script takes `width height tag`. It writes screenshots to `src/tests/out/` 
 | `smoke.js` | Main features: replay, scenarios, text view, share |
 | `journey.js` | Every beat of the journey: nothing scrolls, Next stays visible, labels stay on screen and off the panels (`node journey.js 390 844 m 0-7 [live.json]`; run the steps in ranges, 0 to 15, because all of them take over five minutes) |
 | `beats.js` | How the journey behaves: Next, Back and Play, the 50 Hz pulse, the glossary, words in station cards, the 2D map (skips 3D drawing, so it's quick) |
+| `camera.js` | The camera never jumps (every Next, Back, after moving the map, and closing), step 15 fits the screen, shade follows the source buttons, and the details window is clear of the panels (skips 3D drawing) |
 | `journey_a11y.js` | Restoring settings after the journey, and an axe accessibility audit |
 | `menu_return.js` | ☰ → Main menu mid-journey, restoring settings, and axe |
 | `widths.js` | Six screen widths, for overflow |

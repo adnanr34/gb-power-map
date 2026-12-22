@@ -4,6 +4,16 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the map's main menu and About panel matches the newest entry here.
 
+## v0.17.1 (22 December 2026)
+Quick fixes: a steadier camera in the journey, tidier shadows, and details on the right.
+- **Camera:** every move in the journey starts exactly where the camera is, even if you've moved the map. Starting, going back and closing the journey no longer make the picture jump, the haze eases in and out, and the map stays still while the text changes within a step.
+- **Finish and ×:** the camera stays where it is. If that's further out than usual, the normal zoom limit returns as you zoom back in.
+- **Mixed like water:** one move straight to the whole map, fitted to your screen, from the south coast to Shetland. It no longer stops at the street first.
+- **Shadows:** the soft dark patches under buildings now go when you switch a source off. Drax, Sizewell B, Hinkley Point C, Pembroke and Dinorwig no longer show patches left by the simpler models they replace.
+- **Details window:** on larger screens it opens on the right, under the top card. It moves to the left of the Sky, Wind, Layers or Imports panel if one is open.
+- **Menu:** "Your power's journey" is now in the map's own menu.
+- **Wording:** "Links across the sea" explains exporting as well as importing, whichever way power is flowing. "Wind heading south" explains curtailment: wind farms are asked, and paid, to switch off when the lines are full. It's in the glossary too.
+
 ## v0.17.0 (22 December 2026, commit [c258999](https://github.com/adnanr34/gb-power-map/commit/c258999))
 A journey that's easier to follow: one short idea at a time, with labels on the map instead of long text beside it.
 - **Smaller card:** each press of Next shows one short idea, with small dots for how many are left in that step. On phones the card takes about a quarter to a third of the screen instead of half, and nothing needs scrolling at normal text size. On larger screens it's a slim caption at the bottom centre. The longer explanations are behind "Read more".

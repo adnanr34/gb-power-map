@@ -555,6 +555,7 @@ async function heroLoad(){if(HEROS.state)return;HEROS.state='loading';
    const host=TG[t].children.find(m=>m.isMesh&&m.material===mt&&m.castShadow&&m.receiveShadow&&m.renderOrder===0);
    if(host){const old=host.geometry;host.geometry=merge([old,...B[kk]]);host.geometry.computeBoundingSphere();old.dispose();HEROS.meshes.push(host)}
    else{const m=new THREE.Mesh(merge(B[kk]),mt);m.castShadow=m.receiveShadow=true;m.userData.hero=1;TG[t].add(m);HEROS.meshes.push(m)}}
+  heroBlobs(S,G);
   if(typeof nightPoints==='function')for(const t in avi)nightPoints(t+'_hero',avi[t]);
   HEROS.state='detailed';if(typeof celFlag==='function')celFlag();renderer.shadowMap.needsUpdate=true}
  catch(e){HEROS.state='simple';HEROS.err=String(e&&e.message||e)}}

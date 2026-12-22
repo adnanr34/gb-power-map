@@ -284,6 +284,8 @@ body.paned #hud .sbox,body.paned #hudBody,body.paned #hudWhat{display:none}body.
 #card .ct .badge{width:30px;height:30px;border-radius:50%;background:var(--c);display:grid;place-items:center;flex:none;box-shadow:inset 0 -2px 0 rgba(0,0,0,.15)}#card .ct .badge svg{width:18px;height:18px}
 @media(max-height:560px),(max-width:860px){#card{overflow:auto;max-height:calc(100vh - var(--barH,64px) - 112px)}}
 #card:not([hidden])~#hint{display:none}
+/* larger screens: details open on the right, above the bar; placeCard() in ui.js keeps them clear of the top card, its panels and the journey */
+@media(min-width:701px) and (min-height:501px){#card{left:auto;right:var(--cr,12px);bottom:var(--cb,calc(var(--barH,64px) + 24px));max-height:var(--ch,none);overflow:auto}}
 #hint{left:12px;bottom:calc(var(--barH,64px) + 24px);padding:10px 12px 10px 16px;display:flex;align-items:center;gap:12px;z-index:3;max-width:calc(100% - 24px);font-size:var(--t-body)}
 #hint b{font-family:var(--round);font-weight:600}
 #hint button{flex:none}
@@ -487,6 +489,7 @@ body.ptr :is(#c,#lite):focus-visible,body.ptr #welcome #wlMenu #wlGo:focus-visib
   <button id="hudMin" class="chev" aria-expanded="true" aria-controls="hudBody" aria-label="Collapse panel">▴</button></div>
  <div id="hamMenu" role="menu" aria-labelledby="menuBtn" hidden>
  <button role="menuitem" id="hmMain">Main menu</button>
+ <button role="menuitem" id="hmTour">Your power’s journey</button>
  <button role="menuitem" id="hmSet">Settings</button>
  <button role="menuitem" id="hmHelp">Help</button>
  <button role="menuitem" id="hmAbout">About</button>
@@ -649,6 +652,7 @@ body.ptr :is(#c,#lite):focus-visible,body.ptr #welcome #wlMenu #wlGo:focus-visib
    <dt data-g="frequency">Frequency: hertz (Hz)</dt><dd>How many times a second the current swings back and forth: about 50 in Britain. It dips when demand outruns supply and rises when supply outruns demand.</dd>
    <dt data-g="hvdc">High-voltage DC cable</dt><dd>A cable carrying direct current, which flows steadily one way instead of swinging back and forth. Used for long undersea links.</dd>
    <dt data-g="transmission">Transmission network</dt><dd>The national high-voltage grid on tall pylons (400,000 and 275,000 volts), carrying power long distances.</dd>
+   <dt data-g="curtail">Curtailment</dt><dd>Asking a wind or solar farm to make less power than it could, usually because the lines that would carry it away are full. Wind farms are usually paid to do this, and another station closer to where the power is needed, often burning gas, is paid to make up the difference.</dd>
    <dt data-g="distribution">Distribution network</dt><dd>The local lower-voltage networks that take power from substations to streets and homes.</dd>
    <dt data-g="substation">Substation</dt><dd>Where lines meet and transformers change the voltage up or down.</dd>
    <dt data-g="primary">Primary substation</dt><dd>A local substation, often in a fenced yard, that steps power down, typically from 33,000 to 11,000 volts.</dd>

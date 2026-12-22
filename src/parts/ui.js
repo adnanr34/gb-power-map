@@ -116,7 +116,15 @@ function closeResults(){$('results').hidden=true;$('q').setAttribute('aria-expan
 function choose(i){const x=hits_[i];if(!x)return;closeResults();$('q').value='';$('qClear').hidden=true;if(mob()||matchMedia('(pointer:coarse)').matches)$('q').blur();else if(tight())searchToggle(false);PANELS.forEach(p=>toggle(p,false));x.go()}
 function moveAct(d){if(!hits_.length)return;act=(act+d+hits_.length)%hits_.length;for(const li of $('results').querySelectorAll('[role=option]'))li.setAttribute('aria-selected',+li.dataset.i===act);$('q').setAttribute('aria-activedescendant','sr'+act);$('sr'+act)?.scrollIntoView({block:'nearest'})}
 
-function cardDeco(){const c=$('card'),ct=c.querySelector('.ct');c.style.setProperty('--c',ct?ct.style.getPropertyValue('--c'):'');
+// larger screens: the details window sits at the right, under the top card; when it would meet an open panel (or there's no room) it moves to the left of it
+function placeCard(){const c=$('card'),S=c.style;for(const k of['--cr','--ch','--cb'])S.removeProperty(k);if(c.hidden||mob()||innerHeight<=500)return;
+ const sc=c.scrollTop,W=c.offsetWidth,need=c.offsetHeight,R=id=>$(id).getBoundingClientRect(),hud=R('hud'),pan=PANELS.filter(p=>!$(p).hidden).map(R),tr=$('tour').hidden?null:R('tour'),bar=$('bar').getBoundingClientRect();
+ let best=null;for(const r of[innerWidth-12,...pan.map(p=>p.left-8),hud.left-8]){const x=r-W;if(x<12)continue;const hit=o=>o.left<r&&o.right>x;
+  let bot=bar.top-10;if(tr&&hit(tr))bot=Math.min(bot,tr.top-8);const top=Math.max(12,...[hud,...pan].filter(hit).map(o=>o.bottom+8)),h=bot-top;
+  if(!best||h>best.h)best={r,bot,h};if(h>=Math.min(need,260))break}
+ if(!best)return;S.setProperty('--cr',Math.round(innerWidth-best.r)+'px');S.setProperty('--cb',Math.round(innerHeight-best.bot)+'px');S.setProperty('--ch',Math.round(Math.max(140,best.h))+'px');c.scrollTop=sc}
+function cardUI(){let q=0;const go=()=>{cancelAnimationFrame(q);q=requestAnimationFrame(placeCard)};addEventListener('resize',go);if(window.ResizeObserver){const o=new ResizeObserver(go);for(const id of['hud','bar','tour',...PANELS])o.observe($(id))}}
+function cardDeco(){placeCard();const c=$('card'),ct=c.querySelector('.ct');c.style.setProperty('--c',ct?ct.style.getPropertyValue('--c'):'');
  const S_=selected;const T=S_&&S_.t&&S_.mw!==undefined&&TYPES[S_.t],i=T&&ct&&ct.querySelector('i');if(i){const b=document.createElement('span');b.className='badge';b.style.color=mixInk(T.c);b.innerHTML=MIXI(S_.t);i.replaceWith(b)}
  $('cardFly').hidden=!S_||(S_.x===undefined&&!(S_.a&&S_.b))}
 function cardFly(){const S_=selected;if(!S_)return;if(S_.x!==undefined)flyTo(S_.x,S_.z,S_.t==='off'||S_.t==='ic'?30:20);else if(S_.a)flyTo((S_.a.x+S_.b.x)/2,(S_.a.z+S_.b.z)/2,Math.max(26,(S_.len||20)*1.1),.75)}
@@ -165,7 +173,7 @@ function hamUI(){const b=$('menuBtn'),m=$('hamMenu'),items=()=>[...m.querySelect
   else if(e.key==='Home'||e.key==='End'){e.preventDefault();it[e.key==='Home'?0:it.length-1].focus()}
   else if(e.key==='Tab')show(false,false)};
  const pick=f=>()=>{m.hidden=true;b.setAttribute('aria-expanded',false);f()};
- $('hmMain').onclick=pick(()=>welcome(true));$('hmHelp').onclick=pick(()=>{lastFocus=b;toggle('help',true)});$('hmSet').onclick=pick(()=>{lastFocus=b;toggle('settings',true)});$('hmAbout').onclick=pick(()=>{lastFocus=b;toggle('about',true)});
+ $('hmMain').onclick=pick(()=>welcome(true));$('hmTour').onclick=pick(()=>{tourStart(0);TOUR.ret=b});$('hmHelp').onclick=pick(()=>{lastFocus=b;toggle('help',true)});$('hmSet').onclick=pick(()=>{lastFocus=b;toggle('settings',true)});$('hmAbout').onclick=pick(()=>{lastFocus=b;toggle('about',true)});
  document.addEventListener('pointerdown',e=>{if(!m.hidden&&!m.contains(e.target)&&!b.contains(e.target))show(false,false)},true);
  addEventListener('resize',()=>{if(!m.hidden)place()})
  // Esc closes whichever panel holds the focus
@@ -175,7 +183,7 @@ function hamUI(){const b=$('menuBtn'),m=$('hamMenu'),items=()=>[...m.querySelect
 function searchClear(){$('hud').classList.remove('srch');$('qBtn').setAttribute('aria-expanded',false)}
 function searchToggle(o){const h=$('hud'),b=$('qBtn');o=o??!h.classList.contains('srch');h.classList.toggle('srch',o);b.setAttribute('aria-expanded',o);if(o)$('q').focus();else if(document.activeElement===$('q'))b.focus()}
 function scenOpen(o){$('scen').hidden=!o;$('scenBtn').setAttribute('aria-expanded',o)}
-function buildUI(){
+function buildUI(){cardUI();
  // the big focus frame round the map (and the ring on the menu's first button) is for keyboard users: hidden while someone is using touch or a mouse
  {const b=document.body.classList;b.toggle('ptr',matchMedia('(pointer:coarse)').matches);addEventListener('pointerdown',()=>b.add('ptr'),true);addEventListener('keydown',()=>b.remove('ptr'),true)}
  document.querySelectorAll('.cyr').forEach(e=>e.textContent=new Date().getFullYear()); // Elexon's licence asks for the year in its credit
