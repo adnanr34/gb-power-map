@@ -78,6 +78,10 @@ Testing:
 - In screenshot scripts, set `localStorage['gbmap.liteAsked']='1'`, or the "Switch to 2D map" offer covers the page.
 - To test large browser text, use the DevTools call `Page.setFontSizes` (standard 32) before the page loads.
 
+Design (what the owner told us after trying v0.18.0):
+- The journey must not feel like a slide show on top of the map. The visitor does things on the map, and words appear as short pop-outs beside them.
+- Don't pick a station for the visitor without saying why (Drax, Pembroke and Dinorwig all looked random), and don't grey out something that's still live.
+
 Code:
 - Type sizes are in `rem`. Don't set a font size on `html`, or every `rem` shrinks with it.
 - An invisible tap area (`::after` with a negative `inset`) inside a scrolling box makes it scroll. In the journey card, extend upwards only.

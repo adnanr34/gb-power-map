@@ -47,7 +47,8 @@ Every open item belongs to one of these releases. Versions run in this order; de
 | Design review (done 2026-12-22, built nothing) | Direction chosen: "Hands on the grid". See "Design review outcome" below |
 | v0.17.2 First impressions | 67–72 |
 | v0.18.0 Hands on the grid | 46, 61, 62, 73 (the eight scenes) |
-| v0.18.1 Drag, hold and choose | 74–77 |
+| v0.18.1 The map is the journey | 78–87 (replaces 74–77) |
+| v0.18.2 Nations on the map | 88 |
 | v0.19.0 Pick anything on the map | 41, 64, 66 |
 | v0.20.0 Models finished, lines connected | Typical gas plant and nuclear station, 42 |
 | v0.21.0 Build your own mix | Its own section; also where the journey ends |
@@ -282,12 +283,39 @@ Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
    - Done 2026-12-22. The journey is eight scenes and 12 presses, about 190 words of captions. The build grew by 4%. The code review found four faults, all fixed: scene 3 overrode the visitor's own 24h or what-if choice, pressing scene 3 twice left the map in the past, switching from 2D to 3D lost the pins, and scene 3 could play an old day when fresh figures were available.
    - Dropped: the separate short version of about 6 steps, because the journey itself is now short
 
-   **v0.18.1: Drag, hold and choose.** Testing: A in full with extra focus on speed; B in full for all six visitors. **Suggested model: Opus** (new controls across phone, keyboard and lite map).
-   Every action has a button and keyboard equivalent, a comfortable tap size (44 px), and a spoken label with its value. None is needed to carry on.
-   - [ ] 74. Scene 2: tap a source, on its pin or in a row of icons, to light up its sites and dim the rest
-   - [ ] 75. Scenes 3 and 7: a drag strip at thumb height, for the day (using the replay's data, or the saved copy when the live feed is down) and for the voltage. Dragging it never moves the map
-   - [ ] 76. Scene 6: hold the button to release the water and bring the dial back to 50 Hz. Offer a single-press version for people who can't hold. Labelled as a simplified example
-   - [ ] 77. Scenes 4 and 5: choose a station to visit, and tap the glowing line
+   **v0.18.1: The map is the journey (owner's direction, 2026-12-22, after trying v0.18.0).** Testing: A in full with extra focus on speed; B in full for all six visitors. **Suggested model: Opus** (a new way of moving through the journey, on phone, desktop, keyboard and 2D map).
+   In the owner's words: "more interactive and less reading. Text should appear as pop out on the map. I don't want this to be a slide show that sits on top of the map!" Reading a box while watching a busy map is "like trying to read subtitles for a foreign movie and missing all the major scenes". This replaces "Drag, hold and choose" and takes in its items 74–77.
+
+   Rules for every scene:
+   - **Doing moves the story on.** The visitor taps, drags or holds something on the map, the map answers, and the next thing to touch glows. There is no journey card and no slide-style Next button
+   - **Words only as pop-outs on the map**, beside the thing they describe: one at a time, about 12 words or fewer, gone once the visitor acts. If the map can show it, don't write it
+   - **What stays fixed is tiny:** ten dots (jump to a scene), Back, a quiet "Skip" and ×, at the bottom right on desktop and along the bottom on phones. After a few idle seconds the thing to touch pulses again; nobody gets stuck
+   - **"Why?"** on some pop-outs replaces "Read more": two or three sentences that carry on from the words just read, in the same pop-out
+   - The camera frames each thing with room for its pop-out. Pop-outs never cover what they describe, and nothing needs scrolling at 320x640 or 844x390
+   - Every touch has a keyboard equivalent and a spoken label, a comfortable tap size (44 px), and works with reduced motion and on the 2D map. A single press can stand in for a hold or a drag. Tapping elsewhere still explores the map without breaking the journey
+   - Captions follow the live figures (calm, dark, exporting, north-flowing). Estimates and simplified examples stay labelled
+   - Keep v0.18.0's smooth moves (`FX`). Test scripts that press Next need changing with it. Measure as the design review did: words on screen, touches, and how often the map, not text, shows the idea
+
+   Before building, show the owner scenes 1 to 3 as pictures on a phone and on desktop. If it's too much for one session, build the new way of moving and scenes 1 to 5 first, and the rest as the next version.
+
+   The ten scenes (wording is a draft):
+   - [ ] 78. **Switch it on:** tap the kettle itself in the kitchen. No button in a card
+   - [ ] 79. **Where it comes from:** the camera pulls out as light pours in from all over Britain. The mix bar fills in step with it. It's grey during the journey today (`body.touring #bar`), which the owner took for a fault: keep it in colour
+   - [ ] 80. **Meet the sources:** tap any pin; it lights up its kind, dims the rest and says what it is and what it's making. No station is labelled for no reason (the Drax label goes)
+   - [ ] 81. **Look inside:** the visitor chooses nuclear, gas, biomass or water, from pins on the map. Today Pembroke appears only because gas was the top source, which nobody could tell
+   - [ ] 82. **A day in seconds:** drag the sun across the sky, or a strip at thumb height, to move through the last 24 hours. The wholesale price moves with it: "Electricity cost 13p a unit at 10pm. By 4:30pm it was 17p." Say that wholesale is what suppliers pay. Free from Elexon every half hour (`/balancing/pricing/market-index`, £ per MWh; ignore rows priced 0; checked 2026-12-22 from the command line, so check it from a browser too), and add it to the saved snapshot
+   - [ ] 83. **Across Britain:** tap a glowing line to send power along it, then over the Scottish border (estimated)
+   - [ ] 84. **Over the sea:** tap a neighbouring country to see whether it's sending or receiving, and how much
+   - [ ] 85. **Keep the lights on:** the whole map beats, then stumbles. Hold to release stored power from all the batteries and pumped hydro stations, not Dinorwig alone, and steady it. Say why it matters: "In August 2019 the beat fell to 48.8. Over a million customers lost power." Check against Ofgem's and the grid operator's reports first (found in search results only). The example stays labelled as simplified
+   - [ ] 86. **Down to your street:** follow the power by tapping each step: pylon, grid supply point, substation, green box, socket. The voltage drops at each
+   - [ ] 87. **Your kettle now:** "This is the energy mix that boils ten kettles right now." Then carbon in plain words ("Each unit releases about 205 g of CO₂. That's high for Britain.") and cost ("Boiling yours costs about 3p"). A two-minute boil is about 0.1 kWh. The price cap's average rate is reported as 26.32p to 31 December 2026 and 32.69p from 1 January 2027, from other websites only: confirm with Ofgem, including VAT, show the date, and note that it changes every three months. "Why?" explains why bills don't jump about with the wholesale price; the fuller version stays in v0.25.0
+
+   **v0.18.2: Nations on the map.** Testing: A in full; B in full for the energy-savvy, colour-blind and curious-adult visitors. **Suggested model: Opus** (estimates that must be fair).
+   - [ ] 88. A label for each of England, Scotland, Wales, Northern Ireland and Ireland, showing power made and power used, where data allows (owner's request, 2026-12-22). Call the set "UK nations and Ireland"
+      - England, Scotland, Wales: no public live figures by nation were found (Elexon's demand figures are for all of Great Britain). Power made: add up the map's own stations. Power used: share out live demand by the government's yearly figures (Energy Trends, "Electricity generation and supply in Scotland, Wales, Northern Ireland and England"). Label both as estimates, and check them against the modelled Scottish border flow
+      - Northern Ireland and Ireland: the grid operators' dashboard (smartgriddashboard.com) covers each separately. Not yet checked: whether its data can be read by a program and reused. If not, show only the cable flows already on the map, and say so
+      - To check these, the session's network settings need: www.smartgriddashboard.com, www.soni.ltd.uk, www.gov.uk, assets.publishing.service.gov.uk. For item 87 and scene 8's facts, www.ofgem.gov.uk
+      - They must not crowd the map or clash with the country labels at sea
 
    **v0.19.0: Pick anything on the map.** Testing: A in full with extra focus on speed; B in full for all six visitors (selecting changes, and a new setting). **Suggested model: Opus** (clickable icons across every view).
    Do 41 and 64 first, as one design. Repeat the review's tap test (63% right on v0.17.1) and beat it clearly. Closed stations are faded and never win a tap over a working one.
@@ -303,7 +331,7 @@ Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
    - [ ] 42. Lines that don't connect to anything. Write a check that lists every line and cable end (overhead, underground, undersea, wind farm and interconnector) and its distance and height gap from the substation, station or landing point it should meet, then fix the gaps and look at each one close up in all three art styles. Keep the check in the test kit so later model changes can't break it
 
 
-**v0.21.0: Build your own mix (owner's request, 2026-12-21; after the journey and map feedback; replaces the earlier wind-speed-only idea).** It reuses the main-map pins from v0.19.0, the drag controls from v0.18.1 and the checked lines from v0.20.0, and the journey's last scene leads into it. A hypothetical scenario where every source has its own dial and the visitor shares out Britain's demand between them, seeing the result on the map.
+**v0.21.0: Build your own mix (owner's request, 2026-12-21; after the journey and map feedback; replaces the earlier wind-speed-only idea).** It reuses the main-map pins from v0.19.0, the drag controls from v0.18.1 (item 82) and the checked lines from v0.20.0, and the journey's last scene leads into it. A hypothetical scenario where every source has its own dial and the visitor shares out Britain's demand between them, seeing the result on the map.
    **Suggested model: Opus** (new feature with calculations that must be fair and accurate).
    - [ ] A "Build your own mix" panel next to the existing scenarios, starting from the live mix, with one dial per source: offshore wind, onshore wind, solar, nuclear, gas, biomass, hydro, batteries and pumped storage, and imports (coal left out: Britain's last coal plant closed in 2024)
    - [ ] Getting to 100%: demand stays at the live figure and the dials share it out. A running total shows "100%" in green, or how much is missing or over. Two ways to balance: "auto-balance" (raising one source nudges the unlocked others down in proportion; a padlock keeps a source fixed) or manual, where the map shows a gap or surplus until it adds up
