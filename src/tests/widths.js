@@ -1,15 +1,9 @@
-const {chromium}=require('playwright');const fs=require('fs');const S=__dirname+'/out/';
-(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const res=[];
-for(const [W,H] of (process.env.WS?JSON.parse(process.env.WS):[[1920,1080],[1280,760],[800,700],[600,800],[390,800],[320,640]])){const p=await (await b.newContext({viewport:{width:W,height:H}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
- await p.addInitScript(()=>{localStorage.setItem('gbmap.liteAsked','1')});
- await p.route('**/three.min.js',r=>r.fulfill({body:fs.readFileSync(__dirname+'/node_modules/three/build/three.min.js'),contentType:'text/javascript'}));
- await p.route('**/OrbitControls.js',r=>r.fulfill({body:fs.readFileSync(__dirname+'/node_modules/three/examples/js/controls/OrbitControls.js'),contentType:'text/javascript'}));
- await p.goto('http://127.0.0.1:8765/audit.html',{timeout:180000});await p.waitForFunction(()=>!document.getElementById('loading'),null,{timeout:150000});await p.waitForTimeout(3000);
- await p.click('#wlTour',{noWaitAfter:true,timeout:90000});await p.waitForTimeout(1500);
- for(const i of [0,1,2,4,5,6,7]){await p.evaluate(i=>__W().tourGo(i),i);await p.waitForTimeout(2500);
-  const r=await p.evaluate(()=>{const c=document.getElementById('tour').getBoundingClientRect(),bd=document.getElementById('tourBody'),n=document.getElementById('tourNext').getBoundingClientRect(),h=document.getElementById('hud').getBoundingClientRect();
-   const over=[...document.querySelectorAll('#tour *')].filter(e=>e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).overflowX!=='auto'&&e.clientWidth>0).map(e=>e.tagName+'.'+e.className+':'+e.scrollWidth+'>'+e.clientWidth);
-   return{inView:c.left>=0&&c.right<=innerWidth+1&&c.bottom<=innerHeight+1,next:n.bottom<=innerHeight&&n.height>0,overHud:c.top<h.bottom-1&&c.left<h.right,hscroll:document.documentElement.scrollWidth>innerWidth,over,scrolls:bd.scrollHeight>bd.clientHeight+2}});
-  res.push([W,i+1,r]);if(i===4)await p.screenshot({path:S+`jw_${W}.png`})}
- if(errs.length)res.push([W,'errors',errs]);await p.close()}
-for(const r of res)console.log(JSON.stringify(r));await b.close()})();
+// Eight screen widths: nothing runs off the side, and the journey's pop-out and strip stay on the screen and off the top card, in every moment. node widths.js [live.json]
+const open=require('./page');const live=process.argv[2];
+(async()=>{let bad=0;for(const[W,H]of[[1920,1080],[1440,900],[1280,760],[800,700],[600,800],[390,800],[360,740],[320,640]]){const p=await open(W,H,{live});let n=0;
+ const chk=async at=>{const r=await p.evaluate(()=>{const o=[],R=e=>e.getBoundingClientRect(),vis=e=>e&&!e.hidden&&e.offsetParent!==null&&R(e).width>0,on=(e,n)=>{const r=R(e);if(r.left<-1||r.right>innerWidth+1||r.top<-1||r.bottom>innerHeight+1)o.push(n+' off the screen '+[r.left,r.top,r.right,r.bottom].map(Math.round))};
+   if(document.documentElement.scrollWidth>innerWidth)o.push('page scrolls sideways');const s=__W().SAY.e,h=document.getElementById('hud');
+   if(__W().TOUR.i>=0){on(s,'pop-out');on(document.getElementById('tour'),'strip');const a=R(s),b=R(h);if(a.left<b.right-1&&a.right>b.left+1&&a.top<b.bottom-1&&a.bottom>b.top+1)o.push('pop-out over the top card')}
+   for(const e of document.querySelectorAll('#tour *,#tsay *,#hud *'))if(vis(e)&&e.scrollWidth>e.clientWidth+2&&e.clientWidth>0&&!['auto','scroll'].includes(getComputedStyle(e).overflowX)&&![e,...e.children].some(x=>getComputedStyle(x,'::after').position==='absolute'))o.push(`text runs over: ${e.tagName}.${e.className} ${e.scrollWidth}>${e.clientWidth} "${e.textContent.slice(0,30)}"`);return o});if(r.length){bad++;console.log('FAIL',W,at,r.join(' | ').slice(0,400))}n++};
+ await chk('map');const N=await p.evaluate(()=>__W().STEPS.map(s=>s.B.length));for(let i=0;i<N.length;i++)for(let k=0;k<N[i];k++){await p.go(i,k);await chk(i+'.'+k)}
+ console.log(W+'x'+H,n+' views, errors',JSON.stringify(p.errs));if(p.errs.length)bad++;await p.end()}console.log('problems',bad);process.exit(bad?1:0)})();

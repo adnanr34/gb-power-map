@@ -46,6 +46,7 @@ Each script takes `width height tag`. It writes screenshots to `src/tests/out/` 
 | `beats.js` | How the journey behaves: buttons, glowing spots, Back, Skip, dots, the machines, lines and countries on both maps, the day, the 50 Hz pulse, keyboard, glossary, town search and cards (`node beats.js 1280 800 d live.json`; add `a`, `b` or `c` to run one part) |
 | `motion.js` | Moves between scenes, frame by frame on its own clock: nothing changes while visible, labels close before the camera moves, stations never pop in or out (skips 3D drawing). `node motion.js 390 780 m pics 0-3` saves real frames of those moves to look at |
 | `cases.js` | What every pop-out and answer says live, in each what-if and in a replay; flags long ones (over 55 words) and bad figures (quick) |
+| `visitors.js` | Not a test: the six visitors of check B go through the whole journey their own way (`node visitors.js live.json [adult|student|savvy|keyboard|oldphone|colour]`); prints everything each one reads and counts touches and words, for judging the goal |
 | `perf_moves.js` | The heaviest frame in each move, and the page's own time per frame while the day plays |
 | `scenes.js` | Not a test: a contact sheet of every moment with its caption and word count (`node scenes.js 1280 800 d live.json - 0-3`; scenes run from 0 to 8; put `lite` in place of `-` for the 2D map) |
 | `camera.js` | The camera never jumps (every Next, Back, after moving the map, and closing), the whole-country scenes fit the screen, shade follows the source buttons, and the details window is clear of the panels (skips 3D drawing). Add `a`, `b` or `c` at the end to run one part |
@@ -75,6 +76,7 @@ Testing:
 - Try things as a first-time visitor would, starting with their own town: the panel study (`PANEL.md`) found missing towns and a card left open for the wrong place.
 - `src/tests/page.js` opens the page for a test and skips 3D drawing from the very start, which cuts loading at desktop size from about 45 seconds to a few. Use it in new test scripts, and draw only in the ones that take pictures.
 - `beats.js`, `camera.js`, `journey_a11y.js`, `menu_return.js`, `screens_a11y.js` and `journey.js` need `width height tag`; a runner that leaves them out fails with `NaN`.
+- Stopping a test run leaves its browsers going and slows everything after: close the ones you started before running again.
 - Run at most three test scripts at once. More than that causes time-outs that look like faults; a crash saying "browser has been closed" usually means the runner's own time limit was too short.
 - `journey_a11y.js` and `menu_return.js` compare settings before and after. Haze keeps easing for a few seconds, so wait before comparing.
 - Test what a visitor does out of order: press the same scene button twice, choose a what-if or 24h mid-scene, switch 2D/3D mid-journey. The v0.18.0 code review found faults in all of these that the ordinary walk-throughs missed.
@@ -96,6 +98,9 @@ Code:
 - Journey scenes are the `TOUR_STEPS` list in `tour.js`. A moment has words (`t`), a place to point at (`at`), either a glowing spot (`act`, `do`) or a button (`go`), and a question (`ask`). `low` keeps more room under the map on phones for a tall pop-out.
 - The scene 4 models are in `machine.js`: `MACHS` holds the words, `machBuild` the shapes. On the 2D map there's no model (`MACH.g` is empty), so anything pointing at it needs a fallback.
 - `controls.minDistance` is raised near the ground (`landmarks.js`), so a close-up scene must be let through there or the camera stops short.
+- The closest-zoom limit (`zoomTick` in `landmarks.js`) must never move the camera during the journey or just after it closes: it caused two jumps in v0.18.1.
+- When scenes are added or reordered, check everything that opens one by number (`TOUR.street`), the glossary's way in, and shared links. The v0.18.1 code review found all three broken while every test passed.
+- `typeof X==='undefined'` guards hide wrong names: the journey's town box quietly had no towns because the list was called something else. Test the box, not just the main search.
 - `TOUR.i` changes before the moment does, so reset `TOUR.k` with it: a shorter scene otherwise asks for a moment that isn't there.
 - Someone who chose a Northern Ireland town must never read "your kettle" or "your power" beside Britain's figures: check `tNI()` in every new pop-out.
 - "A day in seconds" borrows `VIEW` and `state.scen`. Anything else that borrows them must put them back only if the visitor hasn't changed them meanwhile (`dayTaken`).

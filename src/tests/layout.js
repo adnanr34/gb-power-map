@@ -7,7 +7,7 @@ const run=async([W,H])=>{const p=await (await b.newContext({viewport:{width:W,he
  await p.addInitScript(()=>{if(location.protocol==='about:')return;localStorage.setItem('gbmap.liteAsked','1');for(const k of ['drawElements','drawArrays','drawElementsInstanced','drawArraysInstanced'])WebGL2RenderingContext.prototype[k]=()=>{}});
  await p.route('**/three.min.js',r=>r.fulfill({body:fs.readFileSync(N+'build/three.min.js'),contentType:'text/javascript'}));
  await p.route('**/OrbitControls.js',r=>r.fulfill({body:fs.readFileSync(N+'examples/js/controls/OrbitControls.js'),contentType:'text/javascript'}));
- const go=async(h='')=>{await p.goto('about:blank');await p.goto('http://127.0.0.1:8765/audit.html'+h);await p.waitForFunction(()=>!document.getElementById('loading'),null,{timeout:150000})};
+ const go=async(h='')=>{await p.goto('about:blank');await p.goto('http://127.0.0.1:8765/audit.html'+h,{timeout:120000});await p.waitForFunction(()=>!document.getElementById('loading'),null,{timeout:150000})};
  const ok=(c,m)=>{if(!c)fail.push(m)},ev=(f,a)=>p.evaluate(f,a),wait=t=>p.waitForTimeout(t);
  await go();const big=W>700&&H>500;ok(await ev(()=>__W().state.ui.hud)===big,'first visit: card open only on big screens');
  ok(await ev(()=>{const f=document.querySelector('.wlfine').getBoundingClientRect(),m=document.getElementById('wlMenu').getBoundingClientRect();return m.bottom<=f.top+1||m.right<=f.left}),'menu overlaps the small print');

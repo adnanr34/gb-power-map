@@ -435,6 +435,7 @@ body.ptr :is(#c,#lite):focus-visible,body.ptr #welcome #wlMenu #wlGo:focus-visib
 :is(#hud .row button,#scenBtn,#card .tools button,#hint button,#hudLive,.ciShow)::after{content:"";position:absolute;inset:-4px -2px}
 .tmore::after{content:"";position:absolute;inset:-20px -4px 0}
 button.gw{position:relative;padding:2px 0}button.gw::after{content:"";position:absolute;inset:-4px -2px}
+.tans p:has(>.tmore.gw){margin:0}.tans .tmore.gw{min-height:44px}.tans .tmore.gw::after{content:none}
 #welcome .wlin{position:absolute;right:max(5vw,24px);top:24px;bottom:64px;width:min(380px,44vw);overflow:auto;text-align:center;padding:8px;display:flex;flex-direction:column}
 #welcome .wlin::before,#welcome .wlin::after{content:"";margin:auto}#welcome .wlin>*{flex:none}#welcome .wlin>.wlpage{flex:0 1 auto}
 .wllogo{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0 0 18px}
