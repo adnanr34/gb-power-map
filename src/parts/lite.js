@@ -67,10 +67,14 @@ function liteLoop(t){if(!LITE.on)return;requestAnimationFrame(liteLoop);const dt
  if(kzm)liteZoom(1+kzm*1.4*dt,LITE.cv.clientWidth/2,LITE.cv.clientHeight/2);
  // redraw on change; while flows animate, about 25 frames a second (gentle on batteries), otherwise twice a second
  const anim=state.flow&&!wxReduce,gap=anim?40:500;if(LITE.dirty||t-LITE.drawn>gap)liteDraw(anim?Math.min(.1,(t-LITE.drawn)/1000):0)}
+// upright phones, whole-country view: all of Britain between the top card and the bottom bar
+function liteHome(){const w=innerWidth,h=innerHeight;if(w>700||h<=500||TOUR.i>=0)return;
+ const y0=$('hud').getBoundingClientRect().bottom+8,y1=$('bar').getBoundingClientRect().top-8,p=GBPTS.map(a=>P(...a)),X=p.map(q=>q[0]),Z=p.map(q=>q[1]),x0=Math.min(...X),x1=Math.max(...X),z0=Math.min(...Z),z1=Math.max(...Z);
+ LITE.V.s=Math.min((w-20)/(x1-x0),(y1-y0)/(z1-z0));LITE.V.x=(x0+x1)/2;LITE.V.z=(z0+z1)/2-((y0+y1)/2-h/2)/LITE.V.s;liteClamp();LITE.dirty=true}
 function liteSet(on,save){on=!!on||NOGL;if(save)try{localStorage.setItem('gbmap.lite',on?'1':'0')}catch(e){}LITE_PREF=on;const t=$('liteT');if(t)t.checked=on;if(on===LITE.on)return;
  const fh=2*Math.tan(camera.fov*Math.PI/360),H=innerHeight;
- if(on){const d=camera.position.distanceTo(controls.target);tween=null;LITE.V.x=controls.target.x;LITE.V.z=controls.target.z;LITE.V.s=H/(d*fh);liteClamp();
-  LITE.on=true;LITE.cv.style.display='block';canvas.style.display='none';$('labels').hidden=true;LITE.dirty=true;LITE.last=0;requestAnimationFrame(liteLoop);if(document.activeElement===canvas)LITE.cv.focus({preventScroll:true})}
+ if(on){const d=camera.position.distanceTo(controls.target),far=(tween?tween.tp.distanceTo(tween.tt):d)>150;tween=null;LITE.V.x=controls.target.x;LITE.V.z=controls.target.z;LITE.V.s=H/(d*fh);liteClamp();
+  LITE.on=true;LITE.cv.style.display='block';canvas.style.display='none';if(far)liteHome();$('labels').hidden=true;LITE.dirty=true;LITE.last=0;requestAnimationFrame(liteLoop);if(document.activeElement===canvas)LITE.cv.focus({preventScroll:true})}
  else{LITE.on=false;const d=clamp(H/(LITE.V.s*fh),controls.minDistance,controls.maxDistance),off=camera.position.clone().sub(controls.target).setLength(d);controls.target.set(LITE.V.x,0,LITE.V.z);camera.position.copy(controls.target).add(off);controls.update();
   LITE.cv.style.display='none';canvas.style.display='';$('labels').hidden=false;dispatchEvent(new Event('resize'));if(document.activeElement===LITE.cv)canvas.focus({preventScroll:true})}
  $('liteAsk').hidden=true;if(typeof linkSync==='function')linkSync()}

@@ -6,7 +6,7 @@ The version shown in the map's main menu and About panel matches the newest entr
 
 ## v0.17.2 (22 December 2026)
 First impressions: small fixes from the design review.
-- **Phones, first view:** the map opens showing all of Britain, Shetland included. The sentence saying what's supplying most power stays in view, and Imports, 24h and Share have words under them. The "drag, pinch, tap" hint now appears the first time you reach the map.
+- **Phones, first view:** the map opens showing all of Britain, Shetland included, on the 3D map and the 2D map. The sentence saying what's supplying most power stays in view, and Imports, 24h and Share have words under them. The "drag, pinch, tap" hint now appears the first time you reach the map.
 - **Tapping during the journey:** on phones, one short fact appears in the journey card instead of a details window hidden underneath it.
 - **Country labels:** one label and one total per country.
 - **Washing machine:** a short answer under the top sentence. When the carbon figure is our own estimate and close to where the advice changes, the advice is gentler.

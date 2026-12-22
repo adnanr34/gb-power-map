@@ -209,6 +209,7 @@ function tourFit(p,az){const w=innerWidth,h=innerHeight,v=tourAim(),c=$('tour'),
  return fitGB(p,az,x0,x1,y0,y1,v)}
 // the opening view. On an upright phone, pull back until all of Britain sits between the top card and the bottom bar
 function homeView(){const w=innerWidth,h=innerHeight;if(w>700||h<=500)return flyTo(-1,14,105,.75);
+ if(LITE.on)return liteHome();
  const[x,z,d,p]=fitGB(.6,0,10,w-10,$('hud').getBoundingClientRect().bottom+8,$('bar').getBoundingClientRect().top-8);flyTo(x,z,d,p)}
 function fitGB(p,az,x0,x1,y0,y1,v={x:0,y:0}){const w=innerWidth,h=innerHeight;
  const cam=new THREE.PerspectiveCamera(camera.fov,w/h,.1,4000),t=new THREE.Vector3(-2,0,0),q=new THREE.Vector3(),P3=GBPTS.map(a=>{const[x,z]=P(...a);return new THREE.Vector3(x,0,z)}).concat(SITES.map(s=>new THREE.Vector3(s.x,0,s.z)));let d=250;
