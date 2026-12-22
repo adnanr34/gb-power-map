@@ -14,7 +14,7 @@ Polish: the best-known stations, your street, the two other art styles and the w
 - **Wind gusts** end in a small curl, like the "windy" weather icon.
 - **Illustrated style:** soft, see-through clouds; land in four flat tones; a soft ink line round the coast; and no more straight-edged step in the sea.
 - **Low poly style:** clouds appear again.
-- Fixed: stations that are closed or still being built no longer say they're "shown running at the average rate". Starting the journey closes the full mix panel, which used to cover it on larger screens.
+- Fixed: stations that are closed or still being built no longer say they're "shown running at the average rate". Starting the journey closes the full mix panel, which used to cover it on larger screens. The Wind button's spoken label matches what it shows.
 
 ## v0.15.0 (21 December 2026, commit [c53ab9c](https://github.com/adnanr34/gb-power-map/commit/c53ab9c))
 One finished product: the menu, the map and its panels now look and behave like one thing, with the controls together on the right.

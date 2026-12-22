@@ -1726,7 +1726,7 @@ function windChip(){const b=$('wpanelBtn');if(!b)return;const w=windNational();
  if(!w){b.innerHTML=`${compassSVG(225,20,false)}<span class="st">Wind</span>`;b.setAttribute('aria-label','Wind: waiting for live readings. Open the wind panel');b.classList.add('wait')}
  else{const mph=Math.round(w.ws*MPH),d=COMPASS16[dirIdx(w.from)];b.classList.remove('wait');
   b.innerHTML=`${compassSVG(w.from,20,false)}<span class="st">${mph}<span class="u"> mph</span></span>`;b.title=`Wind ${mph} mph from the ${d}${w.live?'':' (preset)'}`;
-  b.setAttribute('aria-label',`Wind: ${mph} miles an hour from the ${d}${w.live?', live average':', from the weather preset'}. Open the wind panel`)}
+  b.setAttribute('aria-label',`Wind: ${mph} mph from the ${d}${w.live?', live average':', from the weather preset'}. Open the wind panel`)}
  if(!$('wpanel').hidden)windPanel()}
 function windCard(s){const w=windAt(s.x,s.z);if(!w)return'';const mph=Math.round(w.ws*MPH),f=clamp((s.out||0)/(s.mw||1),0,1);
  return`<div class="kv"><span>Local wind${w.live?'':' (preset)'}</span><b>${mph} mph from the ${COMPASS_AB[dirIdx(w.from)]}</b></div><p class="mute">${s.status==='build'&&!s.out?'Not yet generating.':f<.01?'Turbines parked: not generating right now.':`Turbines face into the wind and turn at a speed set by this farm’s output (${(f*100).toFixed(0)}% of capacity).`}</p>`}

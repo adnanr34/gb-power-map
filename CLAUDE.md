@@ -49,6 +49,7 @@ Each script takes `width height tag`. It writes screenshots to `src/tests/out/` 
 | `replay_text.js` | Replay text and the no-data note |
 | `lite_map.js` | The 2D lite map |
 | `layout.js` | Seven screen sizes: panels under their buttons, the bar's groups, the folding top card, the hint (skips 3D drawing, so it's quick) |
+| `screens_a11y.js` | Axe on 10 main screens with the carbon service down (`node screens_a11y.js 1280 800 d [live.json]`); takes about a minute |
 | `shots.js` | Not a test: close-up pictures by name (`node shots.js drax,street,cel`; the names are in the file) for judging looks |
 | `visit.js` | A visitor walk-through with the carbon service down (`node visit.js 390 844 adult [live.json]`): prints what each panel says and takes pictures |
 
