@@ -4,7 +4,7 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the map's main menu and About panel matches the newest entry here.
 
-## v0.17.2 (22 December 2026)
+## v0.17.2 (22 December 2026, commit [e4d59b2](https://github.com/adnanr34/gb-power-map/commit/e4d59b2))
 First impressions: small fixes from the design review.
 - **Phones, first view:** the map opens showing all of Britain, Shetland included, on the 3D map and the 2D map. The sentence saying what's supplying most power stays in view, and Imports, 24h and Share have words under them. The "drag, pinch, tap" hint now appears the first time you reach the map.
 - **Tapping during the journey:** on phones, one short fact appears in the journey card instead of a details window hidden underneath it.
