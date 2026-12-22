@@ -81,6 +81,21 @@ Testing tips:
 - Batch the owner's requests; send the rewrite and assumptions first if a hook asks for it.
 - Check outside facts (capacities, dates, rules) against official sources; label modelled figures as estimates.
 
+## Plugins and skills to use
+Use these when they're available in the session; if one is missing, carry on without it. This file, ROADMAP.md and the owner's requests win over any plugin's advice, and plugin reviews add to checks A, B and C rather than replacing them.
+
+| Plugin or skill | Use it for |
+|---|---|
+| Impeccable (`impeccable:impeccable`) | Main design plugin: critique, layout, animation and polish. Refine the map's existing look; don't redesign it unless the owner asks |
+| UI Design Review (`ui-design-review:ui-review`) | Second opinion before releases that change the interface: a ranked list of problems. Let the owner choose what to fix |
+| Superpowers (`superpowers:*`) | How the work is done: planning, tracing the cause of bugs, checking before calling work done |
+| Design (`design:ux-copy`, `design:accessibility-review`) | Wording of journey text, glossary and cards; accessibility beyond the axe audit |
+| `dataviz` (built in) | Before building or changing any chart, dial or meter |
+| `code-review` (built in) | Checking the changes before publishing |
+
+- Use one main design plugin at a time: UI/UX Pro Max and Frontend Design overlap with Impeccable.
+- Keep making 3D models with the Blender scripts. Meshy is a paid service, so ask the owner first.
+
 ## Hand-off to the next version (standing rule)
 When the owner says a version is verified and they're ready to move on, do not start the next version in this session. Instead, in your reply:
 1. Remind them, in plain English, to open a **new session** for the next version (one fresh session per release).
