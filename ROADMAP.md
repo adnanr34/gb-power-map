@@ -34,7 +34,28 @@ For every release people will see, Claude takes on these visitors, tries a set o
 Typical tasks: "Where does my power come from right now?", "Is now a good time to run the washing machine?", "Which countries are sending us power?", "Why is Scotland's power going south?", "Find Drax and say what it burns". This is a simulation: it catches most problems early but isn't a substitute for real visitors, so the feedback button (item 16) will add real views later.
 
 ### C. Every five items
-Done 2026-12-20 with the v0.10.0 release (see item 9) and 2026-12-21 with v0.15.0 (speed the same as v0.14.0: about 2.0 million triangles and 360–410 draw calls in the normal view; zero accessibility issues on 14 screens at desktop and phone sizes), and 2026-12-22 with v0.16.0 (about 2.1 million triangles and 370–420 draw calls in the normal view; 10 screens audited at desktop and phone sizes, one button label fixed, now zero issues). Next due with v0.17.0, then v0.20.0. A full check-up like item 1: speed on desktop and phone against the baseline, a full accessibility audit, and a review of the whole site as a first-time visitor.
+Done 2026-12-20 with the v0.10.0 release (see item 9) and 2026-12-21 with v0.15.0 (speed the same as v0.14.0: about 2.0 million triangles and 360–410 draw calls in the normal view; zero accessibility issues on 14 screens at desktop and phone sizes), and 2026-12-22 with v0.16.0 (about 2.1 million triangles and 370–420 draw calls in the normal view; 10 screens audited at desktop and phone sizes, one button label fixed, now zero issues). Next due with v0.17.0 (later dates are in the release plan). A full check-up like item 1: speed on desktop and phone against the baseline, a full accessibility audit, and a review of the whole site as a first-time visitor.
+
+## Release plan (updated 2026-12-22)
+
+Every open item belongs to one of these releases. Versions run in this order; details are in the sections below. If a release proves too big for one session, split it (for example v0.23.0 and v0.23.1) rather than dropping checks.
+
+| Release | Covers |
+|---|---|
+| v0.17.0 A journey that's easier to follow | 44, 45, 47–53, glossary button, tap-to-explain words |
+| v0.18.0 A journey that flows | 46, short version of the journey |
+| v0.19.0 Your map, your way | 41, 43 |
+| v0.20.0 Models finished, lines connected | Typical gas plant and nuclear station, 42 |
+| v0.21.0 Build your own mix | Its own section |
+| v0.22.0 Who runs your network | Items 11 and 19 |
+| v0.23.0 Past and future of the grid | Items 14 and 15 |
+| v0.24.0 Keeping the balance | Items 12 and 13, one-source spotlight, new battery sites |
+| v0.25.0 Your power, your bill | Items 10 and 17, prices at each end of the undersea links, missing carbon factors |
+| v0.26.0 What uses the power | Item 18, example places (a farm, a factory) |
+| v0.27.0 Share and learn | Item 16, spoken narration |
+| v0.28.0 Towns, seasons and styles | Item 20, Low poly follow-ups, more individual stations |
+
+Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
 
 ## Next up
 
@@ -80,7 +101,7 @@ Done 2026-12-20 with the v0.10.0 release (see item 9) and 2026-12-21 with v0.15.
    - [x] First five, made with Blender for their existing plots and loaded only when you fly close (one 170 KB file): Drax (twelve cooling towers, boiler house, turbine hall, 259 m chimney, four biomass domes, a pellet train), Sizewell B (the white dome, turbine hall, stack, and the closed Sizewell A blocks), Hinkley Point C under construction (two EPR reactors, the giant ring crane, tower cranes, steel turbine-hall frames, site cabins), Pembroke (five gas turbine units with boilers and stacks, seawater forebay), Dinorwig (the slate-quarried mountain with its reservoir on top and the lake below)
    - [x] Steam and red aviation lights move to the new chimneys and towers; no extra drawing cost until you're near them; older browsers keep the simpler versions
    - [x] Onshore and offshore wind turbines (with item 6)
-   - [ ] Moved to v0.20.0: a typical gas plant and nuclear station used across many sites. Later: more individual stations
+   - [ ] Moved to v0.20.0: a typical gas plant and nuclear station used across many sites. More individual stations: v0.28.0
 6. **Wind speed and direction indicator** (done 2026-12-20)
    - [x] Wind readout with a compass: a chip in the top panel and a Wind panel (speed in mph, Beaufort description, direction, windiest and calmest places, wind farm output and share of capacity)
    - [x] Local wind arrows on the map (switch on in the Wind panel), longer and warmer-coloured in stronger wind
@@ -95,7 +116,7 @@ Done 2026-12-20 with the v0.10.0 release (see item 9) and 2026-12-21 with v0.15.
    - [x] Live charging and discharging for each site; roof light strips glow green when sending power and blue when charging, pulsing faster the harder they work; cables show the direction of flow
    - [x] A "batteries charging / discharging" figure in the stats bar, from every battery unit Elexon lists; also in the replay and the free half-hourly snapshot
    - [x] Battery storage layer chip; scenarios show illustrative battery behaviour (charging on windy nights and sunny afternoons, discharging on still winter evenings)
-   - [ ] Later: more battery sites as they're built; state of charge isn't published, so it isn't shown
+   - [ ] Moved to v0.24.0: more battery sites as they're built; state of charge isn't published, so it isn't shown
 
 
 8. **Live imports and exports** (done 2026-12-20)
@@ -103,7 +124,7 @@ Done 2026-12-20 with the v0.10.0 release (see item 9) and 2026-12-21 with v0.15.
    - [x] A 24-hour chart of net imports (fetched fresh from Elexon when the saved copy is over 30 minutes old), with the busiest import and export times
    - [x] The country labels out at sea show each link's live flow ("France: sending 2.5 GW")
    - [x] Follows the 24-hour replay and the what-if scenarios
-   - [ ] Later: prices on each side of the link, to show why power flows the way it does (needs a European price source)
+   - [ ] Moved to v0.25.0: prices on each side of the link, to show why power flows the way it does (needs a European price source)
 
 
 9. **Consumer guided fly-by** (done 2026-12-20)
@@ -121,11 +142,11 @@ Done 2026-12-20 with the v0.10.0 release (see item 9) and 2026-12-21 with v0.15.
    - [x] Journey v5 (2026-12-20, release v0.10.0): an opening stop explaining what the journey covers; no soft-edge blur while it runs; whole-country and Scotland views from the south-west so the columns stand up (wider columns there); the map dims behind lit lines and columns on wide views; "From station to grid" waits for "Pull back to see the network"; the street stop frames the substation, green box and cable to the houses; the home stop frames the last three houses; solar panels face south, turned slightly west
    - [x] Settings in the main menu and from the map's ☰ Menu (Main menu, Settings, About); the Layers panel's Display tab is now just the carbon map; version number, CHANGELOG.md and git tags
    - [x] Journey v6 (2026-12-21, release v0.11.0): fuel pins replace the columns (icon per fuel, sized by output with a minimum); long views along Land's End to John o' Groats; a halo round the houses in "Mixed like water"; an interactive 50 Hz stop (moving wave, supply-and-demand balance, a "half a million kettles" test with batteries and pumped hydro responding)
-   - [ ] Other ways to show generators, still to consider: sized circles, regional stacked bars, animated smoke or spinning parts scaled by output, a one-source spotlight, patterns for colour-blind visitors
+   - [ ] Other ways to show generators, now placed: icons sized by output in v0.19.0 (instead of sized circles), regional stacked bars in v0.22.0, a one-source spotlight in v0.24.0. Turbines and smoke that follow live output, and icons in the mix bar, are already done
    - [x] From the visitor test: colour-blind source colours done in v0.12.0 (item 23: hydro teal, imports muted magenta, biomass olive). Gas and battery fixed in v0.12.1 (battery is now indigo). Mix-bar slices got icons and the top three labels in v0.13.0 (item 24)
    - [ ] From the visitor test: 16 steps is still long on a phone and most cards scroll there; a "short version" (about 6 steps) is planned in v0.18.0
-   - [x] The live carbon figure depends on the Carbon Intensity service, which had no new data after 17:30 on 19 December 2026; since v0.16.0 the map shows its own labelled estimate until the service publishes again. Later: add factors for the Norway, Belgium and Denmark links if an official source is found
-   - [ ] Later: spoken narration and more example places (a farm, a factory)
+   - [x] The live carbon figure depends on the Carbon Intensity service, which had no new data after 17:30 on 19 December 2026; since v0.16.0 the map shows its own labelled estimate until the service publishes again. Moved to v0.25.0: factors for the Norway, Belgium and Denmark links if an official source is found
+   - [ ] Moved: spoken narration to v0.27.0, more example places (a farm, a factory) to v0.26.0
 
 
 **Choosing a model (added 2026-12-21).** Each release suggests one, to save usage. Rule of thumb: if the change is already clearly specified and mostly mechanical (colours, sizes, wording, moving a label), use **Sonnet**. If Claude must work out how (new 3D models, new graphics techniques, new features with calculations, layout redesigns, app-wide accessibility, stubborn bugs), use **Opus**. **Haiku** is for questions and text-only edits such as roadmap notes, not releases. Switch with `/model`. Switch up to Opus mid-session if the same fix takes two or more tries, a result looks wrong without a clear reason, tests or the speed check keep failing, or Claude starts guessing. Switching down for the changelog and publishing steps is fine.
@@ -185,7 +206,7 @@ Done 2026-12-20 with the v0.10.0 release (see item 9) and 2026-12-21 with v0.15.
    These also cover two open items under item 9: colour-blind source colours (23) and "patterns for colour-blind visitors" (24).
 
 
-**Journey and map feedback (next; owner's feedback on v0.16.0, 2026-12-22).** Thirteen points, numbered 41–53 in the order they were given, grouped so that work on the same code or model happens once. Four releases, in this order, before "Build your own mix". The causes below were found by reading the code; confirm them on screen before fixing.
+**Journey and map feedback (next; owner's feedback on v0.16.0, 2026-12-22).** Thirteen points, numbered 41–53 in the order they were given, grouped so that work on the same code or model happens once. Four releases, in this order, before "Build your own mix" (v0.21.0). The causes below were found by reading the code; confirm them on screen before fixing.
 
    **v0.17.0: A journey that's easier to follow.** Testing: A in full; B in full for all six visitors (the journey's interface changes); C is due with this release. **Suggested model: Opus** (layout redesign).
    Build 44 and 45 first, as one design: the other items are written to fit it.
@@ -234,43 +255,77 @@ Done 2026-12-20 with the v0.10.0 release (see item 9) and 2026-12-21 with v0.15.
    - Testing: A in full; B in full for the curious adult and school student (is it understandable and fun?), the energy-savvy visitor (fair modelling, limits and wording), the keyboard and screen-reader user (every dial works with arrow keys and is announced with its value) and the colour-blind visitor (dials labelled, not just coloured)
 
 
-10. **Forecast mode (next 24 hours)**
+**Later releases (grouped 2026-12-22; the owner asked for items 11, 14, 15 and 19 to be in a release, so they come first).** Items 10–20 below hold the details, checks and user tests; each release does everything listed under its items.
+
+   **v0.22.0: Who runs your network.** Items 11 and 19. Testing: A in full; B in full for all six visitors (the phone bar and region selection change the interface). **Suggested model: Opus** (new map layer and selection).
+   **v0.23.0: Past and future of the grid.** Items 14 and 15, in that order, sharing one timeline. Testing: A in full with extra focus on speed; B in full for the curious adult, school student, energy-savvy and older-phone visitors; C is due. **Suggested model: Opus** (timeline, new models). The largest of these: expect to split it, with 14 first.
+   **v0.24.0: Keeping the balance.** Items 12 and 13, plus:
+   - [ ] A one-source spotlight: pick a source and the rest of the map dims (from item 9)
+   - [ ] Battery sites built since the last check (from item 7)
+   - Testing: A in full; B in full for the curious adult, school student and energy-savvy visitors. **Suggested model: Opus** (new live data and calculations)
+
+   **v0.25.0: Your power, your bill.** Items 10 and 17, plus:
+   - [ ] Prices on each side of the undersea links (from item 8), if a free European price source allows it
+   - [ ] Carbon factors for the Norway, Belgium and Denmark links in the map's own estimate, if an official source is found
+   - Testing: A in full; B in full for the curious adult, energy-savvy and keyboard and screen-reader visitors. **Suggested model: Opus** (forecasts and prices)
+
+   **v0.26.0: What uses the power.** Item 18, plus:
+   - [ ] More example places for the journey: a farm and a factory (from item 9)
+   - Testing: A in full; B in full for the curious adult, school student and energy-savvy visitors; C is due. **Suggested model: Opus** (new models and demand figures)
+
+   **v0.27.0: Share and learn.** Item 16, plus:
+   - [ ] Spoken narration for the journey (from item 9), with captions and an off switch
+   - Testing: A in full; B in full for all six visitors. **Suggested model: Opus** (lessons, quizzes and narration)
+
+   **v0.28.0: Towns, seasons and styles.** Item 20, plus:
+   - [ ] Low poly follow-ups: the carbon map and snow/wet weather on its ground, and matching towns and landmarks
+   - [ ] More individual stations in Blender (from item 5)
+   - Testing: A in full with extra focus on speed; B in full for the curious adult, older-phone and colour-blind visitors; C is due. **Suggested model: Opus** (new models)
+
+
+10. **Forecast mode (next 24 hours)** (v0.25.0)
    - Best time to use electricity: "Cleanest hours today: 1–5am"
    - Checks: forecasts compared with what actually happened over a week; clearly labelled as a forecast; works when the forecast feed is down
    - User test: "When should I charge my car today?" answered by each visitor in under a minute
 
 
-11. **Who runs the network: regions by operator**
+11. **Who runs the network: regions by operator** (v0.22.0)
    - Transmission owners (the high-voltage grid): National Grid Electricity Transmission (England and Wales), SP Energy Networks (southern Scotland), SSEN Transmission (northern Scotland), shown as coloured areas with their lines
-   - Distribution network operators (local networks): the 14 licence areas, run by six companies, with outlines and names
-   - Tap a region to see who runs it and what that means for you, e.g. who to call in a power cut (105 in GB)
+   - Distribution network operators (local networks): the 14 licence areas, run by six company groups (confirm names and owners against Ofgem's licence list when built), with outlines and names
+   - Select a region (owner's request, 2026-12-22) by tapping the map, from a list or search, or by keyboard. It lights up with its outline and opens a card showing:
+      - the operator: its name, logo-free colour, and the company that owns it
+      - what it does for you, and what it doesn't (your supplier sends the bill)
+      - who to call in a power cut (105 in GB) and a link to the operator's website
+      - basic facts: homes and businesses served, area covered, length of lines and cables, and which transmission owner feeds it
+      - the region's carbon figure and mix, when the service has them, with a small stacked bar by source (from item 9)
+   - Also in the text view and the 2D lite map. Replace today's approximate region shapes with NESO's published licence-area boundaries, simplified to fit the page budget
    - Link to the carbon-intensity layer, which already uses these 14 regions
    - Checks: region outlines and company names against official sources; region colours readable for colour-blind visitors; speed budget with outlines on
    - User test: "Who do I call in a power cut where I live?"
 
 
-12. **Tea-time mode (the kettle effect)**: TV pickup spikes from simultaneous kettle boils during ad breaks, soap credits and match half-times
+12. **Tea-time mode (the kettle effect)** (v0.24.0): TV pickup spikes from simultaneous kettle boils during ad breaks, soap credits and match half-times
    - Live 50 Hz frequency dial showing supply and demand balanced second by second
    - How balancing works: why pumped storage and batteries matter
    - Checks: frequency figures and spike sizes against Elexon and NESO; works in replay
    - User test: the curious adult and the student explain the kettle effect back in their own words
 
 
-13. **Wind curtailment**: when wind farms are paid to switch off because the grid can't carry the power
+13. **Wind curtailment** (v0.24.0): when wind farms are paid to switch off because the grid can't carry the power
    - Checks: curtailment figures against Elexon balancing data; clearly says what's measured and what's estimated
    - User test: the energy-savvy visitor checks the wording on payments is fair
 
 
-14. **Future grid**: what's planned, e.g. new transmission lines (Eastern Green Link), Hinkley Point C, Sizewell C, more offshore wind and batteries, the clean-power goals. Built first; history mode then reuses its timeline machinery.
+14. **Future grid** (v0.23.0): what's planned, e.g. new transmission lines (Eastern Green Link), Hinkley Point C, Sizewell C, more offshore wind and batteries, the clean-power goals. Built first; history mode then reuses its timeline machinery.
    - Checks: dates and capacities against official project sources; planned items look clearly different from built ones; speed budget with new models
 
 
-15. **History of the grid**: how the grid and generation have changed over the last century, with fly-bys, the changing energy mix, and new transmission lines and power stations being built
+15. **History of the grid** (v0.23.0): how the grid and generation have changed over the last century, with fly-bys, the changing energy mix, and new transmission lines and power stations being built
    - Checks: historic figures against official statistics (DESNZ Energy Trends and DUKES); speed budget while the timeline plays
    - User test: the student uses it for a homework question
 
 
-16. **Sharing and reach**
+16. **Sharing and reach** (v0.27.0)
     - Link previews: an image and description when the link is posted on social media or in messaging apps, using a picture of the map rendered in Blender
     - Save the current view as a picture
     - Schools mode: short lessons and quizzes built on the tour and history mode
@@ -278,21 +333,21 @@ Done 2026-12-20 with the v0.10.0 release (see item 9) and 2026-12-21 with v0.15.
     - Checks: previews tested in common apps; no personal data collected; privacy note updated
 
 
-17. **Your bill explained**: why household bills don't move minute by minute with the wholesale market
+17. **Your bill explained** (v0.25.0): why household bills don't move minute by minute with the wholesale market
    - Checks: price-cap figures against Ofgem's latest published cap; date stamped
    - User test: the curious adult reads it on a phone and explains their bill back
 
 
-18. **Demand side**: what uses electricity (homes, industry, EV charging, heat pumps) and how that's changing. City demand is currently shared out by population.
+18. **Demand side** (v0.26.0): what uses electricity (homes, industry, EV charging, heat pumps) and how that's changing. City demand is currently shared out by population.
    - Checks: demand figures against official statistics; estimates labelled
 
 
-19. **Polish and extras**
-    - Mobile bar layout
-    - Prices
+19. **Polish and extras** (v0.22.0)
+    - Phone bar layout: review it once the region button and v0.19.0's settings are in
+    - Prices: the current wholesale electricity price for Britain in the mix panel, dated and labelled as not what households pay (item 17 explains why)
     - Checks: the six-width screenshot check on every bar change
 
-20. **Blender landmarks for other towns**: Cardiff, Edinburgh, Belfast, Manchester and others, added one town at a time alongside other work, since they're decoration rather than grid information. Seasonal looks (autumn trees, snowy winter, spring flowers) also fit here
+20. **Blender landmarks for other towns** (v0.28.0): Cardiff, Edinburgh, Belfast, Manchester and others, added one town at a time alongside other work, since they're decoration rather than grid information. Seasonal looks (autumn trees, snowy winter, spring flowers) also fit here
    - Checks: each town's file size and triangle count within the budget; loads only when you fly close
 
 ## Also done 2026-12-21 (release v0.11.0)
@@ -300,11 +355,12 @@ Done 2026-12-20 with the v0.10.0 release (see item 9) and 2026-12-21 with v0.15.
 - [x] Pylons thinned where lines meet a substation or share a corridor
 - [x] Loading screen restyled to match the main menu
 - [x] Low poly art style, first version (Settings → Art style)
-- [ ] Low poly follow-ups: carbon map and snow/wet weather on the low-poly ground; low-poly versions of towns and landmarks if the style is kept
+- [ ] Moved to v0.28.0: Low poly follow-ups (carbon map, snow and wet weather, towns and landmarks)
 
 ## Why this order (2026-12-20)
 
 - Updated 2026-12-22: the owner's journey and map feedback goes first, because it fixes what visitors meet today. Within it, the journey's layout comes before its transitions, the pins come before "Build your own mix" (which needs them), and the line check comes after the last model change.
+- Also 2026-12-22: every open item now has a release. Items 11, 14, 15 and 19 moved ahead of 10, 12 and 13 at the owner's request.
 
 - Items 1 to 4 are done and item 5 has started. The wind indicator comes next, with Blender turbine models.
 - Blender power stations, wind and batteries moved up: Blender makes these much better, and stations are what the map is about.
