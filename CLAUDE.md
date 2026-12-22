@@ -62,6 +62,23 @@ Testing tips:
 - `settings_a11y.js` takes about six minutes at desktop size here (the software GPU draws under one frame a second), so run it in the background. That isn't a fault.
 - Keep screenshots few and small (contact sheets), because they use a lot of usage.
 
+## Lessons learned
+Read these before building. At the end of every release, add what was learned here (short, specific, one line each) and remove any that are no longer true.
+
+Testing:
+- `beats.js`, `camera.js`, `journey_a11y.js`, `menu_return.js`, `screens_a11y.js` and `journey.js` need `width height tag`; a runner that leaves them out fails with `NaN`.
+- `journey_a11y.js` at 1280 800 times out on `page.click` here (v0.17.1 did too). A temporary copy that clicks with `element.click()` passes.
+- A screenshot taken too soon can show stripes across the 3D map: it's a half-drawn frame. Wait about 10 seconds.
+- In screenshot scripts, set `localStorage['gbmap.liteAsked']='1'`, or the "Switch to 2D map" offer covers the page.
+- To test large browser text, use the DevTools call `Page.setFontSizes` (standard 32) before the page loads.
+
+Code:
+- Type sizes are in `rem`. Don't set a font size on `html`, or every `rem` shrinks with it.
+- An invisible tap area (`::after` with a negative `inset`) inside a scrolling box makes it scroll. In the journey card, extend upwards only.
+- The 2D lite map has its own view. A change to the opening view must be checked there too, including with 2D already saved as the preference.
+- `build.py` matches exact lines in the template, so changing one of them means updating `build.py`.
+- The washing-machine line is hidden on purpose while the carbon service is serving an older half-hour.
+
 ## Release steps (check A, step 9, and the publish rules)
 1. Raise `APPVER` in `src/template.html`, add a `CHANGELOG.md` entry, and build.
 2. Run the checks the release needs (ROADMAP.md, "How every update is checked").
@@ -106,5 +123,5 @@ When the owner says a version is verified and they're ready to move on, do not s
 Read CLAUDE.md and ROADMAP.md for release vX.Y.Z ("Name") from the Journey and map feedback section: items N, N, N. Before changing anything, tell me in plain English what this version will change on the map (one short line per item, plus anything else you plan to touch), which checks you'll run, and anything you're unsure about. Then stop and wait for me to agree. Once I agree, build it, run the checks the roadmap gives for this release (check A in full; full visitor walk-throughs for <the visitors listed for that release>), report the findings in plain English, then push to GitHub Pages and update the preview artifact.
 ```
 Every starting prompt must ask the new session to explain the planned changes and wait for the owner's go-ahead before building (the owner asked for this on 2026-12-21). When a session receives such a prompt, it reads the roadmap, gives that plain-English summary with the approval question in its own paragraph at the end, and changes no files until the owner agrees.
-4. Before finishing the release, make sure ROADMAP.md items are ticked and CHANGELOG.md has the entry, so the new session starts from an accurate plan. If a release needs a different shape of prompt (for example v0.21.0 "Build your own mix", which has its own section and no item numbers), adapt the template to match.
+4. Before finishing the release, make sure ROADMAP.md items are ticked, "Lessons learned" above is updated and CHANGELOG.md has the entry, so the new session starts from an accurate plan. If a release needs a different shape of prompt (for example v0.21.0 "Build your own mix", which has its own section and no item numbers), adapt the template to match.
 
