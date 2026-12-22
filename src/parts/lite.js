@@ -23,13 +23,18 @@ function liteDraw(dt){const cv=LITE.cv,x=LITE.cx,dpr=Math.min(devicePixelRatio,2
  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
  x.setTransform(dpr,0,0,dpr,0,0);x.fillStyle='#9ccfe2';x.fillRect(0,0,W,H);const V=LITE.V;
  const[ox,oy]=liteS(HM.x0-HST/2,HM.z0-HST/2);x.imageSmoothingEnabled=true;x.drawImage(liteLand(),ox,oy,HW*HST*V.s,HH*HST*V.s);
+ // the picture's edges melt into the plain sea around it
+ {const w=HW*HST*V.s,h=HH*HST*V.s,f=Math.min(w,h)*.06;for(const[a,b,c,d,X,Y,wd,ht]of[[ox,0,ox+f,0,ox-1,oy-1,f+1,h+2],[ox+w,0,ox+w-f,0,ox+w-f,oy-1,f+1,h+2],[0,oy,0,oy+f,ox-1,oy-1,w+2,f+1],[0,oy+h,0,oy+h-f,ox-1,oy+h-f,w+2,f+1]]){const g=x.createLinearGradient(a,b,c,d);g.addColorStop(0,'#9ccfe2');g.addColorStop(1,'#9ccfe200');x.fillStyle=g;x.fillRect(X,Y,wd,ht)}}
  if(state.ci&&state.scen==='live'&&ciTex){ciPaint();x.globalAlpha=.55;x.drawImage(liteCI(),ox,oy,HW*HST*V.s,HH*HST*V.s);x.globalAlpha=1}
  // lines: a dark casing, then the colour (load colour when "colour by how full" is on)
  const P=liteParts(),anim=state.flow&&!wxReduce,zw=clamp(Math.sqrt(V.s/8),.8,2.2);x.lineCap=x.lineJoin='round';
  for(const q of P){q.pts=q.p.xz.map(([a,b])=>liteS(a,b))}
  const path=q=>{x.beginPath();q.pts.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b))};
  for(const q of P){path(q);x.strokeStyle=q.sel?'#ffcf3a':'rgba(30,40,40,.55)';x.lineWidth=q.w*zw+(q.sel?5:2);x.setLineDash([]);x.stroke()}
- for(const q of P){path(q);x.strokeStyle=q.planned?'#9aa4a8':'#'+q.p.col.getHexString();x.lineWidth=q.w*zw;x.setLineDash(q.planned||q.p.style!=='oh'?[6,4]:[]);x.stroke()}
+ // the journey's lit lines: the chosen ones glow, the rest fade back; they pulse together in "Keep the lights on"
+ const lit=TOUR.i>=0&&FX.cur.glow?GLOWS[FX.cur.glow]():null,pul=lit&&TOUR_STEPS[TOUR.i].freq?.45+.55*GLOW.p.value:1;
+ for(const q of P){const c=lit&&!q.planned?q.own.line?lit(q.own.line):q.own.site.t==='ic'&&FX.cur.glow==='net'?CABLE_PINK:null:null;path(q);x.globalAlpha=lit?c?pul:.3:1;x.strokeStyle=c||(q.planned?'#9aa4a8':'#'+q.p.col.getHexString());x.lineWidth=q.w*zw+(c?2:0);x.setLineDash(q.planned||(q.p.style!=='oh'&&!c)?[6,4]:[]);x.stroke()}
+ x.globalAlpha=1;
  x.setLineDash([]);
  // flow dots travel the way power flows, faster on busier lines
  if(anim){x.fillStyle='rgba(255,255,255,.92)';for(const q of P){if(q.planned||q.load<.02)continue;q.p.lo=((q.p.lo||0)+dt*(.5+1.6*q.load)*q.dir)%1;
@@ -37,7 +42,7 @@ function liteDraw(dt){const cv=LITE.cv,x=LITE.cx,dpr=Math.min(devicePixelRatio,2
   if(acc<8)continue;for(let t=((q.p.lo+1)%1)*gap;t<acc;t+=gap){const s=segs.find(s=>t<=s[5]+s[4])||segs[segs.length-1],f=(t-s[5])/(s[4]||1);x.beginPath();x.arc(s[0]+(s[2]-s[0])*f,s[1]+(s[3]-s[1])*f,Math.max(1.2,q.w*zw*.42),0,6.283);x.fill()}}}
  // cities
  const nCity=state.labels==='off'?0:V.s<6?6:V.s<12?(state.labels==='all'?24:12):99;x.font='600 12px Fredoka,Nunito,system-ui,sans-serif';x.textBaseline='middle';
- CITIES.slice(0,nCity).forEach(c=>{const[a,b]=liteS(...P_(c));if(a<-60||b<-20||a>W+60||b>H+20)return;x.fillStyle='#2d3a3a';x.beginPath();x.arc(a,b,2.5,0,6.283);x.fill();liteText(c[0],a+5,b,'#2d3a3a')});
+ if(!(TOUR.i>=0&&FX.V&&FX.V.camK==='gb'))CITIES.slice(0,nCity).forEach(c=>{const[a,b]=liteS(...P_(c));if(a<-60||b<-20||a>W+60||b>H+20)return;x.fillStyle='#2d3a3a';x.beginPath();x.arc(a,b,2.5,0,6.283);x.fill();liteText(c[0],a+5,b,'#2d3a3a')});
  // stations: a disc sized by capacity, filled in the fuel's colour by how much of it is running
  const S=SITES.filter(s=>state.f[s.t]).sort((a,b)=>b.mw-a.mw);
  for(const s of S){const[a,b]=liteS(s.x,s.z),r=liteR(s);if(a<-r||b<-r||a>W+r||b>H+r)continue;const T=TYPES[s.t],off=s.status==='closed'||s.status==='build',f=off?0:clamp(Math.abs(s.out||0)/(s.mw||1),0,1);
@@ -46,7 +51,20 @@ function liteDraw(dt){const cv=LITE.cv,x=LITE.cx,dpr=Math.min(devicePixelRatio,2
   x.beginPath();x.arc(a,b,r,0,6.283);x.lineWidth=selected===s?3.5:1.6;x.strokeStyle=selected===s?'#ffcf3a':off?'#8a8f96':'rgba(30,40,40,.75)';if(off)x.setLineDash([3,2]);x.stroke();x.setLineDash([])}
  if(V.s>=14){x.font='600 11.5px Fredoka,Nunito,system-ui,sans-serif';const min=V.s>=30?0:V.s>=20?400:900;for(const s of S){if(s.mw<min||s.cl)continue;const[a,b]=liteS(s.x,s.z),r=liteR(s);if(a<0||b<0||a>W||b>H)continue;liteText(s.name,a+r+4,b,'#2d3a3a')}}
  if(selected&&selected.ci){const[a,b]=liteS(selected.x,selected.z);x.beginPath();x.arc(a,b,7,0,6.283);x.strokeStyle='#ffcf3a';x.lineWidth=3;x.stroke()}
+ if(TOUR.i>=0)liteScene(x,W,H);
  LITE.dirty=false;LITE.drawn=performance.now()}
+// the journey's pins and streams of light, drawn flat
+function liteScene(x,W,H){
+ if(BEA.on){const L=[];for(const key of BEA.keys)for(const p of BEA.by[key]){const v=BEA.cap?p.s.mw||0:p.s.out||0;if(v>=20)L.push([v,key,p])}L.sort((a,b)=>b[0]-a[0]);
+  for(const[v,key,p]of L){const[a,b]=liteS(p.x,p.z),h=15+Math.sqrt(v)*.42;if(a<-h||b<0||a>W+h||b>H+h)continue;const T=key==='wind'?tWindCol:(META[key]||TYPES[key]).c;x.drawImage(pinCan(key,T),a-h*.4,b-h,h*.8,h)}}
+ const S=TOUR.streams;if(S&&FX.cur.streams){const[hx,hy]=liteS(HOME.x,HOME.z),t=wxReduce?0:performance.now()/1e3;
+  for(let k=0;k<S.n;k+=5){const p=S.P[k],[a,b]=liteS(p.x,p.z),f=(t*.16+p.ph)%1,d=Math.hypot(hx-a,hy-b);x.fillStyle=p.c;x.beginPath();x.arc(a+(hx-a)*f,b+(hy-b)*f-Math.sin(Math.PI*f)*d*.12,2.6,0,6.283);x.fill()}
+  x.beginPath();x.arc(hx,hy,9,0,6.283);x.fillStyle='#ffd24a';x.fill();x.lineWidth=2.5;x.strokeStyle='#5a4300';x.stroke()}}
+// the journey's view on the flat map: the same place, in the middle of the space the card leaves
+function liteTour([x,z,d,,,,fit]){const V=LITE.V,[a,b,c,e]=tourSpace(),w=innerWidth,h=innerHeight;
+ if(fit){const p=GBPTS.map(q=>P(...q)).concat(SITES.map(s=>[s.x,s.z])),X=p.map(q=>q[0]),Z=p.map(q=>q[1]),x0=Math.min(...X),x1=Math.max(...X),z0=Math.min(...Z),z1=Math.max(...Z);V.s=Math.min((c-a)/(x1-x0),(e-b)/(z1-z0));x=(x0+x1)/2;z=(z0+z1)/2}
+ else V.s=h/(2*Math.max(d,40)*Math.tan(camera.fov*Math.PI/360));
+ V.s=clamp(V.s,2,90);V.x=x+(w/2-(a+c)/2)/V.s;V.z=z+(h/2-(b+e)/2)/V.s;LITE.dirty=true}
 const P_=c=>P(c[1],c[2]);
 // the region tint, upscaled and softened once per carbon update so its edges don't show as steps
 function liteCI(){const k=ciPaint.k+'|'+(CI&&CI.t.length)+'|'+CB;if(LITE.ciK===k&&LITE.ciD===CI&&LITE.ciC)return LITE.ciC;LITE.ciD=CI;const c=LITE.ciC||document.createElement('canvas'),F=3;c.width=HW*F;c.height=HH*F;const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.filter='blur(2px)';x.imageSmoothingEnabled=true;x.drawImage(ciTex.image,0,0,c.width,c.height);x.filter='none';LITE.ciK=k;return LITE.ciC=c}
@@ -61,14 +79,14 @@ function litePick(sx,sy){let best=null,bd=1e9;
  return null}
 function liteZoom(k,sx,sy){const[wx,wz]=liteW(sx,sy),V=LITE.V;V.s*=k;liteClamp();const[nx,nz]=liteW(sx,sy);V.x+=wx-nx;V.z+=wz-nz;liteClamp();LITE.dirty=true}
 function liteFly(x,z,dist){const H=LITE.cv.clientHeight||innerHeight;LITE.V.x=x;LITE.V.z=z;LITE.V.s=H/(2*dist*Math.tan(camera.fov*Math.PI/360));liteClamp();LITE.dirty=true}
-function liteLoop(t){if(!LITE.on)return;requestAnimationFrame(liteLoop);const dt=Math.min(.1,(t-(LITE.last||t))/1000);LITE.last=t;
+function liteLoop(t){if(!LITE.on)return;requestAnimationFrame(liteLoop);tourTick();const dt=Math.min(.1,(t-(LITE.last||t))/1000);LITE.last=t;
  const kx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),kz=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0),kzm=(keys['+']||keys['=']?1:0)-(keys['-']||keys['_']?1:0);
  if(kx||kz){const sp=LITE.cv.clientWidth/LITE.V.s*.6*dt;LITE.V.x+=kx*sp;LITE.V.z+=kz*sp;liteClamp();LITE.dirty=true}
  if(kzm)liteZoom(1+kzm*1.4*dt,LITE.cv.clientWidth/2,LITE.cv.clientHeight/2);
  // redraw on change; while flows animate, about 25 frames a second (gentle on batteries), otherwise twice a second
  const anim=state.flow&&!wxReduce,gap=anim?40:500;if(LITE.dirty||t-LITE.drawn>gap)liteDraw(anim?Math.min(.1,(t-LITE.drawn)/1000):0)}
 // upright phones, whole-country view: all of Britain between the top card and the bottom bar
-function liteHome(){const w=innerWidth,h=innerHeight;if(w>700||h<=500||TOUR.i>=0)return;
+function liteHome(){const w=innerWidth,h=innerHeight;if(TOUR.i>=0){if(TOUR.i>=0&&FX.V)liteTour(CAMS[FX.V.camK]());return}if(w>700||h<=500)return;
  const y0=$('hud').getBoundingClientRect().bottom+8,y1=$('bar').getBoundingClientRect().top-8,p=GBPTS.map(a=>P(...a)),X=p.map(q=>q[0]),Z=p.map(q=>q[1]),x0=Math.min(...X),x1=Math.max(...X),z0=Math.min(...Z),z1=Math.max(...Z);
  LITE.V.s=Math.min((w-20)/(x1-x0),(y1-y0)/(z1-z0));LITE.V.x=(x0+x1)/2;LITE.V.z=(z0+z1)/2-((y0+y1)/2-h/2)/LITE.V.s;liteClamp();LITE.dirty=true}
 function liteSet(on,save){on=!!on||NOGL;if(save)try{localStorage.setItem('gbmap.lite',on?'1':'0')}catch(e){}LITE_PREF=on;const t=$('liteT');if(t)t.checked=on;if(on===LITE.on)return;
@@ -77,7 +95,7 @@ function liteSet(on,save){on=!!on||NOGL;if(save)try{localStorage.setItem('gbmap.
   LITE.on=true;LITE.cv.style.display='block';canvas.style.display='none';if(far)liteHome();$('labels').hidden=true;LITE.dirty=true;LITE.last=0;requestAnimationFrame(liteLoop);if(document.activeElement===canvas)LITE.cv.focus({preventScroll:true})}
  else{LITE.on=false;const d=clamp(H/(LITE.V.s*fh),controls.minDistance,controls.maxDistance),off=camera.position.clone().sub(controls.target).setLength(d);controls.target.set(LITE.V.x,0,LITE.V.z);camera.position.copy(controls.target).add(off);controls.update();
   LITE.cv.style.display='none';canvas.style.display='';$('labels').hidden=false;dispatchEvent(new Event('resize'));if(document.activeElement===LITE.cv)canvas.focus({preventScroll:true})}
- $('liteAsk').hidden=true;if(typeof linkSync==='function')linkSync()}
+ tourRedraw();$('liteAsk').hidden=true;if(typeof linkSync==='function')linkSync()}
 // offered once when the 3D map stays slow even at its lowest quality
 function liteOffer(){if(LITE.asked||LITE.on||NOGL)return;if(!$('welcome').hidden||(typeof tourOpen==='function'&&tourOpen())){setTimeout(liteOffer,4e3);return}LITE.asked=true;try{localStorage.setItem('gbmap.liteAsked','1')}catch(e){}$('liteAsk').hidden=false}
 function buildLite(){const cv=LITE.cv=$('lite');LITE.cx=cv.getContext('2d');

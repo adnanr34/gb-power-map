@@ -14,5 +14,5 @@ const {chromium}=require('playwright');const fs=require('fs');const S=__dirname+
  for(const q of['drax','hinkley','sizewell']){await p.evaluate(q=>{const i=document.getElementById('q');i.value=q;i.dispatchEvent(new Event('input'));document.querySelector('#results [role=option]').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))},q);await p.waitForTimeout(900);console.log(q+':',(await txt('#card')||'').slice(0,330))}
  await p.evaluate(()=>{document.getElementById('ciT').click()});await p.waitForTimeout(500);console.log('carbon layer note:',await p.evaluate(()=>document.getElementById('ciAge').textContent));
  await ck('tvBtn');await p.waitForTimeout(700);console.log('text view:',await p.evaluate(()=>document.querySelector('.tvkv').innerText.replace(/\s+/g,' ')));await ck('tvClose');
- for(const i of[12,13,15]){await p.evaluate(i=>{const w=__W();w.TOUR.i<0?w.tourStart(i):w.tourGo(i)},i);await p.waitForTimeout(W<700?9000:12000);console.log('journey',i,(await txt('#tour')||'').slice(0,60));await p.screenshot({path:S+T+'_j'+i+'.png'})}
+ for(const i of[0,2,6,7]){await p.evaluate(i=>{const w=__W();w.TOUR.i<0?w.tourStart(i):w.tourGo(i)},i);await p.waitForTimeout(W<700?9000:12000);console.log('journey',i,(await txt('#tour')||'').slice(0,60));await p.screenshot({path:S+T+'_j'+i+'.png'})}
  console.log('errors',JSON.stringify(errs));await b.close()})();

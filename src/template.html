@@ -457,7 +457,7 @@ const loadColor=(f,out)=>f<.6?out.copy(cLo).lerp(cMid,f/.6):out.copy(cMid).lerp(
 
 /* ---------- labels: few, zoom-aware, never overlapping ---------- */
 const labelsEl=$('labels'),labels=[];
-const APPVER='0.17.2';   // the release number, shown in the menu and About; matches CHANGELOG.md
+const APPVER='0.18.0';   // the release number, shown in the menu and About; matches CHANGELOG.md
 let LBLF=null,FOGX=0;   // when set (by the journey), decides which labels show
 function addLabel(text,cls,pos,prio,show){const el=document.createElement('div');el.className='lb '+cls;el.textContent=text;labelsEl.appendChild(el);const L={el,pos,prio,show,vis:false,w:0,h:0,text,cls};labels.push(L);return L}
 const v3=new THREE.Vector3(),placed=[];
@@ -471,7 +471,9 @@ function updateLabels(){const W=innerWidth,H=innerHeight,zoom=camera.position.di
   const x0=L.sx-L.w/2-3,x1=L.sx+L.w/2+3,y0=L.sy-L.h-10,y1=L.sy-6;
   if(!L.force&&placed.some(r=>x0<r[2]&&x1>r[0]&&y0<r[3]&&y1>r[1])){hide(L);continue}
   placed.push([x0,y0,x1,y1]);if(!L.vis){L.el.style.display='block';L.vis=true}L.el.style.transform=`translate(${L.sx-Math.round(L.w/2)}px,${L.sy-L.h-8}px)`}}
-const hide=L=>{if(L.vis||L.el.style.display!=='none'){L.el.style.display='none';L.vis=false}};
+// during the journey a label fades away where it stood
+const hide=L=>{if(LBLF&&!wxReduce){if(L.vis){L.vis=false;L.el.classList.add('bye');setTimeout(()=>{L.el.classList.remove('bye');if(!L.vis)L.el.style.display='none'},220)}else if(L.el.style.display!=='none'&&!L.el.classList.contains('bye'))L.el.style.display='none';return}
+ if(L.vis||L.el.style.display!=='none'){L.el.style.display='none';L.vis=false}};
 
 /* ---------- interaction ---------- */
 let selected=null,hovered=null;
@@ -614,7 +616,9 @@ function start(data){
  const clock=new THREE.Clock(),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let time=0,frame=0;
  const fwd=new THREE.Vector3(),right=new THREE.Vector3(),hot=new THREE.Color();
  renderer.setAnimationLoop(()=>{const dt=Math.min(.05,clock.getDelta());time+=dt;frame++;
-  if(tween){tween.t+=dt/(tween.dur||1.4);const k=tween.t>=1?1:tween.sph?(tween.t<.5?4*tween.t**3:1-(-2*tween.t+2)**3/2):1-(1-tween.t)**3;controls.target.lerpVectors(tween.ft,tween.tt,k);
+  if(tween){tween.t+=dt/(tween.dur||1.4);const k=tween.t>=1?1:tween.sph?(tween.t<.5?4*tween.t**3:1-(-2*tween.t+2)**3/2):1-(1-tween.t)**3;
+   // while zooming a long way, slide sideways in step with the zoom, so the picture never swoops at the close end
+   const z0=tween.zoom?tween.a.radius:1,z1=tween.zoom?tween.b.radius:1;controls.target.lerpVectors(tween.ft,tween.tt,k<1&&Math.abs(z1/z0-1)>.05?(z0*Math.pow(z1/z0,k)-z0)/(z1-z0):k);
    if(tween.sph){const a=tween.a,b=tween.b,dth=Math.atan2(Math.sin(b.theta-a.theta),Math.cos(b.theta-a.theta));_sph.set(a.radius*Math.pow(b.radius/a.radius,k),a.phi+(b.phi-a.phi)*k,a.theta+dth*k);camera.position.setFromSpherical(_sph).add(controls.target)}
    else camera.position.lerpVectors(tween.fp,tween.tp,k);if(tween.t>=1)tween=null}
   const kx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0),kz=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0);

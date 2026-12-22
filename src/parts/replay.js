@@ -72,7 +72,7 @@ async function rpOpen(o){o=o??$('rp').hidden;$('rp').hidden=!o;$('rpBtn').setAtt
  try{const H=await fetchHist(H=>rpReady(H,'direct'));rpReady(H,'direct')}
  catch(e){const H=(LIVE.hist&&LIVE.hist.n)?LIVE.hist:SNAP.hist;if(H&&H.n){rpReady(H,'saved')}else{HIST.st='idle';rpNote()}}}
 // a stacked strip of the national mix behind the slider, so peaks and troughs are visible before scrubbing
-function drawSpark(){const H=HIST.H,c=$('rpSpark');if(!H||!c.offsetWidth)return;const dpr=Math.min(2,devicePixelRatio||1),W=c.offsetWidth,Hh=c.offsetHeight;c.width=W*dpr;c.height=Hh*dpr;
+function drawSpark(c=$('rpSpark'),H=HIST.H){if(!H||!c.offsetWidth)return;const dpr=Math.min(2,devicePixelRatio||1),W=c.offsetWidth,Hh=c.offsetHeight;c.width=W*dpr;c.height=Hh*dpr;
  const x=c.getContext('2d');x.scale(dpr,dpr);x.clearRect(0,0,W,Hh);
  const G=[['nuc',['NUCLEAR']],['bio',['BIOMASS']],['hyd',['NPSHYD','PS']],['off',['WIND']],['sol',null],['gas',['CCGT','OCGT']],['ic',Object.keys(H.f).filter(k=>/^INT/.test(k))]];
  const tot=[],layers=G.map(()=>[]);let mx=1;for(let i=0;i<H.n;i++){const fr=frameAt({...H,u:null},i);let s=0;

@@ -87,6 +87,57 @@ def path(a, b, w=26):
     dx, dy = b[0] - a[0], b[1] - a[1]
     box('pave', (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, -2, math.hypot(dx, dy) + w * .6, w, 2.6, rz=math.atan2(dy, dx))
 
+def pylon(x, y, h=430, rz=0):
+    """a lattice pylon with three pairs of arms, as on the 400,000-volt lines (not to scale: a real one is far taller than these houses)"""
+    M = Matrix.Translation((x, y, 0)) @ Matrix.Rotation(rz, 4, 'Z'); W = lambda a, b, c: tuple(M @ Vector((a, b, c)))
+    lv = [(0, 44), (.3, 28), (.55, 16), (.72, 10), (1, 5)]
+    for (f0, w0), (f1, w1) in zip(lv, lv[1:]):
+        c0 = [(w0 * a, w0 * b, h * f0) for a, b in ((1, 1), (-1, 1), (-1, -1), (1, -1))]; c1 = [(w1 * a, w1 * b, h * f1) for a, b in ((1, 1), (-1, 1), (-1, -1), (1, -1))]
+        for k in range(4):
+            seg('steel', W(*c0[k]), W(*c1[k]), 5); seg('steel', W(*c0[k]), W(*c1[(k + 1) % 4]), 3); seg('steel', W(*c0[(k + 1) % 4]), W(*c1[k]), 3)
+    out = []
+    for f, a in ((.62, 92), (.76, 112), (.9, 80)):
+        for s in (-1, 1):
+            z = h * f; seg('steel', W(0, 0, z + 14), W(s * a, 0, z), 4); seg('steel', W(0, 0, z - 8), W(s * a, 0, z), 4)
+            seg('ins', W(s * a, 0, z), W(s * a, 0, z - 30), 5); out.append(W(s * a, 0, z - 30))
+    return out
+
+def gsp():
+    """grid supply point: where the national transmission network hands over to the local one, 400,000 volts down to 132,000"""
+    X0, X1, Y0, Y1 = -1265, -800, 95, 560; cx, cy = (X0 + X1) / 2, (Y0 + Y1) / 2
+    box('gravel', cx, cy, -2, X1 - X0, Y1 - Y0, 4)
+    for k in range(20):                                                              # fence
+        f = k / 19
+        for x, y in ((X0 + (X1 - X0) * f, Y0), (X0 + (X1 - X0) * f, Y1), (X0, Y0 + (Y1 - Y0) * f), (X1, Y0 + (Y1 - Y0) * f)): cyl('steel', x, y, 0, 1.8, 1.8, 40, 4)
+    for y in (Y0, Y1): box('steel', cx, y, 38, X1 - X0, 2.4, 2.4)
+    for x in (X0, X1): box('steel', x, cy, 38, 2.4, Y1 - Y0, 2.4)
+    # the incoming line: two pylons from the north-west, then down to a steel gantry
+    a = pylon(-1210, 760, 470, .35); b = pylon(-1035, 640, 430, 0)
+    for p, q in zip(a, b):
+        m = tuple((p[i] + q[i]) / 2 - (12 if i == 2 else 0) for i in range(3)); tube('wire', [p, m, q], 1.3, 4)
+        far = (p[0] - 120, p[1] + 80, p[2] + 6); tube('wire', [far, p], 1.3, 4)
+    bays = [-1190, -1140, -1090, -980, -930, -880]
+    for x in (-1215, -1035, -855): box('steel', x, 505, 0, 10, 10, 190)
+    box('steel', -1035, 505, 186, 372, 12, 10)
+    for (px, py, pz), gx in zip(sorted(b), bays):
+        tube('wire', [(px, py, pz), ((px + gx) / 2, 572, (pz + 176) / 2 - 10), (gx, 505, 176)], 1.3, 4)
+        cyl('ins', gx, 505, 150, 4, 4, 34, 6); tube('wire', [(gx, 505, 152), (gx, 450, 112)], 1.3, 4)
+        for y in (450, 400): cyl('ins', gx, y, 0, 6, 4, 112, 6)                       # tall insulators along the busbar
+    for y in (450, 400): tube('steel', [(-1215, y, 114), (-855, y, 114)], 4, 6)
+    # two very large transformers, each with cooling fins, a tall tank and three bushings a side
+    for x in (-1130, -935):
+        box('tx', x, 265, 0, 150, 96, 104, bev=5); cylM('tx', Matrix.Translation((x, 312, 136)) @ Matrix.Rotation(math.pi / 2, 4, 'Y'), 15, 15, 110, 10)
+        for s in (-1, 1):
+            for j in range(6): box('tx', x + s * 92, 230 + j * 14, 12, 22, 6, 80)
+        for j in (-1, 0, 1):
+            cylM('ins', Matrix.Translation((x + j * 40, 290, 104)) @ RX(-.3), 6, 4, 62, 8); tube('wire', [(x + j * 40, 308, 164), (x + j * 40, 400, 114)], 1.3, 4)
+            cylM('ins', Matrix.Translation((x + j * 40, 235, 104)) @ RX(.3), 5, 3, 40, 8); tube('wire', [(x + j * 40, 223, 142), (x + j * 40, 165, 78)], 1.3, 4)
+    for x in range(-1200, -840, 48): cyl('ins', x, 165, 0, 4, 3, 76, 6)               # the lower, 132,000-volt side
+    tube('steel', [(-1210, 165, 78), (-850, 165, 78)], 3, 6)
+    box('build', -850, 330, 0, 70, 110, 52, bev=2); pyr('roof', -850, 330, 52, 78, 0, 18, 118, 118)
+    # on towards the street: wires to the wooden poles, standing in for the 132,000-volt stage in between
+    for d, x in ((-28, -900), (0, -875), (28, -850)): tube('wire', [(x, 165, 78), (-790, 330 + d, 118), (-735, 488 + d, 150)], .9, 4)
+
 def surroundings():
     """the neighbourhood round the example street: a back street, a side road and a park, on a soft-edged piece of land"""
     edge = lambda k: [(math.copysign(abs(math.cos(a)) ** .5, math.cos(a)) * 1330 * k, -20 + math.copysign(abs(math.sin(a)) ** .5, math.sin(a)) * 1130 * k) for a in [2 * math.pi * i / 56 for i in range(56)]]
@@ -115,7 +166,7 @@ def surroundings():
         box('trim', 330 + s * 260, -800, 25, 3, 59, 3)
     box('paint', 330, -800, -.4, 4, 300, .6)
     for i, (x, y, s) in enumerate([(-1050, -760, 1.2), (-960, -900, 1), (-900, -640, .9), (-1130, -560, 1), (-330, -800, 1.1), (-180, -900, 1.2), (-90, -720, .9), (-360, -640, .9), (720, -940, 1.1), (780, -700, 1), (-560, -990, 1),
-        (-1060, 80, 1.1), (-960, 240, 1.2), (-1120, 330, 1), (-900, 440, .9), (-1080, 560, 1.1), (-920, 20, .9), (820, 300, .9), (820, 560, 1), (1210, 760, 1.1), (1090, 850, 1), (-1190, 780, 1)]): tree(x, y, s, 'leaf' if i % 2 else 'leaf2')
+        (-1080, 40, 1), (-960, 45, 1.1), (-1230, 20, .9), (-830, 30, .9), (820, 300, .9), (820, 560, 1), (1210, 760, 1.1), (1090, 850, 1), (-1255, 640, .9)]): tree(x, y, s, 'leaf' if i % 2 else 'leaf2')
     # allotment beds and hedges on the empty land west of the substation
     for k in range(6): box('hedge', -1090 + (k % 3) * 66, -20 - (k // 3) * 22, -1, 50, 14, 8)
     car(-820, -95, 'car3'); car(880, 250, 'car1', math.pi / 2); car(930, -420, 'car2', math.pi / 2); car(-300, 742, 'car2'); car(420, 780, 'car1', math.pi)
@@ -183,7 +234,7 @@ def build():
     for k in range(4): box('hedge', 600 + (k % 2) * 70, -280 - (k // 2) * 90, 0, 56, 70, 8)
     box('fence', 640, -235, 0, 200, 3, 18)
     tree(700, -440, 1.1, 'leaf2'); tree(260, -440, .9)
-    surroundings()
+    surroundings(); gsp()
     return export(.001)
 
 MODELS = {'street': build}

@@ -43,7 +43,7 @@ function buildHome(){const b=homeSpot();homeLevel(b);Object.assign(HOME,{lon:b.l
   ['brick',new THREE.BoxGeometry(.826,.15,.15).translate(HOUSE_X[3]*.001,.075,-.115)],['roof',new THREE.BoxGeometry(.83,.03,.16).translate(HOUSE_X[3]*.001,.165,-.115)]];
  homeMesh(S);homeUpgrade();
  HOME.lbl=addLabel('Your street (example)','street',new THREE.Vector3(HOME.x,HOME.y+.35,HOME.z),70,z=>state.labels==='off'?0:z<45?1:0);
- HOME.lbl.el.title='See how power reaches this street';HOME.lbl.el.onclick=()=>tourStart(TOUR.street)}
+ HOME.lbl.el.title='See how power reaches this street';HOME.lbl.el.onclick=()=>tourStart(...TOUR.street)}
 function homeMesh(G){const g=HOME.g,mats=HOME.mats||(HOME.mats=homeMats());for(const c of g.children.slice())if(c!==HOME.dots){g.remove(c);c.geometry.dispose()}
  for(const[mk,geo]of G){const m=new THREE.Mesh(geo,mats[mk]||SM.clad);m.castShadow=!/^(lawn|lawn2|road|paint|pave|trench|cable|gravel|bank|pond|shore)$/.test(mk);m.receiveShadow=true;g.add(m)}if(CEL.on)celFlag()}
 async function homeUpgrade(){if(typeof STREET_GZ==='undefined')return;HOME.state='loading';

@@ -40,9 +40,13 @@ Each script takes `width height tag`. It writes screenshots to `src/tests/out/` 
 | Script | What it checks |
 |---|---|
 | `smoke.js` | Main features: replay, scenarios, text view, share |
-| `journey.js` | Every beat of the journey: nothing scrolls, Next stays visible, labels stay on screen and off the panels (`node journey.js 390 844 m 0-7 [live.json]`; run the steps in ranges, 0 to 15, because all of them take over five minutes) |
-| `beats.js` | How the journey behaves: Next, Back and Play, the 50 Hz pulse, the glossary, words in station cards, the 2D map (skips 3D drawing, so it's quick) |
-| `camera.js` | The camera never jumps (every Next, Back, after moving the map, and closing), step 15 fits the screen, shade follows the source buttons, and the details window is clear of the panels (skips 3D drawing) |
+| `journey.js` | Every beat of the journey: nothing scrolls, Next stays visible, labels stay on screen and off the panels (`node journey.js 390 844 m 0-3 [live.json]`; scenes run from 0 to 7, quickest in two halves) |
+| `beats.js` | How the journey behaves: Next, Back and Play, the kettle switch, jumping to a scene, caption lengths, the day, the 50 Hz pulse, the glossary, words in station cards, the 2D map (skips 3D drawing, so it's quick) |
+| `motion.js` | Moves between scenes, frame by frame on its own clock: nothing changes while visible, labels close before the camera moves, stations never pop in or out (skips 3D drawing). `node motion.js 390 780 m pics 0-3` saves real frames of those moves to look at |
+| `cases.js` | What every caption says live, in each what-if and in a replay; flags long captions and bad figures (quick) |
+| `perf_moves.js` | The heaviest frame in each move, and the page's own time per frame while the day plays |
+| `scenes.js` | Not a test: a contact sheet of every moment with its caption and word count (`node scenes.js 1280 800 d live.json - 0-3`; put `lite` in place of `-` for the 2D map) |
+| `camera.js` | The camera never jumps (every Next, Back, after moving the map, and closing), the whole-country scenes fit the screen, shade follows the source buttons, and the details window is clear of the panels (skips 3D drawing). Add `a`, `b` or `c` at the end to run one part |
 | `journey_a11y.js` | Restoring settings after the journey, and an axe accessibility audit |
 | `menu_return.js` | ☰ → Main menu mid-journey, restoring settings, and axe |
 | `widths.js` | Six screen widths, for overflow |
@@ -67,7 +71,9 @@ Read these before building. At the end of every release, add what was learned he
 
 Testing:
 - `beats.js`, `camera.js`, `journey_a11y.js`, `menu_return.js`, `screens_a11y.js` and `journey.js` need `width height tag`; a runner that leaves them out fails with `NaN`.
-- `journey_a11y.js` at 1280 800 times out on `page.click` here (v0.17.1 did too). A temporary copy that clicks with `element.click()` passes.
+- Run at most three test scripts at once. More than that causes time-outs that look like faults; a crash saying "browser has been closed" usually means the runner's own time limit was too short.
+- `journey_a11y.js` and `menu_return.js` compare settings before and after. Haze keeps easing for a few seconds, so wait before comparing.
+- Test what a visitor does out of order: press the same scene button twice, choose a what-if or 24h mid-scene, switch 2D/3D mid-journey. The v0.18.0 code review found faults in all of these that the ordinary walk-throughs missed.
 - A screenshot taken too soon can show stripes across the 3D map: it's a half-drawn frame. Wait about 10 seconds.
 - In screenshot scripts, set `localStorage['gbmap.liteAsked']='1'`, or the "Switch to 2D map" offer covers the page.
 - To test large browser text, use the DevTools call `Page.setFontSizes` (standard 32) before the page loads.
@@ -77,6 +83,9 @@ Code:
 - An invisible tap area (`::after` with a negative `inset`) inside a scrolling box makes it scroll. In the journey card, extend upwards only.
 - The 2D lite map has its own view. A change to the opening view must be checked there too, including with 2D already saved as the preference.
 - `build.py` matches exact lines in the template, so changing one of them means updating `build.py`.
+- The journey changes the map only through `FX` in `tour.js`: fade out, move, fade in. Anything new a scene shows needs a strength there and in `fxNames`, or it will pop in.
+- "A day in seconds" borrows `VIEW` and `state.scen`. Anything else that borrows them must put them back only if the visitor hasn't changed them meanwhile (`dayTaken`).
+- Journey captions must fit 320x640 and a phone held sideways (844x390) without scrolling; those two sizes fail first.
 - The washing-machine line is hidden on purpose while the carbon service is serving an older half-hour.
 
 ## Release steps (check A, step 9, and the publish rules)

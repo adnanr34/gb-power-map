@@ -148,7 +148,7 @@ Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
    - [x] Journey v6 (2026-12-21, release v0.11.0): fuel pins replace the columns (icon per fuel, sized by output with a minimum); long views along Land's End to John o' Groats; a halo round the houses in "Mixed like water"; an interactive 50 Hz stop (moving wave, supply-and-demand balance, a "half a million kettles" test with batteries and pumped hydro responding)
    - [ ] Other ways to show generators, now placed: icons sized by output in v0.19.0 (instead of sized circles), regional stacked bars in v0.22.0, a one-source spotlight in the journey in v0.18.1 and on the main map in v0.24.0. Turbines and smoke that follow live output, and icons in the mix bar, are already done
    - [x] From the visitor test: colour-blind source colours done in v0.12.0 (item 23: hydro teal, imports muted magenta, biomass olive). Gas and battery fixed in v0.12.1 (battery is now indigo). Mix-bar slices got icons and the top three labels in v0.13.0 (item 24)
-   - [ ] From the visitor test: 16 steps is still long on a phone and most cards scroll there; replaced by the eight-scene journey in v0.18.0
+   - [x] From the visitor test: 16 steps is still long on a phone and most cards scroll there; replaced by the eight-scene journey in v0.18.0
    - [x] The live carbon figure depends on the Carbon Intensity service, which had no new data after 17:30 on 19 December 2026; since v0.16.0 the map shows its own labelled estimate until the service publishes again. Moved to v0.25.0: factors for the Norway, Belgium and Denmark links if an official source is found
    - [ ] Moved: spoken narration to v0.27.0, more example places (a farm, a factory) to v0.26.0
 
@@ -257,7 +257,7 @@ Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
 
    **v0.18.0: Hands on the grid.** Testing: A in full with extra focus on speed; B in full for all six visitors (the journey's interface changes). **Suggested model: Opus** (graphics techniques and a new journey).
    Replaces the 16 steps with eight scenes. Targets: about 12 presses or drags in all, about 150 words, and 20 words or fewer on screen per moment. This release builds the scenes, captions and smooth moves with Next working throughout, plus the kettle switch; v0.18.1 adds the other actions. Build both close together.
-   - [ ] 73. The eight scenes. Captions follow the live figures, so write versions for calm, dark, exporting and north-flowing conditions. Reuse the pins, light streams, 24-hour replay, kettle test and street
+   - [x] 73. The eight scenes. Captions follow the live figures, so write versions for calm, dark, exporting and north-flowing conditions. Reuse the pins, light streams, 24-hour replay, kettle test and street
       1. **Your kettle:** the street, then light pouring in from all over Britain (today's step 15). Do: switch the kettle on. "Your kettle is on. Right now it's 44% gas, 21% wind."
       2. **Who's making it:** pins arrive one source at a time, undersea cables included. Do: tap a source to light it up. "Bigger pin, more power. Tap a source."
       3. **A day in seconds:** the sun rises and sets while sources grow and shrink. Do: drag the day. "Drag through the last day. Watch gas fill the gaps."
@@ -270,15 +270,16 @@ Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
       - It must also work in the 2D lite map, by keyboard and with reduced motion. Any sound, such as a kettle click, is off by default
       - Desktop check (the design review looked mainly at phones): design every scene for 1280 x 800 as well as the phone. Britain fills more of the screen in the whole-country scenes (today it's small, with a lot of empty sea), the card never covers the south coast, and mouse dragging and hover are planned from the start. Look at every scene on desktop before release
       - The journey's test scripts assume 16 steps, so update them with it
-   - [ ] 46. Seamless moves between scenes. The step numbers below are v0.17.1's; they show the causes, so check the same faults in the new scenes. Cause: pins, lit lines, markers, labels and station layers all switch on or off in a single frame as the 2.2-second camera move starts; only the dark veil fades. Fade each one out, move, then fade the next in; time the camera by distance; load detailed models before the camera sets off. Reduced motion keeps its simple cut
+   - [x] 46. Seamless moves between scenes. The step numbers below are v0.17.1's; they show the causes, so check the same faults in the new scenes. Cause: pins, lit lines, markers, labels and station layers all switch on or off in a single frame as the 2.2-second camera move starts; only the dark veil fades. Fade each one out, move, then fade the next in; time the camera by distance; load detailed models before the camera sets off. Reduced motion keeps its simple cut
       - 2 to 3: all the pins vanish and every station except wind disappears at once
       - 4 to 5: step 4 shows solar only, so the other stations reappear beside the south-west solar farm while the camera is still there. Bring them back once the camera has left
       - 9 to 10: the pink cables, labels and veil go at once as the camera drops to Drax
       - 11 to 12: the lit network swaps to the border lines and the wind pins grow in at the same moment
       - Check all the other moves too, forwards, with Back, on Play and when pressed quickly. Add a test that captures frames through each move
-   - [ ] 61. Icons and labels that have opened close before the camera moves, in the reverse of how they appeared (part of the same work as 46)
-   - [ ] 62. How power gets from the transmission network to the local one: today it's one sentence in "Read more" of step 13. Make it part of scene 7, showing the large substation where the two networks meet, and a glossary entry. Check the voltages and the substation's name against National Grid or NESO
-   - [ ] Found while testing v0.17.1, not fixed there: on a slow device the "Switch to 2D map" offer can cover the journey card; on desktop the south coast sits behind the card in "Links across the sea" and "Over to you" (`tourFit`, made for item 60, can frame the whole-country scenes)
+   - [x] 61. Icons and labels that have opened close before the camera moves, in the reverse of how they appeared (part of the same work as 46)
+   - [x] 62. How power gets from the transmission network to the local one: today it's one sentence in "Read more" of step 13. Make it part of scene 7, showing the large substation where the two networks meet, and a glossary entry. Check the voltages and the substation's name against National Grid or NESO
+   - [x] Found while testing v0.17.1, not fixed there: on a slow device the "Switch to 2D map" offer can cover the journey card; on desktop the south coast sits behind the card in "Links across the sea" and "Over to you" (`tourFit`, made for item 60, can frame the whole-country scenes)
+   - Done 2026-12-22. The journey is eight scenes and 12 presses, about 190 words of captions. The build grew by 4%. The code review found four faults, all fixed: scene 3 overrode the visitor's own 24h or what-if choice, pressing scene 3 twice left the map in the past, switching from 2D to 3D lost the pins, and scene 3 could play an old day when fresh figures were available.
    - Dropped: the separate short version of about 6 steps, because the journey itself is now short
 
    **v0.18.1: Drag, hold and choose.** Testing: A in full with extra focus on speed; B in full for all six visitors. **Suggested model: Opus** (new controls across phone, keyboard and lite map).
