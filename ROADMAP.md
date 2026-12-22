@@ -47,6 +47,7 @@ Every open item belongs to one of these releases. Versions run in this order; de
 | Design review (done 2026-12-22, built nothing) | Direction chosen: "Hands on the grid". See "Design review outcome" below |
 | v0.17.2 First impressions | 67–72 |
 | v0.18.0 Hands on the grid | 46, 61, 62, 73 (the eight scenes) |
+| Panel study (simulated, done 2026-12-22, built nothing) | What a varied panel would want from the journey. See `PANEL.md`; its suggestions wait for the owner's choice |
 | v0.18.1 The map is the journey | 78–87 (replaces 74–77) |
 | v0.18.2 Nations on the map | 88 |
 | v0.19.0 Pick anything on the map | 41, 64, 66 |
@@ -282,6 +283,12 @@ Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
    - [x] Found while testing v0.17.1, not fixed there: on a slow device the "Switch to 2D map" offer can cover the journey card; on desktop the south coast sits behind the card in "Links across the sea" and "Over to you" (`tourFit`, made for item 60, can frame the whole-country scenes)
    - Done 2026-12-22. The journey is eight scenes and 12 presses, about 190 words of captions. The build grew by 4%. The code review found four faults, all fixed: scene 3 overrode the visitor's own 24h or what-if choice, pressing scene 3 twice left the map in the past, switching from 2D to 3D lost the pins, and scene 3 could play an old day when fresh figures were available.
    - Dropped: the separate short version of about 6 steps, because the journey itself is now short
+
+   **Panel study, before v0.18.1 (owner's request, 2026-12-22).** Results in `PANEL.md`. Read it before v0.18.1.
+   - [x] Twelve simulated consumers from across the UK answered the kettle question, explored v0.18.0 and said what form the journey should take. They're made up, so treat their wishes as ideas to test; the faults listed there are real
+   - [ ] The owner chooses which suggestions go into v0.18.1's scenes. Until then items 78 to 87 stand as written
+   - [ ] Optional: try the six questions at the end of `PANEL.md` on about five real people
+   - The owner's full question is now "Where does the electricity that powers my kettle come from **and how does it get to my home?**", so the trip home needs more room than item 87 gives it
 
    **v0.18.1: The map is the journey (owner's direction, 2026-12-22, after trying v0.18.0).** Testing: A in full with extra focus on speed; B in full for all six visitors. **Suggested model: Opus** (a new way of moving through the journey, on phone, desktop, keyboard and 2D map).
    In the owner's words: "more interactive and less reading. Text should appear as pop out on the map. I don't want this to be a slide show that sits on top of the map!" Reading a box while watching a busy map is "like trying to read subtitles for a foreign movie and missing all the major scenes". This replaces "Drag, hold and choose" and takes in its items 74–77.
