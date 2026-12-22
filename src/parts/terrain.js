@@ -46,16 +46,23 @@ function buildTerrain(){
  const EX=(HW-1)*HST,EZ=(HH-1)*HST;
  // perimeter, walked clockwise, for a skirt that carries the sea floor out to the horizon
  const per=[];for(let i=0;i<HW;i++)per.push(i);for(let j=1;j<HH;j++)per.push(j*HW+HW-1);for(let i=HW-2;i>=0;i--)per.push((HH-1)*HW+i);for(let j=HH-2;j>0;j--)per.push(j*HW);
- const NV=HW*HH+per.length;
+ // in rings that get wider and coarser outwards: one ring of needle-thin triangles drew as dark stripes from far away
+ const RD=[1.5,6,24,96,480],RS=[4,16,64,64,64],rings=[];let rn=HW*HH;
+ for(const s of RS){const R=[];for(let n=0;n<per.length;n+=s)R.push([n,rn++]);rings.push(R)}
+ const NV=rn;
  const pos=new Float32Array(NV*3),uv=new Float32Array(NV*2),colA=new Float32Array(NV*3);
  for(let j=0;j<HH;j++)for(let i=0;i<HW;i++){const k=j*HW+i,x=HM.x0+i*HST,z=HM.z0+j*HST,y=HY[k];pos.set([x,y,z],k*3);uv.set([i/(HW-1),1-j/(HH-1)],k*2);
   colA.set(HB[k]>=80?[.5,.58,.4]:[.24,.5,.64],k*3)}
  const cx=HM.x0+EX/2,cz=HM.z0+EZ/2;
- per.forEach((v,n)=>{const k=HW*HH+n,x=pos[v*3],z=pos[v*3+2],dx=x-cx,dz=z-cz,L=Math.hypot(dx,dz);pos.set([x+dx/L*480,pos[v*3+1],z+dz/L*480],k*3);uv.set([uv[v*2],uv[v*2+1]],k*2);colA.set([.24,.5,.64],k*3)});
- const idx=new Uint32Array((HW-1)*(HH-1)*6+per.length*6);let p=0;
+ rings.forEach((R,q)=>R.forEach(([n,k])=>{const v=per[n],x=pos[v*3],z=pos[v*3+2],dx=x-cx,dz=z-cz,L=Math.hypot(dx,dz);pos.set([x+dx/L*RD[q],pos[v*3+1],z+dz/L*RD[q]],k*3);uv.set([uv[v*2],uv[v*2+1]],k*2);colA.set([.24,.5,.64],k*3)}));
+ const idx=new Uint32Array((HW-1)*(HH-1)*6+(per.length+2*rings.reduce((a,R)=>a+R.length,0)-rings[rings.length-1].length)*3);let p=0;
  for(let j=0;j<HH-1;j++)for(let i=0;i<HW-1;i++){const a=j*HW+i,b=a+1,c=a+HW,d=c+1;
   if((i+j)&1){idx[p++]=a;idx[p++]=c;idx[p++]=b;idx[p++]=b;idx[p++]=c;idx[p++]=d}else{idx[p++]=a;idx[p++]=c;idx[p++]=d;idx[p++]=a;idx[p++]=d;idx[p++]=b}}
- per.forEach((v,n)=>{const w=per[(n+1)%per.length],f=HW*HH+n,f2=HW*HH+(n+1)%per.length;idx[p++]=v;idx[p++]=w;idx[p++]=f;idx[p++]=w;idx[p++]=f2;idx[p++]=f});
+ let inn=per.map((v,n)=>[n,v]);
+ for(const R of rings){let a=0;R.forEach(([n0,o0],q)=>{const nx=R[(q+1)%R.length],n1=q+1<R.length?nx[0]:per.length,o1=nx[1],mid=(n0+n1)/2;let turned=false;
+  const turn=v=>{idx[p++]=v;idx[p++]=o1;idx[p++]=o0;turned=true};
+  while(a<inn.length&&inn[a][0]<n1){const v=inn[a][1],w=inn[(a+1)%inn.length][1];if(!turned&&inn[a][0]>=mid)turn(v);idx[p++]=v;idx[p++]=w;idx[p++]=turned?o1:o0;a++}
+  if(!turned)turn(inn[a%inn.length][1])});inn=R}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2));g.setAttribute('color',new THREE.BufferAttribute(colA,3));g.setIndex(new THREE.BufferAttribute(idx,1));g.computeVertexNormals();TERG=g;
  // shown until the relief textures arrive
  const ter=new THREE.Mesh(g,toy(0xffffff,{vertexColors:true,roughness:.9,envMapIntensity:.1}));ter.receiveShadow=ter.castShadow=true;scene.add(ter);
@@ -115,7 +122,7 @@ vec3 nw=normalize(vec3(tnr.r*2.-1.,tnr.b,tnr.g*2.-1.));
    .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n totalEmissiveRadiance+=(diffuseColor.rgb*.6+vec3(.16,.2,.26))*.1*uNt*step(.05,vWP.y);')};
   ter.material.dispose();ter.material=mat;M.ter=ter;if(typeof hfPatch==='function')hfPatch(mat);if(typeof ciPatch==='function')ciPatch(mat)}
  // water: a clear sheet over the sea floor, catching the low sun
- const water=new THREE.Mesh(new THREE.PlaneGeometry(1000,1000),toy(0x4490ae,{transparent:true,opacity:.42,roughness:.16,envMapIntensity:.7}));
+ const water=new THREE.Mesh(new THREE.PlaneGeometry(1000,1000,40,40),toy(0x4490ae,{transparent:true,opacity:.42,roughness:.16,envMapIntensity:.7}));
  water.rotation.x=-Math.PI/2;water.receiveShadow=true;scene.add(water);M.sea=water.material;foamMap(HY,HW,HH,HM.x0,HM.z0,HST);
  // Northern Ireland border: a fine dashed line
  if(NI_BORDER.length){const pts=[];for(let k=0;k<NI_BORDER.length-2;k+=2){const[a,b]=P(NI_BORDER[k],NI_BORDER[k+1]),[c,d]=P(NI_BORDER[k+2],NI_BORDER[k+3]),n=Math.ceil(Math.hypot(c-a,d-b)/.15);

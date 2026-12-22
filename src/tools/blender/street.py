@@ -1,6 +1,6 @@
 """'Your street': a small neighbourhood showing the hidden half of the grid, made in Blender.
 Power arrives on a 33,000-volt wooden pole line at a primary substation, which steps it down to 11,000 volts.
-An underground cable (drawn glowing, in an open trench) runs to the green street substation, which steps it
+An underground cable (drawn glowing, in an open trench) runs to the green distribution substation, which steps it
 down to 230 volts for the houses. Two houses have rooftop solar; the end house has an electric car and a heat pump.
 Round it lie a park, a side road and a back street of plain houses, so it reads as part of a town.
 Units: 1000 = one map unit. Blender x = map x, Blender -y = map +z (the front, facing the usual camera), z = up.
@@ -152,7 +152,7 @@ def build():
         cyl('wood', x, y, 0, 5, 4, 150, 6); box('wood', x, y, 138, 6, 70, 6)
         for d in (-28, 0, 28): cyl('ins', x, y + d, 144, 2.6, 2, 10, 6)
     for d in (-28, 0, 28): tube('wire', [(-750, 488 + d, 150), (-660, 488 + d, 152), (-640, 300 + d * .5, 90)], .9, 4)
-    # green street substation (11,000 to 230 volts): the box found on almost every street
+    # distribution substation (11,000 to 230 volts; networks also call it a secondary substation): the box found on almost every street
     box('kiosk', -330, 32, 0, 64, 44, 42, bev=2); box('kiosk2', -330, 32, 42, 70, 50, 4)
     box('sign', -330, 9.5, 24, 14, 1, 10)
     for k in range(8): cyl('steel', -370 + k * 11.5, 3, 0, 1.2, 1.2, 26, 4)
@@ -164,7 +164,13 @@ def build():
     xe = HOUSE_X[-1] + 59 + 60                                                        # end-of-terrace drive: EV, charger, heat pump
     box('pave', xe, 20, 0, 90, 120, 1.4); car(xe, 28, 'car2', math.pi / 2)
     box('charger', xe - 40, 66, 0, 8, 6, 34); tube('cable', [(xe - 40, 63, 24), (xe - 22, 55, 14), (xe - 8, 40, 16)], 1.3, 4)
-    box('hp', HOUSE_X[-1] + 40, FRONT + DEPTH + 18, 0, 34, 16, 28); cyl('dark', HOUSE_X[-1] + 40, FRONT + DEPTH + 26.5, 14, 10, 10, 1, 10, rz=0)
+    # the heat pump stands against the side wall behind the parked car, so it can be seen from the south-east: a white case, a dark round fan grille
+    # facing the drive with a pale hub, and a pipe up into the wall
+    hx, hy = HOUSE_X[-1] + 59 + 12, FRONT + DEPTH - 42
+    box('hp', hx, hy, 2, 18, 40, 34, bev=2); box('pave', hx, hy, 0, 26, 48, 2)
+    fan = Matrix.Translation((hx + 9.4, hy + 5, 19)) @ Matrix.Rotation(math.pi / 2, 4, 'Y')
+    for rr, mk, z in ((13, 'dark', 0), (4, 'hp', .8)): cylM(mk, fan @ Matrix.Translation((0, 0, z)), rr, rr, 1, 16)
+    tube('dark', [(hx - 4, hy - 14, 34), (hx - 4, hy - 14, 46), (hx - 14, hy - 14, 46)], 1.6, 5)
     car(-60, -95, 'car1'); car(420, -148, 'car3', math.pi)
     # south side: a small green with trees, a bench and a play area
     for x, y, s in [(-640, -330, 1.2), (-520, -420, 1), (-430, -300, 1.1), (-260, -400, 1.3), (-120, -320, .9), (-20, -430, 1), (90, -330, 1.1)]:

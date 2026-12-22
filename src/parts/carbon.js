@@ -90,9 +90,9 @@ function ciTile(){const n=state.scen==='live'&&ciNow();if(!n)return'';const ad=c
  return`<div class="citile est"><b><i style="background:${ciSwatch(n.v)}"></i>${n.v} g</b>CO₂/kWh, ${CI_IDX[n.idx]||'national'} ${say}<button type="button" class="ciShow" aria-pressed="${!!state.ci}">${state.ci?'Hide map':'Show on map'}</button></div>`}
 const CI_FN={biomass:'Biomass',coal:'Coal',imports:'Imports',gas:'Gas',nuclear:'Nuclear',other:'Other',hydro:'Hydro',solar:'Solar',wind:'Wind'},
  CI_FC={biomass:TYPES.bio.c,coal:TYPES.coal.c,imports:TYPES.ic.c,gas:TYPES.gas.c,nuclear:TYPES.nuc.c,other:'#b7b0a0',hydro:TYPES.hyd.c,solar:TYPES.sol.c,wind:TYPES.off.c};
-function ciCard(S_){const k=ciSlot(),id=S_.id;if(k<0)return`<div class="ct"><i></i>Carbon intensity</div><h2>${esc(S_.name)}</h2><p class="mute">No carbon data for this time.</p>`;
+function ciCard(S_){const k=ciSlot(),id=S_.id;if(k<0)return`<div class="ct"><i></i>${gw_('carbon','Carbon intensity')}</div><h2>${esc(S_.name)}</h2><p class="mute">No carbon data for this time.</p>`;
  const v=CI.r[k][id-1],ix=CI.ri[k][id-1],mix=CI.m[k][id-1].map((p,i)=>[CI.fuels[i],p]).filter(a=>a[1]>=.5).sort((a,b)=>b[1]-a[1]),n=ciNat();
- return`<div class="ct" style="--c:${ciSwatch(v)}"><i></i>Carbon intensity</div><h2>${esc(S_.name)}</h2>
+ return`<div class="ct" style="--c:${ciSwatch(v)}"><i></i>${gw_('carbon','Carbon intensity')}</div><h2>${esc(S_.name)}</h2>
   <div class="kv"><span>${VIEW?'At '+ukTime(VIEW.at):ciAsOf()?'At '+ciAsOf()+' (latest)':'Now'}</span><b>${v} g CO₂/kWh</b></div><div class="kv"><span>Rating</span><b>${esc(CI_IDX[ix]||'–')}</b></div>
   ${n?`<div class="kv"><span>GB average</span><b>${n.v} g CO₂/kWh</b></div>`:''}
   <div class="cimix" aria-label="Generation mix in this region">${mix.map(([f,p])=>`<span style="flex-basis:${p}%;background:${CI_FC[f]||'#ccc'}" title="${CI_FN[f]||f} ${p}%"></span>`).join('')}</div>

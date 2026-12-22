@@ -4,7 +4,7 @@
    into the example street.
    Household comparisons use Ofgem's typical household figure: 2,500 kWh of electricity a year (from July 2026),
    an average of about 285 watts; a kettle is taken as 3 kW. */
-const TOUR={i:-1,min:null,street:12,play:false,el:0,dur:10,user:false,last:0,stage2:null,freq:null,fqAt:0,ring:null,ringS:null,streams:null,html:''};
+const TOUR={i:-1,k:0,more:false,lateDone:false,ph:0,sc:null,min:null,street:12,play:false,el:0,dur:10,user:false,last:0,stage2:null,freq:null,fqAt:0,ring:null,ringS:null,streams:null,html:''};
 const HOME_W=2500e3/8760;   // watts, a typical home's average use
 const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const fmtN=n=>n>=1e6?`${(n/1e6).toFixed(n>=1e7?0:1)} million`:n>=1e3?`${Math.round(n/1e3).toLocaleString('en-GB')},000`:String(Math.round(n));
@@ -27,28 +27,24 @@ function tMix(){const bt=R.byType||{},c={wind:Math.max(0,bt.off||0)+Math.max(0,b
 /* ---------- small pictures for the card ---------- */
 function vDonut(){const M=tMix(),r=44,C=2*Math.PI*r;let o=0;
  const arcs=M.map(m=>{const L=m.p*C,s=`<circle r="${r}" cx="60" cy="60" fill="none" stroke="${m.c}" stroke-width="22" stroke-dasharray="${L.toFixed(1)} ${(C-L).toFixed(1)}" stroke-dashoffset="${(-o).toFixed(1)}" transform="rotate(-90 60 60)"/>`;o+=L;return s}).join('');
- return`<div class="tvis tmix"><svg viewBox="0 0 120 120" width="112" height="112" role="img" aria-label="Mix: ${M.map(m=>`${m.n} ${Math.round(m.p*100)}%`).join(', ')}">${arcs}<text x="60" y="57" text-anchor="middle" class="tdn">${gw(R.demand||0)}</text><text x="60" y="73" text-anchor="middle" class="tdu">GW in use</text></svg>
-  <ul>${M.filter(m=>m.p>=.005).slice(0,6).map(m=>`<li><i style="background:${m.c}"></i>${m.n}<b>${Math.round(m.p*100)}%</b></li>`).join('')}</ul></div>`}
+ return`<div class="tvis tmix"><svg viewBox="0 0 120 120" width="88" height="88" role="img" aria-label="Mix: ${M.map(m=>`${m.n} ${Math.round(m.p*100)}%`).join(', ')}">${arcs}<text x="60" y="59" text-anchor="middle" class="tdn">${gw(R.demand||0)}</text><text x="60" y="74" text-anchor="middle" class="tdu">GW in use</text></svg>
+  <ul>${M.filter(m=>m.p>=.005).slice(0,8).map(m=>`<li><i style="background:${m.c}"></i>${m.n}<b>${Math.round(m.p*100)}%</b></li>`).join('')}</ul></div>`}
 const LADDER=[['Generator','about 20,000 V'],['Transmission','400,000 V'],['Transmission','275,000 V'],['Regional','132,000 V'],['Local','33,000 V'],['Street','11,000 V'],['Your sockets','230 V']];
 function vLadder(on,fade=[]){return`<ol class="tvis tlad" aria-label="Voltage steps">${LADDER.map(([a,b],k)=>`<li class="${on.includes(k)?'on':fade.includes(k)?'fade':''}"${on.includes(k)?' aria-current="step"':''}><span>${a}</span><b>${b}</b></li>`).join('')}</ol>`}
-function vFreq(){const f=TOUR.freq,v=f?f.v:50,a=clamp((v-50)/.5,-1,1)*80,arc=(a0,a1)=>{const p=t=>[60+46*Math.sin(t*Math.PI/180),62-46*Math.cos(t*Math.PI/180)];const[x0,y0]=p(a0),[x1,y1]=p(a1);return`M${x0.toFixed(1)} ${y0.toFixed(1)}A46 46 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`};
- return`<div class="tvis tfq"><svg viewBox="0 0 120 74" width="138" height="85" role="img" aria-label="Grid frequency ${v.toFixed(2)} hertz">
+function vFreq(){const f=TOUR.freq,test=TOUR.k>1,v=test?TOUR.sim??50:f?f.v:50,a=clamp((v-50)/.5,-1,1)*80,arc=(a0,a1)=>{const p=t=>[60+46*Math.sin(t*Math.PI/180),62-46*Math.cos(t*Math.PI/180)];const[x0,y0]=p(a0),[x1,y1]=p(a1);return`M${x0.toFixed(1)} ${y0.toFixed(1)}A46 46 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`};
+ return`<div class="tvis tfq"><svg viewBox="0 0 120 74" width="112" height="69" role="img" aria-label="${test?'Dial for the kettle test, a simplified example':`Grid frequency ${v.toFixed(2)} hertz`}. The normal range is 49.8 to 50.2 hertz">
   <path d="${arc(-80,80)}" fill="none" stroke="rgba(127,140,150,.3)" stroke-width="9"/><path d="${arc(-32,32)}" fill="none" stroke="#3fb37a" stroke-width="9"/>
   <line id="fqNeedle" x1="60" y1="62" x2="60" y2="18" transform="rotate(${a.toFixed(1)} 60 62)" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="62" r="4" fill="currentColor"/>
   <text x="8" y="72" class="tdu">49.5</text><text x="112" y="72" text-anchor="end" class="tdu">50.5</text></svg>
-  <svg viewBox="0 0 120 74" width="120" height="74" aria-hidden="true" class="tbal"><path d="M52 70h16l-8-44z" fill="rgba(127,140,150,.45)"/>
-   <g id="fqBeam" transform="rotate(${(clamp((v-50)/.2,-1,1)*14).toFixed(1)} 60 26)"><rect x="12" y="24" width="96" height="4" rx="2" fill="currentColor"/>
-    <path d="M14 28v10M30 28v10" stroke="currentColor" stroke-width="1.2"/><rect x="8" y="38" width="28" height="5" rx="2" fill="#3fb37a"/><text x="22" y="54" text-anchor="middle" class="tdu">Supply</text>
-    <path d="M90 28v10M106 28v10" stroke="currentColor" stroke-width="1.2"/><rect x="84" y="38" width="28" height="5" rx="2" fill="#e2683c"/><text x="98" y="54" text-anchor="middle" class="tdu">Demand</text></g></svg>
-  <div><p class="tbig"><span id="fqVal">${v.toFixed(2)}</span> <small>Hz</small></p><p class="mute">${f?`Live from Elexon, ${ukTime(f.at)}`:'Typical value (live reading unavailable)'}</p><p class="mute">Green: the normal range, 49.8–50.2 Hz</p></div></div>`}
-// the alternating current, slowed right down: the wave slides along to show it swinging back and forth
+  <div><p class="tbig"${test?' aria-hidden="true"':''}><span id="fqVal">${v.toFixed(2)}</span> <small>Hz</small></p><p class="mute">${test?'Simplified example, not live':f?`Live from Elexon, ${ukTime(f.at)}`:'Typical value'}</p></div></div>`}
+// the alternating current, slowed right down: the wave slides in time with the pulse on the lines
 function vWave(){let d='M0 20';for(let x=0;x<=480;x+=4)d+=`L${x} ${(20-15*Math.sin(x/40*Math.PI)).toFixed(1)}`;
- return`<div class="tvis twave" aria-hidden="true"><svg viewBox="0 0 240 40" preserveAspectRatio="none"><path d="M0 20H240" stroke="rgba(127,140,150,.35)" stroke-width="1"/><g class="twv"><path d="${d}" fill="none" stroke="#ffb547" stroke-width="2.4"/></g></svg><span>The current swings back and forth like this 50 times a second (slowed right down here)</span></div>`}
+ return`<div class="tvis twave" aria-hidden="true"><svg viewBox="0 0 240 40" preserveAspectRatio="none"><path d="M0 20H240" stroke="rgba(127,140,150,.35)" stroke-width="1"/><g id="tWv"><path d="${d}" fill="none" stroke="#c77a00" stroke-width="2.4"/></g></svg></div>`}
 const KETTLE='<path d="M7 9h13l2 13H5z"/><path d="M20 11c4 0 5 5 1 8" fill="none" stroke-width="2.2"/><path d="M9 9V7a4.5 4.5 0 0 1 9 0v2" fill="none" stroke-width="2"/><path d="M6 12 1 9"/>';
 function vKettles(){const M=tMix(),n=M.map(m=>({...m,q:m.p*10,f:Math.floor(m.p*10)}));let left=10-n.reduce((a,m)=>a+m.f,0);
  n.slice().sort((a,b)=>(b.q-b.f)-(a.q-a.f)).forEach(m=>{if(left>0){m.f++;left--}});const K=n.filter(m=>m.f>0).flatMap(m=>Array(m.f).fill(m));
  return`<div class="tvis tket" role="img" aria-label="Of every 10 kettles boiled now: ${n.filter(m=>m.f).map(m=>`${m.f} ${m.n.toLowerCase()}`).join(', ')}">${K.map((m,i)=>`<svg viewBox="0 0 26 26" style="--k:${i}"><g fill="${m.c}" stroke="${m.c}">${KETTLE}</g></svg>`).join('')}</div>
-  <ul class="tkey">${n.filter(m=>m.p>=.005).map(m=>`<li><i style="background:${m.c}"></i>${m.n} ${Math.round(m.p*100)}%</li>`).join('')}</ul>`}
+  <ul class="tkey">${n.filter(m=>m.f).map(m=>`<li><svg viewBox="0 0 26 26" width="16" height="16" aria-hidden="true"><g fill="${m.c}" stroke="${m.c}">${KETTLE}</g></svg>${m.n} ${Math.round(m.p*100)}%</li>`).join('')}</ul>`}
 
 /* ---------- lines lit up on the map ---------- */
 let _lineOf=null;const _hl=new THREE.Color(),_hl2=new THREE.Color(),_hl3=new THREE.Color(0x4fd6ff),_dim=new THREE.Color();
@@ -60,7 +56,8 @@ const HL={
  b6:()=>p=>{const l=lineOf(p);return l&&SCOT.has(l.a.id)!==SCOT.has(l.b.id)?_hl:_dim.copy(p.col).multiplyScalar(.25)}};
 
 // thick glowing tubes over the selected lines, with pulses running the way the power flows
-const GLOW={m:null,t:null};
+const GLOW={m:null,t:null,p:{value:-1}};   // p: brightness of the shared pulse, or -1 when dots run along the lines instead
+const CABLE_PINK='#ff5fae';
 function tourGlow(pick,w=1){if(GLOW.m){scene.remove(GLOW.m);GLOW.m.geometry.dispose();GLOW.m=null}if(!pick)return;const G=[];
  for(const l of pick.extra?[...lines,...pick.extra]:lines){const c=pick(l);if(!c||l.planned)continue;const dc=l.mode==='dc';if(dc&&!l.poly)continue;const n=Math.max(8,Math.ceil(l.len*2)),H=l.kv===400?1.0:.75,pts=[];
   if(dc){// undersea: follow the cable's route just above the water
@@ -68,28 +65,32 @@ function tourGlow(pick,w=1){if(GLOW.m){scene.remove(GLOW.m);GLOW.m.geometry.disp
    for(let i=0;i<=n;i++){let d=tot*i/n,j=0;while(j<seg.length-1&&d>seg[j]){d-=seg[j];j++}const f=seg[j]?Math.min(1,d/seg[j]):0,x=P0[j][0]+(P0[j+1][0]-P0[j][0])*f,z=P0[j][1]+(P0[j+1][1]-P0[j][1])*f;pts.push(new THREE.Vector3(x,Math.max(0,groundY(x,z))+.35,z))}}
   else for(let i=0;i<=n;i++){const f=i/n,x=l.a.x+(l.b.x-l.a.x)*f,z=l.a.z+(l.b.z-l.a.z)*f;pts.push(new THREE.Vector3(x,groundY(x,z)+H*(.55+.45*Math.sin(Math.PI*Math.min(1,f*8,(1-f)*8)/2)),z))}
   const g=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),n*2,(l.ic?.24:dc?.16:l.kv===400?.13:.1)*w,6,false),N=g.attributes.position.count,col=new Float32Array(N*3),aux=new Float32Array(N*2),cc=new THREE.Color(c);
-  for(let i=0;i<N;i++){col.set([cc.r,cc.g,cc.b],i*3);aux[i*2]=l.len/1.4;aux[i*2+1]=l.flow<0?-1:1}g.setAttribute('color',new THREE.BufferAttribute(col,3));g.setAttribute('aux',new THREE.BufferAttribute(aux,2));G.push(g)}
+  for(let i=0;i<N;i++){col.set([cc.r,cc.g,cc.b],i*3);aux[i*2]=l.len/1.4;aux[i*2+1]=l.flow<0?-1:1;g.attributes.uv.setY(i,dc?1:0)}g.setAttribute('color',new THREE.BufferAttribute(col,3));g.setAttribute('aux',new THREE.BufferAttribute(aux,2));G.push(g)}
  if(!G.length)return;GLOW.t=GLOW.t||{value:0};
  // merge, keeping the attributes the glow needs
  const A={position:3,uv:2,color:3,aux:2},out={},idx=[];let nv=0;for(const k in A)out[k]=[];
  for(const g of G){for(const k in A)out[k].push(g.attributes[k].array);const ix=g.index.array;for(let i=0;i<ix.length;i++)idx.push(ix[i]+nv);nv+=g.attributes.position.count;g.dispose()}
  const MG=new THREE.BufferGeometry();for(const k in A){const L=out[k].reduce((a,b)=>a+b.length,0),arr=new Float32Array(L);let o=0;for(const a of out[k]){arr.set(a,o);o+=a.length}MG.setAttribute(k,new THREE.BufferAttribute(arr,A[k]))}
  MG.setIndex(nv>65535?new THREE.Uint32BufferAttribute(idx,1):new THREE.Uint16BufferAttribute(idx,1));
- GLOW.m=new THREE.Mesh(MG,new THREE.ShaderMaterial({uniforms:{uT:GLOW.t},transparent:true,depthWrite:false,blending:pick.solid?THREE.NormalBlending:THREE.AdditiveBlending,
-  vertexShader:`attribute vec3 color;attribute vec2 aux;varying vec3 vC;varying float vX;void main(){vC=color;vX=uv.x*aux.x*aux.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-  fragmentShader:`uniform float uT;varying vec3 vC;varying float vX;void main(){float s=fract(vX-uT*.9);float p=smoothstep(.55,1.,s);gl_FragColor=vec4(vC*(.7+1.2*p),.7+.3*p);}`}));
+ GLOW.m=new THREE.Mesh(MG,new THREE.ShaderMaterial({uniforms:{uT:GLOW.t,uP:GLOW.p},transparent:true,depthWrite:false,blending:pick.solid?THREE.NormalBlending:THREE.AdditiveBlending,
+  vertexShader:`attribute vec3 color;attribute vec2 aux;varying vec3 vC;varying float vX,vS;void main(){vC=color;vS=uv.y;vX=uv.x*aux.x*aux.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`uniform float uT,uP;varying vec3 vC;varying float vX,vS;void main(){
+   // the shared pulse: every line brightens and dims together; direct-current cables stay steady
+   if(uP>=0.){float b=vS>.5?.6:uP;gl_FragColor=vec4(vC*(.3+.95*b),.45+.5*b);return;}
+   float s=fract(vX-uT*.9);float p=smoothstep(.55,1.,s);gl_FragColor=vec4(vC*(${pick.solid?'.92+.6*p':'.7+1.2*p'}),${pick.solid?'.95+.05*p':'.7+.3*p'});}`}));
  GLOW.m.frustumCulled=false;GLOW.m.renderOrder=3;GLOW.m.material.depthTest=!VEIL.t;scene.add(GLOW.m)}
-const GLOWS={ic:()=>{const f=l=>l.ic?TYPES.ic.c:null;f.extra=tIcLines();f.solid=1;return f},node:ids=>l=>ids.has(l.a.id)||ids.has(l.b.id)?'#ffd34d':null,kv:()=>l=>l.kv==='HVDC'?'#4fd6ff':l.kv===400?'#ffd34d':l.kv===275?'#ff9a3c':null,b6:()=>l=>SCOT.has(l.a.id)!==SCOT.has(l.b.id)?'#ffd34d':null};
+const GLOWS={ic:()=>{const f=l=>l.ic?CABLE_PINK:null;f.extra=tIcLines();f.solid=1;return f},node:ids=>l=>ids.has(l.a.id)||ids.has(l.b.id)?'#ffd34d':null,kv:()=>l=>l.kv==='HVDC'?'#4fd6ff':l.kv===400?'#ffd34d':l.kv===275?'#ff9a3c':null,b6:()=>l=>SCOT.has(l.a.id)!==SCOT.has(l.b.id)?'#ffd34d':null};
 
 /* ---------- the stops ----------
    cam: [x, z, distance, tilt from straight down, turn (0 = north up), height looked at]. Wide shots pull back on phones. */
 const ISO=Math.PI/4,ISW=-Math.PI/4,ISOP=.95,PH=()=>innerWidth<=700;   // ISO looks from the south-east, ISW from the south-west
-const UKV=()=>PH()?[-3,5,290,.32,0]:[-2,6,168,.42,0];        // the whole UK, north up
+const UKV=()=>PH()?[-3,5,290,.32,0]:[-2,6,246,.42,0];        // the whole UK, north up
 // the long view: from Land's End towards John o' Groats (south-south-west to north-north-east), so the fuel pins stand up
 const ISSW=()=>{const[a,b]=P(-5.71,50.07),[c,d]=P(-3.07,58.64);return-Math.atan2(c-a,b-d)};
-const UKI=()=>PH()?[0,5,325,.7,ISSW()]:[-1,6,182,.76,ISSW()];
+const UKI=()=>PH()?[0,5,325,.7,ISSW()]:[-1,8,256,.76,ISSW()];
 const MAJOR=new Set(['London','Birmingham','Manchester','Glasgow','Edinburgh','Cardiff','Belfast']);
-const tKey=K=>`<ul class="tkey tlines">${K.map(([c,t])=>`<li><i style="background:${c}"></i>${t}</li>`).join('')}</ul>`;
+const tKey=K=>`<ul class="tkey tlines">${K.map(([c,t])=>`<li>${c==='pin:wind'?`<img src="${pinImg('wind',tWindCol)}" alt="" width="18" height="22">`:`<i style="background:${c}"></i>`}${t}</li>`).join('')}</ul>`;
+const _pins={},pinImg=(k,c)=>_pins[k+c]||(_pins[k+c]=pinTex(k,c).image.toDataURL());
 const tWindCol=TYPES.off.c;
 function tCountries(){const C={};for(const s of SITES.filter(s=>s.t==='ic'&&s.status!=='build'&&s.status!=='closed'&&s.country))C[s.country]=(C[s.country]||0)+(s.out||0);
  return Object.entries(C).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]))}
@@ -107,44 +108,97 @@ const tBat=()=>{const n=typeof batNational==='function'?batNational():null;retur
 const tIcLines=()=>SITES.filter(s=>s.t==='ic'&&s.status!=='build'&&s.status!=='closed'&&s.cx!=null).map(s=>({ic:1,mode:'dc',poly:[[s.cx,s.cz],[s.x,s.z]],len:Math.hypot(s.x-s.cx,s.z-s.cz),flow:(s.out||0)>=0?1:-1,kv:'IC'}));
 const tNPS=()=>!VIEW&&state.scen==='live'&&R.hy?R.hy.nps:null;
 const tCI=()=>{if(state.scen!=='live'||typeof CI==='undefined'||!CI)return null;try{return ciNow()}catch(e){return null}};
+/* Each stop is a few short beats (B), shown one at a time as the visitor presses Next:
+   t: one short idea for the card; v: a small picture or key under it; L: pop-out labels [where, name, one line];
+   sc: a different scene (camera, lit lines, pins) for that beat; late: something on the map that appears once the line has been read.
+   m: the longer explanation behind "Read more"; g: words from the glossary used at this stop. */
+// places for the labels: a station, a point on a hero station's own model, or a point in the example street (both in Blender units)
+const atSite=(s,h=.9)=>()=>{const[x,z]=tCentre(s);return[x,Math.max(0,groundY(x,z))+h,z]};
+const atHero=(s,x,y,z)=>()=>{s.group.updateMatrixWorld(true);const v=s.group.localToWorld(new THREE.Vector3(x*.001*s.sc,z*.001*s.sc+.031,-y*.001*s.sc));return[v.x,v.y,v.z]};
+const atHome=(x,y,z)=>()=>[HOME.x+x*.001*HOME.sc,HOME.y+z*.001*HOME.sc,HOME.z-y*.001*HOME.sc];
+const atMap=(x,z)=>()=>[x,Math.max(0,groundY(x,z))+.6,z];
+const midLine=l=>{const p=l.poly;if(p){const[a,b]=p[Math.floor(p.length/2)];return atMap(a,b)}return atMap((l.a.x+l.b.x)/2,(l.a.z+l.b.z)/2)};
+const tNow=s=>(s.out||0)>=20?`Making ${tGW(s.out)} ${tWhen()}`:`Not generating ${tWhen()}`;
+const tBig=()=>SITES.filter(s=>s.status!=='build'&&s.status!=='closed'&&!s.cl&&s.t!=='ic'&&s.t!=='bat').sort((a,b)=>(b.out||0)-(a.out||0))[0];
+const TNET={site:0,cam:UKV,ring:0,hl:()=>HL.kv(),glow:()=>GLOWS.kv(),gw:3,veil:.5};
+const tHz=f=>f.v.toFixed(2)+' Hz';
 const TOUR_STEPS=[
- {ch:'',h:'Your power’s journey',cam:UKV,lbl:'cities',nofig:true,
-  b:()=>`<p>Ever wondered where the electricity in your socket comes from? This short journey follows it, using live figures from Great Britain’s grid.</p><ul class="tlist"><li><b>Making power:</b> how much Britain is using now, and how wind, solar, nuclear, biomass, gas and hydro make it.</li><li><b>Moving power:</b> cables to other countries, the high-voltage network, and keeping supply and demand in balance.</li><li><b>Delivering power:</b> down to a street and inside a home.</li><li><b>Where your power comes from:</b> the honest answer, live.</li></ul><p>It takes about five minutes. Press <b>Next</b> to move on, or <b>Play</b> to let it run. You can move the map at any point.</p>`},
- {ch:'Making power',h:'Britain’s electricity, live',cam:UKI,beacons:['off','on','nuc','gas','sol','hyd','bio','oth','ic'],veil:.2,
-  b:()=>`<p>${tWhenC()} Great Britain is using ${cnt(R.demand||0)} of electricity, about as much as <b>${kettles(R.demand||0)} kettles</b> boiling at once. One gigawatt (GW) is a billion watts, enough for about 330,000 kettles.</p>${vDonut()}<p>Each pin is a power station, wind farm or undersea cable working now, with its fuel’s icon and colour: the bigger the pin, the more power it’s making. The chart adds them up, and the mix shifts all day with the weather and demand.</p><p>Let’s follow that power from where it’s made, across the country, to your socket.</p>`},
- {ch:'Making power',h:'Wind out at sea',site:()=>tTop('off'),dist:16,only:['off','on'],
-  b:s=>{const w=tB('off')+tB('on');return`<p>Out at sea the wind blows stronger and steadier than on land. These turbines at ${esc(s.name)} turn to face the wind and spin faster the more power they make.</p><p>${w<50?`${tWhenC()} the wind is almost still across Britain, and wind farms are making very little (${cnt(w)}).`:w<500?`${tWhenC()} calm weather keeps wind low: wind farms on land and at sea are making ${cnt(w)}, ${tPct(w)}% of the power.`:`${tWhenC()} wind farms on land and at sea are making ${cnt(w)}, <b>${tPct(w)}%</b> of all the electricity Great Britain is using, about as much as ${kettles(w)} kettles.`}</p><p>Because the wind changes hour by hour, the rest of the grid has to flex around it.</p>`}},
- {ch:'Making power',h:'Solar, day and night',site:()=>tPick('Wessex solar','sol'),dist:16,pol:.8,only:['sol'],
-  b:()=>{const v=tB('sol');return`<p>Unlike wind turbines, solar panels have no moving parts: they turn daylight straight into electricity. In Britain they face south to catch the most sun, and make the most around midday in summer.</p><p>${v>=100?`${tWhenC()} solar farms are making about ${cnt(v)}, ${tPct(v)}% of the power (an estimate, as most solar isn’t metered centrally).`:tDay()?`${tWhenC()} cloud or low sun keeps solar farms near zero, at about ${cnt(v)} (estimated).`:`It’s dark ${tWhen()}, so solar farms make nothing until sunrise.`}</p><p>Rooftop panels make plenty more, but the grid can’t see them: a home using its own solar simply takes less from the street. You’ll see that later.</p>`}},
- {ch:'Making power',h:'Steady nuclear',site:()=>tTop('nuc'),dist:22,pol:.82,
-  b:s=>`<p>While wind and solar rise and fall with the weather, nuclear is the grid’s steady drumbeat. ${tWhenC()} nuclear stations are making ${cnt(tB('nuc'))}, ${tPct(tB('nuc'))}% of the power; ${esc(s.name)} alone is making ${cnt(s.out||0)}.</p><p><b>How it works:</b> inside each reactor, splitting uranium atoms gives off heat. That boils water into steam, which spins a turbine that turns a generator.</p><p>It gives off almost no carbon and runs day and night, but it can’t quickly speed up or slow down.</p>`},
- {ch:'Making power',h:'Biomass: wood-pellet power',site:()=>tSite('Drax')||tTop('bio'),dist:18,pol:.8,
-  b:s=>{const v=tB('bio'),d=tOf(s,'Drax');return`<p>See the brown slice in the mix? That’s biomass: mostly wood pellets, burnt in boilers that once burnt coal. Britain’s last coal power station closed in 2024.${d?' Drax, the biggest, now burns pellets in all four of its working units.':''}</p><p>${v<100?`${tWhenC()} biomass is making very little (${cnt(v)}).`:`${tWhenC()} biomass makes ${cnt(v)}, ${tPct(v)}% of the power${d?(s.out||0)>20?`, with Drax making ${cnt(s.out)}`:', with Drax switched off':''}.`} Like nuclear, it boils water to spin a turbine.</p><p>Burning wood releases carbon dioxide at the chimney. The industry counts regrowing trees against it, though scientists debate how quickly that balances out.${d?' Under a new contract from 2027, Drax is due to run mainly when power is most needed.':''}</p>`}},
- {ch:'Making power',h:'Gas fills the gaps',site:()=>tPick('Pembroke','gas'),dist:20,pol:.82,
-  b:s=>{const v=tB('gas');return`<p>${v<500?`Gas usually fills the gaps on calm, dark evenings, but ${tWhen()} it’s barely needed, at ${cnt(v)} (${tPct(v)}% of the power).`:`On calm, dark evenings, gas steps in fast. ${tWhenC()} gas stations are making ${cnt(v)}, ${tPct(v)}% of the power; ${esc(s.name)}${tOf(s,'Pembroke')?', one of Europe’s largest,':''} is making ${cnt(s.out||0)}.`}</p><p><b>How it works:</b> gas burns in a turbine much like a jet engine, which spins a generator. The hot exhaust then boils water for a second, steam turbine, getting more power from the same gas.</p><p>Because it can start and change quickly, it backs up wind and solar, but burning it releases carbon dioxide.</p>`}},
- {ch:'Making power',h:'Storing power with water',site:()=>tSite('Dinorwig')||tTop('hyd'),dist:20,pol:.82,
-  b:s=>{const o=s.out||0,n=tNPS(),b=tBat();return`<p>Hidden inside a mountain in Eryri (Snowdonia), ${esc(s.name)} is <b>pumped hydro</b>: a giant rechargeable store. When power is plentiful it pumps water up to a high lake; when demand jumps, the water rushes back down through turbines, reaching full power within seconds.</p><p>${o>50?`${tWhenC()} it’s making ${cnt(o)}.`:`${tWhenC()} it isn’t generating: it may be resting, or pumping water back up.`}</p><p>${n!=null?`Britain’s other hydro stations, mostly in Scotland, are making ${cnt(n)}. `:''}${b?`Giant batteries cover shorter bursts: ${tWhen()} they’re ${b}.`:''}</p>`}},
- {ch:'Moving power',h:'Links across the sea',cam:()=>PH()?[2,4,330,.3,0]:[3,4,190,.4,0],lbl:'ic',hl:()=>HL.dim(),glow:()=>GLOWS.ic(),gw:1.6,veil:.3,
-  b:()=>{const ic=R.ic||0,C=tCountries(),nb=C.filter(([c])=>!/Ireland/.test(c)).length,nm=c=>c==='Northern Ireland'?'Northern Ireland (UK)':c;return`<p>Great Britain doesn’t stand alone. Undersea cables called <b>interconnectors</b> link its grid with ${nb} neighbours across the North Sea and Channel, with Ireland, and with Northern Ireland, which is part of the UK but shares the all-island Irish grid.</p><p>${Math.abs(ic)<50?`${tWhenC()} imports and exports roughly balance.`:ic>0?`${tWhenC()} Great Britain is importing ${cnt(ic)} overall.`:`${tWhenC()} Great Britain is exporting ${cnt(ic)} overall, sending spare power abroad.`}</p>
-  <ul class="tcty">${C.map(([c,v])=>`<li><b>${esc(nm(c))}</b><span>${Math.abs(v)<20?'idle':v>0?`sending ${tGW(v)} to GB`:`taking ${tGW(v)} from GB`}</span></li>`).join('')}</ul><p>The mauve cables, the same colour as imports in the mix, show the links. Power flows towards whichever side needs it most, usually where it’s dearer.</p>`}},
- {ch:'Moving power',h:'From station to grid',site:()=>tSite('Drax')||tTop('gas'),dist:18,pol:.8,hl:s=>HL.node(new Set([s.n])),glow:s=>GLOWS.node(new Set([s.n])),
-  then:{at:6,prompt:1,cam:UKV,ring:0,hl:()=>HL.kv(),glow:()=>GLOWS.kv(),gw:3,veil:.5},
-  b:s=>!TOUR.s2done?`<p>Electricity leaves a station’s generators at about 20,000 volts (voltage is like electrical pressure). Beside ${esc(s.name)}, transformers raise it to 400,000 volts, or 400 kilovolts (kV), for the lines lit up here. At a higher voltage the same power needs less current, so far less is lost as heat on long journeys.</p><p>So where do those lines go?</p><p><button type="button" class="tvx t2go">Pull back to see the network ▸</button></p>`:`<p>This is Britain’s <b>transmission network</b>, the motorways of power, linking big stations to towns and cities. The map is dimmed so the lines stand out, and the moving glow shows which way power flows.</p>${tKey([['#ffd34d','400 kV lines on big steel pylons'],['#ff9a3c','275 kV lines'],['#4fd6ff','Undersea high-voltage cables down both coasts']])}<p>National Grid owns the lines in England and Wales; SP Energy Networks and SSEN Transmission own them in Scotland. NESO, the National Energy System Operator, runs the whole system.</p>`},
- {ch:'Moving power',h:'Fifty times a second',cam:UKV,freq:true,hl:()=>HL.kv(),glow:()=>GLOWS.kv(),gw:2,veil:.35,lbl:'none',
-  b:()=>{const f=TOUR.freq,old=f&&Date.now()-Date.parse(f.at)>10*60e3,ok=f&&f.v>=49.8&&f.v<=50.2;return`<p>Electricity can’t easily be stored in the wires, so supply has to match demand every second. The sign is the grid’s <b>frequency</b>, measured in hertz (Hz): the current swings back and forth 50 times a second, and every big generator turns in step with it.</p>${vWave()}${vFreq()}<p class="tfqmsg" id="fqMsg" aria-live="polite">${!f?'The live reading isn’t available just now; it normally stays between 49.8 and 50.2 Hz.':`${old?`The latest reading, at ${ukTime(f.at)}, was`:'Right now it’s'} ${f.v.toFixed(2)} Hz, ${ok?'inside':'briefly outside'} the normal range of 49.8 to 50.2 Hz${ok?'':', while NESO brings supply and demand back into line'}.`} If demand outruns supply it dips; if supply outruns demand it rises. NESO’s control room keeps it close to 50 by asking stations and batteries to change their output.</p><p><button type="button" class="tvx fqgo">Try it: switch on half a million kettles ▸</button></p>`}},
- {ch:'Moving power',h:'Wind heading south',cam:()=>{const[x,z]=P(-4.1,56.8);return PH()?[x+1,z+5,175,.68,ISSW()]:[x+3,z+1.5,118,.74,ISSW()]},hl:()=>HL.b6(),glow:()=>GLOWS.b6(),gw:2.2,beacons:['off','on'],bw:1.15,veil:.45,only:['off','on'],lbl:'none',
-  b:()=>{const w=tScotWind(),f=R.b6||0;return`<p>Scotland has huge wind resources and far fewer people than England. The blue pins are its wind farms: ${tWhen()} ${w<500?`it’s calm, so they’re making about ${cnt(w)}`:`they’re making about ${cnt(w)}`}.</p>${tKey([[tWindCol,'Wind farms (bigger pin = making more)'],['#ffd34d','Lines carrying power across the border']])}<p>${Math.abs(f)<50?`${tWhenC()} flows across the border are roughly balanced`:f>0?`${tWhenC()} Scotland is sending about ${cnt(f)} south on the lit lines`:`${tWhenC()} the flow has reversed, with about ${cnt(f)} heading north`} (estimated from a simple model, not measured).</p><p>When these lines are full on windy days, some wind farms have to switch off, which makes carrying power south one of the grid’s biggest challenges.</p>`}},
- {ch:'Delivering power',h:'Down to your street',cam:()=>[HOME.x-.36,HOME.z-.14,PH()?3.9:3.1,ISOP,ISW,HOME.y+.05],street:true,ring:[-.36,-.14,.48],lbl:'none',
-  b:()=>`<p>Here’s an example street. Near towns and cities, substations step the voltage back down, from 400 or 275 kV to 132 kV, then to 33 kV on wooden poles like those behind these houses.</p>${vLadder([3,4,5,6],[0,1,2])}<p>The substation at one end makes 11 kV (11,000 volts). A cable under the pavement, glowing with moving dots, runs to the green box you’ve probably seen on real streets, which makes the 230 volts at your sockets.</p>`},
- {ch:'Delivering power',h:'Inside your home',cam:()=>[HOME.x+.44,HOME.z-.09,PH()?2.9:2.3,ISOP,ISO,HOME.y+.05],street:true,ring:[.44,-.09,.4],lbl:'none',
-  b:()=>`<p>A typical home uses about <b>2,500 kWh</b> a year (a kilowatt-hour, kWh, is 1,000 watts for an hour): on average about 300 watts. A kettle uses ten times that while it boils, which is why demand jumps when millions put the kettle on at once.</p><p>Two houses have rooftop solar. ${tDay()?'See the dots from their roofs: they use that power first, so the grid sees less demand.':'In daylight they use that power first, so the grid sees less demand.'}</p><p>The end house has an <b>electric car</b> and a <b>heat pump</b>. As homes swap petrol cars and gas boilers for these, they’ll use much more electricity. Charging and heating when power is plentiful, such as overnight or on windy days, helps the grid and can cut bills.</p>`},
- {ch:'Where your power comes from',h:'Mixed like water',cam:()=>[HOME.x,HOME.z,12,ISOP,ISO,HOME.y],then:{at:2.6,cam:()=>PH()?[HOME.x-1,HOME.z-6,170,.7,ISO]:[HOME.x-1,HOME.z-6,105,.8,ISO]},streams:true,lbl:'none',
-  b:()=>`<p>Watch every running source across Great Britain pour into this street, each in its own colour, sized by what it’s making ${tWhen()}.</p><p>Electricity doesn’t arrive with a label. Once it’s on the grid it mixes like water in a pool, so the honest answer to “where does my power come from?” is the live mix. Of every 10 kettles boiled ${tWhen()}:</p>${vKettles()}${tB('sol')<50&&!tDay()?'<p class="mute">Solar is zero after dark.</p>':''}`},
- {ch:'Where your power comes from',h:'Over to you',cam:()=>PH()?[-1,-6,190,.62,0]:[-1,-6,117,.62,0],last:true,
-  b:()=>{const c=tCI();return`<p>That’s your power’s journey, from turbine, reactor or undersea cable to your kettle.${c?` ${tWhenC()} each kWh of Britain’s electricity comes with about <b>${c.v} grams of carbon dioxide</b> (CO₂), which counts as <b>${CI_IDX[c.idx]||'typical'}</b>${c.est?' (our estimate from the live mix, as the Carbon Intensity service has no figure right now)':''}. The lower the number, the cleaner the power, and the better the time to charge a car or run the washing machine.`:''}</p><p>The map is back to its normal live view. Things to try:</p><ul><li>Click any station, line or town for live details.</li><li>Press <b>24h</b> to replay the last day and watch solar rise and fall.</li><li>Open <b>Scenarios</b> in the top card and try a what-if, such as <b>Windy winter night</b>.</li><li>Press <b>Imports</b> to see every undersea cable.</li></ul><p>Press <b>Menu</b> at the top to return to the main menu, where you can start the journey again.</p>`}}];
+ {ch:'',h:'Your power’s journey',cam:UKV,lbl:'cities',nofig:true,g:['power','grid','energy'],
+  B:[{t:()=>`Where does the electricity in your socket come from? Follow it from power station to home, with live figures.`}],
+  m:()=>`<ul><li><b>Making power:</b> how much Britain is using now, and how wind, solar, nuclear, biomass, gas and hydro make it.</li><li><b>Moving power:</b> cables to other countries, the high-voltage network, and keeping supply and demand in balance.</li><li><b>Delivering power:</b> down to a street and inside a home.</li><li><b>Where your power comes from:</b> the honest answer, live.</li></ul><p>It takes about five minutes. <b>Next</b> moves on one idea at a time, <b>Play</b> lets it run, and you can move the map at any point.</p>`},
+ {ch:'Making power',h:'Britain’s electricity, live',cam:UKI,beacons:['off','on','nuc','gas','sol','hyd','bio','oth','ic'],veil:.2,g:['power','demand','energy'],
+  B:[{t:()=>`${tWhenC()} Great Britain is using ${cnt(R.demand||0)} of electricity, like <b>${kettles(R.demand||0)} kettles</b> boiling at once.`},
+   {t:()=>`Each pin is a source working now. The bigger the pin, the more power it’s making.`,L:()=>{const s=tBig();return s?[[atSite(s,0),s.name,`${TYPES[s.t].name}. ${tNow(s)}`,1]]:[]}},
+   {t:()=>`Added together, they make this mix:`,v:vDonut}],
+  m:()=>`<p>One gigawatt (GW) is a billion watts, enough for about 330,000 kettles.</p><p>The pins show power stations, wind farms and undersea cables, each with its fuel’s icon and colour. The mix shifts all day with the weather and demand.</p>`},
+ {ch:'Making power',h:'Wind out at sea',site:()=>tTop('off'),dist:16,only:['off','on'],g:['capacity','loadfactor','power'],
+  B:[{t:()=>`Turbines turn to face the wind, and spin faster the more power they make.`,L:s=>[[atSite(s,.8),s.name,tNow(s)]]},
+   {t:()=>{const w=tB('off')+tB('on');return w<50?`${tWhenC()} the air is almost still, so Britain’s wind farms are making very little (${cnt(w)}).`:`${tWhenC()} all Britain’s wind farms are making ${cnt(w)}, <b>${tPct(w)}%</b> of the power.${w<500?' It’s a calm spell.':''}`}}],
+  m:()=>{const w=tB('off')+tB('on');return`<p>Out at sea the wind blows stronger and steadier than on land.${w>=500?` ${tWhenC()} wind on land and at sea could boil about ${kettles(w)} kettles.`:''}</p><p>Because the wind changes hour by hour, the rest of the grid has to flex around it.</p>`}},
+ {ch:'Making power',h:'Solar, day and night',site:()=>tPick('Wessex solar','sol'),dist:16,pol:.8,only:['sol'],g:['rooftop','power'],
+  B:[{t:()=>`Solar panels turn daylight straight into electricity, with no moving parts.`,L:s=>[[atSite(s,.25),'Solar panels','They face south to catch the most sun']]},
+   {t:()=>{const v=tB('sol');return v>=100?`${tWhenC()} solar farms are making about ${cnt(v)}, ${tPct(v)}% of the power (estimated).`:tDay()?`${tWhenC()} cloud or low sun keeps solar farms near zero, at about ${cnt(v)} (estimated).`:`It’s dark ${tWhen()}, so solar farms make nothing until sunrise.`}}],
+  m:()=>`<p>Panels make the most around midday in summer. The figure is an estimate, because most solar isn’t metered centrally.</p><p>Rooftop panels make plenty more, but the grid can’t see them: a home using its own solar simply takes less from the street. You’ll see that later.</p>`},
+ {ch:'Making power',h:'Steady nuclear',site:()=>tTop('nuc'),dist:22,pol:.82,g:['capacity','carbon'],
+  B:[{t:()=>`Nuclear is the steady one. ${tWhenC()} it’s making ${cnt(tB('nuc'))}, ${tPct(tB('nuc'))}% of the power.`,L:s=>[[atSite(s,.9),s.name,tNow(s)]]},
+   {t:()=>`Splitting uranium atoms gives off heat. The heat makes steam, and the steam spins a turbine and generator.`,L:s=>s.name==='Sizewell B'?[[atHero(s,-170,150,600),'Reactor','Heat from splitting atoms'],[atHero(s,520,120,340),'Turbine hall','Steam spins the generator']]:[]}],
+  m:()=>`<p>While wind and solar rise and fall with the weather, nuclear runs day and night. It gives off almost no carbon, but it can’t quickly speed up or slow down.</p>`},
+ {ch:'Making power',h:'Biomass: wood-pellet power',site:()=>tSite('Drax')||tTop('bio'),dist:18,pol:.8,g:['capacity','carbon'],
+  B:[{t:s=>`Biomass is mostly wood pellets, burnt to make steam.${tOf(s,'Drax')?' Drax, the biggest, used to burn coal.':''}`,L:s=>tOf(s,'Drax')?[[atHero(s,1130,380,330),'Storage domes','Full of wood pellets'],[atHero(s,-645,560,640),'Cooling towers','They turn used steam back to water']]:[[atSite(s),s.name,tNow(s)]]},
+   {t:s=>{const v=tB('bio'),d=tOf(s,'Drax');return`${v<100?`${tWhenC()} biomass is making very little (${cnt(v)})`:`${tWhenC()} biomass makes ${cnt(v)}, ${tPct(v)}% of the power`}${d?(s.out||0)>20?`, with Drax making ${cnt(s.out)}`:', with Drax switched off':''}.`}}],
+  m:s=>{const d=tOf(s,'Drax');return`<p>Britain’s last coal power station closed in 2024.${d?' Drax now burns pellets in all four of its working units.':''} Like nuclear, biomass boils water to spin a turbine.</p><p>Burning wood releases carbon dioxide at the chimney. The industry counts regrowing trees against it, though scientists debate how quickly that balances out.${d?' Under a new contract from 2027, Drax is due to run mainly when power is most needed.':''}</p>`}},
+ {ch:'Making power',h:'Gas fills the gaps',site:()=>tPick('Pembroke','gas'),dist:20,pol:.82,g:['capacity','carbon'],
+  B:[{t:()=>{const v=tB('gas');return v<500?`Gas fills the gaps on calm, dark evenings. ${tWhenC()} it’s barely needed, at ${cnt(v)} (${tPct(v)}%).`:`Gas steps in when wind and sun drop. ${tWhenC()} it’s making ${cnt(v)}, ${tPct(v)}% of the power.`},L:s=>[[atSite(s,.8),s.name,tNow(s)]]},
+   {t:()=>`Gas burns in a turbine, much like a jet engine. The hot exhaust then makes steam for a second turbine.`,L:s=>tOf(s,'Pembroke')?[[atHero(s,-330,-30,380),'Turbine hall','Gas and steam turbines'],[atHero(s,660,610,1000),'Chimneys','Where the used gases leave']]:[]}],
+  m:s=>`<p>Using the heat twice gets more power from the same gas.${tOf(s,'Pembroke')?' Pembroke is one of Europe’s largest gas stations.':''}</p><p>Because gas can start and change quickly, it backs up wind and solar, but burning it releases carbon dioxide.</p>`},
+ {ch:'Making power',h:'Storing power with water',site:()=>tSite('Dinorwig')||tTop('hyd'),dist:20,pol:.82,g:['pumped','battery'],
+  B:[{t:s=>`${esc(s.name)}, inside a mountain in Eryri (Snowdonia), is a giant rechargeable store.`,L:s=>tOf(s,'Dinorwig')?[[atHero(s,60,355,470),'Upper lake','Water pumped up when power is plentiful'],[atHero(s,120,-640,10),'Lower lake','Water rushes down to make power']]:[[atSite(s),s.name,tNow(s)]]},
+   {t:s=>(s.out||0)>50?`${tWhenC()} it’s making ${cnt(s.out)}. It can reach full power within seconds.`:`${tWhenC()} it isn’t generating: it may be resting, or pumping water back up.`,L:s=>[[atSite(s,1),s.name,tNow(s)]]},
+   {t:()=>{const b=tBat();return`Battery sites do the same job as the lake, but run flat sooner.${b?` ${tWhenC()} they’re ${b}.`:''}`}}],
+  m:()=>{const n=tNPS();return`<p>This is <b>pumped hydro</b>. When power is plentiful it pumps water up to the high lake; when demand jumps, the water rushes back down through turbines hidden in the mountain.</p>${n!=null?`<p>Britain’s other hydro stations, mostly in Scotland, are making ${tGW(n)} right now.</p>`:''}`}},
+ {ch:'Moving power',h:'Links across the sea',cam:()=>PH()?[2,4,330,.3,0]:[3,4,262,.4,0],lbl:'ic',hl:()=>HL.dim(),glow:()=>GLOWS.ic(),gw:1.6,veil:.3,g:['interconnector','hvdc'],
+  B:[{t:()=>`The pink cables run under the sea, joining Britain’s grid to its neighbours’.`,L:()=>{const s=SITES.filter(s=>s.t==='ic'&&s.status!=='build'&&s.status!=='closed'&&s.cx!=null&&/Ireland/.test(s.country)).sort((a,b)=>b.z-a.z)[0];return s?[[atMap((s.x+s.cx)/2,(s.z+s.cz)/2),'Interconnector','A cable between two countries’ grids']]:[]}},
+   {t:()=>{const ic=R.ic||0;return`${Math.abs(ic)<50?`${tWhenC()} imports and exports roughly balance.`:ic>0?`${tWhenC()} Great Britain is importing ${cnt(ic)} overall.`:`${tWhenC()} Great Britain is exporting ${cnt(ic)} overall.`} Power usually flows to wherever it’s dearer.`}}],
+  m:()=>{const C=tCountries(),nb=C.filter(([c])=>!/Ireland/.test(c)).length,nm=c=>c==='Northern Ireland'?'Northern Ireland (UK)':c;return`<p>These links are called <b>interconnectors</b>. They reach ${nb} neighbours across the North Sea and Channel, Ireland, and Northern Ireland, which is part of the UK but shares the all-island Irish grid.</p><ul class="tcty">${C.map(([c,v])=>`<li><b>${esc(nm(c))}</b><span>${Math.abs(v)<20?'idle':v>0?`sending ${tGW(v)} to GB`:`taking ${tGW(v)} from GB`}</span></li>`).join('')}</ul>`}},
+ {ch:'Moving power',h:'From station to grid',site:()=>tSite('Drax')||tTop('gas'),dist:18,pol:.8,hl:s=>HL.node(new Set([s.n])),glow:s=>GLOWS.node(new Set([s.n])),g:['voltage','transmission','substation'],
+  B:[{t:s=>`Beside ${esc(s.name)}, transformers raise the voltage from about 20,000 to 400,000 volts for the journey.`,L:s=>tOf(s,'Drax')?[[atHero(s,-400,-120,90),'Transformers','Raise the voltage to 400,000 volts']]:[]},
+   {sc:TNET,t:()=>`The <b>transmission network</b>: the motorways of power, linking big stations to towns and cities.`,v:()=>tKey([['#ffd34d','400,000-volt lines'],['#ff9a3c','275,000-volt lines'],['#4fd6ff','Undersea cables']])}],
+  m:()=>`<p>Voltage is like electrical pressure. At a higher voltage the same power needs less current, so far less is lost as heat on long journeys.</p><p>On the network view, the moving glow shows which way power flows. National Grid owns the lines in England and Wales; SP Energy Networks and SSEN Transmission own them in Scotland. NESO, the National Energy System Operator, runs the whole system.</p>`},
+ {ch:'Moving power',h:'Fifty times a second',cam:UKV,freq:true,hl:()=>HL.kv(),glow:()=>GLOWS.kv(),gw:2.4,veil:.4,lbl:'none',g:['frequency','demand','hvdc'],
+  B:[{t:()=>LITE.on||RM()?`Britain’s grid has one heartbeat: the current swings back and forth <b>50 times a second</b>, or 50 hertz (Hz).`:`Britain’s grid has one heartbeat: <b>50 beats a second</b>, or 50 hertz (Hz). The lines show it, slowed down about 100 times.`,v:vWave,
+    L:()=>{const l=lines.find(l=>/Western/.test(l.name||''))||lines.find(l=>l.kv==='HVDC'&&!l.planned);return l?[[midLine(l),'Undersea cable','Steady current, so it has no beat']]:[]}},
+   {v:vFreq,t:()=>{const f=TOUR.freq,old=f&&Date.now()-Date.parse(f.at)>10*60e3,ok=f&&f.v>=49.8&&f.v<=50.2;return!f?'The live reading isn’t available just now. It normally stays between 49.8 and 50.2 Hz.':`${old?`At ${ukTime(f.at)} it was`:'Right now it’s'} <b>${tHz(f)}</b>, ${ok?'inside':'briefly outside'} the normal range (green).`}},
+   {v:vFreq,d:9,t:()=>`<b>A test:</b> half a million kettles switch on. Supply can’t keep up, so the beat slows.`},
+   {v:vFreq,d:10,t:()=>`Within a second, big batteries push power into the grid.`,late:()=>tourBeacons(['bat'],1.1,true),L:()=>{const s=SITES.filter(s=>s.t==='bat'&&s.status!=='build').sort((a,b)=>b.mw-a.mw)[0];return s?[[atSite(s,0),'Batteries','The first to help',1]]:[]}},
+   {v:vFreq,d:10,t:()=>`Within seconds, water rushes down at Dinorwig, and gas stations raise their output.`,late:()=>tourBeacons(['bat','hyd'],1.1,true),L:()=>{const s=tSite('Dinorwig');return s?[[atSite(s,0),'Pumped hydro','Full power within seconds',1]]:[]}},
+   {v:vFreq,d:9,t:()=>`Back to 50 Hz. The real grid handles events like this every day.`}],
+  m:()=>`<p>Electricity can’t easily be stored in the wires, so supply has to match demand every second. If demand outruns supply, the frequency dips; if supply outruns demand, it rises. Every big generator turns in step with it.</p><p>NESO’s control room keeps it close to 50 Hz, normally within 49.8 to 50.2, by asking stations and batteries to change their output.</p><p>The kettle test is a simplified example, not live: about 1.5 GW of extra demand. A dip this size would be too small to notice, so the slower beat is exaggerated.</p>`},
+ {ch:'Moving power',h:'Wind heading south',cam:()=>{const[x,z]=P(-4.1,56.8);return PH()?[x+1,z+5,175,.68,ISSW()]:[x+3,z+3,146,.74,ISSW()]},hl:()=>HL.b6(),glow:()=>GLOWS.b6(),gw:2.2,beacons:['off','on'],bw:1.15,veil:.45,only:['off','on'],lbl:'none',g:['transmission','power'],
+  B:[{t:()=>{const w=tScotWind();return`Scotland is windy, with far fewer people than England. ${tWhenC()} its wind farms are making ${w<500?'only ':''}about ${cnt(w)}.`},v:()=>tKey([['pin:wind','Wind farm (bigger pin = making more)']])},
+   {t:()=>{const f=R.b6||0;return Math.abs(f)<50?`${tWhenC()} flows across the border are roughly balanced (estimated).`:f>0?`${tWhenC()} about ${cnt(f)} is heading south across the border (estimated).`:`${tWhenC()} the flow has reversed: about ${cnt(f)} is heading north (estimated).`},L:()=>{const l=lines.find(l=>SCOT.has(l.a.id)!==SCOT.has(l.b.id)&&l.kv!=='HVDC');return l?[[midLine(l),'Border lines','Join Scotland’s grid to England’s']]:[]}},
+   {t:()=>`When these lines are full on windy days, some wind farms have to switch off.`}],
+  m:()=>`<p>Carrying power south is one of the grid’s biggest challenges.</p><p>The figure for the border comes from this map’s simple model of the network, not from a measurement.</p>`},
+ {ch:'Delivering power',h:'Down to your street',cam:()=>[HOME.x-.36,HOME.z-.14,PH()?3.9:3.1,ISOP,ISW,HOME.y+.05],street:true,ring:[-.36,-.14,.48],lbl:'none',g:['primary','distsub','distribution','voltage'],
+  B:[{t:()=>`Near homes, substations step the voltage back down in stages.`,L:()=>[[atHome(-660,488,150),'33 kV pole line','33,000 volts, on wooden poles'],[atHome(-650,290,60),'Primary substation','33,000 volts down to 11,000']]},
+   {t:()=>`A buried cable carries 11,000 volts to the green box on your street.`,L:()=>[[atHome(-330,32,46),'Distribution substation','11,000 volts down to 230'],[atHome(-60,-40,8),'Underground cable','Shown here in an open trench']]},
+   {t:()=>`From there, 230 volts runs into every home. That’s what comes out of your sockets.`,L:()=>[[atHome(HOUSE_X[0]-52,36,22),'Meter box','Where power enters the house']]}],
+  m:()=>`<p>The big network’s 400,000 or 275,000 volts is cut to 132,000, then to 33,000 on wooden poles like those behind these houses. You’ve probably walked past a green distribution substation; engineers also call it a secondary substation.</p>${vLadder([3,4,5,6],[0,1,2])}`},
+ {ch:'Delivering power',h:'Inside your home',cam:()=>[HOME.x+.44,HOME.z-.09,PH()?2.9:2.3,ISOP,ISO,HOME.y+.05],street:true,ring:[.44,-.09,.4],lbl:'none',g:['energy','rooftop','heatpump'],
+  B:[{t:()=>`On average a home uses about <b>300 watts</b>. A boiling kettle uses ten times that.`},
+   {t:()=>`Two of these homes make some of their own power${tDay()?'. Watch the dots from their roofs':' in daylight'}.`,L:()=>[[atHome(HOUSE_X[4],70,185),'Solar panels','The home uses this power first']]},
+   {t:()=>`The end house swapped petrol and gas for electricity, so it uses much more.`,L:()=>[[atHome(HOUSE_X[6]+79,66,34),'Car charger','Fills the electric car'],[atHome(HOUSE_X[6]+71,148,36),'Heat pump','Heats the home using electricity']]}],
+  m:()=>`<p>A typical home uses about <b>2,500 kWh</b> a year (a kilowatt-hour, kWh, is 1,000 watts for an hour). Demand jumps when millions put the kettle on at once.</p><p>When homes use their own solar, the grid sees less demand. Charging cars and heating when power is plentiful, such as overnight or on windy days, helps the grid and can cut bills.</p>`},
+ {ch:'Your power',h:'Mixed like water',cam:()=>[HOME.x,HOME.z,12,ISOP,ISO,HOME.y],then:{at:2.6,cam:()=>PH()?[HOME.x-1,HOME.z-6,170,.7,ISO]:[HOME.x-1,HOME.z-6,150,.8,ISO]},streams:true,lbl:'none',g:['grid','power'],
+  B:[{t:()=>`Watch every source pour into this street at once, each in its own colour. On the grid, electricity mixes like water in a pool.`},
+   {t:()=>`So your power is the live mix. Of every 10 kettles boiled ${tWhen()}:`,v:vKettles}],
+  m:()=>`<p>Electricity doesn’t arrive with a label, so the honest answer to “where does my power come from?” is the mix of everything running. More dots mean more power.${tB('sol')<50&&!tDay()?' Solar is zero after dark.':''}</p>`},
+ {ch:'Your power',h:'Over to you',cam:()=>PH()?[-1,1,240,.5,0]:[-1,1,205,.5,0],last:true,g:['carbon'],
+  B:[{t:()=>{const c=tCI();return c?`${tWhenC()} each kWh comes with about <b>${c.v} grams of CO₂</b>: <b>${CI_IDX[c.idx]||'typical'}</b>${c.est?' (our estimate)':''}. The lower it is, the better the time to run the washing machine.`:'That’s your power’s journey, from turbine, reactor or undersea cable to your kettle.'}},
+   {t:()=>`The map is live again. Tap any station, line or town, or press <b>24h</b> to replay the last day.`}],
+  m:()=>{const c=tCI();return`${c&&c.est?'<p>The carbon figure is our estimate from the live mix, as the Carbon Intensity service has none right now.</p>':''}<p>More to try:</p><ul><li>Open <b>Scenarios</b> in the top card and try a what-if, such as <b>Windy winter night</b>.</li><li>Press <b>Imports</b> to see every undersea cable.</li><li>Press <b>Menu</b> at the top for the main menu, where you can start the journey again.</li></ul>`}}];
 
 /* ---------- camera: smooth arcs that end north up (or at the isometric angle), never carrying a turn over ---------- */
-function tourFly(c){const[x,z,d,p,az=0,y=0]=c;if(TOUR.maxD==null)TOUR.maxD=controls.maxDistance;controls.maxDistance=Math.max(TOUR.maxD,d*1.05);FOGX=Math.max(0,d-140);if(typeof LITE!=='undefined'&&LITE.on){liteFly(x,z,Math.max(d,40));return}// the 2D map has no 3D street to zoom into
+function tourFly(c){let[x,z,d,p,az=0,y=0]=c;if(d>60){if(innerHeight<=500&&innerWidth>700)d*=.74;else if(PH()&&!TOUR_STEPS[TOUR.i].last)d*=.86}if(TOUR.maxD==null)TOUR.maxD=controls.maxDistance;controls.maxDistance=Math.max(TOUR.maxD,d*1.05);FOGX=Math.max(0,d-140);if(typeof LITE!=='undefined'&&LITE.on){liteFly(x,z,Math.max(d,40));return}// the 2D map has no 3D street to zoom into
  const tt=new THREE.Vector3(x,y,z),tp=new THREE.Vector3(x+d*Math.sin(p)*Math.sin(az),y+d*Math.cos(p),z+d*Math.sin(p)*Math.cos(az));
  const a=new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target)),b=new THREE.Spherical().setFromVector3(tp.clone().sub(tt));
  tween={t:0,ft:controls.target.clone(),fp:camera.position.clone(),tt,tp,sph:1,a,b,dur:RM()?.01:2.2}}
@@ -157,7 +211,8 @@ function tourPres(on){
 function tourLayers(st,site){const base=TPM.saved?TPM.saved.f:state.f,want={};for(const k in TYPES)want[k]=st.only?(st.only.includes(k)?1:0):k==='coal'?0:base[k];if(site)want[site.t]=1;
  let ch=false;for(const k in want)if(!!state.f[k]!==!!want[k]){state.f[k]=want[k];ch=true}if(ch){applyFilters();syncUI()}}
 function tourLabels(st,site){if(st.last){LBLF=null;return}
- LBLF=(L,z)=>{if(st.lbl==='none')return 0;if(site&&L.cls==='site'&&L.text===site.name)return 2;if(st.street&&L.cls==='street')return 2;
+ LBLF=(L,z)=>{if(st.lbl==='none')return 0;if(site&&L.cls==='site'&&L.text===site.name)return POP.L.length||L.node?0:2;   // a pop-out already names it
+  if(st.street&&L.cls==='street')return 2;
   if(L.cls==='city')return MAJOR.has(L.text)?1:0;if(st.lbl==='ic'&&L.cls==='country')return 1;return 0}}
 // the last stop: everything back to how the map normally starts, showing live data
 function tourLive(){if(TPM.saved){for(const k in TYPES)TPM.saved.f[k]=1;TPM.saved.lf={oh:1,ug:1,ss:1};TPM.saved.tod='auto';TPM.saved.wx='live'}tourPres(false);
@@ -203,26 +258,26 @@ function tourHalo(on){if(!on){if(HALO.m)HALO.m.visible=false;return}
  HALO.m.position.set(HOME.x+.15,HOME.y+.12,HOME.z-.1);HALO.m.visible=true}
 
 /* ---------- the 50 Hz test: switch on half a million kettles (about 1.5 GW) and watch the grid respond ---------- */
-// a simplified picture, not a live event: frequency dips, batteries answer within a second, pumped hydro within seconds
-function fqStart(){if(TOUR.sim&&performance.now()-TOUR.sim.t0<11e3)return;TOUR.sim={t0:performance.now(),ph:-1};const b=$('tourBody').querySelector('.fqgo');if(b)b.disabled=true}
-function fqSim(){const S=TOUR.sim;if(!S)return null;const t=(performance.now()-S.t0)/1e3;if(t>12){TOUR.sim=null;const b=$('tourBody').querySelector('.fqgo');if(b)b.disabled=false;tourBeacons(null);return null}
- const f=t<1.2?50-.17*(t/1.2):50-.17*Math.exp(-(t-1.2)/2.4),ph=t<1.2?0:t<3.5?1:t<8?2:3;
- if(ph!==S.ph){S.ph=ph;const m=$('fqMsg');if(ph===1)tourBeacons(['bat'],1.1,true);if(ph===2)tourBeacons(['bat','hyd'],1.1,true);
-  if(m)m.textContent=['Half a million kettles switch on: about 1.5 GW more demand in a moment. Supply can’t keep up, so the frequency starts to fall.','Within a second, big batteries (indigo pins) push power into the grid, and the spinning generators slow a touch, giving up a little of their energy.','Within seconds, pumped hydro (blue drops) such as Dinorwig opens up, and gas stations raise their output.','Back to 50 Hz. This was a simplified example; the real grid handles events like this every day.'][ph]}
- return f}
-function fqDraw(v){const n=document.getElementById('fqNeedle'),bm=document.getElementById('fqBeam'),t=document.getElementById('fqVal');if(!n)return;const a=clamp((v-50)/.5,-1,1)*80;
- n.setAttribute('transform',`rotate(${a.toFixed(1)} 60 62)`);if(bm)bm.setAttribute('transform',`rotate(${(clamp((v-50)/.2,-1,1)*14).toFixed(1)} 60 26)`);if(t)t.textContent=v.toFixed(2)}
+// a simplified picture, not a live event. Each beat has a frequency to settle at; the visitor (or Play) decides when to go on
+const FQ_AT=[50,50,49.83,49.89,49.96,50];
+function fqTick(dt){const k=TOUR.k;if(k<2){TOUR.sim=null;return}const to=FQ_AT[k];if(TOUR.sim==null)TOUR.sim=FQ_AT[k-1];
+ const d=to-TOUR.sim;TOUR.sim=RM()?to:TOUR.sim+Math.sign(d)*Math.min(Math.abs(d),dt*.06);fqDraw(TOUR.sim)}
+// the grid's heartbeat: one soft pulse every two seconds, about 100 times slower than the real thing. A dip in the test slows it, exaggerated.
+// Never more than three flashes a second (WCAG 2.3.1); steady for visitors who ask for less motion
+const PULSE_HZ=.5;
+function pulseTick(dt){const sp=TOUR.sim==null?1:clamp(1+(TOUR.sim-50)*2.6,.5,1);TOUR.ph=(TOUR.ph+dt*PULSE_HZ*sp)%1;const b=RM()?.7:.5-.5*Math.cos(TOUR.ph*2*Math.PI);GLOW.p.value=b;
+ const w=document.getElementById('tWv');if(w&&!RM())w.setAttribute('transform',`translate(${(-80*TOUR.ph).toFixed(1)})`);return b}
+function fqDraw(v){const n=document.getElementById('fqNeedle'),t=document.getElementById('fqVal');if(!n)return;const a=clamp((v-50)/.5,-1,1)*80;
+ n.setAttribute('transform',`rotate(${a.toFixed(1)} 60 62)`);if(t)t.textContent=v.toFixed(2)}
 
 /* ---------- a dark veil over the map, so lit lines and pins stand out on wide views ---------- */
 const VEIL={m:null,a:0,t:0};
 function tourVeil(a){VEIL.t=a||0;if(!VEIL.m&&a){let y=0;for(let x=-45;x<=45;x+=1.5)for(let z=-70;z<=62;z+=1.5)y=Math.max(y,groundY(x,z));
-  VEIL.m=new THREE.Mesh(new THREE.PlaneGeometry(4000,4000).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0x07131c,transparent:true,opacity:0,depthWrite:false,toneMapped:false,fog:false}));
+  VEIL.m=new THREE.Mesh(new THREE.PlaneGeometry(4000,4000,40,40).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0x07131c,transparent:true,opacity:0,depthWrite:false,toneMapped:false,fog:false}));
   VEIL.m.position.y=y+.6;VEIL.m.renderOrder=2;VEIL.m.frustumCulled=false;VEIL.m.visible=false;scene.add(VEIL.m)}
  if(GLOW.m)GLOW.m.material.depthTest=!VEIL.t}
-// the second camera move of a stop, after a pause or when the visitor asks for it
-function tourStage2(){const s2=TOUR.stage2;if(!s2||TOUR.s2done)return;TOUR.s2done=true;if(s2.veil!=null)tourVeil(s2.veil);tourFly(s2.cam());
- if(s2.ring===0)tourRing(0,0,0,0,'#fff');if(s2.hl)LHL.f=s2.hl();if(s2.glow)tourGlow(s2.glow(),s2.gw||1);
- if(s2.prompt){tourText(true,true);TOUR.el=0;TOUR.dur=clamp($('tourBody').textContent.split(/\s+/).length/3.2+4,9,24);if($('tourBody').contains(document.activeElement)||document.activeElement===document.body)$('tourNext').focus({preventScroll:true})}}
+// the second camera move of a stop, after a pause or when the visitor moves on
+function tourStage2(){const s2=TOUR.stage2;if(!s2||TOUR.s2done)return;TOUR.s2done=true;tourFly(s2.cam())}
 
 /* ---------- map effects: pulsing marker, streams of light ---------- */
 function tourRing(x,y,z,r,c){if(!TOUR.ring){const m=new THREE.Mesh(new THREE.RingGeometry(.82,1,64).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({transparent:true,depthWrite:false,toneMapped:false,side:THREE.DoubleSide}));
@@ -240,68 +295,127 @@ function tourTick(){const now=performance.now(),rt=Math.min(.5,(now-(TOUR.last||
  // the pulse on the marker, and lit lines breathing
  if(TOUR.ring&&TOUR.ringS>0){TOUR.ring.forEach((m,k)=>{const f=rm?.4:((t*.7+k*.5)%1);m.scale.setScalar(TOUR.ringS*(1+f*.45));m.material.opacity=.9*(1-f)})}
  if(GLOW.t)GLOW.t.value=rm?0:t;
- if(LHL.f){const b=rm?1:.75+.25*Math.sin(t*3);_hl.setRGB(1*b,.84*b,.3*b);_hl2.setRGB(.95*b,.6*b,.28*b)}
+ let pb=null;if(st.freq){fqTick(dt);pb=pulseTick(dt)}else GLOW.p.value=-1;LHL.still=!!st.freq;
+ if(LHL.f){const b=pb!=null?.45+.55*pb:rm?1:.75+.25*Math.sin(t*3);_hl.setRGB(1*b,.84*b,.3*b);_hl2.setRGB(.95*b,.6*b,.28*b)}
  // streams of light into the street
  const S=TOUR.streams;if(S&&S.m.visible){const cd=camera.position.distanceTo(controls.target),r=clamp(cd*.0026,.015,.32);
   for(let k=0;k<S.n;k++){const p=S.P[k],f=rm?(p.ph):((t*.16+p.ph)%1),e=f;
    _trp.set(p.x+(HOME.x-p.x)*e,p.y+(HOME.y-p.y)*e+Math.sin(Math.PI*e)*p.h,p.z+(HOME.z-p.z)*e+Math.sin(Math.PI*e)*p.j*p.d*.15);
    _trs.setScalar(r*(.55+.45*Math.sin(Math.PI*e)));S.m.setMatrixAt(k,_trm.compose(_trp,_trq,_trs))}S.m.instanceMatrix.needsUpdate=true}
  // second camera move within a stop
- TOUR.el+=rt;{const s2=TOUR.stage2;if(s2&&!TOUR.s2done&&TOUR.el>s2.at&&(s2.prompt?TOUR.play:!TOUR.user))tourStage2()}
+ TOUR.el+=rt;{const s2=TOUR.stage2;if(s2&&!TOUR.s2done&&TOUR.el>s2.at&&!TOUR.user)tourStage2()}
+ {const B=st.B[TOUR.k];if(B.late&&!TOUR.lateDone&&TOUR.el>1.8){TOUR.lateDone=true;B.late()}}
  beaTick();if(HALO.m&&HALO.m.visible){const cd=camera.position.distanceTo(controls.target),sz=Math.max(.9,cd*.075)*(rm?1:1+.08*Math.sin(t*2.4));HALO.m.scale.set(sz,sz,1)}
- {const fv=st.freq?fqSim():null;if(fv!=null)fqDraw(fv)}
+ popTick();
  if(VEIL.m){VEIL.a+=(VEIL.t-VEIL.a)*Math.min(1,rm?1:dt*3);VEIL.m.material.opacity=VEIL.a;VEIL.m.visible=VEIL.a>.004}
  // live frequency every 15 seconds on that stop
  if(st.freq&&now-TOUR.fqAt>15e3){TOUR.fqAt=now;tourFreq()}
  // auto-play
- if(TOUR.play){const p=clamp(TOUR.el/TOUR.dur,0,1);$('tourProg').firstChild.style.width=(p*100).toFixed(1)+'%';if(p>=1){if(TOUR.i<TOUR_STEPS.length-1)tourGo(TOUR.i+1);else tourPlay(false)}}}
+ if(TOUR.play){const p=clamp(TOUR.el/TOUR.dur,0,1);$('tourProg').firstChild.style.width=(p*100).toFixed(1)+'%';if(p>=1){if(TOUR.i<TOUR_STEPS.length-1||TOUR.k<st.B.length-1)tourNext();else tourPlay(false)}}}
 async function tourFreq(){try{const iso=d=>new Date(d).toISOString().slice(0,19)+'Z',r=await fetch(`${API}/datasets/FREQ?measurementDateTimeFrom=${iso(Date.now()-3*60e3)}&measurementDateTimeTo=${iso(Date.now())}&format=json`);if(!r.ok)throw 0;
   const d=(await r.json()).data||[],x=d.sort((a,b)=>Date.parse(b.measurementTime)-Date.parse(a.measurementTime))[0];if(x)TOUR.freq={v:+x.frequency,at:x.measurementTime}}catch(e){}
- const st=TOUR_STEPS[TOUR.i];if(st&&st.freq&&!TOUR.sim)tourText(true)}
+ const st=TOUR_STEPS[TOUR.i];if(st&&st.freq&&TOUR.k===1)tourText(true)}
+
+/* ---------- pop-out labels: a short label with a thin line to the thing it describes ----------
+   Each one is placed round its anchor wherever it fits: on screen, clear of the card, the top card, the bottom bar and the others.
+   A label for a fuel pin (4th value 1) keeps off the pin itself. It follows the camera, and hides while the camera is flying. The same words sit in the card for screen readers and the 2D map. */
+const POP={L:[],key:'',svg:null},_pv=new THREE.Vector3();
+function tourPops(list){const key=list.map(l=>l[1]+'|'+l[2]).join('¦');if(key===POP.key)return;POP.key=key;const box=$('tpops');box.innerHTML='<svg aria-hidden="true"></svg>';POP.svg=box.firstChild;
+ POP.L=list.map(([at,h,t,pin])=>{const e=document.createElement('div');e.className='tpop';e.innerHTML=`<b>${esc(h)}</b>${esc(t)}`;box.append(e);
+  POP.svg.insertAdjacentHTML('beforeend','<path/><circle r="5"/>');const c=POP.svg.lastChild;return{at,pin,e,c,p:c.previousSibling,w:e.offsetWidth,h:e.offsetHeight,off:null}})}
+const rHit=(a,b,m=0)=>a[0]<b[2]+m&&a[2]>b[0]-m&&a[1]<b[3]+m&&a[3]>b[1]-m;
+function popTick(){const box=$('tpops'),st=TOUR_STEPS[TOUR.i],B=st&&st.B[TOUR.k],lite=typeof LITE!=='undefined'&&LITE.on;
+ const on=POP.L.length&&!lite&&!tween&&!(B&&B.late&&!TOUR.lateDone)&&!$('tour').hidden;box.classList.toggle('on',!!on);if(!on)return;
+ const W=innerWidth,H=innerHeight,R_=e=>{const r=e.getBoundingClientRect();return r.height&&getComputedStyle(e).visibility!=='hidden'?[r.left,r.top,r.right,r.bottom]:null},block=['tour','hud','bar','gpop'].map(i=>R_($(i))).filter(Boolean),m=8;
+ for(const l of POP.L){const[x,y,z]=l.at();_pv.set(x,y,z).project(camera);l.x=(_pv.x+1)/2*W;l.y=(1-_pv.y)/2*H;l.ok=_pv.z<1&&l.x>4&&l.x<W-4&&l.y>4&&l.y<H-4&&!block.some(b=>rHit([l.x,l.y,l.x,l.y],b))}
+ const put=[],near=labels.filter(L=>L.vis).map(L=>[L.sx-L.w/2,L.sy-L.h-8,L.sx+L.w/2,L.sy-8]);
+ for(const l of POP.L){if(l.ok){
+   const rect=o=>[l.x+o[0],l.y+o[1],l.x+o[0]+l.w,l.y+o[1]+l.h],fits=r=>r[0]>=m&&r[1]>=m&&r[2]<=W-m&&r[3]<=H-m&&!block.some(b=>rHit(r,b,6))&&!(l.pin&&rHit(r,[l.x-30,l.y-84,l.x+30,l.y]))&&!put.some(b=>rHit(r,b,6))&&!POP.L.some(o=>o.ok&&rHit([o.x,o.y,o.x,o.y],r,12));
+   if(!l.off||!fits(rect(l.off))){let best=null,bc=1e9;
+    for(const d of[34,60,95,140,190])for(let a=0;a<16;a++){const t=a*Math.PI/8,c=Math.cos(t),s=Math.sin(t),k=Math.min(Math.abs(c)>.01?(l.w/2)/Math.abs(c):1e9,Math.abs(s)>.01?(l.h/2)/Math.abs(s):1e9)+d,o=[c*k-l.w/2,s*k-l.h/2],r=rect(o);
+     if(!fits(r))continue;let q=Math.abs(d-60)*.5+(s>.1?70:s>-.3?25:0)+near.filter(b=>rHit(r,b,2)).length*90;for(const n of POP.L)if(n!==l&&n.ok)q+=Math.max(0,110-Math.hypot((r[0]+r[2])/2-n.x,(r[1]+r[3])/2-n.y))*.6;
+     if(q<bc){bc=q;best=o}}l.off=best}
+   if(!l.off)l.ok=false;else{const r=rect(l.off);put.push(r);l.r=r;const ex=clamp(l.x,r[0]+10,r[2]-10),ey=clamp(l.y,r[1]+8,r[3]-8);
+    l.e.style.transform=`translate(${r[0].toFixed(1)}px,${r[1].toFixed(1)}px)`;l.p.setAttribute('d',`M${ex.toFixed(1)} ${ey.toFixed(1)}L${l.x.toFixed(1)} ${l.y.toFixed(1)}`);l.c.setAttribute('cx',l.x.toFixed(1));l.c.setAttribute('cy',l.y.toFixed(1))}}
+  const v=l.ok?'visible':'hidden';l.e.style.visibility=l.p.style.visibility=l.c.style.visibility=v}}
+
+/* ---------- glossary pop-out: one word from a station card or the journey, or the whole list ---------- */
+// the definitions live once, in the About panel's glossary (index them by data-g)
+const GP={back:null,g:null};
+const gDef=k=>{const t=document.querySelector(`#about dt[data-g="${k}"]`);return t?[t.textContent,t.nextElementSibling.innerHTML]:null};
+function gOpen(k,from){const el=$('gpop'),st=TOUR_STEPS[TOUR.i],d=k&&gDef(k);GP.back=from||null;GP.g=k;
+ const dl=a=>`<dl>${a.map(gDef).filter(Boolean).map(([t,x])=>`<dt>${t}</dt><dd>${x}</dd>`).join('')}</dl>`,all=[...document.querySelectorAll('#about dt[data-g]')].map(e=>e.dataset.g),here=st&&!$('tour').hidden?st.g||[]:[];
+ $('gpopH').textContent=d?d[0]:'Glossary';
+ $('gpopB').innerHTML=d?`<p>${d[1]}</p><button type="button" class="tmore gall">See the whole glossary</button>`:(here.length?`<h3>For this step</h3>${dl(here)}<h3>More words</h3>`:'')+dl(all.filter(a=>!here.includes(a)));
+ el.hidden=false;const w=Math.min(k?300:360,innerWidth-24);el.style.width=w+'px';el.style.maxHeight=Math.min(k?320:440,innerHeight-24)+'px';$('gpopB').scrollTop=0;
+ const r=from&&from.isConnected?from.getBoundingClientRect():{left:innerWidth/2-w/2,top:innerHeight/2,bottom:innerHeight/2},h=el.offsetHeight,up=r.top-h-8;
+ el.style.left=clamp(r.left,12,innerWidth-w-12)+'px';el.style.top=(up>=12?up:clamp(r.bottom+8,12,Math.max(12,innerHeight-h-12)))+'px';$('gpopX').focus({preventScroll:true})}
+function gClose(refocus){const el=$('gpop');if(el.hidden)return;el.hidden=true;if(!refocus)return;
+ // the card may have been redrawn with new figures since, so look for the same word again
+ const b=GP.back&&GP.back.isConnected?GP.back:GP.g&&document.querySelector(`:is(#card,#tour) [data-g="${GP.g}"]`);(b&&b.offsetParent?b:tourOpen()?$('tourNext'):$('c')).focus({preventScroll:true})}
+function gUI(){$('gpopX').onclick=()=>gClose(true);
+ document.addEventListener('click',e=>{const b=e.target.closest('.gw');if(b){if(!$('gpop').hidden&&GP.back===b)gClose(true);else gOpen(b.dataset.g,b)}else if(e.target.closest('.gall'))gOpen(null,GP.back)});
+ document.addEventListener('pointerdown',e=>{if(!e.target.closest('#gpop,.gw,#tourGl'))gClose(false)});
+ $('gpop').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();gClose(true)}
+  else if(e.key==='Tab'){const f=[...$('gpop').querySelectorAll('button,a[href],[tabindex="0"]')],i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}})}
 
 /* ---------- running the tour ---------- */
 function tourOpen(){return !$('tour').hidden}
 function tourStart(i=0){if(typeof mixOpen==='function'&&!$('mixMore').hidden)mixOpen(false);for(const p of PANELS)if(!$(p).hidden)toggle(p,false);if(typeof select==='function')select(null);
- if(TOUR.min==null)TOUR.min=controls.minDistance;$('tour').hidden=false;document.body.classList.add('touring');tourPres(true);tourPlay(false,true);tourGo(i);$('tourNext').focus({preventScroll:true})}
-/* keep each step's subject in the part of the screen the card doesn't cover: the camera's view is shifted
-   (left of the card on wide screens; between the top bar and the card on phones), eased so it never jumps */
+ if(TOUR.min==null)TOUR.min=controls.minDistance;$('tour').hidden=false;document.body.classList.add('touring');tourPres(true);tourPlay(false,true);gClose(false);tourGo(i);$('tourNext').focus({preventScroll:true})}
+/* keep each step's subject in the part of the screen above the card: the camera's view is shifted, eased so it never jumps.
+   Opening "Read more" covers a little of the map instead of moving it */
 const TVO={x:0,y:0,on:false};
 function tourView(on){const w=innerWidth,h=innerHeight;let tx=0,ty=0;
- if(on){const c=$('tour').getBoundingClientRect();if(c.height){if(w>700)tx=(w-c.left)/2;else{const top=$('hud').getBoundingClientRect().bottom;ty=h/2-(top+c.top)/2}}}
+ if(on){const c=$('tour').getBoundingClientRect();if(c.height&&w>700&&h<=500){tx=-c.right/2;/* a phone on its side: the card is on the left */}else if(c.height){const top=w>700?0:$('hud').getBoundingClientRect().bottom;ty=TOUR.more?TVO.ty||0:h/2-(top+c.top)/2;TVO.ty=ty}}
  const k=RM()||!TVO.on?1:.12;TVO.x+=(tx-TVO.x)*k;TVO.y+=(ty-TVO.y)*k;
  if(Math.abs(TVO.x)<.5&&Math.abs(TVO.y)<.5&&!on){if(TVO.on){camera.clearViewOffset();TVO.on=false;TVO.x=TVO.y=0}return}
  camera.setViewOffset(w,h,TVO.x,TVO.y,w,h);TVO.on=true}
-function tourEnd(){const wasLast=TOUR.i===TOUR_STEPS.length-1;$('tour').hidden=true;TVO.x=TVO.y=0;tourView(false);document.body.classList.remove('touring');TOUR.i=-1;tourPlay(false,true);LHL.f=null;tourGlow(null);tourStreams(false);tourBeacons(null);tourVeil(0);VEIL.a=0;if(VEIL.m)VEIL.m.visible=false;LBLF=null;if(wasLast)tourLive();else tourPres(false);if(TOUR.ring)TOUR.ring.forEach(m=>m.visible=false);
+function tourEnd(){const wasLast=TOUR.i===TOUR_STEPS.length-1;$('tour').hidden=true;gClose(false);tourPops([]);$('tpops').classList.remove('on');GLOW.p.value=-1;LHL.still=false;TVO.x=TVO.y=0;tourView(false);document.body.classList.remove('touring');TOUR.i=-1;tourPlay(false,true);LHL.f=null;tourGlow(null);tourStreams(false);tourBeacons(null);tourVeil(0);VEIL.a=0;if(VEIL.m)VEIL.m.visible=false;LBLF=null;if(wasLast)tourLive();else tourPres(false);if(TOUR.ring)TOUR.ring.forEach(m=>m.visible=false);
  if(TOUR.maxD!=null){controls.maxDistance=TOUR.maxD;TOUR.maxD=null}FOGX=0;
  if(TOUR.min!=null){controls.minDistance=Math.max(controls.minDistance,TOUR.min);TOUR.min=null}
  const b=$('tourBtn');(b&&b.offsetParent?b:$('c')).focus({preventScroll:true})}
 function tourPlay(on,quiet){TOUR.play=!!on;const b=$('tourPlay');b.setAttribute('aria-pressed',TOUR.play);b.innerHTML=TOUR.play?'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4h3v12H6zM11 4h3v12h-3z"/></svg><span>Pause</span>':'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z"/></svg><span>Play</span>';
  $('tourProg').hidden=!TOUR.play;if(TOUR.play&&!quiet){TOUR.user=false;TOUR.el=Math.min(TOUR.el,TOUR.dur*.6)}}
-function tourGo(i){const S=TOUR_STEPS;i=clamp(i,0,S.length-1);TOUR.i=i;const st=S[i];let site=null,cam;TOUR.user=false;TOUR.el=0;TOUR.html='';
+// k: which beat to land on; -1 for the last (used by Back)
+function tourGo(i,k=0){const S=TOUR_STEPS;i=clamp(i,0,S.length-1);TOUR.i=i;const st=S[i];TOUR.k=k<0?st.B.length-1:clamp(k,0,st.B.length-1);
  if(st.last)tourLive();else tourPres(true);
- if(st.site){site=st.site();if(site){const[cx,cz]=tCentre(site);cam=[cx,cz,(st.dist||14)*(PH()?1.3:1),st.pol||.85,0,Math.max(0,groundY(cx,cz))]}}
- if(!st.last)tourLayers(st,site);tourLabels(st,site);
- if(!cam&&st.cam)cam=st.cam();
+ const site=st.site?st.site():null;if(!st.last)tourLayers(st,site);
  if(st.street||st.streams){controls.minDistance=1.2}else if(TOUR.min!=null)controls.minDistance=TOUR.min;
- TOUR.stage2=st.then||null;TOUR.s2done=false;TOUR.sim=null;tourVeil(st.veil||0);
- if(cam)tourFly(cam);tourBeacons(st.beacons||null,st.bw||1);
+ TOUR.stage2=st.then||null;TOUR.s2done=false;TOUR.sim=null;TOUR.ph=0;if(st.freq)TOUR.fqAt=0;
+ $('tourN').textContent=st.ch?`${st.ch} · ${i+1} of ${S.length}`:`${i+1} of ${S.length}`;$('tourH').textContent=st.h;
+ tourScene(st,site);tourStreams(!!st.streams);tourBeat(TOUR.k,true)}
+// what the map shows for the current beat: the stop's own scene, or the beat's if it has one
+function tourScene(st,site){const sc=st.B[TOUR.k].sc||null,v=sc?{...st,...sc}:st;TOUR.sc=sc;if(sc&&sc.site===0)site=null;tourLabels(v,site);let cam=null;
+ if(v.site&&site){const[cx,cz]=tCentre(site);cam=[cx,cz,(st.dist||14)*(PH()?1.3:1),st.pol||.85,0,Math.max(0,groundY(cx,cz))]}else if(v.cam)cam=v.cam();
+ tourVeil(v.veil||0);if(cam)tourFly(cam);tourBeacons(v.beacons||null,v.bw||1);
  // marker: the station's plot, or the street
  if(site){const[cx,cz]=tCentre(site);tourRing(cx,groundY(cx,cz)+.12,cz,clamp(Math.sqrt(site.mw)/22,.9,2.6),TYPES[site.t].c)}
  else if(st.street){const[dx,dz,r]=st.ring||[.15,-.05,.95];tourRing(HOME.x+dx,HOME.y+.01,HOME.z+dz,r,'#ffd24a')}else tourRing(0,0,0,0,'#fff');
- LHL.f=st.hl?st.hl(site):null;tourGlow(st.glow?st.glow(site):null,st.gw||1);tourStreams(!!st.streams);if(st.freq){TOUR.fqAt=0}
- const ch=S.map(s=>s.ch).filter((c,k,a)=>c&&a.indexOf(c)===k);
- $('tourN').textContent=st.ch?`${st.ch} · ${i+1} of ${S.length}`:`${i+1} of ${S.length}`;$('tourH').textContent=st.h;tourText(false,true);
- $('tourBack').disabled=i===0;$('tourNext').textContent=i===S.length-1?'Finish':'Next';
- $('tourDots').innerHTML=S.map((s,k)=>`<i class="${k===i?'on':k<i?'done':''}${k&&s.ch!==S[k-1].ch?' gap':''}"></i>`).join('');
- const words=$('tourBody').textContent.split(/\s+/).length;TOUR.dur=clamp(words/3.2+4,9,24)+(st.then?st.then.at:0);$('tourProg').firstChild.style.width='0%'}
-function tourText(force,anim){if(TOUR.i<0||(TOUR.sim&&!force))return;const st=TOUR_STEPS[TOUR.i],s=st.site?st.site():null;let h;try{h=st.b(s||{name:'',out:0})}catch(e){h='<p>Figures are still loading.</p>'}
- if(typeof LITE!=='undefined'&&LITE.on&&(st.beacons||st.streams||st.street))h='<p class="mute">The simple 2D map doesn’t draw the fuel pins, streams of light or example street described here; turn off “2D map (lite)” in Menu → Settings to see them.</p>'+h;
- if(!(R.demand>0)&&!st.last&&!st.nofig)h='<p class="mute">Live figures are temporarily unavailable, so some numbers may read zero. Try again shortly, or press 24h to replay the last day.</p>'+h;
- if(h===TOUR.html&&!force)return;TOUR.html=h;$('tourBody').innerHTML=h;
+ LHL.f=v.hl?v.hl(site):null;tourGlow(v.glow?v.glow(site):null,v.gw||1)}
+// one beat: its text, labels and dots
+function tourBeat(k,fresh){const st=TOUR_STEPS[TOUR.i],n=st.B.length,B=st.B[k],last=TOUR.i===TOUR_STEPS.length-1&&k===n-1;TOUR.k=k;TOUR.el=0;TOUR.user=false;TOUR.html='';TOUR.more=false;TOUR.lateDone=false;gClose(false);
+ if(!fresh){if((B.sc||null)!==TOUR.sc)tourScene(st,st.site?st.site():null);if(st.freq&&B.sim!==0){TOUR.sim=null;tourBeacons(k===4?['bat']:null,1.1,true)}}
+ if(k>0)tourStage2();
+ tourText(false,true);$('tourBody').scrollTop=0;$('tourBack').disabled=TOUR.i===0&&k===0;$('tourNext').textContent=last?'Finish':'Next';
+ $('tourDots').innerHTML=n>1?st.B.map((b,j)=>`<i class="${j===k?'on':j<k?'done':''}"></i>`).join(''):'';$('tourDotsT').textContent=n>1?`Part ${k+1} of ${n}`:'';
+ const words=$('tourBody').textContent.split(/\s+/).length;TOUR.dur=Math.max(B.d||0,clamp(words/3+3,6,22))+(st.then&&k===0?st.then.at+4:0);$('tourProg').firstChild.style.width='0%'}
+function tourNext(){const n=TOUR_STEPS[TOUR.i].B.length;if(TOUR.k<n-1)tourBeat(TOUR.k+1);else if(TOUR.i<TOUR_STEPS.length-1)tourGo(TOUR.i+1);else tourEnd()}
+function tourBack(){if(TOUR.k>0)tourBeat(TOUR.k-1);else if(TOUR.i>0)tourGo(TOUR.i-1,-1)}
+function tourText(force,anim){if(TOUR.i<0)return;const st=TOUR_STEPS[TOUR.i],B=st.B[TOUR.k],s=(st.site?st.site():null)||{name:'',out:0},lite=typeof LITE!=='undefined'&&LITE.on;let h,L=[];
+ try{L=B.L?B.L(s):[];h=`${B.v===vFreq?`${B.v(s)}<p>${B.t(s)} `:`<p>${B.t(s)} `}`}catch(e){L=[];h='<p>Figures are still loading. '}
+ if(!(R.demand>0)&&!st.last&&!st.nofig)h='<p class="mute">Live figures are temporarily unavailable, so some may read zero.</p>'+h;
+ const more=st.m;h+=`${more?`<button type="button" class="tmore" id="tourMore" aria-expanded="${TOUR.more}">${TOUR.more?'Show less':'Read more'}</button>`:''}</p>`;
+ try{if(B.v&&B.v!==vFreq)h+=B.v(s)}catch(e){}
+ // the labels' words, for screen readers; on the 2D map everyone sees them, because it can't point at the 3D models
+ if(L.length)h+=`<ul class="${lite?'tlist2':'vh'}" aria-label="On the map">${L.map(([,a,b])=>`<li><b>${esc(a)}</b>: ${esc(b)}</li>`).join('')}</ul>`;
+ if(TOUR.more){let x='';try{x=st.m(s)}catch(e){}h+=`<div class="tmoreb">${x}${lite&&(st.beacons||st.streams||st.street||st.freq)?'<p class="mute">The simple 2D map doesn’t draw the pins, pulses, streams of light or example street described here. Turn off “2D map (lite)” in Menu → Settings to see them.</p>':''}</div>`}
+ $('tour').classList.toggle('more',TOUR.more);tourPops(L);
+ if(h===TOUR.html&&!force)return;const f=document.activeElement&&document.activeElement.id==='tourMore';TOUR.html=h;$('tourBody').innerHTML=h;if(f&&$('tourMore'))$('tourMore').focus({preventScroll:true});
  if(anim&&!RM())$('tourBody').querySelectorAll('.cnt').forEach(el=>{const v=+el.dataset.v,t0=performance.now(),f=()=>{const k=Math.min(1,(performance.now()-t0)/900),e=1-(1-k)**3;el.textContent=(v*e).toFixed(1);if(k<1&&el.isConnected)requestAnimationFrame(f)};el.textContent='0.0';requestAnimationFrame(f)})}
-function tourUI(){$('tourBack').onclick=()=>tourGo(TOUR.i-1);$('tourNext').onclick=()=>TOUR.i>=TOUR_STEPS.length-1?tourEnd():tourGo(TOUR.i+1);$('tourX').onclick=tourEnd;
- $('tourPlay').onclick=()=>tourPlay(!TOUR.play);$('tourBody').addEventListener('click',e=>{if(e.target.closest('.t2go'))tourStage2();if(e.target.closest('.fqgo'))fqStart()});$('tourBtn').onclick=()=>tourStart(0);tourPlay(false,true);
+function tourUI(){const last=()=>TOUR.i===TOUR_STEPS.length-1&&TOUR.k===TOUR_STEPS[TOUR.i].B.length-1;gUI();$('tourBack').onclick=tourBack;$('tourNext').onclick=tourNext;$('tourGl').onclick=()=>$('gpop').hidden?gOpen(null,$('tourGl')):gClose(true);$('tourX').onclick=tourEnd;
+ $('tourPlay').onclick=()=>tourPlay(!TOUR.play);$('tourBody').addEventListener('click',e=>{if(e.target.closest('#tourMore')){TOUR.more=!TOUR.more;if(TOUR.play)tourPlay(false);tourText(true);if(!TOUR.more)$('tourBody').scrollTop=0}});$('tourBtn').onclick=()=>tourStart(0);tourPlay(false,true);
  // taking over the map pauses the drift and auto-play until the next stop
  const take=()=>{if(TOUR.i<0)return;TOUR.user=true;if(TOUR.play)tourPlay(false)};$('c').addEventListener('pointerdown',take);$('c').addEventListener('wheel',take,{passive:true});
- $('tour').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();tourEnd()}else if(e.key==='ArrowRight'&&!/INPUT|SELECT/.test(e.target.tagName)){tourGo(TOUR.i+1)}else if(e.key==='ArrowLeft'){tourGo(TOUR.i-1)}});
- addEventListener('keydown',e=>{if(!tourOpen()||$('tour').contains(e.target)||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight'&&e.shiftKey)tourGo(TOUR.i+1);else if(e.key==='ArrowLeft'&&e.shiftKey)tourGo(TOUR.i-1)})}
+ $('tour').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();tourEnd()}else if(e.key==='ArrowRight'&&!/INPUT|SELECT/.test(e.target.tagName)){if(!last())tourNext()}else if(e.key==='ArrowLeft'){tourBack()}});
+ addEventListener('keydown',e=>{if(!tourOpen()||$('tour').contains(e.target)||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight'&&e.shiftKey){if(!last())tourNext()}else if(e.key==='ArrowLeft'&&e.shiftKey)tourBack()})}

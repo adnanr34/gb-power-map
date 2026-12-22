@@ -1,7 +1,7 @@
 const {chromium}=require('playwright');const S=__dirname+'/out/';const fs=require('fs');
 const [VW,VH,TAG]=[+process.argv[2],+process.argv[3],process.argv[4]];
 (async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
- const p=await (await b.newContext({viewport:{width:VW,height:VH}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+ const p=await (await b.newContext({viewport:{width:VW,height:VH}})).newPage();const errs=[];p.setDefaultTimeout(120000);p.on('pageerror',e=>errs.push(e.message));
  await p.addInitScript(()=>{localStorage.setItem('gbmap.liteAsked','1')});const {execFileSync}=require('child_process');await p.route(/(carbonintensity\.org\.uk|data\.elexon\.co\.uk)/,async r=>{try{const body=execFileSync('curl',['-s','--max-time','20',r.request().url()]);await r.fulfill({body,contentType:'application/json'})}catch(e){await r.abort()}});
  await p.route('**/three.min.js',r=>r.fulfill({body:fs.readFileSync(__dirname+'/node_modules/three/build/three.min.js'),contentType:'text/javascript'}));
  await p.route('**/OrbitControls.js',r=>r.fulfill({body:fs.readFileSync(__dirname+'/node_modules/three/examples/js/controls/OrbitControls.js'),contentType:'text/javascript'}));

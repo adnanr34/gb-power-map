@@ -4,6 +4,18 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the map's main menu and About panel matches the newest entry here.
 
+## v0.17.0 (22 December 2026)
+A journey that's easier to follow: one short idea at a time, with labels on the map instead of long text beside it.
+- **Smaller card:** each press of Next shows one short idea, with small dots for how many are left in that step. On phones the card takes about a quarter to a third of the screen instead of half, and nothing needs scrolling at normal text size. On larger screens it's a slim caption at the bottom centre. The longer explanations are behind "Read more".
+- **Pop-out labels:** one or two at a time, each with a thin line to the thing it describes. They follow the camera, stay on screen and keep clear of the panels. Screen readers read them out, and the 2D lite map shows them as text.
+- **Fifty times a second:** the whole network now pulses together, slowed down about 100 times, while the undersea direct-current cables stay steady. The kettle test is its own set of steps, one line at a time beside the dial, and waits for you; the pulse slows during the dip (exaggerated so it can be seen). The battery and hydro pins appear after the line that explains them. Nothing pulses for visitors who ask for reduced motion.
+- **From station to grid:** Next zooms out to the network, Next again moves on, and Back reverses it.
+- **Down to your street and Inside your home:** labels for the 33 kV pole line, primary substation, underground cable, distribution substation, meter box, solar panels, car charger and heat pump. The heat pump has moved from behind the end house to its side wall, where it can be seen.
+- **Links across the sea:** the cables are pinker, and the text says so. **Storing power with water:** says plainly that battery sites do the same job as the lake but run flat sooner.
+- **Keys:** wind farms are shown by their pin instead of a blue bar, and the kettles by kettles.
+- **Glossary:** a button in the journey, with that step's words first, and words with a dotted underline in station cards that explain themselves when tapped. New entries: grid, voltage, frequency, high-voltage DC cable, substation, primary substation, distribution substation, battery storage and heat pump.
+- Fixed: country names running off the edge of phones during the journey, and dark stripes and a pale, sharp-edged patch that could appear when the camera was pulled right back (seen on our software test graphics). On a phone held sideways, the journey card now sits at the left so the map gets the rest.
+
 ## v0.16.0 (22 December 2026, commit [bb7f8f3](https://github.com/adnanr34/gb-power-map/commit/bb7f8f3))
 Polish: the best-known stations, your street, the two other art styles and the wind get their finishing touches, and the carbon question has an answer even when the carbon service is down.
 - **Carbon figure when the service is down:** the Carbon Intensity service has been failing since 19 December. The map now says so and shows its own figure, marked as an estimate, in the bottom bar, the full mix panel, the text view and the end of the journey. It multiplies the live mix by the service's own published carbon factor for each fuel (links to Norway, Belgium and Denmark are left out because it publishes none for them). Tested against 658 half-hours the service published on 14 days between August and December 2026, it was typically within 15 g, 9 times in 10 within 27 g, and gave the same low/moderate/high rating 82% of the time. The service's own figure comes back by itself when it recovers.

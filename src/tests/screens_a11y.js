@@ -13,6 +13,8 @@ const {chromium}=require('playwright');const fs=require('fs');const S=__dirname+
  await axe('main menu');await ck('wlGo');await axe('map');
  await ck('mixTap');await axe('full mix');console.log('  carbon:',await p.evaluate(()=>document.querySelector('.citile')?.innerText.replace(/\s+/g,' ')));await p.screenshot({path:S+T+'_mix.png'});
  await p.evaluate(()=>__W().tourStart(0));await p.waitForTimeout(400);console.log('  journey closes the mix panel:',await p.evaluate(()=>document.getElementById('mixMore').hidden));await axe('journey');
+ for(const[i,k,n]of[[4,1,'journey labels'],[10,2,'journey kettle test'],[12,0,'journey street']]){await p.evaluate(([i,k])=>__W().tourGo(i,k),[i,k]);await p.waitForTimeout(3500);await axe(n)}
+ await p.evaluate(()=>document.getElementById('tourMore').click());await axe('journey, read more');await p.evaluate(()=>document.getElementById('tourGl').click());await p.waitForTimeout(400);await axe('journey glossary');await p.keyboard.press('Escape');
  await p.evaluate(()=>__W().tourGo(15));await axe('journey end');await p.keyboard.press('Escape');await p.evaluate(()=>document.getElementById('tourClose')?.click());
  await find('hinkley');await axe('station card');console.log('  card:',await p.evaluate(()=>document.getElementById('card').innerText.replace(/\s+/g,' ').slice(0,300)));await p.keyboard.press('Escape');
  await ck('layersBtn');await p.evaluate(()=>{const c=document.getElementById('ciT');if(!c.checked)c.click()});await axe('layers with carbon map');await ck('layersBtn');

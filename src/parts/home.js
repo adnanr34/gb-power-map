@@ -1,5 +1,5 @@
 /* ---------- "your street": a Blender neighbourhood (parts/street.js) showing the hidden half of the grid ----------
-   primary substation -> underground cable -> green street substation -> houses, with glowing dots for the power;
+   primary substation -> underground cable -> green distribution substation -> houses, with glowing dots for the power;
    on sunny days dots also run from the rooftop panels into their own houses (rooftop solar is used at home first) */
 const HOME={lon:-1.0,lat:52.36,x:0,z:0,y:0,sc:1,g:null,mats:null,dots:null,paths:[],lt:0,state:null,err:null};
 function homeMats(){const B=c=>new THREE.MeshBasicMaterial({color:c,toneMapped:false});

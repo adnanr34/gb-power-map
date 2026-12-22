@@ -40,7 +40,8 @@ Each script takes `width height tag`. It writes screenshots to `src/tests/out/` 
 | Script | What it checks |
 |---|---|
 | `smoke.js` | Main features: replay, scenarios, text view, share |
-| `journey.js` | All journey steps; the Next button stays visible |
+| `journey.js` | Every beat of the journey: nothing scrolls, Next stays visible, labels stay on screen and off the panels (`node journey.js 390 844 m 0-7 [live.json]`; run the steps in ranges, 0 to 15, because all of them take over five minutes) |
+| `beats.js` | How the journey behaves: Next, Back and Play, the 50 Hz pulse, the glossary, words in station cards, the 2D map (skips 3D drawing, so it's quick) |
 | `journey_a11y.js` | Restoring settings after the journey, and an axe accessibility audit |
 | `menu_return.js` | ☰ → Main menu mid-journey, restoring settings, and axe |
 | `widths.js` | Six screen widths, for overflow |
@@ -49,7 +50,7 @@ Each script takes `width height tag`. It writes screenshots to `src/tests/out/` 
 | `replay_text.js` | Replay text and the no-data note |
 | `lite_map.js` | The 2D lite map |
 | `layout.js` | Seven screen sizes: panels under their buttons, the bar's groups, the folding top card, the hint (skips 3D drawing, so it's quick) |
-| `screens_a11y.js` | Axe on 10 main screens with the carbon service down (`node screens_a11y.js 1280 800 d [live.json]`); takes about a minute |
+| `screens_a11y.js` | Axe on 15 main screens with the carbon service down (`node screens_a11y.js 1280 800 d [live.json]`); takes about a minute |
 | `shots.js` | Not a test: close-up pictures by name (`node shots.js drax,street,cel`; the names are in the file) for judging looks |
 | `visit.js` | A visitor walk-through with the carbon service down (`node visit.js 390 844 adult [live.json]`): prints what each panel says and takes pictures |
 

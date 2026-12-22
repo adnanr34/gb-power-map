@@ -37,9 +37,9 @@ function buildLineBatches(){const P=allParts(),W=Math.max(2,P.length*2),flt=rend
   const me=new THREE.Mesh(geo,m);me.frustumCulled=false;scene.add(me);mesh[st]=me}
  LB={P,data,tex,flt,mesh};syncLines()}
 // LHL.f, when set (by the guided tour), recolours lines: lit ones glow, the rest dim
-const LHL={f:null};
+const LHL={f:null,still:false};   // still: no dots along the lines (the 50 Hz step shows a shared pulse instead)
 function syncLines(){if(!LB)return;const d=LB.data,k=LB.flt?1:255,H=LHL.f;
- for(const p of LB.P){const j=p.id*8;p.off-=Math.floor(p.off);const C=H?H(p):p.col;d[j]=C.r*k;d[j+1]=C.g*k;d[j+2]=C.b*k;d[j+3]=p.flow*k;d[j+4]=p.off*k;d[j+5]=p.vis?k:0;d[j+6]=p.hi*k}
+ for(const p of LB.P){const j=p.id*8;p.off-=Math.floor(p.off);const C=H?H(p):p.col;d[j]=C.r*k;d[j+1]=C.g*k;d[j+2]=C.b*k;d[j+3]=LHL.still?0:p.flow*k;d[j+4]=p.off*k;d[j+5]=p.vis?k:0;d[j+6]=p.hi*k}
  LB.tex.needsUpdate=true}
 
 // steam: all puffs in one particle system

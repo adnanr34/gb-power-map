@@ -27,7 +27,7 @@ function lpBuild(){
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.computeVertexNormals();
  LP.ter=new THREE.Mesh(g,toy(0xffffff,{vertexColors:true,flatShading:true,roughness:.95,envMapIntensity:.08}));LP.ter.receiveShadow=LP.ter.castShadow=true;LP.ter.userData.lpKeep=1;scene.add(LP.ter);
  // open ocean beyond the relief grid
- LP.floor=new THREE.Mesh(new THREE.PlaneGeometry(3000,3000).rotateX(-Math.PI/2),toy(0x2b86c0,{roughness:1,envMapIntensity:.05}));LP.floor.position.y=-1.25;LP.floor.userData.lpKeep=1;scene.add(LP.floor);
+ LP.floor=new THREE.Mesh(new THREE.PlaneGeometry(3000,3000,40,40).rotateX(-Math.PI/2),toy(0x2b86c0,{roughness:1,envMapIntensity:.05}));LP.floor.position.y=-1.25;LP.floor.userData.lpKeep=1;scene.add(LP.floor);
  // the sea surface: a faceted sheet whose points rise and fall gently, so the facets catch the light differently
  const sg=new THREE.PlaneGeometry(260,300,130,150).rotateX(-Math.PI/2).toNonIndexed(),sp=sg.attributes.position;
  for(let k=0;k<sp.count;k++){const x=sp.getX(k),z=sp.getZ(k);sp.setX(k,x+(lpHash(Math.round(x*7),Math.round(z*7))-.5)*.9);sp.setZ(k,z+(lpHash(Math.round(z*5),Math.round(x*5))-.5)*.9)}
