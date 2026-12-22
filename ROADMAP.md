@@ -286,17 +286,22 @@ Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
    **v0.18.1: The map is the journey (owner's direction, 2026-12-22, after trying v0.18.0).** Testing: A in full with extra focus on speed; B in full for all six visitors. **Suggested model: Opus** (a new way of moving through the journey, on phone, desktop, keyboard and 2D map).
    In the owner's words: "more interactive and less reading. Text should appear as pop out on the map. I don't want this to be a slide show that sits on top of the map!" Reading a box while watching a busy map is "like trying to read subtitles for a foreign movie and missing all the major scenes". This replaces "Drag, hold and choose" and takes in its items 74–77.
 
+   The owner then corrected the "less reading" part: "Reading is fine at appropriate lengths. I just don't want it in the slideshow format that it is in now. There should always be an option to read more/learn more/why? that should be designed in to the sections of the journey. Interactive, engaging and informative is what I want this to be."
+
+   **The goal:** someone leaves understanding how electricity reaches their home, in a context they know. The journey starts and ends in their kitchen (the owner likes this start), and every scene ties back to it: what does this have to do with my kettle?
+
    Rules for every scene:
    - **Doing moves the story on.** The visitor taps, drags or holds something on the map, the map answers, and the next thing to touch glows. There is no journey card and no slide-style Next button
-   - **Words only as pop-outs on the map**, beside the thing they describe: one at a time, about 12 words or fewer, gone once the visitor acts. If the map can show it, don't write it
+   - **Words live on the map**, in pop-outs beside the thing they describe, one at a time. Length follows the idea: usually one or two short sentences, more where it earns its place. Let the map show what it can, and use words for what it can't: why, how, and what it means at home. Never make people read and watch something move at the same time: movement finishes first, or waits
    - **What stays fixed is tiny:** ten dots (jump to a scene), Back, a quiet "Skip" and ×, at the bottom right on desktop and along the bottom on phones. After a few idle seconds the thing to touch pulses again; nobody gets stuck
-   - **"Why?"** on some pop-outs replaces "Read more": two or three sentences that carry on from the words just read, in the same pop-out
+   - **Every scene has a way to learn more**, designed with the scene and not added on. Name it as the question a curious person would ask there ("Why so many volts?", "Why does gas go up and down?"). It opens in the same pop-out, carries straight on from the words just read, is a short paragraph or two, and shows it on the map or in a small picture where that helps. The scene waits while it's open. v0.18.0's "Read more" text often didn't match its caption and sometimes gave too much detail, so rewrite it rather than moving it across
    - The camera frames each thing with room for its pop-out. Pop-outs never cover what they describe, and nothing needs scrolling at 320x640 or 844x390
    - Every touch has a keyboard equivalent and a spoken label, a comfortable tap size (44 px), and works with reduced motion and on the 2D map. A single press can stand in for a hold or a drag. Tapping elsewhere still explores the map without breaking the journey
    - Captions follow the live figures (calm, dark, exporting, north-flowing). Estimates and simplified examples stay labelled
-   - Keep v0.18.0's smooth moves (`FX`). Test scripts that press Next need changing with it. Measure as the design review did: words on screen, touches, and how often the map, not text, shows the idea
+   - Keep v0.18.0's smooth moves (`FX`). Test scripts that press Next need changing with it. Measure as the design review did: touches, words per scene, and how often the map shows the idea
+   - **Test the goal:** after the journey, each of the six visitors explains in their own words how power gets from a power station to their kettle, and why it must be balanced every second. Where one can't, fix that scene
 
-   Before building, show the owner scenes 1 to 3 as pictures on a phone and on desktop. If it's too much for one session, build the new way of moving and scenes 1 to 5 first, and the rest as the next version.
+   Before building, show the owner the full script (what you do, what you read, and the learn-more question and answer for all ten scenes) and scenes 1 to 3 as pictures on a phone and on desktop. If it's too much for one session, build the new way of moving and scenes 1 to 5 first, and the rest as the next version.
 
    The ten scenes (wording is a draft):
    - [ ] 78. **Switch it on:** tap the kettle itself in the kitchen. No button in a card

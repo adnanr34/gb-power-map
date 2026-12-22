@@ -79,7 +79,8 @@ Testing:
 - To test large browser text, use the DevTools call `Page.setFontSizes` (standard 32) before the page loads.
 
 Design (what the owner told us after trying v0.18.0):
-- The journey must not feel like a slide show on top of the map. The visitor does things on the map, and words appear as short pop-outs beside them.
+- The journey must not feel like a slide show on top of the map. The visitor does things on the map, and words appear in pop-outs beside them. Reading is fine at a sensible length, and every scene needs its own way to learn more.
+- The journey's goal: people leave understanding how electricity reaches their home. It starts and ends in their kitchen.
 - Don't pick a station for the visitor without saying why (Drax, Pembroke and Dinorwig all looked random), and don't grey out something that's still live.
 
 Code:
