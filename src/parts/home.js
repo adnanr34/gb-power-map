@@ -9,7 +9,9 @@ function homeMats(){const B=c=>new THREE.MeshBasicMaterial({color:c,toneMapped:f
   door1:toy(0x2f5d8a),door2:toy(0xa8343a),door3:toy(0x2f6b4a),pot:toy(0xb0603e,{roughness:.9}),hedge:SM.tree,leaf:SM.tree,leaf2:SM.tree2,trunk:SM.trunk,
   bin:toy(0x3d4a40,{roughness:.7}),meter:toy(0xd8d2c2,{roughness:.8}),fence:toy(0x8a6a48,{roughness:.9}),pv:SM.panel,kiosk:toy(0x3f6b48,{roughness:.6}),kiosk2:toy(0x35593d,{roughness:.6}),sign:SM.yellow,
   wood:toy(0x6b4f35,{roughness:.9}),wire:SM.dark,lamp:toy(0xe8e4d8,{roughness:.5,emissive:0xffd48a,emissiveIntensity:0}),car1:toy(0xc9473b,{roughness:.35}),car2:toy(0x2b6fb3,{roughness:.35}),car3:toy(0xe8e6df,{roughness:.35}),
-  glass:SM.glass,dark:SM.dark,charger:toy(0x2fa36b,{roughness:.5}),hp:SM.white}}
+  glass:SM.glass,dark:SM.dark,
+  kwall:B(0xf6ead0),kf1:B(0xe9d9b8),kf2:B(0xc9b48c),ktile:B(0xfffaf0),kcup:toy(0x2f7d78,{roughness:.6,envMapIntensity:.1}),kcup2:toy(0x3f9a92,{roughness:.5,envMapIntensity:.15}),ktop:toy(0xb9824e,{roughness:.6,envMapIntensity:.1}),yellow:SM.yellow,
+  kettle:toy(0xd8432f,{roughness:.25,metalness:.1,envMapIntensity:.5}),klight:B(0x5a2a22),charger:toy(0x2fa36b,{roughness:.5}),hp:SM.white}}
 // paths for the power dots, in Blender units of the model (x, y, z), as in tools/blender/street.py
 const HOUSE_X=[...Array(7)].map((_,i)=>-205+i*118);
 function homePaths(){const v=(x,y,z)=>new THREE.Vector3(x*.001,z*.001,-y*.001),P=[];
@@ -44,16 +46,21 @@ function buildHome(){const b=homeSpot();homeLevel(b);Object.assign(HOME,{lon:b.l
  homeMesh(S);homeUpgrade();
  HOME.lbl=addLabel('Your street (example)','street',new THREE.Vector3(HOME.x,HOME.y+.35,HOME.z),70,z=>state.labels==='off'?0:z<45?1:0);
  HOME.lbl.el.title='See how power reaches this street';HOME.lbl.el.onclick=()=>tourStart(...TOUR.street)}
-function homeMesh(G){const g=HOME.g,mats=HOME.mats||(HOME.mats=homeMats());for(const c of g.children.slice())if(c!==HOME.dots){g.remove(c);c.geometry.dispose()}
+function homeMesh(G){const g=HOME.g,mats=HOME.mats||(HOME.mats=homeMats());for(const c of g.children.slice())if(c.isMesh&&c!==HOME.dots){g.remove(c);c.geometry.dispose()}
  for(const[mk,geo]of G){const m=new THREE.Mesh(geo,mats[mk]||SM.clad);m.castShadow=!/^(lawn|lawn2|road|paint|pave|trench|cable|gravel|bank|pond|shore)$/.test(mk);m.receiveShadow=true;g.add(m)}if(CEL.on)celFlag()}
 async function homeUpgrade(){if(typeof STREET_GZ==='undefined')return;HOME.state='loading';
- try{const raw=Uint8Array.from(atob(STREET_GZ),c=>c.charCodeAt(0)),{G}=await lmGet(null,raw);homeMesh(G.street);HOME.state='detailed'}
+ try{const raw=Uint8Array.from(atob(STREET_GZ),c=>c.charCodeAt(0)),{G}=await lmGet(null,raw);homeMesh(G.street);homeKitchen(G);HOME.state='detailed'}
  catch(e){HOME.state='simple';HOME.err=String(e.message||e)}}
+// the kitchen behind the middle house's front. The front is hinged at its left edge, and swings open for the journey (HOME.open, 0 to 1)
+function homeKitchen(G){const mk=(L,x)=>{const g=new THREE.Group();for(const[k,geo]of L)g.add(new THREE.Mesh(geo,HOME.mats[k]||SM.clad));g.position.x=x;HOME.g.add(g);return g};
+ HOME.kit=mk(G.kitchen,0);HOME.front=mk(G.front,(HOUSE_X[3]-59)*.001);HOME.front.position.z=-.04;for(const c of HOME.front.children)c.geometry.translate(0,0,.04);HOME.kit.visible=false}
+function homeOpen(dt){const to=typeof TOUR!=='undefined'&&TOUR.i===0?1:0;if(!HOME.front)return;HOME.open=wxReduce?to:clamp((HOME.open||0)+Math.sign(to-(HOME.open||0))*dt*1.1,0,1);if(!to&&HOME.open<.02)HOME.open=0;
+ const e=HOME.open*HOME.open*(3-2*HOME.open);HOME.front.rotation.y=-e*2;HOME.kit.visible=HOME.open>0}
 // dots move while the camera is close; solar dots only while the sun is up
 const _hv=new THREE.Vector3(),_hm=new THREE.Matrix4();
-function homeTick(time,anim){const d=HOME.dots;if(!d)return;HOME.mats&&(HOME.mats.lamp.emissiveIntensity=SM.win.emissiveIntensity*1.6);
+function homeTick(time,anim){const d=HOME.dots;if(!d)return;homeOpen(Math.min(.05,time-(HOME.t||time)));HOME.t=time;HOME.mats&&(HOME.mats.lamp.emissiveIntensity=SM.win.emissiveIntensity*1.6);
  const near=camera.position.distanceTo(controls.target)<14&&Math.hypot(controls.target.x-HOME.x,controls.target.z-HOME.z)<6;d.visible=near;if(!near)return;
- const sun=typeof sunK==='function'?sunK(VIEW?new Date(VIEW.at):new Date()):1,t=anim?time:0;let i=0;
+ const sun=typeof sunK==='function'?sunK(VIEW?new Date(VIEW.at):new Date()):1,t=anim?time:0,ds=clamp(camera.position.distanceTo(controls.target)*.7,.28,1);let i=0;
  for(const p of HOME.paths){const on=p.k!=='sun'||sun>.08,sp=p.k==='main'?.06:p.k==='sun'?.35:.45;
-  for(let j=0;j<p.n;j++){if(on){homeAt(p,j/p.n+t*sp,_hv);_hm.makeTranslation(_hv.x,_hv.y,_hv.z)}else _hm.makeScale(0,0,0);d.setMatrixAt(i++,_hm)}}
+  for(let j=0;j<p.n;j++){if(on){homeAt(p,j/p.n+t*sp,_hv);_hm.makeScale(ds,ds,ds).setPosition(_hv)}else _hm.makeScale(0,0,0);d.setMatrixAt(i++,_hm)}}
  d.instanceMatrix.needsUpdate=true}

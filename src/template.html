@@ -462,12 +462,12 @@ let LBLF=null,FOGX=0;   // when set (by the journey), decides which labels show
 function addLabel(text,cls,pos,prio,show){const el=document.createElement('div');el.className='lb '+cls;el.textContent=text;labelsEl.appendChild(el);const L={el,pos,prio,show,vis:false,w:0,h:0,text,cls};labels.push(L);return L}
 const v3=new THREE.Vector3(),placed=[];
 function updateLabels(){const W=innerWidth,H=innerHeight,zoom=camera.position.distanceTo(controls.target);placed.length=0;
- const tc=LBLF?document.getElementById('tour').getBoundingClientRect():null,cand=[];for(const L of labels){const f=LBLF?LBLF(L,zoom):L.show(zoom);if(!f){hide(L);continue}v3.copy(L.pos).project(camera);if(v3.z>1||Math.abs(v3.x)>1.02||Math.abs(v3.y)>1.02){hide(L);continue}
+ const tc=LBLF&&SAY.on?SAY.e.getBoundingClientRect():null,cand=[];for(const L of labels){const f=LBLF?LBLF(L,zoom):L.show(zoom);if(!f){hide(L);continue}v3.copy(L.pos).project(camera);if(v3.z>1||Math.abs(v3.x)>1.02||Math.abs(v3.y)>1.02){hide(L);continue}
   L.sx=Math.round((v3.x+1)/2*W);L.sy=Math.round((1-v3.y)/2*H);L.force=f===2;cand.push(L)}
  cand.sort((a,b)=>(b.force-a.force)||(b.prio-a.prio));
  for(const L of cand){if(!L.w){L.el.style.display='block';L.w=L.el.offsetWidth;L.h=L.el.offsetHeight}
   if(LBLF)L.sx=clamp(L.sx,Math.ceil(L.w/2)+8,Math.max(L.w/2+8,W-Math.ceil(L.w/2)-8));   // during the journey, labels near the edge slide in to stay readable
-  if(tc&&tc.height&&L.sx+L.w/2>tc.left&&L.sx-L.w/2<tc.right&&L.sy-4>tc.top&&L.sy-L.h-8<tc.bottom){if(L.sy-L.h-8>tc.top+8){hide(L);continue}L.sy=Math.floor(tc.top)+2}   // just above the journey card, never half under it
+  if(tc&&tc.height&&L.sx+L.w/2>tc.left&&L.sx-L.w/2<tc.right&&L.sy-4>tc.top&&L.sy-L.h-8<tc.bottom){if(L.sy-L.h-8>tc.top+8){hide(L);continue}L.sy=Math.floor(tc.top)+2}   // just above the journey's pop-out, never half under it
   const x0=L.sx-L.w/2-3,x1=L.sx+L.w/2+3,y0=L.sy-L.h-10,y1=L.sy-6;
   if(!L.force&&placed.some(r=>x0<r[2]&&x1>r[0]&&y0<r[3]&&y1>r[1])){hide(L);continue}
   placed.push([x0,y0,x1,y1]);if(!L.vis){L.el.style.display='block';L.vis=true}L.el.style.transform=`translate(${L.sx-Math.round(L.w/2)}px,${L.sy-L.h-8}px)`}}
@@ -485,7 +485,7 @@ function pick(cx,cy){const r=canvas.getBoundingClientRect();mouse.set((cx-r.left
 const selRing=new THREE.Mesh(new THREE.RingGeometry(.92,1,6),new THREE.MeshBasicMaterial({color:0xf2c14e,side:THREE.DoubleSide,depthTest:false}));selRing.rotation.x=-Math.PI/2;selRing.rotation.z=Math.PI/2;selRing.visible=false;selRing.renderOrder=5;scene.add(selRing);
 let down=null;
 canvas.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];tween=null});
-canvas.addEventListener('pointerup',e=>{if(!down)return;const moved=Math.hypot(e.clientX-down[0],e.clientY-down[1]);down=null;if(moved>6)return;select(pick(e.clientX,e.clientY))});
+canvas.addEventListener('pointerup',e=>{if(!down)return;const moved=Math.hypot(e.clientX-down[0],e.clientY-down[1]);down=null;if(moved>6||tourTap(e.clientX,e.clientY))return;select(pick(e.clientX,e.clientY))});
 canvas.addEventListener('dblclick',e=>{const p=pick(e.clientX,e.clientY);const o=p&&(p.site||p.node);if(o)flyTo(o.x,o.z,22)});
 let lastMove=0;canvas.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons)return;const now=performance.now();if(now-lastMove<60)return;lastMove=now;const p=pick(e.clientX,e.clientY);hovered=p?(p.site||p.node||p.line):null;canvas.style.cursor=p?'pointer':''});
 function select(p){if(TOUR.i>=0&&(mob()||innerHeight<=500)){tourFact(p);p=null}selected=p?(p.site||p.node||p.line||p.city):null;

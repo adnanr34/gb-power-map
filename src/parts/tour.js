@@ -1,9 +1,10 @@
-/* ---------- Your power's journey (v4, "Hands on the grid"): eight short scenes with live figures. Switch the kettle on, see who's making
-   the power, watch a day go by, look inside a station, follow the lines, keep the lights on, and come down to your street.
+/* ---------- Your power's journey (v5, "The map is the journey"): where the electricity for your kettle comes from, and how it gets home.
+   There's no card and no Next button. The visitor touches something on the map (a glowing button, #thot, or a choice in the pop-out),
+   the map answers, and then a pop-out (#tsay) beside the thing says what happened. The strip #tour only moves between scenes.
    Fuel pins show each source on the map; what each scene lights up fades out before the camera moves and the next fades in after.
    Household comparisons use Ofgem's typical household figure: 2,500 kWh of electricity a year (from July 2026),
    an average of about 285 watts; a kettle is taken as 3 kW. */
-const TOUR={i:-1,k:0,more:false,ph:0,rsv:0,far:0,ret:null,street:[6,1],site:null,play:false,el:0,dur:10,moved:false,last:0,freq:null,fqAt:0,sim:null,ring:null,ringS:0,streams:null,html:''};
+const TOUR={i:-1,k:0,more:false,ph:0,rsv:0,far:0,ret:null,street:[6,1],site:null,moved:false,last:0,freq:null,fqAt:0,sim:null,ring:null,ringS:0,streams:null,html:'',town:null,guess:null,src:null,fill:1};
 const HOME_W=2500e3/8760;   // watts, a typical home's average use
 const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const fmtN=n=>n>=1e6?`${(n/1e6).toFixed(n>=1e7?0:1)} million`:n>=1e3?`${Math.round(n/1e3).toLocaleString('en-GB')},000`:String(Math.round(n));
@@ -113,7 +114,6 @@ const tTop2=()=>tMix().filter(m=>m.k!=='oth').slice(0,2).map(m=>`<b>${Math.round
 function vMixKey(){return`<ul class="tkey tpins">${tMix().filter(m=>m.p>=.01).map(m=>`<li><img src="${pinImg(m.k,m.c)}" alt="" width="16" height="20">${m.n} <b>${Math.round(m.p*100)}%</b></li>`).join('')}</ul>`}
 const VOLTS=['400,000','132,000','33,000','11,000','230'];
 function vVolts(on){return`<ol class="tvis tvolt" aria-label="Voltage steps, in volts">${VOLTS.map((v,k)=>`<li class="${on.includes(k)?'on':''}"${on.includes(k)?' aria-current="step"':''}>${v}</li>`).join('')}</ol>`}
-function vKettle(){return`<button type="button" id="ketBtn" class="ketb"><svg viewBox="0 0 26 26" aria-hidden="true"><g fill="currentColor" stroke="currentColor">${KETTLE}</g></svg>Switch the kettle on</button>`}
 // scene 4: a look inside whichever of these is making the most right now, at its best-known station if that's running
 const INSIDE={nuc:['Sizewell B',s=>`Inside ${esc(s.name)}, splitting atoms makes heat. The heat makes steam, and steam spins a generator.`,
   s=>[[atHero(s,-170,150,600),'Reactor','Heat from splitting atoms'],[atHero(s,520,120,340),'Turbine hall','Steam spins the generator']],
@@ -132,27 +132,58 @@ const inT=s=>INSIDE[s.t]||INSIDE.gas,inHero=s=>s.name===inT(s)[0]&&HEROS.state!=
 // what the last day did to gas, for scene 3's caption
 function dayGas(){const H=DAY.H;if(!H)return null;const g=[...Array(H.n)].map((_,i)=>((H.f.CCGT||[])[i]||0)+((H.f.OCGT||[])[i]||0));return[Math.min(...g),Math.max(...g)]}
 const SRC=['off','on','nuc','gas','sol','hyd','bio','oth','ic'];
-/* ---------- the eight scenes ----------
-   Each scene has one or two short moments (B), shown as the visitor presses Next. A moment can change anything its scene sets.
-   t: the caption (20 words or fewer); v: a small picture or key; L: pop-out labels [where, name, one line, 1 if on a pin], shown one at a time;
-   camK, cam: the camera view (moments with the same camK share one, so the map stays still); pins, glow, streams, ring, veil: what lights up on the map;
-   m: the longer explanation behind "Read more"; g: words from the glossary used here. */
+// where the kettle stands in the kitchen, in the model's units (as KET in tools/blender/street.py)
+const KETP=[HOUSE_X[3]+12,89,34];
+/* ---------- the sources, as the journey names them ---------- */
+const SRCS={gas:['Gas','It can be turned up and down, so it often fills the gaps other sources leave.'],
+ wind:['Wind','From wind farms on land and out at sea. How much they make follows the weather.'],
+ nuc:['Nuclear','It runs day and night at a steady rate.'],
+ sol:['Solar','From solar farms and rooftop panels. They only work in daylight, and their figure is an estimate.'],
+ hyd:['Hydro','Falling water. Some of it was pumped uphill earlier, when power was plentiful.'],
+ bio:['Biomass','Made by burning wood pellets and other plant matter.'],
+ ic:['Abroad','Power made in neighbouring countries, arriving through cables under the sea.'],
+ oth:['Other','Mostly big batteries giving back power they stored earlier, with some small generators. Elexon, which publishes the figures, counts them together.']};
+const SRC_N={gas:'the gas power stations',wind:'the wind farms',nuc:'the nuclear power stations',sol:'the solar farms',hyd:'the hydro stations',bio:'the biomass stations',ic:'the cables from abroad'};
+const srcCol=k=>k==='wind'?tWindCol:(META[k]||TYPES[k]).c,srcImg=k=>pinImg(k,srcCol(k)),srcP=k=>{const m=tMix().find(m=>m.k===k);return m?Math.round(m.p*100):0};
+const srcName=k=>k==='ic'?'power from abroad':SRCS[k][0].toLowerCase(),capF=t=>t[0].toUpperCase()+t.slice(1);
+const tTopK=()=>{const m=tMix().find(m=>m.k!=='oth');return m?m.k:'gas'};
+const srcTop=k=>{const L=SITES.filter(s=>s.status!=='build'&&s.status!=='closed'&&(k==='wind'?s.t==='off'||s.t==='on':s.t===k)).sort((a,b)=>(b.out||0)-(a.out||0));return L[0]};
+// a big station of that kind that isn't right beside the visitor's kettle, so the glowing pin doesn't sit on top of it
+const srcFar=k=>{const[x,z]=tourTo(),L=SITES.filter(s=>s.status!=='build'&&s.status!=='closed'&&(s.out||0)>100&&(k==='wind'?s.t==='off'||s.t==='on':s.t===k)).sort((a,b)=>b.out-a.out);return L.find(s=>Math.hypot(s.x-x,s.z-z)>14)||L[0]||srcTop(k)};
+const pinTop=s=>()=>[s.x,Math.max(0,groundY(s.x,s.z)),s.z];
+const srcBtns=(at,sel,pc)=>`<div class="tsrc${pc?' mini':''}" role="group" aria-label="${pc?'Sources':'Your guess'}">${['gas','wind','nuc','sol','hyd','bio','ic',pc?'oth':''].map(k=>`<button type="button" ${k?`id="s-${k}" `:''}data-${at}="${k||'none'}"${pc?` aria-pressed="${k===sel}"`:''}>${k?`<img src="${srcImg(k)}" alt=""><span${pc?' class="nm"':''}>${SRCS[k][0]}</span>`:'<span class="tns" aria-hidden="true">?</span>Not sure'}${pc?`<span>${srcP(k)}%</span>`:''}</button>`).join('')}</div>`;
+/* ---------- the scenes ----------
+   Each has one or more moments (B). A moment can change anything its scene sets.
+   t: the words; hd: a heading; v: something in the pop-out to choose or look at; at: the map point it's about;
+   act: the thing on the map to touch {at, label, ic: an icon}; go: otherwise, the button that carries on (null: a choice in v does); do: what either does (the next moment);
+   ask: the learn-more question and its answer (null for none); pick: pins can be tapped; L: small labels [where, name, one line, 1 if on a pin];
+   camK, cam: the camera view (moments with the same camK share one, so the map stays still); pins, glow, streams, ring, veil: what lights up on the map; fill: the mix bar fills;
+   m: the longer explanation, for scenes without an ask; g: words from the glossary used here. */
 const CAMS={
  gb:()=>tourFit(PH()?.6:.66,PH()?ISSW():ISSW()*.6),
- kettle:()=>[HOME.x+.15,HOME.z-.08,PH()?2.7:2.2,ISOP,ISO,HOME.y+.05],
+ kettle:()=>[HOME.x+KETP[0]*.001*HOME.sc,HOME.z-.08*HOME.sc,(PH()?.36:tourLow()?.26:.3)*HOME.sc,1.25,.3,HOME.y+.034*HOME.sc],
  gsp:()=>[HOME.x-1.03,HOME.z-.36,PH()?3.5:2.9,ISOP,ISO,HOME.y+.12],
  street:()=>[HOME.x-.3,HOME.z-.12,PH()?3.9:3.1,ISOP,ISW,HOME.y+.05],
  b6:()=>{const[x,z]=P(-3.6,55.9);return PH()?[x,z+3,112,.68,ISSW()*.6]:[x,z+1,104,.7,ISSW()*.6]},
  site:()=>{const s=TOUR.site,[x,z]=tCentre(s);return[x,z,({nuc:22,bio:18,gas:20,hyd:20}[s.t]||16)*(PH()?1.3:1),.82,0,Math.max(0,groundY(x,z))]}};
 const TOUR_STEPS=[
- {h:'Your kettle',camK:'kettle',nofig:true,g:['power','grid','energy'],
-  B:[{ring:()=>[HOME.x+.149,HOME.y+.01,HOME.z-.115,.12,'#ffd24a'],t:()=>`Switch the kettle on. Where does its power come from, right this second?`,v:vKettle,L:()=>[[atHome(HOUSE_X[3]+18,38,34),'Your kitchen','A kettle uses about 3,000 watts']]},
-   {camK:'gb',streams:true,t:()=>`Your kettle is on. ${tWhenC()} it’s ${tTop2()}.`,v:vMixKey}],
-  m:()=>`<p>Every running source pours into the grid at once, and electricity mixes like water in a pool. So the honest answer is the live mix: more dots mean more power.</p><p>The journey has eight short scenes and takes about three and a half minutes on <b>Play</b>, or less if you press Next. Jump to any scene with the row of buttons above, and move the map whenever you like.</p>`},
- {h:'Who’s making it',camK:'gb',pins:{types:SRC,stag:1},veil:.2,g:['power','demand','capacity','interconnector'],
-  B:[{t:()=>{const w=tPct(tB('off')+tB('on')),x=w<8?' It’s calm, so wind is quiet.':tB('sol')<50&&!tDay()?' It’s dark, so solar is resting.':'';return`Each pin is a source working ${tWhen()==='right now'?'now':tWhen()}. Bigger pin, more power.${x}`},v:vMixKey,
-    L:()=>{const s=tBig();return s?[[atSite(s,0),s.name,`${TYPES[s.t].name}. ${tNow(s)}`,1]]:[]}}],
-  m:()=>{const n=tNPS();return`<p>${tWhenC()} Great Britain is using ${tGW(R.demand||0)} of electricity, like ${kettles(R.demand||0)} kettles boiling at once. One gigawatt (GW) is a billion watts.</p><ul><li><b>Wind</b> is strongest out at sea, and changes hour by hour.</li><li><b>Solar</b> peaks around midday and stops at night. Its figure is an estimate, because most panels aren’t metered centrally.</li><li><b>Nuclear</b> runs day and night.</li><li><b>Gas</b> fills the gaps when wind and sun drop.</li><li><b>Biomass</b> is mostly wood pellets, burnt to make steam.</li><li><b>Hydro</b> uses falling water.${n!=null?` Rivers and lakes are making ${tGW(n)}, mostly in Scotland.`:''}</li><li><b>Imports</b> arrive through cables under the sea.</li></ul>`}},
+ {h:'Your kettle, your guess',camK:'kettle',nofig:true,g:['power','grid','energy'],
+  B:[{t:()=>TOUR.town?`Let’s say this kitchen is in <b>${esc(tTown())}</b>. Tap the kettle to switch it on.`:LITE.on?`Say your kitchen is here. Tap the kettle to switch it on.`:`This is your kitchen. Tap the kettle to switch it on.`,v:vTown,at:()=>null,
+    act:{label:'Switch the kettle on',at:atHome(KETP[0],KETP[1],KETP[2]),ic2:()=>`<svg viewBox="0 0 26 26"><g fill="currentColor" stroke="currentColor">${KETTLE}</g></svg>`},
+    ask:['How much power does a kettle need?',()=>`<p>About 3,000 watts while it boils. That’s around ten times what a typical home uses on average.</p><p>It needs all of it the moment you press the switch. So somewhere, right then, something has to be making that much more electricity.</p>`]},
+   {t:()=>`It’s on. So what’s boiling it? Tap the source you think is making the most electricity ${tWhen()}.`,v:()=>srcBtns('guess'),at:atHome(KETP[0],KETP[1],KETP[2]),go:null,ask:null}]},
+ {h:'It comes from everywhere',camK:'gb',streams:true,fill:true,g:['power','grid'],
+  B:[{at:()=>{const[x,z]=tourTo();return[x,Math.max(0,groundY(x,z)),z]},
+    t:()=>{const k=tTopK(),p=srcP(k),g=TOUR.guess&&TOUR.guess!=='none'?TOUR.guess:null,n=tMix().filter(m=>m.k!=='oth')[1],w=tWhen(),a=g===k?`<b>You guessed ${srcName(g)}, and you’re right.</b> It’s making ${p}% of ${tNI()?'Britain’s':'our'} electricity ${w}`:g?`<b>You guessed ${srcName(g)}.</b> ${srcP(g)?`It’s making ${srcP(g)}% of ${tNI()?'Britain’s':'our'} electricity ${w}`:`It’s making almost nothing ${w}`}, but <b>${srcName(k)}</b> is making the most: ${p}%`:`<b>${capF(srcName(k))}</b> is making the most ${w}: ${p}%`;
+     const ni=tNI();return`${a}.${!g&&n?` Then comes ${srcName(n.k)}, at ${Math.round(n.p*100)}%.`:''} ${ni?`That’s Great Britain’s answer. ${esc(tTown())} is on a separate grid, shared across the island of Ireland, which this map can’t show live.`:`Your kettle gets a bit of everything, from all over Britain.`}</p><p>Tap the glowing pin to meet ${SRC_N[k]}.`},
+    act:{label:()=>`Meet the sources, starting with ${srcName(tTopK())}`,at:()=>pinTop(srcFar(tTopK()))(),ic:()=>`<img src="${srcImg(tTopK())}" alt="">`},do:()=>{TOUR.src=tTopK();TOUR.srcS=srcFar(TOUR.src);TOUR.srcN=0;tourNext()},
+    ask:['Is it really a mix?',()=>`<p>Yes. Every power station feeds the same network, all at once. It’s like many taps filling one pool: once the water’s in, you can’t tell which tap a cupful came from.</p><p>So no kettle has its own power station. Wherever you live in Great Britain, the fairest answer is the whole mix, and it changes minute by minute.</p>`]}]},
+ {h:'Meet the sources',camK:'gb',pins:{types:SRC,stag:1},veil:.2,g:['power','demand','capacity','interconnector'],
+  B:[{pick:true,at:()=>{const k=TOUR.src;if(k==='oth')return null;const s=TOUR.srcS||srcTop(k);return s&&(s.out||0)>=20?[s.x,Math.max(0,groundY(s.x,s.z)),s.z,pinPx(s.out)+8]:null},
+    hd:()=>`<img src="${srcImg(TOUR.src)}" alt="">${SRCS[TOUR.src][0]}: ${srcP(TOUR.src)}% of ${tNI()?'Britain’s power':'your kettle'}`,
+    t:()=>{const k=TOUR.src,s=TOUR.srcS;return`${srcP(k)<1&&k==='sol'&&!tDay()?'It’s dark, so solar is resting. ':''}${SRCS[k][1]}${s&&TOUR.srcN?` This pin is <b>${esc(s.name)}</b>, making ${(s.out||0)>=100?tGW(s.out):fmt(s.out||0)+' MW'}.`:''}${TOUR.srcN?'':' <b>Bigger pin, more power.</b> Tap another one.'}`},
+    v:()=>srcBtns('src',TOUR.src,1),go:()=>'See how it’s made',
+    ask:['How much power is that altogether?',()=>{const s=tBig();return`<p>Great Britain is using about ${tGW(R.demand||0)} ${tWhen()}. That’s like ${kettles(R.demand||0)} kettles boiling at once.</p>${s?`<p>The busiest station on this map is ${esc(s.name)}, making about ${tGW(s.out)}: enough for ${kettles(s.out)} kettles. One gigawatt (GW) is a billion watts.</p>`:''}`}]}]},
  {h:'A day in seconds',camK:'gb',pins:{types:SRC,stag:1},veil:0,day:true,g:['power','demand','battery'],
   B:[{d:26,v:vDay,t:()=>{const g=dayGas(),d=DAY.H&&!dayFresh(DAY.H)?'A saved day':'The last day';return!DAY.on?'The last day in seconds. Gas swung between <b>10.0</b> and <b>20.0 GW</b> to fill the gaps.':!DAY.H?DAY.st==='none'?'The last day isn’t available just now. Press Next to carry on.':'Loading the last day…':g[1]-g[0]>=2000?`${d} in seconds. Gas swung between <b>${gw(g[0])}</b> and <b>${gw(g[1])} GW</b> to fill the gaps.`:`${d} in seconds. Watch each source grow and shrink with the weather and demand.`}}],
   m:()=>{const b=tBat();return`<p>Demand is lowest while people sleep and usually highest in the early evening. Wind and sun follow the weather, so something else has to flex: mostly gas, imports and stored water.</p><p>Battery sites help too, charging when power is plentiful.${b?` ${tWhenC()} they’re ${b}.`:''}</p><p>The totals for each source are measured by Elexon. How they’re shared between single stations is this map’s estimate, and so is solar.</p>`}},
@@ -185,13 +216,14 @@ function tourFly(c){const[x,z,d,p,az=0,y=0]=c;TOUR.far=d*1.05;if(LITE.on){liteTo
  if(!tween&&tp.distanceTo(camera.position)<d*.004&&tt.distanceTo(controls.target)<d*.004)return false;
  const a=new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target)),b=new THREE.Spherical().setFromVector3(tp.clone().sub(tt));
  const turn=Math.abs(Math.atan2(Math.sin(b.theta-a.theta),Math.cos(b.theta-a.theta)))+Math.abs(b.phi-a.phi),dur=clamp(1+.52*Math.abs(Math.log(b.radius/a.radius))+.6*tt.distanceTo(controls.target)/Math.max(a.radius,b.radius)+.5*turn,1.1,3.6);
+ controls.minDistance=Math.min(controls.minDistance,a.radius,b.radius);
  tween={t:0,ft:controls.target.clone(),fp:camera.position.clone(),tt,tp,sph:1,zoom:1,a,b,dur:RM()?.01:dur};return true}
 
-// the part of the screen the journey's map can use: beside the card on wide screens and phones held sideways, above it otherwise
-const tourSide=()=>innerWidth>700&&(innerHeight<=500||(innerWidth>=900&&innerWidth>innerHeight));
-function tourSpace(){const w=innerWidth,h=innerHeight,c=$('tour'),y0=$('hud').getBoundingClientRect().bottom+10;
- if(tourSide())return h<=500?[c.offsetLeft+c.offsetWidth+12,y0-4,w-14,h-12]:[c.offsetLeft+c.offsetWidth+16,y0,w-16,$('bar').getBoundingClientRect().top-10];
- return[14,y0,w-14,c.offsetTop+c.offsetHeight-TOUR.rsv-10]}
+// the part of the screen the journey's map can use: what's left once there's room for a pop-out, below the map on upright phones and at the left on phones held sideways.
+// On larger screens the pop-out goes over the sea, so the map has it all
+const tourLow=()=>innerHeight<=500&&innerWidth>700;
+function tourSpace(){const w=innerWidth,h=innerHeight,y0=$('hud').getBoundingClientRect().bottom+10,y1=$('bar').getBoundingClientRect().top-10;
+ if(tourLow())return[Math.min(400,w*.46),y0-4,w-14,y1];if(w<=700)return[14,y0,w-14,y1-Math.min(290,h*.36)];return[16,y0,w-16,y1]}
 // how far to shift the view so its middle is the middle of that space
 function tourAim(){const[a,b,c,d]=tourSpace();return{x:innerWidth/2-(a+c)/2,y:innerHeight/2-(b+d)/2}}
 // the whole country, and every source, in that space, whatever the screen's shape, seen from the given tilt and turn
@@ -211,7 +243,7 @@ function fitGB(p,az,x0,x1,y0,y1,v={x:0,y:0}){const w=innerWidth,h=innerHeight;
  return[t.x,t.z,d,p,az,0,1]}
 // every frame: the zoom limits never move the camera, only the visitor does. A move that starts or ends outside the usual limits widens them, and they close in again as the visitor zooms back
 const FAR=210;
-function camLimits(dt){const r=camera.position.distanceTo(controls.target);controls.maxDistance=Math.max(FAR,TOUR.i>=0?TOUR.far:0,r);if(tween&&tween.sph)controls.minDistance=Math.min(controls.minDistance,r);
+function camLimits(dt){const r=camera.position.distanceTo(controls.target);controls.maxDistance=Math.max(FAR,TOUR.i>=0?TOUR.far:0,r);if(tween&&tween.sph)controls.minDistance=Math.min(controls.minDistance,r,tween.b.radius);
  // haze starts further off on the journey's widest views; it eases in, and stays as it was when the journey closes until the visitor zooms in
  const f0=FOGX,to=Math.max(0,r-140);FOGX=TOUR.i>=0||r>FAR?(RM()?to:f0+(to-f0)*(1-Math.exp(-(tween?14:2.5)*dt))):Math.min(f0,to);if(scene.fog){scene.fog.near+=FOGX-f0;scene.fog.far+=FOGX-f0}}
 
@@ -227,7 +259,7 @@ function tourLive(){if(TPM.saved){for(const k in TYPES)TPM.saved.f[k]=1;TPM.save
 
 /* ---------- fuel pins: one per running source, with its fuel's icon and colour, bigger for more output ---------- */
 // drawn as camera-facing pins (one batch per fuel), sized against the camera distance so the smallest stays readable
-const BEA={ms:{},on:false,rise:.5,n:1,w:1};
+const BEA={ms:{},sel:null,dim:{},on:false,rise:.5,n:1,w:1};
 function pinTex(key,col){const c=document.createElement('canvas');c.width=128;c.height=160;const g=c.getContext('2d');
  g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(64,154,16,5,0,0,7);g.fill();
  g.fillStyle=col;g.strokeStyle='#fff';g.lineWidth=7;g.beginPath();g.arc(64,60,52,Math.PI*.83,Math.PI*.17);g.lineTo(64,150);g.closePath();g.fill();g.stroke();
@@ -255,8 +287,8 @@ function tourBeacons(sp){for(const k in BEA.ms)BEA.ms[k].visible=false;BEA.on=fa
 const _bm=new THREE.Matrix4(),_bv=new THREE.Vector3(),_bs=new THREE.Vector3();
 // pins follow the live output, easing to each new size; anything making under 20 MW has no pin. They leave in the reverse of the order they came
 function beaTick(dt){if(!BEA.on||LITE.on)return;const d=camera.position.distanceTo(controls.target),e=RM()?1:Math.min(1,dt*6);
- for(const key in BEA.ms){const m=BEA.ms[key];if(!m.visible)continue;const k=clamp(FX.a.pins*BEA.n-m.ix,0,1),grow=1-(1-k)**3;m.material.opacity=k;
-  m.L.forEach((p,i)=>{p.v+=(Math.max(0,BEA.cap?p.s.mw||0:p.s.out||0)-p.v)*e;const sz=Math.max(1e-4,d*(.013+Math.sqrt(p.v)*.00085)*BEA.w*grow*clamp(p.v/20,0,1)**4);m.setMatrixAt(i,_bm.compose(_bv.set(p.x,p.y,p.z),camera.quaternion,_bs.set(sz,sz,sz)))});m.instanceMatrix.needsUpdate=true}}
+ for(const key in BEA.ms){const m=BEA.ms[key];if(!m.visible)continue;const k=clamp(FX.a.pins*BEA.n-m.ix,0,1),grow=1-(1-k)**3;const D=BEA.dim[key]=(BEA.dim[key]??1)+((BEA.sel&&BEA.sel!==key?.16:1)-(BEA.dim[key]??1))*e;m.material.opacity=k*D;m.renderOrder=BEA.sel===key?7:5;
+  m.L.forEach((p,i)=>{p.v+=(Math.max(0,BEA.cap?p.s.mw||0:p.s.out||0)-p.v)*e;const sz=Math.max(1e-4,d*(.013+Math.sqrt(p.v)*.00085)*BEA.w*(.6+.4*D)*grow*clamp(p.v/20,0,1)**4);m.setMatrixAt(i,_bm.compose(_bv.set(p.x,p.y,p.z),camera.quaternion,_bs.set(sz,sz,sz)))});m.instanceMatrix.needsUpdate=true}}
 
 /* ---------- a glowing halo round the example street's houses ---------- */
 const HALO={m:null};
@@ -265,7 +297,7 @@ function tourHalo(on){if(!on){if(HALO.m)HALO.m.visible=false;return}
   r.addColorStop(0,'rgba(255,236,160,.95)');r.addColorStop(.18,'rgba(255,214,90,.85)');r.addColorStop(.45,'rgba(255,190,60,.35)');r.addColorStop(1,'rgba(255,180,40,0)');g.fillStyle=r;g.fillRect(0,0,256,256);
   const mat=new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false,depthWrite:false,toneMapped:false,fog:false,blending:THREE.AdditiveBlending});
   HALO.m=new THREE.Sprite(mat);HALO.m.renderOrder=6;scene.add(HALO.m)}
- HALO.m.position.set(HOME.x+.15,HOME.y+.12,HOME.z-.1);HALO.m.visible=true}
+ {const[x,z]=tourTo();HALO.m.position.set(x,Math.max(0,groundY(x,z))+.12,z)}HALO.m.visible=true}
 
 /* ---------- the 50 Hz test: switch on half a million kettles (about 1.5 GW) and watch the grid respond ---------- */
 // a simplified picture, not a live event. Each moment has a frequency to settle at; the visitor (or Play) decides when to go on
@@ -293,9 +325,10 @@ function tourRing(x,y,z,r,c){if(!TOUR.ring){const m=new THREE.Mesh(new THREE.Rin
 function tourStreams(on){if(!on){tourHalo(false);if(TOUR.streams)TOUR.streams.m.visible=false;return}
  const src=SITES.filter(s=>(s.out||0)>20&&s.status!=='build'&&s.status!=='closed'),tot=src.reduce((a,s)=>a+s.out,0)||1,N=2000;
  if(!TOUR.streams){const m=new THREE.InstancedMesh(new THREE.SphereGeometry(1,6,4),new THREE.MeshBasicMaterial({toneMapped:false}),N);m.frustumCulled=false;m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(m);TOUR.streams={m,P:[]}}
+ const[hx,hz]=tourTo(),bt=R.byType||{},cum={};let c0=0;for(const k of order){cum[k]=c0/tGen();c0+=Math.max(0,bt[k]||0)}
  const S=TOUR.streams,col=new THREE.Color();S.P=[];let acc=0,k=0;
  for(const s of src){acc+=s.out/tot*N;const c=s.t==='ic'?TYPES.ic.c:s.t==='bat'?TYPES.bat.c:TYPES[s.t].c;
-  while(k<Math.round(acc)&&k<N){const y0=groundY(s.x,s.z)+.4,d=Math.hypot(HOME.x-s.x,HOME.z-s.z);S.P.push({x:s.x,y:y0,z:s.z,d,h:1.5+d*.3,ph:hash(k*.37,s.x),j:(hash(s.z,k*.71)-.5)*.35,c});S.m.setColorAt(k,col.set(c));k++}}
+  while(k<Math.round(acc)&&k<N){const y0=groundY(s.x,s.z)+.4,d=Math.hypot(hx-s.x,hz-s.z);S.P.push({o:cum[s.t==='bat'?'oth':s.t]||0,x:s.x,y:y0,z:s.z,d,h:1.5+d*.3,ph:hash(k*.37,s.x),j:(hash(s.z,k*.71)-.5)*.35,c});S.m.setColorAt(k,col.set(c));k++}}
  S.n=k;S.m.count=k;tourHalo(true);S.m.instanceColor&&(S.m.instanceColor.needsUpdate=true);S.m.visible=true;S.t0=performance.now()}
 const _trm=new THREE.Matrix4(),_trq=new THREE.Quaternion(),_trs=new THREE.Vector3(),_trp=new THREE.Vector3();
 function tourTick(){const now=performance.now(),rt=Math.min(.5,(now-(TOUR.last||now))/1e3),dt=Math.min(.1,rt);TOUR.last=now;tourView(Math.min(.05,rt));fxTick(dt);ketTick(dt);const V=FX.V||{},t=now/1e3,rm=RM(),A=FX.a;
@@ -308,21 +341,19 @@ function tourTick(){const now=performance.now(),rt=Math.min(.5,(now-(TOUR.last||
  GLOW.mix.value=rm?+fq:clamp(GLOW.mix.value+(fq?dt:-dt)*2,0,1);LHL.still=GLOW.mix.value>.5;
  if(LHL.f){const b0=rm?1:.75+.25*Math.sin(t*3),b=b0+(.45+.55*pb-b0)*GLOW.mix.value;_hl.setRGB(1*b,.84*b,.3*b);_hl2.setRGB(.95*b,.6*b,.28*b)}
  // streams of light into the street
- const S=TOUR.streams;if(S&&S.m.visible){const cd=camera.position.distanceTo(controls.target),r=clamp(cd*.0026,.015,.32)*A.streams;
+ const S=TOUR.streams;if(S&&S.m.visible){const cd=camera.position.distanceTo(controls.target),r=clamp(cd*.0026,.015,.32)*A.streams,[hx,hz]=tourTo(),hy=Math.max(0,groundY(hx,hz));
   for(let k=0;k<S.n;k++){const p=S.P[k],f=rm?(p.ph):((t*.16+p.ph)%1),e=f;
-   _trp.set(p.x+(HOME.x-p.x)*e,p.y+(HOME.y-p.y)*e+Math.sin(Math.PI*e)*p.h,p.z+(HOME.z-p.z)*e+Math.sin(Math.PI*e)*p.j*p.d*.15);
-   _trs.setScalar(Math.max(1e-4,r*(.55+.45*Math.sin(Math.PI*e))));S.m.setMatrixAt(k,_trm.compose(_trp,_trq,_trs))}S.m.instanceMatrix.needsUpdate=true}
+   _trp.set(p.x+(hx-p.x)*e,p.y+(hy-p.y)*e+Math.sin(Math.PI*e)*p.h,p.z+(hz-p.z)*e+Math.sin(Math.PI*e)*p.j*p.d*.15);
+   _trs.setScalar(Math.max(1e-4,r*(.55+.45*Math.sin(Math.PI*e))*clamp((TOUR.fill-p.o)*14,0,1)));S.m.setMatrixAt(k,_trm.compose(_trp,_trq,_trs))}S.m.instanceMatrix.needsUpdate=true}
  beaTick(dt);if(HALO.m&&HALO.m.visible){const cd=camera.position.distanceTo(controls.target),sz=Math.max(.9,cd*.075)*(rm?1:1+.08*Math.sin(t*2.4));HALO.m.scale.set(sz,sz,1);HALO.m.material.opacity=A.streams}
  if(VEIL.m){VEIL.a+=(VEIL.t-VEIL.a)*Math.min(1,rm?1:dt*3);VEIL.m.material.opacity=VEIL.a;VEIL.m.visible=VEIL.a>.004}
  if(TOUR.i<0)return;const st=TOUR_STEPS[TOUR.i];
- dayTick(dt);popTick(dt);
+ dayTick(dt);popTick(dt);fillTick(dt);sayTick(dt);
  // have the detailed stations ready before the camera goes to one, and the last day ready before it's played
  if(TOUR.i>=1&&!FX.q){if(!HEROS.state&&!LITE.on)heroLoad();if(!TOUR.pre){TOUR.pre=1;dayLoad()}}
  // live frequency every 15 seconds on that scene
  if(st.freq&&now-TOUR.fqAt>15e3){TOUR.fqAt=now;tourFreq()}
- // auto-play: the clock starts once the camera has arrived
- if(!FX.q)TOUR.el+=rt;
- if(TOUR.play){const p=clamp(TOUR.el/TOUR.dur,0,1);$('tourProg').firstChild.style.width=(p*100).toFixed(1)+'%';if(p>=1){if(TOUR.i<TOUR_STEPS.length-1||TOUR.k<st.B.length-1)tourNext();else tourPlay(false)}}}
+}
 async function tourFreq(){try{const iso=d=>new Date(d).toISOString().slice(0,19)+'Z',r=await fetch(`${API}/datasets/FREQ?measurementDateTimeFrom=${iso(Date.now()-3*60e3)}&measurementDateTimeTo=${iso(Date.now())}&format=json`);if(!r.ok)throw 0;
   const d=(await r.json()).data||[],x=d.sort((a,b)=>Date.parse(b.measurementTime)-Date.parse(a.measurementTime))[0];if(x)TOUR.freq={v:+x.frequency,at:x.measurementTime}}catch(e){}
  const st=TOUR_STEPS[TOUR.i];if(st&&st.freq&&TOUR.k===0)tourText(true)}
@@ -342,7 +373,7 @@ function popTick(dt){if(!POP.L.length)return;const ready=!FX.q&&!tween&&!LITE.on
  if(ready){POP.t+=dt;if(POP.n<POP.L.length-1&&POP.t>POP_S){POP.n++;POP.t=RM()?0:-.35}POP.done=POP.n===POP.L.length-1&&POP.t>.1}
  const l=POP.L[POP.n],show=o=>{for(const x of POP.L){const on=x===o;if(x.v!==on){x.v=on;x.e.classList.toggle('show',on);x.g.classList.toggle('show',on)}}POP.on=!!o};
  if(!ready||POP.t<0){show(null);return}
- const W=innerWidth,H=innerHeight,R_=e=>{const r=e.getBoundingClientRect();return r.height&&getComputedStyle(e).visibility!=='hidden'?[r.left,r.top,r.right,r.bottom]:null},block=['tour','hud','bar','gpop','card'].map(i=>R_($(i))).filter(Boolean),m=8;
+ const W=innerWidth,H=innerHeight,R_=e=>{const r=e.getBoundingClientRect();return r.height&&getComputedStyle(e).visibility!=='hidden'?[r.left,r.top,r.right,r.bottom]:null},block=['tsay','thot','tour','hud','bar','gpop','card'].map(i=>R_($(i))).filter(Boolean),m=8;
  const[x,y,z]=l.at();_pv.set(x,y,z).project(camera);l.x=(_pv.x+1)/2*W;l.y=(1-_pv.y)/2*H;l.ok=_pv.z<1&&l.x>4&&l.x<W-4&&l.y>4&&l.y<H-4&&!block.some(b=>rHit([l.x,l.y,l.x,l.y],b));
  if(l.ok){const near=labels.filter(L=>L.vis).map(L=>[L.sx-L.w/2,L.sy-L.h-8,L.sx+L.w/2,L.sy-8]),
    rect=o=>[l.x+o[0],l.y+o[1],l.x+o[0]+l.w,l.y+o[1]+l.h],fits=r=>r[0]>=m&&r[1]>=m&&r[2]<=W-m&&r[3]<=H-m&&!block.some(b=>rHit(r,b,6))&&!(l.pin&&rHit(r,[l.x-30,l.y-84,l.x+30,l.y]));
@@ -366,14 +397,14 @@ function gOpen(k,from){const el=$('gpop'),st=TOUR_STEPS[TOUR.i],d=k&&gDef(k);GP.
  el.style.left=clamp(r.left,12,innerWidth-w-12)+'px';el.style.top=(up>=12?up:clamp(r.bottom+8,12,Math.max(12,innerHeight-h-12)))+'px';$('gpopX').focus({preventScroll:true})}
 function gClose(refocus){const el=$('gpop');if(el.hidden)return;el.hidden=true;if(!refocus)return;
  // the card may have been redrawn with new figures since, so look for the same word again
- const b=GP.back&&GP.back.isConnected?GP.back:GP.g&&document.querySelector(`:is(#card,#tour) [data-g="${GP.g}"]`);(b&&b.offsetParent?b:tourOpen()?$('tourNext'):$('c')).focus({preventScroll:true})}
+ const b=GP.back&&GP.back.isConnected?GP.back:GP.g&&document.querySelector(`:is(#card,#tsay) [data-g="${GP.g}"]`);(b&&b.offsetParent?b:tourOpen()?SAY.e:$('c')).focus({preventScroll:true})}
 function gUI(){$('gpopX').onclick=()=>gClose(true);
  document.addEventListener('click',e=>{const b=e.target.closest('.gw');if(b){if(!$('gpop').hidden&&GP.back===b)gClose(true);else gOpen(b.dataset.g,b)}else if(e.target.closest('.gall'))gOpen(null,GP.back)});
- document.addEventListener('pointerdown',e=>{if(!e.target.closest('#gpop,.gw,#tourGl'))gClose(false)});
+ document.addEventListener('pointerdown',e=>{if(!e.target.closest('#gpop,.gw'))gClose(false)});
  $('gpop').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();gClose(true)}
   else if(e.key==='Tab'){const f=[...$('gpop').querySelectorAll('button,a[href],[tabindex="0"]')],i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}})}
 
-/* ---------- tapping the map during the journey on a phone: one short fact in the card, not a second window under it ---------- */
+/* ---------- tapping the map during the journey on a phone: one short fact near the top, not a second window ---------- */
 function tourFact(p){const el=$('tourFact'),o=p&&(p.site||p.node||p.line||p.city);let t='';
  const amt=v=>v>=1000?`${gw(v)} GW`:`${fmt(v)} MW`;
  if(o&&p.site){const out=o.out||0,kind=o.sub==='ps'?'pumped storage':o.t==='ic'?`cable to ${o.country}`:KIND[o.t].toLowerCase();
@@ -382,7 +413,7 @@ function tourFact(p){const el=$('tourFact'),o=p&&(p.site||p.node||p.line||p.city
  else if(o&&p.line)t=`<b>${esc(o.name||`${o.a.name} to ${o.b.name}`)}</b>: ${o.planned?'a link being built':`carrying about ${amt(Math.abs(o.flow))} (estimated)`}.`;
  else if(o&&p.node)t=`<b>${esc(o.name)}</b>: a substation, where lines meet.`;
  else if(o)t=`<b>${esc(o.name||o[0])}</b>: a town or city.`;
- el.innerHTML=t}
+ el.innerHTML=t;clearTimeout(tourFact.t);if(t)tourFact.t=setTimeout(()=>el.textContent='',7e3)}
 
 /* ---------- moving between scenes: fade out, move, fade in ----------
    Pins, lit lines, streams of light and the marker each have a strength (FX.a, 0 to 1) and a name for what they're showing (FX.cur).
@@ -399,7 +430,7 @@ function tourScene(V,fresh){const want=fxNames(V,TOUR.i,TOUR.k),ch=FXK.filter(k=
  for(const k of ch)FX.to[k]=0;if(move)LBLF=()=>0;
  FX.q={V,want,ch,move,t:0,ph:'out',pop:POP.on?.36:move?.2:0}}
 // after switching between the 2D and 3D maps mid-journey: draw the scene afresh on the new one
-function tourRedraw(){if(TOUR.i<0||!FX.V)return;for(const k of FXK){fxSet(k,null);FX.cur[k]='';FX.a[k]=0}FX.q=null;TOUR.moved=true;if(FX.V.site&&!HEROS.state&&!LITE.on)heroLoad();tourRoom();tourText(true);tourScene(FX.V,true)}
+function tourRedraw(){if(TOUR.i<0||!FX.V)return;for(const k of FXK){fxSet(k,null);FX.cur[k]='';FX.a[k]=0}FX.q=null;TOUR.moved=true;if(FX.V.site&&!HEROS.state&&!LITE.on)heroLoad();SAY.p=null;tourText(true);tourScene(FX.V,true)}
 function fxTick(dt){const q=FX.q;let live=false;
  for(const k of FXK){const up=FX.to[k]>FX.a[k],r=up?(k==='pins'?1/BEA.rise:1/.5):1/.34;FX.a[k]=up?Math.min(FX.to[k],FX.a[k]+dt*r):Math.max(FX.to[k],FX.a[k]-dt*r);if(FX.a[k]>0)live=true}
  LHL.a=FX.a.glow;if(GLOW.a)GLOW.a.value=FX.a.glow;
@@ -437,73 +468,139 @@ function vDay(){if(DAY.on&&!DAY.H)return'';const K=[['nuc','Nuclear'],['bio','Bi
 function dayCard(){const b=$('dayBtn');if(!b||!DAY.H)return;const w=DAY.run?'Pause':DAY.done||DAY.i>=DAY.H.n-1?'Play the day':'Carry on';if(b.dataset.w!==w){b.dataset.w=w;b.innerHTML=(DAY.run?ICO_PAUSE:ICO_PLAY)+`<span>${w}</span>`;b.setAttribute('aria-label',DAY.run?'Pause the day':w==='Carry on'?'Carry on with the day':w)}
  $('dayT').textContent=dayClock();$('dayX').style.left=(DAY.i/(DAY.H.n-1)*100).toFixed(1)+'%';const c=$('dayC');if(c.dataset.w!==String(c.offsetWidth)&&c.offsetWidth){c.dataset.w=c.offsetWidth;drawSpark(c,DAY.H)}}
 
-/* ---------- scene 1: the kettle switch ---------- */
-const KET={m:null,a:0,to:0};
-function ketGlow(on){KET.to=on?1:0;if(on&&!KET.m&&!LITE.on){tourHalo(true);HALO.m.visible=false;KET.m=new THREE.Sprite(HALO.m.material.clone());KET.m.renderOrder=6;KET.m.position.set(HOME.x+(HOUSE_X[3]+18)*.001,HOME.y+.036,HOME.z-.036);KET.m.scale.set(.3,.3,1);scene.add(KET.m)}}
-function ketTick(dt){if(!KET.m)return;KET.a=clamp(KET.a+Math.sign(KET.to-KET.a)*Math.min(Math.abs(KET.to-KET.a),dt*3),0,1);KET.m.visible=KET.a>.01;KET.m.material.opacity=KET.a}
-function ketOn(){const b=$('ketBtn');if(!b||b.classList.contains('on'))return;b.classList.add('on');b.setAttribute('aria-disabled','true');ketGlow(true);setTimeout(()=>{if(TOUR.i===0&&TOUR.k===0)tourNext()},RM()||LITE.on?0:900)}
+/* ---------- scene 1: the kettle ---------- */
+const KET={m:null,st:null,a:0,to:0};
+function ketGlow(on){KET.to=on?1:0;if(LITE.on||KET.m||!on)return;tourHalo(true);HALO.m.visible=false;KET.m=new THREE.Sprite(HALO.m.material.clone());KET.m.renderOrder=6;KET.m.position.set(...atHome(...KETP)());KET.m.scale.set(.05*HOME.sc,.05*HOME.sc,1);scene.add(KET.m);
+ // steam from the spout
+ const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),r=g.createRadialGradient(32,32,0,32,32,32);r.addColorStop(0,'rgba(255,255,255,.95)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64);
+ const map=new THREE.CanvasTexture(c);KET.st=[...Array(6)].map((_,k)=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map,transparent:true,opacity:0,depthWrite:false,fog:false,toneMapped:false}));s.renderOrder=7;s.userData.ph=k/6;scene.add(s);return s})}
+function ketTick(dt){if(!KET.m)return;KET.a=RM()?KET.to:clamp(KET.a+Math.sign(KET.to-KET.a)*Math.min(Math.abs(KET.to-KET.a),dt*2),0,1);const on=KET.a>.01&&!!HOME.kit&&HOME.kit.visible,t=performance.now()/1e3;
+ KET.m.visible=on;KET.m.material.opacity=KET.a*.5;if(HOME.mats&&HOME.mats.klight)HOME.mats.klight.color.setHex(KET.a>.3?0xffb02e:0x5a2a22);
+ for(const s of KET.st){s.visible=on;if(!on)continue;const f=RM()?s.userData.ph:(t*.45+s.userData.ph)%1,p=atHome(KETP[0]-11-f*5,KETP[1],40+f*24)();s.position.set(p[0]+Math.sin(t*1.3+s.userData.ph*9)*.0012*HOME.sc*f,p[1],p[2]);s.scale.setScalar((.006+.014*f)*HOME.sc);s.material.opacity=KET.a*.75*Math.sin(Math.PI*Math.min(1,f*1.05))}}
+
+/* ---------- the visitor's town, kept only in their own browser ---------- */
+const TPLACES=()=>CITIES.map(c=>[c[0],c[1],c[2]]).concat([['Belfast',-5.93,54.6,1],['Derry/Londonderry',-7.31,55,1]],typeof TOWNS==='undefined'?[]:TOWNS);
+const tourTo=()=>TOUR.town?P(TOUR.town[1],TOUR.town[2]):[HOME.x,HOME.z];
+const tNI=()=>!!TOUR.town&&TOUR.town[3]===1;
+const tTown=()=>TOUR.town?TOUR.town[0]:'';
+function townLoad(){try{const n=localStorage.getItem('gbmap.town');TOUR.town=n&&TPLACES().find(p=>p[0]===n)||null}catch(e){}}
+function townSet(p){TOUR.town=p;TOUR.ask=0;try{p?localStorage.setItem('gbmap.town',p[0]):localStorage.removeItem('gbmap.town')}catch(e){}tourText(true);SAY.e.focus({preventScroll:true})}
+function vTown(){if(TOUR.ask)return`<div class="ttown"><label for="townQ">Your town or city</label><input id="townQ" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"><div id="townL" role="group" aria-label="Matching places"></div><small>Kept in this browser only.</small></div>`;
+ return`<div class="ttown"><button type="button" id="townBtn">${TOUR.town?'Change town':'Choose your town'}</button>${TOUR.town?'<button type="button" data-town="">No town</button>':''}</div>`}
+function townFind(q){q=q.trim().toLowerCase();const L=$('townL');if(!q){L.innerHTML='';return}const sc=n=>{n=n.toLowerCase();return n.startsWith(q)?0:n.includes(' '+q)||n.includes('/'+q)?1:9},H=TPLACES().map(p=>[sc(p[0]),p]).filter(a=>a[0]<9).sort((a,b)=>a[0]-b[0]).slice(0,4);
+ L.innerHTML=H.length?H.map(([,p])=>`<button type="button" data-town="${esc(p[0])}">${esc(p[0])}</button>`).join(''):'<span>Not on the list. Try the nearest larger town.</span>'}
 
 /* ---------- running the tour ---------- */
 function tourOpen(){return !$('tour').hidden}
 function tourStart(i=0,k=0){if(Array.isArray(i))[i,k]=i;if(typeof mixOpen==='function'&&!$('mixMore').hidden)mixOpen(false);for(const p of PANELS)if(!$(p).hidden)toggle(p,false);if(typeof select==='function')select(null);
  // a replay in progress stops where it is; the offer of the 2D map waits until the journey closes
  if(RP.play)rpStop();if(!$('liteAsk').hidden){$('liteAsk').hidden=true;LITE.asked=false;setTimeout(liteOffer,4e3)}
- TOUR.ret=null;TOUR.moved=true;TOUR.pre=0;$('hint').hidden=true;$('tour').hidden=false;document.body.classList.add('touring');tourPres(true);tourPlay(false,true);gClose(false);tourGo(i,k);$('tourNext').focus({preventScroll:true})}
-/* keep each scene's subject in the part of the screen beside or above the card: the camera's view is shifted, eased so it never jumps.
-   Opening "Read more" covers a little of the map instead of moving it */
-// The space kept is for the tallest caption in the whole journey, so views that scenes share stay perfectly still.
+ TOUR.ret=null;TOUR.moved=true;TOUR.pre=0;$('hint').hidden=true;$('tour').hidden=false;document.body.classList.add('touring');tourPres(true);gClose(false);TOUR.guess=TOUR.src=null;tourGo(i,k);SAY.focus=true}
+/* keep each scene's subject in the middle of the space the pop-out leaves: the camera's view is shifted, eased so it never jumps */
 const TVO={x:0,y:0,vx:0,vy:0,on:false,p:null};
-function tourRoom(){const c=$('tour'),n=c.cloneNode(true);n.classList.remove('more');n.hidden=false;n.inert=true;n.setAttribute('aria-hidden','true');n.style.cssText='visibility:hidden;animation:none';for(const e of n.querySelectorAll('[aria-live]'))e.removeAttribute('aria-live');
- c.after(n);let h=0;const b=n.querySelector('#tourBody'),H=n.querySelector('#tourH');TOUR_STEPS.forEach((st,i)=>{H.textContent=st.h;for(let k=0;k<st.B.length;k++){b.innerHTML=tourHtml(i,k,false).h;h=Math.max(h,n.offsetHeight)}});n.remove();TOUR.rsv=h;TOUR.rw=innerWidth;TOUR.rh=innerHeight}
 function tourView(dt){const w=innerWidth,h=innerHeight;
- if(TOUR.i>=0){if(TOUR.rw!==w||TOUR.rh!==h){const z=TOUR.rw;tourRoom();if(z&&!FX.q&&!TOUR.moved&&FX.V&&FX.V.camK==='gb')tourFly(CAMS.gb())}const to=tourAim();
+ if(TOUR.i>=0){if(TOUR.rw!==w||TOUR.rh!==h){const z=TOUR.rw;TOUR.rw=w;TOUR.rh=h;if(z&&!FX.q&&!TOUR.moved&&FX.V&&FX.V.camK==='gb')tourFly(CAMS.gb())}const to=tourAim();
   if(RM()){TVO.x=to.x;TVO.y=to.y;TVO.vx=TVO.vy=0}else for(const[a,v]of[['x','vx'],['y','vy']]){TVO[v]+=((to[a]-TVO[a])*20-TVO[v]*9)*dt;TVO[a]+=TVO[v]*dt}TVO.on=true}
  else{if(!TVO.on)return;// the journey has closed: the picture stays put, and the shift fades out only as the visitor moves the map
   if(TVO.p){const f=Math.exp(-3*TVO.p.distanceTo(camera.position)/camera.position.distanceTo(controls.target));TVO.x*=f;TVO.y*=f;TVO.p.copy(camera.position)}else TVO.p=camera.position.clone();
   if(Math.abs(TVO.x)<.5&&Math.abs(TVO.y)<.5){camera.clearViewOffset();TVO.on=false;return}}
  camera.setViewOffset(w,h,TVO.x,TVO.y,w,h)}
-function tourEnd(){const wasLast=TOUR.i===TOUR_STEPS.length-1;$('tour').hidden=true;gClose(false);tourPops([]);dayStop();ketGlow(false);TVO.vx=TVO.vy=0;TVO.p=null;tween=null;document.body.classList.remove('touring');TOUR.i=-1;TOUR.rw=0;tourPlay(false,true);
+function tourEnd(){const wasLast=TOUR.i===TOUR_STEPS.length-1;$('tour').hidden=true;gClose(false);tourPops([]);dayStop();ketGlow(false);TVO.vx=TVO.vy=0;TVO.p=null;tween=null;document.body.classList.remove('touring');TOUR.i=-1;TOUR.rw=0;SAY.p=null;sayShow(false);$('tourFact').textContent='';BEA.sel=null;TOUR.fill=1;document.body.classList.remove('tquiet','tfill','tidle');
  // whatever the scene had lit up fades away
  FX.q=null;FX.V=null;for(const k of FXK){FX.to[k]=0;if(RM()||LITE.on)FX.a[k]=0}VEIL.t=0;if(RM()){VEIL.a=0;if(VEIL.m)VEIL.m.visible=false}LBLF=null;if(LITE.on)fxTick(0);if(wasLast)tourLive();else tourPres(false);LITE.dirty=true;
  const b=TOUR.ret||$('tourBtn');(b&&b.offsetParent?b:LITE.on?$('lite'):$('c')).focus({preventScroll:true});hint()}
-function tourPlay(on,quiet){TOUR.play=!!on;const b=$('tourPlay');b.setAttribute('aria-pressed',TOUR.play);b.innerHTML=TOUR.play?'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4h3v12H6zM11 4h3v12h-3z"/></svg><span>Pause</span>':'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z"/></svg><span>Play</span>';
- $('tourProg').classList.toggle('run',TOUR.play);if(TOUR.play&&!quiet)TOUR.el=Math.min(TOUR.el,TOUR.dur*.6)}
 // k: which moment to land on; -1 for the last (used by Back)
 function tourGo(i,k=0){const S=TOUR_STEPS;i=clamp(i,0,S.length-1);const st=S[i];dayStop();TOUR.i=i;
  // the station to look inside is chosen on arrival, so new figures don't change it half-way through
  if(st.site){TOUR.site=tInside();if(!HEROS.state&&!LITE.on)heroLoad()}
  TOUR.sim=null;if(st.freq)TOUR.fqAt=0;if(i>0)ketGlow(false);if(st.day)dayStart();
- $('tourN').textContent=`Scene ${i+1} of ${S.length}`;$('tourH').textContent=st.h;
+ $('tourN').textContent=`Scene ${i+1} of ${S.length}: ${st.h}`;$('tourH').textContent=st.h;
  [...$('tourNav').children].forEach((b,j)=>{b.className=j<i?'done':j===i?'on':'';j===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});
- if(TOUR.rw!==innerWidth||TOUR.rh!==innerHeight)tourRoom();tourBeat(k<0?st.B.length-1:clamp(k,0,st.B.length-1),true)}
-// one moment: its text, its label, and what the map shows
-function tourBeat(k,fresh){const st=TOUR_STEPS[TOUR.i],n=st.B.length,B=st.B[k],last=TOUR.i===TOUR_STEPS.length-1&&k===n-1;TOUR.k=k;TOUR.el=0;TOUR.html='';TOUR.more=false;gClose(false);$('tourFact').textContent='';
- if(!fresh&&st.freq)TOUR.sim=null;if(TOUR.i===0&&k===0)ketGlow(false);
- tourText(false,true);tourScene({...st,...B},fresh);if(st.day)dayCard();
- $('tourBody').scrollTop=0;$('tourBack').disabled=TOUR.i===0&&k===0;$('tourNext').textContent=last?'Explore the map':'Next';$('tourDotsT').textContent=n>1?`Part ${k+1} of ${n}`:'';
- const seg=$('tourNav').children[TOUR.i];seg.style.setProperty('--f',(k+1)/n);
- const words=$('tourBody').innerText.split(/\s+/).length;TOUR.dur=Math.max(B.d||0,clamp(words/3+3,6,14),LITE.on?0:POP.L.length*POP_S+1.5);$('tourProg').firstChild.style.width='0%'}
+ tourBeat(k<0?st.B.length-1:clamp(k,0,st.B.length-1),true)}
+// one moment: its words, what to touch, and what the map shows
+const tBeat=()=>TOUR.i<0?null:TOUR_STEPS[TOUR.i].B[TOUR.k];
+function tourBeat(k,fresh){const st=TOUR_STEPS[TOUR.i],B=st.B[k],last=TOUR.i===TOUR_STEPS.length-1&&k===st.B.length-1,a=document.activeElement;TOUR.k=k;TOUR.html='';TOUR.more=false;TOUR.ask=0;gClose(false);$('tourFact').textContent='';
+ // someone working through the pop-outs by keyboard is taken to each new one
+ SAY.focus=SAY.focus||!a||a===document.body||SAY.e.contains(a)||a===$('thot');SAY.new=true;SAY.p=null;SAY.t=0;sayShow(false);
+ if(!fresh&&st.freq)TOUR.sim=null;if(TOUR.i===0)ketGlow(k>0);
+ const b=document.body.classList;b.toggle('tquiet',TOUR.i===0);b.toggle('tfill',!!st.fill);TOUR.fill=st.fill&&!RM()?0:1;$('bar').style.setProperty('--fill',TOUR.fill);
+ BEA.sel=null;if(B.pick){if(!TOUR.src)TOUR.src=tTopK();BEA.sel=TOUR.src}
+ tourText(true);tourScene({...st,...B},fresh);if(st.day)dayCard();
+ $('tourBack').disabled=TOUR.i===0&&k===0;$('tourNext').style.visibility=last?'hidden':''}
+// the mix bar fills, and the streams start, one source at a time
+function fillTick(dt){if(TOUR.fill>=1||FX.q||FX.to.streams<1)return;TOUR.fill=Math.min(1,TOUR.fill+dt/3);$('bar').style.setProperty('--fill',TOUR.fill.toFixed(3))}
 function tourNext(){const n=TOUR_STEPS[TOUR.i].B.length;if(TOUR.k<n-1)tourBeat(TOUR.k+1);else if(TOUR.i<TOUR_STEPS.length-1)tourGo(TOUR.i+1);else tourEnd()}
 function tourBack(){if(TOUR.k>0)tourBeat(TOUR.k-1);else if(TOUR.i>0)tourGo(TOUR.i-1,-1)}
-function tourHtml(i,k,open){const st=TOUR_STEPS[i],B=st.B[k],s=st.site?TOUR.site||tInside():null,lite=LITE.on;let h,L=[];
- try{L=B.L?B.L(s):[];h=`${B.v===vFreq?`${B.v(i===TOUR.i?k:0)}<p>${B.t(s)} `:`<p>${B.t(s)} `}`}catch(e){L=[];h='<p>Figures are still loading. '}
+const tVal=(x,s)=>typeof x==='function'?x(s):x;
+function tourHtml(i,k,open){const st=TOUR_STEPS[i],B=st.B[k],s=st.site?TOUR.site||tInside():null,lite=LITE.on;let h='',L=[];
+ const ask=B.ask?tVal(B.ask,s):B.ask===undefined&&st.m?['Tell me more',st.m]:null,q=o=>ask?`<button type="button" class="task" id="tourMore" aria-expanded="${o}"><span>${o?'Back':ask[0]}</span></button>`:'';
+ // learn more: the same pop-out carries on with the answer, and goes back to where it was
+ if(open&&ask){let x='';try{x=ask[1](s)}catch(e){}return{h:`<h3>${ask[0]}</h3><div class="tans">${x}</div>${q(true)}`,L}}
+ try{L=B.L?B.L(s):[];h=`${B.hd?`<h3>${B.hd(s)}</h3>`:''}<p>${B.t(s)}</p>`}catch(e){L=[];h='<p>Figures are still loading.</p>'}
  if(!(R.demand>0)&&!st.nofig)h='<p class="mute">Live figures are temporarily unavailable, so some may read zero.</p>'+h;
- h+=`${st.m?`<button type="button" class="tmore" id="tourMore" aria-expanded="${open}">${open?'Show less':'Read more'}</button>`:''}</p>`;
- try{if(B.v&&B.v!==vFreq)h+=B.v(s)}catch(e){}
+ try{if(B.v)h+=B.v===vFreq?B.v(i===TOUR.i?k:0):B.v(s)}catch(e){}
  // the labels' words, for screen readers; on the 2D map everyone sees them, because it can't point at the 3D models
  if(L.length)h+=`<ul class="${lite?'tlist2':'vh'}" aria-label="On the map">${L.map(([,a,b])=>`<li><b>${esc(a)}</b>: ${esc(b)}</li>`).join('')}</ul>`;
- if(open){let x='';try{x=st.m(s)}catch(e){}h+=`<div class="tmoreb">${x}${lite&&(st.street||st.site||i===0)?'<p class="mute">The simple 2D map doesn’t draw the buildings and streets described here. Turn off “2D map (lite)” in Menu → Settings to see them.</p>':''}</div>`}
- return{h,L}}
-function tourText(force,anim){if(TOUR.i<0)return;const{h,L}=tourHtml(TOUR.i,TOUR.k,TOUR.more);
- $('tour').classList.toggle('more',TOUR.more);tourPops(L);
- if(h===TOUR.html&&!force)return;const a=document.activeElement,f=a&&$('tourBody').contains(a)&&a.id;TOUR.html=h;const kOn=$('ketBtn')&&$('ketBtn').classList.contains('on');$('tourBody').innerHTML=h;if(kOn&&$('ketBtn'))$('ketBtn').classList.add('on');if(DAY.on)dayCard();
- if(f)($(f)||$('tourNext')).focus({preventScroll:true});
- if(anim&&!RM())$('tourBody').querySelectorAll('.cnt').forEach(el=>{const v=+el.dataset.v,t0=performance.now(),f=()=>{const k=Math.min(1,(performance.now()-t0)/900),e=1-(1-k)**3;el.textContent=(v*e).toFixed(1);if(k<1&&el.isConnected)requestAnimationFrame(f)};el.textContent='0.0';requestAnimationFrame(f)})}
-function tourUI(){const last=()=>TOUR.i===TOUR_STEPS.length-1&&TOUR.k===TOUR_STEPS[TOUR.i].B.length-1;gUI();$('tourBack').onclick=tourBack;$('tourNext').onclick=tourNext;$('tourGl').onclick=()=>$('gpop').hidden?gOpen(null,$('tourGl')):gClose(true);$('tourX').onclick=tourEnd;
- $('tourNav').innerHTML=TOUR_STEPS.map((s,i)=>`<button type="button" title="${esc(s.h)}" aria-label="Scene ${i+1}: ${esc(s.h)}"></button>`).join('');[...$('tourNav').children].forEach((b,i)=>b.onclick=()=>{if(TOUR.play)tourPlay(false);tourGo(i)});
- $('tourPlay').onclick=()=>tourPlay(!TOUR.play);$('tourBtn').onclick=()=>tourStart(0);tourPlay(false,true);
- $('tourBody').addEventListener('click',e=>{if(e.target.closest('#tourMore')){TOUR.more=!TOUR.more;if(TOUR.play)tourPlay(false);tourText(true);if(!TOUR.more)$('tourBody').scrollTop=0}else if(e.target.closest('#ketBtn'))ketOn();else if(e.target.closest('#dayBtn'))dayToggle()});
- // taking over the map pauses auto-play; the next scene brings the camera back
- const take=()=>{if(TOUR.i<0)return;TOUR.moved=true;if(TOUR.play)tourPlay(false)};for(const c of[$('c'),$('lite')]){c.addEventListener('pointerdown',take);c.addEventListener('wheel',take,{passive:true})}
- $('tour').addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();tourEnd()}else if(e.key==='ArrowRight'&&!/INPUT|SELECT/.test(e.target.tagName)){if(!last())tourNext()}else if(e.key==='ArrowLeft'){tourBack()}});
- addEventListener('keydown',e=>{if(!tourOpen()||$('tour').contains(e.target)||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight'&&e.shiftKey){if(!last())tourNext()}else if(e.key==='ArrowLeft'&&e.shiftKey)tourBack()})}
+ if(!B.act&&B.go!==null)h+=`<button type="button" class="tgo" id="tourGo">${tVal(B.go,s)||(i===TOUR_STEPS.length-1&&k===st.B.length-1?'Explore the map':'Carry on')}</button>`;
+ return{h:h+q(false),L}}
+function tourText(force){if(TOUR.i<0)return;const{h,L}=tourHtml(TOUR.i,TOUR.k,TOUR.more);tourPops(TOUR.more?[]:L);
+ if(h===TOUR.html&&!force)return;if(TOUR.ask&&!force)return;const B=tBeat(),b=$('tourBody'),a=document.activeElement,f=a&&b.contains(a)&&a.id;TOUR.html=h;$('tourH').textContent=TOUR_STEPS[TOUR.i].h;b.innerHTML=h;SAY.e.classList.toggle('wide',!!b.querySelector('.tsrc'));if(DAY.on)dayCard();
+ const w=B.act;$('thotT').textContent=w?tVal(w.label):'';$('thotI').innerHTML=w?w.ic?w.ic():LITE.on?w.ic2?w.ic2():'':'':'';$('thot').classList.toggle('solid',!!(w&&(w.ic||(LITE.on&&w.ic2))));
+ if(f)($(f)||SAY.e).focus({preventScroll:true})}
+
+/* ---------- the pop-out: placed once the map has finished moving, clear of the thing it describes, the thing to touch, and as many pins as it can.
+   It then stays put while the visitor reads; only its line follows the map ---------- */
+const SAY={e:$('tsay'),on:false,p:null,w:0,h:0,t:0,new:false,focus:false,g:null};
+const pinPx=v=>LITE.on?15+Math.sqrt(v)*.42:(.013+Math.sqrt(v)*.00085)*1.25*innerHeight/(2*Math.tan(camera.fov*Math.PI/360))*BEA.w;
+// where a map point [x, y, z] is on the screen, on either map
+function tXY(p){if(LITE.on){const[a,b]=liteS(p[0],p[2]);return[a,b,true]}_pv.set(...p).project(camera);return[(_pv.x+1)/2*innerWidth,(1-_pv.y)/2*innerHeight,_pv.z<1]}
+function tPins(){const O=[];if(BEA.on)for(const k of BEA.keys)for(const p of BEA.by[k]){const v=BEA.cap?p.s.mw||0:p.s.out||0;if(v<20)continue;const[x,y,ok]=tXY([p.x,p.y,p.z]);if(ok)O.push({k,p,v,x,y,h:pinPx(v)})}return O}
+function sayShow(on){if(SAY.on===on&&!(!on&&!$('thot').hidden))return;SAY.on=on;SAY.e.classList.toggle('show',on);if(!on){$('thot').hidden=true;if(SAY.g)SAY.g.classList.remove('show')}}
+function sayRects(){return['hud','bar','tour','card','sky','wpanel','icpanel','layers'].map(i=>{const e=$(i);if(!e||e.hidden)return null;const r=e.getBoundingClientRect();return r.height&&getComputedStyle(e).visibility!=='hidden'?[r.left,r.top,r.right,r.bottom]:null}).filter(Boolean)}
+function sayPlace(a,hot){const W=innerWidth,H=innerHeight,w=SAY.w,h=SAY.h,m=8,BL=sayRects(),pins=TOUR.i===0?[]:BEA.on?tPins().filter(p=>!BEA.sel||p.k===BEA.sel):SITES.filter(s=>(s.out||0)>20).map(s=>{const[x,y]=tXY([s.x,0,s.z]);return{x,y,h:0,v:s.out}}),keep=[];
+ if(a)keep.push([a[0]-34,a[1]-(a[3]||34),a[0]+34,a[1]+20]);if(hot)keep.push([hot[0]-46,hot[1]-46,hot[0]+46,hot[1]+46]);
+ // the kitchen around the kettle, and on small screens the part of the map the camera frames, are better left clear
+ const k0=a||hot,room=TOUR.i===0&&k0?[k0[0]-H*.3,k0[1]-H*.17,k0[0]+H*.18,k0[1]+H*.12]:null,Q=W<=700||tourLow()?tourSpace():null,over=(r,q)=>Math.max(0,Math.min(r[2],q[2])-Math.max(r[0],q[0]))*Math.max(0,Math.min(r[3],q[3])-Math.max(r[1],q[1]));
+ let best=null,bc=1e12;for(let y=m;y<=H-m-h+.5;y+=8)for(let x=m;x<=W-m-w+.5;x+=8){const r=[x,y,x+w,y+h];if(BL.some(b=>rHit(r,b,6)))continue;
+  let c=0;for(const k of keep)if(rHit(r,k))c+=5e4;if(a){const dx=Math.max(r[0]-a[0],0,a[0]-r[2]),dy=Math.max(r[1]-a[1],0,a[1]-r[3]);c+=Math.hypot(dx,dy)*.6}
+  for(const p of pins)if(p.x>r[0]-8&&p.x<r[2]+8&&p.y-p.h*.6>r[1]-8&&p.y-p.h*.6<r[3]+8)c+=40+Math.sqrt(p.v)*2;
+  if(room)c+=over(r,room)*.04;if(Q)c+=over(r,Q)*.02;
+  if(SAY.p&&!SAY.new)c+=Math.hypot(x-SAY.p[0],y-SAY.p[1])*.5;if(c<bc){bc=c;best=[x,y]}}
+ return best||[Math.max(m,(W-w)/2),Math.max(m,H-h-120)]}
+function sayTick(dt){const B=tBeat();if(!B)return;const V=FX.V,ready=!FX.q&&!tween&&!!V&&FXK.every(k=>FX.a[k]>=FX.to[k])&&TOUR.fill>=1&&(TOUR.i>0||LITE.on||!HOME.front||HOME.open>.98);
+ if(!ready){sayShow(false);return}
+ const hud=$('hud').getBoundingClientRect(),low=Math.min($('tour').getBoundingClientRect().top,tourLow()||document.body.classList.contains('tquiet')?1e9:$('bar').getBoundingClientRect().top);SAY.e.style.maxHeight=Math.max(120,low-(tourLow()?0:hud.bottom)-14)+'px';
+ const w=SAY.e.offsetWidth,h=SAY.e.offsetHeight,at=!TOUR.more&&B.at&&B.at(),a=at&&tXY(at),ac=B.act&&!TOUR.more&&B.act.at(),hot=ac&&tXY(ac);if(a&&at[3])a[3]=at[3];
+ // wait for the view to stop easing before the words appear
+ const z=a||hot;if(!SAY.on&&z){const d=SAY.z?Math.hypot(z[0]-SAY.z[0],z[1]-SAY.z[1]):9;SAY.z=[z[0],z[1]];if(d>.4)return}
+ // work out the place again only if something changed or something now sits on it
+ const r=SAY.p&&[SAY.p[0],SAY.p[1],SAY.p[0]+w,SAY.p[1]+h],K=[w,h,innerWidth,innerHeight,BEA.sel].join();
+ if(!SAY.p||SAY.K!==K||sayRects().some(b=>rHit(r,b,2))){SAY.w=w;SAY.h=h;SAY.K=K;SAY.p=sayPlace(a&&a[2]?a:null,hot&&hot[2]?hot:null);SAY.e.style.transform=`translate(${SAY.p[0]}px,${SAY.p[1]}px)`}
+ if(!SAY.on){sayShow(true);if(SAY.new&&!RM()){SAY.new=false}SAY.new=false;if(SAY.focus){SAY.focus=false;SAY.e.focus({preventScroll:true})}}
+ // the line to what it's about
+ if(!SAY.g){$('tpopS').insertAdjacentHTML('beforeend','<g><path pathLength="1"/><circle r="5"/></g>');SAY.g=$('tpopS').lastChild}
+ const q=[SAY.p[0],SAY.p[1],SAY.p[0]+w,SAY.p[1]+h],on=a&&a[2]&&!rHit([a[0],a[1],a[0],a[1]],q,2)&&a[0]>0&&a[1]>0&&a[0]<innerWidth&&a[1]<innerHeight;
+ SAY.g.classList.toggle('show',!!on);if(on){const ex=clamp(a[0],q[0]+16,q[2]-16),ey=clamp(a[1],q[1]+12,q[3]-12);SAY.g.firstChild.setAttribute('d',`M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${ex.toFixed(1)} ${ey.toFixed(1)}`);SAY.g.lastChild.setAttribute('cx',a[0].toFixed(1));SAY.g.lastChild.setAttribute('cy',a[1].toFixed(1))}
+ // the thing to touch, once there's been a moment to see the words; it asks again after a few idle seconds
+ const H=$('thot'),sh=!!(hot&&hot[2]&&hot[0]>0&&hot[1]>0&&hot[0]<innerWidth&&hot[1]<innerHeight);if(H.hidden===sh)H.hidden=!sh;if(sh)H.style.translate=`${hot[0].toFixed(1)}px ${hot[1].toFixed(1)}px`;
+ SAY.t+=dt;document.body.classList.toggle('tidle',SAY.t>7&&!TOUR.more)}
+// a tap on the map: in "Meet the sources" the nearest pin wins, with a comfortable margin
+function tourTap(x,y){const B=tBeat();if(!B||!B.pick||!SAY.on)return false;let b=null,bd=1;for(const p of tPins()){const d=Math.hypot(p.x-x,p.y-p.h*.62-y)/Math.max(24,p.h*.46);if(d<bd){bd=d;b=p}}if(!b)return false;srcPick(b.k,b.p.s);return true}
+function srcPick(k,s){TOUR.src=k;TOUR.srcS=s||null;TOUR.srcN=1;BEA.sel=k;TOUR.more=false;LITE.dirty=true;SAY.t=0;tourText(true);if(TOUR.more===false)SAY.K=''}
+function tourAct(){const B=tBeat();if(!B||!SAY.on)return;(B.do||tourNext)()}
+function tourUI(){const last=()=>TOUR.i===TOUR_STEPS.length-1&&TOUR.k===TOUR_STEPS[TOUR.i].B.length-1;gUI();townLoad();$('tourBack').onclick=tourBack;$('tourNext').onclick=()=>{if(!last())tourNext()};$('tourX').onclick=tourEnd;$('thot').onclick=tourAct;
+ $('tourNav').innerHTML=TOUR_STEPS.map((s,i)=>`<button type="button" title="${esc(s.h)}" aria-label="Scene ${i+1}: ${esc(s.h)}"></button>`).join('');[...$('tourNav').children].forEach((b,i)=>b.onclick=()=>tourGo(i));
+ $('tourBtn').onclick=()=>tourStart(0);
+ $('tourBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.classList.contains('gw'))return;
+  if(b.id==='tourMore'){TOUR.more=!TOUR.more;tourText(true);SAY.e.scrollTop=0}else if(b.id==='tourGo')tourAct();else if(b.id==='dayBtn')dayToggle();
+  else if(b.dataset.guess){TOUR.guess=b.dataset.guess;tourNext()}else if(b.dataset.src)srcPick(b.dataset.src);
+  else if(b.id==='townBtn'){TOUR.ask=1;tourText(true);$('townQ').focus({preventScroll:true})}else if(b.dataset.town!==undefined)townSet(TPLACES().find(p=>p[0]===b.dataset.town)||null)});
+ $('tourBody').addEventListener('input',e=>{if(e.target.id==='townQ')townFind(e.target.value)});
+ // moving the map by hand: the next scene brings the camera back
+ const take=()=>{if(TOUR.i>=0)TOUR.moved=true};for(const c of[$('c'),$('lite')]){c.addEventListener('pointerdown',take);c.addEventListener('wheel',take,{passive:true})}
+ for(const n of['pointerdown','keydown'])addEventListener(n,()=>{SAY.t=0},true);
+ const typing=e=>/INPUT|SELECT|TEXTAREA/.test(e.target.tagName);
+ for(const id of['tour','tsay','thot'])$(id).addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();if(TOUR.more||TOUR.ask){TOUR.more=false;TOUR.ask=0;tourText(true);SAY.e.focus({preventScroll:true})}else tourEnd()}
+  else if(e.key==='Enter'&&e.target.id==='townQ'){const b=$('townL').querySelector('button');if(b)b.click()}
+  else if(typing(e))e.stopPropagation();else if(e.key==='ArrowRight'){if(!last())tourNext()}else if(e.key==='ArrowLeft')tourBack()});
+ addEventListener('keydown',e=>{if(!tourOpen()||e.target.closest&&e.target.closest('#tour,#tsay,#thot')||typing(e))return;if(e.key==='ArrowRight'&&e.shiftKey){if(!last())tourNext()}else if(e.key==='ArrowLeft'&&e.shiftKey)tourBack()})}

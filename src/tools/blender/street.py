@@ -14,6 +14,8 @@ RX = lambda a: Matrix.Rotation(a, 4, 'X')
 HOUSE_X = [-205 + i * 118 for i in range(7)]      # terrace on the north side of the road
 FRONT, DEPTH, WALL, RIDGE = 40, 150, 150, 72        # front wall at y=FRONT, eaves height, roof rise
 SOLAR = (1, 4)                                      # houses with panels on the south-facing roof
+KITCHEN, ROOM, STOREY = 3, 62, 74                    # the house with a kitchen to look into, the room's depth, and the height of the floor above
+KET = (HOUSE_X[KITCHEN] + 12, FRONT + ROOM - 13)      # where the kettle stands (home.js needs it too)
 DOORS = ['door1', 'door2', 'door3', 'door1', 'door2', 'door3', 'door1']
 
 def tree(x, y, s=1, mk='leaf'):
@@ -32,18 +34,78 @@ def car(x, y, mk, rz=0):
     for sx in (-1, 1):
         for sy in (-1, 1): box_M('dark', M @ Matrix.Translation((sx * 23, sy * 15, 0)), 13, 5, 12)
 
+def ground_front(i, x):
+    y0 = FRONT
+    box(DOORS[i], x - 34, y0 - 1.5, 0, 24, 3, 52)                                   # front door with a step and canopy
+    box('trim', x - 34, y0 - 8, 0, 34, 12, 3); box('trim', x - 34, y0 - 9, 56, 34, 14, 3)
+    box('win', x + 18, y0 - 1.4, 16, 46, 2.2, 36); box('trim', x + 18, y0 - 3, 13, 52, 5, 3)
+
+def shell(x, w):
+    """the kitchen house: a room behind the ground-floor front, which is a separate piece (see front) so the map can swing it open"""
+    y0 = FRONT
+    box('brick2', x, y0 + DEPTH / 2, STOREY, w, DEPTH, WALL - STOREY)
+    box('brick2', x, y0 + ROOM + (DEPTH - ROOM) / 2, 0, w, DEPTH - ROOM, STOREY)
+    for s in (-1, 1): box('brick2', x + s * (w / 2 - 2), y0 + ROOM / 2, 0, 4, ROOM, STOREY)
+
+def front():
+    """the ground-floor front of the kitchen house, hinged at its left edge: x = 0 is the hinge"""
+    reset(); w = 118
+    box('brick2', w / 2, FRONT + 1.5, 0, w, 3, STOREY); ground_front(KITCHEN, w / 2)
+    return export(.001)
+
+def kitchen():
+    """the room inside, with a kettle on the worktop. The kettle is drawn about twice its real size so it can be seen and tapped"""
+    reset(); x = HOUSE_X[KITCHEN]; w = 110; yb = FRONT + ROOM; xl = x - w / 2; xr = x + w / 2
+    for k in range(6):
+        for j in range(4): box('kf1' if (k + j) % 2 else 'kf2', xl + (k + .5) * w / 6, FRONT + (j + .5) * ROOM / 4, 0, w / 6, ROOM / 4, 1.2)
+    box('kwall', x, yb - .5, 0, w, 1, STOREY)
+    for s in (-1, 1): box('kwall', x + s * (w / 2 - .4), FRONT + ROOM / 2, 0, .8, ROOM, STOREY)
+    # units along the back wall, a worktop, tiles and a shelf
+    x0, x1 = xl + 27, xr - 1; cx, cw = (x0 + x1) / 2, x1 - x0
+    box('kcup', cx, yb - 11, 1.2, cw, 20, 22); box('dark', cx, yb - 10, 1.2, cw, 17, 2.4)
+    n = 4
+    for k in range(n):
+        dx = x0 + (k + .5) * cw / n
+        if k == 2:                                                                   # the oven
+            box('dark', dx, yb - 21.4, 5, cw / n - 2.5, 1.2, 15, bev=.4); box('steel', dx, yb - 22.6, 17.4, cw / n - 7, 1, 1)
+        else:
+            box('kcup2', dx, yb - 21.4, 4, cw / n - 2, 1, 18, bev=.3); box('steel', dx, yb - 22.4, 18, 6, .9, .9)
+    box('ktop', cx, yb - 11.5, 23.2, cw + 1, 23, 2.6, bev=.5); TOP = 25.8
+    for r in range(3):
+        for k in range(9): box('ktile', x0 + (k + .5) * cw / 9, yb - 1.4, TOP + .4 + r * 5.2, cw / 9 - .5, .8, 4.8)
+    box('ktop', x0 + 24, yb - 5, 45.5, 42, 8, 1.4)
+    for k, (mk, h) in enumerate((('door1', 5), ('kettle', 4), ('trim', 6), ('yellow', 5), ('leaf', 3.4))): cyl(mk, x0 + 8 + k * 8, yb - 5, 46.9, 2.2, 2.2, h, 10)
+    # the fridge, with a note on its door
+    box('hp', xl + 13.5, yb - 13, 1.2, 23, 23, 54, bev=1.2); box('steel', xl + 21.5, yb - 25.4, 34, 1.2, 1.4, 14); box('steel', xl + 21.5, yb - 25.4, 14, 1.2, 1.4, 14)
+    box('dark', xl + 13.5, yb - 24.7, 31, 22, .5, .6); box('yellow', xl + 9.5, yb - 24.8, 42, 5, .5, 6)
+    # sink and tap at the right-hand end
+    box('steel', x1 - 11, yb - 11, TOP - .3, 15, 11, .8, bev=.2); tube('steel', [(x1 - 11, yb - 4, TOP), (x1 - 11, yb - 4, TOP + 8), (x1 - 11, yb - 8, TOP + 9.5), (x1 - 11, yb - 10, TOP + 7)], .7, 6)
+    # the kettle on its base, plugged in at the wall, with two mugs
+    kx, ky = KET; z = TOP
+    cyl('dark', kx, ky, z, 7.6, 7.2, 1.4, 20)
+    lathe('kettle', kx, ky, z + 1.4, [(0, 0), (7, 0), (7.6, 1.2), (7.2, 6), (5.9, 11), (4.4, 13.2), (0, 13.6)], 22)
+    cyl('dark', kx, ky, z + 14.8, 1.7, 1.1, 1.7, 10)
+    tube('kettle', [(kx - 6, ky, z + 9), (kx - 9.2, ky, z + 11.6), (kx - 11, ky, z + 13.6)], 1.5, 8)
+    tube('dark', [(kx + 4.6, ky, z + 13.6), (kx + 9, ky, z + 14.4), (kx + 11.4, ky, z + 11.4), (kx + 10.6, ky, z + 6.4), (kx + 7.2, ky, z + 4)], 1.1, 8)
+    box('klight', kx, ky - 7.3, z + 3.2, 2.6, 1, 1.6)
+    box('hp', kx + 15, yb - 2.2, z + 5, 7, 1, 4.6, bev=.3); tube('dark', [(kx + 6, ky + 3, z + .6), (kx + 13, ky + 5, z + .7), (kx + 15, yb - 2.8, z + 3), (kx + 15, yb - 2.8, z + 6.5)], .55, 6)
+    for dx, mk in ((-17, 'door1'), (-22.5, 'yellow')):
+        lathe(mk, kx + dx, ky - 2, z, [(0, 0), (2, 0), (2.3, 4.6), (1.9, 4.6), (1.7, .8), (0, .8)], 12)
+    # a lamp over the worktop and a small table in front
+    cyl('dark', kx, ky - 16, 58, .3, .3, 14, 5); lathe('kcup2', kx, ky - 16, 52, [(6.4, 0), (3.4, 4.4), (1, 6.2), (0, 6.2)], 16); ico('lamp', kx, ky - 16, 52.6, 2.4)
+    return export(.001)
+
 def house(i, x):
-    w = 118; y0 = FRONT; yc = y0 + DEPTH / 2
-    box('brick' if i % 2 == 0 else 'brick2', x, yc, 0, w, DEPTH, WALL)
+    w = 118; y0 = FRONT; yc = y0 + DEPTH / 2; open_ = i == KITCHEN
+    if open_: shell(x, w)                                                           # the house whose kitchen can be seen into
+    else: box('brick' if i % 2 == 0 else 'brick2', x, yc, 0, w, DEPTH, WALL)
     pyr('roof', x, yc, WALL, w + 6, w + 6, RIDGE, DEPTH + 14, 2)                    # pitched roof, ridge along the street
     box('brick2', x + w / 2 - 14, yc + 10, WALL + RIDGE - 22, 18, 26, 40)           # chimney on the party wall
     cyl('pot', x + w / 2 - 14, yc + 10, WALL + RIDGE + 18, 4, 3.4, 9, 6)
     F = face_M(x, y0 - .5, 0, math.pi)                                              # front face, local +y out of the wall
     fx = lambda dx: face_M(x + dx, y0 - .6, 0, 0)
     box('trim', x, y0 - 2, WALL - 6, w, 4, 6)
-    box(DOORS[i], x - 34, y0 - 1.5, 0, 24, 3, 52)                                   # front door with a step and canopy
-    box('trim', x - 34, y0 - 8, 0, 34, 12, 3); box('trim', x - 34, y0 - 9, 56, 34, 14, 3)
-    box('win', x + 18, y0 - 1.4, 16, 46, 2.2, 36); box('trim', x + 18, y0 - 3, 13, 52, 5, 3)
+    if not open_: ground_front(i, x)
     for dx in (-30, 24): box('win', x + dx, y0 - 1.4, 86, 36, 2.2, 34); box('trim', x + dx, y0 - 3, 83, 42, 5, 3)
     box('win', x, y0 + DEPTH + 1.4, 70, 40, 2.2, 32)                                # one at the back for night views
     # front garden: low wall, path, hedge, wheelie bin
@@ -237,7 +299,7 @@ def build():
     surroundings(); gsp()
     return export(.001)
 
-MODELS = {'street': build}
+MODELS = {'street': build, 'kitchen': kitchen, 'front': front}
 
 def pack():
     head, words = {}, []

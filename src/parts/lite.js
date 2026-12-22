@@ -55,10 +55,10 @@ function liteDraw(dt){const cv=LITE.cv,x=LITE.cx,dpr=Math.min(devicePixelRatio,2
  LITE.dirty=false;LITE.drawn=performance.now()}
 // the journey's pins and streams of light, drawn flat
 function liteScene(x,W,H){
- if(BEA.on){const L=[];for(const key of BEA.keys)for(const p of BEA.by[key]){const v=BEA.cap?p.s.mw||0:p.s.out||0;if(v>=20)L.push([v,key,p])}L.sort((a,b)=>b[0]-a[0]);
-  for(const[v,key,p]of L){const[a,b]=liteS(p.x,p.z),h=15+Math.sqrt(v)*.42;if(a<-h||b<0||a>W+h||b>H+h)continue;const T=key==='wind'?tWindCol:(META[key]||TYPES[key]).c;x.drawImage(pinCan(key,T),a-h*.4,b-h,h*.8,h)}}
- const S=TOUR.streams;if(S&&FX.cur.streams){const[hx,hy]=liteS(HOME.x,HOME.z),t=wxReduce?0:performance.now()/1e3;
-  for(let k=0;k<S.n;k+=5){const p=S.P[k],[a,b]=liteS(p.x,p.z),f=(t*.16+p.ph)%1,d=Math.hypot(hx-a,hy-b);x.fillStyle=p.c;x.beginPath();x.arc(a+(hx-a)*f,b+(hy-b)*f-Math.sin(Math.PI*f)*d*.12,2.6,0,6.283);x.fill()}
+ if(BEA.on){const L=[];for(const key of BEA.keys)for(const p of BEA.by[key]){const v=BEA.cap?p.s.mw||0:p.s.out||0;if(v>=20)L.push([v,key,p])}L.sort((a,b)=>(a[1]===BEA.sel)-(b[1]===BEA.sel)||b[0]-a[0]);
+  for(const[v,key,p]of L){const[a,b]=liteS(p.x,p.z),h=15+Math.sqrt(v)*.42;if(a<-h||b<0||a>W+h||b>H+h)continue;const T=key==='wind'?tWindCol:(META[key]||TYPES[key]).c;x.globalAlpha=BEA.sel&&key!==BEA.sel?.25:1;x.drawImage(pinCan(key,T),a-h*.4,b-h,h*.8,h)}x.globalAlpha=1}
+ const S=TOUR.streams;if(S&&FX.cur.streams){const[hx,hy]=liteS(...tourTo()),t=wxReduce?0:performance.now()/1e3;
+  for(let k=0;k<S.n;k+=5){const p=S.P[k];if(p.o>TOUR.fill)continue;const[a,b]=liteS(p.x,p.z),f=(t*.16+p.ph)%1,d=Math.hypot(hx-a,hy-b);x.fillStyle=p.c;x.beginPath();x.arc(a+(hx-a)*f,b+(hy-b)*f-Math.sin(Math.PI*f)*d*.12,2.6,0,6.283);x.fill()}
   x.beginPath();x.arc(hx,hy,9,0,6.283);x.fillStyle='#ffd24a';x.fill();x.lineWidth=2.5;x.strokeStyle='#5a4300';x.stroke()}}
 // the journey's view on the flat map: the same place, in the middle of the space the card leaves
 function liteTour([x,z,d,,,,fit]){const V=LITE.V,[a,b,c,e]=tourSpace(),w=innerWidth,h=innerHeight;
@@ -105,7 +105,7 @@ function buildLite(){const cv=LITE.cv=$('lite');LITE.cx=cv.getContext('2d');
   if(LITE.ptr.size===2){const [o]=[...LITE.ptr.entries()].filter(([k])=>k!==e.pointerId),q=o[1],d0=Math.hypot(pr[0]-q[0],pr[1]-q[1]),d1=Math.hypot(e.clientX-q[0],e.clientY-q[1]);if(d0>0)liteZoom(d1/d0,(e.clientX+q[0])/2,(e.clientY+q[1])/2);LITE.moved+=99}
   else{const dx=e.clientX-pr[0],dy=e.clientY-pr[1];LITE.V.x-=dx/LITE.V.s;LITE.V.z-=dy/LITE.V.s;liteClamp();LITE.moved+=Math.abs(dx)+Math.abs(dy);LITE.dirty=true}
   LITE.ptr.set(e.pointerId,[e.clientX,e.clientY])});
- const up=e=>{if(!LITE.ptr.has(e.pointerId))return;LITE.ptr.delete(e.pointerId);if(LITE.ptr.size===0&&LITE.moved<6&&e.type==='pointerup'){const r=cv.getBoundingClientRect(),p=litePick(e.clientX-r.left,e.clientY-r.top);select(p);LITE.dirty=true}};
+ const up=e=>{if(!LITE.ptr.has(e.pointerId))return;LITE.ptr.delete(e.pointerId);if(LITE.ptr.size===0&&LITE.moved<6&&e.type==='pointerup'){const r=cv.getBoundingClientRect(),p=tourTap(e.clientX,e.clientY)?undefined:litePick(e.clientX-r.left,e.clientY-r.top);if(p!==undefined)select(p);LITE.dirty=true}};
  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
  cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect();liteZoom(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
  cv.addEventListener('dblclick',e=>{const r=cv.getBoundingClientRect();liteZoom(1.8,e.clientX-r.left,e.clientY-r.top)});
