@@ -44,18 +44,20 @@ Every open item belongs to one of these releases. Versions run in this order; de
 |---|---|
 | v0.17.0 A journey that's easier to follow | 44, 45, 47–53, glossary button, tap-to-explain words |
 | v0.17.1 Quick fixes | 54–60 |
-| Design review (its own session, builds nothing) | See "Design review prompt" below; may change v0.18.0 onwards |
-| v0.18.0 A journey that flows | 46, 61, 62, 63, short version of the journey |
-| v0.19.0 Your map, your way | 41, 43, 64, 65, 66 |
+| Design review (done 2026-12-22, built nothing) | Direction chosen: "Hands on the grid". See "Design review outcome" below |
+| v0.17.2 First impressions | 67–72 |
+| v0.18.0 Hands on the grid | 46, 61, 62, 73 (the eight scenes) |
+| v0.18.1 Drag, hold and choose | 74–77 |
+| v0.19.0 Pick anything on the map | 41, 64, 66 |
 | v0.20.0 Models finished, lines connected | Typical gas plant and nuclear station, 42 |
-| v0.21.0 Build your own mix | Its own section |
+| v0.21.0 Build your own mix | Its own section; also where the journey ends |
 | v0.22.0 Who runs your network | Items 11 and 19 |
 | v0.23.0 Past and future of the grid | Items 14 and 15 |
 | v0.24.0 Keeping the balance | Items 12 and 13, one-source spotlight, new battery sites |
 | v0.25.0 Your power, your bill | Items 10 and 17, prices at each end of the undersea links, missing carbon factors |
-| v0.26.0 What uses the power | Item 18, example places (a farm, a factory) |
+| v0.26.0 What uses the power | Item 18, example places (a farm, a factory), 63 |
 | v0.27.0 Share and learn | Item 16, spoken narration |
-| v0.28.0 Towns, seasons and styles | Item 20, Low poly follow-ups, more individual stations |
+| v0.28.0 Towns, seasons and styles | Item 20, Low poly follow-ups, more individual stations, 43 |
 
 Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
 
@@ -144,9 +146,9 @@ Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
    - [x] Journey v5 (2026-12-20, release v0.10.0): an opening stop explaining what the journey covers; no soft-edge blur while it runs; whole-country and Scotland views from the south-west so the columns stand up (wider columns there); the map dims behind lit lines and columns on wide views; "From station to grid" waits for "Pull back to see the network"; the street stop frames the substation, green box and cable to the houses; the home stop frames the last three houses; solar panels face south, turned slightly west
    - [x] Settings in the main menu and from the map's ☰ Menu (Main menu, Settings, About); the Layers panel's Display tab is now just the carbon map; version number, CHANGELOG.md and git tags
    - [x] Journey v6 (2026-12-21, release v0.11.0): fuel pins replace the columns (icon per fuel, sized by output with a minimum); long views along Land's End to John o' Groats; a halo round the houses in "Mixed like water"; an interactive 50 Hz stop (moving wave, supply-and-demand balance, a "half a million kettles" test with batteries and pumped hydro responding)
-   - [ ] Other ways to show generators, now placed: icons sized by output in v0.19.0 (instead of sized circles), regional stacked bars in v0.22.0, a one-source spotlight in v0.24.0. Turbines and smoke that follow live output, and icons in the mix bar, are already done
+   - [ ] Other ways to show generators, now placed: icons sized by output in v0.19.0 (instead of sized circles), regional stacked bars in v0.22.0, a one-source spotlight in the journey in v0.18.1 and on the main map in v0.24.0. Turbines and smoke that follow live output, and icons in the mix bar, are already done
    - [x] From the visitor test: colour-blind source colours done in v0.12.0 (item 23: hydro teal, imports muted magenta, biomass olive). Gas and battery fixed in v0.12.1 (battery is now indigo). Mix-bar slices got icons and the top three labels in v0.13.0 (item 24)
-   - [ ] From the visitor test: 16 steps is still long on a phone and most cards scroll there; a "short version" (about 6 steps) is planned in v0.18.0
+   - [ ] From the visitor test: 16 steps is still long on a phone and most cards scroll there; replaced by the eight-scene journey in v0.18.0
    - [x] The live carbon figure depends on the Carbon Intensity service, which had no new data after 17:30 on 19 December 2026; since v0.16.0 the map shows its own labelled estimate until the service publishes again. Moved to v0.25.0: factors for the Norway, Belgium and Denmark links if an official source is found
    - [ ] Moved: spoken narration to v0.27.0, more example places (a farm, a factory) to v0.26.0
 
@@ -208,7 +210,7 @@ Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
    These also cover two open items under item 9: colour-blind source colours (23) and "patterns for colour-blind visitors" (24).
 
 
-**Journey and map feedback (next; owner's feedback on v0.16.0, 2026-12-22).** Thirteen points, numbered 41–53 in the order they were given, grouped so that work on the same code or model happens once. Four releases, in this order, before "Build your own mix" (v0.21.0). Points 54–66 are the owner's feedback on v0.17.0 (desktop, 2026-12-22): they add v0.17.1 and join v0.18.0 and v0.19.0, with a design review between v0.17.1 and v0.18.0. The causes below were found by reading the code; confirm them on screen before fixing.
+**Journey and map feedback (next; owner's feedback on v0.16.0, 2026-12-22).** Thirteen points, numbered 41–53 in the order they were given, grouped so that work on the same code or model happens once. Releases v0.17.0 to v0.20.0, in this order, before "Build your own mix" (v0.21.0). Points 54–66 are the owner's feedback on v0.17.0 (desktop, 2026-12-22): they add v0.17.1 and join v0.18.0 and v0.19.0, with a design review between v0.17.1 and v0.18.0. Points 67–77 come from that review. The causes below were found by reading the code; confirm them on screen before fixing.
 
    **v0.17.0: A journey that's easier to follow (done 2026-12-22).** Testing: A in full; B in full for all six visitors (the journey's interface changes); C is due with this release. **Suggested model: Opus** (layout redesign).
    Build 44 and 45 first, as one design: the other items are written to fit it.
@@ -233,29 +235,62 @@ Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
    - [x] 60. "Mixed like water" (step 15): the whole map in frame, including the north of Scotland, and the view stays still while the text changes
 
    **Design review (after v0.17.1, before v0.18.0; owner's request, 2026-12-22).** A session of its own that builds nothing. The owner finds the app good but too dependent on clicks and reading. It comes after v0.17.1 so known faults don't distract, and before v0.18.0 because it may change the shape of the journey. The prompt is in "Design review prompt" below. **Suggested model: Opus.**
-   - [ ] Review done, direction chosen by the owner, and v0.18.0 onwards updated to match
+   - [x] Review done, direction chosen by the owner ("Hands on the grid", 2026-12-22), and v0.18.0 onwards updated to match
 
-   **v0.18.0: A journey that flows.** Testing: A in full with extra focus on speed; B in full for the curious adult, the older phone and the keyboard and screen-reader visitors. **Suggested model: Opus** (graphics techniques).
-   After the design review, which may change the steps being joined. Read its outcome first.
-   - [ ] 46. Seamless moves between steps. Cause: pins, lit lines, markers, labels and station layers all switch on or off in a single frame as the 2.2-second camera move starts; only the dark veil fades. Fade each one out, move, then fade the next in; time the camera by distance; load detailed models before the camera sets off. Reduced motion keeps its simple cut
+   **Design review outcome (2026-12-22, on v0.17.1).** Read this before v0.17.2 to v0.19.0.
+   - The verdict: a distinctive world and clear data, but the journey is a slideshow on top of it. The one thing people should remember: *your power is a mix, and it changes all day*
+   - Measured on a 390 px phone with live data: 40 presses and about 1,150 words, plus about 830 behind "Read more". 23 of the 40 presses leave the camera where it is. Play takes about 7½ minutes (calculated). The best scene, step 15, takes 37 presses to reach. The map fills 58–70% of the screen
+   - Tapping each of the 59 working sites in the opening phone view selected the right one 37 times (63%)
+   - Directions not chosen: A, a shorter tour with the same Next button (about 14 presses, still a slideshow); C, one slider from kettle to power station (hardest to keep smooth on older phones)
+   - Scrolling and swiping were ruled out because they clash with moving the map. Dragging happens only on a strip at thumb height; the map keeps its own gestures
+   - Not judged here, to be tested with real people: do they notice they can drag and hold, where do they give up, what do they remember a day later, is it smooth on an older phone, and does it work with a real screen reader
+
+   **v0.17.2: First impressions.** Small fixes from the design review. Testing: A in full; B in full for the curious adult, the older phone and the keyboard and screen-reader visitors, a quick look for the others. **Suggested model: Sonnet** (clearly specified fixes).
+   - [ ] 67. Phones, first view: show all of Britain (today London and the south-east are off screen) and the "gas is supplying 44%" sentence, and put words under Imports, 24h and Share. The "drag, pinch, tap" hint never appears, because closing the menu marks it as seen (`ui.js`); show it on the first visit to the map
+   - [ ] 68. Tapping a station during the journey on a phone opens its details window under the journey card, with pop-out labels over its title. Show one short fact in the journey card instead
+   - [ ] 69. Country labels: one total per country. "Ireland: idle" showed while another cable was sending Ireland 0.5 GW, and France was split into 2.5 and 1.0 GW
+   - [ ] 70. The washing machine answer when the figure is the map's own estimate: at about 13:00 on 2026-12-22 the service said 153 g, "no rush", while the estimate said 180 g, "wait if you can". Soften the advice when the estimate is close to a boundary. Make the answer easier to spot
+   - [ ] 71. Readability: darken the search hint (2.8:1, needs 4.5:1) and check the menu's small print; enlarge small buttons towards 44 px (most top-bar buttons are 36 px high, "Read more" 24, and the "Capacity" glossary word 21, under the 24 px minimum); make text follow the visitor's browser text-size setting, and check that the 320 px journey card still works at 200%
+   - [ ] 72. Main menu: two large buttons (Start exploring, Your power's journey) and the rest smaller. Correct "about five minutes" in the journey's introduction (v0.18.0 changes it again)
+
+   **v0.18.0: Hands on the grid.** Testing: A in full with extra focus on speed; B in full for all six visitors (the journey's interface changes). **Suggested model: Opus** (graphics techniques and a new journey).
+   Replaces the 16 steps with eight scenes. Targets: about 12 presses or drags in all, about 150 words, and 20 words or fewer on screen per moment. This release builds the scenes, captions and smooth moves with Next working throughout, plus the kettle switch; v0.18.1 adds the other actions. Build both close together.
+   - [ ] 73. The eight scenes. Captions follow the live figures, so write versions for calm, dark, exporting and north-flowing conditions. Reuse the pins, light streams, 24-hour replay, kettle test and street
+      1. **Your kettle:** the street, then light pouring in from all over Britain (today's step 15). Do: switch the kettle on. "Your kettle is on. Right now it's 44% gas, 21% wind."
+      2. **Who's making it:** pins arrive one source at a time, undersea cables included. Do: tap a source to light it up. "Bigger pin, more power. Tap a source."
+      3. **A day in seconds:** the sun rises and sets while sources grow and shrink. Do: drag the day. "Drag through the last day. Watch gas fill the gaps."
+      4. **Look inside (optional):** a close-up of one station. Do: choose nuclear, biomass, gas or water. "Pick one to visit."
+      5. **Power on the move:** lines light up and flow across the border. Do: tap the glowing line. "About 3.7 GW is heading south to England (estimated)." Curtailment is an optional extra here
+      6. **Keep the lights on:** the grid's pulse slows. Do: hold to release Dinorwig's water. "Everyone's boiled a kettle. Hold to help. Simplified example."
+      7. **Down to your street:** the camera drops from pylons to the front door. Do: drag the voltage down. "400,000 volts becomes 230 at your socket."
+      8. **Your kettle now:** ten kettles coloured by source, and the carbon figure. Do: explore the map (and, from v0.21.0, build your own mix). "Moderate carbon right now: 153 g per kWh."
+      - Rules: Back and Next always work, beside every action; people can jump between scenes; one pop-out label at a time, shown automatically; today's longer explanations stay behind "Read more"; estimates and simplified examples stay labelled
+      - It must also work in the 2D lite map, by keyboard and with reduced motion. Any sound, such as a kettle click, is off by default
+      - The journey's test scripts assume 16 steps, so update them with it
+   - [ ] 46. Seamless moves between scenes. The step numbers below are v0.17.1's; they show the causes, so check the same faults in the new scenes. Cause: pins, lit lines, markers, labels and station layers all switch on or off in a single frame as the 2.2-second camera move starts; only the dark veil fades. Fade each one out, move, then fade the next in; time the camera by distance; load detailed models before the camera sets off. Reduced motion keeps its simple cut
       - 2 to 3: all the pins vanish and every station except wind disappears at once
       - 4 to 5: step 4 shows solar only, so the other stations reappear beside the south-west solar farm while the camera is still there. Bring them back once the camera has left
       - 9 to 10: the pink cables, labels and veil go at once as the camera drops to Drax
       - 11 to 12: the lit network swaps to the border lines and the wind pins grow in at the same moment
       - Check all the other moves too, forwards, with Back, on Play and when pressed quickly. Add a test that captures frames through each move
    - [ ] 61. Icons and labels that have opened close before the camera moves, in the reverse of how they appeared (part of the same work as 46)
-   - [ ] 62. How power gets from the transmission network to the local one: today it's one sentence in "Read more" of step 13. Add an idea between steps 12 and 13 showing the large substation where the two networks meet, and a glossary entry. Check the voltages and the substation's name against National Grid or NESO
-   - [ ] 63. "Inside your home": moving dots or a glow show power flowing to the heat pump, and through the charger into the car. Camera closer and slightly raised, so the charger is easy to see
-   - [ ] Found while testing v0.17.1, not fixed there: on a slow device the "Switch to 2D map" offer can cover the journey card; on desktop the south coast sits behind the card in "Links across the sea" and "Over to you" (`tourFit`, made for item 60, can frame them)
-   - [ ] A short version of about 6 steps (from item 9's visitor test), offered at the start beside the full journey. Built here because it needs smooth moves between steps that aren't next to each other
+   - [ ] 62. How power gets from the transmission network to the local one: today it's one sentence in "Read more" of step 13. Make it part of scene 7, showing the large substation where the two networks meet, and a glossary entry. Check the voltages and the substation's name against National Grid or NESO
+   - [ ] Found while testing v0.17.1, not fixed there: on a slow device the "Switch to 2D map" offer can cover the journey card; on desktop the south coast sits behind the card in "Links across the sea" and "Over to you" (`tourFit`, made for item 60, can frame the whole-country scenes)
+   - Dropped: the separate short version of about 6 steps, because the journey itself is now short
 
-   **v0.19.0: Your map, your way.** Testing: A in full with extra focus on speed; B in full for all six visitors (new settings). **Suggested model: Opus** (clickable icons across every view, and weather drawing).
-   Two new settings, sharing the same work on Settings, saved preferences, share links and the lite map.
-   - [ ] 41. Source icons on the main map: a setting that shows the journey's fuel pins, sized by live output with a minimum size, so stations at low or zero output still show (today the journey hides anything under 20 MW). Zero output looks quieter, such as a paler pin. Pins open the station card, follow the layer chips, replay and scenarios, include batteries, and thin out or group where they would overlap. Decide with the owner whether it starts on or off
+   **v0.18.1: Drag, hold and choose.** Testing: A in full with extra focus on speed; B in full for all six visitors. **Suggested model: Opus** (new controls across phone, keyboard and lite map).
+   Every action has a button and keyboard equivalent, a comfortable tap size (44 px), and a spoken label with its value. None is needed to carry on.
+   - [ ] 74. Scene 2: tap a source, on its pin or in a row of icons, to light up its sites and dim the rest
+   - [ ] 75. Scenes 3 and 7: a drag strip at thumb height, for the day (using the replay's data, or the saved copy when the live feed is down) and for the voltage. Dragging it never moves the map
+   - [ ] 76. Scene 6: hold the button to release the water and bring the dial back to 50 Hz. Offer a single-press version for people who can't hold. Labelled as a simplified example
+   - [ ] 77. Scenes 4 and 5: choose a station to visit, and tap the glowing line
+
+   **v0.19.0: Pick anything on the map.** Testing: A in full with extra focus on speed; B in full for all six visitors (selecting changes, and a new setting). **Suggested model: Opus** (clickable icons across every view).
+   Do 41 and 64 first, as one design. Repeat the review's tap test (63% right on v0.17.1) and beat it clearly. Closed stations are faded and never win a tap over a working one.
+   - [ ] 41. Source icons on the main map: a setting that shows the journey's fuel pins, sized by live output with a minimum size, so stations at low or zero output still show (today the journey hides anything under 20 MW). Zero output looks quieter, such as a paler pin. Pins open the station card, follow the layer chips, replay and scenarios, include batteries, and thin out or group where they would overlap. They start on (design review, 2026-12-22), with a setting to turn them off
    - [ ] 64. Easier selecting: one coloured dot per source, line and city, in its own colour, as the place to press. Today models sit close together, their selection areas overlap, and nothing shows that lines can be pressed. Design it with 41, since the pins could be the dots for sources. Dots need a comfortable tap size on phones, must not crowd the map, and must work by keyboard
-   - [ ] 65. Trial: the label itself expands into the details, beside the right-hand window from 57, so the owner can compare them and choose
+   - Dropped after the design review: 65, the trial of labels that expand into the details
    - [ ] 66. Underground and subsea cables are hard to see: make them brighter and thicker in all three art styles, by day and night, and check them for colour-blind visitors
-   - [ ] 43. Weather effects setting: None, Low, Medium, High. High restores the weather from before v0.12.0, which halved and thinned the clouds; Medium is today's look; None hides the effects but keeps the wind figures. At every level, clouds over the map turn see-through, with an outline just visible enough to show they're there (owner's choice, 2026-12-22), so High can have the full number of clouds without hiding stations and lines; clouds out at sea can stay solid. Check the outline in all three art styles, by day and night. Low suits slower devices
 
    **v0.20.0: Models finished, lines connected.** Testing: A in full with extra focus on speed; B in full for the energy-savvy, older-phone and curious-adult visitors; C is due. **Suggested model: Opus** (new models and geometry checks).
    The line check comes last, once every planned model change is in.
@@ -263,7 +298,7 @@ Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
    - [ ] 42. Lines that don't connect to anything. Write a check that lists every line and cable end (overhead, underground, undersea, wind farm and interconnector) and its distance and height gap from the substation, station or landing point it should meet, then fix the gaps and look at each one close up in all three art styles. Keep the check in the test kit so later model changes can't break it
 
 
-**v0.21.0: Build your own mix (owner's request, 2026-12-21; after the journey and map feedback; replaces the earlier wind-speed-only idea).** It reuses the main-map pins from v0.19.0 and the checked lines from v0.20.0. A hypothetical scenario where every source has its own dial and the visitor shares out Britain's demand between them, seeing the result on the map.
+**v0.21.0: Build your own mix (owner's request, 2026-12-21; after the journey and map feedback; replaces the earlier wind-speed-only idea).** It reuses the main-map pins from v0.19.0, the drag controls from v0.18.1 and the checked lines from v0.20.0, and the journey's last scene leads into it. A hypothetical scenario where every source has its own dial and the visitor shares out Britain's demand between them, seeing the result on the map.
    **Suggested model: Opus** (new feature with calculations that must be fair and accurate).
    - [ ] A "Build your own mix" panel next to the existing scenarios, starting from the live mix, with one dial per source: offshore wind, onshore wind, solar, nuclear, gas, biomass, hydro, batteries and pumped storage, and imports (coal left out: Britain's last coal plant closed in 2024)
    - [ ] Getting to 100%: demand stays at the live figure and the dials share it out. A running total shows "100%" in green, or how much is missing or over. Two ways to balance: "auto-balance" (raising one source nudges the unlocked others down in proportion; a padlock keeps a source fixed) or manual, where the map shows a gap or surplus until it adds up
@@ -280,8 +315,8 @@ Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
 
    **v0.22.0: Who runs your network.** Items 11 and 19. Testing: A in full; B in full for all six visitors (the phone bar and region selection change the interface). **Suggested model: Opus** (new map layer and selection).
    **v0.23.0: Past and future of the grid.** Items 14 and 15, in that order, sharing one timeline. Testing: A in full with extra focus on speed; B in full for the curious adult, school student, energy-savvy and older-phone visitors; C is due. **Suggested model: Opus** (timeline, new models). The largest of these: expect to split it, with 14 first.
-   **v0.24.0: Keeping the balance.** Items 12 and 13, plus:
-   - [ ] A one-source spotlight: pick a source and the rest of the map dims (from item 9)
+   **v0.24.0: Keeping the balance.** Items 12 and 13, building on the journey's "Keep the lights on" scene, plus:
+   - [ ] A one-source spotlight on the main map: pick a source and the rest dims (from item 9; the journey gets it in v0.18.1)
    - [ ] Battery sites built since the last check (from item 7)
    - Testing: A in full; B in full for the curious adult, school student and energy-savvy visitors. **Suggested model: Opus** (new live data and calculations)
 
@@ -292,6 +327,7 @@ Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
 
    **v0.26.0: What uses the power.** Item 18, plus:
    - [ ] More example places for the journey: a farm and a factory (from item 9)
+   - [ ] 63. (moved from v0.18.0) "Inside your home": moving dots or a glow show power flowing to the heat pump, and through the charger into the car. Camera closer and slightly raised, so the charger is easy to see
    - Testing: A in full; B in full for the curious adult, school student and energy-savvy visitors; C is due. **Suggested model: Opus** (new models and demand figures)
 
    **v0.27.0: Share and learn.** Item 16, plus:
@@ -301,6 +337,7 @@ Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
    **v0.28.0: Towns, seasons and styles.** Item 20, plus:
    - [ ] Low poly follow-ups: the carbon map and snow/wet weather on its ground, and matching towns and landmarks
    - [ ] More individual stations in Blender (from item 5)
+   - [ ] 43. (moved from v0.19.0) Weather effects setting: None, Low, Medium, High. High restores the weather from before v0.12.0, which halved and thinned the clouds; Medium is today's look; None hides the effects but keeps the wind figures. At every level, clouds over the map turn see-through, with an outline just visible enough to show they're there (owner's choice, 2026-12-22), so High can have the full number of clouds without hiding stations and lines; clouds out at sea can stay solid. Check the outline in all three art styles, by day and night. Low suits slower devices
    - Testing: A in full with extra focus on speed; B in full for the curious adult, older-phone and colour-blind visitors; C is due. **Suggested model: Opus** (new models)
 
 
@@ -373,7 +410,7 @@ Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
 
 ## Design review prompt (added 2026-12-22)
 
-Paste into a new session once v0.17.1 is live. It builds nothing.
+Used on 2026-12-22 for v0.17.1; the result is in "Design review outcome" above. Kept in case another review is wanted. It builds nothing.
 
 ```
 Act as a Senior Product Designer specialising in interactive data visualisation, scrollytelling and mobile-first UX. Review the GB power map and tell me how to make it something people explore and feel, not something they click and read through. This is a review only: don't change the site, and don't change the roadmap until I've chosen a direction.
