@@ -4,7 +4,7 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the map's main menu and About panel matches the newest entry here.
 
-## v0.17.0 (22 December 2026)
+## v0.17.0 (22 December 2026, commit [c258999](https://github.com/adnanr34/gb-power-map/commit/c258999))
 A journey that's easier to follow: one short idea at a time, with labels on the map instead of long text beside it.
 - **Smaller card:** each press of Next shows one short idea, with small dots for how many are left in that step. On phones the card takes about a quarter to a third of the screen instead of half, and nothing needs scrolling at normal text size. On larger screens it's a slim caption at the bottom centre. The longer explanations are behind "Read more".
 - **Pop-out labels:** one or two at a time, each with a thin line to the thing it describes. They follow the camera, stay on screen and keep clear of the panels. Screen readers read them out, and the 2D lite map shows them as text.
