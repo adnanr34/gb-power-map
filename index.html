@@ -9,9 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--card:#fffdf6;--line:#e7dfc9;--ink:#2d3a3a;--mute:#4d5b57;--t-title:22px;--t-head:17px;--t-body:14px;--t-cap:12px;--acc:#277b5b;--acc2:#c93c2b;--round:"Fredoka","Nunito",system-ui,sans-serif}
+:root{color-scheme:light;--card:#fffdf6;--line:#e7dfc9;--ink:#2d3a3a;--mute:#4d5b57;--t-title:1.375rem;--t-head:1.0625rem;--t-body:.875rem;--t-cap:.75rem;--acc:#277b5b;--acc2:#c93c2b;--round:"Fredoka","Nunito",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0;height:100%;overflow:hidden;background:#bfe6f2;color:var(--ink);font:500 var(--t-body)/1.45 "Nunito",system-ui,sans-serif}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:#bfe6f2;color:var(--ink);font:500 var(--t-body)/1.45 "Nunito",system-ui,sans-serif}
 #c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
 #labels{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 .lb{position:absolute;left:0;top:0;white-space:nowrap;font:600 var(--t-body)/1 var(--round);color:var(--ink);background:rgba(255,253,246,.94);padding:4px 9px 4px 7px;border-radius:999px;box-shadow:0 2px 0 rgba(0,0,0,.12),0 3px 10px rgba(0,0,0,.12);display:none}
@@ -24,6 +25,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:#bfe6f2;color:var(--in
 .row{display:flex;align-items:center;gap:6px}
 h1{font:600 var(--t-head)/1 var(--round);margin:0;flex:1;color:#24553f}
 #headline{margin:10px 0 0;font-size:var(--t-body);line-height:1.4}
+#wash{margin:4px 0 0;font:600 var(--t-body)/1.35 var(--round);color:#1f5a40}#wash[hidden]{display:none}
+@media(max-width:700px),(max-height:500px){#hud.min #headline,#hud.min #wash{margin-top:6px}}
+@media(min-width:701px) and (min-height:501px){#hud.min #headline,#hud.min #wash{display:none}}
+#hudWhat:not([hidden])~:is(#headline,#wash),#hud.srch :is(#headline,#wash),body.touring :is(#headline,#wash),body.paned :is(#headline,#wash){display:none!important}
 #headline b{color:#24553f}
 #live{font-size:var(--t-cap);color:var(--mute);display:flex;gap:7px;align-items:baseline;margin:4px 0 0}
 #live i{width:8px;height:8px;border-radius:50%;background:#b8c2bf;flex:none;align-self:center}
@@ -101,7 +106,7 @@ kbd{font:600 var(--t-cap) var(--round);background:#f1ecdd;border-radius:5px;padd
 #bar.min #mixMore{display:none}
 #bar.min #rp{display:none}
 #toast{left:50%;transform:translateX(-50%);top:16px;padding:10px 16px;z-index:6;font-size:var(--t-body);display:flex;flex-direction:column;gap:6px;max-width:min(520px,calc(100% - 24px))}
-#toast[hidden]{display:none}#toast input{font:13px var(--ui,inherit);padding:6px 8px;border:1px solid #e1d9c3;border-radius:8px;width:100%;min-width:260px;background:#fffdf6}
+#toast[hidden]{display:none}#toast input{font:.8125rem var(--ui,inherit);padding:6px 8px;border:1px solid #e1d9c3;border-radius:8px;width:100%;min-width:260px;background:#fffdf6}
 .cis b i,.citile b i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:1px;box-shadow:0 0 0 1.5px #fffaf0,0 0 0 2.5px rgba(0,0,0,.12)}
 .citile{position:relative}.cisay{display:block;margin-top:3px}.mtiles .citile.est{flex-basis:100%}.ciShow{display:block;margin-top:5px;font:600 var(--t-cap) var(--round);padding:3px 10px;border-radius:999px;min-height:26px}
 .ciShow[aria-pressed=true]{background:var(--ink);color:#fffaf0;border-color:transparent}
@@ -142,7 +147,7 @@ kbd{font:600 var(--t-cap) var(--round);background:#f1ecdd;border-radius:5px;padd
 .mrows .pc{font:600 var(--t-body) var(--round);color:var(--ink);text-align:right;min-width:3.2em;font-variant-numeric:tabular-nums}
 .mrows li.zero .nm,.mrows li.zero .pc{color:var(--mute);font-weight:400}
 #mixMore .note{font-size:var(--t-cap);color:var(--mute);margin:10px 0 0}#mixMore .note a{color:var(--mute)}
-#loading{position:fixed;inset:0;display:grid;place-items:center;font:600 24px var(--round);color:#24553f;background:#bfe6f2;z-index:9;transition:opacity .6s}
+#loading{position:fixed;inset:0;display:grid;place-items:center;font:600 1.5rem var(--round);color:#24553f;background:#bfe6f2;z-index:9;transition:opacity .6s}
 .ic{width:18px;height:18px;flex:none;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
 #hud .row{gap:5px}
 #hud h1{display:flex;align-items:center;gap:7px;white-space:nowrap}
@@ -158,7 +163,7 @@ kbd{font:600 var(--t-cap) var(--round);background:#f1ecdd;border-radius:5px;padd
 .sbox{position:relative;margin-top:10px}
 .sbox .ic{position:absolute;left:11px;top:9px;color:var(--mute);pointer-events:none}
 #q{width:100%;font:600 var(--t-body) var(--round);color:var(--ink);background:#f6f2e6;border:2px solid transparent;border-radius:12px;padding:7px 34px 7px 36px;min-height:38px}
-#q::placeholder{color:#8a948f}
+#q::placeholder{color:var(--mute);opacity:1}
 #q:focus{outline:none;border-color:#f2b33d;background:#fff}#q:focus-visible{box-shadow:0 0 0 2px #8a5a00}#c:focus-visible{outline:3px solid #f2b33d;outline-offset:-4px}
 #qClear{position:absolute;right:4px;top:4px;min-height:30px;min-width:30px;padding:0;background:transparent;box-shadow:none;color:var(--mute);font-size:var(--t-head)}
 #results{list-style:none;margin:6px 0 0;padding:4px;max-height:min(330px,52vh);overflow:auto;background:#fff;border-radius:12px;box-shadow:0 6px 20px rgba(30,40,40,.16);position:absolute;left:0;right:0;z-index:5}
@@ -173,15 +178,16 @@ kbd{font:600 var(--t-cap) var(--round);background:#f1ecdd;border-radius:5px;padd
 #hudBody{margin:2px -4px 0;padding:0 4px 4px;max-height:calc(100vh - var(--barH,70px) - 140px);overflow:auto}
 .drawer,#sky,#wpanel,#icpanel{z-index:4}
 /* the journey's card: a slim caption at the bottom; the detail sits behind "Read more", and labels on the map say what's what */
-#tour{position:fixed;left:50%;margin-left:-320px;bottom:calc(var(--barH,70px) + 22px);width:640px;max-height:calc(100% - var(--barH,70px) - 108px);overflow:hidden;padding:10px 18px 14px;z-index:5;display:flex;flex-direction:column}#tour[hidden]{display:none}
-#tour>*{flex:none}#tour #tourBody{flex:1 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;margin-right:-8px;padding-right:8px;position:relative}
+#tour{position:fixed;left:50%;margin-left:-320px;bottom:calc(var(--barH,70px) + 22px);width:640px;max-height:calc(100% - var(--barH,70px) - 108px);overflow:auto;padding:10px 18px 14px;z-index:5;display:flex;flex-direction:column}#tour[hidden]{display:none}
+#tour>*{flex:none}#tour #tourBody{flex:1 1 auto;min-height:3em;overflow:auto;overscroll-behavior:contain;margin-right:-8px;padding-right:8px;position:relative}
 #tour .trow .icon,#tourGl{min-height:36px}#tourGl{margin-left:auto;padding:4px 12px;font:600 var(--t-body) var(--round)}
 #tourBody .tmore,.tmore{background:none;border:0;box-shadow:none;padding:2px 0;min-height:24px;min-width:0;font:600 inherit;font-family:var(--round);font-size:inherit;color:#1f6a4d;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+#tourFact{margin:6px 0 0;padding:6px 10px;background:#f6f0df;border-radius:10px;font-size:var(--t-body);flex:none}#tourFact:empty{margin:0;padding:0}
 #tourBody ul.vh{margin:0;padding:0;top:0;left:0;white-space:normal}@media(min-width:701px){#tour:not(.more) #tourBody:has(.tfq){display:flex;align-items:center;gap:18px}#tour:not(.more) #tourBody:has(.tfq) .tfq{flex:none}}.tmoreb{border-top:1px solid var(--line);margin-top:8px;padding-top:2px}.tlist2{list-style:none;padding:0!important}
 .gw{background:none;border:0;border-bottom:1.5px dotted currentColor;border-radius:0;box-shadow:none;padding:0;min-height:0;min-width:0;font:inherit;color:inherit;cursor:pointer;text-align:left}.gw:hover{border-bottom-style:solid}
 #gpop{position:fixed;z-index:12;padding:12px 14px;display:flex;flex-direction:column}#gpop[hidden]{display:none}#gpop .head{display:flex;align-items:center;gap:8px}#gpopH{font:600 var(--t-head) var(--round);margin:0;flex:1}#gpopB{overflow:auto;font-size:var(--t-body);line-height:1.45}#gpopB p{margin:6px 0}#gpopB h3{font:600 var(--t-body) var(--round);margin:8px 0 2px;color:var(--mute)}#gpopB dl{margin:0}#gpopB dt{font-weight:700;margin-top:6px}#gpopB dd{margin:0}
 #tpops{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:0}#tpops.on{opacity:1}#tpops svg{position:absolute;inset:0;width:100%;height:100%}#tpops path{stroke:#fffdf6;stroke-width:2.5;fill:none;filter:drop-shadow(0 0 1.5px rgba(20,30,30,.8))}#tpops circle{fill:#ffb547;stroke:#fffdf6;stroke-width:2}
-.tpop{position:absolute;left:0;top:0;width:max-content;max-width:200px;background:#fffdf6;color:var(--ink);border-radius:12px;padding:7px 11px;box-shadow:0 3px 12px rgba(20,30,30,.35);font-size:var(--t-body);line-height:1.3}.tpop b{display:block;font:600 15px/1.25 var(--round)}
+.tpop{position:absolute;left:0;top:0;width:max-content;max-width:200px;background:#fffdf6;color:var(--ink);border-radius:12px;padding:7px 11px;box-shadow:0 3px 12px rgba(20,30,30,.35);font-size:var(--t-body);line-height:1.3}.tpop b{display:block;font:600 .9375rem/1.25 var(--round)}
 @media (prefers-reduced-motion:no-preference){#tpops.on{transition:opacity .25s}}
 /* during the journey: the search and scenario panel fold away and the bottom bar turns grey */
 body.touring #hud .sbox,body.touring #hudBody,body.touring #hudMin,body.touring #qBtn,body.touring #hudWhat{display:none!important}body.touring :is(.drawer,#sky,#wpanel,#icpanel){z-index:6}
@@ -191,10 +197,10 @@ body.touring #bar{filter:grayscale(1);transition:filter .25s}body.touring #bar:h
 #tourProg{height:3px;border-radius:2px;background:rgba(127,140,150,.2);margin:10px 0 0;overflow:hidden}#tourProg i{display:block;height:100%;width:0;background:#277b5b}
 #tourPlay{display:flex;align-items:center;gap:6px;min-width:0!important}#tourPlay svg{width:14px;height:14px;fill:currentColor}
 .tvis{margin:8px 0}.tmix{display:flex;align-items:center;gap:14px}.tmix ul{list-style:none;margin:0!important;padding:0!important;flex:1;display:grid;grid-template-columns:1fr 1fr;gap:0 14px;font-size:var(--t-cap)!important}.tmix li{display:flex;align-items:center;gap:7px;padding:2px 0}.tmix li b{margin-left:auto}
-.tmix i,.tkey i{width:10px;height:10px;border-radius:3px;flex:none;display:inline-block}.tdn{font:700 20px var(--round);fill:currentColor}.tdu{font-size:9.5px;fill:currentColor;opacity:.65}
+.tmix i,.tkey i{width:10px;height:10px;border-radius:3px;flex:none;display:inline-block}.tdn{font:700 1.25rem var(--round);fill:currentColor}.tdu{font-size:9.5px;fill:currentColor;opacity:.65}
 .tlad{list-style:none;padding:0;display:grid;gap:2px;font-size:var(--t-cap)}.tlad li{display:flex;justify-content:space-between;padding:3px 8px;border-radius:6px;color:var(--mute)}.tlad li.on{background:rgba(255,200,60,.22);color:var(--ink);font-weight:600}
 .twave{margin:6px 0 4px}.twave svg{width:100%;height:30px;display:block;overflow:hidden}.twave span{font-size:var(--t-cap);color:var(--mute)}
-.tfq{display:flex;align-items:center;gap:12px}.tfq p{margin:0!important;font-size:var(--t-cap)!important}.tfq .tbig{font:700 26px var(--round)!important}.tbig small{font-size:var(--t-body)}.tneedle{transition:all .8s}
+.tfq{display:flex;align-items:center;gap:12px}.tfq p{margin:0!important;font-size:var(--t-cap)!important}.tfq .tbig{font:700 1.625rem var(--round)!important}.tbig small{font-size:var(--t-body)}.tneedle{transition:all .8s}
 .tket{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}.tket svg{width:100%;height:auto;animation:kpop .45s both;animation-delay:calc(var(--k)*.09s)}
 @keyframes kpop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
 .tkey{list-style:none;padding:0;margin:4px 0;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:var(--t-cap)}.tkey li{display:flex;align-items:center;gap:5px}
@@ -202,10 +208,10 @@ body.touring #bar{filter:grayscale(1);transition:filter .25s}body.touring #bar:h
 .tcty{list-style:none;margin:6px 0 10px;padding:0}.tcty li{display:flex;justify-content:space-between;gap:10px;font-size:var(--t-body);border-bottom:1px solid var(--line);padding:4px 0}.tcty li:last-child{border-bottom:0}.tcty span{color:var(--mute);text-align:right}
 @media (prefers-reduced-motion:reduce){.tket svg{animation:none}.tneedle{transition:none}}#tourDots i{width:7px;height:7px;border-radius:50%;background:rgba(127,140,150,.3)}#tourDots i.done{background:rgba(39,123,91,.5)}#tourDots i.on{background:#277b5b;width:16px;border-radius:4px}
 #tourH{font:600 var(--t-title) var(--round);margin:4px 0 2px}
-#tourBody p{margin:6px 0;font-size:var(--t-body);line-height:1.45}#tourBody .tkey{padding:0}#tourBody>p{margin:4px 0;font-size:16px;line-height:1.4}#tourBody ul{margin:4px 0;padding-left:20px;font-size:var(--t-body);line-height:1.5}
+#tourBody p{margin:6px 0;font-size:var(--t-body);line-height:1.45}#tourBody .tkey{padding:0}#tourBody>p{margin:4px 0;font-size:1rem;line-height:1.4}#tourBody ul{margin:4px 0;padding-left:20px;font-size:var(--t-body);line-height:1.5}
 #tour .tbtns{display:flex;align-items:center;gap:10px;margin-top:8px}#tour .tbtns button{min-width:96px;padding:8px 14px}
 .lb.street{--c:#277b5b;font-size:var(--t-cap);pointer-events:auto;cursor:pointer}
-@media (max-width:700px){#tour{left:0;margin-left:0;right:0;bottom:0;width:auto;max-height:52%;padding:8px 16px 12px;border-radius:20px 20px 0 0}#tour.more{max-height:66%}#tour .tbtns button{min-width:0;padding:8px 13px}#tour #tourNext{min-width:92px}.tket{gap:2px}.tpop{max-width:170px}body.touring #bar{visibility:hidden}}
+@media (max-width:700px){#tour{left:0;margin-left:0;right:0;bottom:0;width:auto;max-height:max(52%,min(20rem,calc(100% - 60px)));padding:8px 16px 12px;border-radius:20px 20px 0 0}#tour.more{max-height:66%}#tour .tbtns button{min-width:0;padding:8px 13px}#tour #tourNext{min-width:92px}.tket{gap:2px}.tpop{max-width:170px}body.touring #bar{visibility:hidden}}
 #icpanel{width:360px;padding:12px 14px;max-height:calc(100% - 150px);overflow:auto}
 #icpanel:not(.sheet){top:auto}
 .icby{margin:6px 0 0;font-size:var(--t-body);font-weight:600}.icby span{display:block;font-size:var(--t-cap);font-weight:400;color:var(--mute)}
@@ -232,7 +238,7 @@ body.paned #hud .sbox,body.paned #hudBody,body.paned #hudWhat{display:none}body.
 .cmp .cmpA{fill:#2b7bd0}.cmp .cmpT{stroke:currentColor;stroke-opacity:.45;stroke-width:2}
 .cmp text{font:700 var(--t-body) var(--round);fill:currentColor;opacity:.75}
 .wtop{display:flex;align-items:center;gap:16px;margin:6px 0 4px}
-.wbig{font:700 34px var(--round);margin:0;line-height:1}.wbig small{font-size:var(--t-head);font-weight:600}
+.wbig{font:700 2.125rem var(--round);margin:0;line-height:1}.wbig small{font-size:var(--t-head);font-weight:600}
 .wsub{margin:4px 0 0;font-size:var(--t-body)}
 .wchk{display:flex;align-items:center;gap:8px;margin:10px 0 2px;font-size:var(--t-body);cursor:pointer}
 .wchk input{width:18px;height:18px;accent-color:#2b7bd0}
@@ -320,7 +326,8 @@ body.paned #hud .sbox,body.paned #hudBody,body.paned #hudWhat{display:none}body.
 /* phones, and phones on their side: two headline figures, the mix bar and icon-only buttons, so the map stays in view */
 @media(max-width:700px),(max-height:500px){
  #stats{grid-template-columns:auto auto;gap:12px;border-right:0;padding-right:10px;margin-right:0}#stats>div:nth-child(n+3){display:none}
- #actions .rpb{min-width:44px;min-height:44px;padding:6px 9px}#actions .rpb .bl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ #actions .rpb{min-width:44px;min-height:44px;padding:4px 6px}
+ #barBody{display:flex;flex-wrap:wrap}#stats{flex:1 0 auto}#actions{margin-left:auto}#mixTap{flex:1 0 100%;order:3}
  #mix{height:28px;border-radius:10px}#mix span em i{display:none}
  #actions{border-left:0;padding-left:6px;margin-left:0}}
 @media(min-width:1000px){#toast{left:calc((100% - 540px)/2)}}@media(min-width:701px) and (max-width:999px){#toast{top:84px}}
@@ -330,7 +337,7 @@ body.paned #hud .sbox,body.paned #hudBody,body.paned #hudWhat{display:none}body.
 @media(min-width:701px) and (max-height:500px){#barBody{grid-template-columns:auto minmax(0,1fr) auto}#mixTap{grid-column:auto;grid-row:auto}#bar{padding:5px 8px 5px 14px}.tabs{grid-template-columns:repeat(4,1fr);margin-top:6px}.tabs button{font-size:var(--t-cap);padding:4px}#scenBtn{margin-top:6px}#whatif{margin-top:6px}}
 /* the journey on a phone held sideways: the card sits at the left and the map gets the rest; tiny screens get smaller labels */
 @media(min-width:701px) and (max-height:500px){#tour{left:8px;margin-left:0;bottom:8px;width:300px;max-height:calc(100% - 16px);padding:8px 14px 10px}body.touring #bar{visibility:hidden}#tour .tbtns{gap:6px}#tour .tbtns button{min-width:0;padding:8px 11px}#tour .tket{gap:2px}#tour .tmix{gap:10px}#tour .tmix svg{width:60px;height:60px}#tour .tmix ul{gap:0 8px}#tour .tmix li{gap:4px}#tour:not(.more) #tourBody:has(.tfq){display:block}}
-@media(max-width:360px){.tpop{max-width:136px;padding:5px 8px;font-size:var(--t-cap)}.tpop b{font-size:var(--t-body)}#tour .tmix{gap:10px}#tour .tmix svg{width:72px;height:72px}#tour .tmix ul{gap:0 10px}#tour .tmix li{gap:5px}#tour{max-height:57%!important}#tour.more{max-height:70%!important}}
+@media(max-width:360px){.tpop{max-width:136px;padding:5px 8px;font-size:var(--t-cap)}.tpop b{font-size:var(--t-body)}#tour .tmix{gap:10px}#tour .tmix svg{width:72px;height:72px}#tour .tmix ul{gap:0 10px}#tour .tmix li{gap:5px}#tour{max-height:max(57%,min(20rem,calc(100% - 60px)))!important}#tour.more{max-height:max(70%,min(24rem,calc(100% - 60px)))!important}}
 /* cards and panels fade and slide in gently; nothing moves for visitors who ask for reduced motion */
 body.ptr :is(#c,#lite):focus-visible,body.ptr #welcome #wlMenu #wlGo:focus-visible{outline:none}
 @media (prefers-reduced-motion:no-preference){@keyframes pin{from{opacity:0;transform:translateY(8px)}}#card,#sky,#wpanel,#icpanel,.drawer,#hamMenu,#tour,#mixMore,#rp,#hint,#scen,#whatif,#results{animation:pin .15s ease-out}}
@@ -341,7 +348,7 @@ body.ptr :is(#c,#lite):focus-visible,body.ptr #welcome #wlMenu #wlGo:focus-visib
 #lite{position:fixed;inset:0;width:100%;height:100%;touch-action:none;outline:none;cursor:grab}#lite:active{cursor:grabbing}#lite:focus-visible{outline:3px solid #f2b33d;outline-offset:-4px}
 #liteAsk,#noGL{left:50%;transform:translateX(-50%);bottom:calc(var(--barH,70px) + 22px);width:min(420px,calc(100% - 24px));padding:12px 14px;z-index:30;font-size:var(--t-body)}#liteAsk p,#noGL p{margin:0 0 8px}#liteAsk .row,#noGL .row{display:flex;gap:8px;flex-wrap:wrap}#liteAsk .row button,#noGL .row button{min-height:38px}#noGL{position:fixed;bottom:calc(var(--barH,70px) + 22px);width:min(440px,calc(100% - 24px));padding:12px 14px;z-index:30;font-size:var(--t-body)}#liteAsk .note{margin:8px 0 0}
 /* text view */
-.skip{position:fixed;left:12px;top:-60px;z-index:60;background:var(--ink);color:#fffaf0;font:600 var(--t-body) var(--round);padding:10px 14px;border-radius:10px;text-decoration:none}.skip:focus{top:12px;outline:3px solid #f2b33d;outline-offset:2px}
+.skip{position:fixed;left:12px;top:0;transform:translateY(-120%);z-index:60;background:var(--ink);color:#fffaf0;font:600 var(--t-body) var(--round);padding:10px 14px;border-radius:10px;text-decoration:none}.skip:focus{top:12px;transform:none;outline:3px solid #f2b33d;outline-offset:2px}
 #tv{position:fixed;inset:0;z-index:50;background:#fbf8ef;overflow:auto;color:var(--ink)}
 .tvin{max-width:900px;margin:0 auto;padding:0 18px 40px}
 .tvbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
@@ -376,7 +383,7 @@ body.ptr :is(#c,#lite):focus-visible,body.ptr #welcome #wlMenu #wlGo:focus-visib
 #loading .ldtower{position:absolute;left:0;top:0;width:120px;height:150px}
 #loading .ldrotor{position:absolute;left:30px;top:16px;width:60px;height:60px;animation:ldspin 2.4s linear infinite;will-change:transform}
 #loading .ldrotor svg{width:100%;height:100%;display:block}
-#loading .ldt{font:600 30px/1.1 var(--round);color:#24553f;margin:0}
+#loading .ldt{font:600 1.875rem/1.1 var(--round);color:#24553f;margin:0}
 #loading .lds{font:600 var(--t-head) var(--round);color:#3c6b58;margin:4px 0 18px}
 #loading .ldbar{width:min(260px,70vw);height:8px;border-radius:999px;background:rgba(36,85,63,.15);overflow:hidden}
 #loading .ldbar i{display:block;width:40%;height:100%;border-radius:999px;background:#277b5b;animation:ldbar 1.5s ease-in-out infinite;will-change:transform}
@@ -387,12 +394,12 @@ body.ptr :is(#c,#lite):focus-visible,body.ptr #welcome #wlMenu #wlGo:focus-visib
 #loading::before{width:120px;height:38px;left:8%;top:16%}#loading::after{width:96px;height:30px;right:14%;top:27%;opacity:.8}
 #loading .ldtower *{fill:#fff;stroke:rgba(20,60,110,.3)}#loading .ldtower ellipse{fill:rgba(10,40,80,.25);stroke:none}
 #loading .ldrotor svg *{fill:#fff;stroke:rgba(20,60,110,.3)}
-#loading .ldt{font:600 40px/1 var(--round);color:#fff;text-shadow:0 2px 12px rgba(10,40,80,.45);text-align:center}
+#loading .ldt{font:600 2.5rem/1 var(--round);color:#fff;text-shadow:0 2px 12px rgba(10,40,80,.45);text-align:center}
 #loading .lds{font:600 var(--t-head)/1.3 var(--round);color:#e7f2fb;text-shadow:0 1px 6px rgba(10,40,80,.5);margin:8px 0 22px}
 #loading .ldbar{background:rgba(255,255,255,.28)}#loading .ldbar i{background:#fff}
 #loading .ldtip{color:#fff;font-weight:600;text-shadow:0 1px 6px rgba(10,40,80,.6)}
 #loading .ldart,#loading p,#loading .ldbar{position:relative;z-index:1}
-@media (max-width:700px){#loading .ldt{font-size:30px}#loading .lds{font-size:var(--t-body)}}
+@media (max-width:700px){#loading .ldt{font-size:1.875rem}#loading .lds{font-size:var(--t-body)}}
 #loading .lderr{color:#fff!important;background:rgba(138,42,28,.85);padding:8px 14px;border-radius:12px;font:600 var(--t-head) var(--round);color:#8a2a1c;max-width:440px;text-align:center;margin:14px 20px 0}
 @keyframes ldspin{to{transform:rotate(360deg)}}
 @keyframes ldbar{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
@@ -403,16 +410,23 @@ body.ptr :is(#c,#lite):focus-visible,body.ptr #welcome #wlMenu #wlGo:focus-visib
 #wlTurb{position:absolute;inset:0;width:100%;height:100%;display:block}
 #welcome::after{content:"";position:absolute;top:0;bottom:0;right:0;width:60%;background:radial-gradient(closest-side at 62% 50%,rgba(8,30,60,.45),rgba(8,30,60,0));pointer-events:none}
 #welcome .wlin,.wlwind,.wlfine{z-index:1}
+/* small buttons get a bigger tap area (towards 44px) without looking bigger */
+#hud .row button,#scenBtn,#tour .trow button,#card .tools button,#hint button,#hudLive,.ciShow,.tmore{position:relative}
+:is(#hud .row button,#scenBtn,#tour .trow button,#card .tools button,#hint button,#hudLive,.ciShow)::after{content:"";position:absolute;inset:-4px -2px}
+.tmore::after{content:"";position:absolute;inset:-10px -4px}
+button.gw{position:relative;padding:2px 0}button.gw::after{content:"";position:absolute;inset:-4px -2px}
 #welcome .wlin{position:absolute;right:max(5vw,24px);top:24px;bottom:64px;width:min(380px,44vw);overflow:auto;text-align:center;padding:8px;display:flex;flex-direction:column}
 #welcome .wlin::before,#welcome .wlin::after{content:"";margin:auto}#welcome .wlin>*{flex:none}#welcome .wlin>.wlpage{flex:0 1 auto}
 .wllogo{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0 0 18px}
 .wllogo svg{width:58px;height:58px;filter:drop-shadow(0 2px 6px rgba(10,40,80,.35))}
-#wlH{font:600 42px/1 var(--round);margin:0;color:#fff;text-shadow:0 2px 12px rgba(10,40,80,.45)}
+#wlH{font:600 2.625rem/1 var(--round);margin:0;color:#fff;text-shadow:0 2px 12px rgba(10,40,80,.45)}
 #wlH:focus{outline:none}
 .wllead{margin:4px 0 0;font:600 var(--t-head)/1.3 var(--round);color:#e7f2fb;text-shadow:0 1px 6px rgba(10,40,80,.5)}
-.wlmenu{display:flex;flex-direction:column;gap:7px;width:min(290px,100%);margin:0 auto;padding:4px;list-style:none}
+.wlmenu{display:grid;grid-template-columns:1fr 1fr;gap:7px;width:min(290px,100%);margin:0 auto;padding:4px;list-style:none}
 .wlmenu button{width:100%;min-height:44px;padding:9px 14px;border-radius:14px;font:600 var(--t-head)/1.1 var(--round);color:#fff;background:rgba(14,46,84,.62);box-shadow:none;transition:background .15s}
 .wlmenu button:hover{background:rgba(14,46,84,.85)}
+#wlMenu li:nth-child(-n+2){grid-column:1/-1}#wlMenu li:nth-child(n+3) button{font-size:var(--t-body);height:100%}
+#wlTour{min-height:50px}#welcome #wlTour{background:rgba(14,46,84,.85);box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
 #wlGo{background:var(--acc);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),0 4px 14px rgba(10,40,80,.35);min-height:50px}#wlGo:hover{background:#1f6a4d}
 #welcome .wlmenu button:focus-visible{outline:3px solid #ffb547;outline-offset:2px}
 .wlpage{text-align:left;background:rgba(255,253,246,.96);color:var(--ink);border-radius:16px;box-shadow:0 18px 48px rgba(10,30,60,.35);padding:16px 18px 14px;display:flex;flex-direction:column;min-height:0;max-height:100%}
@@ -420,24 +434,25 @@ body.ptr :is(#c,#lite):focus-visible,body.ptr #welcome #wlMenu #wlGo:focus-visib
 .wlpbody{overflow:auto;font-size:var(--t-body);line-height:1.45;min-height:0;flex:1 1 auto;padding-right:4px}
 .wlpbtns{display:flex;gap:8px;margin-top:12px}.wlpbtns button{flex:1;font:600 var(--t-body) var(--round);min-height:42px;border-radius:12px}
 .wlpage[hidden],.wlmenu[hidden]{display:none}
-#welcome.paged .wlin{width:min(560px,60vw);right:max(4vw,20px)}#welcome.paged .wllogo{margin-bottom:10px}#welcome.paged .wllogo svg{width:40px;height:40px}#welcome.paged #wlH{font-size:30px}
+#welcome.paged .wlin{width:min(560px,60vw);right:max(4vw,20px)}#welcome.paged .wllogo{margin-bottom:10px}#welcome.paged .wllogo svg{width:40px;height:40px}#welcome.paged #wlH{font-size:1.875rem}
 .wllist{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:9px}
 .wllist li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}
 .wllist svg{width:30px;height:30px;display:block}
 .wlnote{font-size:var(--t-body);color:var(--mute);background:#f4efe1;border-radius:12px;padding:8px 11px;margin:0}
 .wlwind{position:absolute;left:max(3vw,16px);bottom:18px;margin:0;max-width:calc(100% - 480px);font:600 var(--t-body)/1.3 var(--round);color:#fff;background:rgba(14,46,84,.62);border-radius:12px;padding:5px 11px}.wlwind:empty{display:none}
 .wlwind b{font-size:var(--t-head)}
-.wlfine{position:fixed;right:max(3vw,16px);bottom:18px;margin:0;max-width:420px;text-align:right;font-size:var(--t-cap);color:#eef5fb;text-shadow:0 1px 5px rgba(10,40,80,.8)}
+@media(max-width:19em){.wlwind{display:none}}
+.wlfine{position:fixed;right:max(3vw,16px);bottom:18px;margin:0;background:rgba(14,46,84,.7);border-radius:10px;padding:4px 10px;max-width:420px;text-align:right;font-size:var(--t-cap);color:#eef5fb;text-shadow:0 1px 5px rgba(10,40,80,.8)}
 @media (max-width:700px){
  #welcome::after{display:none}
  #welcome .wlin{left:0;right:0;top:auto;bottom:0;width:auto;max-height:78%;padding:20px 16px 12px;background:linear-gradient(rgba(12,34,60,0),rgba(12,34,60,.55) 22%,rgba(12,34,60,.78))}
- .wllogo{margin-bottom:10px}.wllogo svg{width:40px;height:40px}#wlH{font-size:30px}.wllead{font-size:var(--t-body)}
+ .wllogo{margin-bottom:10px}.wllogo svg{width:40px;height:40px}#wlH{font-size:1.875rem}.wllead{font-size:var(--t-body)}
  #welcome.paged .wlin{width:auto;right:0;max-height:88%;display:flex;flex-direction:column}#welcome.paged .wllogo{display:none}
  .wlwind{left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);box-sizing:border-box;top:12px;bottom:auto;text-align:center}
  .wlfine{position:static;margin:12px auto 0;text-align:center}#welcome.paged .wlfine{display:none}}
 @media (max-width:700px) and (max-height:640px){#welcome .wlin{max-height:calc(100% - 50px);padding-top:8px}.wlmenu{gap:5px}#welcome .wllogo svg{display:none}}
 /* short screens, such as a phone on its side: two columns of buttons, and the small print keeps its own strip */
-@media (max-height:560px){#welcome .wlin{top:8px;padding-top:4px}#welcome .wllogo{margin-bottom:8px;gap:0}#welcome .wllogo svg{display:none}#wlH{font-size:28px}.wllead{margin:0;font-size:var(--t-body)}
+@media (max-height:560px){#welcome .wlin{top:8px;padding-top:4px}#welcome .wllogo{margin-bottom:8px;gap:0}#welcome .wllogo svg{display:none}#wlH{font-size:1.75rem}.wllead{margin:0;font-size:var(--t-body)}
  .wlmenu{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:min(400px,100%)}.wlmenu button,#wlGo{min-height:44px;font-size:var(--t-body);padding:6px 8px}}
 @media (max-height:560px) and (max-width:700px){#welcome .wlin,#welcome.paged .wlin{max-height:none;top:34px}}
 @media (max-height:560px) and (min-width:701px){#welcome .wlin{width:min(400px,46vw);right:max(3vw,16px)}.wlfine{bottom:10px}.wlwind{bottom:10px}#welcome.paged .wllogo{display:none}}
@@ -499,8 +514,9 @@ body.ptr :is(#c,#lite):focus-visible,body.ptr #welcome #wlMenu #wlGo:focus-visib
   <button id="qClear" aria-label="Clear search" hidden>×</button>
   <ul id="results" role="listbox" aria-label="Search results" hidden></ul></div>
  <p id="hudWhat" hidden><span></span><button id="hudLive">Back to live</button></p>
+ <p id="headline">Loading the national grid…</p>
+ <p id="wash" hidden></p>
  <div id="hudBody">
-  <p id="headline">Loading the national grid…</p>
   <p id="live"></p>
   <button id="scenBtn" aria-expanded="false" aria-controls="scen">Scenarios<i aria-hidden="true">▾</i></button>
   <div class="tabs" id="scen" role="group" aria-label="Scenario" hidden></div>
@@ -545,6 +561,7 @@ body.ptr :is(#c,#lite):focus-visible,body.ptr #welcome #wlMenu #wlGo:focus-visib
  <div class="trow"><span id="tourN"></span><button id="tourGl" type="button" aria-haspopup="dialog">Glossary</button><button id="tourX" class="icon" aria-label="Close Your power’s journey">×</button></div>
  <h2 id="tourH"></h2>
  <div id="tourBody" aria-live="polite" tabindex="0" role="region" aria-label="Journey text"></div>
+ <p id="tourFact" role="status"></p>
  <div id="tourProg" hidden><i></i></div>
  <div class="tbtns"><button id="tourBack">Back</button><button id="tourPlay" aria-pressed="false"></button><span id="tourDots" aria-hidden="true"></span><span id="tourDotsT" class="vh" aria-live="polite"></span><button id="tourNext" class="tvx">Next</button></div>
 </section>
@@ -1831,12 +1848,14 @@ function batCard(s){const f=(s.out||0)/(s.mw||1);
 const IMEX={h:null,st:'idle',at:0,lbl:[]};
 const icSites=()=>SITES.filter(s=>s.t==='ic');
 const icCodes=()=>[...new Set(icSites().flatMap(s=>s.codes||[]))];
+// cables to the same country share one label
+const icByCountry=()=>Object.values(icSites().reduce((a,s)=>((a[s.country]=a[s.country]||[]).push(s),a),{}));
 const icWord=v=>Math.abs(v)<20?'idle':v>0?'importing':'exporting';
 function placeIC(){const p=$('icpanel'),b=$('icpanelBtn');if(mob()||!b){p.style.left=p.style.bottom='';return}
  const r=b.getBoundingClientRect();p.style.left=clamp(r.left-8,12,innerWidth-372)+'px';p.style.bottom=(innerHeight-Math.min(r.top,($('bar')||b).getBoundingClientRect().top)+10)+'px'}
 // live text on the country labels out at sea, from the other country's side: "France: sending 2.1 GW"
-function icLabels(){for(const[s,L]of IMEX.lbl){const v=s.out||0,t=Math.abs(v)<20?`${s.country}: idle`:`${s.country}: ${v>0?'sending':'receiving'} ${gw(Math.abs(v))} GW`;
-  L.el.classList.toggle('idle',Math.abs(v)<20);if(L.el.textContent!==t){L.el.textContent=t;L.w=0;L.el.title=`${s.name}: ${v>=20?'Britain is importing':v<=-20?'Britain is exporting':'no power flowing'}`}}}
+function icLabels(){for(const[S,L]of IMEX.lbl){const s=S[0],v=S.reduce((a,s)=>a+(s.out||0),0),t=Math.abs(v)<20?`${s.country}: idle`:`${s.country}: ${v>0?'sending':'receiving'} ${gw(Math.abs(v))} GW`;
+  L.el.classList.toggle('idle',Math.abs(v)<20);if(L.el.textContent!==t){L.el.textContent=t;L.w=0;L.el.title=`${S.filter(s=>s.status!=='build'&&s.status!=='closed').map(s=>s.name).join(', ')||s.name}: ${v>=20?'Britain is importing':v<=-20?'Britain is exporting':'no power flowing'}`}}}
 // net imports over the last 24 hours (MW every 5 minutes) from whichever history is to hand
 // the freshest of: the replay's history, our own fetch, the hourly saved snapshot, the copy built into the page
 function icSeries(){const C0=icCodes(),end=H=>H.t0+(H.n-1)*H.step;
@@ -2063,7 +2082,7 @@ const tHz=f=>f.v.toFixed(2)+' Hz';
 const TOUR_STEPS=[
  {ch:'',h:'Your power’s journey',cam:UKV,lbl:'cities',nofig:true,g:['power','grid','energy'],
   B:[{t:()=>`Where does the electricity in your socket come from? Follow it from power station to home, with live figures.`}],
-  m:()=>`<ul><li><b>Making power:</b> how much Britain is using now, and how wind, solar, nuclear, biomass, gas and hydro make it.</li><li><b>Moving power:</b> cables to other countries, the high-voltage network, and keeping supply and demand in balance.</li><li><b>Delivering power:</b> down to a street and inside a home.</li><li><b>Where your power comes from:</b> the honest answer, live.</li></ul><p>It takes about five minutes. <b>Next</b> moves on one idea at a time, <b>Play</b> lets it run, and you can move the map at any point.</p>`},
+  m:()=>`<ul><li><b>Making power:</b> how much Britain is using now, and how wind, solar, nuclear, biomass, gas and hydro make it.</li><li><b>Moving power:</b> cables to other countries, the high-voltage network, and keeping supply and demand in balance.</li><li><b>Delivering power:</b> down to a street and inside a home.</li><li><b>Where your power comes from:</b> the honest answer, live.</li></ul><p>It takes about seven minutes on Play. <b>Next</b> moves on one idea at a time, <b>Play</b> lets it run, and you can move the map at any point.</p>`},
  {ch:'Making power',h:'Britain’s electricity, live',cam:UKI,beacons:['off','on','nuc','gas','sol','hyd','bio','oth','ic'],veil:.2,g:['power','demand','energy'],
   B:[{t:()=>`${tWhenC()} Great Britain is using ${cnt(R.demand||0)} of electricity, like <b>${kettles(R.demand||0)} kettles</b> boiling at once.`},
    {t:()=>`Each pin is a source working now. The bigger the pin, the more power it’s making.`,L:()=>{const s=tBig();return s?[[atSite(s,0),s.name,`${TYPES[s.t].name}. ${tNow(s)}`,1]]:[]}},
@@ -2144,6 +2163,11 @@ function tourFly(c){let[x,z,d,p,az=0,y=0,fit]=c;if(d>60&&!fit){if(innerHeight<=5
 // the whole country, and every source, in the space between the top card and the journey card, whatever the screen's shape, seen from the given tilt and turn
 const GBPTS=[[-5.71,50.07],[-5.2,49.96],[1.4,51.13],[1.76,52.48],[-1.77,57.5],[-3.07,58.64],[-5,58.62],[-6.2,58.5],[-7.6,57.6],[-8.1,54.4],[-5.3,51.9],[-.85,60.85],[-1.3,59.85],[-3.4,59.1]];
 function tourFit(p,az){const w=innerWidth,h=innerHeight,v=tourAim(),c=$('tour'),side=w>700&&h<=500,x0=side?c.offsetLeft+c.offsetWidth+12:14,x1=w-14,y0=$('hud').getBoundingClientRect().bottom+10,y1=side?h-14:v.top-10;
+ return fitGB(p,az,x0,x1,y0,y1,v)}
+// the opening view. On an upright phone, pull back until all of Britain sits between the top card and the bottom bar
+function homeView(){const w=innerWidth,h=innerHeight;if(w>700||h<=500)return flyTo(-1,14,105,.75);
+ const[x,z,d,p]=fitGB(.6,0,10,w-10,$('hud').getBoundingClientRect().bottom+8,$('bar').getBoundingClientRect().top-8);flyTo(x,z,d,p)}
+function fitGB(p,az,x0,x1,y0,y1,v={x:0,y:0}){const w=innerWidth,h=innerHeight;
  const cam=new THREE.PerspectiveCamera(camera.fov,w/h,.1,4000),t=new THREE.Vector3(-2,0,0),q=new THREE.Vector3(),P3=GBPTS.map(a=>{const[x,z]=P(...a);return new THREE.Vector3(x,0,z)}).concat(SITES.map(s=>new THREE.Vector3(s.x,0,s.z)));let d=250;
  for(let n=0;n<14;n++){cam.position.set(t.x+d*Math.sin(p)*Math.sin(az),d*Math.cos(p),t.z+d*Math.sin(p)*Math.cos(az));cam.lookAt(t);cam.updateMatrixWorld();let a=1e9,b=-1e9,e=1e9,f=-1e9;
   for(const k of P3){q.copy(k).project(cam);const x=(q.x+1)/2*w-v.x,y=(1-q.y)/2*h-v.y;a=Math.min(a,x);b=Math.max(b,x);e=Math.min(e,y);f=Math.max(f,y)}
@@ -2155,7 +2179,7 @@ function tourFit(p,az){const w=innerWidth,h=innerHeight,v=tourAim(),c=$('tour'),
 const FAR=210;
 function camLimits(dt){const r=camera.position.distanceTo(controls.target);controls.maxDistance=Math.max(FAR,TOUR.i>=0?TOUR.far:0,r);if(tween&&tween.sph)controls.minDistance=Math.min(controls.minDistance,r);
  // haze starts further off on the journey's widest views; it eases in, and stays as it was when the journey closes until the visitor zooms in
- const f0=FOGX,to=Math.max(0,r-140);FOGX=TOUR.i>=0?(RM()?to:f0+(to-f0)*(1-Math.exp(-2.5*dt))):Math.min(f0,to);if(scene.fog){scene.fog.near+=FOGX-f0;scene.fog.far+=FOGX-f0}}
+ const f0=FOGX,to=Math.max(0,r-140);FOGX=TOUR.i>=0||r>FAR?(RM()?to:f0+(to-f0)*(1-Math.exp(-2.5*dt))):Math.min(f0,to);if(scene.fog){scene.fog.near+=FOGX-f0;scene.fog.far+=FOGX-f0}}
 
 /* ---------- presentation look: clear daytime sky, a few labels, chosen layers; the visitor's settings come back after ---------- */
 const TPM={saved:null};
@@ -2311,10 +2335,21 @@ function gUI(){$('gpopX').onclick=()=>gClose(true);
  $('gpop').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();gClose(true)}
   else if(e.key==='Tab'){const f=[...$('gpop').querySelectorAll('button,a[href],[tabindex="0"]')],i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}})}
 
+/* ---------- tapping the map during the journey on a phone: one short fact in the card, not a second window under it ---------- */
+function tourFact(p){const el=$('tourFact'),o=p&&(p.site||p.node||p.line||p.city);let t='';
+ const amt=v=>v>=1000?`${gw(v)} GW`:`${fmt(v)} MW`;
+ if(o&&p.site){const out=o.out||0,kind=o.sub==='ps'?'pumped storage':o.t==='ic'?`cable to ${o.country}`:KIND[o.t].toLowerCase();
+  const now=o.status==='build'?'still being built':o.status==='closed'?'closed':Math.abs(out)<1?'idle now':o.t==='ic'?`${out>0?'bringing in':'sending out'} ${amt(Math.abs(out))} now`:out<0?`${o.t==='bat'?'charging with':'pumping uphill with'} ${amt(-out)} now`:`${o.t==='bat'?'sending out':'making'} ${amt(out)} now`;
+  t=`<b>${esc(o.name)}</b>: ${esc(kind)}, ${now}.`}
+ else if(o&&p.line)t=`<b>${esc(o.name||`${o.a.name} to ${o.b.name}`)}</b>: ${o.planned?'a link being built':`carrying about ${amt(Math.abs(o.flow))} (estimated)`}.`;
+ else if(o&&p.node)t=`<b>${esc(o.name)}</b>: a substation, where lines meet.`;
+ else if(o)t=`<b>${esc(o.name||o[0])}</b>: a town or city.`;
+ el.innerHTML=t}
+
 /* ---------- running the tour ---------- */
 function tourOpen(){return !$('tour').hidden}
 function tourStart(i=0){if(typeof mixOpen==='function'&&!$('mixMore').hidden)mixOpen(false);for(const p of PANELS)if(!$(p).hidden)toggle(p,false);if(typeof select==='function')select(null);
- TOUR.ret=null;$('tour').hidden=false;document.body.classList.add('touring');tourPres(true);tourPlay(false,true);gClose(false);tourGo(i);$('tourNext').focus({preventScroll:true})}
+ TOUR.ret=null;$('hint').hidden=true;$('tour').hidden=false;document.body.classList.add('touring');tourPres(true);tourPlay(false,true);gClose(false);tourGo(i);$('tourNext').focus({preventScroll:true})}
 /* keep each step's subject in the part of the screen above the card: the camera's view is shifted, eased so it never jumps.
    Opening "Read more" covers a little of the map instead of moving it */
 // The space kept is for the step's tallest idea, so the picture stays still while the text changes.
@@ -2332,7 +2367,7 @@ function tourView(dt){const w=innerWidth,h=innerHeight;
   if(Math.abs(TVO.x)<.5&&Math.abs(TVO.y)<.5){camera.clearViewOffset();TVO.on=false;return}}
  camera.setViewOffset(w,h,TVO.x,TVO.y,w,h)}
 function tourEnd(){const wasLast=TOUR.i===TOUR_STEPS.length-1;$('tour').hidden=true;gClose(false);tourPops([]);$('tpops').classList.remove('on');GLOW.p.value=-1;LHL.still=false;TVO.vx=TVO.vy=0;TVO.p=null;tween=null;document.body.classList.remove('touring');TOUR.i=-1;tourPlay(false,true);LHL.f=null;tourGlow(null);tourStreams(false);tourBeacons(null);tourVeil(0);VEIL.a=0;if(VEIL.m)VEIL.m.visible=false;LBLF=null;if(wasLast)tourLive();else tourPres(false);if(TOUR.ring)TOUR.ring.forEach(m=>m.visible=false);
- const b=TOUR.ret||$('tourBtn');(b&&b.offsetParent?b:$('c')).focus({preventScroll:true})}
+ const b=TOUR.ret||$('tourBtn');(b&&b.offsetParent?b:$('c')).focus({preventScroll:true});hint()}
 function tourPlay(on,quiet){TOUR.play=!!on;const b=$('tourPlay');b.setAttribute('aria-pressed',TOUR.play);b.innerHTML=TOUR.play?'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4h3v12H6zM11 4h3v12h-3z"/></svg><span>Pause</span>':'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z"/></svg><span>Play</span>';
  $('tourProg').hidden=!TOUR.play;if(TOUR.play&&!quiet){TOUR.user=false;TOUR.el=Math.min(TOUR.el,TOUR.dur*.6)}}
 // k: which beat to land on; -1 for the last (used by Back)
@@ -2351,7 +2386,7 @@ function tourScene(st,site){const sc=st.B[TOUR.k].sc||null,v=sc?{...st,...sc}:st
  else if(st.street){const[dx,dz,r]=st.ring||[.15,-.05,.95];tourRing(HOME.x+dx,HOME.y+.01,HOME.z+dz,r,'#ffd24a')}else tourRing(0,0,0,0,'#fff');
  LHL.f=v.hl?v.hl(site):null;tourGlow(v.glow?v.glow(site):null,v.gw||1)}
 // one beat: its text, labels and dots
-function tourBeat(k,fresh){const st=TOUR_STEPS[TOUR.i],n=st.B.length,B=st.B[k],last=TOUR.i===TOUR_STEPS.length-1&&k===n-1;TOUR.k=k;TOUR.el=0;TOUR.user=false;TOUR.html='';TOUR.more=false;TOUR.lateDone=false;gClose(false);
+function tourBeat(k,fresh){const st=TOUR_STEPS[TOUR.i],n=st.B.length,B=st.B[k],last=TOUR.i===TOUR_STEPS.length-1&&k===n-1;TOUR.k=k;TOUR.el=0;TOUR.user=false;TOUR.html='';TOUR.more=false;TOUR.lateDone=false;gClose(false);$('tourFact').textContent='';
  if(!fresh){if((B.sc||null)!==TOUR.sc)tourScene(st,st.site?st.site():null);if(st.freq&&B.sim!==0){TOUR.sim=null;tourBeacons(k===4?['bat']:null,1.1,true)}}
  tourText(false,true);$('tourBody').scrollTop=0;$('tourBack').disabled=TOUR.i===0&&k===0;$('tourNext').textContent=last?'Finish':'Next';
  $('tourDots').innerHTML=n>1?st.B.map((b,j)=>`<i class="${j===k?'on':j<k?'done':''}"></i>`).join(''):'';$('tourDotsT').textContent=n>1?`Part ${k+1} of ${n}`:'';
@@ -3494,7 +3529,13 @@ function ciEst(){const L=VIEW||LIVE;if(!L||!L.fuel)return null;let n=0,d=Math.ma
 const ciNow=()=>ciNat()||ciEst();
 const CI_SAY=['a good time to run the washing machine or charge a car','a good time to run the washing machine or charge a car','about typical for Britain, so no rush to use or avoid power','dirtier than usual, so wait if you can','much dirtier than usual, so wait if you can'];
 // advice only when the figures really are current; older or replayed ones just get their rating
-const ciAdvice=n=>!VIEW&&!(n.est?Date.now()-Date.parse(LIVE.at)>36e5:ciAsOf()||ciSrc!=='direct')&&CI_SAY[n.idx]?`Now is ${CI_SAY[n.idx]}.`:'';
+const ciFresh=n=>!VIEW&&!(n.est?Date.now()-Date.parse(LIVE.at)>36e5:ciAsOf()||ciSrc!=='direct')&&!!CI_SAY[n.idx];
+// our estimate is typically within 15 g, so within 20 g of where the advice changes (90 and 170) it's softened
+const ciClose=n=>!n.est?0:Math.abs(n.v-90)<=20?90:Math.abs(n.v-170)<=20?170:0;
+const ciAdvice=n=>!ciFresh(n)?'':ciClose(n)===90?'It’s fairly clean now, so fine to run the washing machine.':ciClose(n)===170?'It’s about average to a bit dirty, so little to gain by waiting.':`Now is ${CI_SAY[n.idx]}.`;
+// the short answer under the top card's sentence
+function washLine(){const el=$('wash'),n=state.scen==='live'&&ciNow(),ok=n&&ciFresh(n),c=ok&&ciClose(n);el.hidden=!ok;
+ if(ok)el.textContent=`Washing machine: ${c===90?'fine to run now':c===170?'little to gain by waiting':n.idx<2?'a good time now':n.idx===2?'no need to wait':'wait if you can'}${n.est?' (estimate)':''}`}
 const CI_DOWN='The Carbon Intensity service has no figure for this time';
 const CI_STOPS=[[0,0x1f9e8f],[90,0x7fc35a],[170,0xf2c14e],[250,0xee7b3a],[340,0xc8423a]];
 // colour-blind-friendly option: blue to brown with steady steps in lightness, so neighbouring levels stay distinct with red-, green- or blue-weak sight
@@ -3529,7 +3570,7 @@ function ciPick(){if(!state.ci||!CI)return null;const o=ray.ray.origin,d=ray.ray
  for(let n=0;n<600;n++){const x=o.x+d.x*t,y=o.y+d.y*t,z=o.z+d.z*t;if(y<=groundY(x,z)){const i=Math.round((x-HM.x0)/HST),j=Math.round((z-HM.z0)/HST);if(i<0||j<0||i>=HW||j>=HH)return null;
    const id=g[j*HW+i];return id?{region:{ci:true,id,name:CI_REG[id],x:cen[id][0],z:cen[id][1],foot:1.6}}:null}t+=Math.max(.15,(y-Math.max(groundY(x,z),0))*.5)}return null}
 const ciSwatch=v=>'#'+ciColor(v).getHexString();
-function ciStat(){ciPaint();ciU.a.value=state.ci&&state.scen==='live'?1:0;if(state.scen!=='live')return'';const n=ciNow();if(!n)return'';if(n.est)return`<div class="cis" title="Our estimate from the live mix. ${CI_DOWN}."><b><i style="background:${ciSwatch(n.v)}"></i>~${n.v} g</b>CO₂ per kWh · estimate</div>`;const a=ciAsOf();return`<div class="cis"${a?` title="Latest available carbon data: ${a}"`:''}><b><i style="background:${ciSwatch(n.v)}"></i>${n.v} g</b>CO₂ per kWh${a?' · '+a:''}</div>`}
+function ciStat(){washLine();ciPaint();ciU.a.value=state.ci&&state.scen==='live'?1:0;if(state.scen!=='live')return'';const n=ciNow();if(!n)return'';if(n.est)return`<div class="cis" title="Our estimate from the live mix. ${CI_DOWN}."><b><i style="background:${ciSwatch(n.v)}"></i>~${n.v} g</b>CO₂ per kWh · estimate</div>`;const a=ciAsOf();return`<div class="cis"${a?` title="Latest available carbon data: ${a}"`:''}><b><i style="background:${ciSwatch(n.v)}"></i>${n.v} g</b>CO₂ per kWh${a?' · '+a:''}</div>`}
 function ciTile(){const n=state.scen==='live'&&ciNow();if(!n)return'';const ad=ciAdvice(n),say=ad?`<span class="cisay">${ad}</span>`:'';
  if(n.est)return`<div class="citile est"><b><i style="background:${ciSwatch(n.v)}"></i>About ${n.v} g</b>CO₂/kWh, ${CI_IDX[n.idx]} (our estimate) ${say}<span class="cisay">Worked out from the mix below, as the Carbon Intensity service has no figure. Usually within about 30 g.</span></div>`;
  return`<div class="citile est"><b><i style="background:${ciSwatch(n.v)}"></i>${n.v} g</b>CO₂/kWh, ${CI_IDX[n.idx]||'national'} ${say}<button type="button" class="ciShow" aria-pressed="${!!state.ci}">${state.ci?'Hide map':'Show on map'}</button></div>`}
@@ -3754,7 +3795,7 @@ function buildLite(){const cv=LITE.cv=$('lite');LITE.cx=cv.getContext('2d');
 
 /* ---------- labels: few, zoom-aware, never overlapping ---------- */
 const labelsEl=$('labels'),labels=[];
-const APPVER='0.17.1';   // the release number, shown in the menu and About; matches CHANGELOG.md
+const APPVER='0.17.2';   // the release number, shown in the menu and About; matches CHANGELOG.md
 let LBLF=null,FOGX=0;   // when set (by the journey), decides which labels show
 function addLabel(text,cls,pos,prio,show){const el=document.createElement('div');el.className='lb '+cls;el.textContent=text;labelsEl.appendChild(el);const L={el,pos,prio,show,vis:false,w:0,h:0,text,cls};labels.push(L);return L}
 const v3=new THREE.Vector3(),placed=[];
@@ -3783,7 +3824,7 @@ canvas.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];tween=null}
 canvas.addEventListener('pointerup',e=>{if(!down)return;const moved=Math.hypot(e.clientX-down[0],e.clientY-down[1]);down=null;if(moved>6)return;select(pick(e.clientX,e.clientY))});
 canvas.addEventListener('dblclick',e=>{const p=pick(e.clientX,e.clientY);const o=p&&(p.site||p.node);if(o)flyTo(o.x,o.z,22)});
 let lastMove=0;canvas.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons)return;const now=performance.now();if(now-lastMove<60)return;lastMove=now;const p=pick(e.clientX,e.clientY);hovered=p?(p.site||p.node||p.line):null;canvas.style.cursor=p?'pointer':''});
-function select(p){selected=p?(p.site||p.node||p.line||p.city||p.region):null;
+function select(p){if(TOUR.i>=0&&(mob()||innerHeight<=500)){tourFact(p);p=null}selected=p?(p.site||p.node||p.line||p.city||p.region):null;
  if(selected&&selected.x!==undefined){selRing.visible=true;const r=(selected.foot||.8)+.25;selRing.scale.set(r,r,r);selRing.position.set(selected.x,(selected.group?selected.group.position.y:(selected.y??groundY(selected.x,selected.z)))+.14,selected.z)}else selRing.visible=false;
  renderCard()}
 $('close').onclick=()=>select(null);
@@ -4277,16 +4318,17 @@ function cardDeco(){placeCard();const c=$('card'),ct=c.querySelector('.ct');c.st
  $('cardFly').hidden=!S_||(S_.x===undefined&&!(S_.a&&S_.b))}
 function cardFly(){const S_=selected;if(!S_)return;if(S_.x!==undefined)flyTo(S_.x,S_.z,S_.t==='off'||S_.t==='ic'?30:20);else if(S_.a)flyTo((S_.a.x+S_.b.x)/2,(S_.a.z+S_.b.z)/2,Math.max(26,(S_.len||20)*1.1),.75)}
 
-function hint(){let seen=null;try{seen=localStorage.getItem('gbmap.hint')}catch(e){}if(seen)return;
+let hintT=0,hintUp=null;
+function hint(){clearTimeout(hintT);let seen=null;try{seen=localStorage.getItem('gbmap.hint')}catch(e){}if(seen)return;
  const touch=matchMedia('(pointer:coarse)').matches;
  $('hintTx').innerHTML=touch?'<b>Drag</b> to move, <b>pinch</b> to zoom, <b>two fingers</b> to rotate. Tap anything for details.':'<b>Drag</b> to move, <b>scroll</b> to zoom, <b>right-drag</b> to rotate. Click anything for details.';
  const h=$('hint'),done=()=>{if(h.hidden)return;h.hidden=true;try{localStorage.setItem('gbmap.hint','1')}catch(e){}};h.hidden=false;$('hintOk').onclick=done;
- let n=0;const f=()=>{if(++n>=4){setTimeout(done,1200);canvas.removeEventListener('pointerup',f)}};canvas.addEventListener('pointerup',f);setTimeout(done,45e3)}
+ if(hintUp)canvas.removeEventListener('pointerup',hintUp);let n=0;const f=hintUp=()=>{if(++n>=4){setTimeout(done,1200);canvas.removeEventListener('pointerup',f)}};canvas.addEventListener('pointerup',f);hintT=setTimeout(done,45e3)}
 
 // the main menu: shown each time the map opens (not for shared links to a view, the text view or the no-WebGL path);
 // welcome(true) reopens it any time, from the Menu button or from Help
 function welcome(force){let seen=null;try{seen=localStorage.getItem('gbmap.welcome')}catch(e){}
- if(force){for(const p of PANELS)if(!$(p).hidden)toggle(p,false);if(typeof tourOpen==='function'&&tourOpen())tourEnd()}
+ if(force){for(const p of PANELS)if(!$(p).hidden)toggle(p,false);if(typeof tourOpen==='function'&&tourOpen())tourEnd();clearTimeout(hintT);$('hint').hidden=true}
  else if(parseLink()||location.hash==='#tv'||(typeof NOGL!=='undefined'&&NOGL)||/[?&]nowelcome\b/.test(location.search))return false;
  const w=$('welcome'),bg=['map','hud','bar'].map($).filter(Boolean);
  if(matchMedia('(pointer:coarse)').matches)$('wlMove').innerHTML='<b>Drag to move, pinch to zoom</b> and use two fingers to rotate. Tap anything for details.';
@@ -4298,8 +4340,8 @@ function welcome(force){let seen=null;try{seen=localStorage.getItem('gbmap.welco
   // Settings uses the same controls as the Settings panel on the map: they move into the menu page and back
   if(box==='wlSetBox'&&!sbB.firstChild)[...sb.children].forEach(e=>sbB.appendChild(e));if(box!=='wlSetBox')[...sbB.children].forEach(e=>sb.appendChild(e));
   if(box){from=id;requestAnimationFrame(()=>$(box).querySelector('h3').focus({preventScroll:true}))}else if(from){const f=$(from);from=null;requestAnimationFrame(()=>f.focus({preventScroll:true}))}};
- const close=then=>{if(w.hidden)return;page(null);w.hidden=true;menuTurbineStop();bg.forEach(e=>e.inert=false);try{localStorage.setItem('gbmap.welcome','1');localStorage.setItem('gbmap.hint','1')}catch(e){}
-  if(then)then();else{const m=typeof LITE!=='undefined'&&LITE.on?$('lite'):$('c');m.focus({preventScroll:true})}};
+ const close=then=>{if(w.hidden)return;page(null);w.hidden=true;menuTurbineStop();bg.forEach(e=>e.inert=false);try{localStorage.setItem('gbmap.welcome','1');}catch(e){}
+  if(then)then();else{hint();const m=typeof LITE!=='undefined'&&LITE.on?$('lite'):$('c');m.focus({preventScroll:true})}};
  $('wlGo').onclick=()=>close();$('wlTv').onclick=()=>close(()=>tvOpen(true));$('wlTour').onclick=()=>close(()=>tourStart(0));
  $('wlHow').onclick=()=>page('wlHow');$('wlAbout').onclick=()=>page('wlAbout');$('wlSet').onclick=()=>page('wlSet');w.querySelectorAll('.wlBack').forEach(b=>b.onclick=()=>page(null));w.querySelectorAll('.wlMap').forEach(b=>b.onclick=()=>close());page(null);
  w.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();if(w.classList.contains('paged'))page(null);else close();return}
@@ -4424,7 +4466,7 @@ function start(data){
  for(const c of CITIES){const w=c[3];const L=addLabel(c[0],'city',new THREE.Vector3(c.x,c.top,c.z),100+w*10,z=>selected===c?2:state.labels==='off'?0:w>=(z>120?2:z>80?1:z>50?.55:state.labels==='all'?0:.3)?1:0);L.el.onclick=()=>select({city:Object.assign(c,{foot:1.1,y:groundY(c.x,c.z)})})}
  for(const c of XTOWNS){const w=c[3];addLabel(c[0],'city',new THREE.Vector3(c.x,c.top,c.z),100+w*10,z=>state.labels==='off'?0:w>=(z>120?2:z>80?1:z>50?.55:state.labels==='all'?0:.3)?1:0)}
  for(const s of SITES){const L=addLabel(s.name,'site',new THREE.Vector3(s.x,s.top+.4,s.z),s.mw/100,z=>{if(!state.f[s.t])return 0;if(selected===s||hovered===s)return 2;if(state.labels==='off')return 0;return(state.labels==='all'?(z<70&&s.mw>=800||z<38):(z<38&&s.mw>=1200||z<20))?1:0});L.el.style.setProperty('--c',TYPES[s.t].c)}
- for(const s of SITES.filter(s=>s.t==='ic'))IMEX.lbl.push([s,addLabel(s.country,'country',new THREE.Vector3(s.cx,.5,s.cz),90,show(z=>state.f.ic&&z<170?1:0))]);icLabels();
+ for(const L of icByCountry())IMEX.lbl.push([L,addLabel(L[0].country,'country',new THREE.Vector3(L.reduce((a,s)=>a+s.cx,0)/L.length,.5,L.reduce((a,s)=>a+s.cz,0)/L.length),90,show(z=>state.f.ic&&z<170?1:0))]);icLabels();
  for(const n of nodeList){const L=addLabel(n.name,'site',new THREE.Vector3(n.x,n.y+1,n.z),0,()=>selected===n||hovered===n?2:0);L.node=1;L.el.style.setProperty('--c','#a7acb0')}
  const lineLbl=addLabel('','flow',new THREE.Vector3(),0,()=>selected&&selected.kv!==undefined?2:0);
  document.fonts?.ready.then(()=>labels.forEach(l=>l.w=0));
@@ -4435,7 +4477,7 @@ function start(data){
  buildNight();buildSky();buildWeather();buildUI();buildReplay();buildCI();buildShare();buildTV();buildLite();setStyle(state.style,true);syncUI();applyFilters();setMood();setWeather();setQuality(state.quality);update();setInterval(setMood,60e3);
  refreshLive();setInterval(refreshLive,5*60e3);setInterval(liveStatus,60e3);watchDb();
  camera.position.set(-1,95,62);controls.target.set(-1,0,-6);controls.update();
- if(!linkView(LINK))flyTo(-1,14,105,.75);
+ if(!linkView(LINK))homeView();
  const resize=()=>{const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);rtA.setSize(w*DPR,h*DPR);rtB.setSize(w*DPR,h*DPR);if(CEL.on)celSize();tilt.uniforms.res.value.set(w*DPR,h*DPR);camera.aspect=w/h;camera.updateProjectionMatrix();U_PIX.value=2*Math.tan(camera.fov*DEG/2)/h};
  addEventListener('resize',resize);resize();renderer.shadowMap.autoUpdate=false;
  $('loading').style.opacity=0;setTimeout(()=>$('loading').remove(),700);

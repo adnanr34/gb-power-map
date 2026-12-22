@@ -125,7 +125,7 @@ const tHz=f=>f.v.toFixed(2)+' Hz';
 const TOUR_STEPS=[
  {ch:'',h:'Your power’s journey',cam:UKV,lbl:'cities',nofig:true,g:['power','grid','energy'],
   B:[{t:()=>`Where does the electricity in your socket come from? Follow it from power station to home, with live figures.`}],
-  m:()=>`<ul><li><b>Making power:</b> how much Britain is using now, and how wind, solar, nuclear, biomass, gas and hydro make it.</li><li><b>Moving power:</b> cables to other countries, the high-voltage network, and keeping supply and demand in balance.</li><li><b>Delivering power:</b> down to a street and inside a home.</li><li><b>Where your power comes from:</b> the honest answer, live.</li></ul><p>It takes about five minutes. <b>Next</b> moves on one idea at a time, <b>Play</b> lets it run, and you can move the map at any point.</p>`},
+  m:()=>`<ul><li><b>Making power:</b> how much Britain is using now, and how wind, solar, nuclear, biomass, gas and hydro make it.</li><li><b>Moving power:</b> cables to other countries, the high-voltage network, and keeping supply and demand in balance.</li><li><b>Delivering power:</b> down to a street and inside a home.</li><li><b>Where your power comes from:</b> the honest answer, live.</li></ul><p>It takes about seven minutes on Play. <b>Next</b> moves on one idea at a time, <b>Play</b> lets it run, and you can move the map at any point.</p>`},
  {ch:'Making power',h:'Britain’s electricity, live',cam:UKI,beacons:['off','on','nuc','gas','sol','hyd','bio','oth','ic'],veil:.2,g:['power','demand','energy'],
   B:[{t:()=>`${tWhenC()} Great Britain is using ${cnt(R.demand||0)} of electricity, like <b>${kettles(R.demand||0)} kettles</b> boiling at once.`},
    {t:()=>`Each pin is a source working now. The bigger the pin, the more power it’s making.`,L:()=>{const s=tBig();return s?[[atSite(s,0),s.name,`${TYPES[s.t].name}. ${tNow(s)}`,1]]:[]}},
@@ -206,6 +206,11 @@ function tourFly(c){let[x,z,d,p,az=0,y=0,fit]=c;if(d>60&&!fit){if(innerHeight<=5
 // the whole country, and every source, in the space between the top card and the journey card, whatever the screen's shape, seen from the given tilt and turn
 const GBPTS=[[-5.71,50.07],[-5.2,49.96],[1.4,51.13],[1.76,52.48],[-1.77,57.5],[-3.07,58.64],[-5,58.62],[-6.2,58.5],[-7.6,57.6],[-8.1,54.4],[-5.3,51.9],[-.85,60.85],[-1.3,59.85],[-3.4,59.1]];
 function tourFit(p,az){const w=innerWidth,h=innerHeight,v=tourAim(),c=$('tour'),side=w>700&&h<=500,x0=side?c.offsetLeft+c.offsetWidth+12:14,x1=w-14,y0=$('hud').getBoundingClientRect().bottom+10,y1=side?h-14:v.top-10;
+ return fitGB(p,az,x0,x1,y0,y1,v)}
+// the opening view. On an upright phone, pull back until all of Britain sits between the top card and the bottom bar
+function homeView(){const w=innerWidth,h=innerHeight;if(w>700||h<=500)return flyTo(-1,14,105,.75);
+ const[x,z,d,p]=fitGB(.6,0,10,w-10,$('hud').getBoundingClientRect().bottom+8,$('bar').getBoundingClientRect().top-8);flyTo(x,z,d,p)}
+function fitGB(p,az,x0,x1,y0,y1,v={x:0,y:0}){const w=innerWidth,h=innerHeight;
  const cam=new THREE.PerspectiveCamera(camera.fov,w/h,.1,4000),t=new THREE.Vector3(-2,0,0),q=new THREE.Vector3(),P3=GBPTS.map(a=>{const[x,z]=P(...a);return new THREE.Vector3(x,0,z)}).concat(SITES.map(s=>new THREE.Vector3(s.x,0,s.z)));let d=250;
  for(let n=0;n<14;n++){cam.position.set(t.x+d*Math.sin(p)*Math.sin(az),d*Math.cos(p),t.z+d*Math.sin(p)*Math.cos(az));cam.lookAt(t);cam.updateMatrixWorld();let a=1e9,b=-1e9,e=1e9,f=-1e9;
   for(const k of P3){q.copy(k).project(cam);const x=(q.x+1)/2*w-v.x,y=(1-q.y)/2*h-v.y;a=Math.min(a,x);b=Math.max(b,x);e=Math.min(e,y);f=Math.max(f,y)}
@@ -217,7 +222,7 @@ function tourFit(p,az){const w=innerWidth,h=innerHeight,v=tourAim(),c=$('tour'),
 const FAR=210;
 function camLimits(dt){const r=camera.position.distanceTo(controls.target);controls.maxDistance=Math.max(FAR,TOUR.i>=0?TOUR.far:0,r);if(tween&&tween.sph)controls.minDistance=Math.min(controls.minDistance,r);
  // haze starts further off on the journey's widest views; it eases in, and stays as it was when the journey closes until the visitor zooms in
- const f0=FOGX,to=Math.max(0,r-140);FOGX=TOUR.i>=0?(RM()?to:f0+(to-f0)*(1-Math.exp(-2.5*dt))):Math.min(f0,to);if(scene.fog){scene.fog.near+=FOGX-f0;scene.fog.far+=FOGX-f0}}
+ const f0=FOGX,to=Math.max(0,r-140);FOGX=TOUR.i>=0||r>FAR?(RM()?to:f0+(to-f0)*(1-Math.exp(-2.5*dt))):Math.min(f0,to);if(scene.fog){scene.fog.near+=FOGX-f0;scene.fog.far+=FOGX-f0}}
 
 /* ---------- presentation look: clear daytime sky, a few labels, chosen layers; the visitor's settings come back after ---------- */
 const TPM={saved:null};
@@ -373,10 +378,21 @@ function gUI(){$('gpopX').onclick=()=>gClose(true);
  $('gpop').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();gClose(true)}
   else if(e.key==='Tab'){const f=[...$('gpop').querySelectorAll('button,a[href],[tabindex="0"]')],i=f.indexOf(document.activeElement);e.preventDefault();f[(i+(e.shiftKey?-1:1)+f.length)%f.length].focus()}})}
 
+/* ---------- tapping the map during the journey on a phone: one short fact in the card, not a second window under it ---------- */
+function tourFact(p){const el=$('tourFact'),o=p&&(p.site||p.node||p.line||p.city);let t='';
+ const amt=v=>v>=1000?`${gw(v)} GW`:`${fmt(v)} MW`;
+ if(o&&p.site){const out=o.out||0,kind=o.sub==='ps'?'pumped storage':o.t==='ic'?`cable to ${o.country}`:KIND[o.t].toLowerCase();
+  const now=o.status==='build'?'still being built':o.status==='closed'?'closed':Math.abs(out)<1?'idle now':o.t==='ic'?`${out>0?'bringing in':'sending out'} ${amt(Math.abs(out))} now`:out<0?`${o.t==='bat'?'charging with':'pumping uphill with'} ${amt(-out)} now`:`${o.t==='bat'?'sending out':'making'} ${amt(out)} now`;
+  t=`<b>${esc(o.name)}</b>: ${esc(kind)}, ${now}.`}
+ else if(o&&p.line)t=`<b>${esc(o.name||`${o.a.name} to ${o.b.name}`)}</b>: ${o.planned?'a link being built':`carrying about ${amt(Math.abs(o.flow))} (estimated)`}.`;
+ else if(o&&p.node)t=`<b>${esc(o.name)}</b>: a substation, where lines meet.`;
+ else if(o)t=`<b>${esc(o.name||o[0])}</b>: a town or city.`;
+ el.innerHTML=t}
+
 /* ---------- running the tour ---------- */
 function tourOpen(){return !$('tour').hidden}
 function tourStart(i=0){if(typeof mixOpen==='function'&&!$('mixMore').hidden)mixOpen(false);for(const p of PANELS)if(!$(p).hidden)toggle(p,false);if(typeof select==='function')select(null);
- TOUR.ret=null;$('tour').hidden=false;document.body.classList.add('touring');tourPres(true);tourPlay(false,true);gClose(false);tourGo(i);$('tourNext').focus({preventScroll:true})}
+ TOUR.ret=null;$('hint').hidden=true;$('tour').hidden=false;document.body.classList.add('touring');tourPres(true);tourPlay(false,true);gClose(false);tourGo(i);$('tourNext').focus({preventScroll:true})}
 /* keep each step's subject in the part of the screen above the card: the camera's view is shifted, eased so it never jumps.
    Opening "Read more" covers a little of the map instead of moving it */
 // The space kept is for the step's tallest idea, so the picture stays still while the text changes.
@@ -394,7 +410,7 @@ function tourView(dt){const w=innerWidth,h=innerHeight;
   if(Math.abs(TVO.x)<.5&&Math.abs(TVO.y)<.5){camera.clearViewOffset();TVO.on=false;return}}
  camera.setViewOffset(w,h,TVO.x,TVO.y,w,h)}
 function tourEnd(){const wasLast=TOUR.i===TOUR_STEPS.length-1;$('tour').hidden=true;gClose(false);tourPops([]);$('tpops').classList.remove('on');GLOW.p.value=-1;LHL.still=false;TVO.vx=TVO.vy=0;TVO.p=null;tween=null;document.body.classList.remove('touring');TOUR.i=-1;tourPlay(false,true);LHL.f=null;tourGlow(null);tourStreams(false);tourBeacons(null);tourVeil(0);VEIL.a=0;if(VEIL.m)VEIL.m.visible=false;LBLF=null;if(wasLast)tourLive();else tourPres(false);if(TOUR.ring)TOUR.ring.forEach(m=>m.visible=false);
- const b=TOUR.ret||$('tourBtn');(b&&b.offsetParent?b:$('c')).focus({preventScroll:true})}
+ const b=TOUR.ret||$('tourBtn');(b&&b.offsetParent?b:$('c')).focus({preventScroll:true});hint()}
 function tourPlay(on,quiet){TOUR.play=!!on;const b=$('tourPlay');b.setAttribute('aria-pressed',TOUR.play);b.innerHTML=TOUR.play?'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4h3v12H6zM11 4h3v12h-3z"/></svg><span>Pause</span>':'<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6z"/></svg><span>Play</span>';
  $('tourProg').hidden=!TOUR.play;if(TOUR.play&&!quiet){TOUR.user=false;TOUR.el=Math.min(TOUR.el,TOUR.dur*.6)}}
 // k: which beat to land on; -1 for the last (used by Back)
@@ -413,7 +429,7 @@ function tourScene(st,site){const sc=st.B[TOUR.k].sc||null,v=sc?{...st,...sc}:st
  else if(st.street){const[dx,dz,r]=st.ring||[.15,-.05,.95];tourRing(HOME.x+dx,HOME.y+.01,HOME.z+dz,r,'#ffd24a')}else tourRing(0,0,0,0,'#fff');
  LHL.f=v.hl?v.hl(site):null;tourGlow(v.glow?v.glow(site):null,v.gw||1)}
 // one beat: its text, labels and dots
-function tourBeat(k,fresh){const st=TOUR_STEPS[TOUR.i],n=st.B.length,B=st.B[k],last=TOUR.i===TOUR_STEPS.length-1&&k===n-1;TOUR.k=k;TOUR.el=0;TOUR.user=false;TOUR.html='';TOUR.more=false;TOUR.lateDone=false;gClose(false);
+function tourBeat(k,fresh){const st=TOUR_STEPS[TOUR.i],n=st.B.length,B=st.B[k],last=TOUR.i===TOUR_STEPS.length-1&&k===n-1;TOUR.k=k;TOUR.el=0;TOUR.user=false;TOUR.html='';TOUR.more=false;TOUR.lateDone=false;gClose(false);$('tourFact').textContent='';
  if(!fresh){if((B.sc||null)!==TOUR.sc)tourScene(st,st.site?st.site():null);if(st.freq&&B.sim!==0){TOUR.sim=null;tourBeacons(k===4?['bat']:null,1.1,true)}}
  tourText(false,true);$('tourBody').scrollTop=0;$('tourBack').disabled=TOUR.i===0&&k===0;$('tourNext').textContent=last?'Finish':'Next';
  $('tourDots').innerHTML=n>1?st.B.map((b,j)=>`<i class="${j===k?'on':j<k?'done':''}"></i>`).join(''):'';$('tourDotsT').textContent=n>1?`Part ${k+1} of ${n}`:'';

@@ -49,7 +49,13 @@ function ciEst(){const L=VIEW||LIVE;if(!L||!L.fuel)return null;let n=0,d=Math.ma
 const ciNow=()=>ciNat()||ciEst();
 const CI_SAY=['a good time to run the washing machine or charge a car','a good time to run the washing machine or charge a car','about typical for Britain, so no rush to use or avoid power','dirtier than usual, so wait if you can','much dirtier than usual, so wait if you can'];
 // advice only when the figures really are current; older or replayed ones just get their rating
-const ciAdvice=n=>!VIEW&&!(n.est?Date.now()-Date.parse(LIVE.at)>36e5:ciAsOf()||ciSrc!=='direct')&&CI_SAY[n.idx]?`Now is ${CI_SAY[n.idx]}.`:'';
+const ciFresh=n=>!VIEW&&!(n.est?Date.now()-Date.parse(LIVE.at)>36e5:ciAsOf()||ciSrc!=='direct')&&!!CI_SAY[n.idx];
+// our estimate is typically within 15 g, so within 20 g of where the advice changes (90 and 170) it's softened
+const ciClose=n=>!n.est?0:Math.abs(n.v-90)<=20?90:Math.abs(n.v-170)<=20?170:0;
+const ciAdvice=n=>!ciFresh(n)?'':ciClose(n)===90?'It’s fairly clean now, so fine to run the washing machine.':ciClose(n)===170?'It’s about average to a bit dirty, so little to gain by waiting.':`Now is ${CI_SAY[n.idx]}.`;
+// the short answer under the top card's sentence
+function washLine(){const el=$('wash'),n=state.scen==='live'&&ciNow(),ok=n&&ciFresh(n),c=ok&&ciClose(n);el.hidden=!ok;
+ if(ok)el.textContent=`Washing machine: ${c===90?'fine to run now':c===170?'little to gain by waiting':n.idx<2?'a good time now':n.idx===2?'no need to wait':'wait if you can'}${n.est?' (estimate)':''}`}
 const CI_DOWN='The Carbon Intensity service has no figure for this time';
 const CI_STOPS=[[0,0x1f9e8f],[90,0x7fc35a],[170,0xf2c14e],[250,0xee7b3a],[340,0xc8423a]];
 // colour-blind-friendly option: blue to brown with steady steps in lightness, so neighbouring levels stay distinct with red-, green- or blue-weak sight
@@ -84,7 +90,7 @@ function ciPick(){if(!state.ci||!CI)return null;const o=ray.ray.origin,d=ray.ray
  for(let n=0;n<600;n++){const x=o.x+d.x*t,y=o.y+d.y*t,z=o.z+d.z*t;if(y<=groundY(x,z)){const i=Math.round((x-HM.x0)/HST),j=Math.round((z-HM.z0)/HST);if(i<0||j<0||i>=HW||j>=HH)return null;
    const id=g[j*HW+i];return id?{region:{ci:true,id,name:CI_REG[id],x:cen[id][0],z:cen[id][1],foot:1.6}}:null}t+=Math.max(.15,(y-Math.max(groundY(x,z),0))*.5)}return null}
 const ciSwatch=v=>'#'+ciColor(v).getHexString();
-function ciStat(){ciPaint();ciU.a.value=state.ci&&state.scen==='live'?1:0;if(state.scen!=='live')return'';const n=ciNow();if(!n)return'';if(n.est)return`<div class="cis" title="Our estimate from the live mix. ${CI_DOWN}."><b><i style="background:${ciSwatch(n.v)}"></i>~${n.v} g</b>CO₂ per kWh · estimate</div>`;const a=ciAsOf();return`<div class="cis"${a?` title="Latest available carbon data: ${a}"`:''}><b><i style="background:${ciSwatch(n.v)}"></i>${n.v} g</b>CO₂ per kWh${a?' · '+a:''}</div>`}
+function ciStat(){washLine();ciPaint();ciU.a.value=state.ci&&state.scen==='live'?1:0;if(state.scen!=='live')return'';const n=ciNow();if(!n)return'';if(n.est)return`<div class="cis" title="Our estimate from the live mix. ${CI_DOWN}."><b><i style="background:${ciSwatch(n.v)}"></i>~${n.v} g</b>CO₂ per kWh · estimate</div>`;const a=ciAsOf();return`<div class="cis"${a?` title="Latest available carbon data: ${a}"`:''}><b><i style="background:${ciSwatch(n.v)}"></i>${n.v} g</b>CO₂ per kWh${a?' · '+a:''}</div>`}
 function ciTile(){const n=state.scen==='live'&&ciNow();if(!n)return'';const ad=ciAdvice(n),say=ad?`<span class="cisay">${ad}</span>`:'';
  if(n.est)return`<div class="citile est"><b><i style="background:${ciSwatch(n.v)}"></i>About ${n.v} g</b>CO₂/kWh, ${CI_IDX[n.idx]} (our estimate) ${say}<span class="cisay">Worked out from the mix below, as the Carbon Intensity service has no figure. Usually within about 30 g.</span></div>`;
  return`<div class="citile est"><b><i style="background:${ciSwatch(n.v)}"></i>${n.v} g</b>CO₂/kWh, ${CI_IDX[n.idx]||'national'} ${say}<button type="button" class="ciShow" aria-pressed="${!!state.ci}">${state.ci?'Hide map':'Show on map'}</button></div>`}

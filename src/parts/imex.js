@@ -2,12 +2,14 @@
 const IMEX={h:null,st:'idle',at:0,lbl:[]};
 const icSites=()=>SITES.filter(s=>s.t==='ic');
 const icCodes=()=>[...new Set(icSites().flatMap(s=>s.codes||[]))];
+// cables to the same country share one label
+const icByCountry=()=>Object.values(icSites().reduce((a,s)=>((a[s.country]=a[s.country]||[]).push(s),a),{}));
 const icWord=v=>Math.abs(v)<20?'idle':v>0?'importing':'exporting';
 function placeIC(){const p=$('icpanel'),b=$('icpanelBtn');if(mob()||!b){p.style.left=p.style.bottom='';return}
  const r=b.getBoundingClientRect();p.style.left=clamp(r.left-8,12,innerWidth-372)+'px';p.style.bottom=(innerHeight-Math.min(r.top,($('bar')||b).getBoundingClientRect().top)+10)+'px'}
 // live text on the country labels out at sea, from the other country's side: "France: sending 2.1 GW"
-function icLabels(){for(const[s,L]of IMEX.lbl){const v=s.out||0,t=Math.abs(v)<20?`${s.country}: idle`:`${s.country}: ${v>0?'sending':'receiving'} ${gw(Math.abs(v))} GW`;
-  L.el.classList.toggle('idle',Math.abs(v)<20);if(L.el.textContent!==t){L.el.textContent=t;L.w=0;L.el.title=`${s.name}: ${v>=20?'Britain is importing':v<=-20?'Britain is exporting':'no power flowing'}`}}}
+function icLabels(){for(const[S,L]of IMEX.lbl){const s=S[0],v=S.reduce((a,s)=>a+(s.out||0),0),t=Math.abs(v)<20?`${s.country}: idle`:`${s.country}: ${v>0?'sending':'receiving'} ${gw(Math.abs(v))} GW`;
+  L.el.classList.toggle('idle',Math.abs(v)<20);if(L.el.textContent!==t){L.el.textContent=t;L.w=0;L.el.title=`${S.filter(s=>s.status!=='build'&&s.status!=='closed').map(s=>s.name).join(', ')||s.name}: ${v>=20?'Britain is importing':v<=-20?'Britain is exporting':'no power flowing'}`}}}
 // net imports over the last 24 hours (MW every 5 minutes) from whichever history is to hand
 // the freshest of: the replay's history, our own fetch, the hourly saved snapshot, the copy built into the page
 function icSeries(){const C0=icCodes(),end=H=>H.t0+(H.n-1)*H.step;

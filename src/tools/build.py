@@ -61,7 +61,7 @@ rep(" liveStatus();renderCard();", " icLabels();icPanel();tourText();menuWind();
 # step 9: household comparison on station cards; rooftop solar note on the demand figure
 rep('<div class="meter" style="--c:${T.c}"><i style="width:${pct.toFixed(0)}%"></i></div>', '<div class="meter" style="--c:${T.c}"><i style="width:${pct.toFixed(0)}%"></i></div>${out>=20&&S_.status!==\'closed\'&&S_.status!==\'build\'?`<div class="kv" title="Based on a typical home using 2,500 kWh a year (Ofgem)"><span>Average use of</span><b>about ${homes(out)} homes</b></div>`:\'\'}')
 rep("<div><b>${gw(R.demand)} GW</b>demand</div>", "<div title=\"Power taken from the grid. Rooftop solar isn’t counted: homes using their own panels simply take less.\"><b>${gw(R.demand)} GW</b>demand</div>")
-rep("for(const s of SITES.filter(s=>s.t==='ic'))addLabel(s.country,'country',new THREE.Vector3(s.cx,.5,s.cz),90,show(z=>state.f.ic&&z<170?1:0));", "for(const s of SITES.filter(s=>s.t==='ic'))IMEX.lbl.push([s,addLabel(s.country,'country',new THREE.Vector3(s.cx,.5,s.cz),90,show(z=>state.f.ic&&z<170?1:0))]);icLabels();")
+rep("for(const s of SITES.filter(s=>s.t==='ic'))addLabel(s.country,'country',new THREE.Vector3(s.cx,.5,s.cz),90,show(z=>state.f.ic&&z<170?1:0));", "for(const L of icByCountry())IMEX.lbl.push([L,addLabel(L[0].country,'country',new THREE.Vector3(L.reduce((a,s)=>a+s.cx,0)/L.length,.5,L.reduce((a,s)=>a+s.cz,0)/L.length),90,show(z=>state.f.ic&&z<170?1:0))]);icLabels();")
 rep("const cand={...bt,wind:bt.off+bt.on};", "windChip();const cand={...bt,wind:bt.off+bt.on};")
 rep("for(const k in turbMesh){turbMesh[k].tower.visible=turbMesh[k].rotor.visible=!!state.f[k]}", "turbVis();batVis();")
 rep("/* ---------- station models: one hex base per site, rim in the source's colour ---------- */", "")
@@ -198,7 +198,7 @@ rep("let h='';const S_=selected;\n if(S_.mw!==undefined&&S_.t){","let h='';const
 rep("${R.b6>=0?'Scotland → England':'England → Scotland'}</div>`;","${R.b6>=0?'Scotland → England':'England → Scotland'}</div>${ciStat()}`;")
 rep("heat:false,tilt:true,tod:'auto',wx:'live',","heat:true,ci:false,tilt:true,tod:'auto',wx:'live',")
 rep(" const terr=buildTerrain();"," const LINK=parseLink();linkSettings(LINK);\n const terr=buildTerrain();")
-rep("controls.target.set(-1,0,-6);controls.update();\n flyTo(-1,14,105,.75);","controls.target.set(-1,0,-6);controls.update();\n if(!linkView(LINK))flyTo(-1,14,105,.75);")
+rep("controls.target.set(-1,0,-6);controls.update();\n homeView();","controls.target.set(-1,0,-6);controls.update();\n if(!linkView(LINK))homeView();")
 # illustrated style: its own render path (no tilt blur), a setting, and a link parameter
 rep("  if(state.tilt&&!Q.noTilt){renderer.setRenderTarget(rtA)", "  skyTick();zoomTick();if(CEL.on&&performance.now()-CEL.t>1e3){CEL.t=performance.now();celFlag()}\n  if(LP.on&&performance.now()-LP.t>1e3){LP.t=performance.now();lpFlat(true)}\n  if(CEL.on){celRender()}else if(state.tilt&&!Q.noTilt&&!LP.on){renderer.setRenderTarget(rtA)")
 rep("heat:true,ci:false,tilt:true,", "heat:true,ci:false,style:'mini',tilt:true,")

@@ -129,16 +129,17 @@ function cardDeco(){placeCard();const c=$('card'),ct=c.querySelector('.ct');c.st
  $('cardFly').hidden=!S_||(S_.x===undefined&&!(S_.a&&S_.b))}
 function cardFly(){const S_=selected;if(!S_)return;if(S_.x!==undefined)flyTo(S_.x,S_.z,S_.t==='off'||S_.t==='ic'?30:20);else if(S_.a)flyTo((S_.a.x+S_.b.x)/2,(S_.a.z+S_.b.z)/2,Math.max(26,(S_.len||20)*1.1),.75)}
 
-function hint(){let seen=null;try{seen=localStorage.getItem('gbmap.hint')}catch(e){}if(seen)return;
+let hintT=0,hintUp=null;
+function hint(){clearTimeout(hintT);let seen=null;try{seen=localStorage.getItem('gbmap.hint')}catch(e){}if(seen)return;
  const touch=matchMedia('(pointer:coarse)').matches;
  $('hintTx').innerHTML=touch?'<b>Drag</b> to move, <b>pinch</b> to zoom, <b>two fingers</b> to rotate. Tap anything for details.':'<b>Drag</b> to move, <b>scroll</b> to zoom, <b>right-drag</b> to rotate. Click anything for details.';
  const h=$('hint'),done=()=>{if(h.hidden)return;h.hidden=true;try{localStorage.setItem('gbmap.hint','1')}catch(e){}};h.hidden=false;$('hintOk').onclick=done;
- let n=0;const f=()=>{if(++n>=4){setTimeout(done,1200);canvas.removeEventListener('pointerup',f)}};canvas.addEventListener('pointerup',f);setTimeout(done,45e3)}
+ if(hintUp)canvas.removeEventListener('pointerup',hintUp);let n=0;const f=hintUp=()=>{if(++n>=4){setTimeout(done,1200);canvas.removeEventListener('pointerup',f)}};canvas.addEventListener('pointerup',f);hintT=setTimeout(done,45e3)}
 
 // the main menu: shown each time the map opens (not for shared links to a view, the text view or the no-WebGL path);
 // welcome(true) reopens it any time, from the Menu button or from Help
 function welcome(force){let seen=null;try{seen=localStorage.getItem('gbmap.welcome')}catch(e){}
- if(force){for(const p of PANELS)if(!$(p).hidden)toggle(p,false);if(typeof tourOpen==='function'&&tourOpen())tourEnd()}
+ if(force){for(const p of PANELS)if(!$(p).hidden)toggle(p,false);if(typeof tourOpen==='function'&&tourOpen())tourEnd();clearTimeout(hintT);$('hint').hidden=true}
  else if(parseLink()||location.hash==='#tv'||(typeof NOGL!=='undefined'&&NOGL)||/[?&]nowelcome\b/.test(location.search))return false;
  const w=$('welcome'),bg=['map','hud','bar'].map($).filter(Boolean);
  if(matchMedia('(pointer:coarse)').matches)$('wlMove').innerHTML='<b>Drag to move, pinch to zoom</b> and use two fingers to rotate. Tap anything for details.';
@@ -150,8 +151,8 @@ function welcome(force){let seen=null;try{seen=localStorage.getItem('gbmap.welco
   // Settings uses the same controls as the Settings panel on the map: they move into the menu page and back
   if(box==='wlSetBox'&&!sbB.firstChild)[...sb.children].forEach(e=>sbB.appendChild(e));if(box!=='wlSetBox')[...sbB.children].forEach(e=>sb.appendChild(e));
   if(box){from=id;requestAnimationFrame(()=>$(box).querySelector('h3').focus({preventScroll:true}))}else if(from){const f=$(from);from=null;requestAnimationFrame(()=>f.focus({preventScroll:true}))}};
- const close=then=>{if(w.hidden)return;page(null);w.hidden=true;menuTurbineStop();bg.forEach(e=>e.inert=false);try{localStorage.setItem('gbmap.welcome','1');localStorage.setItem('gbmap.hint','1')}catch(e){}
-  if(then)then();else{const m=typeof LITE!=='undefined'&&LITE.on?$('lite'):$('c');m.focus({preventScroll:true})}};
+ const close=then=>{if(w.hidden)return;page(null);w.hidden=true;menuTurbineStop();bg.forEach(e=>e.inert=false);try{localStorage.setItem('gbmap.welcome','1');}catch(e){}
+  if(then)then();else{hint();const m=typeof LITE!=='undefined'&&LITE.on?$('lite'):$('c');m.focus({preventScroll:true})}};
  $('wlGo').onclick=()=>close();$('wlTv').onclick=()=>close(()=>tvOpen(true));$('wlTour').onclick=()=>close(()=>tourStart(0));
  $('wlHow').onclick=()=>page('wlHow');$('wlAbout').onclick=()=>page('wlAbout');$('wlSet').onclick=()=>page('wlSet');w.querySelectorAll('.wlBack').forEach(b=>b.onclick=()=>page(null));w.querySelectorAll('.wlMap').forEach(b=>b.onclick=()=>close());page(null);
  w.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();if(w.classList.contains('paged'))page(null);else close();return}
