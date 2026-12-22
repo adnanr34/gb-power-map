@@ -34,7 +34,7 @@ For every release people will see, Claude takes on these visitors, tries a set o
 Typical tasks: "Where does my power come from right now?", "Is now a good time to run the washing machine?", "Which countries are sending us power?", "Why is Scotland's power going south?", "Find Drax and say what it burns". This is a simulation: it catches most problems early but isn't a substitute for real visitors, so the feedback button (item 16) will add real views later.
 
 ### C. Every five items
-Done 2026-12-20 with the v0.10.0 release (see item 9) and 2026-12-21 with v0.15.0 (speed the same as v0.14.0: about 2.0 million triangles and 360–410 draw calls in the normal view; zero accessibility issues on 14 screens at desktop and phone sizes). Next due after five more items. A full check-up like item 1: speed on desktop and phone against the baseline, a full accessibility audit, and a review of the whole site as a first-time visitor.
+Done 2026-12-20 with the v0.10.0 release (see item 9) and 2026-12-21 with v0.15.0 (speed the same as v0.14.0: about 2.0 million triangles and 360–410 draw calls in the normal view; zero accessibility issues on 14 screens at desktop and phone sizes). CHECKC Next due after five more items. A full check-up like item 1: speed on desktop and phone against the baseline, a full accessibility audit, and a review of the whole site as a first-time visitor.
 
 ## Next up
 
@@ -124,7 +124,7 @@ Done 2026-12-20 with the v0.10.0 release (see item 9) and 2026-12-21 with v0.15.
    - [ ] Other ways to show generators, still to consider: sized circles, regional stacked bars, animated smoke or spinning parts scaled by output, a one-source spotlight, patterns for colour-blind visitors
    - [x] From the visitor test: colour-blind source colours done in v0.12.0 (item 23: hydro teal, imports muted magenta, biomass olive). Gas and battery fixed in v0.12.1 (battery is now indigo). Mix-bar slices got icons and the top three labels in v0.13.0 (item 24)
    - [ ] From the visitor test: 16 steps is still long on a phone and most cards scroll there; consider a "short version" (about 6 steps)
-   - [ ] The live carbon figure depends on the Carbon Intensity service, which had no new data after 17:30 on 19 December 2026; it appears automatically when the service publishes again
+   - [x] The live carbon figure depends on the Carbon Intensity service, which had no new data after 17:30 on 19 December 2026; since v0.16.0 the map shows its own labelled estimate until the service publishes again. Later: add factors for the Norway, Belgium and Denmark links if an official source is found
    - [ ] Later: spoken narration, a glossary button in the card, and more example places (a farm, a factory)
 
 
@@ -172,15 +172,15 @@ Done 2026-12-20 with the v0.10.0 release (see item 9) and 2026-12-21 with v0.15.
    - [x] 38. Main menu at short screen heights (found in v0.13.0; already there before it): at about 420 px tall, such as a phone turned sideways, the version and "independent project" small print overlaps the Settings button. Let the menu scroll or tighten its spacing
    - [x] 36. Desktop layout (owner's testing, 2026-12-21): the menu bar sits top left but some of its buttons (Layers, for example) open their panel in the top right, so mouse users keep crossing the screen. Move the menu to the right-hand side with its panels opening directly beneath it; the stats bar stays at the bottom. Check the phone layout still works and the keyboard order follows the new position
 
-   **v0.16.0: Polish.** Testing: A in full; B in full for the curious-adult and school-student visitors. **Suggested model: Sonnet**, switching to Opus for the hero-station Blender work if it struggles.
-   - [ ] 18. Hero stations: Hinkley Point C with a smaller base and grass and car-park patches; Dinorwig's mountain matched to the land with deeper reservoirs; Drax domes in warm pellet beige; Sizewell B's dome the brightest white on the map; give the five Blender hero stations the fuel-colour band the other stations got in v0.13.0 (item 9)
-   - [ ] 19. Landmarks: floor lines on the Shard; thin edges on the round city bases
-   - [ ] 20. Your street: a few neighbouring streets or a park around it
-   - [ ] 34. Illustrated style: the cloud fix, made softer than solid white
-   - [ ] 35. Illustrated style: a soft ink outline on coastlines and terrain flattened to 3–4 tones. Found in v0.14.0: the smoother sea now shows a faint straight-edged step in blue off the east coast in this style; soften it here
-   - [ ] 39. Low poly style: the clouds don't appear, because their drawing code fails with this style's flat shading (found in v0.14.0; already there in v0.13.0)
-   - [ ] 40. From the v0.15.0 check-up: "Is now a good time to run the washing machine?" can't be answered on the map while the Carbon Intensity service is down (still returning errors on 2026-12-21). Say so plainly where the carbon figure would be, and consider an estimate worked out from the live mix, labelled as an estimate
-   - [ ] 37. Wind gust animation (owner's request, 2026-12-21): each gust line ends in a small curl, like the curl in the "windy" weather icon
+   **v0.16.0: Polish (done 2026-12-22).** Testing: A in full; B in full for the curious-adult and school-student visitors. **Suggested model: Sonnet**, switching to Opus for the hero-station Blender work if it struggles.
+   - [x] 18. Hero stations: Hinkley Point C with a smaller base and grass and car-park patches; Dinorwig's mountain matched to the land with deeper reservoirs; Drax domes in warm pellet beige; Sizewell B's dome the brightest white on the map; give the five Blender hero stations the fuel-colour band the other stations got in v0.13.0 (item 9)
+   - [x] 19. Landmarks: floor lines on the Shard; thin edges on the round city bases
+   - [x] 20. Your street: a few neighbouring streets or a park around it
+   - [x] 34. Illustrated style: the cloud fix, made softer than solid white
+   - [x] 35. Illustrated style: a soft ink outline on coastlines and terrain flattened to 3–4 tones. Found in v0.14.0: the smoother sea now shows a faint straight-edged step in blue off the east coast in this style; soften it here
+   - [x] 39. Low poly style: the clouds don't appear, because their drawing code fails with this style's flat shading (found in v0.14.0; already there in v0.13.0)
+   - [x] 40. From the v0.15.0 check-up: "Is now a good time to run the washing machine?" can't be answered on the map while the Carbon Intensity service is down (still returning errors on 2026-12-21). Say so plainly where the carbon figure would be, and consider an estimate worked out from the live mix, labelled as an estimate
+   - [x] 37. Wind gust animation (owner's request, 2026-12-21): each gust line ends in a small curl, like the curl in the "windy" weather icon
 
    These also cover two open items under item 9: colour-blind source colours (23) and "patterns for colour-blind visitors" (24).
 

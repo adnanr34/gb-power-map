@@ -14,7 +14,7 @@ function tvOpen(on,from){on=!!on;if(on===TV.open)return;TV.open=on;const el=$('t
 function tvWhen(){if(state.scen!=='live')return`${esc(SCEN[state.scen].label)}: an example scenario with approximate figures (c. 2025), not live data.`;
  const at=VIEW?VIEW.at:LIVE.at;return`${VIEW?'Replaying':liveSrc==='direct'?'Live':'Latest saved'} figures for ${ukTime(at,new Date(at).toDateString()!==new Date().toDateString())} UK time.${VIEW?' Go back to the map and press Live on the replay bar to return to now.':liveSrc==='direct'?' Updates every 5 minutes.':' This copy can’t fetch new data itself.'}`}
 function tvRender(full){if(!TV.open||!R.byType)return;
- if(full||!$('tvBody').firstChild){const bt=R.byType,v=k=>Math.max(0,bt[k]||0),gen=order.reduce((a,k)=>a+v(k),0)||1,windP=(v('off')+v('on'))/gen*100,ic=R.ic,n=ciNat();
+ if(full||!$('tvBody').firstChild){const bt=R.byType,v=k=>Math.max(0,bt[k]||0),gen=order.reduce((a,k)=>a+v(k),0)||1,windP=(v('off')+v('on'))/gen*100,ic=R.ic,n=ciNow();
   const ICS=SITES.filter(s=>s.t==='ic').sort((a,b)=>Math.abs(b.out||0)-Math.abs(a.out||0));
   const k=ciSlot(),reg=k>=0?CI.r[k].map((g,i)=>[CI_REG[i+1],g,CI_IDX[CI.ri[k][i]]||'']):[];
   $('tvBody').innerHTML=`
@@ -26,7 +26,7 @@ function tvRender(full){if(!TV.open||!R.byType)return;
    <div><dt>Wind share</dt><dd>${windP.toFixed(0)}% of generation</dd></div>
    <div><dt>${ic>=0?'Imports':'Exports'}</dt><dd>${gw(Math.abs(ic))} GW, net through interconnectors</dd></div>
    <div><dt>Scotland–England flow</dt><dd>${gw(Math.abs(R.b6))} GW ${R.b6>=0?'south to England':'north to Scotland'}${state.scen==='live'?' (modelled)':''}</dd></div>
-   ${state.scen==='live'&&n?`<div><dt>Carbon intensity</dt><dd>${n.v} g CO₂ per kWh (GB average)</dd></div>`:''}
+   ${state.scen==='live'&&n?`<div><dt>Carbon intensity</dt><dd>${n.est?`About ${n.v} g CO₂ per kWh, rated ${CI_IDX[n.idx]}. This is our own estimate from the mix below, because ${CI_DOWN[0].toLowerCase()+CI_DOWN.slice(1)}.`:`${n.v} g CO₂ per kWh (GB average)${CI_IDX[n.idx]?`, rated ${CI_IDX[n.idx]}`:''}.`} ${ciAdvice(n)}</dd></div>`:''}
   </dl>
   <h3 id="tvMixH">Generation by source</h3>
   <div class="tvwrap" id="tvMixW" role="region" aria-labelledby="tvMixH" tabindex="0"><table>
@@ -42,7 +42,7 @@ function tvRender(full){if(!TV.open||!R.byType)return;
   <div class="tvwrap" id="tvCiW" role="region" aria-labelledby="tvCiH" tabindex="0"><table>
    <thead><tr><th scope="col">Region</th><th scope="col" class="n">g CO₂ per kWh</th><th scope="col">Level</th></tr></thead>
    <tbody>${reg.map(([nm,g,lv])=>`<tr><th scope="row"><i class="sw" style="background:${ciSwatch(g)}" aria-hidden="true"></i>${esc(nm)}</th><td class="n">${g}</td><td>${esc(lv)}</td></tr>`).join('')}</tbody></table></div>
-  <p class="mute">${ciAsOf()?`Latest available half-hour: ${ciAsOf()} UK time (the Carbon Intensity API is running behind). `:''}Half-hourly regional estimates from the NESO Carbon Intensity API. Northern Ireland isn’t covered.</p>`:'<p class="mute">No regional carbon data for this time.</p>'}`:''}
+  <p class="mute">${ciAsOf()?`Latest available half-hour: ${ciAsOf()} UK time (the Carbon Intensity API is running behind). `:''}Half-hourly regional estimates from the NESO Carbon Intensity API. Northern Ireland isn’t covered.</p>`:'<p class="mute">No regional figures: the Carbon Intensity service has none for this time.</p>'}`:''}
   <h3 id="tvStH">Power stations and wind farms</h3>
   <div class="tvctl" role="group" aria-label="Filter stations">
    <label>Type <select id="tvType"><option value="all">All types</option>${Object.keys(TYPES).filter(t=>t!=='ic'&&SITES.some(s=>s.t===t)).map(t=>`<option value="${t}"${TV.type===t?' selected':''}>${esc(TYPES[t].name)}</option>`).join('')}</select></label>

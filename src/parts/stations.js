@@ -5,7 +5,8 @@ const SM={
  clad:toy(0xb4bbbf,{roughness:.6,metalness:.1,envMapIntensity:.25}),cladB:toy(0x7d95a6,{roughness:.6,metalness:.12,envMapIntensity:.25}),
  cladG:toy(0x8a9a86,{roughness:.65,metalness:.1,envMapIntensity:.2}),roof:toy(0x969a9c,{roughness:.75,envMapIntensity:.1}),
  dark:toy(0x474d52,{roughness:.8,envMapIntensity:.08}),brick:toy(0x9a5a44,{roughness:.95,envMapIntensity:.05}),
- dome:toy(0xeeece6,{roughness:.5,envMapIntensity:.25}),white:toy(0xf0efea,{roughness:.55,envMapIntensity:.2}),
+ dome:toy(0xe3e1da,{roughness:.55,envMapIntensity:.22}),domeW:toy(0xffffff,{roughness:.4,envMapIntensity:.4}),pellet:toy(0xf0e8d4,{roughness:.7,envMapIntensity:.15}),
+ hill:toy(0x7c9266,{roughness:1,envMapIntensity:.04}),deep:toy(0x17506f,{roughness:.28,envMapIntensity:.3}),white:toy(0xf0efea,{roughness:.55,envMapIntensity:.2}),
  tower:toy(0xe9e2d4,{roughness:.95,envMapIntensity:.06,side:THREE.DoubleSide}),ruin:toy(0x8b857b,{roughness:1,envMapIntensity:.04,side:THREE.DoubleSide}),
  water:toy(0x23546e,{roughness:.3,envMapIntensity:.25}),panel:toy(0x1b2840,{roughness:.22,metalness:.45,envMapIntensity:.9}),
  steel:toy(0x8d959b,{roughness:.45,metalness:.35,envMapIntensity:.3}),yellow:toy(0xd9a92a,{roughness:.6,envMapIntensity:.15}),
@@ -113,9 +114,9 @@ function hall(g,w,h,d,mat,x,z,roof=SM.roof,kind='vault',glass=true){
  else if(kind==='ridge')g.add(mesh(ridge(w*1.015,Math.min(d*.28,h*.4),d*1.05),roof,x,.03+h*.985,z));
  else g.add(mesh(rbox(w*1.012,h*.06,d*1.012,h*.025),roof,x,.03+h*.98,z))}
 // PWR reactor building: square base, white cylinder, dome with a blue ring and two crossing arcs
-function reactor(g,px,pz,sc,G){const r=.25*sc,h=.32*sc;blob(g,px,pz,r*2.4,r*2.4);
+function reactor(g,px,pz,sc,G,dm=SM.dome){const r=.25*sc,h=.32*sc;blob(g,px,pz,r*2.4,r*2.4);
  g.add(mesh(rbox(.62*sc,.17*sc,.62*sc,.02*sc),G(SM.white),px,.03,pz),mesh(box(.63*sc,.025*sc,.63*sc),G(SM.win),px,.03+.11*sc,pz));
- g.add(mesh(cyl(r,r,h,48),G(SM.dome),px,.03,pz),mesh(new THREE.SphereGeometry(r,48,16,0,Math.PI*2,0,Math.PI/2),G(SM.dome),px,.03+h,pz));
+ g.add(mesh(cyl(r,r,h,48),G(SM.dome),px,.03,pz),mesh(new THREE.SphereGeometry(r,48,16,0,Math.PI*2,0,Math.PI/2),G(dm),px,.03+h,pz));
  g.add(mesh(cyl(r*1.012,r*1.012,.022*sc,48),G(SACC.nuc),px,.03+h-.01*sc,pz));
  for(const a of[0,Math.PI/2]){const t=mesh(new THREE.TorusGeometry(r*1.006,.006*sc,6,40,Math.PI),G(SACC.nuc),px,.03+h,pz);t.rotation.y=a;g.add(t)}}
 // overall plot size for each kind of site (also used to keep neighbouring sites apart)
@@ -128,7 +129,8 @@ function siteLayout(s,sc){const t=s.t;
  if(t==='ic')return{w:1.7,d:1.4};
  if(t==='bat'){const n=batN(s),cols=Math.ceil(Math.sqrt(n+1)),rows=Math.ceil((n+1)/cols);return{n:cols*rows-1,cols,rows,w:(cols*.46+.08)*sc,d:rows*.31*sc+.22*sc}}
  return null}
-const siteScale=s=>Math.min(.4+Math.sqrt(s.mw)/34,1.6);
+// Hinkley Point C isn't making power yet, so its plot is a little smaller than its size on paper
+const siteScale=s=>Math.min(.4+Math.sqrt(s.mw)/34,1.6)*(s.name==='Hinkley Point C'?.86:1);
 // starting point of each site: on the right kind of tile, and coastal plants slid inland
 function siteSpot(s){let[x,z]=P(s.lon,s.lat);const wantSea=s.t==='off',t=tileAt(x,z);
  if(!t||t.land===wantSea){const n=nearestTile(x,z,!wantSea);if(n){x=n.x;z=n.z}}
@@ -191,7 +193,7 @@ function buildSite(s){
   const{w,d}=L,hw=w/2,hd=d/2,G=m=>ghost?SM.ghost:m,pwr=/Sizewell|Hinkley Point C/.test(s.name);plot(g,x,z,w,d,'nuc');
   road(g,-hw+.08,.22*sc,hw-.08,.22*sc,.06);road(g,.48*sc,-hd+.08,.48*sc,hd-.08,.06);
   if(pwr){const nd=s.mw>=2000?2:1;
-   for(let i=0;i<nd;i++){const px=(nd===1?-.4:-.68+i*.68)*sc,pz=-.32*sc;pad(g,px,pz,.66*sc,.66*sc);reactor(g,px,pz,sc,G);striped(g,px+.26*sc,pz-.27*sc,.028*sc,.85*sc,G)}
+   for(let i=0;i<nd;i++){const px=(nd===1?-.4:-.68+i*.68)*sc,pz=-.32*sc;pad(g,px,pz,.66*sc,.66*sc);reactor(g,px,pz,sc,G,s.name==='Sizewell B'?SM.domeW:SM.dome);striped(g,px+.26*sc,pz-.27*sc,.028*sc,.85*sc,G)}
    hall(g,(nd===1?.7:1.3)*sc,.24*sc,.3*sc,G(SM.clad),(nd===1?-.4:-.34)*sc,.04*sc,G(SM.roof),'flat',!ghost)}
   else{// AGR: twin tall reactor blocks, turbine hall in front
    for(const px of[-.62,-.12]){pad(g,px*sc,-.3*sc,.46*sc,.46*sc);g.add(mesh(rbox(.42*sc,.56*sc,.42*sc,.025*sc),G(SM.conc),px*sc,.03,-.3*sc),mesh(rbox(.34*sc,.08*sc,.34*sc,.02*sc),G(SM.conc),px*sc,.03+.56*sc,-.3*sc));
@@ -260,7 +262,7 @@ function buildSite(s){
    office(g,fw*.55,.55*sc,.3*sc,bx,fz,SM.clad,3);hall(g,fw*.38,.3*sc,.3*sc,SM.clad,bx0-dx/2+fw*.79,fz,SM.roof,'vault');
    stack(g,SM.conc,bx0-dx/2+fw+.18*sc,.03,fz-.35*sc,.05*sc,1.6*sc,3,SACC.bio);
    const dxs=hw-.35*sc,nd=Math.min(4,Math.max(2,rows*2));
-   for(let i=0;i<nd;i++){const dzp=-hd+.3*sc+i*.36*sc;if(dzp>hd-.3*sc)break;g.add(mesh(cyl(.16*sc,.16*sc,.035*sc,32),SM.conc,dxs,.03,dzp),mesh(new THREE.SphereGeometry(.16*sc,32,10,0,Math.PI*2,0,Math.PI/2).scale(1,.85,1),SM.dome,dxs,.03+.035*sc,dzp))}
+   for(let i=0;i<nd;i++){const dzp=-hd+.3*sc+i*.36*sc;if(dzp>hd-.3*sc)break;g.add(mesh(cyl(.16*sc,.16*sc,.035*sc,32),SM.conc,dxs,.03,dzp),mesh(new THREE.SphereGeometry(.16*sc,32,10,0,Math.PI*2,0,Math.PI/2).scale(1,.85,1),s.name==='Drax'?SM.pellet:SM.dome,dxs,.03+.035*sc,dzp))}
    strut(g,SM.steel,[dxs,.03+.2*sc,-hd+.3*sc],[bx0-dx/2+fw*.5,.03+.5*sc,fz-.12*sc],.035*sc);
    office(g,.3*sc,.13*sc,.18*sc,-hw+.32*sc,hd-.18*sc,SM.white,2);
    trees(g,[[hw-.15*sc,hd-.15*sc],[hw-.36*sc,hd-.15*sc],[-hw+.6*sc,hd-.14*sc],[-.1*sc,hd-.14*sc]],sc);

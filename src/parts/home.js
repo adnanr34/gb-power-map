@@ -3,7 +3,7 @@
    on sunny days dots also run from the rooftop panels into their own houses (rooftop solar is used at home first) */
 const HOME={lon:-1.0,lat:52.36,x:0,z:0,y:0,sc:1,g:null,mats:null,dots:null,paths:[],lt:0,state:null,err:null};
 function homeMats(){const B=c=>new THREE.MeshBasicMaterial({color:c,toneMapped:false});
- return{lawn:SM.lawn,lawn2:toy(0x8fb35e,{roughness:1,envMapIntensity:.03}),road:SM.tarmac,paint:SM.line,pave:SM.conc,trench:SM.dark,cable:B(0xffa53a),
+ return{lawn:SM.lawn,bank:SM.landside,pond:SM.pond,shore:SM.shore,lawn2:toy(0x8fb35e,{roughness:1,envMapIntensity:.03}),road:SM.tarmac,paint:SM.line,pave:SM.conc,trench:SM.dark,cable:B(0xffa53a),
   gravel:SM.gravel,tx:toy(0x5f6a73,{roughness:.6,metalness:.2,envMapIntensity:.2}),ins:toy(0x9b6b4b,{roughness:.5,envMapIntensity:.2}),steel:SM.steel,build:SM.conc,roof:SM.roof,
   brick:SM.brick,brick2:toy(0xa86a4e,{roughness:.95,envMapIntensity:.05}),render:toy(0xe9e1d0,{roughness:.9,envMapIntensity:.05}),trim:SM.white,win:SM.win,
   door1:toy(0x2f5d8a),door2:toy(0xa8343a),door3:toy(0x2f6b4a),pot:toy(0xb0603e,{roughness:.9}),hedge:SM.tree,leaf:SM.tree,leaf2:SM.tree2,trunk:SM.trunk,
@@ -21,15 +21,20 @@ function homeAt(p,f,out){f=((f%1)+1)%1;const d=f*p.len;let i=1;while(i<p.L.lengt
 // a quiet, flat spot in lowland England, clear of stations and towns (the flattest of a grid of candidates)
 function homeSpot(){let best=null;
  for(let lon=-2.5;lon<=1.5;lon+=.25)for(let lat=51.7;lat<=53.3;lat+=.2){const[x,z]=P(lon,lat);let clr=1e9;
-  for(const s of SITES)clr=Math.min(clr,Math.hypot(s.x-x,s.z-z)-(s.t==='sol'||s.t==='on'?2.6:1.2));
+  for(const s of SITES)clr=Math.min(clr,Math.hypot(s.x-x,s.z-z)-(s.t==='sol'||s.t==='on'?2.6:2.2));
   for(const n of nodeList)clr=Math.min(clr,Math.hypot(n.x-x,n.z-z)-1);
   for(const l of lines){if(!l.a||!l.b)continue;const ax=l.b.x-l.a.x,az=l.b.z-l.a.z,u=clamp(((x-l.a.x)*ax+(z-l.a.z)*az)/(ax*ax+az*az||1),0,1);clr=Math.min(clr,Math.hypot(l.a.x+ax*u-x,l.a.z+az*u-z)-1)}
   for(const c of CITIES){const[cx,cz]=P(c[1],c[2]);clr=Math.min(clr,Math.hypot(cx-x,cz-z)-(1.4+Math.sqrt(c[3])*.9))}
-  if(clr<.6)continue;const h=[];for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++)h.push(groundY(x+a*.8,z+b*.8));
+  if(clr<.75)continue;const h=[];for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++)h.push(groundY(x+a*.8,z+b*.8));
   if(Math.min(...h)<.02)continue;const rough=Math.max(...h)-Math.min(...h),sc=Math.min(clr,3)*.1-rough;
-  if(!best||sc>best.sc)best={lon,lat,x,z,y:Math.max(...h.filter((_,k)=>[6,7,8,11,12,13,16,17,18].includes(k))),sc}}
+  if(!best||sc>best.sc)best={lon,lat,x,z,y:h.filter((_,k)=>[6,7,8,11,12,13,16,17,18].includes(k)).reduce((a,v)=>a+v,0)/9,sc}}
  return best||{lon:-1,lat:52.36,x:P(-1,52.36)[0],z:P(-1,52.36)[1],y:groundY(...P(-1,52.36)),sc:0}}
-function buildHome(){const b=homeSpot();Object.assign(HOME,{lon:b.lon,lat:b.lat,x:b.x,z:b.z,y:b.y+.004});
+// level the ground under the neighbourhood, blending into the land around it
+function homeLevel(b){if(!TERG)return;const Q=TERG.attributes.position,R0=1.45,R1=2.2,ci=(b.x-HM.x0)/HST,cj=(b.z-HM.z0)/HST,m=Math.ceil(R1/HST)+1;
+ for(let j=Math.floor(cj-m);j<=cj+m;j++)for(let i=Math.floor(ci-m);i<=ci+m;i++){if(i<0||j<0||i>=HW||j>=HH)continue;const k=j*HW+i;if(HB[k]<96)continue;
+  const d=Math.hypot(HM.x0+i*HST-b.x,HM.z0+j*HST-b.z);if(d>=R1)continue;const e=clamp((d-R0)/(R1-R0),0,1);HY[k]+=(b.y-HY[k])*(1-e*e*(3-2*e));Q.setY(k,HY[k])}
+ Q.needsUpdate=true}
+function buildHome(){const b=homeSpot();homeLevel(b);Object.assign(HOME,{lon:b.lon,lat:b.lat,x:b.x,z:b.z,y:b.y+.012});
  const g=new THREE.Group();g.position.set(HOME.x,HOME.y,HOME.z);g.scale.setScalar(HOME.sc);scene.add(g);HOME.g=g;HOME.paths=homePaths();
  const n=HOME.paths.reduce((a,p)=>a+p.n,0),dm=new THREE.MeshBasicMaterial({color:0xffd24a,toneMapped:false}),dots=new THREE.InstancedMesh(new THREE.SphereGeometry(.0075,8,6),dm,n);
  dots.frustumCulled=false;dots.visible=false;g.add(dots);HOME.dots=dots;
@@ -40,7 +45,7 @@ function buildHome(){const b=homeSpot();Object.assign(HOME,{lon:b.lon,lat:b.lat,
  HOME.lbl=addLabel('Your street (example)','street',new THREE.Vector3(HOME.x,HOME.y+.35,HOME.z),70,z=>state.labels==='off'?0:z<45?1:0);
  HOME.lbl.el.title='See how power reaches this street';HOME.lbl.el.onclick=()=>tourStart(TOUR.street)}
 function homeMesh(G){const g=HOME.g,mats=HOME.mats||(HOME.mats=homeMats());for(const c of g.children.slice())if(c!==HOME.dots){g.remove(c);c.geometry.dispose()}
- for(const[mk,geo]of G){const m=new THREE.Mesh(geo,mats[mk]||SM.clad);m.castShadow=!/^(lawn|lawn2|road|paint|pave|trench|cable|gravel)$/.test(mk);m.receiveShadow=true;g.add(m)}if(CEL.on)celFlag()}
+ for(const[mk,geo]of G){const m=new THREE.Mesh(geo,mats[mk]||SM.clad);m.castShadow=!/^(lawn|lawn2|road|paint|pave|trench|cable|gravel|bank|pond|shore)$/.test(mk);m.receiveShadow=true;g.add(m)}if(CEL.on)celFlag()}
 async function homeUpgrade(){if(typeof STREET_GZ==='undefined')return;HOME.state='loading';
  try{const raw=Uint8Array.from(atob(STREET_GZ),c=>c.charCodeAt(0)),{G}=await lmGet(null,raw);homeMesh(G.street);HOME.state='detailed'}
  catch(e){HOME.state='simple';HOME.err=String(e.message||e)}}

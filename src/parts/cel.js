@@ -43,7 +43,8 @@ const celMat=new THREE.ShaderMaterial({uniforms:{tC:{value:null},night:{value:0}
  vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',
  fragmentShader:`uniform sampler2D tC;uniform float night;varying vec2 vUv;
  void main(){vec3 c=texture2D(tC,vUv).rgb;float l=dot(c,vec3(.299,.587,.114));
-  vec3 g=mix(vec3(l),c,1.04);float q=floor(l*6.+.5)/6.;g*=mix(1.,q/max(l,.001),.25);
+  vec3 g=mix(vec3(l),c,1.04);float q=floor(l*6.+.5)/6.;g*=mix(1.,q/max(l,.001),.25*(1.-smoothstep(.04,.16,c.b-c.r)));// the sea keeps its smooth tones: stepping them drew hard edges on open water
+  
   g=mix(g,g*vec3(.74,.84,1.08)+vec3(.0,.015,.05),smoothstep(.42,.12,l)*(1.-night));g=(g-.5)*1.05+.52;
   gl_FragColor=vec4(g,1.);}`,depthTest:false,depthWrite:false});
 const celScene=new THREE.Scene();celScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),celMat));
@@ -57,7 +58,7 @@ function celRender(){celMat.uniforms.tC.value=rtC.texture;celMat.uniforms.night.
 function celFlag(){const want=CEL.def,seen=new Set();scene.traverse(o=>{const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];for(const m of ms){if(seen.has(m)||m.isShaderMaterial)continue;seen.add(m);const d=m.defines||(m.defines={});
   const has='CEL' in d;if(has!==(want==='CEL')){if(has)delete d.CEL;else d.CEL='';m.needsUpdate=true}}})}
 function setStyle(s,quiet){s=STYLE_ALIAS[s]||s;if(!STYLES[s]||NOGL)s='mini';state.style=s;const S=STYLES[s],cel=s==='cel';CEL.on=cel;CEL.def=S.def||null;CEL.seaC=S.sea||0;celFlag();if(typeof lowPoly==='function'&&(S.lp||LP.on))lowPoly(!!S.lp);
- if(typeof STEAM!=='undefined'&&STEAM)STEAM.material.uniforms.uCel.value=cel?1:0;if(M.sea){if(CEL.sea===undefined)CEL.sea=M.sea.opacity;M.sea.opacity=S.seaA||CEL.sea}if(typeof applyTod==='function'&&todCur.set)applyTod(todCur.el,todCur.az);renderer.shadowMap.needsUpdate=true;if(cel)celSize();
+ if(typeof STEAM!=='undefined'&&STEAM)STEAM.material.uniforms.uCel.value=cel?1:0;if(M.sea){if(CEL.sea===undefined)CEL.sea=M.sea.opacity;M.sea.opacity=S.seaA||CEL.sea}if(WX.mat)WX.mat.depthWrite=!cel;if(typeof applyTod==='function'&&todCur.set)applyTod(todCur.el,todCur.az);renderer.shadowMap.needsUpdate=true;if(cel)celSize();
  const sel=$('styleMode');if(sel){sel.value=s;sel.disabled=NOGL}const tt=$('tilt');if(tt){tt.disabled=cel||!!S.lp;tt.closest('label').classList.toggle('off',cel||!!S.lp)}
  if(!quiet){if(typeof linkSync==='function')linkSync();snap()}}
 addEventListener('resize',()=>{if(CEL.on)celSize()});

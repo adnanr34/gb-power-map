@@ -4,6 +4,18 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the map's main menu and About panel matches the newest entry here.
 
+## v0.16.0 (22 December 2026, commit pending)
+Polish: the best-known stations, your street, the two other art styles and the wind get their finishing touches, and the carbon question has an answer even when the carbon service is down.
+- **Carbon figure when the service is down:** the Carbon Intensity service has been failing since 19 December. The map now says so and shows its own figure, marked as an estimate, in the bottom bar, the full mix panel, the text view and the end of the journey. It multiplies the live mix by the service's own published carbon factor for each fuel (links to Norway, Belgium and Denmark are left out because it publishes none for them). Tested against 658 half-hours the service published on 14 days between August and December 2026, it was typically within 15 g, 9 times in 10 within 27 g, and gave the same low/moderate/high rating 82% of the time. The service's own figure comes back by itself when it recovers.
+- **"Is now a good time to run the washing machine?"** The full mix panel and the text view now answer in a plain sentence, but only when the figures are less than an hour old.
+- **Hero stations** (rebuilt in Blender): each has its fuel-colour band. Hinkley Point C is on a smaller plot with grass, trees and car parks, and both reactors now have their domes (the second was lifted on in July 2025; the old model still had it on the ground). Dinorwig's mountain is the green of the land around it, with its upper lake sunk in a crater and deeper-coloured water. Drax's biomass domes are a pale cream to hint at the wood pellets inside (the real ones are white), which leaves Sizewell B's dome the brightest white on the map.
+- **Landmarks:** the Shard's floor lines can be seen, and town bases have a thin stone edge over grassy banks instead of a tall stone drum.
+- **Your street** now sits in a small neighbourhood, with a park, pond and football pitch in front and a side road and back street of plain houses behind.
+- **Wind gusts** end in a small curl, like the "windy" weather icon.
+- **Illustrated style:** soft, see-through clouds; land in four flat tones; a soft ink line round the coast; and no more straight-edged step in the sea.
+- **Low poly style:** clouds appear again.
+- Fixed: stations that are closed or still being built no longer say they're "shown running at the average rate". Starting the journey closes the full mix panel, which used to cover it on larger screens.
+
 ## v0.15.0 (21 December 2026, commit [c53ab9c](https://github.com/adnanr34/gb-power-map/commit/c53ab9c))
 One finished product: the menu, the map and its panels now look and behave like one thing, with the controls together on the right.
 - **Main menu and loading screen:** the same rounded lettering as the map, in ordinary sentence case, with a green "Start exploring" button. Orange is only used for the keyboard focus outline, which no longer appears round the map for people using touch or a mouse.

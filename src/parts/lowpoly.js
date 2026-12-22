@@ -38,7 +38,7 @@ function lpBuild(){
  LP.sea.onBeforeRender=()=>{LP.u.t.value=RM()?0:performance.now()/1e3};scene.add(LP.sea);
  lpTrees();LP.built=true}
 // low-poly woods: round broadleaf trees in the lowlands, cone conifers on higher ground, kept off towns, stations and roads
-function lpTrees(){const B=[],C=[],occ=(x,z)=>(typeof isOcc==='function'&&isOcc(x,z))||(typeof onPlot==='function'&&onPlot(x,z));
+function lpTrees(){const B=[],C=[],occ=(x,z)=>(HOME.g&&Math.hypot(x-HOME.x,z-HOME.z)<1.6)||(typeof isOcc==='function'&&isOcc(x,z))||(typeof onPlot==='function'&&onPlot(x,z));
  for(let k=0;k<40000&&B.length+C.length<7000;k++){const x=HM.x0+lpHash(k*.731,1.3)*(HW-1)*HST,z=HM.z0+lpHash(2.1,k*.517)*(HH-1)*HST,y=groundY(x,z);
   if(y<.42||y>1.7)continue;const n=lpHash(Math.floor(x/3),Math.floor(z/3));if(n<.55)continue;// woods come in patches
   if(occ(x,z))continue;(y>1.05?C:B).push([x,y,z,.7+lpHash(x,z)*.6])}

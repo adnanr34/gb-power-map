@@ -49,8 +49,12 @@ Each script takes `width height tag`. It writes screenshots to `src/tests/out/` 
 | `replay_text.js` | Replay text and the no-data note |
 | `lite_map.js` | The 2D lite map |
 | `layout.js` | Seven screen sizes: panels under their buttons, the bar's groups, the folding top card, the hint (skips 3D drawing, so it's quick) |
+| `shots.js` | Not a test: close-up pictures by name (`node shots.js drax,street,cel`; the names are in the file) for judging looks |
+| `visit.js` | A visitor walk-through with the carbon service down (`node visit.js 390 844 adult [live.json]`): prints what each panel says and takes pictures |
 
 Testing tips:
+- The suite is quicker run three scripts at a time in the background (each on its own size). Don't rebuild while it runs, because the scripts load `audit.html`.
+- Blender isn't preinstalled: `pip install bpy` in a virtual environment outside the repo works (5.3.1 needs Python 3.13), and each model script takes seconds.
 - Use `reducedMotion:'reduce'` in screenshot scripts: the software GPU is slow, so camera flights are caught mid-move otherwise.
 - `settings_a11y.js` takes about six minutes at desktop size here (the software GPU draws under one frame a second), so run it in the background. That isn't a fault.
 - Keep screenshots few and small (contact sheets), because they use a lot of usage.

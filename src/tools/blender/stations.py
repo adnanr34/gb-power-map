@@ -103,9 +103,13 @@ def cabins(x, y, n, rz=0, tiers=2):
             box('white' if (i + t) % 3 else 'cladB', x + u * ca, y + u * sa, t * 26, 48, 22, 25, bev=2, rz=rz)
             box('win', x + u * ca - sa * 11.5, y + u * sa + ca * 11.5, t * 26 + 10, 30, 1.5, 7, rz=rz)
 
+def fuel_ring(x, y, z, r, h, n=32):
+    """the band in the station's fuel colour (material 'fuel': the map paints it from the key)"""
+    cyl('fuel', x, y, z, r, r, h, n)
+
 def dome_store(x, y, r):
     cyl('conc', x, y, 0, r, r, 36, 32)
-    sph('dome', Matrix.Translation((x, y, 36)), r, 32, 12, 1, 1, .85)
+    sph('pellet', Matrix.Translation((x, y, 36)), r, 32, 12, 1, 1, .85)
 
 def ground(w, d):
     """thin pale pad that hides the old plot's inner roads under the new layout"""
@@ -137,8 +141,8 @@ def drax():
     bands('win', -565, 40, 0, 1320, 210, (200,), th=26)
     for k in range(8): box('clad', -1180 + k * 176, -68, 0, 18, 8, 290)
     # chimney (259 m in real life)
-    stack(330, 300, 75, 1500, 'conc', 3)
-    # four white biomass domes fed by conveyor galleries, with a transfer tower
+    stack(330, 300, 75, 1500, 'conc', 3); fuel_ring(330, 300, 1180, 84, 130, 24)
+    # four biomass domes (white in real life; tinted a pale pellet cream here to say what's inside) fed by conveyor galleries, with a transfer tower
     for dx in (780, 1130):
         for dy in (380, 720): dome_store(dx, dy, 160)
     box('clad', 955, 550, 0, 70, 70, 260, bev=4)
@@ -168,7 +172,8 @@ def sizewell():
     rx, ry = -170, 150
     cyl('conc', rx, ry, 0, 305, 300, 330, 40)
     cyl('dark', rx, ry, 326, 306, 306, 8, 40)
-    sph('dome', Matrix.Translation((rx, ry, 334)), 300, 40, 16, 1, 1, .92)
+    fuel_ring(rx, ry, 262, 309, 44, 40)
+    sph('domeW', Matrix.Translation((rx, ry, 334)), 300, 40, 16, 1, 1, .92)
     for k in range(8):
         a = k * math.pi / 4; box('conc2', rx + math.cos(a) * 304, ry + math.sin(a) * 304, 0, 14, 14, 330, rz=a)
     # auxiliary, fuel and control buildings round the reactor
@@ -198,22 +203,27 @@ def sizewell():
 # ---------- Hinkley Point C: two EPR reactors going up, the giant ring crane, tower cranes, site cabins ----------
 def hinkley():
     reset(); EM.clear()
-    box('gravel', 0, 0, 0, 1950, 1550, 3)
-    # unit 1: walls up, dome in place; unit 2: walls part-built, its dome waiting on the ground
+    # gravel only where the work is; the rest of the plot stays grass
+    box('gravel', -110, 200, 0, 1330, 960, 3); box('gravel', 640, 400, 0, 420, 560, 3); box('gravel', -40, -500, 0, 1840, 110, 3)
+    # both reactor buildings are up and domed (unit 2's dome was lifted on in July 2025); unit 2 still wears its scaffold
     for ux, built in ((-430, 1), (180, 0)):
-        h = 400 if built else 260
+        h = 400
         cyl('conc', ux, 260, 3, 255, 250, h, 40)
-        if built: sph('dome', Matrix.Translation((ux, 260, 3 + h)), 250, 40, 14, 1, 1, .8)
-        else:
-            cyl('dark', ux, 260, h - 2, 252, 252, 6, 40)
+        sph('dome', Matrix.Translation((ux, 260, 3 + h)), 250, 40, 14, 1, 1, .8)
+        fuel_ring(ux, 260, 330, 259, 40, 40)
+        if not built:
             for k in range(16):
-                a = k * math.pi / 8; seg('steel', (ux + math.cos(a) * 245, 260 + math.sin(a) * 245, h), (ux + math.cos(a) * 245, 260 + math.sin(a) * 245, h + 60), 4)
+                a = k * math.pi / 8; seg('steel', (ux + math.cos(a) * 268, 260 + math.sin(a) * 268, 3), (ux + math.cos(a) * 268, 260 + math.sin(a) * 268, h + 40), 4)
+            for z in (130, 250, 405): tube('steel', [(ux + math.cos(k * math.pi / 8) * 268, 260 + math.sin(k * math.pi / 8) * 268, z) for k in range(17)], 2.5, 4)
         # square safeguard buildings round each reactor
         for dx, dy, w, d, hh in ((-330, 0, 160, 300, 210), (330, 0, 160, 300, 180), (0, -330, 300, 150, 160)):
             box('conc' if built else 'ghost', ux + dx, 260 + dy, 3, w, d, hh, bev=4)
             if not built:
                 for k in range(3): seg('steel', (ux + dx - w / 2 + k * w / 2, 260 + dy - d / 2, hh), (ux + dx - w / 2 + k * w / 2, 260 + dy - d / 2, hh + 70), 4)
-    sph('dome', Matrix.Translation((-700, -300, 3)), 200, 32, 10, 1, 1, .8)
+    # car parks, grass and young trees on the land side
+    for cy in (-300, -200): carpark(-760, cy, 7, 2)
+    carpark(480, -270, 6, 2); carpark(480, -370, 6, 2)
+    trees([(-930, -330), (-930, -180), (-930, -60), (-560, -390), (300, -400), (900, -60), (900, 60), (900, -420), (-900, 420), (-900, 300)])
     # the big ring crane between the units
     ring('red', circ(330, 40, 0, 0), circ(300, 40, 0, 0), 26, Matrix.Translation((-125, 620, 16)) @ Matrix.Rotation(math.pi / 2, 4, 'X'))
     box('white', -125, 620, 16, 240, 120, 120, bev=6)
@@ -231,7 +241,7 @@ def hinkley():
         for j in range(3): seg('steel', (ux - 250, -230 + j * 110, 240), (ux + 250, -230 + j * 110, 240), 7)
         box('ghost', ux, -120, 3, 520, 240, 70)
     # tower cranes, a concrete batching plant, cabins, spoil heaps, trucks
-    for x, y, h, j, rz in ((-760, 560, 720, 380, -.4), (-80, -470, 640, 420, 2.4), (520, 260, 700, 380, 3.5), (720, -300, 560, 300, 1.2)):
+    for x, y, h, j, rz in ((-760, 560, 720, 380, -.4), (-80, -470, 640, 420, 2.4), (520, 260, 700, 380, 3.5), (740, 180, 560, 300, 1.2)):
         tower_crane(x, y, h, j, rz)
     for k in range(3): cyl('white', 650 + k * 75, 620, 3, 32, 32, 230, 16); pyr('white', 650 + k * 75, 620, 233, 64, 4, 30)
     box('clad', 725, 520, 3, 220, 70, 120, bev=4)
@@ -259,7 +269,7 @@ def pembroke():
         box('dark', x, 330, 240, 254, 364, 16)
         for j in range(3): box('steel', x - 126, 200 + j * 120, 60, 4, 30, 380)
         box('steel', x, 135, 120, 170, 60, 120, bev=4)
-        stack(x, 610, 40, 1000, 'steel', 2)
+        stack(x, 610, 40, 1000, 'steel', 2); fuel_ring(x, 610, 790, 47, 90, 20)
         em(x, 610, 1000)
         transformer(x, -260)
         box('conc', x + 165, -255, 0, 12, 60, 70)
@@ -281,7 +291,9 @@ def dinorwig():
     S = [(0, 860, .66, 0, 200), (110, 790, .63, 10, 230), (230, 680, .6, 30, 270), (340, 560, .58, 50, 310), (430, 450, .58, 60, 340), (480, 380, .6, 60, 350)]
     lump = lambda k, z: 1 + .05 * math.sin(k * 1.7 + z * .01) + .03 * math.sin(k * 4.1)
     secs = [(z, [(cx + r * lump(k, z) * math.cos(2 * math.pi * k / 40), cy + r * sy * lump(k, z) * math.sin(2 * math.pi * k / 40)) for k in range(40)]) for z, r, sy, cx, cy in S]
-    loft('bank', secs)
+    # the top is hollowed into a crater, so the upper reservoir sits deep inside its rim
+    for z, r, sy in ((484, 345, .6), (430, 300, .6)): secs.append((z, circ(r, 40, 60, 355, 1, sy)))
+    loft('hill', secs)
     def front(x, z):
         for (z0, r0, s0, c0, y0), (z1, r1, s1, c1, y1) in zip(S, S[1:]):
             if z0 <= z <= z1:
@@ -297,16 +309,16 @@ def dinorwig():
         box('conc2', x, yf + 2, z - 3, w * .9, 6, 3)
     for x, y, r in ((-660, -330, 120), (-540, -420, 90), (230, -380, 100), (-760, -150, 80)): cyl('rubble', x, y, 0, r, r * .3, r * .55, 12)
     # upper reservoir (Marchlyn Mawr) on top, held by a rockfill dam
-    top = [(x, y) for x, y in circ(290, 32, 60, 360, 1, .6)]
-    loft('pond', [(476, top), (484, top)])
-    box('conc2', 60, 175, 470, 440, 40, 26, bev=6)
-    cyl('conc', -210, 430, 478, 20, 20, 40, 12)
+    pool = lambda r, sy, x, y, z: [('shore', z, r), ('pondE', z + 3, r * .95), ('deep', z + 6, r * .8)]
+    for mk, z, r in pool(328, .6, 60, 355, 452): loft(mk, [(z - 6, circ(r, 36, 60, 355, 1, .6)), (z, circ(r, 36, 60, 355, 1, .6))])
+    box('conc2', 60, 142, 440, 460, 34, 54, bev=6)
+    cyl('conc', -190, 400, 440, 20, 20, 70, 12); cyl('fuel', -190, 400, 492, 23, 23, 12, 12)
     # lower lake (Llyn Peris) along the front, the tunnel portal and the surface buildings
-    lake = [(x, y) for x, y in circ(560, 36, 120, -640, 1, .26)]
-    loft('pond', [(1, lake), (5, lake)])
+    for mk, z, r in (('shore', 4, 600), ('pondE', 7, 575), ('deep', 10, 500)): loft(mk, [(0, circ(r, 40, 120, -640, 1, .27)), (z, circ(r, 40, 120, -640, 1, .27))])
     prism('conc', arch(120, 130, 70, 6), 60, Matrix.Translation((60, front(60, 60) - 20, 0)))
+    prism('fuel', arch(104, 118, 63, 6), 61, Matrix.Translation((60, front(60, 60) - 22, 0)))
     prism('dark', arch(84, 104, 56, 6), 62, Matrix.Translation((60, front(60, 60) - 24, 0)))
-    block(330, -470, 180, 90, 90, 'white', 'roof', (40,))
+    block(330, -470, 180, 90, 90, 'white', 'roof', (40,)); box('fuel', 330, -470, 66, 184, 94, 14)
     block(-660, -760, 220, 110, 80, 'brick', 'roof', (35,))
     switchyard(640, -300, 300, 180, 3)
     road(-900, -820, 900, -820, 44); road(330, -820, 330, -515, 40); road(60, -515, 330, -515, 36)

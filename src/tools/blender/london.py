@@ -279,8 +279,8 @@ def shard(h=550):
     bm_pts = lambda f: [tuple(rot @ Vector((x * f, y * f, 0)))[:2] for x, y in C]
     loft('dglass', [(0, bm_pts(.97)), (h * .9, bm_pts(.97 * (1 - .9 * .985)))])
     for z in range(22, int(h * .88), 22):
-        f = 1 - z / h * .985 + .05
-        tube('white', [tuple(rot @ Vector((x * f, y * f, z))) for x, y in C + C[:1]], .3, 4)
+        f = 1 - z / h * .985 + .075     # just proud of the leaning panels, or the lines are lost inside the glass
+        tube('white', [tuple(rot @ Vector((x * f, y * f, z))) for x, y in C + C[:1]], .75, 4)
     for k in range(8):
         a = k * math.pi / 4 + .2
         seg('steel', (math.cos(a) * 6, math.sin(a) * 6, h * .86), (math.cos(a) * 1.2, math.sin(a) * 1.2, h * 1.06), .8)

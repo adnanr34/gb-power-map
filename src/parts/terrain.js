@@ -65,14 +65,14 @@ function buildTerrain(){
  const tex=(f,alt)=>{const t=ld.load(f,done,undefined,()=>alt&&new THREE.ImageLoader().load(alt,img=>{t.image=img;t.needsUpdate=true;done(t)}));return t};
  const cT=tex('terrain_c.webp','terrain_c.jpg'),nT=tex('terrain_n.jpg');
  function ready(){
-  const mat=toy(0xffffff,{map:cT,roughness:.88,envMapIntensity:.14});
+  const mat=toy(0xffffff,{map:cT,roughness:.88,envMapIntensity:.14});mat.extensions={derivatives:true};
   mat.onBeforeCompile=sh=>{sh.uniforms.nMap={value:nT};sh.uniforms.uSnow=WXU.snow;sh.uniforms.uWet=WXU.wet;sh.uniforms.uNt=U_NIGHT;
    sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWP;').replace('#include <worldpos_vertex>','#include <worldpos_vertex>\nvWP=(modelMatrix*vec4(transformed,1.)).xyz;');
    sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
 uniform sampler2D nMap;uniform float uSnow,uWet,uNt;varying vec3 vWP;float gNear,gRock,gGrain;
 float th(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float tn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(th(i),th(i+vec2(1,0)),f.x),mix(th(i+vec2(0,1)),th(i+vec2(1,1)),f.x),f.y);}`)
-   .replace('#include <map_fragment>','#include <map_fragment>\n #ifdef CEL\n {float cl=dot(diffuseColor.rgb,vec3(.3,.59,.11));diffuseColor.rgb=mix(diffuseColor.rgb,cl*vec3(.86,1.06,.8),.4*step(.05,vWP.y));}\n #endif\n'+` gNear=0.;gRock=0.;gGrain=.5;
+   .replace('#include <map_fragment>','#include <map_fragment>\n #ifdef CEL\n if(vWP.y>.0){vec3 tc=diffuseColor.rgb;float v=vWP.y*.62+(tc.r-tc.g)*1.6+(tn(vWP.xz*.8)-.5)*.12;\n  // four flat tones: lowland, pasture, moor and high ground, with a crisp but unjagged edge between them\n  vec3 f=vec3(.43,.545,.36);f=mix(f,vec3(.355,.475,.31),smoothstep(.36,.38,v));f=mix(f,vec3(.45,.475,.35),smoothstep(.60,.62,v));f=mix(f,vec3(.555,.535,.46),smoothstep(.92,.94,v));\n  diffuseColor.rgb=mix(tc,f,.88);}\n #endif\n'+` gNear=0.;gRock=0.;gGrain=.5;
  #ifndef CEL
  {float cd=distance(cameraPosition,vWP);gNear=step(.05,vWP.y)*(1.-smoothstep(12.,34.,cd));
  // close-up detail: grass tufts on soft ground, layered rock where it is steep or bare; it fades in below about 34 units and is skipped further out
@@ -97,12 +97,20 @@ vec3 nw=normalize(vec3(tnr.r*2.-1.,tnr.b,tnr.g*2.-1.));
  #ifndef CEL
  if(gNear>.004){float e=.3;vec2 q=vWP.xz*21.;nw=normalize(nw+vec3(tn(q+vec2(e,0.))-tn(q-vec2(e,0.)),0.,tn(q+vec2(0.,e))-tn(q-vec2(0.,e)))*mix(.4,.75,gRock)*gNear);float nf=gNear*(1.-smoothstep(5.,14.,distance(cameraPosition,vWP)));if(nf>.01){q=vWP.xz*67.;nw=normalize(nw+vec3(tn(q+vec2(e,0.))-tn(q-vec2(e,0.)),0.,tn(q+vec2(0.,e))-tn(q-vec2(0.,e)))*mix(.45,.7,gRock)*nf);}}
  #endif
+ #ifdef CEL
+ nw=normalize(mix(nw,vec3(0.,1.,0.),.8));
+ #endif
  normal=normalize((viewMatrix*vec4(nw,0.)).xyz);
  float land=step(.05,vWP.y);
  float sn=uSnow*smoothstep(.72,1.12,vWP.y+(tn(vWP.xz*3.)-.5)*.35)*smoothstep(.45,.8,nw.y);
  sn=max(sn,uSnow*land*.3*smoothstep(.65,.9,nw.y)*smoothstep(.45,.75,tn(vWP.xz*6.)));
  diffuseColor.rgb=mix(diffuseColor.rgb*(1.-.25*uWet*land),vec3(.93,.95,.98),sn);
  roughnessFactor=mix(roughnessFactor,.42,uWet*.65*land*(1.-sn));`)
+   // illustrated: a soft ink line round the coast, about two pixels wide at any zoom
+   .replace('#include <dithering_fragment>',`#ifdef CEL
+ {float cy=vWP.y+.02,cw=max(fwidth(vWP.y),1e-5);float ink=(1.-smoothstep(.9,2.4,abs(cy)/cw))*(1.-smoothstep(60.,190.,distance(cameraPosition,vWP))*.45);gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.13,.2,.27),ink*.6*(1.-.7*uNt));}
+ #endif
+ #include <dithering_fragment>`)
    // night: lift the land a little above the sea so its shape can be read
    .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n totalEmissiveRadiance+=(diffuseColor.rgb*.6+vec3(.16,.2,.26))*.1*uNt*step(.05,vWP.y);')};
   ter.material.dispose();ter.material=mat;M.ter=ter;if(typeof hfPatch==='function')hfPatch(mat);if(typeof ciPatch==='function')ciPatch(mat)}

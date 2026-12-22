@@ -74,13 +74,20 @@ const precipMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side
  fragmentShader:`uniform float uMode,uAmt;uniform vec3 uCol;varying float vA;varying vec2 vUv;
  void main(){float a;if(uMode>.5){float r=length(vec2(vUv.x,vUv.y*2.-1.));a=1.-smoothstep(.35,1.,r);}else a=(1.-abs(vUv.x))*.55*(.25+.75*vUv.y);
   a*=vA*uAmt;if(a<.01)discard;gl_FragColor=vec4(uCol,a);}`});
-// gusts: long faint streaks that sweep across in strong wind
+// gusts: long faint lines that sweep across in strong wind and end in a small curl, like the windy weather icon
 const gustMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending,uniforms:{uAmt:{value:0}},
- vertexShader:`attribute float aLife,aSeed;varying vec2 vUv;varying float vL;void main(){vUv=uv;vL=aLife;vec3 p=position;
-  p.z+=sin(p.x*3.4+aSeed*6.)*.18;p.y+=sin(p.x*5.+aSeed*3.+aLife*4.)*.06;gl_Position=projectionMatrix*viewMatrix*modelMatrix*instanceMatrix*vec4(p,1.);}`,
- fragmentShader:`uniform float uAmt;varying vec2 vUv;varying float vL;void main(){float head=vL*1.5-.25;float a=smoothstep(.32,0.,abs(vUv.x-head))*smoothstep(0.,.5,1.-abs(vUv.y*2.-1.))*sin(3.1416*vL);
-  a*=uAmt*.42;if(a<.005)discard;gl_FragColor=vec4(vec3(1.),a);}`});
+ vertexShader:`attribute float aLife,aSeed;varying vec2 vUv;varying float vL;void main(){vUv=uv;vL=aLife;vec3 p=position;if(aSeed>.5)p.z=-p.z;
+  p.z+=sin(p.x*3.4+aSeed*6.)*.009*smoothstep(.25,-.2,p.x);p.y+=sin(p.x*5.+aSeed*3.+aLife*4.)*.02;gl_Position=projectionMatrix*viewMatrix*modelMatrix*instanceMatrix*vec4(p,1.);}`,
+ fragmentShader:`uniform float uAmt;varying vec2 vUv;varying float vL;void main(){float head=vL*1.7;float a=smoothstep(head-.75,head-.1,vUv.x)*(1.-smoothstep(head-.02,head+.03,vUv.x))*smoothstep(0.,.5,1.-abs(vUv.y*2.-1.))*smoothstep(1.,.72,vL)*smoothstep(0.,.1,vL);
+  a*=uAmt*.6;if(a<.005)discard;gl_FragColor=vec4(vec3(1.),a);}`});
 const WX_X0=-62,WX_X1=58,WX_Z0=-92,WX_Z1=82,WX_SP=6.2,GUSTS=36;
+// a gust line, 1 long: a straight ribbon along +x that rolls up into a curl; uv.x runs evenly along its length
+function gustGeo(){const C=[],n1=14,n2=30,T=2*Math.PI*1.15;for(let i=0;i<n1;i++)C.push([-.5+.78*i/n1,0]);
+ for(let i=0;i<=n2;i++){const f=i/n2,a=f*T,r=.1*(1-.62*f);C.push([.28+Math.sin(a)*r,-.1+Math.cos(a)*r])}
+ const L=[0];for(let i=1;i<C.length;i++)L.push(L[i-1]+Math.hypot(C[i][0]-C[i-1][0],C[i][1]-C[i-1][1]));
+ const pos=[],uv=[],idx=[],W=.02;C.forEach(([x,z],i)=>{const a=C[Math.max(0,i-1)],b=C[Math.min(C.length-1,i+1)],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1,u=L[i]/L[L.length-1],w=W*(1-.45*u);
+  for(const s of[-1,1]){pos.push(x-dz/l*w*s,0,z+dx/l*w*s);uv.push(u,(s+1)/2)}if(i){const k=i*2;idx.push(k-2,k-1,k,k-1,k+1,k)}});
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);return g}
 function buildWeather(){const geo=puffGeo();
  const mat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:1,metalness:0,envMapIntensity:.35,transparent:true,opacity:.8});
  mat.onBeforeCompile=sh=>{
@@ -93,7 +100,18 @@ function buildWeather(){const geo=puffGeo();
   vRel=wpc.y-aCen.y;`);
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying float vRel;uniform float hemiFill;')
    // soft light scattering at the edges and a lifted underside, so the cotton never goes black
-   .replace('gl_FragColor = vec4( outgoingLight, diffuseColor.a );','float rim=1.-abs(dot(normalize(vNormal),normalize(vViewPosition)));outgoingLight+=diffuseColor.rgb*(pow(rim,2.)*.22+.06)*(.4+.6*hemiFill);outgoingLight*=mix(.74,1.,smoothstep(-.5,.7,vRel/1.6));\ngl_FragColor = vec4( outgoingLight, diffuseColor.a );');
+   .replace('gl_FragColor = vec4( outgoingLight, diffuseColor.a );',`
+#ifdef FLAT_SHADED
+vec3 cN=normal;
+#else
+vec3 cN=normalize(vNormal);
+#endif
+float rim=1.-abs(dot(cN,normalize(vViewPosition)));outgoingLight+=diffuseColor.rgb*(pow(rim,2.)*.22+.06)*(.4+.6*hemiFill);outgoingLight*=mix(.74,1.,smoothstep(-.5,.7,vRel/1.6));
+#ifdef CEL
+// illustrated: soft-edged and slightly see-through, with a hint of sky blue underneath
+diffuseColor.a*=.62*smoothstep(.98,.45,rim);outgoingLight=mix(outgoingLight,diffuseColor.rgb*mix(vec3(.80,.88,.96),vec3(.97,.98,1.),smoothstep(-.3,.8,vRel/1.6))*(.62+.55*hemiFill),.85);
+#endif
+gl_FragColor = vec4( outgoingLight, diffuseColor.a );`);
   sh.uniforms.hemiFill=WX.fill};
  const slots=[];let n=0;
  for(let x=WX_X0;x<WX_X1;x+=WX_SP)for(let z=WX_Z0;z<WX_Z1;z+=WX_SP){const r=wxHash(x,z),k=3+Math.floor(r*3),puffs=[];
@@ -103,7 +121,7 @@ function buildWeather(){const geo=puffGeo();
  const im=new THREE.InstancedMesh(geo,mat,n);im.castShadow=true;im.receiveShadow=false;im.frustumCulled=false;im.renderOrder=3;
  const zero=new THREE.Matrix4().makeScale(0,0,0);for(let i=0;i<n;i++)im.setMatrixAt(i,zero);im.visible=false;scene.add(im);
  const pr=new THREE.InstancedMesh(precipGeo(70),precipMat,slots.length);pr.frustumCulled=false;pr.renderOrder=6;for(let i=0;i<slots.length;i++)pr.setMatrixAt(i,zero);pr.visible=false;scene.add(pr);
- const gg=new THREE.PlaneGeometry(1,1,24,1).rotateX(-Math.PI/2);gg.setAttribute('aLife',new THREE.InstancedBufferAttribute(new Float32Array(GUSTS),1).setUsage(THREE.DynamicDrawUsage));
+ const gg=gustGeo();gg.setAttribute('aLife',new THREE.InstancedBufferAttribute(new Float32Array(GUSTS),1).setUsage(THREE.DynamicDrawUsage));
  const sd=new Float32Array(GUSTS);for(let i=0;i<GUSTS;i++)sd[i]=wxHash(i,9.1);gg.setAttribute('aSeed',new THREE.InstancedBufferAttribute(sd,1));
  const gm=new THREE.InstancedMesh(gg,gustMat,GUSTS);gm.frustumCulled=false;gm.renderOrder=7;for(let i=0;i<GUSTS;i++)gm.setMatrixAt(i,zero);gm.visible=false;scene.add(gm);
  WX.gusts=[...Array(GUSTS)].map((_,i)=>({life:wxHash(i,2.2),x:0,z:0,y:0,on:false}));
@@ -165,7 +183,7 @@ function stepWeather(){const now=performance.now(),dt=Math.min(.5,(now-wxLast)/1
  if(gm.visible){gustMat.uniforms.uAmt.value=gAmt*(1-.5*n);const L=gm.geometry.attributes.aLife,yaw=Math.atan2(-C.dz,C.dx),len=clamp(zoom*.16,2.5,14);
   for(let i=0;i<GUSTS;i++){const g=WX.gusts[i];g.life+=dt*(.35+.25*wxHash(i,4.4));
    if(g.life>=1||!g.on){if(g.on)g.life=0;g.on=true;const a=Math.random()*6.283,r=Math.sqrt(Math.random())*zoom*.75;g.x=controls.target.x+Math.cos(a)*r;g.z=controls.target.z+Math.sin(a)*r*.8;g.y=Math.max(groundY(g.x,g.z),0)+.5+Math.random()*1.2}
-   const adv=g.life*len*.6,vis=i<GUSTS*gAmt?1:0;_wv.set(g.x+C.dx*adv,g.y,g.z+C.dz*adv);_ws.set(len*vis,1,len*.05*vis);_wm.compose(_wv,_wq.setFromAxisAngle(_wy,yaw),_ws);gm.setMatrixAt(i,_wm);L.array[i]=g.life}
+   const adv=g.life*len*.6,vis=i<GUSTS*gAmt?1:0;_wv.set(g.x+C.dx*adv,g.y,g.z+C.dz*adv);_ws.set(len*vis,len*vis,len*vis);_wm.compose(_wv,_wq.setFromAxisAngle(_wy,yaw),_ws);gm.setMatrixAt(i,_wm);L.array[i]=g.life}
   gm.instanceMatrix.needsUpdate=true;L.needsUpdate=true}
  // lightning
  let fI=0;if(C.storm>.5&&on){WX.next-=dt;if(WX.next<=0){strikeBolt();WX.next=1.5+Math.random()*4.5}}

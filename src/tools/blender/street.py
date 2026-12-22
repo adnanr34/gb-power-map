@@ -2,6 +2,7 @@
 Power arrives on a 33,000-volt wooden pole line at a primary substation, which steps it down to 11,000 volts.
 An underground cable (drawn glowing, in an open trench) runs to the green street substation, which steps it
 down to 230 volts for the houses. Two houses have rooftop solar; the end house has an electric car and a heat pump.
+Round it lie a park, a side road and a back street of plain houses, so it reads as part of a town.
 Units: 1000 = one map unit. Blender x = map x, Blender -y = map +z (the front, facing the usual camera), z = up.
 Run with:  python3 tools/blender/street.py   (writes parts/street.js)"""
 import bpy, bmesh, sys, os, json, gzip, struct, math, base64
@@ -61,6 +62,64 @@ def house(i, x):
             for c in range(4):
                 box_M('pv', base @ Matrix.Translation((-39 + c * 26, 16 + r * 27, 1.5)), 24, 25, 2.5)
 
+def row(x0, y, n, face=-1, seed=0):
+    """a plain terrace of n houses along x; face -1 looks south, +1 north. Simple shapes: these are only the backdrop"""
+    w = 112; L = n * w; cx = x0 + L / 2; d = 130; f = y + face * d / 2
+    for i in range(n):
+        x = x0 + (i + .5) * w
+        box(('brick', 'brick2', 'render')[(i * 2 + seed) % 3], x, y, 0, w, d, 128)
+        box(DOORS[(i + seed) % 7], x - 32, f + face, 0, 22, 3, 48)
+        box('win', x + 16, f + face, 16, 40, 2.4, 32); box('win', x - 4, f + face, 78, 62, 2.4, 28)
+        box('brick2', x + w / 2 - 12, y, 160, 16, 24, 40)
+        box('lawn2', x, y - face * (d / 2 + 62), -1, w - 6, 112, 1.6)
+    prism('roof', [(-d / 2 - 7, 0), (d / 2 + 7, 0), (0, 62)], L + 8, Matrix.Translation((cx, y, 128)) @ Matrix.Rotation(math.pi / 2, 4, 'Z'))
+
+def pair(x, y, seed=0):
+    """two semi-detached houses looking west onto the side road"""
+    box(('render', 'brick', 'brick2')[seed % 3], x, y, 0, 130, 190, 124)
+    prism('roof', [(-72, 0), (72, 0), (0, 58)], 200, Matrix.Translation((x, y, 124)))
+    box('brick2', x, y, 150, 24, 18, 44)
+    for s in (-1, 1):
+        box(DOORS[(seed + s) % 7], x - 66, y + s * 24, 0, 3, 22, 48); box('win', x - 66, y + s * 62, 16, 3, 40, 32); box('win', x - 66, y + s * 48, 76, 3, 60, 28)
+        box('pave', x - 100, y + s * 70, -1, 70, 34, 2)
+
+def path(a, b, w=26):
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    box('pave', (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, -2, math.hypot(dx, dy) + w * .6, w, 2.6, rz=math.atan2(dy, dx))
+
+def surroundings():
+    """the neighbourhood round the example street: a back street, a side road and a park, on a soft-edged piece of land"""
+    edge = lambda k: [(math.copysign(abs(math.cos(a)) ** .5, math.cos(a)) * 1330 * k, -20 + math.copysign(abs(math.sin(a)) ** .5, math.sin(a)) * 1130 * k) for a in [2 * math.pi * i / 56 for i in range(56)]]
+    loft('bank', [(-420, edge(1.13)), (-60, edge(1.015)), (-3, edge(1))]); loft('lawn', [(-4, edge(.997)), (-1.5, edge(.997))])
+    # roads: the example street runs on both ways and meets a side road, which leads to a back street
+    for x0, x1 in ((-1305, -750), (750, 860)): box('road', (x0 + x1) / 2, -120, -2, x1 - x0, 110, 3.4)
+    box('road', 905, -20, -2, 90, 1960, 3.6); box('road', -170, 760, -2, 2060, 90, 3.2)
+    for k in range(5): box('paint', -1255 + k * 115, -120, 1.4, 48, 4, .6)
+    for k in range(16): box('paint', 905, -900 + k * 115, 1.6, 4, 48, .6)
+    for k in range(17): box('paint', -1130 + k * 115, 760, 1.2, 48, 4, .6)
+    for y in (700, 820): box('pave', -170, y, -1.5, 2060, 26, 3)
+    box('pave', 965, 0, -1.5, 26, 1900, 3)
+    # houses
+    row(-560, 595, 6, 1, 1); row(190, 595, 5, 1, 4)
+    row(-1010, 915, 7, -1, 2); row(-120, 915, 8, -1, 0)
+    for k, y in enumerate((-560, -330, -100, 130, 360, 590)): pair(1105, y, k)
+    # the park: a pond with a pale edge, paths, a football pitch and trees
+    for mk, r, z in (('shore', 1.09, 0), ('pond', 1, 1.2)): loft(mk, [(-3, circ(215 * r, 32, -620, -790, 1, .6)), (z, circ(215 * r, 32, -620, -790, 1, .6))])
+    P = [(-1180, -330), (-980, -560), (-560, -600), (-230, -690), (-40, -560), (330, -540), (860, -560)]
+    for a, b in zip(P, P[1:]): path(a, b)
+    for a, b in zip([(-230, -690), (-280, -900), (-420, -1010)], [(-280, -900), (-420, -1010), (-760, -1020)]): path(a, b)
+    box('lawn2', 330, -800, -1.5, 560, 330, 1.2)
+    for s in (-1, 1):
+        box('paint', 330, -800 + s * 150, -.4, 520, 4, .6); box('paint', 330 + s * 260, -800, -.4, 4, 300, .6)
+        for t in (-1, 1): box('trim', 330 + s * 260, -800 + t * 28, 0, 3, 3, 26)
+        box('trim', 330 + s * 260, -800, 25, 3, 59, 3)
+    box('paint', 330, -800, -.4, 4, 300, .6)
+    for i, (x, y, s) in enumerate([(-1050, -760, 1.2), (-960, -900, 1), (-900, -640, .9), (-1130, -560, 1), (-330, -800, 1.1), (-180, -900, 1.2), (-90, -720, .9), (-360, -640, .9), (720, -940, 1.1), (780, -700, 1), (-560, -990, 1),
+        (-1060, 80, 1.1), (-960, 240, 1.2), (-1120, 330, 1), (-900, 440, .9), (-1080, 560, 1.1), (-920, 20, .9), (820, 300, .9), (820, 560, 1), (1210, 760, 1.1), (1090, 850, 1), (-1190, 780, 1)]): tree(x, y, s, 'leaf' if i % 2 else 'leaf2')
+    # allotment beds and hedges on the empty land west of the substation
+    for k in range(6): box('hedge', -1090 + (k % 3) * 66, -20 - (k // 3) * 22, -1, 50, 14, 8)
+    car(-820, -95, 'car3'); car(880, 250, 'car1', math.pi / 2); car(930, -420, 'car2', math.pi / 2); car(-300, 742, 'car2'); car(420, 780, 'car1', math.pi)
+
 def build():
     reset()
     # ground: lawn base with a raised edge, road with white dashes, pavements and kerbs
@@ -118,6 +177,7 @@ def build():
     for k in range(4): box('hedge', 600 + (k % 2) * 70, -280 - (k // 2) * 90, 0, 56, 70, 8)
     box('fence', 640, -235, 0, 200, 3, 18)
     tree(700, -440, 1.1, 'leaf2'); tree(260, -440, .9)
+    surroundings()
     return export(.001)
 
 MODELS = {'street': build}

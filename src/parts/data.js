@@ -18,7 +18,7 @@ const RAW=[
  ['nuc','Hartlepool',-1.18,54.635,1180,{n:'HART',note:'Advanced gas-cooled reactors on the Tees estuary.'}],
  ['nuc','Torness',-2.41,55.968,1190,{n:'TORN',note:"Scotland's last operating nuclear station."}],
  ['nuc','Sizewell B',1.62,52.215,1198,{n:'SIZE',note:"Britain's only pressurised water reactor in operation."}],
- ['nuc','Hinkley Point C',-3.13,51.205,3260,{n:'HINK',status:'build',note:'Two EPR reactors under construction in Somerset.'}],
+ ['nuc','Hinkley Point C',-3.13,51.205,3260,{n:'HINK',status:'build',note:'Two EPR reactors under construction in Somerset. Both reactor buildings now have their domes; the second was lifted on in July 2025.'}],
  ['off','Dogger Bank A–C',1.95,54.8,3600,{n:'CREY',status:'part',note:'Built in three phases far out in the North Sea: A and B are sending power ashore, C is still being built.'}],
  ['off','Hornsea 1 & 2',1.85,53.9,2604,{n:'KILL',note:'Among the largest operating offshore wind farms in the world.'}],
  ['off','East Anglia One',2.0,52.23,714,{n:'BRFO'}],

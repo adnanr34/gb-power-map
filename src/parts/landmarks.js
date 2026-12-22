@@ -6,7 +6,7 @@ const LMM={stone:toy(0xe8dcc4,{roughness:.8}),sand:toy(0xc0745a,{roughness:.85})
  copper:toy(0x6fae98,{roughness:.55}),gold:toy(0xd8b04a,{roughness:.35,metalness:.4}),white:toy(0xf4f2ec,{roughness:.5}),red:toy(0xc9473b,{roughness:.6}),
  blue:toy(0x5c8fc2,{roughness:.5}),steel:toy(0x9aa1a6,{roughness:.45,metalness:.35}),dark:toy(0x3b4148,{roughness:.7}),rust:toy(0x8a4b30,{roughness:.8}),
  yellow:toy(0xe8b830,{roughness:.55}),lead:toy(0x8c939a,{roughness:.5}),brick:toy(0xa45a44,{roughness:.9}),rock:toy(0x8b857b,{roughness:1}),
- water:toy(0x26709b,{roughness:.3,envMapIntensity:.3}),lawn:toy(0x9dbb69,{roughness:.95}),path:toy(0xd8cfbd,{roughness:.95}),conc:toy(0x9a958b,{roughness:.95}),
+ water:toy(0x26709b,{roughness:.3,envMapIntensity:.3}),lawn:toy(0x9dbb69,{roughness:.95}),path:toy(0xd8cfbd,{roughness:.95}),side:toy(0x80956a,{roughness:1,envMapIntensity:.03}),conc:toy(0x9a958b,{roughness:.95}),
  tree:toy(0x5f9a4a,{roughness:.9}),tree2:toy(0x7aa84c,{roughness:.9}),trunk:toy(0x6b4a33,{roughness:.9})};
 const LM={y0:0,bins:{},F:new THREE.Matrix4(),L:new THREE.Matrix4(),s:1,S:new THREE.Matrix4()};
 // add a geometry (already shaped) in the current landmark frame
@@ -198,7 +198,7 @@ Object.assign(K,{
   // eight leaning glass shards that stop at different heights, leaving the top split open
   for(let i=0;i<4;i++){const a=t0+i*Math.PI/2,hh=h*(.93+.07*((i*37)%3)/2);lmA('glass',new THREE.ConeGeometry(.072,hh,3,1,false,a-.39,.78).translate(0,hh/2,0))}
   lmA('glass',new THREE.ConeGeometry(.07,h*.9,4).rotateY(t0).translate(0,h*.45,0));
-  for(let y=.04;y<h*.85;y+=.035){const k=1-y/h;lmA('white',new THREE.CylinderGeometry(.0712*k*.995+.0005,.0712*k+.0005,.003,4,1,true).rotateY(t0).translate(0,y,0))}
+  for(let y=.04;y<h*.85;y+=.035){const k=1-y/h;lmA('white',new THREE.CylinderGeometry(.0712*k*.995+.0012,.0712*k+.0012,.0036,4,1,true).rotateY(t0).translate(0,y,0))}
   for(let i=0;i<4;i++){const a=t0+i*Math.PI/2;lmA('steel',lB(.002,.09,.002),Math.cos(a)*.006,h*.86,Math.sin(a)*.006)}lmA('dglass',lB(.09,.035,.07),.0,0,0)},
  gherkin(x,z,r,h=.3){lmAt(x,z,r);const P=[],rad=t=>.045*Math.sin(Math.PI*(.18+.82*t))*(1-.25*t)+.002;for(let i=0;i<=12;i++){const t=i/12;P.push([rad(t),t*h])}P.push([0,h]);lmA('glass',lLathe(P,20));
   // dark glass spirals winding up the tower, and the black lens at the top
@@ -543,18 +543,18 @@ async function heroLoad(){if(HEROS.state)return;HEROS.state='loading';
  try{const{H,G}=await lmGet('lm/stations.bin');const S=SITES.filter(s=>s.hero);
   const miss=S.filter(s=>!G[s.hero.key]).map(s=>s.hero.key);if(miss.length)throw new Error('missing '+miss);
   const B={},avi={},M4=new THREE.Matrix4(),L4=new THREE.Matrix4();
-  for(const s of S){const k=s.hero.key;s.group.updateMatrixWorld(true);M4.copy(s.group.matrixWorld).multiply(L4.makeTranslation(0,.031,0)).multiply(new THREE.Matrix4().makeScale(s.sc,s.sc,s.sc));
-   for(const[mk,geo]of G[k]){const kk=s.t+'|'+(SM[mk]?mk:'clad');(B[kk]=B[kk]||[]).push(geo.clone().applyMatrix4(M4))}
+  for(const s of S){const k=s.hero.key;s.group.updateMatrixWorld(true);/* 'fuel' parts take the station's colour from the key */M4.copy(s.group.matrixWorld).multiply(L4.makeTranslation(0,.031,0)).multiply(new THREE.Matrix4().makeScale(s.sc,s.sc,s.sc));
+   for(const[mk,geo]of G[k]){const kk=s.t+'|'+(SM[mk]||mk==='fuel'?mk:'clad');(B[kk]=B[kk]||[]).push(geo.clone().applyMatrix4(M4))}
    const E=H[k].em||[];let i=0;
    for(const e of emitters){if(e.site!==s||!E.length)continue;const p=E[i++%E.length];e.local.set(p[0]*s.sc,p[1]*s.sc+.031,p[2]*s.sc);e.pos=s.group.localToWorld(e.local.clone());
     (avi[s.t]=avi[s.t]||[]).push([e.pos.x,e.pos.y+.08,e.pos.z,0xff2a1a,.2,(e.pos.x*.37)%1])}}
   // flatten the old hero buildings inside the merged meshes
   for(const[m,st,n]of HERORANGES){m.geometry.attributes.position.array.fill(0,st*3,(st+n)*3);m.geometry.attributes.position.needsUpdate=true}
   // add the new models to the merged mesh of the same type and colour (no extra draw calls), or make one
-  for(const kk in B){const[t,mk]=kk.split('|');if(!TG[t]){TG[t]=new THREE.Group();scene.add(TG[t])}
-   const host=TG[t].children.find(m=>m.isMesh&&m.material===SM[mk]&&m.castShadow&&m.receiveShadow&&m.renderOrder===0);
+  for(const kk in B){const[t,mk]=kk.split('|'),mt=mk==='fuel'?SACC[t]:SM[mk];if(!TG[t]){TG[t]=new THREE.Group();scene.add(TG[t])}
+   const host=TG[t].children.find(m=>m.isMesh&&m.material===mt&&m.castShadow&&m.receiveShadow&&m.renderOrder===0);
    if(host){const old=host.geometry;host.geometry=merge([old,...B[kk]]);host.geometry.computeBoundingSphere();old.dispose();HEROS.meshes.push(host)}
-   else{const m=new THREE.Mesh(merge(B[kk]),SM[mk]);m.castShadow=m.receiveShadow=true;m.userData.hero=1;TG[t].add(m);HEROS.meshes.push(m)}}
+   else{const m=new THREE.Mesh(merge(B[kk]),mt);m.castShadow=m.receiveShadow=true;m.userData.hero=1;TG[t].add(m);HEROS.meshes.push(m)}}
   if(typeof nightPoints==='function')for(const t in avi)nightPoints(t+'_hero',avi[t]);
   HEROS.state='detailed';if(typeof celFlag==='function')celFlag();renderer.shadowMap.needsUpdate=true}
  catch(e){HEROS.state='simple';HEROS.err=String(e&&e.message||e)}}
@@ -618,8 +618,8 @@ function buildPlaza(name,cx,cz,R){
  const y0=Math.max(hi+.01,.12),dep=(y0-Math.min(lo,y0)+.5)/k;
  Object.assign(PLAZAS[PLAZAS.length-1],{rot,y:y0});
  LM.s=1;LM.F.compose(new THREE.Vector3(cx,y0,cz),new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),rot),new THREE.Vector3(k,k,k));lmAt(0,0);
- // plinth: stone sides, lawn top, a paved ring walk and a kerb
- lmA('conc',new THREE.CylinderGeometry(.5,.51,dep,40,1,true).translate(0,.03-dep/2,0));lmA('lawn',new THREE.CircleGeometry(.5,40).rotateX(-Math.PI/2).translate(0,.03,0));
+ // plinth: a thin stone edge over grassy sides (so it sits in the land rather than on a drum), lawn top, a paved ring walk and a kerb
+ lmA('conc',new THREE.CylinderGeometry(.5,.5,.014,48,1,true).translate(0,.023,0));lmA('side',new THREE.CylinderGeometry(.497,.497+Math.min(.16,dep*.35),dep,48,1,true).translate(0,.017-dep/2,0));lmA('lawn',new THREE.CircleGeometry(.5,40).rotateX(-Math.PI/2).translate(0,.03,0));
  const rich=RICH.has(name);LM.rich=rich;
  lmA('path',new THREE.RingGeometry(.5-.012,.5,40).rotateX(-Math.PI/2).translate(0,.034,0));
  if(rich){LM.city={name,bins:{},q:[],meshes:[],x:cx,y:y0,z:cz,R,glob:LM.bins};LM.bins=LM.city.bins;roadRing();lmAt(0,0);lmPut('road')}else{lmA('path',new THREE.RingGeometry(.43,.47,40).rotateX(-Math.PI/2).translate(0,.032,0));plazaKit()}
@@ -634,7 +634,7 @@ function buildPlaza(name,cx,cz,R){
  return{y:y0,x:cx,z:cz}}
 // the zoom limit eases from 6 down to 1.4 when the view is centred on or near a town plaza, so the miniatures can be seen close up;
 // it rises slowly again away from them, so the camera drifts back out rather than jumping
-function zoomTick(){if(!PLAZAS.length)return;carTick(performance.now());lmNear();heroNear();const t=controls.target;let e=1e9;for(const p of PLAZAS)e=Math.min(e,Math.hypot(t.x-p.x,t.z-p.z)-p.R);if(typeof HOME!=='undefined'&&HOME.g)e=Math.min(e,Math.hypot(t.x-HOME.x,t.z-HOME.z)-.9);
+function zoomTick(){if(!PLAZAS.length)return;carTick(performance.now());lmNear();heroNear();const t=controls.target;let e=1e9;for(const p of PLAZAS)e=Math.min(e,Math.hypot(t.x-p.x,t.z-p.z)-p.R);if(typeof HOME!=='undefined'&&HOME.g)e=Math.min(e,Math.hypot(t.x-HOME.x,t.z-HOME.z)-1.3);
  const u=clamp((e-.3)/1.5,0,1),want=1.4+4.6*u*u*(3-2*u),md=controls.minDistance;controls.minDistance=want<md?want:md+(want-md)*.06;
  const nr=clamp(camera.position.distanceTo(t)*.08,.06,.5);if(Math.abs(nr-camera.near)>.01){camera.near=nr;camera.updateProjectionMatrix()}}
 // substations that sit in a town centre move to the plaza's edge, so their lines and yards stay off it
