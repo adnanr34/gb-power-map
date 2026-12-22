@@ -4,7 +4,7 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the map's main menu and About panel matches the newest entry here.
 
-## v0.18.1 (22 December 2026)
+## v0.18.1 (22 December 2026, commit [cbdc5a1](https://github.com/adnanr34/gb-power-map/commit/cbdc5a1))
 The map is the journey: words now appear in pop-outs on the map, and you move on by touching things instead of pressing Next.
 - **A new way through:** something on the map glows, you tap it, and the map answers. The card that sat over the map has gone. What's left is a small strip: nine dots, Back, Skip and ×. Every scene has a question to open, such as "Why not use only wind and solar?"
 - **1. Your kettle, your guess:** start in the kitchen, choose your town if you like, switch the kettle on and guess what's boiling it.
