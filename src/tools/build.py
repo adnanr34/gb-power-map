@@ -20,7 +20,7 @@ def swap(start, end, new):
 import re
 for pat in [r"const pip=\(x,z,poly\).*\n", r"const onLand=.*\n", r"const elev=.*\n"]:
     t, n = re.subn(pat, '', t, count=1)
-t = t.replace('/*DATA*/', part('hmap.js') + part('data.js')).replace('/*LIVE*/', part('bmu.js') + part('live.js') + part('replay.js') + part('carbon.js') + part('share.js') + part('textview.js') + part('lite.js'))
+t = t.replace('/*DATA*/', part('hmap.js') + part('data.js') + part('placenames.js')).replace('/*LIVE*/', part('bmu.js') + part('live.js') + part('replay.js') + part('carbon.js') + part('share.js') + part('textview.js') + part('lite.js'))
 t = part('head.html') + t[t.index('<script src="https://cdnjs'):]
 swap('/* ---------- renderer', '/* ---------- hex terrain', part('render.js') + part('cel.js') + part('lowpoly.js') + part('sky.js'))
 swap('/* ---------- hex terrain', '/* ---------- station models', part('terrain.js'))
@@ -49,7 +49,7 @@ for x, y in [
     sm = sm.replace(x, y)
 t = t[:a] + sm + t[b:]
 a = t.index('const towerGeo='); b = t.index('const _m=new THREE.Matrix4()')
-t = t[:a] + part('stations.js') + part('turbines.js') + part('wind.js') + part('batteries.js') + part('battery.js') + part('imex.js') + part('street.js') + part('home.js') + part('tour.js') + part('menu3d.js') + t[b:]
+t = t[:a] + part('stations.js') + part('turbines.js') + part('wind.js') + part('batteries.js') + part('battery.js') + part('imex.js') + part('street.js') + part('home.js') + part('machine.js') + part('tour.js') + part('menu3d.js') + t[b:]
 rep("else if(s.t==='ic')s.out=s.mw*ic/icCap;", "else if(s.t==='ic')s.out=s.mw*ic/icCap;else if(s.t==='bat')s.out=s.mw*(sc.bat||0);")
 rep("if(S_.sub==='ps'&&out<0)outTxt=`${fmt(-out)} MW pumping uphill`;", "if(S_.sub==='ps'&&out<0)outTxt=`${fmt(-out)} MW pumping uphill`;if(S_.t==='bat')outTxt=Math.abs(out)<1?'Idle':out>0?`${fmt(out)} MW discharging`:`${fmt(-out)} MW charging`;")
 t, n = re.subn(r"function spinTurbines\(time,speed\)\{.*\n.*\n", '', t, count=1); assert n == 1
@@ -108,7 +108,7 @@ rep("pylons.mesh.visible=!!state.lf.oh&&zoom<75;", "pylons.mesh.visible=!!state.
 rep("new THREE.RingGeometry(.92,1,6),new THREE.MeshBasicMaterial({color:0xf2c14e,", "new THREE.RingGeometry(.9,1,48),new THREE.MeshBasicMaterial({color:0xffcf3a,")
 rep("selRing.rotation.x=-Math.PI/2;selRing.rotation.z=Math.PI/2;", "selRing.rotation.x=-Math.PI/2;")
 rep("L.el.onclick=()=>select({city:Object.assign(c,{foot:1.1,y:groundY(c.x,c.z)})})}",
-    "L.el.onclick=()=>select({city:Object.assign(c,{foot:1.1,y:groundY(c.x,c.z)})})}\n for(const c of XTOWNS){const w=c[3];addLabel(c[0],'city',new THREE.Vector3(c.x,c.top,c.z),100+w*10,z=>state.labels==='off'?0:w>=(z>120?2:z>80?1:z>50?.55:state.labels==='all'?0:.3)?1:0)}")
+    "L.el.onclick=()=>select({city:Object.assign(c,{foot:1.1,y:groundY(c.x,c.z)})})}\n for(const c of XTOWNS){const w=c[3];const L=addLabel(c[0],'city',new THREE.Vector3(c.x,c.top,c.z),100+w*10,z=>state.labels==='off'?0:w>=(z>120?2:z>80?1:z>50?.55:state.labels==='all'?0:.3)?1:0);L.el.onclick=()=>placeGo([c[0],c[1],c[2],c[0]==='Dublin'?2:1],false)}")
 rep("if(mode==='oh'){const pts=resample(poly,2.4)", "if(mode==='oh'){const pts=ohPts(poly)")
 rep(" buildCities();\n", " buildCities();plazaNodes();\n")
 # grid equipment: fine silver conductors, lattice pylons, cables on the ground and sea floor, substation compounds

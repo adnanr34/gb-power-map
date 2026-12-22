@@ -505,7 +505,7 @@ function renderCard(){const c=$('card'),b=$('cardBody');if(!selected){c.hidden=t
   <div class="kv"><span>Output now</span><b>${S_.status==='closed'||S_.status==='build'?'None':outTxt}</b></div>
   <div class="meter" style="--c:${T.c}"><i style="width:${pct.toFixed(0)}%"></i></div>
   ${S_.status?`<div class="kv"><span>Status</span><b>${stName[S_.status]}</b></div>`:''}
-  ${S_.note?`<p>${esc(S_.note)}</p>`:''}${S_.cl?'<p class="mute">A regional cluster of many sites, shown as one.</p>':''}
+  ${HOWL[S_.t]&&S_.status!=='closed'?`<p><b>How it works:</b> ${S_.sub==='ps'?HOWL.ps:HOWL[S_.t]}</p>`:''}${S_.note?`<p>${esc(S_.note)}</p>`:''}${S_.cl?'<p class="mute">A regional cluster of many sites, shown as one.</p>':''}
   ${state.scen==='live'&&S_.t!=='coal'?(S_.t==='ic'?'<p class="mute">Live flow on this link from Elexon.</p>':`<p class="mute">Live national ${esc(T.name.toLowerCase())} output, shared across sites by capacity.</p>`):''}
   <p class="mute">${S_.t==='off'?'Export cable runs under the sea to ':S_.t==='ic'?'Subsea cable lands and runs underground to ':'Connects to '}${esc(NI[S_.n].name)} substation.</p>`}
  else if(S_.kv!==undefined){const f=Math.abs(S_.flow),from=S_.flow>=0?S_.a:S_.b,to=S_.flow>=0?S_.b:S_.a,ld=f/S_.rating*100;
@@ -522,7 +522,8 @@ function renderCard(){const c=$('card'),b=$('cardBody');if(!selected){c.hidden=t
   <div class="kv"><span>Net</span><b>${net>=0?'Exports '+fmt(net):'Draws '+fmt(-net)} MW</b></div>
   <p class="mute">Lines to ${lines.filter(l=>l.a===S_||l.b===S_).map(l=>esc((l.a===S_?l.b:l.a).name)).join(', ')}</p>`}
  else if(S_.city){const c_=S_.city;h=`<div class="ct" style="--c:#f2c14e"><i></i>Demand centre</div><h2>${esc(c_[0])}</h2>
-  <div class="kv"><span>Demand now (approx.)</span><b>${fmt(c_.mw)} MW</b></div><div class="kv"><span>Share of GB demand</span><b>${(c_.mw/R.demand*100).toFixed(1)}%</b></div><p class="mute">Supplied from ${esc(NI[c_.node].name)} substation.</p>`}
+  <div class="kv"><span>Demand now (approx.)</span><b>${fmt(c_.mw)} MW</b></div><div class="kv"><span>Share of GB demand</span><b>${(c_.mw/R.demand*100).toFixed(1)}%</b></div><p class="mute">Supplied from ${esc(NI[c_.node].name)} substation.</p>${feedHtml(c_.x,c_.z)}`}
+ else if(S_.place)h=placeCard_(S_);
  b.innerHTML=h}
 
 /* ---------- camera moves ---------- */
