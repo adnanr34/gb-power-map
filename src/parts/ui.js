@@ -94,6 +94,9 @@ function skyChip(){const g=todTarget(),k=g.el>4?'day':g.el>-6?'dusk':'night',clo
  $('skyBtn').innerHTML=`<span class="si">${ICO[k]}</span>${w?`<span class="si">${ICO[wk]}</span>`:''}<span class="st">${txt}</span>`;
  $('skyBtn').title=(clock?(VIEW?'Replay time':'Your clock'):txt)+(w?' · '+w:'');$('skyBtn').setAttribute('aria-label',`Sky: ${clock?(VIEW?'following the replay, ':'following your clock, ')+txt:txt+(state.tod==='auto'?' (set by the scenario)':'')}${w?', weather '+w:''}. Change time of day and weather`);wxNote()}
 
+/* other names people may type, and spelling made simple: no accents, no apostrophes, no capitals */
+const CITY_ALT={Cardiff:'Caerdydd',Swansea:'Abertawe',Edinburgh:'Dùn Èideann',Glasgow:'Glaschu',Inverness:'Inbhir Nis',Aberdeen:'Obar Dheathain',Dundee:'Dùn Dè',Newcastle:'Newcastle upon Tyne',Hull:'Kingston upon Hull',Stoke:'Stoke-on-Trent',Brighton:'Hove'};
+const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’'‘]/g,'');
 /* what a card says about a town's power, and how each kind of station works, in one line */
 const HOWL={gas:'burning gas spins one turbine, and the leftover heat makes steam to spin another.',nuc:'splitting atoms makes heat. The heat makes steam, and the steam spins a turbine.',bio:'burning wood pellets or other plant matter makes steam, and the steam spins a turbine.',
  on:'wind turns the blades, and the blades turn a generator.',off:'wind turns the blades, and the blades turn a generator. A cable under the sea brings the power ashore.',sol:'sunlight makes electricity directly in the panels. Nothing turns.',hyd:'falling water spins a turbine.',
@@ -102,19 +105,20 @@ function feedHtml(x,z){const top=tMix().filter(m=>m.k!=='oth').slice(0,3).map(m=
  N=SITES.filter(s=>(s.out||0)>=100&&!s.cl&&!['ic','bat'].includes(s.t)&&s.status!=='build'&&s.status!=='closed').map(s=>[Math.hypot(s.x-x,s.z-z)*6.21,s]).sort((a,b)=>a[0]-b[0]).slice(0,2);
  return`<h3>Where its power comes from</h3><p>The same shared mix as the rest of Great Britain: ${tList(top)}, with smaller shares from others.</p>${N.length?`<p>The nearest big sources running are ${N.map(([d,s])=>`<b>${esc(s.name)}</b> (${KIND[s.t].toLowerCase()}, about ${Math.max(1,Math.round(d/5)*5)} miles away)`).join(' and ')}. Their power goes into the shared mix too.</p>`:''}`}
 function placeCard_(p){return`<div class="ct" style="--c:#f2c14e"><i></i>${p.ni===2?'City in Ireland':p.ni?'City in Northern Ireland':'Town or city'}</div><h2>${esc(p.name)}</h2>`+(p.ni?`<p>${p.ni===2?'Dublin':esc(p.name)} is on a separate grid, shared across the island of Ireland. This map’s live figures are for Great Britain, so they don’t show what powers homes here.</p><p>Undersea cables link the two grids, and power flows whichever way it’s needed. Tap one of the cables to see which way it’s going.</p>`:feedHtml(p.x,p.z))}
-function placeGo(p,fly=true){const[x,z]=P(p[1],p[2]);if(fly)flyTo(x,z,p[3]?30:22);select({city:{name:placeName(p),place:1,ni:p[3],x,z,foot:.7,y:Math.max(0,groundY(x,z))}})}
+const DUBLIN=['Dublin',-6.26,53.35,2],placeObj=p=>{const[x,z]=P(p[1],p[2]);return{name:placeName(p),place:1,ni:p[3],x,z,foot:.7,y:Math.max(0,groundY(x,z))}};
+function placeGo(p,fly=true){const o=placeObj(p);if(fly)flyTo(o.x,o.z,p[3]?30:22);select({city:o})}
 
 /* search: stations, towns, substations, links and regions */
 let SX=[],hits_=[],act=-1;
-function buildSearch(){SX=[];const add=(name,kind,c,go,extra='',w=0)=>SX.push({name,kind,c,go,w,l:(name+' '+extra).toLowerCase()});
+function buildSearch(){SX=[];const add=(name,kind,c,go,extra='',w=0)=>SX.push({name,kind,c,go,w,l:plain(name+' '+extra)});
  REGIONS.forEach(r=>add(r[0],'Region','#2f8f6b',()=>{select(null);flyTo(r[1],r[2],r[3],r[0]==='All GB'?.62:.9)},'',1e6));
  SITES.forEach(s=>add(s.name,s.sub==='ps'?'Pumped storage':s.t==='ic'?`Interconnector to ${s.country}`:KIND[s.t],TYPES[s.t].c,()=>{if(!state.f[s.t]){state.f[s.t]=1;applyFilters();syncUI();snap()}flyTo(s.x,s.z,s.t==='off'||s.t==='ic'?30:20);select({site:s})},s.country||'',s.mw));
- CITIES.forEach(c=>add(c[0],'Town or city','#f2b33d',()=>{flyTo(c.x,c.z,26);select({city:Object.assign(c,{foot:1.1,y:groundY(c.x,c.z)})})},'',c[3]*1e3));
- PLACES.forEach((p,i)=>add(placeName(p),p[3]?'City in Northern Ireland':'Town or city','#f2b33d',()=>placeGo(p),p[5]||'',p[3]?900:Math.max(1,200-i*.14)));add('Dublin','City in Ireland','#f2b33d',()=>placeGo(['Dublin',-6.26,53.35,2]),'',900);
+ CITIES.forEach(c=>add(c[0],'Town or city','#f2b33d',()=>{flyTo(c.x,c.z,26);select({city:Object.assign(c,{foot:1.1,y:groundY(c.x,c.z)})})},CITY_ALT[c[0]]||'',c[3]*1e3));
+ PLACES.forEach((p,i)=>add(placeName(p),p[3]?'City in Northern Ireland':'Town or city','#f2b33d',()=>placeGo(p),p[5]||'',p[3]?900:Math.max(1,200-i*.14)));add('Dublin','City in Ireland','#f2b33d',()=>placeGo(DUBLIN),'',900);
  nodeList.forEach(n=>add(n.name,'Substation','#a7acb0',()=>{flyTo(n.x,n.z,18);select({node:n})},'',0));
  lines.filter(l=>l.name).forEach(l=>add(l.name,l.planned?'HVDC link (being built)':'HVDC link','#163a4e',()=>{flyTo((l.a.x+l.b.x)/2,(l.a.z+l.b.z)/2,Math.max(30,(l.len||30)*1.1),.75);select({line:l})},'',0))}
 const escR=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-function runSearch(){const q=$('q').value.trim().toLowerCase();$('qClear').hidden=!q;
+function runSearch(){const q=plain($('q').value.trim());$('qClear').hidden=!q;
  if(!q){hits_=SX.filter(x=>x.kind==='Region');act=-1;renderResults('Jump to a region');return}
  const sc=x=>x.l.startsWith(q)?0:x.l.includes(' '+q)||x.l.includes('('+q)?1:x.l.includes(q)?2:9;
  hits_=SX.map(x=>[sc(x),x]).filter(a=>a[0]<9).sort((a,b)=>a[0]-b[0]||b[1].w-a[1].w).slice(0,8).map(a=>a[1]);act=hits_.length?0:-1;renderResults()}

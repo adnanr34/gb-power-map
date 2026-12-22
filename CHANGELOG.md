@@ -4,6 +4,20 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the map's main menu and About panel matches the newest entry here.
 
+## v0.18.1 (22 December 2026)
+The map is the journey: words now appear in pop-outs on the map, and you move on by touching things instead of pressing Next.
+- **A new way through:** something on the map glows, you tap it, and the map answers. The card that sat over the map has gone. What's left is a small strip: nine dots, Back, Skip and ×. Every scene has a question to open, such as "Why not use only wind and solar?"
+- **1. Your kettle, your guess:** start in the kitchen, choose your town if you like, switch the kettle on and guess what's boiling it.
+- **2. It comes from everywhere:** light pours in from all over Britain, and your guess meets the answer. The mix bar stays in colour.
+- **3. Meet the sources:** tap any pin, or a button, to see what it is and how much of your kettle it's boiling. "Other" is explained at last.
+- **4. How it's made:** a small working model, opened up, rises out of a real station. Set gas, wind, nuclear, solar, hydro or biomass going, change the wind, the sunshine or the power, and see how many kettles it could boil. Those figures are examples, and labelled as such.
+- **5. The lines that join it all up:** tap any big power line to see where it runs and roughly how much it's carrying, then tap a neighbouring country to see whether it's sending or receiving.
+- **The day, the kettle test, the street and the ending** carry over from v0.18.0 into the new pop-outs. They get their own redesign in v0.18.2.
+- **Find your town:** search and the journey now know about 1,430 towns and cities, up from 33, including Bradford, Doncaster, Warwick, Aberystwyth and Stornoway. Welsh and Gaelic names work too. (Names: Ordnance Survey, Open Government Licence.)
+- **Better cards:** a town's card says where its power comes from and the nearest big sources. A station's card says how it works in one line.
+- **Northern Ireland:** Belfast and Derry/Londonderry are no longer labelled as Ireland. Its cities have their own card, and the journey says plainly that they're on a separate grid.
+- **Fixed:** choosing a region no longer leaves the last place's card open.
+
 ## v0.18.0 (22 December 2026, commit [ffeebd5](https://github.com/adnanr34/gb-power-map/commit/ffeebd5))
 Hands on the grid: the journey is now eight short scenes you can finish in about 12 presses, instead of 16 steps and about 40.
 - **The eight scenes:** Your kettle, Who's making it, A day in seconds, Look inside, Power on the move, Keep the lights on, Down to your street, and Your kettle now. Captions are 20 words or fewer, and change when it's calm, dark, exporting or when power is flowing north. The longer explanations are still there behind "Read more".

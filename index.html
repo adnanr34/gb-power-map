@@ -939,7 +939,7 @@ const PLACE_S=`Derbykwaw;Telfordi7a8;Newport~Casnewydd*Newportgo77;Coventrykt9h;
 // [name, lon, lat, 1 if in Northern Ireland, area, other name]. Northern Ireland isn't in the OS list, so its cities are added here
 const PLACES=PLACE_S.split(';').map(s=>{const c=s.slice(-4),[a,area='']=s.slice(0,-4).split('*'),[n,o='']=a.split('~');return[n,parseInt(c.slice(0,2),36)/100-9,parseInt(c.slice(2),36)/100+49,0,area,o]})
  .concat([['Belfast',-5.93,54.6,1],['Derry/Londonderry',-7.31,55,1],['Lisburn',-6.04,54.51,1],['Newry',-6.34,54.18,1],['Armagh',-6.65,54.35,1],['Bangor',-5.67,54.66,1,'Northern Ireland']]);
-const placeName=p=>p[4]?`${p[0]} (${p[4]})`:p[0];
+const placeName=p=>p[4]?p[4]===p[0]?`${p[0]} (city)`:`${p[0]} (${p[4]})`:p[0];
 
 const UG=new Set(['IVER-ELST','ELST-BARK','BARK-ROWD']);
 
@@ -2111,7 +2111,7 @@ function machMade(){const m=MACHS[TOUR.mk],s=MACH.site,f=m.f[MACH.lv];return f?`
    Fuel pins show each source on the map; what each scene lights up fades out before the camera moves and the next fades in after.
    Household comparisons use Ofgem's typical household figure: 2,500 kWh of electricity a year (from July 2026),
    an average of about 285 watts; a kettle is taken as 3 kW. */
-const TOUR={i:-1,k:0,more:false,ph:0,rsv:0,far:0,ret:null,street:[6,1],site:null,moved:false,last:0,freq:null,fqAt:0,sim:null,ring:null,ringS:0,streams:null,html:'',town:null,guess:null,src:null,fill:1};
+const TOUR={i:-1,k:0,more:false,ph:0,rsv:0,far:0,ret:null,street:[7,1],site:null,moved:false,last:0,freq:null,fqAt:0,sim:null,ring:null,ringS:0,streams:null,html:'',town:null,guess:null,src:null,fill:1};
 const HOME_W=2500e3/8760;   // watts, a typical home's average use
 const RM=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const fmtN=n=>n>=1e6?`${(n/1e6).toFixed(n>=1e7?0:1)} million`:n>=1e3?`${Math.round(n/1e3).toLocaleString('en-GB')},000`:String(Math.round(n));
@@ -2279,10 +2279,10 @@ const TOUR_STEPS=[
   B:[{hd:()=>`<img src="${srcImg(TOUR.mk)}" alt="">Inside: ${SRCS[TOUR.mk][0].toLowerCase()}`,at:()=>machAt(MACH.ctl)(),
     t:s=>`This is <b>${esc(s.name)}</b>, ${machWhy(s)}${LITE.on?'':', with a small model of what’s inside'}. Tap the glowing spot to ${MACHS[TOUR.mk].on.toLowerCase()}, or pick another source.`,v:machRow,
     act:{label:()=>MACHS[TOUR.mk].on,at:()=>LITE.on?[MACH.site.x,0,MACH.site.z]:machAt(MACH.ctl)(),ic2:()=>`<img src="${srcImg(TOUR.mk)}" alt="">`},do:()=>{MACH.lv=2;tourNext()},ask:null},
-   {hd:()=>`<img src="${srcImg(TOUR.mk)}" alt="">Inside: ${SRCS[TOUR.mk][0].toLowerCase()}`,at:()=>null,low:()=>innerHeight<=700?276:0,t:()=>`${MACH.site.sub==='ps'?MACHS.hyd.ps:MACHS[TOUR.mk].t}${TOUR.mk==='wind'&&MACH.lv<2?' Try more wind.':''}</p><p class="tmade">${machMade()}`,v:()=>machLv()+machRow(),L:()=>MACHS[TOUR.mk].L.map(([p,a,b])=>[machAt(MACH.at[p]),a,b]),
+   {hd:()=>`<img src="${srcImg(TOUR.mk)}" alt="">Inside: ${SRCS[TOUR.mk][0].toLowerCase()}`,at:()=>null,low:()=>innerHeight<=700?276:0,t:()=>`${MACH.site.sub==='ps'?MACHS.hyd.ps:MACHS[TOUR.mk].t}${TOUR.mk==='wind'&&MACH.lv<2?' Try more wind.':''}</p><p class="tmade">${machMade()}`,v:()=>machLv()+machRow(),L:()=>MACHS[TOUR.mk].L.map(([p,a,b])=>[()=>machAt(MACH.at[p])(),a,b]),
     go:()=>'See how it reaches you',ask:s=>MACHS[TOUR.mk].ask}]},
  {h:'The lines that join it all up',camK:'gb',glow:'net',gw:2.4,veil:.5,lbl:'cities',g:['transmission','voltage','interconnector','hvdc','curtail'],
-  B:[{at:()=>lnMid(lnTop()),t:()=>`Power stations and wind farms are often far from the homes that need them. These <b>high-voltage lines</b> join them all together, so any of them can help boil your kettle.</p><p>Tap the glowing spot, the busiest line ${tWhen()}.`,
+  B:[{at:()=>lnMid(lnTop()),t:()=>`Power stations and wind farms are often far from the homes that need them. These ${gw_('transmission','high-voltage lines')} join them all together, so any of them can help boil ${tNI()?'a kettle anywhere in Great Britain':'your kettle'}.</p><p>Tap the glowing spot, the busiest line ${tWhen()}.`,
     act:{label:()=>`The busiest line: ${lnName(lnTop())}`,at:()=>lnMid(lnTop()),ic:()=>`<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 2 7 22M12 2l5 20M9.8 11h4.4M8.4 17h7.2M5 7h14M6.5 11h11"/></svg>`},do:()=>{TOUR.ln=lnTop();tourNext()},ask:null},
    {lines:true,hl:true,low:318,at:()=>lnMid(TOUR.ln||lnTop()),hd:()=>esc(lnName(TOUR.ln||lnTop())),
     t:()=>{const l=TOUR.ln||lnTop(),f=Math.abs(l.flow),[a,b]=l.flow>=0?[l.a,l.b]:[l.b,l.a];return`${f<20?'Almost nothing is flowing here':`About ${tGW(f)} is flowing from ${esc(a.name)} to ${esc(b.name)}`} ${tWhen()}${f<20?'':`, enough for ${kettles(f)} kettles`} (estimated).${TOUR.lnN?'':' Tap any other line.'}`},
@@ -2291,7 +2291,7 @@ const TOUR_STEPS=[
    {glow:'ics',gw:3,veil:.45,ctry:true,low:372,at:()=>ctryAt(TOUR.cty||ctryTop()),
     hd:()=>'Into and out of Britain',
     t:()=>{const ic=R.ic||0,c=TOUR.cty||ctryTop(),v=(tCountries().find(a=>a[0]===c)||[c,0])[1],n=SITES.filter(s=>s.t==='ic'&&s.country===c&&s.status!=='build'&&s.status!=='closed').length;
-     return`Cables under the sea join our grid to our neighbours’. ${tWhenC()} they’re ${Math.abs(ic)<50?'bringing in about as much as they send out':ic>0?'bringing in more than they send out':'sending out more than they bring in'}.</p><p><b>${esc(ctryN(c))}</b> is ${Math.abs(v)<5?'neither sending nor taking power':v>0?`sending us ${tGW(v)}, about ${Math.max(1,tPct(v))}% of our power`:`taking ${tGW(v)} from us`}${n>1?`, through ${n} cables`:''}.`},
+     return`Cables under the sea join ${tNI()?'Britain’s grid to its':'our grid to our'} neighbours’. ${tWhenC()} they’re ${Math.abs(ic)<50?'bringing in about as much as they send out':ic>0?'bringing in more than they send out':'sending out more than they bring in'}.</p><p><b>${esc(ctryN(c))}</b> is ${Math.abs(v)<5?'neither sending nor taking power':v>0?`sending us ${tGW(v)}, about ${Math.max(1,tPct(v))}% of our power`:`taking ${tGW(v)} from us`}${n>1?`, through ${n} cables`:''}.`},
     v:()=>`<div class="tcs" role="group" aria-label="Choose a country">${tCountries().map(([c,v],i)=>`<button type="button" id="c-${i}" data-cty="${esc(c)}" aria-pressed="${c===(TOUR.cty||ctryTop())}">${esc(c==='Northern Ireland'?'N. Ireland':c)}<small>${Math.abs(v)<5?'idle':v>0?'sending':'taking'}</small></button>`).join('')}</div>`,go:()=>'Watch a whole day',
     ask:['Why buy power from abroad?',()=>`<p>Sometimes it’s cheaper than making our own. It also helps when our wind drops: the weather is often different across the sea.</p><p>It works both ways. When we have plenty, we can sell our spare power. So the arrows can turn round several times in a day.</p>`]}]},
  {h:'A day in seconds',camK:'gb',pins:{types:SRC,stag:1},veil:0,day:true,g:['power','demand','battery'],
@@ -2303,12 +2303,12 @@ const TOUR_STEPS=[
    {v:vFreq,go:()=>'Follow the power home',pins:{types:['bat','hyd'],w:1.1,cap:1},t:()=>`Batteries jump in, then Dinorwig’s water rushes down. The beat recovers.`,L:()=>{const s=tSite('Dinorwig');return s?[[atSite(s,0),s.name,'Full power within seconds',1]]:[]}}],
   q:'Why does the beat matter?',m:()=>{const f=TOUR.freq;return`<p>Electricity can’t easily be stored in the wires, so supply has to match demand every second. If demand outruns supply, the frequency dips; if supply outruns demand, it rises.</p><p>NESO’s control room keeps it close to 50 hertz (Hz), normally within 49.8 to 50.2.${f?` The latest reading is ${tHz(f)}, at ${ukTime(f.at)}.`:''}</p><p>The kettles are a simplified example, not live: about half a million switching on, or 1.5 GW. A dip this size would be too small to notice, so the slower beat is exaggerated.</p>`}},
  {h:'Down to your street',camK:'gsp',street:true,g:['gsp','primary','distsub','distribution','transmission','voltage'],
-  B:[{v:()=>vVolts([0,1]),go:()=>'Step it down again',t:()=>`At a <b>grid supply point</b>, the national network hands your power to the local one.`,L:()=>[[atHome(-1130,265,120),'Giant transformers','Cut 400,000 volts to 132,000']]},
-   {camK:'street',v:()=>vVolts([2,3,4]),go:()=>'Back to your kettle',t:()=>`Smaller substations step it down again. 400,000 volts becomes 230 at your socket.`,
+  B:[{v:()=>vVolts([0,1]),go:()=>'Step it down again',t:()=>`At a ${gw_('gsp','grid supply point')}, the national network hands your power to the local one.`,L:()=>[[atHome(-1130,265,120),'Giant transformers','Cut 400,000 volts to 132,000']]},
+   {camK:'street',v:()=>vVolts([2,3,4]),go:()=>tNI()?'Back to the kettle':'Back to your kettle',t:()=>`Smaller substations step it down again. 400,000 volts becomes 230 at your socket.`,
     L:()=>[[atHome(-650,290,60),'Primary substation','33,000 volts down to 11,000'],[atHome(-330,32,46),'Green box','11,000 volts down to 230'],[atHome(HOUSE_X[0]-52,36,22),'Meter box','Where power enters the house']]}],
   q:'Why so many steps?',m:()=>`<p>High voltage wastes less power on long journeys, but it’s far too dangerous for a home. So it comes down in steps, each one closer to your door.</p><p>This picture is simplified, and not to scale. In England and Wales a grid supply point usually takes 400,000 or 275,000 volts down to 132,000. Another substation, not drawn here, cuts that to 33,000 for the wooden poles. In Scotland, 132,000 volts still counts as part of the national network.</p><p>The buried cable is shown in an open trench so you can see it. Engineers call the green box a secondary substation.</p>${vLadder([1,3,4,5,6],[0,2])}<p>Two of these homes make some of their own power from rooftop solar, which the grid sees as lower demand. The end house has an electric car and a heat pump, so it uses much more.</p>`},
  {h:'Your kettle now',camK:'gb',pins:{types:SRC},veil:.1,last:true,q:'What can I try next?',g:['carbon','energy','grid'],
-  B:[{v:vKettles,t:()=>{const c=tCI(),w=c&&(CI_IDX[c.idx]||'typical');return`This is what boils ten kettles ${tWhen()}.${c?` ${w[0].toUpperCase()+w.slice(1)} carbon: <b>${c.v} g per kWh</b>${c.est?' (our estimate)':''}.`:''}`}}],
+  B:[{v:vKettles,t:()=>{const c=tCI(),w=c&&(CI_IDX[c.idx]||'typical');return`This is what boils ten kettles ${tNI()?'in Great Britain ':''}${tWhen()}.${tNI()?' Northern Ireland shares its own grid with Ireland, so its mix is different.':''}${c?` ${w[0].toUpperCase()+w.slice(1)} carbon: <b>${c.v} g</b> ${gw_('carbon','per kWh')}${c.est?' (our estimate)':''}.`:''}`}}],
   m:()=>{const c=tCI();return`<p>Your power is a mix, and it changes all day.${c?' The carbon figure is how much CO₂ comes with each unit of electricity. The lower it is, the better the time to run the washing machine.':''}</p><p>A typical home uses about 2,500 kWh a year, an average of about 300 watts. A boiling kettle uses ten times that.</p><p>More to try on the map:</p><ul><li>Tap any station, line or town.</li><li>Press <b>24h</b> to replay the last day yourself.</li><li>Open <b>Scenarios</b> in the top card and try a what-if, such as <b>Windy winter night</b>.</li></ul>`}}];
 
 /* ---------- camera: smooth arcs that end north up (or at the isometric angle), never carrying a turn over ---------- */
@@ -2436,7 +2436,7 @@ function tourStreams(on){if(!on){tourHalo(false);if(TOUR.streams)TOUR.streams.m.
  S.n=k;S.m.count=k;tourHalo(true);S.m.instanceColor&&(S.m.instanceColor.needsUpdate=true);S.m.visible=true;S.t0=performance.now()}
 const _trm=new THREE.Matrix4(),_trq=new THREE.Quaternion(),_trs=new THREE.Vector3(),_trp=new THREE.Vector3();
 function tourTick(){const now=performance.now(),rt=Math.min(.5,(now-(TOUR.last||now))/1e3),dt=Math.min(.1,rt);TOUR.last=now;tourView(Math.min(.05,rt));fxTick(dt);ketTick(dt);const V=FX.V||{},t=now/1e3,rm=RM(),A=FX.a;
- if(TOUR.i<0&&!FXK.some(k=>A[k]>0)){if(VEIL.m&&VEIL.a>.004){VEIL.a+=(0-VEIL.a)*Math.min(1,dt*5);VEIL.m.material.opacity=VEIL.a;VEIL.m.visible=VEIL.a>.004}return}
+ if(TOUR.i<0&&!FXK.some(k=>A[k]>0)){if(MACH.g)machClear();if(LNH.l){LNH.o=0;lnHi(null)}if(VEIL.m&&VEIL.a>.004){VEIL.a+=(0-VEIL.a)*Math.min(1,dt*5);VEIL.m.material.opacity=VEIL.a;VEIL.m.visible=VEIL.a>.004}return}
  // the marker breathing, and lit lines
  if(TOUR.ring&&TOUR.ringS>0){TOUR.ring.forEach((m,k)=>{const f=rm?.4:((t*.7+k*.5)%1);m.scale.setScalar(TOUR.ringS*(1+f*.45));m.material.opacity=.9*(1-f)*A.ring;m.visible=A.ring>0})}
  if(GLOW.t)GLOW.t.value=rm?0:t;
@@ -2584,7 +2584,8 @@ function ketTick(dt){if(!KET.m)return;KET.a=RM()?KET.to:clamp(KET.a+Math.sign(KE
  for(const s of KET.st){s.visible=on;if(!on)continue;const f=RM()?s.userData.ph:(t*.45+s.userData.ph)%1,p=atHome(KETP[0]-11-f*5,KETP[1],40+f*24)();s.position.set(p[0]+Math.sin(t*1.3+s.userData.ph*9)*.0012*HOME.sc*f,p[1],p[2]);s.scale.setScalar((.006+.014*f)*HOME.sc);s.material.opacity=KET.a*.75*Math.sin(Math.PI*Math.min(1,f*1.05))}}
 
 /* ---------- the visitor's town, kept only in their own browser ---------- */
-const TPLACES=()=>CITIES.map(c=>[c[0],c[1],c[2]]).concat([['Belfast',-5.93,54.6,1],['Derry/Londonderry',-7.31,55,1]],typeof TOWNS==='undefined'?[]:TOWNS);
+// [name, lon, lat, 1 if in Northern Ireland, other name]
+const TPLACES=()=>CITIES.map(c=>[c[0],c[1],c[2],0,CITY_ALT[c[0]]||'']).concat(PLACES.map(p=>[placeName(p),p[1],p[2],p[3],p[5]]));
 const tourTo=()=>TOUR.town?P(TOUR.town[1],TOUR.town[2]):[HOME.x,HOME.z];
 const tNI=()=>!!TOUR.town&&TOUR.town[3]===1;
 const tTown=()=>TOUR.town?TOUR.town[0]:'';
@@ -2592,7 +2593,7 @@ function townLoad(){try{const n=localStorage.getItem('gbmap.town');TOUR.town=n&&
 function townSet(p){TOUR.town=p;TOUR.ask=0;try{p?localStorage.setItem('gbmap.town',p[0]):localStorage.removeItem('gbmap.town')}catch(e){}tourText(true);SAY.e.focus({preventScroll:true})}
 function vTown(){if(TOUR.ask)return`<div class="ttown"><label for="townQ">Your town or city</label><input id="townQ" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"><div id="townL" role="group" aria-label="Matching places"></div><small>Kept in this browser only.</small></div>`;
  return`<div class="ttown"><button type="button" id="townBtn">${TOUR.town?'Change town':'Choose your town'}</button>${TOUR.town?'<button type="button" data-town="">No town</button>':''}</div>`}
-function townFind(q){q=q.trim().toLowerCase();const L=$('townL');if(!q){L.innerHTML='';return}const sc=n=>{n=n.toLowerCase();return n.startsWith(q)?0:n.includes(' '+q)||n.includes('/'+q)?1:9},H=TPLACES().map(p=>[sc(p[0]),p]).filter(a=>a[0]<9).sort((a,b)=>a[0]-b[0]).slice(0,4);
+function townFind(q){q=plain(q.trim());const L=$('townL');if(!q){L.innerHTML='';return}const sc=n=>{n=plain(n);return n===q||n.startsWith(q+' (')?-1: n.startsWith(q)?0:n.includes(' '+q)||n.includes('/'+q)?1:9},H=TPLACES().map(p=>[Math.min(sc(p[0]),p[4]?sc(p[4]):9),p]).filter(a=>a[0]<9).sort((a,b)=>a[0]-b[0]).slice(0,4);
  L.innerHTML=H.length?H.map(([,p])=>`<button type="button" data-town="${esc(p[0])}">${esc(p[0])}</button>`).join(''):'<span>Not on the list. Try the nearest larger town.</span>'}
 
 /* ---------- scene 5: the big lines, one at a time, and the cables abroad ---------- */
@@ -2629,13 +2630,13 @@ function tourStart(i=0,k=0){if(Array.isArray(i))[i,k]=i;if(typeof mixOpen==='fun
 /* keep each scene's subject in the middle of the space the pop-out leaves: the camera's view is shifted, eased so it never jumps */
 const TVO={x:0,y:0,vx:0,vy:0,on:false,p:null};
 function tourView(dt){const w=innerWidth,h=innerHeight;
- if(TOUR.i>=0){if(TOUR.rw!==w||TOUR.rh!==h){const z=TOUR.rw;TOUR.rw=w;TOUR.rh=h;if(z&&!FX.q&&!TOUR.moved&&FX.V&&FX.V.camK==='gb')tourFly(CAMS.gb())}const to=tourAim();
+ if(TOUR.i>=0){if(TOUR.rw!==w||TOUR.rh!==h){const z=TOUR.rw;TOUR.rw=w;TOUR.rh=h;if(z&&!FX.q&&!TOUR.moved&&FX.V&&(FX.V.camK==='gb'||FX.V.camK==='mach'))tourFly(CAMS[FX.V.camK]())}const to=tourAim();
   if(RM()){TVO.x=to.x;TVO.y=to.y;TVO.vx=TVO.vy=0}else for(const[a,v]of[['x','vx'],['y','vy']]){TVO[v]+=((to[a]-TVO[a])*20-TVO[v]*9)*dt;TVO[a]+=TVO[v]*dt}TVO.on=true}
  else{if(!TVO.on)return;// the journey has closed: the picture stays put, and the shift fades out only as the visitor moves the map
   if(TVO.p){const f=Math.exp(-3*TVO.p.distanceTo(camera.position)/camera.position.distanceTo(controls.target));TVO.x*=f;TVO.y*=f;TVO.p.copy(camera.position)}else TVO.p=camera.position.clone();
   if(Math.abs(TVO.x)<.5&&Math.abs(TVO.y)<.5){camera.clearViewOffset();TVO.on=false;return}}
  camera.setViewOffset(w,h,TVO.x,TVO.y,w,h)}
-function tourEnd(){const wasLast=TOUR.i===TOUR_STEPS.length-1;$('tour').hidden=true;gClose(false);tourPops([]);dayStop();ketGlow(false);TVO.vx=TVO.vy=0;TVO.p=null;tween=null;document.body.classList.remove('touring');TOUR.i=-1;TOUR.rw=0;SAY.p=null;sayShow(false);$('tourFact').textContent='';BEA.sel=null;TOUR.fill=1;document.body.classList.remove('tquiet','tfill','tidle');
+function tourEnd(){const wasLast=TOUR.i===TOUR_STEPS.length-1;$('tour').hidden=true;gClose(false);tourPops([]);dayStop();ketGlow(false);TVO.vx=TVO.vy=0;TVO.p=null;tween=null;document.body.classList.remove('touring');TOUR.i=-1;TOUR.rw=0;TOUR.hold=true;SAY.p=null;sayShow(false);$('tourFact').textContent='';BEA.sel=null;TOUR.fill=1;document.body.classList.remove('tquiet','tfill','tidle');
  // whatever the scene had lit up fades away
  FX.q=null;FX.V=null;for(const k of FXK){FX.to[k]=0;if(RM()||LITE.on)FX.a[k]=0}VEIL.t=0;if(RM()){VEIL.a=0;if(VEIL.m)VEIL.m.visible=false}LBLF=null;if(LITE.on)fxTick(0);if(wasLast)tourLive();else tourPres(false);LITE.dirty=true;
  const b=TOUR.ret||$('tourBtn');(b&&b.offsetParent?b:LITE.on?$('lite'):$('c')).focus({preventScroll:true});hint()}
@@ -2665,7 +2666,7 @@ const tVal=(x,s)=>typeof x==='function'?x(s):x;
 function tourHtml(i,k,open){const st=TOUR_STEPS[i],B=st.B[k],s=st.site?TOUR.site:null,lite=LITE.on;let h='',L=[];
  const ask=B.ask?(typeof B.ask==='function'?B.ask(s):B.ask):B.ask===undefined&&st.m?[st.q||'Tell me more',st.m]:null,q=o=>ask?`<button type="button" class="task" id="tourMore" aria-expanded="${o}"><span>${o?'Back':ask[0]}</span></button>`:'';
  // learn more: the same pop-out carries on with the answer, and goes back to where it was
- if(open&&ask){let x='';try{x=ask[1](s)}catch(e){}return{h:`<h3>${ask[0]}</h3><div class="tans">${x}</div>${q(true)}`,L}}
+ if(open&&ask){let x='';try{x=ask[1](s)}catch(e){}return{h:`<h3>${ask[0]}</h3><div class="tans">${x}${st.g?'<p><button type="button" class="tmore gw">What do these words mean?</button></p>':''}</div>${q(true)}`,L}}
  try{L=B.L?B.L(s):[];h=`${B.hd?`<h3>${B.hd(s)}</h3>`:''}<p>${B.t(s)}</p>`}catch(e){L=[];h='<p>Figures are still loading.</p>'}
  if(!(R.demand>0)&&!st.nofig)h='<p class="mute">Live figures are temporarily unavailable, so some may read zero.</p>'+h;
  try{if(B.v)h+=B.v===vFreq?B.v(i===TOUR.i?k:0):B.v(s)}catch(e){}
@@ -2723,7 +2724,7 @@ function tourUI(){const last=()=>TOUR.i===TOUR_STEPS.length-1&&TOUR.k===TOUR_STE
  $('tourBtn').onclick=()=>tourStart(0);
  $('tourBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.classList.contains('gw'))return;
   if(b.id==='tourMore'){TOUR.more=!TOUR.more;tourText(true);SAY.e.scrollTop=0}else if(b.id==='tourGo')tourAct();else if(b.id==='dayBtn')dayToggle();
-  else if(b.dataset.guess){TOUR.guess=b.dataset.guess;tourNext()}else if(b.dataset.src)srcPick(b.dataset.src);else if(b.dataset.lv)machSet(+b.dataset.lv);else if(b.dataset.mk){if(b.dataset.mk!==TOUR.mk){TOUR.srcS=null;machPick(b.dataset.mk);tourBeat(0,true);SAY.focus=true}}else if(b.id==='lnNext')lnNext();else if(b.dataset.cty)ctryPick(b.dataset.cty);
+  else if(b.dataset.guess){TOUR.guess=b.dataset.guess;tourNext()}else if(b.dataset.src)srcPick(b.dataset.src);else if(b.dataset.lv)machSet(+b.dataset.lv);else if(b.dataset.mk){if(b.dataset.mk!==TOUR.mk){TOUR.srcS=null;TOUR.src=b.dataset.mk;machPick(b.dataset.mk);tourBeat(0,true);SAY.focus=true}}else if(b.id==='lnNext')lnNext();else if(b.dataset.cty)ctryPick(b.dataset.cty);
   else if(b.id==='townBtn'){TOUR.ask=1;tourText(true);$('townQ').focus({preventScroll:true})}else if(b.dataset.town!==undefined)townSet(TPLACES().find(p=>p[0]===b.dataset.town)||null)});
  $('tourBody').addEventListener('input',e=>{if(e.target.id==='townQ')townFind(e.target.value)});
  // moving the map by hand: the next scene brings the camera back
@@ -3458,7 +3459,8 @@ function buildPlaza(name,cx,cz,R){
 // the zoom limit eases from 6 down to 1.4 when the view is centred on or near a town plaza, so the miniatures can be seen close up;
 // it rises slowly again away from them, so the camera drifts back out rather than jumping
 function zoomTick(){if(!PLAZAS.length)return;carTick(performance.now());lmNear();heroNear();const t=controls.target;let e=1e9;for(const p of PLAZAS)e=Math.min(e,Math.hypot(t.x-p.x,t.z-p.z)-p.R);if(typeof HOME!=='undefined'&&HOME.g)e=Math.min(e,Math.hypot(t.x-HOME.x,t.z-HOME.z)-1.3);
- const u=clamp((e-.3)/1.5,0,1),want=TOUR.i===0||(MACH.g&&FX.V&&FX.V.mach)?.2:1.4+4.6*u*u*(3-2*u),md=controls.minDistance;controls.minDistance=want<md?want:md+(want-md)*.06;
+ // the limit never moves the camera during the journey, and closing it leaves the view alone: the limit waits until the visitor zooms out
+ const r=camera.position.distanceTo(t),u=clamp((e-.3)/1.5,0,1);let want=TOUR.i===0||(MACH.g&&FX.V&&FX.V.mach)?.2:1.4+4.6*u*u*(3-2*u);const md=controls.minDistance;if(TOUR.i>=0)want=Math.min(want,r);else if(TOUR.hold){if(r>=want)TOUR.hold=false;else want=r}controls.minDistance=want<md?want:md+(want-md)*.06;
  const nr=clamp(camera.position.distanceTo(t)*.08,.06,.5);if(Math.abs(nr-camera.near)>.01){camera.near=nr;camera.updateProjectionMatrix()}}
 // substations that sit in a town centre move to the plaza's edge, so their lines and yards stay off it
 function plazaNodes(){for(const n of nodeList)for(const p of PLAZAS){const dx=n.x-p.x,dz=n.z-p.z,d=Math.hypot(dx,dz);if(d<p.R+.35){const a=d>1e-3?Math.atan2(dz,dx):hash(n.x,n.z)*6.283;n.x=p.x+Math.cos(a)*(p.R+.4);n.z=p.z+Math.sin(a)*(p.R+.4)}}}
@@ -3916,7 +3918,7 @@ const shareBase=()=>/^https?:$/.test(location.protocol)&&!/(^|\.)claude\.(ai|sit
 const r1=v=>Math.round(v*10)/10;
 function linkState(){const q=[],off=camera.position.clone().sub(controls.target),d=off.length();
  q.push('v='+[r1(controls.target.x),r1(controls.target.z),r1(d),Math.round(Math.atan2(off.x,off.z)/DEG2),Math.round(Math.acos(clamp(off.y/d,-1,1))/DEG2)].join(','));
- const S_=selected;if(S_){const k=S_.ci?'r:'+S_.id:S_.mw!==undefined&&S_.t?'s:'+S_.name:S_.kv===undefined&&S_.id&&NI[S_.id]===S_?'n:'+S_.id:Array.isArray(S_)?'c:'+S_[0]:null;if(k)q.push('sel='+encodeURIComponent(k))}
+ const S_=selected;if(S_){const k=S_.ci?'r:'+S_.id:S_.mw!==undefined&&S_.t?'s:'+S_.name:S_.kv===undefined&&S_.id&&NI[S_.id]===S_?'n:'+S_.id:S_.place?'p:'+S_.name:Array.isArray(S_)?'c:'+S_[0]:null;if(k)q.push('sel='+encodeURIComponent(k))}
  if(state.scen!=='live')q.push('sc='+state.scen,'w='+state.wind,'d='+state.demand);else if(VIEW)q.push('t='+VIEW.at.slice(0,16)+'Z');
  if(state.ci)q.push('ci=1');if(state.style&&state.style!=='mini')q.push('style='+state.style);if(typeof TV!=='undefined'&&TV.open)q.push('text=1');if(typeof LITE!=='undefined'&&LITE.on)q.push('lite=1');if(!state.heat)q.push('heat=0');
  const hid=Object.keys(TYPES).filter(k=>!state.f[k]);if(hid.length)q.push('hide='+hid.join('.'));
@@ -3934,6 +3936,7 @@ function linkView(o){if(!o)return false;let cam=false;
  if(o.sel){const[k,...rest]=o.sel.split(':'),id=rest.join(':');let p=null;
   if(k==='s'){const s=SITES.find(s=>s.name===id);if(s)p={site:s}}else if(k==='n'&&NI[id])p={node:NI[id]};
   else if(k==='c'){const c=CITIES.find(c=>c[0]===id);if(c)p={city:Object.assign(c,{foot:1.1,y:groundY(c.x,c.z)})}}
+  else if(k==='p'){const c=PLACES.concat([DUBLIN]).find(c=>placeName(c)===id);if(c)p={city:placeObj(c)}}
   else if(k==='r'&&CI_REG[+id]){const{cen}=ciGrid();if(cen[+id]){state.ci=true;syncCI();p={region:{ci:true,id:+id,name:CI_REG[+id],x:cen[+id][0],z:cen[+id][1],foot:1.6}}}}
   if(p){select(p);const o2=p.site||p.node||p.city||p.region;if(!cam&&o2.x!==undefined){controls.target.set(o2.x,0,o2.z);camera.position.set(o2.x+14,22,o2.z+16);controls.update();cam=true}}}
  if(o.t&&state.scen==='live'){const T=Date.parse(o.t);if(isFinite(T)){rpOpen(true);let n=0;const w=setInterval(()=>{const H=HIST.H;if(!H&&++n<200)return;clearInterval(w);if(!H)return;
@@ -4139,7 +4142,7 @@ function buildLite(){const cv=LITE.cv=$('lite');LITE.cx=cv.getContext('2d');
 
 /* ---------- labels: few, zoom-aware, never overlapping ---------- */
 const labelsEl=$('labels'),labels=[];
-const APPVER='0.18.0';   // the release number, shown in the menu and About; matches CHANGELOG.md
+const APPVER='0.18.1';   // the release number, shown in the menu and About; matches CHANGELOG.md
 let LBLF=null,FOGX=0;   // when set (by the journey), decides which labels show
 function addLabel(text,cls,pos,prio,show){const el=document.createElement('div');el.className='lb '+cls;el.textContent=text;labelsEl.appendChild(el);const L={el,pos,prio,show,vis:false,w:0,h:0,text,cls};labels.push(L);return L}
 const v3=new THREE.Vector3(),placed=[];
@@ -4630,6 +4633,9 @@ function skyChip(){const g=todTarget(),k=g.el>4?'day':g.el>-6?'dusk':'night',clo
  $('skyBtn').innerHTML=`<span class="si">${ICO[k]}</span>${w?`<span class="si">${ICO[wk]}</span>`:''}<span class="st">${txt}</span>`;
  $('skyBtn').title=(clock?(VIEW?'Replay time':'Your clock'):txt)+(w?' · '+w:'');$('skyBtn').setAttribute('aria-label',`Sky: ${clock?(VIEW?'following the replay, ':'following your clock, ')+txt:txt+(state.tod==='auto'?' (set by the scenario)':'')}${w?', weather '+w:''}. Change time of day and weather`);wxNote()}
 
+/* other names people may type, and spelling made simple: no accents, no apostrophes, no capitals */
+const CITY_ALT={Cardiff:'Caerdydd',Swansea:'Abertawe',Edinburgh:'Dùn Èideann',Glasgow:'Glaschu',Inverness:'Inbhir Nis',Aberdeen:'Obar Dheathain',Dundee:'Dùn Dè',Newcastle:'Newcastle upon Tyne',Hull:'Kingston upon Hull',Stoke:'Stoke-on-Trent',Brighton:'Hove'};
+const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’'‘]/g,'');
 /* what a card says about a town's power, and how each kind of station works, in one line */
 const HOWL={gas:'burning gas spins one turbine, and the leftover heat makes steam to spin another.',nuc:'splitting atoms makes heat. The heat makes steam, and the steam spins a turbine.',bio:'burning wood pellets or other plant matter makes steam, and the steam spins a turbine.',
  on:'wind turns the blades, and the blades turn a generator.',off:'wind turns the blades, and the blades turn a generator. A cable under the sea brings the power ashore.',sol:'sunlight makes electricity directly in the panels. Nothing turns.',hyd:'falling water spins a turbine.',
@@ -4638,19 +4644,20 @@ function feedHtml(x,z){const top=tMix().filter(m=>m.k!=='oth').slice(0,3).map(m=
  N=SITES.filter(s=>(s.out||0)>=100&&!s.cl&&!['ic','bat'].includes(s.t)&&s.status!=='build'&&s.status!=='closed').map(s=>[Math.hypot(s.x-x,s.z-z)*6.21,s]).sort((a,b)=>a[0]-b[0]).slice(0,2);
  return`<h3>Where its power comes from</h3><p>The same shared mix as the rest of Great Britain: ${tList(top)}, with smaller shares from others.</p>${N.length?`<p>The nearest big sources running are ${N.map(([d,s])=>`<b>${esc(s.name)}</b> (${KIND[s.t].toLowerCase()}, about ${Math.max(1,Math.round(d/5)*5)} miles away)`).join(' and ')}. Their power goes into the shared mix too.</p>`:''}`}
 function placeCard_(p){return`<div class="ct" style="--c:#f2c14e"><i></i>${p.ni===2?'City in Ireland':p.ni?'City in Northern Ireland':'Town or city'}</div><h2>${esc(p.name)}</h2>`+(p.ni?`<p>${p.ni===2?'Dublin':esc(p.name)} is on a separate grid, shared across the island of Ireland. This map’s live figures are for Great Britain, so they don’t show what powers homes here.</p><p>Undersea cables link the two grids, and power flows whichever way it’s needed. Tap one of the cables to see which way it’s going.</p>`:feedHtml(p.x,p.z))}
-function placeGo(p,fly=true){const[x,z]=P(p[1],p[2]);if(fly)flyTo(x,z,p[3]?30:22);select({city:{name:placeName(p),place:1,ni:p[3],x,z,foot:.7,y:Math.max(0,groundY(x,z))}})}
+const DUBLIN=['Dublin',-6.26,53.35,2],placeObj=p=>{const[x,z]=P(p[1],p[2]);return{name:placeName(p),place:1,ni:p[3],x,z,foot:.7,y:Math.max(0,groundY(x,z))}};
+function placeGo(p,fly=true){const o=placeObj(p);if(fly)flyTo(o.x,o.z,p[3]?30:22);select({city:o})}
 
 /* search: stations, towns, substations, links and regions */
 let SX=[],hits_=[],act=-1;
-function buildSearch(){SX=[];const add=(name,kind,c,go,extra='',w=0)=>SX.push({name,kind,c,go,w,l:(name+' '+extra).toLowerCase()});
+function buildSearch(){SX=[];const add=(name,kind,c,go,extra='',w=0)=>SX.push({name,kind,c,go,w,l:plain(name+' '+extra)});
  REGIONS.forEach(r=>add(r[0],'Region','#2f8f6b',()=>{select(null);flyTo(r[1],r[2],r[3],r[0]==='All GB'?.62:.9)},'',1e6));
  SITES.forEach(s=>add(s.name,s.sub==='ps'?'Pumped storage':s.t==='ic'?`Interconnector to ${s.country}`:KIND[s.t],TYPES[s.t].c,()=>{if(!state.f[s.t]){state.f[s.t]=1;applyFilters();syncUI();snap()}flyTo(s.x,s.z,s.t==='off'||s.t==='ic'?30:20);select({site:s})},s.country||'',s.mw));
- CITIES.forEach(c=>add(c[0],'Town or city','#f2b33d',()=>{flyTo(c.x,c.z,26);select({city:Object.assign(c,{foot:1.1,y:groundY(c.x,c.z)})})},'',c[3]*1e3));
- PLACES.forEach((p,i)=>add(placeName(p),p[3]?'City in Northern Ireland':'Town or city','#f2b33d',()=>placeGo(p),p[5]||'',p[3]?900:Math.max(1,200-i*.14)));add('Dublin','City in Ireland','#f2b33d',()=>placeGo(['Dublin',-6.26,53.35,2]),'',900);
+ CITIES.forEach(c=>add(c[0],'Town or city','#f2b33d',()=>{flyTo(c.x,c.z,26);select({city:Object.assign(c,{foot:1.1,y:groundY(c.x,c.z)})})},CITY_ALT[c[0]]||'',c[3]*1e3));
+ PLACES.forEach((p,i)=>add(placeName(p),p[3]?'City in Northern Ireland':'Town or city','#f2b33d',()=>placeGo(p),p[5]||'',p[3]?900:Math.max(1,200-i*.14)));add('Dublin','City in Ireland','#f2b33d',()=>placeGo(DUBLIN),'',900);
  nodeList.forEach(n=>add(n.name,'Substation','#a7acb0',()=>{flyTo(n.x,n.z,18);select({node:n})},'',0));
  lines.filter(l=>l.name).forEach(l=>add(l.name,l.planned?'HVDC link (being built)':'HVDC link','#163a4e',()=>{flyTo((l.a.x+l.b.x)/2,(l.a.z+l.b.z)/2,Math.max(30,(l.len||30)*1.1),.75);select({line:l})},'',0))}
 const escR=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-function runSearch(){const q=$('q').value.trim().toLowerCase();$('qClear').hidden=!q;
+function runSearch(){const q=plain($('q').value.trim());$('qClear').hidden=!q;
  if(!q){hits_=SX.filter(x=>x.kind==='Region');act=-1;renderResults('Jump to a region');return}
  const sc=x=>x.l.startsWith(q)?0:x.l.includes(' '+q)||x.l.includes('('+q)?1:x.l.includes(q)?2:9;
  hits_=SX.map(x=>[sc(x),x]).filter(a=>a[0]<9).sort((a,b)=>a[0]-b[0]||b[1].w-a[1].w).slice(0,8).map(a=>a[1]);act=hits_.length?0:-1;renderResults()}

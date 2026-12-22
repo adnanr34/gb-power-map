@@ -5,7 +5,7 @@ const {chromium}=require('playwright');const fs=require('fs');const S=__dirname+
  await p.route('**/three.min.js',r=>r.fulfill({body:fs.readFileSync(__dirname+'/node_modules/three/build/three.min.js'),contentType:'text/javascript'}));
  await p.route('**/OrbitControls.js',r=>r.fulfill({body:fs.readFileSync(__dirname+'/node_modules/three/examples/js/controls/OrbitControls.js'),contentType:'text/javascript'}));
  for(const h of ['data.elexon.co.uk','api.open-meteo.com','api.carbonintensity.org.uk'])await p.route('**/'+h+'/**',r=>r.abort());
- await p.goto('http://127.0.0.1:8765/audit.html');await p.waitForFunction(()=>!document.getElementById('loading'),null,{timeout:180000});await p.waitForTimeout(2000);
+ await p.goto('http://127.0.0.1:8765/audit.html',{timeout:180000});await p.waitForFunction(()=>!document.getElementById('loading'),null,{timeout:180000});await p.waitForTimeout(2000);
  await p.evaluate(()=>{const q=document.getElementById('q');q.value='drax';q.dispatchEvent(new Event('input'));document.querySelector('#results [role=option]').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}))});await p.waitForTimeout(2500);
  console.log('card:',await p.evaluate(()=>{const c=document.getElementById('card');return c.hidden?'none':c.querySelector('h2').textContent+' | '+c.innerText.split('\n').slice(1,4).join(' / ')}));
  await p.evaluate(()=>document.getElementById('cardShare').click());await p.waitForTimeout(800);

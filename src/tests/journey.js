@@ -1,25 +1,15 @@
-// Every beat of the journey, forwards: node journey.js width height tag [first-last scene, from 0] [live.json]
-// Checks the card's height, that nothing needs scrolling, that Next stays visible, and that every pop-out label is on screen and clear of the card, top card, bar and other labels.
-const {chromium}=require('playwright');const fs=require('fs');const S=__dirname+'/out/';
-const [W,H,T]=[+process.argv[2],+process.argv[3],process.argv[4]],[A,Z]=(process.argv[5]||'0-7').split('-').map(Number),F=process.argv[6];
-(async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
- const p=await(await b.newContext({viewport:{width:W,height:H},reducedMotion:'reduce'})).newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/Failed to load|ERR_/.test(m.text()))errs.push(m.text().slice(0,300))});
- await p.addInitScript(()=>localStorage.setItem('gbmap.liteAsked','1'));
- for(const[g,f]of[['three.min.js','build/three.min.js'],['OrbitControls.js','examples/js/controls/OrbitControls.js']])await p.route('**/'+g,r=>r.fulfill({body:fs.readFileSync(__dirname+'/node_modules/three/'+f),contentType:'text/javascript'}));
- for(const h of['data.elexon.co.uk','api.open-meteo.com','api.carbonintensity.org.uk'])await p.route('**/'+h+'/**',r=>r.abort());
- await p.route('**/raw.githubusercontent.com/**',r=>F?r.fulfill({body:fs.readFileSync(F),contentType:'application/json',headers:{'access-control-allow-origin':'*'}}):r.abort());
- await p.goto('http://127.0.0.1:8765/audit.html');await p.waitForFunction(()=>!document.getElementById('loading'),null,{timeout:120000});
- await p.evaluate(A=>{document.getElementById('wlGo').click();__W().tourStart(A)},A);let bad=0,max=0,n=0;
- for(;;){const at=await p.evaluate(()=>[__W().TOUR.i,__W().TOUR.k]);if(at[0]>Z||at[0]<0)break;
-  await p.evaluate(()=>{const w=__W();window.__t=performance.now();window.__n=0;const f=()=>{window.__n++;window.__s=!w.tw()&&!w.FX.q&&(!w.POP.L.length||w.POP.on||window.__n>12);requestAnimationFrame(f)};if(!window.__on){window.__on=1;f()}});
-  await p.waitForFunction(()=>window.__n>3&&window.__s,null,{timeout:20000,polling:100}).catch(()=>errs.push('slow '+at));await p.waitForTimeout(250);
-  const r=await p.evaluate(()=>{const w=__W(),q=s=>document.querySelector(s),R=e=>{const r=e.getBoundingClientRect();return[r.left,r.top,r.right,r.bottom].map(Math.round)},hit=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1],out=[],c=R(q('#tour')),bd=q('#tourBody'),nx=R(q('#tourNext'));
-   if(bd.scrollHeight>bd.clientHeight+1)out.push(`scrolls ${bd.scrollHeight}>${bd.clientHeight}`);if(nx[3]>innerHeight)out.push('Next off screen');for(const e of document.querySelectorAll('#tourBody li b,#tourBody span,#tourBody svg'))if(!e.closest('.vh')&&e.getClientRects().length&&R(e)[2]>c[2]-6){out.push('text cut off by the card edge');break}if(innerWidth<=700&&c[3]-c[1]>innerHeight*(innerHeight>=800?.45:.6))out.push('card too tall');
-   const L=w.POP.L.slice(w.POP.n,w.POP.n+1).map(l=>({t:l.e.textContent.slice(0,18),v:l.e.classList.contains('show'),r:R(l.e)})),bl=['#tour','#hud','#bar'].map(q).filter(e=>getComputedStyle(e).visibility!=='hidden').map(R);
-   L.forEach((l,i)=>{if(!l.v){out.push('label hidden: '+l.t);return}if(l.r[0]<0||l.r[1]<0||l.r[2]>innerWidth||l.r[3]>innerHeight)out.push('label off screen: '+l.t);if(bl.some(b=>hit(l.r,b)))out.push('label covers a panel: '+l.t);if(L.some((m,j)=>j>i&&m.v&&hit(l.r,m.r)))out.push('labels overlap: '+l.t)});
-   const lb=w.labels.filter(l=>l.vis&&l.el.offsetParent).map(l=>R(l.el)).filter(r=>r[0]<0||r[2]>innerWidth).length;if(lb&&w.TOUR.i<7)out.push(lb+' map labels cut off');const lc=w.labels.filter(l=>l.vis&&l.el.offsetParent&&hit(R(l.el),c)).map(l=>l.text);if(lc.length&&w.TOUR.i<7)out.push('map label under the card: '+lc);
-   return{h:q('#tourH').textContent,pc:Math.round((c[3]-c[1])/innerHeight*100),L:L.length,out}});
-  n++;max=Math.max(max,r.pc);bad+=r.out.length;console.log(`${at.join('.')} ${r.h} | card ${r.pc}% | labels ${r.L} |`,r.out.length?'FAIL '+r.out.join('; '):'ok');
-  await p.screenshot({path:S+`j_${T}_${String(at[0]).padStart(2,'0')}_${at[1]}.png`});
-  await p.evaluate(()=>{const w=__W();if(w.POP.n<w.POP.L.length-1){w.POP.n++;return}if(w.TOUR.i===7)w.TOUR.i=-1;else document.getElementById('tourNext').click()})}
- console.log(`${T}: ${n} beats, tallest card ${max}%, problems ${bad}, errors`,JSON.stringify(errs));await b.close()})();
+// Every moment of the journey, at one size: node journey.js width height tag [first-last scene, from 0] [live.json] [lite]
+// Skips 3D drawing, so it's quick. Checks that each pop-out shows, fits without scrolling, stays on screen and off the panels, has room for its buttons, and that its question opens and closes; and that labels on the map stay clear.
+const open=require('./page');const[W,H,T]=[+process.argv[2],+process.argv[3],process.argv[4]],[A,Z]=(process.argv[5]||'0-8').split('-').map(Number),F=process.argv[6];
+(async()=>{const p=await open(W,H,{live:F&&F!=='-'?F:null,lite:process.argv[7]==='lite'});let n=0,bad=0,tall=0;
+ const look=()=>p.evaluate(()=>{const e=document.getElementById('tsay'),R=x=>x.getBoundingClientRect(),r=R(e),hit=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top,out=[],pan=['hud','bar','tour'].map(i=>document.getElementById(i)).filter(q=>getComputedStyle(q).visibility!=='hidden'&&+getComputedStyle(q).opacity>.1);
+  if(!__W().SAY.on)out.push('no pop-out');for(const q of pan)if(hit(r,R(q)))out.push('covers '+q.id);if(r.left<0||r.top<0||r.right>innerWidth||r.bottom>innerHeight)out.push('off screen');
+  for(const b of e.querySelectorAll('button')){if(!b.offsetParent)continue;if(b.scrollWidth>b.clientWidth+1)out.push('button too small for "'+b.textContent+'"');const q=R(b);if(b.id!=='tourMore'&&!b.matches('.gw')&&Math.min(q.width,q.height)<24)out.push('small button '+b.textContent)}
+  for(const l of document.querySelectorAll('.tpop.show')){const q=R(l);if(q.left<0||q.top<0||q.right>innerWidth||q.bottom>innerHeight)out.push('label off screen: '+l.textContent);if([e,...pan].some(x=>hit(q,R(x))))out.push('label under a panel: '+l.textContent)}
+  const h=document.getElementById('thot');if(!h.hidden&&hit(R(h),r))out.push('covers the glowing spot');return{out,h:Math.round(r.height/innerHeight*100),scr:e.scrollHeight-e.clientHeight}});
+ const N=await p.evaluate(()=>__W().STEPS.map(s=>s.B.length));
+ for(let i=A;i<=Math.min(Z,N.length-1);i++)for(let k=0;k<N[i];k++)for(const m of i===3?['gas','wind','nuc','sol','hyd','bio']:['']){await p.go(i,k,m);await p.waitForTimeout(180);const r=await look();if(r.scr>1)r.out.push('scrolls '+r.scr+'px');n++;tall=Math.max(tall,r.h);
+  // its question: opens, says something, and goes back
+  if(await p.evaluate(()=>!!document.getElementById('tourMore'))){const a=await p.evaluate(()=>document.getElementById('tourBody').innerText);await p.click$('#tourMore');await p.waitForTimeout(250);const q=await look();r.out.push(...q.out.map(x=>'answer: '+x));if(await p.evaluate(()=>document.querySelector('.tans').innerText.length)<60)r.out.push('no answer');await p.click$('#tourMore');await p.waitForTimeout(60);if(await p.evaluate(()=>document.getElementById('tourBody').innerText)!==a)r.out.push('did not go back')}
+  if(r.out.length){bad+=r.out.length;console.log('FAIL',`${i+1}.${k}`,m,r.out.join('; '))}}
+ console.log(`${T} ${W}x${H}: ${n} moments, tallest pop-out ${tall}% of the screen, problems ${bad}, errors`,JSON.stringify(p.errs));await p.end();process.exit(bad||p.errs.length?1:0)})();

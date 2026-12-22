@@ -636,7 +636,8 @@ function buildPlaza(name,cx,cz,R){
 // the zoom limit eases from 6 down to 1.4 when the view is centred on or near a town plaza, so the miniatures can be seen close up;
 // it rises slowly again away from them, so the camera drifts back out rather than jumping
 function zoomTick(){if(!PLAZAS.length)return;carTick(performance.now());lmNear();heroNear();const t=controls.target;let e=1e9;for(const p of PLAZAS)e=Math.min(e,Math.hypot(t.x-p.x,t.z-p.z)-p.R);if(typeof HOME!=='undefined'&&HOME.g)e=Math.min(e,Math.hypot(t.x-HOME.x,t.z-HOME.z)-1.3);
- const u=clamp((e-.3)/1.5,0,1),want=TOUR.i===0||(MACH.g&&FX.V&&FX.V.mach)?.2:1.4+4.6*u*u*(3-2*u),md=controls.minDistance;controls.minDistance=want<md?want:md+(want-md)*.06;
+ // the limit never moves the camera during the journey, and closing it leaves the view alone: the limit waits until the visitor zooms out
+ const r=camera.position.distanceTo(t),u=clamp((e-.3)/1.5,0,1);let want=TOUR.i===0||(MACH.g&&FX.V&&FX.V.mach)?.2:1.4+4.6*u*u*(3-2*u);const md=controls.minDistance;if(TOUR.i>=0)want=Math.min(want,r);else if(TOUR.hold){if(r>=want)TOUR.hold=false;else want=r}controls.minDistance=want<md?want:md+(want-md)*.06;
  const nr=clamp(camera.position.distanceTo(t)*.08,.06,.5);if(Math.abs(nr-camera.near)>.01){camera.near=nr;camera.updateProjectionMatrix()}}
 // substations that sit in a town centre move to the plaza's edge, so their lines and yards stay off it
 function plazaNodes(){for(const n of nodeList)for(const p of PLAZAS){const dx=n.x-p.x,dz=n.z-p.z,d=Math.hypot(dx,dz);if(d<p.R+.35){const a=d>1e-3?Math.atan2(dz,dx):hash(n.x,n.z)*6.283;n.x=p.x+Math.cos(a)*(p.R+.4);n.z=p.z+Math.sin(a)*(p.R+.4)}}}

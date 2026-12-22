@@ -16,6 +16,7 @@ The owner is not a developer. Explain things in plain English, lead every update
   - `tools/blender/*.py`: Blender (bpy) model scripts that write `lm/*.bin`.
     - `python3 src/tools/blender/city.py london glasgow`
     - `python3 src/tools/blender/stations.py`
+  - `tools/towns.py`: rebuilds the list of towns people can search for (`parts/placenames.js`) from the OS Open Names download.
   - `tools/terrain.py`, `tools/relief.py`: rebuild the height map and terrain images. They need downloaded Natural Earth files; rarely needed.
   - `tests/`: Playwright test kit (see below).
 - `tools/snapshot.py` and `.github/workflows/snapshot.yml`: the free scheduled data snapshot.
@@ -41,12 +42,12 @@ Each script takes `width height tag`. It writes screenshots to `src/tests/out/` 
 | Script | What it checks |
 |---|---|
 | `smoke.js` | Main features: replay, scenarios, text view, share |
-| `journey.js` | Every beat of the journey: nothing scrolls, Next stays visible, labels stay on screen and off the panels (`node journey.js 390 844 m 0-3 [live.json]`; scenes run from 0 to 7, quickest in two halves) |
-| `beats.js` | How the journey behaves: Next, Back and Play, the kettle switch, jumping to a scene, caption lengths, the day, the 50 Hz pulse, the glossary, words in station cards, the 2D map (skips 3D drawing, so it's quick) |
+| `journey.js` | Every moment of the journey at one size: the pop-out fits without scrolling, stays off the panels and the glowing spot, its question opens and closes, labels stay clear (`node journey.js 390 844 m 0-8 live.json [lite]`; about 25 seconds, skips 3D drawing) |
+| `beats.js` | How the journey behaves: buttons, glowing spots, Back, Skip, dots, the machines, lines and countries on both maps, the day, the 50 Hz pulse, keyboard, glossary, town search and cards (`node beats.js 1280 800 d live.json`; add `a`, `b` or `c` to run one part) |
 | `motion.js` | Moves between scenes, frame by frame on its own clock: nothing changes while visible, labels close before the camera moves, stations never pop in or out (skips 3D drawing). `node motion.js 390 780 m pics 0-3` saves real frames of those moves to look at |
-| `cases.js` | What every caption says live, in each what-if and in a replay; flags long captions and bad figures (quick) |
+| `cases.js` | What every pop-out and answer says live, in each what-if and in a replay; flags long ones (over 55 words) and bad figures (quick) |
 | `perf_moves.js` | The heaviest frame in each move, and the page's own time per frame while the day plays |
-| `scenes.js` | Not a test: a contact sheet of every moment with its caption and word count (`node scenes.js 1280 800 d live.json - 0-3`; put `lite` in place of `-` for the 2D map) |
+| `scenes.js` | Not a test: a contact sheet of every moment with its caption and word count (`node scenes.js 1280 800 d live.json - 0-3`; scenes run from 0 to 8; put `lite` in place of `-` for the 2D map) |
 | `camera.js` | The camera never jumps (every Next, Back, after moving the map, and closing), the whole-country scenes fit the screen, shade follows the source buttons, and the details window is clear of the panels (skips 3D drawing). Add `a`, `b` or `c` at the end to run one part |
 | `journey_a11y.js` | Restoring settings after the journey, and an axe accessibility audit |
 | `menu_return.js` | ☰ → Main menu mid-journey, restoring settings, and axe |
@@ -72,6 +73,7 @@ Read these before building. At the end of every release, add what was learned he
 
 Testing:
 - Try things as a first-time visitor would, starting with their own town: the panel study (`PANEL.md`) found missing towns and a card left open for the wrong place.
+- `src/tests/page.js` opens the page for a test and skips 3D drawing from the very start, which cuts loading at desktop size from about 45 seconds to a few. Use it in new test scripts, and draw only in the ones that take pictures.
 - `beats.js`, `camera.js`, `journey_a11y.js`, `menu_return.js`, `screens_a11y.js` and `journey.js` need `width height tag`; a runner that leaves them out fails with `NaN`.
 - Run at most three test scripts at once. More than that causes time-outs that look like faults; a crash saying "browser has been closed" usually means the runner's own time limit was too short.
 - `journey_a11y.js` and `menu_return.js` compare settings before and after. Haze keeps easing for a few seconds, so wait before comparing.
@@ -90,9 +92,14 @@ Code:
 - An invisible tap area (`::after` with a negative `inset`) inside a scrolling box makes it scroll. In the journey card, extend upwards only.
 - The 2D lite map has its own view. A change to the opening view must be checked there too, including with 2D already saved as the preference.
 - `build.py` matches exact lines in the template, so changing one of them means updating `build.py`.
-- The journey changes the map only through `FX` in `tour.js`: fade out, move, fade in. Anything new a scene shows needs a strength there and in `fxNames`, or it will pop in.
+- The journey changes the map only through `FX` in `tour.js`: fade out, move, fade in. Anything new a scene shows needs a strength there (`FXK`) and in `fxNames`, or it will pop in.
+- Journey scenes are the `TOUR_STEPS` list in `tour.js`. A moment has words (`t`), a place to point at (`at`), either a glowing spot (`act`, `do`) or a button (`go`), and a question (`ask`). `low` keeps more room under the map on phones for a tall pop-out.
+- The scene 4 models are in `machine.js`: `MACHS` holds the words, `machBuild` the shapes. On the 2D map there's no model (`MACH.g` is empty), so anything pointing at it needs a fallback.
+- `controls.minDistance` is raised near the ground (`landmarks.js`), so a close-up scene must be let through there or the camera stops short.
+- `TOUR.i` changes before the moment does, so reset `TOUR.k` with it: a shorter scene otherwise asks for a moment that isn't there.
+- Someone who chose a Northern Ireland town must never read "your kettle" or "your power" beside Britain's figures: check `tNI()` in every new pop-out.
 - "A day in seconds" borrows `VIEW` and `state.scen`. Anything else that borrows them must put them back only if the visitor hasn't changed them meanwhile (`dayTaken`).
-- Journey captions must fit 320x640 and a phone held sideways (844x390) without scrolling; those two sizes fail first.
+- Journey pop-outs must fit 320x640 and a phone held sideways (844x390) without scrolling; those two sizes fail first.
 - The washing-machine line is hidden on purpose while the carbon service is serving an older half-hour.
 
 ## Release steps (check A, step 9, and the publish rules)

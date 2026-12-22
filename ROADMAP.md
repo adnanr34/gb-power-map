@@ -48,7 +48,7 @@ Every open item belongs to one of these releases. Versions run in this order; de
 | v0.17.2 First impressions | 67–72 |
 | v0.18.0 Hands on the grid | 46, 61, 62, 73 (the eight scenes) |
 | Panel study (simulated, done 2026-12-22, built nothing) | What a varied panel would want from the journey. See `PANEL.md`; the owner added its suggestions to v0.18.1 |
-| v0.18.1 The map is the journey | 78–82, 89 (replaces 74–77), with v0.18.0's day, kettle test and street carried over into the new pop-outs |
+| v0.18.1 The map is the journey (built 2026-12-22) | 78–82, 89 (replaces 74–77), with v0.18.0's day, kettle test and street carried over into the new pop-outs |
 | v0.18.2 The rest of the journey | 83–87 |
 | v0.18.3 Nations on the map | 88 |
 | v0.19.0 Pick anything on the map | 41, 64, 66 |
@@ -315,18 +315,21 @@ Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
 
    **Agreed with the owner before building (2026-12-22):** two versions (v0.18.1: the new way of moving, scenes 1 to 5 and item 89; v0.18.2: scenes 6 to 10). No Play button and no postcode search. The high-voltage network and why it exists joins scene 5. Until v0.18.2, the v0.18.0 day, kettle test, street and ending run in the new pop-outs, so v0.18.1 has nine dots.
 
-   Progress: scenes 1 to 3 and the pop-outs are built on the working branch, for the owner to look at. Not published.
+   Built in v0.18.1 (2026-12-22): scenes 1 to 5, item 89, and the older day, kettle test, street and ending moved into the pop-outs. Choices made while building:
+   - Scene 4's animations are one working model per source (`machine.js`), made from simple shapes in the page itself, so they add little to its size and work at every station. The 2D map lists the steps in words instead
+   - On the smallest phones the running model's pop-out leaves out the row of source buttons, so the model stays in view; Back brings them back
+   - The town list is Great Britain's cities and towns from OS Open Names. Northern Ireland isn't in it, so six of its cities were added by hand; a fuller list belongs with item 88
 
    The ten scenes (wording is a draft; reshaped 2026-12-22 around the sources, then after the panel study):
-   - [ ] 78. **1. Your kettle, your guess:** tap the kettle itself in the kitchen. "What's boiling your kettle right now?" The visitor guesses by tapping a source. They can choose their town first, or keep the example street; the choice is optional, stays in their browser and never blocks the start
-   - [ ] 79. **2. It comes from everywhere:** the camera pulls out as light pours in from all over Britain, coloured by source, and the guess meets the answer. The mix bar fills in step with it. It's grey during the journey today (`body.touring #bar`), which the owner took for a fault: keep it in colour. Learn more: "Is it really a mix?" (the grid blends every source, so nobody's kettle has its own power station, and choosing a town doesn't change that)
-   - [ ] 80. **3. Meet the sources:** tap any pin; it lights up its kind, dims the rest and says what it is and how much of the kettle it's boiling. No station is labelled for no reason (the Drax label goes). Say what "Other" is
-   - [ ] 81. **4. How it's made:** the visitor picks the source they want to see inside, sets it going, and can pick another or move on. Nobody has to sit through them all
+   - [x] 78. **1. Your kettle, your guess:** tap the kettle itself in the kitchen. "What's boiling your kettle right now?" The visitor guesses by tapping a source. They can choose their town first, or keep the example street; the choice is optional, stays in their browser and never blocks the start
+   - [x] 79. **2. It comes from everywhere:** the camera pulls out as light pours in from all over Britain, coloured by source, and the guess meets the answer. The mix bar fills in step with it. It's grey during the journey today (`body.touring #bar`), which the owner took for a fault: keep it in colour. Learn more: "Is it really a mix?" (the grid blends every source, so nobody's kettle has its own power station, and choosing a town doesn't change that)
+   - [x] 80. **3. Meet the sources:** tap any pin; it lights up its kind, dims the rest and says what it is and how much of the kettle it's boiling. No station is labelled for no reason (the Drax label goes). Say what "Other" is
+   - [x] 81. **4. How it's made:** the visitor picks the source they want to see inside, sets it going, and can pick another or move on. Nobody has to sit through them all
       - Wind (change the wind and see the output follow), sun (change the sunshine; electricity made directly, with nothing turning), gas and biomass (fuel, heat, spin), nuclear (splitting atoms, heat, spin), hydro (falling water, spin). Anything the visitor changes is a labelled example
       - Point out what most share: something spins a generator (not solar)
       - A learn more for each: "Why not use only wind and solar?" (can cover Scottish wind and full power lines, `R.b6`, estimated), "Why do we still use gas?", "Why can't nuclear go up and down like gas?"
       - The heart of the journey and the most new work: a short, clear animation for each source, close to its model. Detailed models exist for Sizewell B, Drax, Pembroke and Dinorwig; check what a turbine and a solar farm need close up. If the map picks the station, say why this one. Check how each source works against official sources (NESO, DESNZ, the operators)
-   - [ ] 82. **5. The lines that join it all up** (owner's request, 2026-12-22: the transmission network and its purpose, carrying power across, into and out of Britain; was "From over the sea")
+   - [x] 82. **5. The lines that join it all up** (owner's request, 2026-12-22: the transmission network and its purpose, carrying power across, into and out of Britain; was "From over the sea")
       - Across Britain: the map dims and the high-voltage network lights up and flows. Tap a line to see where it runs and roughly how much it's carrying (an estimate; say so). Learn more: "Why do we need such big lines?" (much of the wind is in Scotland and at sea, most people live further south, and when lines are full some wind farms are paid to make less)
       - Into and out of Britain: tap a neighbouring country to see whether it's sending or receiving (live). Learn more: "Why buy power from abroad?"
    (Items 83 to 87 are v0.18.2.)
@@ -336,7 +339,7 @@ Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
    - [ ] 86. **9. Down your street:** through the grid supply point, the substation and the green box to the kitchen, tapping each step as the voltage falls. It's the same example street for every town, labelled as one
    - [ ] 87. **10. Your answer:** the kettle clicks off. The visitor's guess against the answer, "This is the energy mix that boils ten kettles right now", carbon in plain words ("Each unit releases about 205 g of CO₂. That's high for Britain."), cost ("Boiling yours costs about 3p"), and when power is likely to be cleaner (NESO's carbon forecast; say it's a forecast, and leave it out when the service is down)
       - Cost: a two-minute boil is about 0.1 kWh. Confirmed on Ofgem's page (2026-12-22): the price cap's average rate is 26.32p a unit to 31 December 2026 and 32.69p from 1 January to 31 March 2027, for Direct Debit, with no VAT on electricity from 1 October 2026 to 30 June 2027. Show the date; it changes every three months. Learn more: "Why doesn't my bill change every half hour?"; the fuller version stays in v0.25.0
-   - [ ] 89. **Faults the panel met** (seen on the real page, v0.18.0)
+   - [x] 89. **Faults the panel met** (seen on the real page, v0.18.0)
       - Search can't find many sizeable towns (Bradford, Doncaster, Barnsley, Warwick, Aberystwyth, Stornoway). Add a fuller list of UK places from an openly licensed official source, credited in About, without adding much to the page's size. A place on the list needn't be drawn on the map. No postcode search (owner's choice). The official lists (OS Open Names, ONS Index of Place Names) download from hosts this environment doesn't allow yet, so ask the owner to allow one
       - Belfast and Derry/Londonderry are labelled "Town or city (Ireland)" (`XTOWNS` in `ui.js`): say Northern Ireland, and keep Ireland for Dublin
       - Choosing one of those, or a region, leaves the last place's card open. Close it, and give Northern Ireland's places a short card of their own
