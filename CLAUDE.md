@@ -21,6 +21,7 @@ The owner is not a developer. Explain things in plain English, lead every update
 - `tools/snapshot.py` and `.github/workflows/snapshot.yml`: the free scheduled data snapshot.
 - `ROADMAP.md`: the plan, and how every update is checked (sections A, B and C). Read it before starting work.
 - `CHANGELOG.md`: one entry per release, linked to its commit.
+- `PANEL.md`: the simulated panel study behind v0.18.1, with questions for real people.
 
 ## Build
 ```
@@ -70,6 +71,7 @@ Testing tips:
 Read these before building. At the end of every release, add what was learned here (short, specific, one line each) and remove any that are no longer true.
 
 Testing:
+- Try things as a first-time visitor would, starting with their own town: the panel study (`PANEL.md`) found missing towns and a card left open for the wrong place.
 - `beats.js`, `camera.js`, `journey_a11y.js`, `menu_return.js`, `screens_a11y.js` and `journey.js` need `width height tag`; a runner that leaves them out fails with `NaN`.
 - Run at most three test scripts at once. More than that causes time-outs that look like faults; a crash saying "browser has been closed" usually means the runner's own time limit was too short.
 - `journey_a11y.js` and `menu_return.js` compare settings before and after. Haze keeps easing for a few seconds, so wait before comparing.
@@ -80,7 +82,7 @@ Testing:
 
 Design (what the owner told us after trying v0.18.0):
 - The journey must not feel like a slide show on top of the map. The visitor does things on the map, and words appear in pop-outs beside them. Reading is fine at a sensible length, and every scene needs its own way to learn more.
-- The journey answers one question: "Where does the electricity that boils my kettle come from?" The sources, and how each makes electricity, are the story; wires are a small part. It starts and ends in the kitchen.
+- The journey answers one question: "Where does the electricity that powers my kettle come from, and how does it get to my home?" The sources, and how they make electricity, are the main story; the trip home is two scenes near the end. It starts and ends in the kitchen.
 - Don't pick a station for the visitor without saying why (Drax, Pembroke and Dinorwig all looked random), and don't grey out something that's still live.
 
 Code:

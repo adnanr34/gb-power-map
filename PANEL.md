@@ -49,7 +49,7 @@ Each was asked, before seeing the map: *"Where does the electricity that powers 
 - "Other" (7%) isn't explained where it appears
 - On a phone at night, the opening view shows lines and city names but no power stations you can pick out
 
-## What this suggests for v0.18.1 (the owner decides)
+## What this suggests for v0.18.1 (the owner agreed to all of it, 2026-12-22)
 - **Scene 1:** choose your town, or keep the example street. Then guess: "What's boiling your kettle right now?"
 - **Scenes 4 to 6** become one shorter stretch: the visitor picks the source they want to see inside, and can pick another or move on
 - **The trip home** gets two scenes: across the country on the big lines, then down through the street to the kitchen
