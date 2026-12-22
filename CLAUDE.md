@@ -52,13 +52,13 @@ Each script takes `width height tag`. It writes screenshots to `src/tests/out/` 
 | `camera.js` | The camera never jumps (every Next, Back, after moving the map, and closing), the whole-country scenes fit the screen, shade follows the source buttons, and the details window is clear of the panels (skips 3D drawing). Add `a`, `b` or `c` at the end to run one part |
 | `journey_a11y.js` | Restoring settings after the journey, and an axe accessibility audit |
 | `menu_return.js` | ☰ → Main menu mid-journey, restoring settings, and axe |
-| `widths.js` | Six screen widths, for overflow |
+| `widths.js` | Eight screen widths, every journey moment: nothing runs off the side (`node widths.js live.json`; about two minutes) |
 | `settings_a11y.js` | Settings in the menu and panel, axe, Tab trap, Esc |
 | `perf.js` | Triangles and draw calls against the speed budget in ROADMAP.md |
 | `replay_text.js` | Replay text and the no-data note |
 | `lite_map.js` | The 2D lite map |
 | `layout.js` | Seven screen sizes: panels under their buttons, the bar's groups, the folding top card, the hint (skips 3D drawing, so it's quick) |
-| `screens_a11y.js` | Axe on 15 main screens with the carbon service down (`node screens_a11y.js 1280 800 d [live.json]`); takes about a minute |
+| `screens_a11y.js` | Axe on 17 main screens with the carbon service down (`node screens_a11y.js 1280 800 d [live.json]`); takes about a minute |
 | `shots.js` | Not a test: close-up pictures by name (`node shots.js drax,street,cel`; the names are in the file) for judging looks |
 | `visit.js` | A visitor walk-through with the carbon service down (`node visit.js 390 844 adult [live.json]`): prints what each panel says and takes pictures |
 
@@ -66,7 +66,8 @@ Testing tips:
 - The suite is quicker run three scripts at a time in the background (each on its own size). Don't rebuild while it runs, because the scripts load `audit.html`.
 - Blender isn't preinstalled: `pip install bpy` in a virtual environment outside the repo works (5.3.1 needs Python 3.13), and each model script takes seconds.
 - Use `reducedMotion:'reduce'` in screenshot scripts: the software GPU is slow, so camera flights are caught mid-move otherwise.
-- `settings_a11y.js` takes about six minutes at desktop size here (the software GPU draws under one frame a second), so run it in the background. That isn't a fault.
+- All the accessibility scripts skip 3D drawing now, so each takes about a minute or less. Only `smoke.js`, `lite_map.js`, `perf.js` and `perf_moves.js` still draw (two to four minutes each).
+- Wait for a pop-out to finish fading in before an axe audit, or it reports false contrast faults.
 - Keep screenshots few and small (contact sheets), because they use a lot of usage.
 
 ## Lessons learned
