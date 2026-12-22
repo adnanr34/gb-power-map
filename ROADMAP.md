@@ -43,8 +43,10 @@ Every open item belongs to one of these releases. Versions run in this order; de
 | Release | Covers |
 |---|---|
 | v0.17.0 A journey that's easier to follow | 44, 45, 47–53, glossary button, tap-to-explain words |
-| v0.18.0 A journey that flows | 46, short version of the journey |
-| v0.19.0 Your map, your way | 41, 43 |
+| v0.17.1 Quick fixes | 54–60 |
+| Design review (its own session, builds nothing) | See "Design review prompt" below; may change v0.18.0 onwards |
+| v0.18.0 A journey that flows | 46, 61, 62, 63, short version of the journey |
+| v0.19.0 Your map, your way | 41, 43, 64, 65, 66 |
 | v0.20.0 Models finished, lines connected | Typical gas plant and nuclear station, 42 |
 | v0.21.0 Build your own mix | Its own section |
 | v0.22.0 Who runs your network | Items 11 and 19 |
@@ -206,7 +208,7 @@ Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
    These also cover two open items under item 9: colour-blind source colours (23) and "patterns for colour-blind visitors" (24).
 
 
-**Journey and map feedback (next; owner's feedback on v0.16.0, 2026-12-22).** Thirteen points, numbered 41–53 in the order they were given, grouped so that work on the same code or model happens once. Four releases, in this order, before "Build your own mix" (v0.21.0). The causes below were found by reading the code; confirm them on screen before fixing.
+**Journey and map feedback (next; owner's feedback on v0.16.0, 2026-12-22).** Thirteen points, numbered 41–53 in the order they were given, grouped so that work on the same code or model happens once. Four releases, in this order, before "Build your own mix" (v0.21.0). Points 54–66 are the owner's feedback on v0.17.0 (desktop, 2026-12-22): they add v0.17.1 and join v0.18.0 and v0.19.0, with a design review between v0.17.1 and v0.18.0. The causes below were found by reading the code; confirm them on screen before fixing.
 
    **v0.17.0: A journey that's easier to follow (done 2026-12-22).** Testing: A in full; B in full for all six visitors (the journey's interface changes); C is due with this release. **Suggested model: Opus** (layout redesign).
    Build 44 and 45 first, as one design: the other items are written to fit it.
@@ -221,19 +223,37 @@ Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
    - [x] 53. "Inside your home": the heat pump is behind the end house. Move it to the side wall, clear of the car and charger, and label it, the charger and the solar panels. Same Blender file as the street (`street.py`), so rebuild once for 52 and 53
    - [x] Glossary button in the journey, and tap-to-explain words in station cards (from items 3 and 9): use the same pop-out design
 
+   **v0.17.1: Quick fixes.** Testing: A in full; B in full for the curious adult, the older phone and the keyboard and screen-reader visitors, a quick look for the others. **Suggested model: Opus** (camera work).
+   - [ ] 54. Shadows stay when sources are switched off, and some come from models no longer used (Dinorwig shows several). Cause: the soft dark patches under buildings (`buildBlobs` in `stations.js`) are drawn once as a single mesh, never follow the source filters, and keep the patches of the old buildings that the detailed stations replaced. Tie each patch to its source, and replace the old patches when a detailed model loads. Check every detailed station, and the real sun shadows too
+   - [ ] 55. The camera jumps before some moves (2 to 3, 9 to 10, 11 to 12). Cause, measured: `tourFly` lowers the zoom limit before the move starts, so the view snaps from about 246–262 to 210. Every move must start exactly where the camera is, even if the visitor has moved it. Add a test that compares the frames just before and after each press
+   - [ ] 56. Finish leaves the camera where it is. Today the picture shifts as the space kept for the card is removed at once, and the zoom limit comes back
+   - [ ] 57. The details window for a source, line or city opens on the right, not bottom left (desktop). Keep it clear of the top card and its panels
+   - [ ] 58. "Your power's journey" in the map's own menu (☰), not only on the main menu
+   - [ ] 59. Journey wording: "Links across the sea" explains exporting as well as importing, whichever way power is flowing; "Wind heading south" explains curtailment (wind farms asked, and paid, to switch off when the lines are full) in a sentence, with a glossary entry. The full feature stays in v0.24.0. Check the wording against NESO or Ofgem
+   - [ ] 60. "Mixed like water" (step 15): the whole map in frame, including the north of Scotland, and the view stays still while the text changes
+
+   **Design review (after v0.17.1, before v0.18.0; owner's request, 2026-12-22).** A session of its own that builds nothing. The owner finds the app good but too dependent on clicks and reading. It comes after v0.17.1 so known faults don't distract, and before v0.18.0 because it may change the shape of the journey. The prompt is in "Design review prompt" below. **Suggested model: Opus.**
+   - [ ] Review done, direction chosen by the owner, and v0.18.0 onwards updated to match
+
    **v0.18.0: A journey that flows.** Testing: A in full with extra focus on speed; B in full for the curious adult, the older phone and the keyboard and screen-reader visitors. **Suggested model: Opus** (graphics techniques).
-   After v0.17.0, because that release changes the steps being joined.
+   After the design review, which may change the steps being joined. Read its outcome first.
    - [ ] 46. Seamless moves between steps. Cause: pins, lit lines, markers, labels and station layers all switch on or off in a single frame as the 2.2-second camera move starts; only the dark veil fades. Fade each one out, move, then fade the next in; time the camera by distance; load detailed models before the camera sets off. Reduced motion keeps its simple cut
       - 2 to 3: all the pins vanish and every station except wind disappears at once
       - 4 to 5: step 4 shows solar only, so the other stations reappear beside the south-west solar farm while the camera is still there. Bring them back once the camera has left
       - 9 to 10: the pink cables, labels and veil go at once as the camera drops to Drax
       - 11 to 12: the lit network swaps to the border lines and the wind pins grow in at the same moment
       - Check all the other moves too, forwards, with Back, on Play and when pressed quickly. Add a test that captures frames through each move
+   - [ ] 61. Icons and labels that have opened close before the camera moves, in the reverse of how they appeared (part of the same work as 46)
+   - [ ] 62. How power gets from the transmission network to the local one: today it's one sentence in "Read more" of step 13. Add an idea between steps 12 and 13 showing the large substation where the two networks meet, and a glossary entry. Check the voltages and the substation's name against National Grid or NESO
+   - [ ] 63. "Inside your home": moving dots or a glow show power flowing to the heat pump, and through the charger into the car. Camera closer and slightly raised, so the charger is easy to see
    - [ ] A short version of about 6 steps (from item 9's visitor test), offered at the start beside the full journey. Built here because it needs smooth moves between steps that aren't next to each other
 
    **v0.19.0: Your map, your way.** Testing: A in full with extra focus on speed; B in full for all six visitors (new settings). **Suggested model: Opus** (clickable icons across every view, and weather drawing).
    Two new settings, sharing the same work on Settings, saved preferences, share links and the lite map.
    - [ ] 41. Source icons on the main map: a setting that shows the journey's fuel pins, sized by live output with a minimum size, so stations at low or zero output still show (today the journey hides anything under 20 MW). Zero output looks quieter, such as a paler pin. Pins open the station card, follow the layer chips, replay and scenarios, include batteries, and thin out or group where they would overlap. Decide with the owner whether it starts on or off
+   - [ ] 64. Easier selecting: one coloured dot per source, line and city, in its own colour, as the place to press. Today models sit close together, their selection areas overlap, and nothing shows that lines can be pressed. Design it with 41, since the pins could be the dots for sources. Dots need a comfortable tap size on phones, must not crowd the map, and must work by keyboard
+   - [ ] 65. Trial: the label itself expands into the details, beside the right-hand window from 57, so the owner can compare them and choose
+   - [ ] 66. Underground and subsea cables are hard to see: make them brighter and thicker in all three art styles, by day and night, and check them for colour-blind visitors
    - [ ] 43. Weather effects setting: None, Low, Medium, High. High restores the weather from before v0.12.0, which halved and thinned the clouds; Medium is today's look; None hides the effects but keeps the wind figures. At every level, clouds over the map turn see-through, with an outline just visible enough to show they're there (owner's choice, 2026-12-22), so High can have the full number of clouds without hiding stations and lines; clouds out at sea can stay solid. Check the outline in all three art styles, by day and night. Low suits slower devices
 
    **v0.20.0: Models finished, lines connected.** Testing: A in full with extra focus on speed; B in full for the energy-savvy, older-phone and curious-adult visitors; C is due. **Suggested model: Opus** (new models and geometry checks).
@@ -349,6 +369,57 @@ Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
 
 20. **Blender landmarks for other towns** (v0.28.0): Cardiff, Edinburgh, Belfast, Manchester and others, added one town at a time alongside other work, since they're decoration rather than grid information. Seasonal looks (autumn trees, snowy winter, spring flowers) also fit here
    - Checks: each town's file size and triangle count within the budget; loads only when you fly close
+
+## Design review prompt (added 2026-12-22)
+
+Paste into a new session once v0.17.1 is live. It builds nothing.
+
+```
+Act as a Senior Product Designer specialising in interactive data visualisation, scrollytelling and mobile-first UX. Review the GB power map and tell me how to make it something people explore and feel, not something they click and read through. This is a review only: don't change the site, and don't change the roadmap until I've chosen a direction.
+
+THE PROBLEM
+The app is good, but the experience and the journey rely on lots of clicks and reading. In v0.17.0 the journey has 16 steps split into 40 short ideas, so finishing it takes about 40 presses. Challenge that structure; don't just polish it.
+
+START HERE
+- Read CLAUDE.md, ROADMAP.md (including my feedback and v0.17.1 to v0.21.0) and CHANGELOG.md.
+- The live site is https://adnanr34.github.io/gb-power-map/. Use the test kit in src/tests to take screenshots.
+- Look at a phone first (390 x 844), then a small phone (320 px), then desktop (1280 x 800). Keep screenshots few and small.
+- Go through it as three people: a curious adult on a phone with two minutes, a 15-year-old doing homework, and someone who uses only a keyboard or screen reader.
+
+MEASURE FIRST
+- Presses and words on screen for each journey step, and in total.
+- Presses and words before a new visitor sees something interesting.
+- Presses needed to answer: "Where does my power come from right now?", "Is now a good time to run the washing machine?" and "What does Drax burn?"
+- For each journey step, mark whether the map shows the idea or only the text explains it.
+
+REVIEW
+1. The first 30 seconds: is it clear what this is and what to do?
+2. The story: which steps to keep, merge, cut or make optional. What is the one thing people should remember?
+3. Show, don't tell: for each text-heavy step, how could movement, size, colour, sound or something to play with replace the words?
+4. How people move through it: compare scrolling or swiping, dragging a timeline, autoplay, tapping things on the map, and today's Next button. Scrolling and swiping may clash with moving the 3D map, so say how you'd solve that on a phone.
+5. Phone use: thumb reach, tap sizes, one-handed use, how much of the map stays visible.
+6. The main map: finding and selecting sources, lines and cities, and whether the live data is understood at a glance.
+7. The data visuals: are they honest, readable and clear without colour?
+
+RULES FOR YOUR IDEAS
+- They must work in this single-file three.js site, within the speed budget in ROADMAP.md, on older phones and the 2D lite map.
+- Keep it accessible: every gesture needs a keyboard and button alternative, reduced motion must be respected, and sound must be off by default.
+- Keep figures accurate and estimates labelled. Less text must not mean less truth.
+- Say what already works and should stay.
+- Separate what you measured or saw from your professional opinion. You are not real users, so say what should be tested with real people.
+- If you compare with other products or quote research, check it and link it. Don't rely on memory.
+
+GIVE ME, IN PLAIN ENGLISH (I'm not a developer)
+1. Your verdict in three sentences.
+2. The measurements, in a small table.
+3. The five biggest problems, most important first, each with where it happens, why it matters and what you'd do.
+4. Two or three different directions for the journey, with a simple phone and desktop mock-up of each: one modest, one bold. For each, estimate the presses and words compared with today, and give the main risk.
+5. The one you recommend, and why.
+6. A step-by-step outline of the recommended journey: what people see, what they do, and the few words on screen (aim for 20 or fewer per moment).
+7. Quick wins, and how your ideas would change v0.18.0, v0.19.0 and later releases: what to add, change, move or drop.
+
+Then stop and ask me which direction I want. Once I choose, update ROADMAP.md to match. Don't build anything in this session.
+```
 
 ## Also done 2026-12-21 (release v0.11.0)
 - [x] Phone layout: slimmer top bar (search behind an icon), two-row stats bar with icon buttons; Help moved into the ☰ Menu and duplicate buttons removed
