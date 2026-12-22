@@ -4,7 +4,7 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the map's main menu and About panel matches the newest entry here.
 
-## v0.16.0 (22 December 2026, commit pending)
+## v0.16.0 (22 December 2026, commit [bb7f8f3](https://github.com/adnanr34/gb-power-map/commit/bb7f8f3))
 Polish: the best-known stations, your street, the two other art styles and the wind get their finishing touches, and the carbon question has an answer even when the carbon service is down.
 - **Carbon figure when the service is down:** the Carbon Intensity service has been failing since 19 December. The map now says so and shows its own figure, marked as an estimate, in the bottom bar, the full mix panel, the text view and the end of the journey. It multiplies the live mix by the service's own published carbon factor for each fuel (links to Norway, Belgium and Denmark are left out because it publishes none for them). Tested against 658 half-hours the service published on 14 days between August and December 2026, it was typically within 15 g, 9 times in 10 within 27 g, and gave the same low/moderate/high rating 82% of the time. The service's own figure comes back by itself when it recovers.
 - **"Is now a good time to run the washing machine?"** The full mix panel and the text view now answer in a plain sentence, but only when the figures are less than an hour old.
