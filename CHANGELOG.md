@@ -4,7 +4,7 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the map's main menu and About panel matches the newest entry here.
 
-## v0.17.1 (22 December 2026)
+## v0.17.1 (22 December 2026, commit [59989e8](https://github.com/adnanr34/gb-power-map/commit/59989e8))
 Quick fixes: a steadier camera in the journey, tidier shadows, and details on the right.
 - **Camera:** every move in the journey starts exactly where the camera is, even if you've moved the map. Starting, going back and closing the journey no longer make the picture jump, the haze eases in and out, and the map stays still while the text changes within a step.
 - **Finish and ×:** the camera stays where it is. If that's further out than usual, the normal zoom limit returns as you zoom back in.
