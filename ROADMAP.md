@@ -34,7 +34,7 @@ For every release people will see, Claude takes on these visitors, tries a set o
 Typical tasks: "Where does my power come from right now?", "Is now a good time to run the washing machine?", "Which countries are sending us power?", "Why is Scotland's power going south?", "Find Drax and say what it burns". This is a simulation: it catches most problems early but isn't a substitute for real visitors, so the feedback button (item 16) will add real views later.
 
 ### C. Every five items
-Done 2026-12-20 with the v0.10.0 release (see item 9) and 2026-12-21 with v0.15.0 (speed the same as v0.14.0: about 2.0 million triangles and 360–410 draw calls in the normal view; zero accessibility issues on 14 screens at desktop and phone sizes), and 2026-12-22 with v0.16.0 (about 2.1 million triangles and 370–420 draw calls in the normal view; 10 screens audited at desktop and phone sizes, one button label fixed, now zero issues). Next due after five more items. A full check-up like item 1: speed on desktop and phone against the baseline, a full accessibility audit, and a review of the whole site as a first-time visitor.
+Done 2026-12-20 with the v0.10.0 release (see item 9) and 2026-12-21 with v0.15.0 (speed the same as v0.14.0: about 2.0 million triangles and 360–410 draw calls in the normal view; zero accessibility issues on 14 screens at desktop and phone sizes), and 2026-12-22 with v0.16.0 (about 2.1 million triangles and 370–420 draw calls in the normal view; 10 screens audited at desktop and phone sizes, one button label fixed, now zero issues). Next due with v0.17.0, then v0.20.0. A full check-up like item 1: speed on desktop and phone against the baseline, a full accessibility audit, and a review of the whole site as a first-time visitor.
 
 ## Next up
 
@@ -70,7 +70,7 @@ Done 2026-12-20 with the v0.10.0 release (see item 9) and 2026-12-21 with v0.15.
    - [x] Loading screen: title, a spinning wind turbine and a moving bar that keep animating while the map is built, and short grid facts while it downloads
    - [x] First-visit welcome: what the map shows, how to move around (touch or mouse wording), replay and sky buttons, the GB-only note, and buttons to start, read about the data or open the text view. Shown as a main menu on every visit (since 2026-12-20), styled as a full-screen game-style title screen with an offshore wind farm spinning at live wind speed, and How it works and About the data as in-menu screens; skipped for shared links and the no-WebGL view; keyboard and screen-reader friendly
    - [x] About panel (from Help, the welcome, or "About" in the stats bar): Great Britain vs the UK and Northern Ireland's all-island market; where each number comes from, tagged measured, declared, estimated, modelled or illustrated; a glossary (MW vs GWh, capacity, load factor, interconnector, transmission vs distribution, rooftop solar, pumped storage, carbon intensity); a not-official note; credits and licences; a privacy note
-   - [ ] Still to do: tap-to-explain words in station cards linking to the glossary; Elexon's attribution wording was checked on its licence page in v0.15.0 (year and licence link added)
+   - [ ] Moved to v0.17.0: tap-to-explain words in station cards linking to the glossary; Elexon's attribution wording was checked on its licence page in v0.15.0 (year and licence link added)
 4. **Free automatic data refresh** (done 2026-12-20)
    - [x] A GitHub Actions job (free for public repositories) runs the snapshot script every half hour and saves the latest figures, the last 24 hours and the carbon data to a separate `data` branch, replacing a single commit each time so the repository doesn't grow and the site isn't rebuilt
    - [x] The map uses that saved file whenever it can't reach Elexon directly, including for the replay. No Claude usage involved
@@ -80,7 +80,7 @@ Done 2026-12-20 with the v0.10.0 release (see item 9) and 2026-12-21 with v0.15.
    - [x] First five, made with Blender for their existing plots and loaded only when you fly close (one 170 KB file): Drax (twelve cooling towers, boiler house, turbine hall, 259 m chimney, four biomass domes, a pellet train), Sizewell B (the white dome, turbine hall, stack, and the closed Sizewell A blocks), Hinkley Point C under construction (two EPR reactors, the giant ring crane, tower cranes, steel turbine-hall frames, site cabins), Pembroke (five gas turbine units with boilers and stacks, seawater forebay), Dinorwig (the slate-quarried mountain with its reservoir on top and the lake below)
    - [x] Steam and red aviation lights move to the new chimneys and towers; no extra drawing cost until you're near them; older browsers keep the simpler versions
    - [x] Onshore and offshore wind turbines (with item 6)
-   - [ ] Next: a typical gas plant and nuclear station used across many sites, then more individual stations
+   - [ ] Moved to v0.20.0: a typical gas plant and nuclear station used across many sites. Later: more individual stations
 6. **Wind speed and direction indicator** (done 2026-12-20)
    - [x] Wind readout with a compass: a chip in the top panel and a Wind panel (speed in mph, Beaufort description, direction, windiest and calmest places, wind farm output and share of capacity)
    - [x] Local wind arrows on the map (switch on in the Wind panel), longer and warmer-coloured in stronger wind
@@ -123,14 +123,14 @@ Done 2026-12-20 with the v0.10.0 release (see item 9) and 2026-12-21 with v0.15.
    - [x] Journey v6 (2026-12-21, release v0.11.0): fuel pins replace the columns (icon per fuel, sized by output with a minimum); long views along Land's End to John o' Groats; a halo round the houses in "Mixed like water"; an interactive 50 Hz stop (moving wave, supply-and-demand balance, a "half a million kettles" test with batteries and pumped hydro responding)
    - [ ] Other ways to show generators, still to consider: sized circles, regional stacked bars, animated smoke or spinning parts scaled by output, a one-source spotlight, patterns for colour-blind visitors
    - [x] From the visitor test: colour-blind source colours done in v0.12.0 (item 23: hydro teal, imports muted magenta, biomass olive). Gas and battery fixed in v0.12.1 (battery is now indigo). Mix-bar slices got icons and the top three labels in v0.13.0 (item 24)
-   - [ ] From the visitor test: 16 steps is still long on a phone and most cards scroll there; consider a "short version" (about 6 steps)
+   - [ ] From the visitor test: 16 steps is still long on a phone and most cards scroll there; a "short version" (about 6 steps) is planned in v0.18.0
    - [x] The live carbon figure depends on the Carbon Intensity service, which had no new data after 17:30 on 19 December 2026; since v0.16.0 the map shows its own labelled estimate until the service publishes again. Later: add factors for the Norway, Belgium and Denmark links if an official source is found
-   - [ ] Later: spoken narration, a glossary button in the card, and more example places (a farm, a factory)
+   - [ ] Later: spoken narration and more example places (a farm, a factory)
 
 
 **Choosing a model (added 2026-12-21).** Each release suggests one, to save usage. Rule of thumb: if the change is already clearly specified and mostly mechanical (colours, sizes, wording, moving a label), use **Sonnet**. If Claude must work out how (new 3D models, new graphics techniques, new features with calculations, layout redesigns, app-wide accessibility, stubborn bugs), use **Opus**. **Haiku** is for questions and text-only edits such as roadmap notes, not releases. Switch with `/model`. Switch up to Opus mid-session if the same fix takes two or more tries, a result looks wrong without a clear reason, tests or the speed check keep failing, or Claude starts guessing. Switching down for the changelog and publishing steps is fine.
 
-**Visual design update (next; from the design review of 2026-12-21).** An expert-style review of the look, the interface and the 3D models (the Low poly style was left out) found that the scenery, especially the clouds, terrain and red labels, competes with the electricity data. Five releases, in this order, before item 10:
+**Visual design update (done 2026-12-22; from the design review of 2026-12-21).** An expert-style review of the look, the interface and the 3D models (the Low poly style was left out) found that the scenery, especially the clouds, terrain and red labels, competes with the electricity data. Five releases, in this order, before item 10:
 
    **v0.12.0: Calmer, grounded map (done 2026-12-21).** Testing: A in full; B in full for the colour-blind, older-phone and curious-adult visitors **Suggested model: Sonnet** (clearly specified tuning).
    - [x] 1. Clouds: about half as many, thinner and slightly see-through, mostly offshore and at the edges; they fade when zooming in or when a card or journey step is open
@@ -185,7 +185,43 @@ Done 2026-12-20 with the v0.10.0 release (see item 9) and 2026-12-21 with v0.15.
    These also cover two open items under item 9: colour-blind source colours (23) and "patterns for colour-blind visitors" (24).
 
 
-**Build your own mix (owner's request, 2026-12-21; after the visual design update; replaces the earlier wind-speed-only idea).** A hypothetical scenario where every source has its own dial and the visitor shares out Britain's demand between them, seeing the result on the map.
+**Journey and map feedback (next; owner's feedback on v0.16.0, 2026-12-22).** Thirteen points, numbered 41–53 in the order they were given, grouped so that work on the same code or model happens once. Four releases, in this order, before "Build your own mix". The causes below were found by reading the code; confirm them on screen before fixing.
+
+   **v0.17.0: A journey that's easier to follow.** Testing: A in full; B in full for all six visitors (the journey's interface changes); C is due with this release. **Suggested model: Opus** (layout redesign).
+   Build 44 and 45 first, as one design: the other items are written to fit it.
+   - [ ] 44. Phones: the card can take up to 52% of the screen height and its text scrolls without an obvious sign. Aim for about a third at most, with one short idea at a time and no scrolling at normal text size on a 390 px phone. Longer detail goes behind a clear "Read more"
+   - [ ] 45. Desktop: the card sits bottom right with all its text, so visitors read instead of looking at the map. Replace long text with pop-out labels: short labels with a thin line to the thing they describe, shown one or two at a time as the visitor presses Next. A slim caption keeps the title, Back, Play and Next. The labels must follow the camera, stay on screen, be read out by screen readers, and have a text equivalent in the 2D lite map
+   - [ ] 47. "Storing power with water": the line "Giant batteries cover shorter bursts" isn't clear. Reword to say that battery sites do the same job as the lake but run flat sooner, and what they're doing now. Check typical running times against official sources before quoting hours
+   - [ ] 48. "Links across the sea": say "pink cables" instead of "mauve", and remove "the same colour as imports in the mix". Check that the cables look pink to people, not purple
+   - [ ] 49. "From station to grid": remove the "Pull back to see the network" button. The first Next zooms out to the network, the second moves on, and Back reverses it. (Today Next skips the network view altogether unless the button is pressed first)
+   - [ ] 50. "Fifty times a second": split into short beats: what 50 Hz is, the live reading, then the kettle test on its own. During the test the text is one line at a time beside the dial, each stage waits long enough to be read (today the whole test runs in 12 seconds) or for the visitor to press Next, and the pins appear after the line that explains them
+   - [ ] 51. "Wind heading south": the key shows wind farms as a blue bar, like a line. Show the wind pin there instead. Check every other key in the journey for the same problem
+   - [ ] 52. "Down to your street": pop-out labels on the model for the 33 kV pole line, the primary substation (33,000 to 11,000 volts), the underground cable and the green box, named "distribution substation" (11,000 to 230 volts). Networks also call it a secondary substation; use one name throughout, including the text view and glossary
+   - [ ] 53. "Inside your home": the heat pump is behind the end house. Move it to the side wall, clear of the car and charger, and label it, the charger and the solar panels. Same Blender file as the street (`street.py`), so rebuild once for 52 and 53
+   - [ ] Glossary button in the journey, and tap-to-explain words in station cards (from items 3 and 9): use the same pop-out design
+
+   **v0.18.0: A journey that flows.** Testing: A in full with extra focus on speed; B in full for the curious adult, the older phone and the keyboard and screen-reader visitors. **Suggested model: Opus** (graphics techniques).
+   After v0.17.0, because that release changes the steps being joined.
+   - [ ] 46. Seamless moves between steps. Cause: pins, lit lines, markers, labels and station layers all switch on or off in a single frame as the 2.2-second camera move starts; only the dark veil fades. Fade each one out, move, then fade the next in; time the camera by distance; load detailed models before the camera sets off. Reduced motion keeps its simple cut
+      - 2 to 3: all the pins vanish and every station except wind disappears at once
+      - 4 to 5: step 4 shows solar only, so the other stations reappear beside the south-west solar farm while the camera is still there. Bring them back once the camera has left
+      - 9 to 10: the pink cables, labels and veil go at once as the camera drops to Drax
+      - 11 to 12: the lit network swaps to the border lines and the wind pins grow in at the same moment
+      - Check all the other moves too, forwards, with Back, on Play and when pressed quickly. Add a test that captures frames through each move
+   - [ ] A short version of about 6 steps (from item 9's visitor test), offered at the start beside the full journey. Built here because it needs smooth moves between steps that aren't next to each other
+
+   **v0.19.0: Your map, your way.** Testing: A in full with extra focus on speed; B in full for all six visitors (new settings). **Suggested model: Opus** (clickable icons across every view, and weather drawing).
+   Two new settings, sharing the same work on Settings, saved preferences, share links and the lite map.
+   - [ ] 41. Source icons on the main map: a setting that shows the journey's fuel pins, sized by live output with a minimum size, so stations at low or zero output still show (today the journey hides anything under 20 MW). Zero output looks quieter, such as a paler pin. Pins open the station card, follow the layer chips, replay and scenarios, include batteries, and thin out or group where they would overlap. Decide with the owner whether it starts on or off
+   - [ ] 43. Weather effects setting: None, Low, Medium, High. High restores the weather from before v0.12.0, which halved and thinned the clouds; Medium is today's look; None hides the effects but keeps the wind figures. Alternative from the owner to decide first: keep the clouds full but change how solid they are over the map. Low suits slower devices
+
+   **v0.20.0: Models finished, lines connected.** Testing: A in full with extra focus on speed; B in full for the energy-savvy, older-phone and curious-adult visitors; C is due. **Suggested model: Opus** (new models and geometry checks).
+   The line check comes last, once every planned model change is in.
+   - [ ] A typical gas plant and a typical nuclear station in Blender, used across many sites (from item 5)
+   - [ ] 42. Lines that don't connect to anything. Write a check that lists every line and cable end (overhead, underground, undersea, wind farm and interconnector) and its distance and height gap from the substation, station or landing point it should meet, then fix the gaps and look at each one close up in all three art styles. Keep the check in the test kit so later model changes can't break it
+
+
+**v0.21.0: Build your own mix (owner's request, 2026-12-21; after the journey and map feedback; replaces the earlier wind-speed-only idea).** It reuses the main-map pins from v0.19.0 and the checked lines from v0.20.0. A hypothetical scenario where every source has its own dial and the visitor shares out Britain's demand between them, seeing the result on the map.
    **Suggested model: Opus** (new feature with calculations that must be fair and accurate).
    - [ ] A "Build your own mix" panel next to the existing scenarios, starting from the live mix, with one dial per source: offshore wind, onshore wind, solar, nuclear, gas, biomass, hydro, batteries and pumped storage, and imports (coal left out: Britain's last coal plant closed in 2024)
    - [ ] Getting to 100%: demand stays at the live figure and the dials share it out. A running total shows "100%" in green, or how much is missing or over. Two ways to balance: "auto-balance" (raising one source nudges the unlocked others down in proportion; a padlock keeps a source fixed) or manual, where the map shows a gap or surplus until it adds up
@@ -267,6 +303,8 @@ Done 2026-12-20 with the v0.10.0 release (see item 9) and 2026-12-21 with v0.15.
 - [ ] Low poly follow-ups: carbon map and snow/wet weather on the low-poly ground; low-poly versions of towns and landmarks if the style is kept
 
 ## Why this order (2026-12-20)
+
+- Updated 2026-12-22: the owner's journey and map feedback goes first, because it fixes what visitors meet today. Within it, the journey's layout comes before its transitions, the pins come before "Build your own mix" (which needs them), and the line check comes after the last model change.
 
 - Items 1 to 4 are done and item 5 has started. The wind indicator comes next, with Blender turbine models.
 - Blender power stations, wind and batteries moved up: Blender makes these much better, and stations are what the map is about.
