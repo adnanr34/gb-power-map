@@ -80,7 +80,7 @@ Testing:
 
 Design (what the owner told us after trying v0.18.0):
 - The journey must not feel like a slide show on top of the map. The visitor does things on the map, and words appear in pop-outs beside them. Reading is fine at a sensible length, and every scene needs its own way to learn more.
-- The journey's goal: people leave understanding how electricity reaches their home. It starts and ends in their kitchen.
+- The journey answers one question: "Where does the electricity that boils my kettle come from?" The sources, and how each makes electricity, are the story; wires are a small part. It starts and ends in the kitchen.
 - Don't pick a station for the visitor without saying why (Drax, Pembroke and Dinorwig all looked random), and don't grey out something that's still live.
 
 Code:
