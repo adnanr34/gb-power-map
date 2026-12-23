@@ -12,7 +12,7 @@ The map is the journey: words now appear in pop-outs on the map, and you move on
 - **3. Meet the sources:** tap any pin, or a button, to see what it is and how much of your kettle it's boiling. "Other" is explained at last.
 - **4. How it's made:** a small working model, opened up, rises out of a real station. Set gas, wind, nuclear, solar, hydro or biomass going, change the wind, the sunshine or the power, and see how many kettles it could boil. Those figures are examples, and labelled as such.
 - **5. The lines that join it all up:** tap any big power line to see where it runs and roughly how much it's carrying, then tap a neighbouring country to see whether it's sending or receiving.
-- **The day, the kettle test, the street and the ending** carry over from v0.18.0 into the new pop-outs. They get their own redesign in v0.18.2.
+- **The day, the kettle test, the street and the ending** carry over from v0.18.0 into the new pop-outs. They get their own redesign in a later release.
 - **Find your town:** search and the journey now know about 1,430 towns and cities, up from 33, including Bradford, Doncaster, Warwick, Aberystwyth and Stornoway. Welsh and Gaelic names work too. (Names: Ordnance Survey, Open Government Licence.)
 - **Better cards:** a town's card says where its power comes from and the nearest big sources. A station's card says how it works in one line.
 - **Northern Ireland:** Belfast and Derry/Londonderry are no longer labelled as Ireland. Its cities have their own card, and the journey says plainly that they're on a separate grid.

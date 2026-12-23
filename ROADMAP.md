@@ -49,8 +49,9 @@ Every open item belongs to one of these releases. Versions run in this order; de
 | v0.18.0 Hands on the grid | 46, 61, 62, 73 (the eight scenes) |
 | Panel study (simulated, done 2026-12-22, built nothing) | What a varied panel would want from the journey. See `PANEL.md`; the owner added its suggestions to v0.18.1 |
 | v0.18.1 The map is the journey (built 2026-12-22) | 78–82, 89 (replaces 74–77), with v0.18.0's day, kettle test and street carried over into the new pop-outs |
-| v0.18.2 The rest of the journey | 83–87 |
-| v0.18.3 Nations on the map | 88 |
+| v0.18.2 Room to read | 90–98 (the owner's feedback on scenes 1 to 5, 2026-12-23) |
+| v0.18.3 The rest of the journey | 83–87, 99 |
+| v0.18.4 Nations on the map | 88 |
 | v0.19.0 Pick anything on the map | 41, 64, 66 |
 | v0.20.0 Models finished, lines connected | Typical gas plant and nuclear station, 42 |
 | v0.21.0 Build your own mix | Its own section; also where the journey ends |
@@ -313,7 +314,7 @@ Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
 
    Before building, show the owner the full script (what you do, what you read, and the learn-more question and answer for all ten scenes) and scenes 1 to 3 as pictures on a phone and on desktop. If it's too much for one session, build the new way of moving and scenes 1 to 5, with item 89, first, and the rest as the next version.
 
-   **Agreed with the owner before building (2026-12-22):** two versions (v0.18.1: the new way of moving, scenes 1 to 5 and item 89; v0.18.2: scenes 6 to 10). No Play button and no postcode search. The high-voltage network and why it exists joins scene 5. Until v0.18.2, the v0.18.0 day, kettle test, street and ending run in the new pop-outs, so v0.18.1 has nine dots.
+   **Agreed with the owner before building (2026-12-22):** two versions (v0.18.1: the new way of moving, scenes 1 to 5 and item 89; v0.18.2, now v0.18.3: scenes 6 to 10). No Play button and no postcode search. The high-voltage network and why it exists joins scene 5. Until v0.18.3, the v0.18.0 day, kettle test, street and ending run in the new pop-outs, so v0.18.1 has nine dots.
 
    Built in v0.18.1 (2026-12-22): scenes 1 to 5, item 89, and the older day, kettle test, street and ending moved into the pop-outs. Choices made while building:
    - Scene 4's animations are one working model per source (`machine.js`), made from simple shapes in the page itself, so they add little to its size and work at every station. The 2D map lists the steps in words instead
@@ -332,13 +333,16 @@ Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
    - [x] 82. **5. The lines that join it all up** (owner's request, 2026-12-22: the transmission network and its purpose, carrying power across, into and out of Britain; was "From over the sea")
       - Across Britain: the map dims and the high-voltage network lights up and flows. Tap a line to see where it runs and roughly how much it's carrying (an estimate; say so). Learn more: "Why do we need such big lines?" (much of the wind is in Scotland and at sea, most people live further south, and when lines are full some wind farms are paid to make less)
       - Into and out of Britain: tap a neighbouring country to see whether it's sending or receiving (live). Learn more: "Why buy power from abroad?"
-   (Items 83 to 87 are v0.18.2.)
+   (Items 83 to 87 are v0.18.3.)
    - [ ] 83. **6. A day in seconds:** drag the sun across the sky, or a strip at thumb height, and see which sources would boil the kettle at breakfast, noon, teatime and 3am. The wholesale price moves with it: "Electricity cost 13p a unit at 10pm. By 4:30pm it was 17p." Say that wholesale is what suppliers pay. Free from Elexon every half hour (`/balancing/pricing/market-index`, £ per MWh; ignore rows priced 0; checked 2026-12-22 from the command line, so check it from a browser too), and add it to the saved snapshot
    - [ ] 84. **7. Everyone boils a kettle:** the map's beat stumbles. Hold to call in the fast sources: all the batteries and pumped hydro stations, not Dinorwig alone. Learn more: "What happens if they're too slow?", with August 2019. Confirmed in Ofgem's report (read 2026-12-22): the beat fell below 48.8 Hz, about 1.15 million customers lost power, and supply was restored within 45 minutes. The example stays labelled as simplified
+      - Owner's feedback (2026-12-23): the scene never says why anyone should care about 50 Hz. Say it in the pop-out itself, not only behind the question: if the beat falls too far, some areas are cut off automatically to protect the rest, as in August 2019
+      - Owner's feedback: Dinorwig gets a label and the batteries get nothing. Label the batteries too, and show them acting first
    - [ ] 85. **8. Across the country:** the ride home begins. Leave from the source giving the most right now (say so) and ride the big lines to the substation nearest the visitor's town, or to the example street. The route is an illustration, not a trace of their own power. Learn more: "Why so many volts?"
-   - [ ] 86. **9. Down your street:** through the grid supply point, the substation and the green box to the kitchen, tapping each step as the voltage falls. It's the same example street for every town, labelled as one
+   - [ ] 86. **9. Down your street:** through the grid supply point, the substation and the green box to the kitchen, tapping each step as the voltage falls. It's the same example street for every town, labelled as one; item 99 places it by the visitor's town
    - [ ] 87. **10. Your answer:** the kettle clicks off. The visitor's guess against the answer, "This is the energy mix that boils ten kettles right now", carbon in plain words ("Each unit releases about 205 g of CO₂. That's high for Britain."), cost ("Boiling yours costs about 3p"), and when power is likely to be cleaner (NESO's carbon forecast; say it's a forecast, and leave it out when the service is down)
       - Cost: a two-minute boil is about 0.1 kWh. Confirmed on Ofgem's page (2026-12-22): the price cap's average rate is 26.32p a unit to 31 December 2026 and 32.69p from 1 January to 31 March 2027, for Direct Debit, with no VAT on electricity from 1 October 2026 to 30 June 2027. Show the date; it changes every three months. Learn more: "Why doesn't my bill change every half hour?"; the fuller version stays in v0.25.0
+      - Owner's feedback (2026-12-23): the finish is abrupt, with no conclusion and no satisfying loop. Come back to the same kitchen where it began, let the kettle click off, and answer the opening question in a sentence or two (where it came from, how it got here) before offering what to do next
    - [x] 89. **Faults the panel met** (seen on the real page, v0.18.0)
       - Search can't find many sizeable towns (Bradford, Doncaster, Barnsley, Warwick, Aberystwyth, Stornoway). Add a fuller list of UK places from an openly licensed official source, credited in About, without adding much to the page's size. A place on the list needn't be drawn on the map. No postcode search (owner's choice). The official lists (OS Open Names, ONS Index of Place Names) download from hosts this environment doesn't allow yet, so ask the owner to allow one
       - Belfast and Derry/Londonderry are labelled "Town or city (Ireland)" (`XTOWNS` in `ui.js`): say Northern Ireland, and keep Ireland for Dublin
@@ -348,9 +352,31 @@ Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
    - Northern Ireland: someone choosing a town there is told plainly that it shares a separate grid with Ireland, and what this map can and can't answer for them. Never show Britain's mix as theirs
    - Reading and pace: nothing moves on by itself. A screen-reader visitor gets the same story and the same choices in words, including the guess
 
-   **v0.18.2: The rest of the journey.** Items 83 to 87 above. Testing: A in full with extra focus on speed; B in full for all six visitors, including the test of the goal. **Suggested model: Opus**.
+   **v0.18.2: Room to read.** The owner tried v0.18.1 (2026-12-23), likes the new interactive journey and its flow, and asked for these changes to scenes 1 to 5. Testing: A in full with extra focus on speed; B in full for all six visitors. **Suggested model: Opus** (new camera moves and animation).
+   - [ ] 90. **Ask for the town first:** the journey opens by asking where the visitor is from, with a clear "Use the example street" button beside it. Still optional, and still kept only in their browser. The street itself moves in item 99. Item 78 made the choice a small button; this replaces that
+   - [ ] 91. **Glossary words underlined:** every word the glossary defines is underlined the first time it appears in each pop-out and answer, and tapping it shows the definition. Only three are today (`gw_` in `tour.js`)
+   - [ ] 92. **The guess and the answer are clearer:** someone who guessed gas was taken to wind farms and thought it was a fault. It wasn't: the glowing pin goes to whatever is making the most, and wind had overtaken gas. Make the result the headline ("Not quite: it's wind right now") and say why the pin goes there
+   - [ ] 93. **Sources that are resting still show:** tapping solar after dark shows no pins, because `tPins` leaves out stations making under 20 MW. Show them faded and labelled as resting, on the 3D and 2D maps. Don't make them look closed
+   - [ ] 94. **A more dynamic angle in "How it's made":** the camera looks almost side-on and never moves (`machCam`). Use a lower, three-quarter view with a slow drift. Keep it still with reduced motion, keep the labels on their parts, and keep the pop-out off the model on every screen size
+   - [ ] 95. **Solar in plain words:** "Light knocks electricity loose" is too cryptic. Use "Sunlight sets electricity flowing", and check the other machine labels for the same fault
+   - [ ] 96. **Fly in to the power line:** in scene 5 the whole country is always in view, so the chosen line is too small to see. Move in to that line and its two ends, and offer a way back out to choose another. This is the place not to fit all of Britain on the screen (`camera.js` checks that it does, so change that check for this moment only)
+   - [ ] 97. **Name the cables:** in "Into and out of Britain", label each cable on the map with its country. Several share a country, and they must not collide on a phone
+   - [ ] 98. **Time to read, in every scene.** The owner found all the pop-outs too quick. Measured on v0.18.1 (15 of 16 moments, phone and desktop): they never moved, changed or closed by themselves in about four seconds of watching, but the glowing spot starts pulsing the moment the words appear, although the words take about 3 to 12 seconds to read; they fade in 0.16 seconds; and in place replies (kettle on, machine started, every kettle on) swap in under 0.03 seconds
+      - Words first, then the invitation: the glowing spot and the yellow button stay calm until there's been time to read, longer for longer text. They still work straight away for quick readers, and for keyboard and screen-reader visitors
+      - Slower fades, and a clear change when new words replace old ones
+      - Words stay while the map sets off, so a tap doesn't snatch them away (today they close before the camera moves, and `motion.js` checks that, so update it)
+      - Make going back to reread clearer than the small arrow
+      - "A day in seconds" runs for about 40 seconds, not 22 (`DAY_S`), with the pause button easier to spot
+      - A pacing test: for every moment, how long after the words the spot starts to pulse against the reading time, and that nothing moves or closes by itself
 
-   **v0.18.3: Nations on the map.** Testing: A in full; B in full for the energy-savvy, colour-blind and curious-adult visitors. **Suggested model: Opus** (estimates that must be fair).
+   **v0.18.3: The rest of the journey.** Items 83 to 87 above, with the owner's feedback added to 84 and 87, and item 99. Testing: A in full with extra focus on speed; B in full for all six visitors, including the test of the goal. **Suggested model: Opus**.
+   - [ ] 99. **The street in the visitor's own town** (owner's request, 2026-12-23): choose Glasgow, and the kitchen and street are placed there. With no town, the usual spot is used
+      - Medium difficulty. Today `buildHome` picks one quiet, flat spot when the map loads (`homeSpot`), levels the ground there (`homeLevel`) and never moves. It needs to put the old ground back, find a clear spot at the edge of the chosen town, level that, and move the model, its label, its lights and the trees around it
+      - Keep clear of stations, substations, power lines, the coast, and the detailed London and Glasgow models
+      - It's still the same example street, labelled as one. Towns in Northern Ireland keep the usual spot, because they're on a separate grid
+      - Moving it must be quick, never happen while it's in view, and work when the town is changed mid-journey
+
+   **v0.18.4: Nations on the map.** Testing: A in full; B in full for the energy-savvy, colour-blind and curious-adult visitors. **Suggested model: Opus** (estimates that must be fair).
    - [ ] 88. A label for each of England, Scotland, Wales, Northern Ireland and Ireland, showing power made and power used, where data allows (owner's request, 2026-12-22). Call the set "UK nations and Ireland"
       - England, Scotland, Wales: no public live figures by nation were found (Elexon's demand figures are for all of Great Britain). Power made: add up the map's own stations. Power used: share out live demand by the government's yearly figures (Energy Trends, "Electricity generation and supply in Scotland, Wales, Northern Ireland and England"). Label both as estimates, and check them against the modelled Scottish border flow
       - Northern Ireland and Ireland: the grid operators' dashboard (smartgriddashboard.com) covers each separately. Not yet checked: whether its data can be read by a program and reused. If not, show only the cable flows already on the map, and say so

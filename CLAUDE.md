@@ -85,10 +85,13 @@ Testing:
 - In screenshot scripts, set `localStorage['gbmap.liteAsked']='1'`, or the "Switch to 2D map" offer covers the page.
 - To test large browser text, use the DevTools call `Page.setFontSizes` (standard 32) before the page loads.
 
-Design (what the owner told us after trying v0.18.0):
+Design (what the owner told us after trying v0.18.0 and v0.18.1):
 - The journey must not feel like a slide show on top of the map. The visitor does things on the map, and words appear in pop-outs beside them. Reading is fine at a sensible length, and every scene needs its own way to learn more.
 - The journey answers one question: "Where does the electricity that powers my kettle come from, and how does it get to my home?" The sources, and how they make electricity, are the main story; the trip home is two scenes near the end. It starts and ends in the kitchen.
 - Don't pick a station for the visitor without saying why (Drax, Pembroke and Dinorwig all looked random), and don't grey out something that's still live.
+- Give people time to read. A pop-out that never moves still feels rushed if something pulses for the next tap as soon as the words appear.
+- When the map does something the visitor didn't choose (a pin that isn't their guess, a source with no pins after dark), say why there and then, or it looks like a fault.
+- Move the camera to what's being talked about; the whole country needn't always be in view.
 
 Code:
 - Type sizes are in `rem`. Don't set a font size on `html`, or every `rem` shrinks with it.
