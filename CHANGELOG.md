@@ -4,7 +4,7 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the map's main menu and About panel matches the newest entry here.
 
-## v0.18.2 (23 December 2026)
+## v0.18.2 (23 December 2026, commit [b4c2f17](https://github.com/adnanr34/gb-power-map/commit/b4c2f17))
 Room to read: a calmer pace, and clearer answers in the first five scenes.
 - **Time to read, in every scene:** nothing glows for your next tap until you've had time to read. Words fade in and out gently, the last scene's words stay up while the map sets off, and "A day in seconds" plays more slowly, with a bigger pause button. The Back button has its name on it.
 - **Your town first:** the journey opens by asking where your kettle is, with "Use the example street" beside it. It's still optional, and kept only in your browser.
