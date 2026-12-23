@@ -66,6 +66,7 @@ function rpNote(){const H=HIST.H,el=$('rpNote');if(!H){el.textContent=HIST.st===
 async function rpOpen(o){o=o??$('rp').hidden;$('rp').hidden=!o;$('rpBtn').setAttribute('aria-expanded',o);$('rpBtn').classList.toggle('on',o);
  if(!o){rpStop();if(VIEW)rpSet(RP.i,true);return}
  if(!state.ui.bar){state.ui.bar=true;syncUI()}
+ if(HIST.H)drawSpark();
  const stale=HIST.src==='direct'&&HIST.H&&Date.now()-(HIST.H.t0+HIST.H.n*HIST.H.step)>20*60e3;
  if(HIST.st==='loading'||(HIST.H&&!stale))return;
  HIST.st='loading';$('rpRange').disabled=!HIST.H;$('rpPlay').disabled=!HIST.H;rpNote();

@@ -60,12 +60,20 @@ const CI_DOWN='The Carbon Intensity service has no figure for this time';
 const CI_STOPS=[[0,0x1f9e8f],[90,0x7fc35a],[170,0xf2c14e],[250,0xee7b3a],[340,0xc8423a]];
 // colour-blind-friendly option: blue to brown with steady steps in lightness, so neighbouring levels stay distinct with red-, green- or blue-weak sight
 const CB_PAL={std:{ci:[0x1f9e8f,0x7fc35a,0xf2c14e,0xee7b3a,0xc8423a],ln:[0x5ad8ff,0xfff27a,0xff4a3d]},cb:{ci:[0x1d5fa8,0x5aa3d8,0xe8dc9a,0xe08b2c,0x8f3a14],ln:[0x3f8fd6,0xf2e06a,0xb5470f]}};
+// the sources' colours. The second set was picked by a search for the greatest difference between every pair, as seen with red-, green- and blue-weak sight,
+// while each still shows up on dark land and on the cream panels (colours.js checks both)
+const SRC_PAL={std:Object.fromEntries(Object.keys(TYPES).map(k=>[k,TYPES[k].c])),cb:{off:'#48b4fa',on:'#a6d9ea',nuc:'#6e3fb7',gas:'#f18941',bio:'#746814',hyd:'#116e86',sol:'#f0ce35',ic:'#f54acb'}};
+function srcPal(){const P=SRC_PAL[CB?'cb':'std'];if(TYPES.nuc.c===P.nuc)return;const c=new THREE.Color();
+ for(const k in P){TYPES[k].c=P[k];c.set(P[k]);TM[k].color.copy(c);SACC[k].color.copy(c);SACC[k].emissive.copy(c);SRING[k].color.copy(c).lerp(new THREE.Color(0x8c8c88),.3);const b=document.querySelector(`#types [data-t="${k}"]`);if(b)b.style.setProperty('--c',P[k])}
+ tWindCol=TYPES.off.c;SITES.forEach(s=>{const l=labels.find(l=>l.site===s);if(l)l.el.style.setProperty('--c',TYPES[s.t].c)});
+ for(const[S,rest]of[[BEA.ms,''],[BEA.rm,1]])for(const k in S){S[k].material.map=pinTex(k,srcCol(k),rest);S[k].material.needsUpdate=true}
+ buildSearch();if(R.byType)update();if(HIST.H)drawSpark();if(TOUR.i>=0){if(FX.cur.streams)tourStreams(true);if(!TOUR.ask&&(TOUR.i||TOUR.k)){TOUR.html='';tourText(true)}}LITE.dirty=true}
 let CB=false;try{CB=localStorage.getItem('gbmap.cb')==='1'}catch(e){}
 function cbGrads(){const c=new THREE.Color();$('heatGrad').style.background=`linear-gradient(90deg,${[0,.2,.4,.6,.8,1].map(f=>'#'+loadColor(f,c).getHexString()).join(',')})`;
  $('ciGrad').style.background=`linear-gradient(90deg,${CI_STOPS.map(s=>'#'+new THREE.Color(s[1]).getHexString()).join(',')})`}
 function setCB(on,save){CB=!!on;const P=CB_PAL[CB?'cb':'std'];P.ci.forEach((h,i)=>CI_STOPS[i][1]=h);cLo.setHex(P.ln[0]);cMid.setHex(P.ln[1]);cHi.setHex(P.ln[2]);
  if(save)try{localStorage.setItem('gbmap.cb',CB?'1':'0')}catch(e){}
- const t=$('cbT');if(t)t.checked=CB;cbGrads();if(typeof paintLines==='function')paintLines();ciPaint(true);if(typeof renderMix==='function')renderMix();if(selected&&typeof renderCard==='function')renderCard()}
+ const t=$('cbT');if(t)t.checked=CB;cbGrads();srcPal();if(typeof paintLines==='function')paintLines();ciPaint(true);if(typeof renderMix==='function')renderMix();if(selected&&typeof renderCard==='function')renderCard()}
 function ciColor(v,c=new THREE.Color()){const S=CI_STOPS;if(v<=S[0][0])return c.setHex(S[0][1]);for(let i=1;i<S.length;i++)if(v<=S[i][0]){const f=(v-S[i-1][0])/(S[i][0]-S[i-1][0]);return c.setHex(S[i-1][1]).lerp(new THREE.Color(S[i][1]),f)}return c.setHex(S[S.length-1][1])}
 function ciGrid(){if(CIG)return CIG;const g=new Uint8Array(HW*HH),sd=CI_SEEDS.map(([id,lo,la])=>{const[x,z]=P(lo,la);return[id,x,z]}),cs={};
  for(let j=0;j<HH;j++)for(let i=0;i<HW;i++){const k=j*HW+i;if(HY[k]<=.05)continue;const x=HM.x0+i*HST,z=HM.z0+j*HST;let b=1e9,id=0;
@@ -95,13 +103,13 @@ function ciTile(){const n=state.scen==='live'&&ciNow();if(!n)return'';const ad=c
  if(n.est)return`<div class="citile est"><b><i style="background:${ciSwatch(n.v)}"></i>About ${n.v} g</b>CO₂/kWh, ${CI_IDX[n.idx]} (our estimate) ${say}<span class="cisay">Worked out from the mix below, as the Carbon Intensity service has no figure. Usually within about 30 g.</span></div>`;
  return`<div class="citile est"><b><i style="background:${ciSwatch(n.v)}"></i>${n.v} g</b>CO₂/kWh, ${CI_IDX[n.idx]||'national'} ${say}<button type="button" class="ciShow" aria-pressed="${!!state.ci}">${state.ci?'Hide map':'Show on map'}</button></div>`}
 const CI_FN={biomass:'Biomass',coal:'Coal',imports:'Imports',gas:'Gas',nuclear:'Nuclear',other:'Other',hydro:'Hydro',solar:'Solar',wind:'Wind'},
- CI_FC={biomass:TYPES.bio.c,coal:TYPES.coal.c,imports:TYPES.ic.c,gas:TYPES.gas.c,nuclear:TYPES.nuc.c,other:'#b7b0a0',hydro:TYPES.hyd.c,solar:TYPES.sol.c,wind:TYPES.off.c};
+ CI_FT={biomass:'bio',coal:'coal',imports:'ic',gas:'gas',nuclear:'nuc',hydro:'hyd',solar:'sol',wind:'off'},ciFC=f=>CI_FT[f]?TYPES[CI_FT[f]].c:f==='other'?'#b7b0a0':'#ccc';
 function ciCard(S_){const k=ciSlot(),id=S_.id;if(k<0)return`<div class="ct"><i></i>${gw_('carbon','Carbon intensity')}</div><h2>${esc(S_.name)}</h2><p class="mute">No carbon data for this time.</p>`;
  const v=CI.r[k][id-1],ix=CI.ri[k][id-1],mix=CI.m[k][id-1].map((p,i)=>[CI.fuels[i],p]).filter(a=>a[1]>=.5).sort((a,b)=>b[1]-a[1]),n=ciNat();
  return`<div class="ct" style="--c:${ciSwatch(v)}"><i></i>${gw_('carbon','Carbon intensity')}</div><h2>${esc(S_.name)}</h2>
   <div class="kv"><span>${VIEW?'At '+ukTime(VIEW.at):ciAsOf()?'At '+ciAsOf()+' (latest)':'Now'}</span><b>${v} g CO₂/kWh</b></div><div class="kv"><span>Rating</span><b>${esc(CI_IDX[ix]||'–')}</b></div>
   ${n?`<div class="kv"><span>GB average</span><b>${n.v} g CO₂/kWh</b></div>`:''}
-  <div class="cimix" aria-label="Generation mix in this region">${mix.map(([f,p])=>`<span style="flex-basis:${p}%;background:${CI_FC[f]||'#ccc'}" title="${CI_FN[f]||f} ${p}%"></span>`).join('')}</div>
+  <div class="cimix" aria-label="Generation mix in this region">${mix.map(([f,p])=>`<span style="flex-basis:${p}%;background:${ciFC(f)}" title="${CI_FN[f]||f} ${p}%"></span>`).join('')}</div>
   <p class="mute">${mix.slice(0,4).map(([f,p])=>`${CI_FN[f]||f} ${Math.round(p)}%`).join(' · ')}</p>
   <p class="mute">Half-hourly regional estimate from the <a href="https://carbonintensity.org.uk/" target="_blank" rel="noopener">Carbon Intensity API</a> (NESO). Region outlines on the map are approximate.</p>`}
 function buildCI(){$('ciT').onchange=e=>setCI(e.target.checked);

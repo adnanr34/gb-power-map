@@ -51,8 +51,9 @@ Every open item belongs to one of these releases. Versions run in this order; de
 | v0.18.1 The map is the journey (built 2026-12-22) | 78–82, 89 (replaces 74–77), with v0.18.0's day, kettle test and street carried over into the new pop-outs |
 | v0.18.2 Room to read | 90–98 (the owner's feedback on scenes 1 to 5, 2026-12-23) |
 | v0.18.3 A closer look (built 2026-12-23) | 100–103, 105, 106 (the owner's ideas after v0.18.2, 2026-12-23) |
-| v0.18.4 The rest of the journey | 83–87, 99, 104 |
-| v0.18.5 Nations on the map | 88 |
+| v0.18.4 What the visitors noticed (built 2026-12-23) | 107–111 (findings from playing the six visitors in v0.18.3) |
+| v0.18.5 The rest of the journey | 83–87, 99, 104 |
+| v0.18.6 Nations on the map | 88 |
 | v0.19.0 Pick anything on the map | 41, 64, 66 |
 | v0.20.0 Models finished, lines connected | Typical gas plant and nuclear station, 42 |
 | v0.21.0 Build your own mix | Its own section; also where the journey ends |
@@ -315,7 +316,7 @@ Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
 
    Before building, show the owner the full script (what you do, what you read, and the learn-more question and answer for all ten scenes) and scenes 1 to 3 as pictures on a phone and on desktop. If it's too much for one session, build the new way of moving and scenes 1 to 5, with item 89, first, and the rest as the next version.
 
-   **Agreed with the owner before building (2026-12-22):** two versions (v0.18.1: the new way of moving, scenes 1 to 5 and item 89; v0.18.2, now v0.18.4: scenes 6 to 10). No Play button and no postcode search. The high-voltage network and why it exists joins scene 5. Until v0.18.4, the v0.18.0 day, kettle test, street and ending run in the new pop-outs, so v0.18.1 has nine dots.
+   **Agreed with the owner before building (2026-12-22):** two versions (v0.18.1: the new way of moving, scenes 1 to 5 and item 89; v0.18.2, now v0.18.5: scenes 6 to 10). No Play button and no postcode search. The high-voltage network and why it exists joins scene 5. Until v0.18.4, the v0.18.0 day, kettle test, street and ending run in the new pop-outs, so v0.18.1 has nine dots.
 
    Built in v0.18.1 (2026-12-22): scenes 1 to 5, item 89, and the older day, kettle test, street and ending moved into the pop-outs. Choices made while building:
    - Scene 4's animations are one working model per source (`machine.js`), made from simple shapes in the page itself, so they add little to its size and work at every station. The 2D map lists the steps in words instead
@@ -334,7 +335,7 @@ Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
    - [x] 82. **5. The lines that join it all up** (owner's request, 2026-12-22: the transmission network and its purpose, carrying power across, into and out of Britain; was "From over the sea")
       - Across Britain: the map dims and the high-voltage network lights up and flows. Tap a line to see where it runs and roughly how much it's carrying (an estimate; say so). Learn more: "Why do we need such big lines?" (much of the wind is in Scotland and at sea, most people live further south, and when lines are full some wind farms are paid to make less)
       - Into and out of Britain: tap a neighbouring country to see whether it's sending or receiving (live). Learn more: "Why buy power from abroad?"
-   (Items 83 to 87 are v0.18.4.)
+   (Items 83 to 87 are v0.18.5.)
    - [ ] 83. **6. A day in seconds:** drag the sun across the sky, or a strip at thumb height, and see which sources would boil the kettle at breakfast, noon, teatime and 3am. The wholesale price moves with it: "Electricity cost 13p a unit at 10pm. By 4:30pm it was 17p." Say that wholesale is what suppliers pay. Free from Elexon every half hour (`/balancing/pricing/market-index`, £ per MWh; ignore rows priced 0; checked 2026-12-22 from the command line, so check it from a browser too), and add it to the saved snapshot
    - [ ] 84. **7. Everyone boils a kettle:** the map's beat stumbles. Hold to call in the fast sources: all the batteries and pumped hydro stations, not Dinorwig alone. Learn more: "What happens if they're too slow?", with August 2019. Confirmed in Ofgem's report (read 2026-12-22): the beat fell below 48.8 Hz, about 1.15 million customers lost power, and supply was restored within 45 minutes. The example stays labelled as simplified
       - Owner's feedback (2026-12-23): the scene never says why anyone should care about 50 Hz. Say it in the pop-out itself, not only behind the question: if the beat falls too far, some areas are cut off automatically to protect the rest, as in August 2019
@@ -372,7 +373,7 @@ Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
 
    **Choices made in v0.18.2, agreed with the owner before building (2026-12-23):** glossary words have light dotted underlines, common ones such as "power" and "grid" included; hollow pins show only for the source that was tapped; cables sending power out and stations pumping water uphill are called that, not "resting"; where names would collide, a country with two cables gets one label ("France · 2 cables"); the last scene's words stay for about the first second of a move. On the very smallest phones the map moves to the chosen country's cables, because the whole country no longer fits above the pop-out. Item 98 covers all nine scenes, so v0.18.4 needs only to keep to it (`pace.js` checks).
 
-   **v0.18.3: A closer look.** The owner's ideas after v0.18.2 went live (2026-12-23), as a release of their own before the rest of the journey (agreed 2026-12-23), so v0.18.4's scenes are built with the closer view and the new tapping rule from the start. Before building, show the owner pictures of the closer view on a phone and on desktop. Testing: A in full with extra focus on speed; B in full for all six visitors. **Suggested model: Opus** (new models and camera moves).
+   **v0.18.3: A closer look.** The owner's ideas after v0.18.2 went live (2026-12-23), as a release of their own before the rest of the journey (agreed 2026-12-23), so v0.18.5's scenes are built with the closer view and the new tapping rule from the start. Before building, show the owner pictures of the closer view on a phone and on desktop. Testing: A in full with extra focus on speed; B in full for all six visitors. **Suggested model: Opus** (new models and camera moves).
    - [x] 100. **More than a kettle:** show up to five things that use electricity in the home. Suggested: kettle, fridge (already drawn), TV, washing machine, phone charger. The kettle stays the thread of the story; tapping another says what it uses compared with a kettle. Check typical figures against an official source. Fits with item 63's "Inside your home" (v0.26.0), so build it to be reused there
    - [x] 101. **The kettle wobbles while it boils:** a slight wobble with its steam, from the moment it's switched on, so the tap clearly did something. Still with reduced motion, where the light and steam show it instead. It stops when the kettle clicks off (87)
    - [x] 102. **Scene 2 from closer in, and explained better:** the whole country is in view (`camK:'gb'`), so the flow is hard to see. Use a closer, tilted view with the streams coming towards the visitor's town, big enough to see their colours. Say what the moving lights are, what the colours mean and where they're going. The lights are an illustration: every source feeds one shared grid, so never suggest a power station is sending power to one house
@@ -382,7 +383,15 @@ Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
 
    **Choices made in v0.18.3, agreed with the owner before building (2026-12-23):** the pin in scene 2 goes to a big station near the visitor's town, not the biggest in the country, so it's on the screen; for a town in Northern Ireland the lights go to the example street and the words say why; the whole country is still shown for "See all the lines"; scene 6 is a little further out than the rest. Household figures come from the government's Household Electricity Survey (2010–11), the newest official measured source found, and the pop-out gives its date; the phone charger is our own estimate. Look for newer figures in v0.26.0.
 
-   **v0.18.4: The rest of the journey.** Items 83 to 87 above, with the owner's feedback added to 84 and 87, and items 99 and 104. Keep to v0.18.3's closer view (103) and its rule of not repeating instructions (105). Testing: A in full with extra focus on speed; B in full for all six visitors, including the test of the goal. **Suggested model: Opus**.
+   **v0.18.4: What the visitors noticed.** Five fixes the owner asked for after reading the visitors' feedback on v0.18.3 (2026-12-23), as a small release before the rest of the journey.
+   - [x] 107. The colour-blind setting covers the power sources too. The standard colours are unchanged
+   - [x] 108. The falling number in the kettle test is said in words for screen readers
+   - [x] 109. The busiest line, and any station that doesn't report its own output, are labelled as our estimate
+   - [x] 110. No scene asks the same question twice
+   - [x] 111. Area-wide solar and wind sites are called groups of farms
+   - [ ] Smaller points from the same feedback, not yet placed: say how big a boil the kitchen comparisons assume, and that the survey covers homes in England (both suit v0.26.0); keep scene 4 on the wind farm lit up in scene 2; a small colour key on the smallest phones; and a loading test on a slow connection
+
+   **v0.18.5: The rest of the journey.** Items 83 to 87 above, with the owner's feedback added to 84 and 87, and items 99 and 104. Keep to v0.18.3's closer view (103) and its rule of not repeating instructions (105). Testing: A in full with extra focus on speed; B in full for all six visitors, including the test of the goal. **Suggested model: Opus**.
    - [ ] 99. **The street in the visitor's own town** (owner's request, 2026-12-23): choose Glasgow, and the kitchen and street are placed there. With no town, the usual spot is used
       - Medium difficulty. Today `buildHome` picks one quiet, flat spot when the map loads (`homeSpot`), levels the ground there (`homeLevel`) and never moves. It needs to put the old ground back, find a clear spot at the edge of the chosen town, level that, and move the model, its label, its lights and the trees around it
       - Keep clear of stations, substations, power lines, the coast, and the detailed London and Glasgow models
@@ -390,7 +399,7 @@ Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
       - Moving it must be quick, never happen while it's in view, and work when the town is changed mid-journey
    - [ ] 104. **Tap the equipment to move on (with 85 and 86):** on the way home, the visitor taps the thing itself (grid supply point, substation, green box, meter) and the camera goes to the next, in place of the yellow button. Keyboard, screen-reader and 2D map visitors get the same steps
 
-   **v0.18.5: Nations on the map.** Testing: A in full; B in full for the energy-savvy, colour-blind and curious-adult visitors. **Suggested model: Opus** (estimates that must be fair).
+   **v0.18.6: Nations on the map.** Testing: A in full; B in full for the energy-savvy, colour-blind and curious-adult visitors. **Suggested model: Opus** (estimates that must be fair).
    - [ ] 88. A label for each of England, Scotland, Wales, Northern Ireland and Ireland, showing power made and power used, where data allows (owner's request, 2026-12-22). Call the set "UK nations and Ireland"
       - England, Scotland, Wales: no public live figures by nation were found (Elexon's demand figures are for all of Great Britain). Power made: add up the map's own stations. Power used: share out live demand by the government's yearly figures (Energy Trends, "Electricity generation and supply in Scotland, Wales, Northern Ireland and England"). Label both as estimates, and check them against the modelled Scottish border flow
       - Northern Ireland and Ireland: the grid operators' dashboard (smartgriddashboard.com) covers each separately. Not yet checked: whether its data can be read by a program and reused. If not, show only the cable flows already on the map, and say so

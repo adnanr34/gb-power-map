@@ -457,7 +457,7 @@ const loadColor=(f,out)=>f<.6?out.copy(cLo).lerp(cMid,f/.6):out.copy(cMid).lerp(
 
 /* ---------- labels: few, zoom-aware, never overlapping ---------- */
 const labelsEl=$('labels'),labels=[];
-const APPVER='0.18.3';   // the release number, shown in the menu and About; matches CHANGELOG.md
+const APPVER='0.18.4';   // the release number, shown in the menu and About; matches CHANGELOG.md
 let LBLF=null,FOGX=0;   // when set (by the journey), decides which labels show
 function addLabel(text,cls,pos,prio,show){const el=document.createElement('div');el.className='lb '+cls;el.textContent=text;labelsEl.appendChild(el);const L={el,pos,prio,show,vis:false,w:0,h:0,text,cls};labels.push(L);return L}
 const v3=new THREE.Vector3(),placed=[];
@@ -599,7 +599,7 @@ function start(data){
  // labels
  const show=(fn)=>z=>state.labels==='off'?0:fn(z);
  for(const c of CITIES){const w=c[3];const L=addLabel(c[0],'city',new THREE.Vector3(c.x,c.top,c.z),100+w*10,z=>selected===c?2:state.labels==='off'?0:w>=(z>120?2:z>80?1:z>50?.55:state.labels==='all'?0:.3)?1:0);L.el.onclick=()=>select({city:Object.assign(c,{foot:1.1,y:groundY(c.x,c.z)})})}
- for(const s of SITES){const L=addLabel(s.name,'site',new THREE.Vector3(s.x,s.top+.4,s.z),s.mw/100,z=>{if(!state.f[s.t])return 0;if(selected===s||hovered===s)return 2;if(state.labels==='off')return 0;return(state.labels==='all'?(z<70&&s.mw>=800||z<38):(z<38&&s.mw>=1200||z<20))?1:0});L.el.style.setProperty('--c',TYPES[s.t].c)}
+ for(const s of SITES){const L=addLabel(s.name,'site',new THREE.Vector3(s.x,s.top+.4,s.z),s.mw/100,z=>{if(!state.f[s.t])return 0;if(selected===s||hovered===s)return 2;if(state.labels==='off')return 0;return(state.labels==='all'?(z<70&&s.mw>=800||z<38):(z<38&&s.mw>=1200||z<20))?1:0});L.site=s;L.el.style.setProperty('--c',TYPES[s.t].c)}
  for(const s of SITES.filter(s=>s.t==='ic'))addLabel(s.country,'country',new THREE.Vector3(s.cx,.5,s.cz),90,show(z=>state.f.ic&&z<170?1:0));
  for(const n of nodeList){const L=addLabel(n.name,'site',new THREE.Vector3(n.x,n.y+1,n.z),0,()=>selected===n||hovered===n?2:0);L.node=1;L.el.style.setProperty('--c','#a7acb0')}
  const lineLbl=addLabel('','flow',new THREE.Vector3(),0,()=>selected&&selected.kv!==undefined?2:0);

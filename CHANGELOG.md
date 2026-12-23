@@ -4,6 +4,14 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the map's main menu and About panel matches the newest entry here.
 
+## v0.18.4 (23 December 2026)
+What the visitors noticed: five fixes from playing the six visitors in v0.18.3.
+- **Colours that are easier to tell apart:** the colour-blind setting now covers the power sources too: the moving lights, pins, bar, charts and labels. Before, wind and nuclear looked almost the same to many people with red-green colour blindness. "Is it really a mix?" says where the setting is.
+- **The kettle test in words:** screen readers now hear the beat fall from 50 to 49.83 hertz, and climb back.
+- **Estimates say so:** the busiest line is now called our estimate, and so is a station's output when it doesn't report its own.
+- **New questions:** "What if it slowed too far?", "How fast can they help?" and "What else is on the street?" replace questions that came round twice.
+- **Groups of farms:** a whole area's solar or wind farms are no longer described as if they were one site.
+
 ## v0.18.3 (23 December 2026, commit [776bdd9](https://github.com/adnanr34/gb-power-map/commit/776bdd9))
 A closer look: the journey moves in close, so you can see what it's talking about.
 - **Closer views:** the map now flies to your town, the source, the line or the cable being talked about, instead of showing all of Britain from far away. Drag the map to see the rest.
