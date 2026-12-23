@@ -12,7 +12,8 @@ module.exports=async(W,H,o={})=>{const b=await chromium.launch({args:['--use-gl=
  await p.goto('http://127.0.0.1:8765/audit.html',{timeout:90000});await p.waitForFunction(()=>!document.getElementById('loading'),null,{timeout:120000});
  await p.evaluate(o=>{if(!o.draw)__W().renderer.render=()=>{};if(o.lite){const c=document.getElementById('liteT');c.checked=true;c.dispatchEvent(new Event('change'))}document.getElementById('wlGo').click()},o);
  // the pop-out is showing and nothing is moving
- p.ready=(t=15000)=>p.waitForFunction(()=>__W().SAY.on&&!__W().tw()&&!__W().FX.q,null,{timeout:t,polling:60}).then(()=>true,()=>false);
+ // (and the reading time is treated as over, so labels open; pass slow to leave the clock alone)
+ p.ready=(t=15000,slow)=>p.waitForFunction(()=>__W().SAY.on&&!__W().SAY.bye&&!__W().tw()&&!__W().FX.q,null,{timeout:t,polling:60}).then(()=>slow||p.evaluate(()=>{__W().SAY.r=99}).then(()=>true),()=>false);
  p.at=()=>p.evaluate(()=>__W().TOUR.i+'.'+__W().TOUR.k);p.go=async(i,k=0,src)=>{await p.evaluate(([i,k,src])=>{const w=__W();if(w.TOUR.i<0)w.tourStart(0);if(src)w.TOUR.src=src;w.tourGo(i,k)},[i,k,src]);return p.ready()};
  p.click$=s=>p.evaluate(s=>document.querySelector(s).click(),s);p.end=()=>b.close();
  let fails=0;p.ok=(n,c,x='')=>{if(!c)fails++;console.log(c?'ok  ':'FAIL',n,x)};p.fails=()=>fails;return p}

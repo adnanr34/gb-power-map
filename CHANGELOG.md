@@ -4,6 +4,17 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the map's main menu and About panel matches the newest entry here.
 
+## v0.18.2 (23 December 2026)
+Room to read: a calmer pace, and clearer answers in the first five scenes.
+- **Time to read, in every scene:** nothing glows for your next tap until you've had time to read. Words fade in and out gently, the last scene's words stay up while the map sets off, and "A day in seconds" plays more slowly, with a bigger pause button. The Back button has its name on it.
+- **Your town first:** the journey opens by asking where your kettle is, with "Use the example street" beside it. It's still optional, and kept only in your browser.
+- **Your guess gets a straight answer:** "You're right" or "Not quite: it's wind right now", then why the glowing pin is where it is.
+- **Tap any underlined word:** every word in the glossary is underlined the first time it appears in a pop-out or an answer.
+- **Resting sources still show:** tap solar after dark and its pins are there, drawn hollow. Cables sending power out and stations pumping water uphill say so.
+- **How it's made:** the models are seen from a three-quarter angle that drifts slowly (it stays still with reduced motion). The labels are in plainer words: "Sunlight sets electricity flowing".
+- **Fly in to a power line:** the map moves in to the line you choose and names both ends. "See all the lines" takes you back out.
+- **The cables have names:** each cable abroad is labelled with its country.
+
 ## v0.18.1 (22 December 2026, commit [cbdc5a1](https://github.com/adnanr34/gb-power-map/commit/cbdc5a1))
 The map is the journey: words now appear in pop-outs on the map, and you move on by touching things instead of pressing Next.
 - **A new way through:** something on the map glows, you tap it, and the map answers. The card that sat over the map has gone. What's left is a small strip: nine dots, Back, Skip and ×. Every scene has a question to open, such as "Why not use only wind and solar?"

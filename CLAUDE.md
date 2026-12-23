@@ -45,6 +45,7 @@ Each script takes `width height tag`. It writes screenshots to `src/tests/out/` 
 | `journey.js` | Every moment of the journey at one size: the pop-out fits without scrolling, stays off the panels and the glowing spot, its question opens and closes, labels stay clear (`node journey.js 390 844 m 0-8 live.json [lite]`; about 25 seconds, skips 3D drawing) |
 | `beats.js` | How the journey behaves: buttons, glowing spots, Back, Skip, dots, the machines, lines and countries on both maps, the day, the 50 Hz pulse, keyboard, glossary, town search and cards (`node beats.js 1280 800 d live.json`; add `a`, `b` or `c` to run one part) |
 | `motion.js` | Moves between scenes, frame by frame on its own clock: nothing changes while visible, labels close before the camera moves, stations never pop in or out (skips 3D drawing). `node motion.js 390 780 m pics 0-3` saves real frames of those moves to look at |
+| `pace.js` | Time to read: the glowing spot waits for the words, the old words stay as they were while the map sets off, and nothing changes by itself (`node pace.js 390 844 m live.json 0-3`, then `4-8`; about a minute each) |
 | `cases.js` | What every pop-out and answer says live, in each what-if and in a replay; flags long ones (over 55 words) and bad figures (quick) |
 | `visitors.js` | Not a test: the six visitors of check B go through the whole journey their own way (`node visitors.js live.json [adult|student|savvy|keyboard|oldphone|colour]`); prints everything each one reads and counts touches and words, for judging the goal |
 | `perf_moves.js` | The heaviest frame in each move, and the page's own time per frame while the day plays |
@@ -83,6 +84,8 @@ Testing:
 - Test what a visitor does out of order: press the same scene button twice, choose a what-if or 24h mid-scene, switch 2D/3D mid-journey. The v0.18.0 code review found faults in all of these that the ordinary walk-throughs missed.
 - A screenshot taken too soon can show stripes across the 3D map: it's a half-drawn frame. Wait about 10 seconds.
 - In screenshot scripts, set `localStorage['gbmap.liteAsked']='1'`, or the "Switch to 2D map" offer covers the page.
+- In the test page, `p.ready()` skips the reading time and `p.ready(ms,true)` keeps it. A script that presses the next thing must wait for the glowing spot or a button first, or it fails now and then.
+- `innerText` is empty while a pop-out is fading in; use `textContent` to compare words.
 - To test large browser text, use the DevTools call `Page.setFontSizes` (standard 32) before the page loads.
 
 Design (what the owner told us after trying v0.18.0 and v0.18.1):
@@ -91,6 +94,7 @@ Design (what the owner told us after trying v0.18.0 and v0.18.1):
 - Don't pick a station for the visitor without saying why (Drax, Pembroke and Dinorwig all looked random), and don't grey out something that's still live.
 - Give people time to read. A pop-out that never moves still feels rushed if something pulses for the next tap as soon as the words appear.
 - When the map does something the visitor didn't choose (a pin that isn't their guess, a source with no pins after dark), say why there and then, or it looks like a fault.
+- Answer a guess in the headline first, then explain. Something with nothing to show (solar at night) must still show where it is.
 - Move the camera to what's being talked about; the whole country needn't always be in view.
 
 Code:
@@ -108,6 +112,10 @@ Code:
 - `TOUR.i` changes before the moment does, so reset `TOUR.k` with it: a shorter scene otherwise asks for a moment that isn't there.
 - Someone who chose a Northern Ireland town must never read "your kettle" or "your power" beside Britain's figures: check `tNI()` in every new pop-out.
 - "A day in seconds" borrows `VIEW` and `state.scen`. Anything else that borrows them must put them back only if the visitor hasn't changed them meanwhile (`dayTaken`).
+- Going to another scene must freeze the old words (`sayHold`) before anything else changes, or they are rewritten in front of the reader. The day scene did this in both directions.
+- A scene that zooms in to one thing must fix which thing it is (`TOUR.ln`, `TOUR.cty`), because the "busiest" can change when live figures refresh.
+- A button that keeps the visitor in the same moment must give keyboard focus back to itself (`SAY.fid`).
+- Labels on the map (`TAGS`) only name places that can be seen, so check each screen size for missing ones as well as colliding ones.
 - Journey pop-outs must fit 320x640 and a phone held sideways (844x390) without scrolling; those two sizes fail first.
 - The washing-machine line is hidden on purpose while the carbon service is serving an older half-hour.
 

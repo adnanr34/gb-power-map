@@ -55,14 +55,16 @@ function liteDraw(dt){const cv=LITE.cv,x=LITE.cx,dpr=Math.min(devicePixelRatio,2
  LITE.dirty=false;LITE.drawn=performance.now()}
 // the journey's pins and streams of light, drawn flat
 function liteScene(x,W,H){
- if(BEA.on){const L=[];for(const key of BEA.keys)for(const p of BEA.by[key]){const v=BEA.cap?p.s.mw||0:p.s.out||0;if(v>=20)L.push([v,key,p])}L.sort((a,b)=>(a[1]===BEA.sel)-(b[1]===BEA.sel)||b[0]-a[0]);
-  for(const[v,key,p]of L){const[a,b]=liteS(p.x,p.z),h=15+Math.sqrt(v)*.42;if(a<-h||b<0||a>W+h||b>H+h)continue;const T=key==='wind'?tWindCol:(META[key]||TYPES[key]).c;x.globalAlpha=BEA.sel&&key!==BEA.sel?.25:1;x.drawImage(pinCan(key,T),a-h*.4,b-h,h*.8,h)}x.globalAlpha=1}
+ if(BEA.on){const L=[];for(const key of BEA.keys)for(const p of BEA.by[key]){const v=BEA.cap?p.s.mw||0:p.s.out||0;if(v>=20||beaRest(key))L.push([Math.max(0,v),key,p,v<20])}L.sort((a,b)=>(a[1]===BEA.sel)-(b[1]===BEA.sel)||b[0]-a[0]);
+  for(const[v,key,p,rest]of L){const[a,b]=liteS(p.x,p.z),h=15+Math.sqrt(v)*.42;if(a<-h||b<0||a>W+h||b>H+h)continue;const T=key==='wind'?tWindCol:(META[key]||TYPES[key]).c;x.globalAlpha=BEA.sel&&key!==BEA.sel?.25:rest?.9:1;x.drawImage(pinCan(key,T,rest?1:''),a-h*.4,b-h,h*.8,h)}x.globalAlpha=1}
  const S=TOUR.streams;if(S&&FX.cur.streams){const[hx,hy]=liteS(...tourTo()),t=wxReduce?0:performance.now()/1e3;
   for(let k=0;k<S.n;k+=5){const p=S.P[k];if(p.o>TOUR.fill)continue;const[a,b]=liteS(p.x,p.z),f=(t*.16+p.ph)%1,d=Math.hypot(hx-a,hy-b);x.fillStyle=p.c;x.beginPath();x.arc(a+(hx-a)*f,b+(hy-b)*f-Math.sin(Math.PI*f)*d*.12,2.6,0,6.283);x.fill()}
   x.beginPath();x.arc(hx,hy,9,0,6.283);x.fillStyle='#ffd24a';x.fill();x.lineWidth=2.5;x.strokeStyle='#5a4300';x.stroke()}}
 // the journey's view on the flat map: the same place, in the middle of the space the card leaves
-function liteTour([x,z,d,,,,fit]){const V=LITE.V,[a,b,c,e]=tourSpace(),w=innerWidth,h=innerHeight;
+function liteTour([x,z,d,,,,fit,near]){const V=LITE.V,[a,b,c,e]=tourSpace(),w=innerWidth,h=innerHeight;
  if(fit){const p=GBPTS.map(q=>P(...q)).concat(SITES.map(s=>[s.x,s.z])),X=p.map(q=>q[0]),Z=p.map(q=>q[1]),x0=Math.min(...X),x1=Math.max(...X),z0=Math.min(...Z),z1=Math.max(...Z);V.s=Math.min((c-a)/(x1-x0),(e-b)/(z1-z0));x=(x0+x1)/2;z=(z0+z1)/2}
+ // one power line: both its ends, with room for their names
+ else if(near){const X=near.map(q=>q[0]),Z=near.map(q=>q[2]),x0=Math.min(...X),x1=Math.max(...X),z0=Math.min(...Z),z1=Math.max(...Z);V.s=Math.min((c-a-110)/Math.max(.1,x1-x0),(e-b-70)/Math.max(.1,z1-z0),32);x=(x0+x1)/2;z=(z0+z1)/2}
  else V.s=h/(2*Math.max(d,40)*Math.tan(camera.fov*Math.PI/360));
  V.s=clamp(V.s,2,90);V.x=x+(w/2-(a+c)/2)/V.s;V.z=z+(h/2-(b+e)/2)/V.s;LITE.dirty=true}
 const P_=c=>P(c[1],c[2]);

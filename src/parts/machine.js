@@ -5,22 +5,22 @@ const MACH={g:null,k:'',site:null,lv:0,run:0,t:0,rot:[],fl:[],dots:null,sun:null
 // each source: what to touch first, the three settings, how much each one makes, and the words
 const MACHS={
  gas:{on:'Light the gas',lv:['Off','Half','Full'],f:[0,.5,1],t:'Burning gas spins one turbine. Its leftover heat makes steam to spin another.',
-  L:[['fire','Burner','Gas burns here'],['t1','Gas turbine','Hot gas rushes through'],['boil','Boiler','Leftover heat makes steam'],['t2','Steam turbine','A second push'],['gen','Generator','Spinning magnets make electricity']],
+  L:[['fire','Burner','Gas burns here'],['t1','Gas turbine','The hot gas spins this one'],['boil','Boiler','Leftover heat makes steam'],['t2','Steam turbine','That steam spins this one'],['gen','Generator','Spinning magnets make electricity']],
   ask:['Why do we still use gas?',()=>`<p>Because it’s there when it’s needed. Gas stations can start up in hours or less, run for as long as they’re wanted, and turn up or down as wind and sunshine change.</p><p>But burning gas releases carbon dioxide. Britain wants to use it less, which means more storage, more cables and other steady sources to fill the gaps.</p>`]},
  bio:{on:'Light the furnace',lv:['Off','Half','Full'],f:[0,.5,1],t:'Burning wood pellets boils water. The steam spins a turbine.',
   L:[['fuel','Wood pellets','The fuel, stored in domes'],['fire','Furnace','Pellets burn and boil water'],['t2','Steam turbine','Steam pushes the blades'],['gen','Generator','Spinning magnets make electricity']],
   ask:['Is burning wood really green?',()=>`<p>People disagree. Burning wood releases carbon dioxide at the chimney, just as burning gas does. The official count treats it as low carbon, because new trees can take that carbon back in.</p><p>Critics say regrowing can take decades. It depends on which wood is burnt, and what would have happened to it otherwise. Most of Britain’s pellets are shipped from North America.</p>`]},
  nuc:{on:'Start the reactor',lv:['Off','Half','Full'],f:[0,.5,1],t:'Splitting atoms makes heat. The heat makes steam, and the steam spins a turbine.',
-  L:[['fire','Reactor','Splitting atoms makes heat'],['boil','Steam maker','That heat boils clean water'],['t2','Steam turbine','Steam pushes the blades'],['gen','Generator','Spinning magnets make electricity']],
+  L:[['fire','Reactor','Splitting atoms makes heat'],['boil','Steam maker','The heat turns water to steam'],['t2','Steam turbine','Steam pushes the blades'],['gen','Generator','Spinning magnets make electricity']],
   ask:['Why can’t nuclear go up and down like gas?',()=>`<p>It could, a little, but it rarely makes sense. A nuclear station costs a fortune to build and very little to fuel, so slowing down saves almost nothing.</p><p>That’s why Britain’s run flat out, day and night. They give off almost no carbon, and leave the quick changes to gas, water and batteries.</p>`]},
  hyd:{on:'Open the gate',lv:['Shut','Half','Open'],f:[0,.5,1],t:'Falling water spins a turbine.',ps:'Water pumped uphill when power is plentiful falls back down, and spins a turbine.',
-  L:[['fuel','Upper lake','Water waits up high'],['fire','Pipe','It rushes down'],['t2','Turbine','Water pushes the blades'],['gen','Generator','Spinning magnets make electricity']],
+  L:[['fuel','Upper lake','Water waits up high'],['fire','Pipe','The water rushes down'],['t2','Turbine','Water pushes the blades'],['gen','Generator','Spinning magnets make electricity']],
   ask:['Why not build more of these?',()=>`<p>It needs mountains, plenty of rain and a valley to hold a lake, so most of Britain’s hydro is in Scotland. New ones cost a lot and take years to build.</p><p>Some stations are more like giant batteries. They pump water back up when power is plentiful, then let it fall when it’s needed. Most new plans are for that kind.</p>`]},
  wind:{on:'Bring some wind',lv:['Calm','Breezy','Strong'],f:[0,.3,1],t:'Wind turns the blades, and the blades turn a generator.',
-  L:[['t2','Blades','Wind pushes them round'],['boil','Gearbox','Speeds the spin up'],['gen','Generator','Spinning magnets make electricity']],
+  L:[['t2','Blades','Wind pushes them round'],['boil','Gearbox','Makes the spin faster'],['gen','Generator','Spinning magnets make electricity']],
   ask:['Why not use only wind and solar?',()=>{const w=srcP('wind'),s=srcP('sol');return`<p>${tWhenC()}, wind is making ${w}% of our electricity and solar ${s}%. Some days are calm, and every night is dark, so something else has to be ready: storage, cables from abroad, or stations that can run any time.</p><p>Getting it here matters too. Much of the wind is in Scotland and out at sea, and the lines south can only carry so much.</p>`}]},
  sol:{on:'Bring out the sun',lv:['Night','Cloudy','Sunny'],f:[0,.2,1],t:'Sunlight makes electricity directly. Nothing turns.',
-  L:[['fuel','Sunlight','Still some on cloudy days'],['fire','Solar cells','Light knocks electricity loose'],['gen','Inverter','Makes it match the grid']],
+  L:[['fuel','Sunlight','Weaker on cloudy days'],['fire','Solar cells','Sunlight sets electricity flowing'],['gen','Inverter','Turns it into mains electricity']],
   ask:['Does solar work in winter?',()=>`<p>Yes, but much less. Panels need light, not warmth, so they still work on a cold, bright day. Winter days are short, though, and the sun is low, which is just when Britain uses the most electricity.</p><p>Wind usually blows harder in winter, so the two help each other out.</p>`]}};
 const MKEYS=['gas','wind','nuc','sol','hyd','bio'];
 function machMats(){if(MACH.mats)return MACH.mats;const B=(c,o={})=>new THREE.MeshBasicMaterial({color:c,toneMapped:false,...o}),T=(c,o={})=>toy(c,{roughness:.55,envMapIntensity:.3,emissive:c,emissiveIntensity:.22,side:THREE.DoubleSide,...o});
@@ -99,13 +99,18 @@ function machTick(dt,a){if(!MACH.g)return;machPose(a);if(a<=0)return;const rm=RM
  if(MACH.sun){MACH.sun.scale.setScalar(.35+.65*clamp(r*4,0,1));M.sun.color.setHex(0x8c97a6).lerp(_dim.setHex(0xffd23c),clamp(r*4,0,1));const c=MACH.lv===1?1:0;MACH.cv=rm?c:(MACH.cv||0)+(c-(MACH.cv||0))*Math.min(1,dt*2.5);MACH.cloud.scale.setScalar(Math.max(.001,MACH.cv));MACH.cloud.visible=MACH.cv>.02;MACH.cloud.position.x=-1.7-1.2*MACH.cv}
  let i=0;for(const F of MACH.fl){const shown=MACH.k==='sol'&&!on?0:Math.ceil(F.n*(.35+.65*r));for(let n=0;n<F.n;n++){const u=((n/F.n)+MACH.t*F.sp*.6)%1;F.c.getPoint(u,_mcv);if(F.j){const h=n*2.4;_mcv.y+=Math.sin(h)*F.j;_mcv.z+=Math.cos(h)*F.j}
    const s=n<shown?F.r*vis*clamp(Math.min(u,1-u)*12,0,1):0;MACH.dots.setMatrixAt(i++,_mcm.compose(_mcv,_mcq,_mcs.setScalar(Math.max(1e-4,s))))}}MACH.dots.instanceMatrix.needsUpdate=true}
-// far enough away for the whole model to fit the space the pop-out leaves
-function machCam(){if(LITE.on||!MACH.g)return[MACH.site.x,MACH.site.z,34,.8];const[a,b,c,d]=tourSpace(),t=2*Math.tan(camera.fov*Math.PI/360),w=11.6*MACH.sc,h=(MACH.k==='wind'||MACH.k==='sol'?6.6:5.4)*MACH.sc,D=Math.max(h/t*innerHeight/(d-b),w/(t*camera.aspect)*innerWidth/(c-a))*1.06,P=machAt([0,MACH.k==='wind'||MACH.k==='sol'?2.3:1.6,0])();
- return[P[0],P[2],D,1.18,machAz(),P[1]]}
+// a low, three-quarter view, as close as the space the pop-out leaves allows, wherever the drift has got to
+const MCA=-.6,MCP=1.3,MDR=.15,machTop=()=>MACH.k==='wind'||MACH.k==='sol'?5.6:MACH.k==='nuc'||MACH.k==='gas'?3.5:4.4;
+const machPts=()=>{const o=[],h=machTop();for(let a=0;a<12;a++)o.push([5.6*Math.cos(a*Math.PI/6),-.4,2.6*Math.sin(a*Math.PI/6)]);for(const x of[-4.6,0,4.6])for(const z of[-1,1])o.push([x,x>3?1.4:h,z]);return o.map(q=>machAt(q)())};
+function machCam(){if(LITE.on||!MACH.g)return[MACH.site.x,MACH.site.z,34,.8];const[a,b,c,d]=tourSpace(),L=machPts(),A=machAz()+MCA,D=Math.max(...[-MDR,0,MDR].map(f=>fitPts(L,MCP,A+f,a,b,c,d)[2])),q=fitPts(L,MCP,A,a,b,c,d,D*1.02);MACH.dr=0;MACH.dv=0;return q}
+// while the words are up, the view drifts slowly from side to side; it stops when the visitor takes hold of the map
+const _mup=new THREE.Vector3(0,1,0);
+function machDrift(dt){if(!MACH.g||LITE.on||RM()||TOUR.i<0||!FX.V||FX.V.camK!=='mach'||tween||FX.q||TOUR.moved)return;const go=SAY.on&&!SAY.bye?1:0;MACH.dv=(MACH.dv||0)+(go-(MACH.dv||0))*Math.min(1,dt*1.2);const a0=MDR*Math.sin(MACH.dr||0);MACH.dr=(MACH.dr||0)+dt*.24*MACH.dv;
+ camera.position.sub(controls.target).applyAxisAngle(_mup,MDR*Math.sin(MACH.dr)-a0).add(controls.target);camera.lookAt(controls.target)}
 // where the model is on the screen, so the pop-out can keep clear of it
-function machRect(){let q=[1e9,1e9,-1e9,-1e9];for(const x of[-5.4,5.2])for(const y of[-.3,MACH.k==='wind'||MACH.k==='sol'?5:3.4]){const[a,b]=tXY(machAt([x,y,0])());q=[Math.min(q[0],a),Math.min(q[1],b),Math.max(q[2],a),Math.max(q[3],b)]}return q}
+function machRect(){let q=[1e9,1e9,-1e9,-1e9];for(const p of machPts()){const[a,b]=tXY(p);q=[Math.min(q[0],a),Math.min(q[1],b),Math.max(q[2],a),Math.max(q[3],b)]}return q}
 function machPick(k){TOUR.mk=k;MACH.lv=0;MACH.run=0;MACH.t=0;MACH.site=TOUR.site=machSite(k)}
-function machSet(lv){MACH.lv=lv;LITE.dirty=true;tourText(true)}
+function machSet(lv){MACH.lv=lv;LITE.dirty=true;tourText(true);sayNew(4)}
 // the words that depend on the source
 const machWhy=s=>TOUR.srcS===s?'the one you tapped':(s.out||0)>20?`the ${{gas:'gas station',bio:'biomass station',nuc:'nuclear station',hyd:'hydro station',wind:'wind farm',sol:'solar site'}[TOUR.mk]} making the most ${tWhen()}`:'one of the biggest';
 const machRow=()=>`<div class="tsrc mini six" role="group" aria-label="Choose a source to see inside">${MKEYS.map(k=>`<button type="button" id="m-${k}" data-mk="${k}" aria-pressed="${k===TOUR.mk}" title="${SRCS[k][0]}"><img src="${srcImg(k)}" alt=""><span class="nm">${SRCS[k][0]}</span></button>`).join('')}</div>`;
