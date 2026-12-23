@@ -76,6 +76,8 @@ The owner gets the result in the plain-English summary, with any changes to the 
 - Selecting things and joining up the lines stay before v1.0. The Product lead wanted them later; the Quality lead showed that they're faults people meet today.
 - Moved to after v1.0, not dropped: the street in the visitor's own town (99) and nation labels (88), both the owner's requests, and the wholesale price in the day scene (part of 83).
 
+**Agreed by the owner** the same day, with one addition: a small model trial (112) as v0.19.1, straight after v0.19.0. It isn't needed for v1.0.
+
 **The case against:** the kitchen says "Bradford" while the street is somewhere else, so 99 might matter more than we think. The Engineer rates it the riskiest item left. Watch whether real people notice; if they do, bring it forward.
 
 **Lesson:** the v0.18 releases kept growing because nothing said when to stop. Hence the limit of two improvements.

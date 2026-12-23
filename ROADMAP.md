@@ -44,6 +44,7 @@ The team in `TEAM.md` looks after this plan: it says what counts as a release, h
 | Next | Goal | Covers |
 |---|---|---|
 | **v0.19.0 The rest of the journey** | Bring the electricity home and answer the kettle question | 83 (without the price), 84–87, 104, and the smaller points under v0.18.4 (except the loading test) |
+| **v0.19.1 Model trial** (improvement) | Find out whether soft shading and weathering make the models look better | 112, on Pembroke and the shared gas station. Before-and-after pictures first; the live map changes only if the owner likes them |
 | **Real people try it** | See what trips up three to five real people | The six questions at the end of `PANEL.md`. The owner runs this; nothing is built |
 | **v0.20.0 Easy to explore** | Select what you meant to, and see every line | 41, 64, 66, 42, a loading test on a slow connection, and what tripped up real people |
 | **v1.0.0** | The v1.0 goal in `TEAM.md` is met | Nothing new: checks A, B and C all pass on one version |
@@ -414,6 +415,13 @@ Check C is next due with v0.20.0, then with v1.0.0.
       - It's still the same example street, labelled as one. Towns in Northern Ireland keep the usual spot, because they're on a separate grid
       - Moving it must be quick, never happen while it's in view, and work when the town is changed mid-journey
    - [ ] 104. **Tap the equipment to move on (with 85 and 86):** on the way home, the visitor taps the thing itself (grid supply point, substation, green box, meter) and the camera goes to the next, in place of the yellow button. Keyboard, screen-reader and 2D map visitors get the same steps
+
+   **v0.19.1: Model trial** (improvement; agreed with the owner, 2026-12-23). Testing: A in full with extra focus on speed; B in full for the older-phone, curious-adult and colour-blind visitors. **Suggested model: Opus** (model work).
+   - [ ] 112. **More solid, less like plastic**, on Pembroke and the shared gas station only (Staythorpe is a good one to look at): soft shading in corners, under roofs and where walls meet the ground, worked out in Blender or by script and stored in the model; and slight colour variation and weathering
+      - Build it in a copy first and show the owner before-and-after pictures, close up, by day and night, in all three art styles. Stop there until the owner agrees
+      - Keep the crisp miniature look: no surface pictures (textures) in this trial. Fuel colours and the glow at night must still read clearly
+      - Report what it adds to loading and drawing, and what doing every Blender model would add
+      - If the owner likes it, the end meeting decides when the rest follow. Later ideas, in order: detailed shared gas and nuclear stations (already under "Models finished"), more small parts (pipes, ladders, doors, railings), better trees and hedges, and free textures last (Poly Haven's are CC0, but its site isn't on this environment's allowed list)
 
    **Nations on the map.** Testing: A in full; B in full for the energy-savvy, colour-blind and curious-adult visitors. **Suggested model: Opus** (estimates that must be fair).
    - [ ] 88. A label for each of England, Scotland, Wales, Northern Ireland and Ireland, showing power made and power used, where data allows (owner's request, 2026-12-22). Call the set "UK nations and Ireland"
