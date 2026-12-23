@@ -11,7 +11,7 @@ function homeMats(){const B=c=>new THREE.MeshBasicMaterial({color:c,toneMapped:f
   wood:toy(0x6b4f35,{roughness:.9}),wire:SM.dark,lamp:toy(0xe8e4d8,{roughness:.5,emissive:0xffd48a,emissiveIntensity:0}),car1:toy(0xc9473b,{roughness:.35}),car2:toy(0x2b6fb3,{roughness:.35}),car3:toy(0xe8e6df,{roughness:.35}),
   glass:SM.glass,dark:SM.dark,
   kwall:B(0xf6ead0),kf1:B(0xe9d9b8),kf2:B(0xc9b48c),ktile:B(0xfffaf0),kcup:toy(0x2f7d78,{roughness:.6,envMapIntensity:.1}),kcup2:toy(0x3f9a92,{roughness:.5,envMapIntensity:.15}),ktop:toy(0xb9824e,{roughness:.6,envMapIntensity:.1}),yellow:SM.yellow,
-  kettle:toy(0xd8432f,{roughness:.25,metalness:.1,envMapIntensity:.5}),klight:B(0x5a2a22),charger:toy(0x2fa36b,{roughness:.5}),hp:SM.white}}
+  kettle:toy(0xd8432f,{roughness:.25,metalness:.1,envMapIntensity:.5}),klight:B(0x5a2a22),charger:toy(0x2fa36b,{roughness:.5}),hp:SM.white,kscreen:B(0x4aa3c7),kscreen2:B(0xa9dcc0)}}
 // paths for the power dots, in Blender units of the model (x, y, z), as in tools/blender/street.py
 const HOUSE_X=[...Array(7)].map((_,i)=>-205+i*118);
 function homePaths(){const v=(x,y,z)=>new THREE.Vector3(x*.001,z*.001,-y*.001),P=[];
@@ -48,12 +48,24 @@ function buildHome(){const b=homeSpot();homeLevel(b);Object.assign(HOME,{lon:b.l
  HOME.lbl.el.title='See how power reaches this street';HOME.lbl.el.onclick=()=>tourStart(...TOUR.street)}
 function homeMesh(G){const g=HOME.g,mats=HOME.mats||(HOME.mats=homeMats());for(const c of g.children.slice())if(c.isMesh&&c!==HOME.dots){g.remove(c);c.geometry.dispose()}
  for(const[mk,geo]of G){const m=new THREE.Mesh(geo,mats[mk]||SM.clad);m.castShadow=!/^(lawn|lawn2|road|paint|pave|trench|cable|gravel|bank|pond|shore)$/.test(mk);m.receiveShadow=true;g.add(m)}if(CEL.on)celFlag()}
+/* things in the kitchen that use electricity, besides the kettle, compared with it (kept apart from the journey so "Inside your home" can use them too).
+   at: where each is, in the model's units (as in tools/blender/street.py). A kettle is 3,000 watts, and a boil about two minutes: 0.1 kWh.
+   Figures: Household Electricity Survey 2010-11 (Intertek report R66141 for DEFRA, DECC and the Energy Saving Trust): a fridge-freezer averages 427 kWh a year,
+   half of washes use under 0.5 kWh, an LCD television averages 199 kWh a year. The phone is our own estimate: a 19 Wh battery, and losses on the way in */
+const APPL={
+ fridge:{n:'Fridge-freezer',s:'Fridge',at:[HOUSE_X[3]-41.5,77,40],ic:'<path d="M7 2h10v20H7zM7 9h10M10 5v2M10 12v4"/>',t:'It never stops, but it sips: about <b>50 watts</b> on average. A boiling kettle pulls 60 times that, though only for a couple of minutes.'},
+ wash:{n:'Washing machine',s:'Washer',at:[HOUSE_X[3]+3,79,11],ic:'<path d="M4 2h16v20H4zM4 7h16M7 4.5h3"/><circle cx="12" cy="14.5" r="4.5"/>',t:'A typical wash uses about as much electricity as boiling the kettle <b>five times</b>.'},
+ tv:{n:'TV',s:'TV',at:[HOUSE_X[3]+31,99,54],ic:'<path d="M2 4h20v13H2zM8 21h8M12 17v4"/>',t:'A typical flat-screen TV uses about as much in a <b>day</b> as boiling the kettle five times.'},
+ phone:{n:'Phone charger',s:'Phone',at:[HOUSE_X[3]-20,97,31],ic:'<path d="M7 2h10v20H7zM11 19h2M13 6l-3 5h4l-3 5"/>',t:'Hardly anything. One boil of the kettle would charge a phone about <b>four times</b> (our estimate).'}};
+const APPL_SRC='Typical figures from a government survey of homes in 2010–11. Newer ones may use less.';
 async function homeUpgrade(){if(typeof STREET_GZ==='undefined')return;HOME.state='loading';
  try{const raw=Uint8Array.from(atob(STREET_GZ),c=>c.charCodeAt(0)),{G}=await lmGet(null,raw);homeMesh(G.street);homeKitchen(G);HOME.state='detailed'}
  catch(e){HOME.state='simple';HOME.err=String(e.message||e)}}
 // the kitchen behind the middle house's front. The front is hinged at its left edge, and swings open for the journey (HOME.open, 0 to 1)
 function homeKitchen(G){const mk=(L,x)=>{const g=new THREE.Group();for(const[k,geo]of L)g.add(new THREE.Mesh(geo,HOME.mats[k]||SM.clad));g.position.x=x;HOME.g.add(g);return g};
- HOME.kit=mk(G.kitchen,0);HOME.front=mk(G.front,(HOUSE_X[3]-59)*.001);HOME.front.position.z=-.04;for(const c of HOME.front.children)c.geometry.translate(0,0,.04);HOME.kit.visible=false}
+ HOME.kit=mk(G.kitchen,0);HOME.front=mk(G.front,(HOUSE_X[3]-59)*.001);HOME.front.position.z=-.04;for(const c of HOME.front.children)c.geometry.translate(0,0,.04);HOME.kit.visible=false;
+ // the kettle stands on its base, and turns about its foot when it wobbles
+ HOME.ket=mk(G.kettle,0);HOME.ket.position.set((HOUSE_X[3]+12)*.001,.0272,-.089);HOME.kit.add(HOME.ket)}
 function homeOpen(dt){const to=typeof TOUR!=='undefined'&&TOUR.i===0?1:0;if(!HOME.front)return;HOME.open=wxReduce?to:clamp((HOME.open||0)+Math.sign(to-(HOME.open||0))*dt*1.1,0,1);if(!to&&HOME.open<.02)HOME.open=0;
  const e=HOME.open*HOME.open*(3-2*HOME.open);HOME.front.rotation.y=-e*2;HOME.kit.visible=HOME.open>0}
 // dots move while the camera is close; solar dots only while the sun is up

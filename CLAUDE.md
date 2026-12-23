@@ -46,11 +46,12 @@ Each script takes `width height tag`. It writes screenshots to `src/tests/out/` 
 | `beats.js` | How the journey behaves: buttons, glowing spots, Back, Skip, dots, the machines, lines and countries on both maps, the day, the 50 Hz pulse, keyboard, glossary, town search and cards (`node beats.js 1280 800 d live.json`; add `a`, `b` or `c` to run one part) |
 | `motion.js` | Moves between scenes, frame by frame on its own clock: nothing changes while visible, labels close before the camera moves, stations never pop in or out (skips 3D drawing). `node motion.js 390 780 m pics 0-3` saves real frames of those moves to look at |
 | `pace.js` | Time to read: the glowing spot waits for the words, the old words stay as they were while the map sets off, and nothing changes by itself (`node pace.js 390 844 m live.json 0-3`, then `4-8`; about a minute each) |
+| `closer.js` | The things in the kitchen, the kettle's wobble, the closer views from eleven towns, every source in view when chosen, and the hint (`node closer.js 390 844 m live.json [lite]`; quick) |
 | `cases.js` | What every pop-out and answer says live, in each what-if and in a replay; flags long ones (over 55 words) and bad figures (quick) |
 | `visitors.js` | Not a test: the six visitors of check B go through the whole journey their own way (`node visitors.js live.json [adult|student|savvy|keyboard|oldphone|colour]`); prints everything each one reads and counts touches and words, for judging the goal |
 | `perf_moves.js` | The heaviest frame in each move, and the page's own time per frame while the day plays |
 | `scenes.js` | Not a test: a contact sheet of every moment with its caption and word count (`node scenes.js 1280 800 d live.json - 0-3`; scenes run from 0 to 8; put `lite` in place of `-` for the 2D map) |
-| `camera.js` | The camera never jumps (every Next, Back, after moving the map, and closing), the whole-country scenes fit the screen, shade follows the source buttons, and the details window is clear of the panels (skips 3D drawing). Add `a`, `b` or `c` at the end to run one part |
+| `camera.js` | The camera never jumps (every Next, Back, after moving the map, and closing), what each closer view talks about is on the screen, shade follows the source buttons, and the details window is clear of the panels (skips 3D drawing). Add `a`, `b` or `c` at the end to run one part |
 | `journey_a11y.js` | Restoring settings after the journey, and an axe accessibility audit |
 | `menu_return.js` | ☰ → Main menu mid-journey, restoring settings, and axe |
 | `widths.js` | Eight screen widths, every journey moment: nothing runs off the side (`node widths.js live.json`; about two minutes) |
@@ -69,6 +70,7 @@ Testing tips:
 - Use `reducedMotion:'reduce'` in screenshot scripts: the software GPU is slow, so camera flights are caught mid-move otherwise.
 - All the accessibility scripts skip 3D drawing now, so each takes about a minute or less. Only `smoke.js`, `lite_map.js`, `perf.js` and `perf_moves.js` still draw (two to four minutes each).
 - Wait for a pop-out to finish fading in before an axe audit, or it reports false contrast faults.
+- To show the owner a possible look before agreeing, copy the repo to the scratchpad and change the copy.
 - Keep screenshots few and small (contact sheets), because they use a lot of usage.
 
 ## Lessons learned
@@ -103,6 +105,13 @@ Code:
 - The 2D lite map has its own view. A change to the opening view must be checked there too, including with 2D already saved as the preference.
 - `build.py` matches exact lines in the template, so changing one of them means updating `build.py`.
 - The journey changes the map only through `FX` in `tour.js`: fade out, move, fade in. Anything new a scene shows needs a strength there (`FXK`) and in `fxNames`, or it will pop in.
+- Each scene's camera is in `CAMS` (`tour.js`). The closer views use `nearAt` and `nearFit`; the whole country (`gb`) is only for "See all the lines" and the 2D map's opening question. A view that depends on a choice needs that choice in its name in `fxNames`, or the camera won't move.
+- In a closer view, whatever must be touched has to be framed with the subject: a pin on the biggest wind farm fell off the phone screen. `tPin` and `srcFar` pick a big station near the visitor's town.
+- Words that name a live leader ("the biggest", "the busiest") need the scene to restart when the leader changes, because the camera and the glowing spot were set for the old one. Don't swap the subject inside a function the words call: the redraw then hides the change (`tPin`, `lnT0`).
+- Pressing the button for what's already chosen must still bring the map back if the visitor has dragged it away (`camAgain`).
+- A pop-out placed while the camera is still flying lands in the wrong spot: `sayTick` waits for a fixed point on the map to stop moving first.
+- Only scene 1 explains tapping. Later scenes' words are about electricity; the hint (`#tnud`, `nudShow`) helps anyone who stops, or who joined part-way.
+- The kitchen's things and their figures are `APPL` in `home.js`, kept apart from the journey for "Inside your home" (v0.26.0). The kettle is its own model so it can wobble.
 - Journey scenes are the `TOUR_STEPS` list in `tour.js`. A moment has words (`t`), a place to point at (`at`), either a glowing spot (`act`, `do`) or a button (`go`), and a question (`ask`). `low` keeps more room under the map on phones for a tall pop-out.
 - The scene 4 models are in `machine.js`: `MACHS` holds the words, `machBuild` the shapes. On the 2D map there's no model (`MACH.g` is empty), so anything pointing at it needs a fallback.
 - `controls.minDistance` is raised near the ground (`landmarks.js`), so a close-up scene must be let through there or the camera stops short.

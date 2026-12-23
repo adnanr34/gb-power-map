@@ -4,6 +4,16 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the map's main menu and About panel matches the newest entry here.
 
+## v0.18.3 (23 December 2026)
+A closer look: the journey moves in close, so you can see what it's talking about.
+- **Closer views:** the map now flies to your town, the source, the line or the cable being talked about, instead of showing all of Britain from far away. Drag the map to see the rest.
+- **What the moving lights are:** "It comes from everywhere" now says what the lights are, what their colours mean and where they're heading, with your town named on the map. It also says it's a picture, not a route.
+- **More than a kettle:** the kitchen has a fridge, a washing machine, a TV and a phone on charge. Tap one to compare it with boiling the kettle.
+- **The kettle wobbles while it boils.** It stays still if your device asks for reduced motion.
+- **Tapping is explained once,** in the first scene. After that the words are only about electricity, and a short hint appears if you stop for a while or join part-way.
+- **Northern Ireland:** the lights no longer fly to a town there, because it's on a separate grid. They go to the example street, and the words say why.
+- **Tidied up:** town names slide out from under the glowing spot, "Use the example street" is easier to see, the wind model stands out from the turbines behind it, and the 2D map opens the journey on the whole country.
+
 ## v0.18.2 (23 December 2026, commit [b4c2f17](https://github.com/adnanr34/gb-power-map/commit/b4c2f17))
 Room to read: a calmer pace, and clearer answers in the first five scenes.
 - **Time to read, in every scene:** nothing glows for your next tap until you've had time to read. Words fade in and out gently, the last scene's words stay up while the map sets off, and "A day in seconds" plays more slowly, with a bigger pause button. The Back button has its name on it.

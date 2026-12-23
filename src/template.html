@@ -457,7 +457,7 @@ const loadColor=(f,out)=>f<.6?out.copy(cLo).lerp(cMid,f/.6):out.copy(cMid).lerp(
 
 /* ---------- labels: few, zoom-aware, never overlapping ---------- */
 const labelsEl=$('labels'),labels=[];
-const APPVER='0.18.2';   // the release number, shown in the menu and About; matches CHANGELOG.md
+const APPVER='0.18.3';   // the release number, shown in the menu and About; matches CHANGELOG.md
 let LBLF=null,FOGX=0;   // when set (by the journey), decides which labels show
 function addLabel(text,cls,pos,prio,show){const el=document.createElement('div');el.className='lb '+cls;el.textContent=text;labelsEl.appendChild(el);const L={el,pos,prio,show,vis:false,w:0,h:0,text,cls};labels.push(L);return L}
 const v3=new THREE.Vector3(),placed=[];
@@ -467,6 +467,7 @@ function updateLabels(){const W=innerWidth,H=innerHeight,zoom=camera.position.di
  cand.sort((a,b)=>(b.force-a.force)||(b.prio-a.prio));
  for(const L of cand){if(!L.w){L.el.style.display='block';L.w=L.el.offsetWidth;L.h=L.el.offsetHeight}
   if(LBLF)L.sx=clamp(L.sx,Math.ceil(L.w/2)+8,Math.max(L.w/2+8,W-Math.ceil(L.w/2)-8));   // during the journey, labels near the edge slide in to stay readable
+  if(LBLF&&SAY.on&&SAY.hot){const h=SAY.hot,w=L.w/2;if(L.sx+w>h[0]-42&&L.sx-w<h[0]+42&&L.sy-4>h[1]-42&&L.sy-L.h-8<h[1]+42)L.sx=Math.round(L.sx<h[0]?h[0]-44-w:h[0]+44+w)}   // nor under the glowing spot: a name slides out beside it
   if(tc&&tc.height&&L.sx+L.w/2>tc.left&&L.sx-L.w/2<tc.right&&L.sy-4>tc.top&&L.sy-L.h-8<tc.bottom){if(L.sy-L.h-8>tc.top+8){hide(L);continue}L.sy=Math.floor(tc.top)+2}   // just above the journey's pop-out, never half under it
   const x0=L.sx-L.w/2-3,x1=L.sx+L.w/2+3,y0=L.sy-L.h-10,y1=L.sy-6;
   if(!L.force&&placed.some(r=>x0<r[2]&&x1>r[0]&&y0<r[3]&&y1>r[1])){hide(L);continue}

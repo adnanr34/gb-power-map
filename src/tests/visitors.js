@@ -13,11 +13,12 @@ const V={adult:{W:390,H:844,town:'bradford',guess:'wind',see:'wind'},student:{W:
   if(v.asks&&await p.evaluate(()=>!!document.getElementById('tourMore'))){await press('#tourMore');await read('  asks');await press('#tourMore')}
   if(v.lite||at==='4.1'||at==='3.1')await shot(at);
   if(at==='0.0'){await press('#townEx');continue}
+  if(at==='0.1'&&!v.app){v.app=1;for(const k of v.asks?['fridge','wash','tv','phone']:['wash']){await press('#a-'+k);await read('  looks at '+k)}}
   if(at==='0.2'){await press(`[data-guess=${v.guess}]`);continue}
-  if(at==='2.0'){await press(`[data-src=${v.see}]`);await p.waitForTimeout(200);await read('  taps '+v.see)}
+  if(at==='2.0'){await press(`[data-src=${v.see}]`);await p.waitForTimeout(200);await p.ready();await read('  taps '+v.see)}
   if(at==='3.1'){await press('#l-0');await read('  turns it down');await press('#l-1');await read('  half')}
   if(at==='4.1'){await press('#lnNext');await p.ready();await read('  another line')}
-  if(at==='4.2'){await press('[data-cty=Norway]');await read('  Norway')}
+  if(at==='4.2'){await press('[data-cty=Norway]');await p.waitForTimeout(200);await p.ready();await read('  Norway')}
   await p.waitForFunction(()=>!document.getElementById('thot').hidden||document.getElementById('tourGo'),null,{timeout:20000});
   const end=await p.evaluate(()=>{const b=document.getElementById('tourGo');return b&&b.textContent==='Explore the map'});await press(await p.evaluate(()=>document.getElementById('thot').hidden)?'#tourGo':'#thot');if(end)break}
  console.log(`${n}: ${touch} touches, ${words} words, errors ${JSON.stringify(p.errs)}, ended ${(await p.at()).startsWith('-1')}`);await p.end()}})();

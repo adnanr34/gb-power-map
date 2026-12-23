@@ -54,7 +54,8 @@ def front():
     return export(.001)
 
 def kitchen():
-    """the room inside, with a kettle on the worktop. The kettle is drawn about twice its real size so it can be seen and tapped"""
+    """the room inside: a fridge, a washing machine, a TV and a phone on charge. The kettle's base and lead are here; the kettle itself is a
+    separate piece (see kettle), so the map can make it wobble. home.js needs the places of these things too (APPL)"""
     reset(); x = HOUSE_X[KITCHEN]; w = 110; yb = FRONT + ROOM; xl = x - w / 2; xr = x + w / 2
     for k in range(6):
         for j in range(4): box('kf1' if (k + j) % 2 else 'kf2', xl + (k + .5) * w / 6, FRONT + (j + .5) * ROOM / 4, 0, w / 6, ROOM / 4, 1.2)
@@ -68,6 +69,10 @@ def kitchen():
         dx = x0 + (k + .5) * cw / n
         if k == 2:                                                                   # the oven
             box('dark', dx, yb - 21.4, 5, cw / n - 2.5, 1.2, 15, bev=.4); box('steel', dx, yb - 22.6, 17.4, cw / n - 7, 1, 1)
+        elif k == 1:                                                                 # the washing machine
+            box('hp', dx, yb - 21.6, 1.6, cw / n - 1.2, 1.6, 21, bev=.4); box('ktile', dx, yb - 22.5, 18.6, cw / n - 4, .4, 3)
+            disc('steel', face_M(dx, yb - 22.4, 10, 0), 6.6, .8, 24); disc('glass', face_M(dx, yb - 23.1, 10, 0), 5.2, .8, 24)
+            cylM('steel', Matrix.Translation((dx + 6, yb - 22.4, 20.1)) @ RX(math.pi / 2), 1, 1, .8, 10); box('dark', dx - 1, yb - 22.8, 19.3, 5, .4, 1.5)
         else:
             box('kcup2', dx, yb - 21.4, 4, cw / n - 2, 1, 18, bev=.3); box('steel', dx, yb - 22.4, 18, 6, .9, .9)
     box('ktop', cx, yb - 11.5, 23.2, cw + 1, 23, 2.6, bev=.5); TOP = 25.8
@@ -83,16 +88,25 @@ def kitchen():
     # the kettle on its base, plugged in at the wall, with two mugs
     kx, ky = KET; z = TOP
     cyl('dark', kx, ky, z, 7.6, 7.2, 1.4, 20)
-    lathe('kettle', kx, ky, z + 1.4, [(0, 0), (7, 0), (7.6, 1.2), (7.2, 6), (5.9, 11), (4.4, 13.2), (0, 13.6)], 22)
-    cyl('dark', kx, ky, z + 14.8, 1.7, 1.1, 1.7, 10)
-    tube('kettle', [(kx - 6, ky, z + 9), (kx - 9.2, ky, z + 11.6), (kx - 11, ky, z + 13.6)], 1.5, 8)
-    tube('dark', [(kx + 4.6, ky, z + 13.6), (kx + 9, ky, z + 14.4), (kx + 11.4, ky, z + 11.4), (kx + 10.6, ky, z + 6.4), (kx + 7.2, ky, z + 4)], 1.1, 8)
-    box('klight', kx, ky - 7.3, z + 3.2, 2.6, 1, 1.6)
     box('hp', kx + 15, yb - 2.2, z + 5, 7, 1, 4.6, bev=.3); tube('dark', [(kx + 6, ky + 3, z + .6), (kx + 13, ky + 5, z + .7), (kx + 15, yb - 2.8, z + 3), (kx + 15, yb - 2.8, z + 6.5)], .55, 6)
     for dx, mk in ((-17, 'door1'), (-22.5, 'yellow')):
         lathe(mk, kx + dx, ky - 2, z, [(0, 0), (2, 0), (2.3, 4.6), (1.9, 4.6), (1.7, .8), (0, .8)], 12)
+    # a TV on the wall above the sink, and a phone charging against the tiles
+    tx = x + 31; box('dark', tx, yb - 2.2, 47, 24, 1.6, 14.5, bev=.4); box('kscreen', tx, yb - 3.1, 48, 22, .4, 12.5)
+    px = x0 + 8; box('hp', px - 5, yb - 2.2, z + 5, 5, 1, 4.6, bev=.3); box('dark', px, yb - 3.4, z, 5.2, 1.1, 9.6, bev=.35); box('kscreen2', px, yb - 4.1, z + .9, 4.4, .3, 7.8)
+    tube('trim', [(px, yb - 3.6, z + .5), (px - 2.4, yb - 7, z + .5), (px - 5, yb - 5, z + 2), (px - 5, yb - 3, z + 6.6)], .45, 6)
     # a lamp over the worktop and a small table in front
     cyl('dark', kx, ky - 16, 58, .3, .3, 14, 5); lathe('kcup2', kx, ky - 16, 52, [(6.4, 0), (3.4, 4.4), (1, 6.2), (0, 6.2)], 16); ico('lamp', kx, ky - 16, 52.6, 2.4)
+    return export(.001)
+
+def kettle():
+    """the kettle, about twice its real size so it can be seen and tapped. 0, 0, 0 is the middle of its base, where it wobbles from"""
+    reset()
+    lathe('kettle', 0, 0, 0, [(0, 0), (7, 0), (7.6, 1.2), (7.2, 6), (5.9, 11), (4.4, 13.2), (0, 13.6)], 22)
+    cyl('dark', 0, 0, 13.4, 1.7, 1.1, 1.7, 10)
+    tube('kettle', [(-6, 0, 7.6), (-9.2, 0, 10.2), (-11, 0, 12.2)], 1.5, 8)
+    tube('dark', [(4.6, 0, 12.2), (9, 0, 13), (11.4, 0, 10), (10.6, 0, 5), (7.2, 0, 2.6)], 1.1, 8)
+    box('klight', 0, -7.3, 1.8, 2.6, 1, 1.6)
     return export(.001)
 
 def house(i, x):
@@ -299,7 +313,7 @@ def build():
     surroundings(); gsp()
     return export(.001)
 
-MODELS = {'street': build, 'kitchen': kitchen, 'front': front}
+MODELS = {'street': build, 'kitchen': kitchen, 'kettle': kettle, 'front': front}
 
 def pack():
     head, words = {}, []

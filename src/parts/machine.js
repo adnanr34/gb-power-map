@@ -86,7 +86,7 @@ function machBuild(k){machClear();const M=machMats(),g=MACH.g=new THREE.Group(),
 const machAz=()=>MACH.site&&MACH.site.t==='off'?.12:.22;
 function machClear(){if(!MACH.g)return;for(const o of[MACH.g,MACH.beam,MACH.dim]){scene.remove(o);o.traverse(m=>{if(m.geometry)m.geometry.dispose()})}MACH.dots.material.dispose();MACH.dim.material.dispose();MACH.g=null;MACH.k=''}
 // it rises out of the station as it appears, and sinks back when the scene closes
-function machPose(a){const e=a<=0?0:1-(1-a)**3,h=MACH.h*e;MACH.g.visible=MACH.beam.visible=MACH.dim.visible=a>0;MACH.dim.material.uniforms.a.value=.5*e;if(a<=0)return;MACH.g.position.copy(MACH.base);MACH.g.position.y+=h;MACH.g.scale.setScalar(Math.max(1e-3,MACH.sc*e));MACH.beam.scale.set(e,Math.max(.001,h-.08),e)}
+function machPose(a){const e=a<=0?0:1-(1-a)**3,h=MACH.h*e;MACH.g.visible=MACH.beam.visible=MACH.dim.visible=a>0;MACH.dim.material.uniforms.a.value=(MACH.k==='wind'?.74:.5)*e;if(a<=0)return;MACH.g.position.copy(MACH.base);MACH.g.position.y+=h;MACH.g.scale.setScalar(Math.max(1e-3,MACH.sc*e));MACH.beam.scale.set(e,Math.max(.001,h-.08),e)}
 // a point on the model, on the map, once it has fully risen
 const machAt=p=>()=>{if(!MACH.g)return[MACH.site.x,.3,MACH.site.z];const v=new THREE.Vector3(...(p||[0,1.5,0])).multiplyScalar(MACH.sc).applyAxisAngle(new THREE.Vector3(0,1,0),machAz());return[MACH.base.x+v.x,MACH.base.y+MACH.h+v.y,MACH.base.z+v.z]};
 const _mcm=new THREE.Matrix4(),_mcq=new THREE.Quaternion(),_mcv=new THREE.Vector3(),_mcs=new THREE.Vector3();
