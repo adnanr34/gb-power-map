@@ -37,7 +37,7 @@ Each was asked, before seeing the map: *"Where does the electricity that powers 
 | How much to read | Grace, Callum, Priya: a sentence | Harold, Elena, Siobhán: plenty | Short pop-out, with a proper learn-more in every scene |
 | Pace | Priya: two minutes | Moira, Harold: no rush | The visitor's own actions set the pace; nothing moves on by itself |
 | Direction | Gareth: follow the wire back from the house | Dean: start at the power station | Go back up to the sources, then ride home with the power |
-| Sound | Moira: read it to me | Harold: can't hear it | Optional voice, always with the words (planned for v0.27.0) |
+| Sound | Moira: read it to me | Harold: can't hear it | Optional voice, always with the words (planned for after v1.0) |
 | Touch or words | Most: tap and drag | Tom: the same story in words | Every action has a spoken version with the same choices |
 
 ## Faults found on the map (real, seen on the page)

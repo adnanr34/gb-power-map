@@ -36,10 +36,38 @@ Typical tasks: "Where does my power come from right now?", "Is now a good time t
 ### C. Every five items
 Done 2026-12-20 with the v0.10.0 release (see item 9) and 2026-12-21 with v0.15.0 (speed the same as v0.14.0: about 2.0 million triangles and 360–410 draw calls in the normal view; zero accessibility issues on 14 screens at desktop and phone sizes), and 2026-12-22 with v0.16.0 (about 2.1 million triangles and 370–420 draw calls in the normal view; 10 screens audited at desktop and phone sizes, one button label fixed, now zero issues), and 2026-12-22 with v0.17.0 (speed the same as v0.16.0, about 2.0–2.1 million triangles and 370–420 draw calls in the normal view; 15 screens audited at desktop and phone sizes, one faint table fixed, now zero issues). Next due with v0.20.0 (later dates are in the release plan). A full check-up like item 1: speed on desktop and phone against the baseline, a full accessibility audit, and a review of the whole site as a first-time visitor.
 
-## Release plan (updated 2026-12-22)
+## Release plan (updated 2026-12-23)
 
-Every open item belongs to one of these releases. Versions run in this order; details are in the sections below. If a release proves too big for one session, split it (for example v0.23.0 and v0.23.1) rather than dropping checks.
+The team in `TEAM.md` looks after this plan: it says what counts as a release, holds the v1.0 goal, and reviews the direction at the start and end of every release. If a release proves too big for one session, split it rather than dropping checks.
 
+### The way to v1.0
+| Next | Goal | Covers |
+|---|---|---|
+| **v0.19.0 The rest of the journey** | Bring the electricity home and answer the kettle question | 83 (without the price), 84–87, 104, and the smaller points under v0.18.4 (except the loading test) |
+| **Real people try it** | See what trips up three to five real people | The six questions at the end of `PANEL.md`. The owner runs this; nothing is built |
+| **v0.20.0 Easy to explore** | Select what you meant to, and see every line | 41, 64, 66, 42, a loading test on a slow connection, and what tripped up real people |
+| **v1.0.0** | The v1.0 goal in `TEAM.md` is met | Nothing new: checks A, B and C all pass on one version |
+
+### After v1.0
+Ideas to choose from, not a queue. They have names and no numbers; a start meeting gives one a number when it's picked. Details are further down, under the same names.
+
+| Idea | Covers |
+|---|---|
+| Build your own mix (the team's favourite to go first) | Its own section; also where the journey ends |
+| The street in your own town | 99 (owner's request). Comes forward if real people notice the mismatch |
+| Nations on the map | 88 (owner's request) |
+| Models finished | Typical gas plant and nuclear station |
+| Who runs your network | 11 and 19 |
+| Past and future of the grid | 14 and 15 |
+| Keeping the balance | 12 and 13, one-source spotlight, new battery sites |
+| Your power, your bill | 10 and 17, prices at each end of the undersea links, missing carbon factors, and the wholesale price in the day scene (part of 83) |
+| What uses the power | 18, example places (a farm, a factory), 63 |
+| Share and learn | 16, spoken narration |
+| Towns, seasons and styles | 20, Low poly follow-ups, more individual stations, 43 |
+
+Text written before 2026-12-23 may use old numbers: "v0.18.5" is now v0.19.0, and the old v0.18.6 and v0.19.0 to v0.28.0 are the names above.
+
+### Done
 | Release | Covers |
 |---|---|
 | v0.17.0 A journey that's easier to follow | 44, 45, 47–53, glossary button, tap-to-explain words |
@@ -52,20 +80,8 @@ Every open item belongs to one of these releases. Versions run in this order; de
 | v0.18.2 Room to read | 90–98 (the owner's feedback on scenes 1 to 5, 2026-12-23) |
 | v0.18.3 A closer look (built 2026-12-23) | 100–103, 105, 106 (the owner's ideas after v0.18.2, 2026-12-23) |
 | v0.18.4 What the visitors noticed (built 2026-12-23) | 107–111 (findings from playing the six visitors in v0.18.3) |
-| v0.18.5 The rest of the journey | 83–87, 99, 104 |
-| v0.18.6 Nations on the map | 88 |
-| v0.19.0 Pick anything on the map | 41, 64, 66 |
-| v0.20.0 Models finished, lines connected | Typical gas plant and nuclear station, 42 |
-| v0.21.0 Build your own mix | Its own section; also where the journey ends |
-| v0.22.0 Who runs your network | Items 11 and 19 |
-| v0.23.0 Past and future of the grid | Items 14 and 15 |
-| v0.24.0 Keeping the balance | Items 12 and 13, one-source spotlight, new battery sites |
-| v0.25.0 Your power, your bill | Items 10 and 17, prices at each end of the undersea links, missing carbon factors |
-| v0.26.0 What uses the power | Item 18, example places (a farm, a factory), 63 |
-| v0.27.0 Share and learn | Item 16, spoken narration |
-| v0.28.0 Towns, seasons and styles | Item 20, Low poly follow-ups, more individual stations, 43 |
 
-Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
+Check C is next due with v0.20.0, then with v1.0.0.
 
 ## Next up
 
@@ -111,7 +127,7 @@ Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
    - [x] First five, made with Blender for their existing plots and loaded only when you fly close (one 170 KB file): Drax (twelve cooling towers, boiler house, turbine hall, 259 m chimney, four biomass domes, a pellet train), Sizewell B (the white dome, turbine hall, stack, and the closed Sizewell A blocks), Hinkley Point C under construction (two EPR reactors, the giant ring crane, tower cranes, steel turbine-hall frames, site cabins), Pembroke (five gas turbine units with boilers and stacks, seawater forebay), Dinorwig (the slate-quarried mountain with its reservoir on top and the lake below)
    - [x] Steam and red aviation lights move to the new chimneys and towers; no extra drawing cost until you're near them; older browsers keep the simpler versions
    - [x] Onshore and offshore wind turbines (with item 6)
-   - [ ] Moved to v0.20.0: a typical gas plant and nuclear station used across many sites. More individual stations: v0.28.0
+   - [ ] Moved to “Models finished, lines connected”: a typical gas plant and nuclear station used across many sites. More individual stations: “Towns, seasons and styles”
 6. **Wind speed and direction indicator** (done 2026-12-20)
    - [x] Wind readout with a compass: a chip in the top panel and a Wind panel (speed in mph, Beaufort description, direction, windiest and calmest places, wind farm output and share of capacity)
    - [x] Local wind arrows on the map (switch on in the Wind panel), longer and warmer-coloured in stronger wind
@@ -126,7 +142,7 @@ Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
    - [x] Live charging and discharging for each site; roof light strips glow green when sending power and blue when charging, pulsing faster the harder they work; cables show the direction of flow
    - [x] A "batteries charging / discharging" figure in the stats bar, from every battery unit Elexon lists; also in the replay and the free half-hourly snapshot
    - [x] Battery storage layer chip; scenarios show illustrative battery behaviour (charging on windy nights and sunny afternoons, discharging on still winter evenings)
-   - [ ] Moved to v0.24.0: more battery sites as they're built; state of charge isn't published, so it isn't shown
+   - [ ] Moved to “Keeping the balance”: more battery sites as they're built; state of charge isn't published, so it isn't shown
 
 
 8. **Live imports and exports** (done 2026-12-20)
@@ -134,7 +150,7 @@ Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
    - [x] A 24-hour chart of net imports (fetched fresh from Elexon when the saved copy is over 30 minutes old), with the busiest import and export times
    - [x] The country labels out at sea show each link's live flow ("France: sending 2.5 GW")
    - [x] Follows the 24-hour replay and the what-if scenarios
-   - [ ] Moved to v0.25.0: prices on each side of the link, to show why power flows the way it does (needs a European price source)
+   - [ ] Moved to “Your power, your bill”: prices on each side of the link, to show why power flows the way it does (needs a European price source)
 
 
 9. **Consumer guided fly-by** (done 2026-12-20)
@@ -152,11 +168,11 @@ Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
    - [x] Journey v5 (2026-12-20, release v0.10.0): an opening stop explaining what the journey covers; no soft-edge blur while it runs; whole-country and Scotland views from the south-west so the columns stand up (wider columns there); the map dims behind lit lines and columns on wide views; "From station to grid" waits for "Pull back to see the network"; the street stop frames the substation, green box and cable to the houses; the home stop frames the last three houses; solar panels face south, turned slightly west
    - [x] Settings in the main menu and from the map's ☰ Menu (Main menu, Settings, About); the Layers panel's Display tab is now just the carbon map; version number, CHANGELOG.md and git tags
    - [x] Journey v6 (2026-12-21, release v0.11.0): fuel pins replace the columns (icon per fuel, sized by output with a minimum); long views along Land's End to John o' Groats; a halo round the houses in "Mixed like water"; an interactive 50 Hz stop (moving wave, supply-and-demand balance, a "half a million kettles" test with batteries and pumped hydro responding)
-   - [ ] Other ways to show generators, now placed: icons sized by output in v0.19.0 (instead of sized circles), regional stacked bars in v0.22.0, a one-source spotlight in the journey in v0.18.1 and on the main map in v0.24.0. Turbines and smoke that follow live output, and icons in the mix bar, are already done
+   - [ ] Other ways to show generators, now placed: icons sized by output in v0.20.0 (instead of sized circles), regional stacked bars in “Who runs your network”, a one-source spotlight in the journey in v0.18.1 and on the main map in “Keeping the balance”. Turbines and smoke that follow live output, and icons in the mix bar, are already done
    - [x] From the visitor test: colour-blind source colours done in v0.12.0 (item 23: hydro teal, imports muted magenta, biomass olive). Gas and battery fixed in v0.12.1 (battery is now indigo). Mix-bar slices got icons and the top three labels in v0.13.0 (item 24)
    - [x] From the visitor test: 16 steps is still long on a phone and most cards scroll there; replaced by the eight-scene journey in v0.18.0
-   - [x] The live carbon figure depends on the Carbon Intensity service, which had no new data after 17:30 on 19 December 2026; since v0.16.0 the map shows its own labelled estimate until the service publishes again. Moved to v0.25.0: factors for the Norway, Belgium and Denmark links if an official source is found
-   - [ ] Moved: spoken narration to v0.27.0, more example places (a farm, a factory) to v0.26.0
+   - [x] The live carbon figure depends on the Carbon Intensity service, which had no new data after 17:30 on 19 December 2026; since v0.16.0 the map shows its own labelled estimate until the service publishes again. Moved to “Your power, your bill”: factors for the Norway, Belgium and Denmark links if an official source is found
+   - [ ] Moved: spoken narration to “Share and learn”, more example places (a farm, a factory) to “What uses the power”
 
 
 **Choosing a model (added 2026-12-21).** Each release suggests one, to save usage. Rule of thumb: if the change is already clearly specified and mostly mechanical (colours, sizes, wording, moving a label), use **Sonnet**. If Claude must work out how (new 3D models, new graphics techniques, new features with calculations, layout redesigns, app-wide accessibility, stubborn bugs), use **Opus**. **Haiku** is for questions and text-only edits such as roadmap notes, not releases. Switch with `/model`. Switch up to Opus mid-session if the same fix takes two or more tries, a result looks wrong without a clear reason, tests or the speed check keep failing, or Claude starts guessing. Switching down for the changelog and publishing steps is fine.
@@ -237,7 +253,7 @@ Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
    - [x] 56. Finish leaves the camera where it is. Today the picture shifts as the space kept for the card is removed at once, and the zoom limit comes back
    - [x] 57. The details window for a source, line or city opens on the right, not bottom left (desktop). Keep it clear of the top card and its panels
    - [x] 58. "Your power's journey" in the map's own menu (☰), not only on the main menu
-   - [x] 59. Journey wording: "Links across the sea" explains exporting as well as importing, whichever way power is flowing; "Wind heading south" explains curtailment (wind farms asked, and paid, to switch off when the lines are full) in a sentence, with a glossary entry. The full feature stays in v0.24.0. Check the wording against NESO or Ofgem
+   - [x] 59. Journey wording: "Links across the sea" explains exporting as well as importing, whichever way power is flowing; "Wind heading south" explains curtailment (wind farms asked, and paid, to switch off when the lines are full) in a sentence, with a glossary entry. The full feature stays in “Keeping the balance”. Check the wording against NESO or Ofgem
    - [x] 60. "Mixed like water" (step 15): the whole map in frame, including the north of Scotland, and the view stays still while the text changes
 
    **Design review (after v0.17.1, before v0.18.0; owner's request, 2026-12-22).** A session of its own that builds nothing. The owner finds the app good but too dependent on clicks and reading. It comes after v0.17.1 so known faults don't distract, and before v0.18.0 because it may change the shape of the journey. The prompt is in "Design review prompt" below. **Suggested model: Opus.**
@@ -271,7 +287,7 @@ Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
       5. **Power on the move:** lines light up and flow across the border. Do: tap the glowing line. "About 3.7 GW is heading south to England (estimated)." Curtailment is an optional extra here
       6. **Keep the lights on:** the grid's pulse slows. Do: hold to release Dinorwig's water. "Everyone's boiled a kettle. Hold to help. Simplified example."
       7. **Down to your street:** the camera drops from pylons to the front door. Do: drag the voltage down. "400,000 volts becomes 230 at your socket."
-      8. **Your kettle now:** ten kettles coloured by source, and the carbon figure. Do: explore the map (and, from v0.21.0, build your own mix). "Moderate carbon right now: 153 g per kWh."
+      8. **Your kettle now:** ten kettles coloured by source, and the carbon figure. Do: explore the map (and, after v1.0, build your own mix). "Moderate carbon right now: 153 g per kWh."
       - Rules: Back and Next always work, beside every action; people can jump between scenes; one pop-out label at a time, shown automatically; today's longer explanations stay behind "Read more"; estimates and simplified examples stay labelled
       - It must also work in the 2D lite map, by keyboard and with reduced motion. Any sound, such as a kettle click, is off by default
       - Desktop check (the design review looked mainly at phones): design every scene for 1280 x 800 as well as the phone. Britain fills more of the screen in the whole-country scenes (today it's small, with a lot of empty sea), the card never covers the south coast, and mouse dragging and hover are planned from the start. Look at every scene on desktop before release
@@ -316,7 +332,7 @@ Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
 
    Before building, show the owner the full script (what you do, what you read, and the learn-more question and answer for all ten scenes) and scenes 1 to 3 as pictures on a phone and on desktop. If it's too much for one session, build the new way of moving and scenes 1 to 5, with item 89, first, and the rest as the next version.
 
-   **Agreed with the owner before building (2026-12-22):** two versions (v0.18.1: the new way of moving, scenes 1 to 5 and item 89; v0.18.2, now v0.18.5: scenes 6 to 10). No Play button and no postcode search. The high-voltage network and why it exists joins scene 5. Until v0.18.4, the v0.18.0 day, kettle test, street and ending run in the new pop-outs, so v0.18.1 has nine dots.
+   **Agreed with the owner before building (2026-12-22):** two versions (v0.18.1: the new way of moving, scenes 1 to 5 and item 89; v0.18.2, now v0.19.0: scenes 6 to 10). No Play button and no postcode search. The high-voltage network and why it exists joins scene 5. Until v0.18.4, the v0.18.0 day, kettle test, street and ending run in the new pop-outs, so v0.18.1 has nine dots.
 
    Built in v0.18.1 (2026-12-22): scenes 1 to 5, item 89, and the older day, kettle test, street and ending moved into the pop-outs. Choices made while building:
    - Scene 4's animations are one working model per source (`machine.js`), made from simple shapes in the page itself, so they add little to its size and work at every station. The 2D map lists the steps in words instead
@@ -335,22 +351,22 @@ Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
    - [x] 82. **5. The lines that join it all up** (owner's request, 2026-12-22: the transmission network and its purpose, carrying power across, into and out of Britain; was "From over the sea")
       - Across Britain: the map dims and the high-voltage network lights up and flows. Tap a line to see where it runs and roughly how much it's carrying (an estimate; say so). Learn more: "Why do we need such big lines?" (much of the wind is in Scotland and at sea, most people live further south, and when lines are full some wind farms are paid to make less)
       - Into and out of Britain: tap a neighbouring country to see whether it's sending or receiving (live). Learn more: "Why buy power from abroad?"
-   (Items 83 to 87 are v0.18.5.)
-   - [ ] 83. **6. A day in seconds:** drag the sun across the sky, or a strip at thumb height, and see which sources would boil the kettle at breakfast, noon, teatime and 3am. The wholesale price moves with it: "Electricity cost 13p a unit at 10pm. By 4:30pm it was 17p." Say that wholesale is what suppliers pay. Free from Elexon every half hour (`/balancing/pricing/market-index`, £ per MWh; ignore rows priced 0; checked 2026-12-22 from the command line, so check it from a browser too), and add it to the saved snapshot
+   (Items 83 to 87 are v0.19.0.)
+   - [ ] 83. (the wholesale price is after v1.0) **6. A day in seconds:** drag the sun across the sky, or a strip at thumb height, and see which sources would boil the kettle at breakfast, noon, teatime and 3am. The wholesale price moves with it: "Electricity cost 13p a unit at 10pm. By 4:30pm it was 17p." Say that wholesale is what suppliers pay. Free from Elexon every half hour (`/balancing/pricing/market-index`, £ per MWh; ignore rows priced 0; checked 2026-12-22 from the command line, so check it from a browser too), and add it to the saved snapshot
    - [ ] 84. **7. Everyone boils a kettle:** the map's beat stumbles. Hold to call in the fast sources: all the batteries and pumped hydro stations, not Dinorwig alone. Learn more: "What happens if they're too slow?", with August 2019. Confirmed in Ofgem's report (read 2026-12-22): the beat fell below 48.8 Hz, about 1.15 million customers lost power, and supply was restored within 45 minutes. The example stays labelled as simplified
       - Owner's feedback (2026-12-23): the scene never says why anyone should care about 50 Hz. Say it in the pop-out itself, not only behind the question: if the beat falls too far, some areas are cut off automatically to protect the rest, as in August 2019
       - Owner's feedback: Dinorwig gets a label and the batteries get nothing. Label the batteries too, and show them acting first
    - [ ] 85. **8. Across the country:** the ride home begins. Leave from the source giving the most right now (say so) and ride the big lines to the substation nearest the visitor's town, or to the example street. The route is an illustration, not a trace of their own power. Learn more: "Why so many volts?"
    - [ ] 86. **9. Down your street:** through the grid supply point, the substation and the green box to the kitchen, tapping each step as the voltage falls. It's the same example street for every town, labelled as one; item 99 places it by the visitor's town
    - [ ] 87. **10. Your answer:** the kettle clicks off. The visitor's guess against the answer, "This is the energy mix that boils ten kettles right now", carbon in plain words ("Each unit releases about 205 g of CO₂. That's high for Britain."), cost ("Boiling yours costs about 3p"), and when power is likely to be cleaner (NESO's carbon forecast; say it's a forecast, and leave it out when the service is down)
-      - Cost: a two-minute boil is about 0.1 kWh. Confirmed on Ofgem's page (2026-12-22): the price cap's average rate is 26.32p a unit to 31 December 2026 and 32.69p from 1 January to 31 March 2027, for Direct Debit, with no VAT on electricity from 1 October 2026 to 30 June 2027. Show the date; it changes every three months. Learn more: "Why doesn't my bill change every half hour?"; the fuller version stays in v0.25.0
+      - Cost: a two-minute boil is about 0.1 kWh. Confirmed on Ofgem's page (2026-12-22): the price cap's average rate is 26.32p a unit to 31 December 2026 and 32.69p from 1 January to 31 March 2027, for Direct Debit, with no VAT on electricity from 1 October 2026 to 30 June 2027. Show the date; it changes every three months. Learn more: "Why doesn't my bill change every half hour?"; the fuller version stays in “Your power, your bill”
       - Owner's feedback (2026-12-23): the finish is abrupt, with no conclusion and no satisfying loop. Come back to the same kitchen where it began, let the kettle click off, and answer the opening question in a sentence or two (where it came from, how it got here) before offering what to do next
    - [x] 89. **Faults the panel met** (seen on the real page, v0.18.0)
       - Search can't find many sizeable towns (Bradford, Doncaster, Barnsley, Warwick, Aberystwyth, Stornoway). Add a fuller list of UK places from an openly licensed official source, credited in About, without adding much to the page's size. A place on the list needn't be drawn on the map. No postcode search (owner's choice). The official lists (OS Open Names, ONS Index of Place Names) download from hosts this environment doesn't allow yet, so ask the owner to allow one
       - Belfast and Derry/Londonderry are labelled "Town or city (Ireland)" (`XTOWNS` in `ui.js`): say Northern Ireland, and keep Ireland for Dublin
       - Choosing one of those, or a region, leaves the last place's card open. Close it, and give Northern Ireland's places a short card of their own
       - A town's card says where its power comes from (the shared mix, and the nearest large sources), not only its demand; a station's card gets one line on how it works
-      - On a phone at night, the opening view shows no power stations. v0.19.0's pins (41) should fix this, so only check it here
+      - On a phone at night, the opening view shows no power stations. v0.20.0's pins (41) should fix this, so only check it here
    - Northern Ireland: someone choosing a town there is told plainly that it shares a separate grid with Ireland, and what this map can and can't answer for them. Never show Britain's mix as theirs
    - Reading and pace: nothing moves on by itself. A screen-reader visitor gets the same story and the same choices in words, including the guess
 
@@ -373,15 +389,15 @@ Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
 
    **Choices made in v0.18.2, agreed with the owner before building (2026-12-23):** glossary words have light dotted underlines, common ones such as "power" and "grid" included; hollow pins show only for the source that was tapped; cables sending power out and stations pumping water uphill are called that, not "resting"; where names would collide, a country with two cables gets one label ("France · 2 cables"); the last scene's words stay for about the first second of a move. On the very smallest phones the map moves to the chosen country's cables, because the whole country no longer fits above the pop-out. Item 98 covers all nine scenes, so v0.18.4 needs only to keep to it (`pace.js` checks).
 
-   **v0.18.3: A closer look.** The owner's ideas after v0.18.2 went live (2026-12-23), as a release of their own before the rest of the journey (agreed 2026-12-23), so v0.18.5's scenes are built with the closer view and the new tapping rule from the start. Before building, show the owner pictures of the closer view on a phone and on desktop. Testing: A in full with extra focus on speed; B in full for all six visitors. **Suggested model: Opus** (new models and camera moves).
-   - [x] 100. **More than a kettle:** show up to five things that use electricity in the home. Suggested: kettle, fridge (already drawn), TV, washing machine, phone charger. The kettle stays the thread of the story; tapping another says what it uses compared with a kettle. Check typical figures against an official source. Fits with item 63's "Inside your home" (v0.26.0), so build it to be reused there
+   **v0.18.3: A closer look.** The owner's ideas after v0.18.2 went live (2026-12-23), as a release of their own before the rest of the journey (agreed 2026-12-23), so v0.19.0's scenes are built with the closer view and the new tapping rule from the start. Before building, show the owner pictures of the closer view on a phone and on desktop. Testing: A in full with extra focus on speed; B in full for all six visitors. **Suggested model: Opus** (new models and camera moves).
+   - [x] 100. **More than a kettle:** show up to five things that use electricity in the home. Suggested: kettle, fridge (already drawn), TV, washing machine, phone charger. The kettle stays the thread of the story; tapping another says what it uses compared with a kettle. Check typical figures against an official source. Fits with item 63's "Inside your home" (“What uses the power”), so build it to be reused there
    - [x] 101. **The kettle wobbles while it boils:** a slight wobble with its steam, from the moment it's switched on, so the tap clearly did something. Still with reduced motion, where the light and steam show it instead. It stops when the kettle clicks off (87)
    - [x] 102. **Scene 2 from closer in, and explained better:** the whole country is in view (`camK:'gb'`), so the flow is hard to see. Use a closer, tilted view with the streams coming towards the visitor's town, big enough to see their colours. Say what the moving lights are, what the colours mean and where they're going. The lights are an illustration: every source feeds one shared grid, so never suggest a power station is sending power to one house
    - [x] 103. **The closer view everywhere the far-out one is used:** scenes 2, 3, 5 (its first view and, except on the smallest phones, the cables), 6, 7 and 9. Not everything fits when closer, so: the view goes to what's being talked about; anything off the screen can be reached by dragging; pins and names that matter to the words stay in view. `camera.js` checks that all of Britain fits in these scenes, so change that check. Show the owner the pictures first (see above). Check speed, because closer views draw more detail
    - [x] 105. **Teach the controls once:** scene 1 shows that glowing things can be tapped; later scenes don't repeat "Tap the glowing spot". Their words are only about electricity. If someone does nothing for a while, a short hint appears. Someone who joins at a later scene (a shared link, the dots) still gets the hint, and spoken labels for screen readers stay
    - [x] 106. **Small design points from checking v0.18.2:** in scene 5 the glowing spot covers Manchester's name; "Use the example street" looks less important than the town box; the wind model is a little lost among the real turbines behind it; on the 2D map the opening question sits over an ordinary patch of map
 
-   **Choices made in v0.18.3, agreed with the owner before building (2026-12-23):** the pin in scene 2 goes to a big station near the visitor's town, not the biggest in the country, so it's on the screen; for a town in Northern Ireland the lights go to the example street and the words say why; the whole country is still shown for "See all the lines"; scene 6 is a little further out than the rest. Household figures come from the government's Household Electricity Survey (2010–11), the newest official measured source found, and the pop-out gives its date; the phone charger is our own estimate. Look for newer figures in v0.26.0.
+   **Choices made in v0.18.3, agreed with the owner before building (2026-12-23):** the pin in scene 2 goes to a big station near the visitor's town, not the biggest in the country, so it's on the screen; for a town in Northern Ireland the lights go to the example street and the words say why; the whole country is still shown for "See all the lines"; scene 6 is a little further out than the rest. Household figures come from the government's Household Electricity Survey (2010–11), the newest official measured source found, and the pop-out gives its date; the phone charger is our own estimate. Look for newer figures in “What uses the power”.
 
    **v0.18.4: What the visitors noticed.** Five fixes the owner asked for after reading the visitors' feedback on v0.18.3 (2026-12-23), as a small release before the rest of the journey.
    - [x] 107. The colour-blind setting covers the power sources too. The standard colours are unchanged
@@ -389,24 +405,24 @@ Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
    - [x] 109. The busiest line, and any station that doesn't report its own output, are labelled as our estimate
    - [x] 110. No scene asks the same question twice
    - [x] 111. Area-wide solar and wind sites are called groups of farms
-   - [ ] Smaller points from the same feedback, not yet placed: say how big a boil the kitchen comparisons assume, and that the survey covers homes in England (both suit v0.26.0); keep scene 4 on the wind farm lit up in scene 2; a small colour key on the smallest phones; and a loading test on a slow connection
+   - [ ] Smaller points from the same feedback, placed on 2026-12-23: say how big a boil the kitchen comparisons assume, and that the survey covers homes in England (all now in v0.19.0 except the loading test, which is in v0.20.0); keep scene 4 on the wind farm lit up in scene 2; a small colour key on the smallest phones; words for "bigger pin" and "hollow pins" that don't rely on sight; and a loading test on a slow connection
 
-   **v0.18.5: The rest of the journey.** Items 83 to 87 above, with the owner's feedback added to 84 and 87, and items 99 and 104. Keep to v0.18.3's closer view (103) and its rule of not repeating instructions (105). Testing: A in full with extra focus on speed; B in full for all six visitors, including the test of the goal. **Suggested model: Opus**.
-   - [ ] 99. **The street in the visitor's own town** (owner's request, 2026-12-23): choose Glasgow, and the kitchen and street are placed there. With no town, the usual spot is used
+   **v0.19.0: The rest of the journey.** Items 83 to 87 above, with the owner's feedback added to 84 and 87, and item 104, plus the smaller points under v0.18.4 except the loading test. The team moved item 99 and the wholesale price in 83 to after v1.0 (`TEAM.md`, 2026-12-23). In 84, build on the question "What if it slowed too far?" added in v0.18.4. Keep to v0.18.3's closer view (103) and its rule of not repeating instructions (105). Testing: A in full with extra focus on speed; B in full for all six visitors, including the test of the goal. **Suggested model: Opus**.
+   - [ ] 99. (after v1.0) **The street in the visitor's own town** (owner's request, 2026-12-23): choose Glasgow, and the kitchen and street are placed there. With no town, the usual spot is used
       - Medium difficulty. Today `buildHome` picks one quiet, flat spot when the map loads (`homeSpot`), levels the ground there (`homeLevel`) and never moves. It needs to put the old ground back, find a clear spot at the edge of the chosen town, level that, and move the model, its label, its lights and the trees around it
       - Keep clear of stations, substations, power lines, the coast, and the detailed London and Glasgow models
       - It's still the same example street, labelled as one. Towns in Northern Ireland keep the usual spot, because they're on a separate grid
       - Moving it must be quick, never happen while it's in view, and work when the town is changed mid-journey
    - [ ] 104. **Tap the equipment to move on (with 85 and 86):** on the way home, the visitor taps the thing itself (grid supply point, substation, green box, meter) and the camera goes to the next, in place of the yellow button. Keyboard, screen-reader and 2D map visitors get the same steps
 
-   **v0.18.6: Nations on the map.** Testing: A in full; B in full for the energy-savvy, colour-blind and curious-adult visitors. **Suggested model: Opus** (estimates that must be fair).
+   **Nations on the map.** Testing: A in full; B in full for the energy-savvy, colour-blind and curious-adult visitors. **Suggested model: Opus** (estimates that must be fair).
    - [ ] 88. A label for each of England, Scotland, Wales, Northern Ireland and Ireland, showing power made and power used, where data allows (owner's request, 2026-12-22). Call the set "UK nations and Ireland"
       - England, Scotland, Wales: no public live figures by nation were found (Elexon's demand figures are for all of Great Britain). Power made: add up the map's own stations. Power used: share out live demand by the government's yearly figures (Energy Trends, "Electricity generation and supply in Scotland, Wales, Northern Ireland and England"). Label both as estimates, and check them against the modelled Scottish border flow
       - Northern Ireland and Ireland: the grid operators' dashboard (smartgriddashboard.com) covers each separately. Not yet checked: whether its data can be read by a program and reused. If not, show only the cable flows already on the map, and say so
       - To check these, the session's network settings need: www.smartgriddashboard.com, www.soni.ltd.uk, www.gov.uk, assets.publishing.service.gov.uk. For the facts in items 84 and 87, www.ofgem.gov.uk
       - They must not crowd the map or clash with the country labels at sea
 
-   **v0.19.0: Pick anything on the map.** Testing: A in full with extra focus on speed; B in full for all six visitors (selecting changes, and a new setting). **Suggested model: Opus** (clickable icons across every view).
+   **v0.20.0: Easy to explore** (was "Pick anything on the map"). Also takes in 42, the slow-connection loading test, and what tripped up real people; C is due. Testing: A in full with extra focus on speed; B in full for all six visitors (selecting changes, and a new setting). **Suggested model: Opus** (clickable icons across every view).
    Do 41 and 64 first, as one design. Repeat the review's tap test (63% right on v0.17.1) and beat it clearly. Closed stations are faded and never win a tap over a working one.
    Desktop check: run the same test with mouse clicks at 1280 x 800, once before the change (the review didn't measure it) and once after, and check that hovering shows what a click will select.
    - [ ] 41. Source icons on the main map: a setting that shows the journey's fuel pins, sized by live output with a minimum size, so stations at low or zero output still show (today the journey hides anything under 20 MW). Zero output looks quieter, such as a paler pin. Pins open the station card, follow the layer chips, replay and scenarios, include batteries, and thin out or group where they would overlap. They start on (design review, 2026-12-22), with a setting to turn them off
@@ -414,13 +430,13 @@ Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
    - Dropped after the design review: 65, the trial of labels that expand into the details
    - [ ] 66. Underground and subsea cables are hard to see: make them brighter and thicker in all three art styles, by day and night, and check them for colour-blind visitors
 
-   **v0.20.0: Models finished, lines connected.** Testing: A in full with extra focus on speed; B in full for the energy-savvy, older-phone and curious-adult visitors; C is due. **Suggested model: Opus** (new models and geometry checks).
-   The line check comes last, once every planned model change is in.
+   **Models finished, lines connected** (split on 2026-12-23: 42 is in v0.20.0, the models are after v1.0). Testing: A in full with extra focus on speed; B in full for the energy-savvy, older-phone and curious-adult visitors; C is due. **Suggested model: Opus** (new models and geometry checks).
+   Item 42's check stays in the test kit, so later model changes can't break the lines again.
    - [ ] A typical gas plant and a typical nuclear station in Blender, used across many sites (from item 5)
    - [ ] 42. Lines that don't connect to anything. Write a check that lists every line and cable end (overhead, underground, undersea, wind farm and interconnector) and its distance and height gap from the substation, station or landing point it should meet, then fix the gaps and look at each one close up in all three art styles. Keep the check in the test kit so later model changes can't break it
 
 
-**v0.21.0: Build your own mix (owner's request, 2026-12-21; after the journey and map feedback; replaces the earlier wind-speed-only idea).** It reuses the main-map pins from v0.19.0, the drag controls from v0.18.1 (item 83) and the checked lines from v0.20.0, and the journey's last scene leads into it. A hypothetical scenario where every source has its own dial and the visitor shares out Britain's demand between them, seeing the result on the map.
+**Build your own mix (owner's request, 2026-12-21; after the journey and map feedback; replaces the earlier wind-speed-only idea).** It reuses the main-map pins from v0.20.0, the drag controls from v0.18.1 (item 83) and the checked lines from v0.20.0, and the journey's last scene leads into it. A hypothetical scenario where every source has its own dial and the visitor shares out Britain's demand between them, seeing the result on the map.
    **Suggested model: Opus** (new feature with calculations that must be fair and accurate).
    - [ ] A "Build your own mix" panel next to the existing scenarios, starting from the live mix, with one dial per source: offshore wind, onshore wind, solar, nuclear, gas, biomass, hydro, batteries and pumped storage, and imports (coal left out: Britain's last coal plant closed in 2024)
    - [ ] Getting to 100%: demand stays at the live figure and the dials share it out. A running total shows "100%" in green, or how much is missing or over. Two ways to balance: "auto-balance" (raising one source nudges the unlocked others down in proportion; a padlock keeps a source fixed) or manual, where the map shows a gap or surplus until it adds up
@@ -435,41 +451,41 @@ Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
 
 **Later releases (grouped 2026-12-22; the owner asked for items 11, 14, 15 and 19 to be in a release, so they come first).** Items 10–20 below hold the details, checks and user tests; each release does everything listed under its items.
 
-   **v0.22.0: Who runs your network.** Items 11 and 19. Testing: A in full; B in full for all six visitors (the phone bar and region selection change the interface). **Suggested model: Opus** (new map layer and selection).
-   **v0.23.0: Past and future of the grid.** Items 14 and 15, in that order, sharing one timeline. Testing: A in full with extra focus on speed; B in full for the curious adult, school student, energy-savvy and older-phone visitors; C is due. **Suggested model: Opus** (timeline, new models). The largest of these: expect to split it, with 14 first.
-   **v0.24.0: Keeping the balance.** Items 12 and 13, building on the journey's "Keep the lights on" scene, plus:
+   **Who runs your network.** Items 11 and 19. Testing: A in full; B in full for all six visitors (the phone bar and region selection change the interface). **Suggested model: Opus** (new map layer and selection).
+   **Past and future of the grid.** Items 14 and 15, in that order, sharing one timeline. Testing: A in full with extra focus on speed; B in full for the curious adult, school student, energy-savvy and older-phone visitors; C is due. **Suggested model: Opus** (timeline, new models). The largest of these: expect to split it, with 14 first.
+   **Keeping the balance.** Items 12 and 13, building on the journey's "Keep the lights on" scene, plus:
    - [ ] A one-source spotlight on the main map: pick a source and the rest dims (from item 9; the journey gets it in v0.18.1)
    - [ ] Battery sites built since the last check (from item 7)
    - Testing: A in full; B in full for the curious adult, school student and energy-savvy visitors. **Suggested model: Opus** (new live data and calculations)
 
-   **v0.25.0: Your power, your bill.** Items 10 and 17, plus:
+   **Your power, your bill.** Items 10 and 17, plus:
    - [ ] Prices on each side of the undersea links (from item 8), if a free European price source allows it
    - [ ] Carbon factors for the Norway, Belgium and Denmark links in the map's own estimate, if an official source is found
    - Testing: A in full; B in full for the curious adult, energy-savvy and keyboard and screen-reader visitors. **Suggested model: Opus** (forecasts and prices)
 
-   **v0.26.0: What uses the power.** Item 18, plus:
+   **What uses the power.** Item 18, plus:
    - [ ] More example places for the journey: a farm and a factory (from item 9)
    - [ ] 63. (moved from v0.18.0) "Inside your home": moving dots or a glow show power flowing to the heat pump, and through the charger into the car. Camera closer and slightly raised, so the charger is easy to see
    - Testing: A in full; B in full for the curious adult, school student and energy-savvy visitors; C is due. **Suggested model: Opus** (new models and demand figures)
 
-   **v0.27.0: Share and learn.** Item 16, plus:
+   **Share and learn.** Item 16, plus:
    - [ ] Spoken narration for the journey (from item 9), with captions and an off switch
    - Testing: A in full; B in full for all six visitors. **Suggested model: Opus** (lessons, quizzes and narration)
 
-   **v0.28.0: Towns, seasons and styles.** Item 20, plus:
+   **Towns, seasons and styles.** Item 20, plus:
    - [ ] Low poly follow-ups: the carbon map and snow/wet weather on its ground, and matching towns and landmarks
    - [ ] More individual stations in Blender (from item 5)
-   - [ ] 43. (moved from v0.19.0) Weather effects setting: None, Low, Medium, High. High restores the weather from before v0.12.0, which halved and thinned the clouds; Medium is today's look; None hides the effects but keeps the wind figures. At every level, clouds over the map turn see-through, with an outline just visible enough to show they're there (owner's choice, 2026-12-22), so High can have the full number of clouds without hiding stations and lines; clouds out at sea can stay solid. Check the outline in all three art styles, by day and night. Low suits slower devices
+   - [ ] 43. (moved from v0.20.0) Weather effects setting: None, Low, Medium, High. High restores the weather from before v0.12.0, which halved and thinned the clouds; Medium is today's look; None hides the effects but keeps the wind figures. At every level, clouds over the map turn see-through, with an outline just visible enough to show they're there (owner's choice, 2026-12-22), so High can have the full number of clouds without hiding stations and lines; clouds out at sea can stay solid. Check the outline in all three art styles, by day and night. Low suits slower devices
    - Testing: A in full with extra focus on speed; B in full for the curious adult, older-phone and colour-blind visitors; C is due. **Suggested model: Opus** (new models)
 
 
-10. **Forecast mode (next 24 hours)** (v0.25.0)
+10. **Forecast mode (next 24 hours)** (“Your power, your bill”)
    - Best time to use electricity: "Cleanest hours today: 1–5am"
    - Checks: forecasts compared with what actually happened over a week; clearly labelled as a forecast; works when the forecast feed is down
    - User test: "When should I charge my car today?" answered by each visitor in under a minute
 
 
-11. **Who runs the network: regions by operator** (v0.22.0)
+11. **Who runs the network: regions by operator** (“Who runs your network”)
    - Transmission owners (the high-voltage grid): National Grid Electricity Transmission (England and Wales), SP Energy Networks (southern Scotland), SSEN Transmission (northern Scotland), shown as coloured areas with their lines
    - Distribution network operators (local networks): the 14 licence areas, run by six company groups (confirm names and owners against Ofgem's licence list when built), with outlines and names
    - Select a region (owner's request, 2026-12-22) by tapping the map, from a list or search, or by keyboard. It lights up with its outline and opens a card showing:
@@ -484,28 +500,28 @@ Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
    - User test: "Who do I call in a power cut where I live?"
 
 
-12. **Tea-time mode (the kettle effect)** (v0.24.0): TV pickup spikes from simultaneous kettle boils during ad breaks, soap credits and match half-times
+12. **Tea-time mode (the kettle effect)** (“Keeping the balance”): TV pickup spikes from simultaneous kettle boils during ad breaks, soap credits and match half-times
    - Live 50 Hz frequency dial showing supply and demand balanced second by second
    - How balancing works: why pumped storage and batteries matter
    - Checks: frequency figures and spike sizes against Elexon and NESO; works in replay
    - User test: the curious adult and the student explain the kettle effect back in their own words
 
 
-13. **Wind curtailment** (v0.24.0): when wind farms are paid to switch off because the grid can't carry the power
+13. **Wind curtailment** (“Keeping the balance”): when wind farms are paid to switch off because the grid can't carry the power
    - Checks: curtailment figures against Elexon balancing data; clearly says what's measured and what's estimated
    - User test: the energy-savvy visitor checks the wording on payments is fair
 
 
-14. **Future grid** (v0.23.0): what's planned, e.g. new transmission lines (Eastern Green Link), Hinkley Point C, Sizewell C, more offshore wind and batteries, the clean-power goals. Built first; history mode then reuses its timeline machinery.
+14. **Future grid** (“Past and future of the grid”): what's planned, e.g. new transmission lines (Eastern Green Link), Hinkley Point C, Sizewell C, more offshore wind and batteries, the clean-power goals. Built first; history mode then reuses its timeline machinery.
    - Checks: dates and capacities against official project sources; planned items look clearly different from built ones; speed budget with new models
 
 
-15. **History of the grid** (v0.23.0): how the grid and generation have changed over the last century, with fly-bys, the changing energy mix, and new transmission lines and power stations being built
+15. **History of the grid** (“Past and future of the grid”): how the grid and generation have changed over the last century, with fly-bys, the changing energy mix, and new transmission lines and power stations being built
    - Checks: historic figures against official statistics (DESNZ Energy Trends and DUKES); speed budget while the timeline plays
    - User test: the student uses it for a homework question
 
 
-16. **Sharing and reach** (v0.27.0)
+16. **Sharing and reach** (“Share and learn”)
     - Link previews: an image and description when the link is posted on social media or in messaging apps, using a picture of the map rendered in Blender
     - Save the current view as a picture
     - Schools mode: short lessons and quizzes built on the tour and history mode
@@ -513,21 +529,21 @@ Check C runs with v0.17.0, v0.20.0, v0.23.0, v0.26.0 and v0.28.0.
     - Checks: previews tested in common apps; no personal data collected; privacy note updated
 
 
-17. **Your bill explained** (v0.25.0): why household bills don't move minute by minute with the wholesale market
+17. **Your bill explained** (“Your power, your bill”): why household bills don't move minute by minute with the wholesale market
    - Checks: price-cap figures against Ofgem's latest published cap; date stamped
    - User test: the curious adult reads it on a phone and explains their bill back
 
 
-18. **Demand side** (v0.26.0): what uses electricity (homes, industry, EV charging, heat pumps) and how that's changing. City demand is currently shared out by population.
+18. **Demand side** (“What uses the power”): what uses electricity (homes, industry, EV charging, heat pumps) and how that's changing. City demand is currently shared out by population.
    - Checks: demand figures against official statistics; estimates labelled
 
 
-19. **Polish and extras** (v0.22.0)
-    - Phone bar layout: review it once the region button and v0.19.0's settings are in
+19. **Polish and extras** (“Who runs your network”)
+    - Phone bar layout: review it once the region button and v0.20.0's settings are in
     - Prices: the current wholesale electricity price for Britain in the mix panel, dated and labelled as not what households pay (item 17 explains why)
     - Checks: the six-width screenshot check on every bar change
 
-20. **Blender landmarks for other towns** (v0.28.0): Cardiff, Edinburgh, Belfast, Manchester and others, added one town at a time alongside other work, since they're decoration rather than grid information. Seasonal looks (autumn trees, snowy winter, spring flowers) also fit here
+20. **Blender landmarks for other towns** (“Towns, seasons and styles”): Cardiff, Edinburgh, Belfast, Manchester and others, added one town at a time alongside other work, since they're decoration rather than grid information. Seasonal looks (autumn trees, snowy winter, spring flowers) also fit here
    - Checks: each town's file size and triangle count within the budget; loads only when you fly close
 
 ## Design review prompt (added 2026-12-22)
@@ -586,7 +602,7 @@ Then stop and ask me which direction I want. Once I choose, update ROADMAP.md to
 - [x] Pylons thinned where lines meet a substation or share a corridor
 - [x] Loading screen restyled to match the main menu
 - [x] Low poly art style, first version (Settings → Art style)
-- [ ] Moved to v0.28.0: Low poly follow-ups (carbon map, snow and wet weather, towns and landmarks)
+- [ ] Moved to “Towns, seasons and styles”: Low poly follow-ups (carbon map, snow and wet weather, towns and landmarks)
 
 ## Why this order (2026-12-20)
 

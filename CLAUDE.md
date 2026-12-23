@@ -20,6 +20,7 @@ The owner is not a developer. Explain things in plain English, lead every update
   - `tools/terrain.py`, `tools/relief.py`: rebuild the height map and terrain images. They need downloaded Natural Earth files; rarely needed.
   - `tests/`: Playwright test kit (see below).
 - `tools/snapshot.py` and `.github/workflows/snapshot.yml`: the free scheduled data snapshot.
+- `TEAM.md`: the development team's roles, what counts as a release, the v1.0 goal, and the start and end meetings. Follow it for every release.
 - `ROADMAP.md`: the plan, and how every update is checked (sections A, B and C). Read it before starting work.
 - `CHANGELOG.md`: one entry per release, linked to its commit.
 - `PANEL.md`: the simulated panel study behind v0.18.1, with questions for real people.
@@ -116,7 +117,7 @@ Code:
 - Pressing the button for what's already chosen must still bring the map back if the visitor has dragged it away (`camAgain`).
 - A pop-out placed while the camera is still flying lands in the wrong spot: `sayTick` waits for a fixed point on the map to stop moving first.
 - Only scene 1 explains tapping. Later scenes' words are about electricity; the hint (`#tnud`, `nudShow`) helps anyone who stops, or who joined part-way.
-- The kitchen's things and their figures are `APPL` in `home.js`, kept apart from the journey for "Inside your home" (v0.26.0). The kettle is its own model so it can wobble.
+- The kitchen's things and their figures are `APPL` in `home.js`, kept apart from the journey for "Inside your home" (after v1.0). The kettle is its own model so it can wobble.
 - Journey scenes are the `TOUR_STEPS` list in `tour.js`. A moment has words (`t`), a place to point at (`at`), either a glowing spot (`act`, `do`) or a button (`go`), and a question (`ask`). `low` keeps more room under the map on phones for a tall pop-out.
 - The scene 4 models are in `machine.js`: `MACHS` holds the words, `machBuild` the shapes. On the 2D map there's no kitchen (use `ketAt`) and no model (`MACH.g` is empty), so anything pointing at it needs a fallback.
 - `controls.minDistance` is raised near the ground (`landmarks.js`), so a close-up scene must be let through there or the camera stops short.
@@ -135,6 +136,8 @@ Code:
 - The washing-machine line is hidden on purpose while the carbon service is serving an older half-hour.
 
 ## Release steps (check A, step 9, and the publish rules)
+Hold the team's start meeting (`TEAM.md`) before step 1, then wait for the owner's go-ahead. Hold the end meeting after step 6, put its suggestions in the release report, and commit its log and lessons.
+
 1. Raise `APPVER` in `src/template.html`, add a `CHANGELOG.md` entry, and build.
 2. Run the checks the release needs (ROADMAP.md, "How every update is checked").
    - Check A always runs in full.
@@ -175,8 +178,8 @@ When the owner says a version is verified and they're ready to move on, do not s
 3. Give them a ready-to-copy starting prompt in its own code block, filled in from ROADMAP.md, using this template:
 
 ```
-Read CLAUDE.md and ROADMAP.md for release vX.Y.Z ("Name") from the Journey and map feedback section: items N, N, N. Before changing anything, tell me in plain English what this version will change on the map (one short line per item, plus anything else you plan to touch), which checks you'll run, and anything you're unsure about. Then stop and wait for me to agree. Once I agree, build it, run the checks the roadmap gives for this release (check A in full; full visitor walk-throughs for <the visitors listed for that release>), report the findings in plain English, then push to GitHub Pages and update the preview artifact.
+Read CLAUDE.md and ROADMAP.md for release vX.Y.Z ("Name") (items N, N, N), and TEAM.md. Hold the team's start meeting first and decide whether this is still the right next step. Before changing anything, tell me in plain English what this version will change on the map (one short line per item, plus anything else you plan to touch), what the team decided and the best case against it, which checks you'll run, and anything you're unsure about. Then stop and wait for me to agree. Once I agree, build it, run the checks the roadmap gives for this release (check A in full; full visitor walk-throughs for <the visitors listed for that release>), report the findings in plain English, then push to GitHub Pages and update the preview artifact. Finish with the team's end meeting: lessons learned, and suggested changes to the roadmap.
 ```
 Every starting prompt must ask the new session to explain the planned changes and wait for the owner's go-ahead before building (the owner asked for this on 2026-12-21). When a session receives such a prompt, it reads the roadmap, gives that plain-English summary with the approval question in its own paragraph at the end, and changes no files until the owner agrees.
-4. Before finishing the release, make sure ROADMAP.md items are ticked, "Lessons learned" above is updated and CHANGELOG.md has the entry, so the new session starts from an accurate plan. If a release needs a different shape of prompt (for example v0.21.0 "Build your own mix", which has its own section and no item numbers), adapt the template to match.
+4. Before finishing the release, make sure ROADMAP.md items are ticked, "Lessons learned" above is updated and CHANGELOG.md has the entry, so the new session starts from an accurate plan. If a release needs a different shape of prompt (for example "Build your own mix", which has its own section and no item numbers), adapt the template to match.
 

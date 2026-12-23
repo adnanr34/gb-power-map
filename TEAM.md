@@ -1,0 +1,81 @@
+# The development team
+
+Set up on 2026-12-23 at the owner's request. The team checks the direction at the start of every release, and takes lessons at the end.
+
+**These are roles that Claude plays, not real people.** They make sure each question gets asked from every side. They can't replace real visitors, and they don't cost anything extra.
+
+## Who's on it
+| Role | Cares about | Always asks |
+|---|---|---|
+| **Owner** (a real person) | The vision | Has the final say on everything |
+| **Product lead** (runs the meeting) | Direction and size | "Does this get us closer to the goal, or is it just a good idea?" |
+| **Visitor champion** | The people using the map | "Would a first-time visitor notice, understand and enjoy this?" |
+| **Electricity expert** | Facts and honest labels | "Is it true, checked and clearly marked if estimated?" |
+| **Engineer** | Effort, speed, risk | "What's the simplest way, and what could it break?" |
+| **Quality lead** | Faults and checks | "How do we know it works? What are we leaving broken?" |
+
+## What the team decides
+- **The team decides:** the order of work, what goes in a release, splitting one that's too big, moving items later, and whether something is a release, an improvement or an idea.
+- **Only the owner decides:** the v1.0 goal, dropping something the owner asked for (the team may move it later, and must say so), anything that costs money, and whether to start building.
+- The owner can overrule any decision, at any time, without giving a reason.
+
+## What counts as a release
+| | What it is | Number | Example |
+|---|---|---|---|
+| **Formal release** | Visitors can do or understand something **new** | The middle number goes up: v0.19.0 | The ride home |
+| **Improvement** | Something already released gets **fixed or made clearer**. Nothing new to learn | The last number goes up: v0.19.1 | Colour-blind colours for the lights |
+| **Idea** | Anything else, however good | None, until a start meeting picks it | A label for each nation |
+
+If it's hard to tell, ask: "Would we tell a visitor about it as something new to try?" If yes, it's a formal release.
+
+**A formal release** has one goal in one sentence, a start meeting, the owner's go-ahead, checks A and B (and C when due), a change log entry, an end meeting, and the owner's "verified".
+
+**An improvement** has at most five fixes, fits in one session, and gets check A plus check B for the visitors it affects. Its start and end meetings are a line or two each.
+
+**No more than two improvements follow a formal release.** After that, move on, and put what's left on the list. Wrong figures, a broken page or something a visitor can't use are always fixed straight away and don't count towards the two.
+
+## v1.0
+> A first-time visitor can follow electricity to their own kettle, explore the map and trust the figures, on a phone or a computer.
+
+It's ready when:
+- [ ] the journey is finished, from the kitchen and back to it (v0.19.0)
+- [ ] people can select what they meant to: at least 90% of taps and clicks right (it was 63% of taps on v0.17.1) (v0.20.0)
+- [ ] lines and cables join up and can be seen (v0.20.0)
+- [ ] three to five real people have tried it, and what tripped them up is fixed
+- [ ] checks A, B and C all pass on the same version
+
+## The start meeting (before any building)
+Read this file, ROADMAP.md, the lessons in CLAUDE.md and anything the owner or real visitors have said since. Then:
+1. **Goal:** say the release's goal in one sentence. If that's impossible, it's too big or unclear.
+2. **Direction:** is this still the right next step towards v1.0? What has changed?
+3. **Each role speaks**, from evidence (a test result, the code, the owner's words, a real visitor), not taste.
+4. **The case against:** write down the best argument for not doing it, or for doing something else.
+5. **Decide:** what's in, what's out, whether it's a release or an improvement, and whether to split it.
+
+The owner gets the result in the plain-English summary, with any changes to the plan first. **Nothing is built until the owner agrees.**
+
+## The end meeting (after publishing)
+1. Did it meet its goal? Say what shows it.
+2. What went well, what went wrong, and what surprised us?
+3. **Lessons:** add them to "Lessons learned" in CLAUDE.md, and remove any that are no longer true.
+4. **New ideas** go on the "After v1.0" list, unless something is broken or confusing.
+5. **Suggest changes to the roadmap** and give reasons. The owner sees them in the release report.
+6. Tick off anything done under v1.0 above.
+
+## Keeping it useful
+- A meeting is a page at most. If every role agrees straight away, look harder for the case against.
+- Comments from the visitors Claude plays are clues. On their own they can't add a release; a real person's or the owner's can.
+- Add each meeting to the log below in ten lines or fewer, newest first.
+
+## Meeting log
+
+### 2026-12-23: first meeting (after v0.18.4)
+**Decided**
+- The definitions above. By them, "The rest of the journey" is a formal release, because the ride home is new, so it's v0.19.0 and not v0.18.5.
+- v1.0 is two releases away: v0.19.0 (the journey) and v0.20.0 (easy to explore), with real people trying it in between.
+- Selecting things and joining up the lines stay before v1.0. The Product lead wanted them later; the Quality lead showed that they're faults people meet today.
+- Moved to after v1.0, not dropped: the street in the visitor's own town (99) and nation labels (88), both the owner's requests, and the wholesale price in the day scene (part of 83).
+
+**The case against:** the kitchen says "Bradford" while the street is somewhere else, so 99 might matter more than we think. The Engineer rates it the riskiest item left. Watch whether real people notice; if they do, bring it forward.
+
+**Lesson:** the v0.18 releases kept growing because nothing said when to stop. Hence the limit of two improvements.
