@@ -76,6 +76,7 @@ The owner gets the result in the plain-English summary, with any changes to the 
 - **Length:** the adult reads 799 words (limit 800) with 30 touches (limit 29), after a round of trimming. Anything new in the journey should now replace something.
 - **Suggested to the owner:** let real people try the journey before the model trial (v0.19.1), because their findings matter more to v1.0; pictures for the 2D street go on the "After v1.0" list; add Ofgem's April price by 31 March 2027.
 - **The case against:** the model trial is small and already agreed, and finding people takes time, so it could run while the owner looks for them.
+- **The owner decided** (2026-12-23): v0.19.0 is verified, and the order stays as it was, so the model trial (v0.19.1) is next and real people try it after that. New idea added to "After v1.0": machines that piece themselves together.
 
 ### 2026-12-23: first meeting (after v0.18.4)
 **Decided**

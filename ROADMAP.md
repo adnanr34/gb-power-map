@@ -54,6 +54,7 @@ Ideas to choose from, not a queue. They have names and no numbers; a start meeti
 | Idea | Covers |
 |---|---|
 | Build your own mix (the team's favourite to go first) | Its own section; also where the journey ends |
+| Machines that piece themselves together | Owner's request (2026-12-23): in scene 4 ("How it's made"), the parts inside a power source appear one by one, as if being assembled, so it's clear what each part is and how they join. For all the sources. Must keep: a way to skip it, no waiting before the visitor can act, the finished machine straight away with reduced motion, and something suitable on the 2D map, which has no model. It should replace words rather than add them (the journey is at its 800-word limit). Models are in `machine.js` |
 | Pictures for the 2D street | On the 2D map the trip down the street has words and a glowing spot but nothing to look at (older-phone visitor, v0.19.0) |
 | The street in your own town | 99 (owner's request). Comes forward if real people notice the mismatch |
 | Nations on the map | 88 (owner's request) |
