@@ -4,7 +4,7 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the map's main menu and About panel matches the newest entry here.
 
-## v0.18.4 (23 December 2026)
+## v0.18.4 (23 December 2026, commit [45bc249](https://github.com/adnanr34/gb-power-map/commit/45bc249))
 What the visitors noticed: five fixes from playing the six visitors in v0.18.3.
 - **Colours that are easier to tell apart:** the colour-blind setting now covers the power sources too: the moving lights, pins, bar, charts and labels. Before, wind and nuclear looked almost the same to many people with red-green colour blindness. "Is it really a mix?" says where the setting is.
 - **The kettle test in words:** screen readers now hear the beat fall from 50 to 49.83 hertz, and climb back.
