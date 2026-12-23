@@ -4,7 +4,7 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the map's main menu and About panel matches the newest entry here.
 
-## v0.18.3 (23 December 2026)
+## v0.18.3 (23 December 2026, commit [776bdd9](https://github.com/adnanr34/gb-power-map/commit/776bdd9))
 A closer look: the journey moves in close, so you can see what it's talking about.
 - **Closer views:** the map now flies to your town, the source, the line or the cable being talked about, instead of showing all of Britain from far away. Drag the map to see the rest.
 - **What the moving lights are:** "It comes from everywhere" now says what the lights are, what their colours mean and where they're heading, with your town named on the map. It also says it's a picture, not a route.
