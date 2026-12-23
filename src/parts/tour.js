@@ -121,6 +121,8 @@ function dayGas(){const H=DAY.H;if(!H)return null;const g=[...Array(H.n)].map((_
 const SRC=['off','on','nuc','gas','sol','hyd','bio','oth','ic'];
 // where the kettle stands in the kitchen, in the model's units (as KET in tools/blender/street.py)
 const KETP=[HOUSE_X[3]+12,89,34];
+// where the kettle glows: in the kitchen, or on the 2D map (which has no kitchen) on the visitor's own town
+const ketAt=()=>{if(!LITE.on)return atHome(...KETP)();const[x,z]=TOUR.town?P(TOUR.town[1],TOUR.town[2]):[HOME.x,HOME.z];return[x,0,z]};
 /* ---------- the sources, as the journey names them ---------- */
 const SRCS={gas:['Gas','It can be turned up and down, so it often fills the gaps other sources leave.'],
  wind:['Wind','From wind farms on land and out at sea. How much they make follows the weather.'],
@@ -156,13 +158,14 @@ const CAMS={
  // the whole country: only for "See all the lines", and the opening question on the 2D map
  gb:()=>tourFit(PH()?.6:.66,PH()?ISSW():ISSW()*.6),
  // closer views, each centred on what's being talked about. Dragging the map shows the rest
- flow:()=>{const[x,z]=tourTo(),s=tPin().s;return nearFit([[x,z],[s.x,s.z],[x-(s.x-x)*.5,z-(s.z-z)*.5]],PH()?52:44,1.02)},
+ flow:()=>{const[x,z]=tourTo(),s=tPin().s;return nearFit([[x,z],[s.x,s.z],[x-(s.x-x)*.5,z-(s.z-z)*.5]],PH()?52:44,1.02,tTight()?40:20)},
  src:()=>{const s=srcAt();return nearAt(s.x,s.z,PH()?72:58)},
  lines:()=>{const p=lnPts(lnT0());return nearFit(p.map(q=>[q[0],q[2]]),PH()?52:42)},
  day:()=>nearAt(...P(-1.6,53),PH()?112:92,.88),
  beat:()=>{const s=tSite('Dinorwig'),[x,z]=P(-1.2,53.6),[u,v]=P(-2.2,52.4);return nearFit([[s.x,s.z],[x,z],[u,v]],PH()?72:58)},
  end:()=>nearAt(...tourTo(),PH()?72:58),
- kettle:()=>LITE.on&&!TOUR.k?CAMS.gb():[HOME.x+KETP[0]*.001*HOME.sc,HOME.z-.08*HOME.sc,(PH()?.36:tourLow()?.26:.3)*HOME.sc,1.25,.3,HOME.y+.034*HOME.sc],
+ kettle:()=>LITE.on&&!TOUR.k?CAMS.gb():LITE.on&&TOUR.town?(q=>[q[0],q[2],...CAMS.kettle0().slice(2)])(ketAt()):CAMS.kettle0(),
+ kettle0:()=>[HOME.x+KETP[0]*.001*HOME.sc,HOME.z-.08*HOME.sc,(PH()?.36:tourLow()?.26:.3)*HOME.sc,1.25,.3,HOME.y+.034*HOME.sc],
  gsp:()=>[HOME.x-1.03,HOME.z-.36,PH()?3.5:2.9,ISOP,ISO,HOME.y+.12],
  street:()=>[HOME.x-.3,HOME.z-.12,PH()?3.9:3.1,ISOP,ISW,HOME.y+.05],
  line:()=>lineCam(),ctry:()=>ctryCam(),mach:()=>machCam()};
@@ -172,14 +175,14 @@ const TOUR_STEPS=[
     t:()=>TOUR.town&&!TOUR.ask?`That’s the town you chose last time.`:`Let’s follow electricity all the way to it. Tell us your town, or use our example street.`,v:vTown,
     ask:['Does my town change the answer?',()=>`<p>Only a little. Everyone in Great Britain shares one electricity grid, so the mix of sources is the same wherever you live. Your town shows where the power is heading on the map.</p><p>Northern Ireland is different: it shares a separate grid with Ireland.</p><p>Your choice is kept in this browser only.</p>`]},
    {apps:true,hd:()=>TOUR.app?APPL[TOUR.app].n:'',t:()=>TOUR.app?`${APPL[TOUR.app].t}</p><p class="tsrcn">${TOUR.app==='phone'?'It depends on the phone.':APPL_SRC}`:TOUR.town?`Let’s say this kitchen is in <b>${esc(tTown())}</b>. Tap the kettle to switch it on.`:LITE.on?`Say your kitchen is here. Tap the kettle to switch it on.`:`This is your kitchen. Tap the kettle to switch it on.`,at:()=>TOUR.app&&!LITE.on?atHome(...APPL[TOUR.app].at)():null,v:vApps,
-    act:{label:'Switch the kettle on',at:atHome(KETP[0],KETP[1],KETP[2]),ic2:()=>`<svg viewBox="0 0 26 26"><g fill="currentColor" stroke="currentColor">${KETTLE}</g></svg>`},
+    act:{label:'Switch the kettle on',at:ketAt,ic2:()=>`<svg viewBox="0 0 26 26"><g fill="currentColor" stroke="currentColor">${KETTLE}</g></svg>`},
     ask:['How much power does a kettle need?',()=>`<p>About 3,000 watts while it boils. That’s around ten times what a typical home uses on average.</p><p>It needs all of it the moment you press the switch. So somewhere, right then, something has to be making that much more electricity.</p>`]},
-   {t:()=>`It’s on. So what’s boiling it? Tap the source you think is making the most electricity ${tWhen()}.`,v:()=>srcBtns('guess'),at:atHome(KETP[0],KETP[1],KETP[2]),go:null,ask:null}]},
- {h:'It comes from everywhere',camK:'flow',streams:true,fill:true,low:()=>tTight()?0:350,g:['power','grid'],
+   {t:()=>`It’s on. So what’s boiling it? Tap the source you think is making the most electricity ${tWhen()}.`,v:()=>srcBtns('guess'),at:ketAt,go:null,ask:null}]},
+ {h:'It comes from everywhere',camK:'flow',streams:true,fill:true,low:()=>tTight()?250:350,g:['power','grid'],
   B:[{at:()=>{const[x,z]=tourTo();return[x,Math.max(0,groundY(x,z)),z]},
     hd:()=>{const k=tTopK(),g=TOUR.guess&&TOUR.guess!=='none'?TOUR.guess:null,w=tWhen(),n=srcName(k);return`<img src="${srcImg(k)}" alt="">${g===k?`You’re right: it’s ${n} ${w}`:g?`Not quite: it’s ${n} ${w}`:`It’s mostly ${n} ${w}`.replace('mostly ',srcP(k)>50?'mostly ':'')}`},
     t:()=>{const{k,s}=tPin(),g=TOUR.guess&&TOUR.guess!=='none'&&TOUR.guess!==k?TOUR.guess:null,of=tNI()?'Britain’s':'our';
-     return`${g?`${capF(srcName(g))} is making ${srcP(g)?`${srcP(g)}%`:'almost nothing'}. `:''}${capF(srcName(k))} is making the most: ${g?`${srcP(k)}%`:`${srcP(k)}% of ${of} electricity`}.</p><p>The moving lights are electricity from every source, heading for ${TOUR.town&&!tNI()?`<b>${esc(tTown())}</b>`:'the example street'}. It’s a picture, not a route${tNI()?`. ${esc(tTown())} is on a separate grid, shared with Ireland, which this map can’t show live`:`: it all joins one shared grid, so your kettle gets some of everything`}.</p><p>The glowing pin is <b>${esc(s.name)}</b>, ${SRC_ONE[k]}.`},v:vFlow,
+     return`${g?`${capF(srcName(g))} is making ${srcP(g)?`${srcP(g)}%`:'almost nothing'}. `:''}${capF(srcName(k))} is making the most: ${g?`${srcP(k)}%`:`${srcP(k)}% of ${of} electricity`}.</p><p>The moving lights are electricity from every source, heading for ${TOUR.town&&!tNI()?`<b>${esc(tTown())}</b>`:'the example street'}. It’s a picture, not a route${tNI()?`. ${esc(tTown())} is on a separate grid, shared with Ireland, which this map can’t show live`:`: it all joins one shared grid, so your kettle gets some of everything`}.${tTight()?'':`</p><p>The glowing pin is <b>${esc(s.name)}</b>, ${s.cl?`a group of ${k==='sol'?'solar':'wind'} farms`:SRC_ONE[k]}.`}`},v:vFlow,
     tags:()=>{const[x,z]=tourTo(),t=TOUR.town&&!tNI()?tTown():'Example street';return[{t,g:t,on:1,at:[[x,Math.max(0,groundY(x,z)),z]]}]},
     act:{label:()=>`Meet the sources, starting with ${srcName(tPin().k)}`,at:()=>pinTop(tPin().s)(),ic:()=>`<img src="${srcImg(tPin().k)}" alt="">`},do:()=>{TOUR.src=tPin().k;TOUR.srcS=tPin().s;TOUR.srcN=0;tourNext()},
     ask:['Is it really a mix?',()=>`<p>Yes. Every power station feeds the same network, all at once. It’s like many taps filling one pool: once the water’s in, you can’t tell which tap a cupful came from.</p><p>So no kettle has its own power station. Wherever you live in Great Britain, the fairest answer is the whole mix, and it changes minute by minute.</p>`]}]},
@@ -253,7 +256,7 @@ function fitPts(L,p,az,x0,y0,x1,y1,min=0){const t=2*Math.tan(camera.fov*Math.PI/
 // the chosen line and both its ends, never so close that there's nothing round it to recognise
 const nearP=q=>LITE.on?.01:q,nearAz=()=>LITE.on?0:PH()?ISSW():ISSW()*.6;
 function nearAt(x,z,d,p=1){return[x,z,d,nearP(p),nearAz(),LITE.on?0:Math.max(0,groundY(x,z))]}
-function nearFit(L,min,p=1){const[a,b,c,d]=tourSpace();return fitPts(L.map(([x,z])=>[x,LITE.on?0:Math.max(0,groundY(x,z)),z]),nearP(p),nearAz(),a+44,b+60,c-44,d-20,min)}
+function nearFit(L,min,p=1,lo=20){const[a,b,c,d]=tourSpace();return fitPts(L.map(([x,z])=>[x,LITE.on?0:Math.max(0,groundY(x,z)),z]),nearP(p),nearAz(),a+44,b+60,c-44,d-lo,min)}
 function lineCam(){const[a,b,c,d]=tourSpace(),P3=lnPts(TOUR.ln||lnTop()),q=fitPts(P3,.85,PH()?ISSW():ISSW()*.6,a+50,b+30,c-50,d-20,17);q[7]=P3;return q}
 // on the smallest phones there's no room for the whole country above the pop-out, so the map moves to the chosen country's cables
 const tTight=()=>innerWidth<=700&&innerHeight<=700;
@@ -465,7 +468,7 @@ function tourFact(p){const el=$('tourFact'),o=p&&(p.site||p.node||p.line||p.city
    Reduced motion and the 2D map change in one simple cut. */
 const FXK=['pins','glow','streams','ring','mach'];
 const FX={cur:{cam:'',pins:'',glow:'',streams:'',ring:'',mach:''},a:{pins:0,glow:0,streams:0,ring:0,mach:0},to:{pins:0,glow:0,streams:0,ring:0,mach:0},q:null,V:null};
-const fxNames=(V,i,k)=>({cam:V.camK+(tVal(V.low)||'')+(V.camK==='mach'?TOUR.site.name+TOUR.mk:V.camK==='line'?lnName(TOUR.ln||lnTop()):V.camK==='ctry'?TOUR.cty||ctryTop():V.camK==='src'?srcAt().name:V.camK==='flow'?tPin().s.name+tTown():V.camK==='lines'?lnName(lnT0()):V.camK==='kettle'&&LITE.on&&!TOUR.k?'gb':''),pins:V.pins?JSON.stringify([V.pins.types,V.pins.w,V.pins.cap]):'',glow:V.glow||'',streams:V.streams?'1':'',ring:V.ring?i+'.'+(TOUR_STEPS[i].B[k].ring?k:''):'',mach:V.mach?TOUR.mk+TOUR.site.name:''});
+const fxNames=(V,i,k)=>({cam:V.camK+(tVal(V.low)||'')+(V.camK==='mach'?TOUR.site.name+TOUR.mk:V.camK==='line'?lnName(TOUR.ln||lnTop()):V.camK==='ctry'?TOUR.cty||ctryTop():V.camK==='src'?srcAt().name:V.camK==='flow'?tPin().s.name+tTown():V.camK==='lines'?lnName(lnT0()):V.camK==='kettle'&&LITE.on?(TOUR.k?tTown():'gb'):''),pins:V.pins?JSON.stringify([V.pins.types,V.pins.w,V.pins.cap]):'',glow:V.glow||'',streams:V.streams?'1':'',ring:V.ring?i+'.'+(TOUR_STEPS[i].B[k].ring?k:''):'',mach:V.mach?TOUR.mk+TOUR.site.name:''});
 function fxSet(k,V){if(k==='pins')tourBeacons(V&&V.pins);else if(k==='streams')tourStreams(!!(V&&V.streams));
  else if(k==='mach'){if(V&&V.mach&&!LITE.on)machBuild(TOUR.mk);else machClear()}
  else if(k==='ring'){const r=V&&V.ring&&V.ring();r?tourRing(...r):tourRing(0,0,0,0,'#fff')}
@@ -686,7 +689,7 @@ function sayRects(){return['hud','bar','tour','card','sky','wpanel','icpanel','l
 function sayPlace(a,hot){const B0=TOUR_STEPS[TOUR.i],W=innerWidth,H=innerHeight,w=SAY.w,h=SAY.h,m=8,BL=sayRects(),pins=TOUR.i===0||B0.mach?[]:tBeat()&&tBeat().hl&&!TOUR.lnFar?lnPts(TOUR.ln||lnTop()).map(p=>{const[x,y]=tXY(p);return{x,y,h:0,v:1e6}}):tBeat()&&tBeat().ctry?tCountries().flatMap(([c])=>icOf(c).flatMap(s=>[0,.5,1].map(f=>{const[x,y]=tXY([s.x+(s.cx-s.x)*f,0,s.z+(s.cz-s.z)*f]);return{x,y,h:0,v:900}}))):BEA.on?tPins().filter(p=>!BEA.sel||p.k===BEA.sel):SITES.filter(s=>(s.out||0)>20).map(s=>{const[x,y]=tXY([s.x,0,s.z]);return{x,y,h:0,v:s.out}}),keep=[];
  if(a)keep.push([a[0]-34,a[1]-(a[3]||34),a[0]+34,a[1]+20]);if(hot)keep.push([hot[0]-46,hot[1]-46,hot[0]+46,hot[1]+46]);
  // the kitchen around the kettle, and on small screens the part of the map the camera frames, are better left clear
- const k0=a||hot||(TOUR.i===0?tXY(LITE.on?[HOME.x,0,HOME.z]:atHome(...KETP)()):null),room=B0&&B0.mach&&!LITE.on&&MACH.g?machRect():TOUR.i===0&&k0?[k0[0]-H*.3,k0[1]-H*.17,k0[0]+H*.18,k0[1]+H*.12]:null,Q=W<=700||tourLow()?tourSpace():null,over=(r,q)=>Math.max(0,Math.min(r[2],q[2])-Math.max(r[0],q[0]))*Math.max(0,Math.min(r[3],q[3])-Math.max(r[1],q[1]));
+ const k0=a||hot||(TOUR.i===0?tXY(ketAt()):null),room=B0&&B0.mach&&!LITE.on&&MACH.g?machRect():TOUR.i===0&&k0?[k0[0]-H*.3,k0[1]-H*.17,k0[0]+H*.18,k0[1]+H*.12]:null,Q=W<=700||tourLow()?tourSpace():null,over=(r,q)=>Math.max(0,Math.min(r[2],q[2])-Math.max(r[0],q[0]))*Math.max(0,Math.min(r[3],q[3])-Math.max(r[1],q[1]));
  let best=null,bc=1e12;for(let y=m;y<=H-m-h+.5;y+=8)for(let x=m;x<=W-m-w+.5;x+=8){const r=[x,y,x+w,y+h];if(BL.some(b=>rHit(r,b,6)))continue;
   let c=0;for(const k of keep)if(rHit(r,k))c+=5e4;if(a){const dx=Math.max(r[0]-a[0],0,a[0]-r[2]),dy=Math.max(r[1]-a[1],0,a[1]-r[3]);c+=Math.hypot(dx,dy)*.6}
   for(const p of pins)if(p.x>r[0]-8&&p.x<r[2]+8&&p.y-p.h*.6>r[1]-8&&p.y-p.h*.6<r[3]+8)c+=(40+Math.sqrt(p.v)*2)*(BEA.on||TOUR.i===1?4:1);
@@ -723,7 +726,7 @@ function nudShow(on,hot){if(!on&&!NUD.on)return;NUD.on=on;const e=NUD.e;if(!on){
  const B=tBeat(),nk=TOUR.i+'.'+TOUR.k;if(NUD.k!==nk){NUD.k=nk;e.textContent=tVal(B.nud)||(B.act?`Tap the ${TOUR.i?'glowing spot':'kettle'} to carry on`:B.go===null?'Choose one to carry on':`${B.pick?'Tap any pin, or the':B.lines?'Tap any line, or the':B.ctry?'Tap any cable, or the':'Tap the'} yellow button to carry on`)}
  const w=e.offsetWidth,h=e.offsetHeight,q=SAY.p?[SAY.p[0],SAY.p[1],SAY.p[0]+SAY.e.offsetWidth,SAY.p[1]+SAY.e.offsetHeight]:null,a=hot?[hot[0]-40,hot[1]-40,hot[0]+40,hot[1]+40]:q;if(!a)return;
  const cx=clamp((a[0]+a[2])/2-w/2,8,Math.max(8,innerWidth-w-8)),cy=(a[1]+a[3])/2-h/2,BL=sayRects().concat(q&&hot?[q]:[],TAGS.L.filter(o=>o.r).map(o=>o.r));
- const p=[[cx,a[3]+8],[cx,a[1]-h-8],[a[2]+8,cy],[a[0]-w-8,cy]].find(([x,y])=>x>=6&&y>=6&&x+w<=innerWidth-6&&y+h<=innerHeight-6&&!BL.some(b=>rHit([x,y,x+w,y+h],b,3)));
+ const p=[[cx,a[3]+8],[cx,a[1]-h-8],[a[2]+8,cy],[a[0]-w-8,cy],[cx,$('hud').getBoundingClientRect().bottom+6]].find(([x,y])=>x>=6&&y>=6&&x+w<=innerWidth-6&&y+h<=innerHeight-6&&!BL.some(b=>rHit([x,y,x+w,y+h],b,3)));
  if(!p){e.classList.remove('show');return}e.style.transform=`translate(${Math.round(p[0])}px,${Math.round(p[1])}px)`;e.classList.add('show')}
 // a tap on the map: in "Meet the sources" the nearest pin wins, with a comfortable margin
 function tourTap(x,y){const B=tBeat();if(!B||!SAY.on||SAY.bye)return false;if(B.apps)return appTap(x,y);if(B.lines)return lineTap(x,y);if(B.ctry)return ctryTap(x,y);if(!B.pick)return false;let b=null,bd=1;for(const p of tPins()){const d=Math.hypot(p.x-x,p.y-p.h*.62-y)/Math.max(24,p.h*.46)*(p.rest?1.2:1);if(d<bd){bd=d;b=p}}if(!b)return false;srcPick(b.k,b.p.s);return true}

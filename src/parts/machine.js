@@ -112,7 +112,7 @@ function machRect(){let q=[1e9,1e9,-1e9,-1e9];for(const p of machPts()){const[a,
 function machPick(k){TOUR.mk=k;MACH.lv=0;MACH.run=0;MACH.t=0;MACH.site=TOUR.site=machSite(k)}
 function machSet(lv){MACH.lv=lv;LITE.dirty=true;tourText(true);sayNew(4)}
 // the words that depend on the source
-const machWhy=s=>TOUR.srcS===s?'the one you tapped':(s.out||0)>20?`the ${{gas:'gas station',bio:'biomass station',nuc:'nuclear station',hyd:'hydro station',wind:'wind farm',sol:'solar site'}[TOUR.mk]} making the most ${tWhen()}`:'one of the biggest';
+const machWhy=s=>TOUR.srcS===s?'the one you tapped':(s.out||0)>20?`the ${s.cl?`group of ${TOUR.mk==='sol'?'solar':'wind'} farms`:{gas:'gas station',bio:'biomass station',nuc:'nuclear station',hyd:'hydro station',wind:'wind farm',sol:'solar site'}[TOUR.mk]} making the most ${tWhen()}`:'one of the biggest';
 const machRow=()=>`<div class="tsrc mini six" role="group" aria-label="Choose a source to see inside">${MKEYS.map(k=>`<button type="button" id="m-${k}" data-mk="${k}" aria-pressed="${k===TOUR.mk}" title="${SRCS[k][0]}"><img src="${srcImg(k)}" alt=""><span class="nm">${SRCS[k][0]}</span></button>`).join('')}</div>`;
 const machLv=()=>`<div class="tseg" role="group" aria-label="${{wind:'Wind',sol:'Sunshine',hyd:'Water gate'}[TOUR.mk]||'Power'}">${MACHS[TOUR.mk].lv.map((n,i)=>`<button type="button" id="l-${i}" data-lv="${i}" aria-pressed="${i===MACH.lv}">${n}</button>`).join('')}</div>`;
 function machMade(){const m=MACHS[TOUR.mk],s=MACH.site,f=m.f[MACH.lv];return f?`Example: at this setting, ${esc(s.name)} could boil <b>${kettles(s.mw*f)} kettles</b> at once.`:TOUR.mk==='wind'?'No wind, no power.':TOUR.mk==='sol'?'No light, no power.':'Nothing turns, so there’s no power.'}

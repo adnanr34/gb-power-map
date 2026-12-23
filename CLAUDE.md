@@ -108,12 +108,13 @@ Code:
 - Each scene's camera is in `CAMS` (`tour.js`). The closer views use `nearAt` and `nearFit`; the whole country (`gb`) is only for "See all the lines" and the 2D map's opening question. A view that depends on a choice needs that choice in its name in `fxNames`, or the camera won't move.
 - In a closer view, whatever must be touched has to be framed with the subject: a pin on the biggest wind farm fell off the phone screen. `tPin` and `srcFar` pick a big station near the visitor's town.
 - Words that name a live leader ("the biggest", "the busiest") need the scene to restart when the leader changes, because the camera and the glowing spot were set for the old one. Don't swap the subject inside a function the words call: the redraw then hides the change (`tPin`, `lnT0`).
+- Some sites stand for a whole area (`cl:1` in `data.js`, such as "Wessex solar"): call them a group of farms, never one.
 - Pressing the button for what's already chosen must still bring the map back if the visitor has dragged it away (`camAgain`).
 - A pop-out placed while the camera is still flying lands in the wrong spot: `sayTick` waits for a fixed point on the map to stop moving first.
 - Only scene 1 explains tapping. Later scenes' words are about electricity; the hint (`#tnud`, `nudShow`) helps anyone who stops, or who joined part-way.
 - The kitchen's things and their figures are `APPL` in `home.js`, kept apart from the journey for "Inside your home" (v0.26.0). The kettle is its own model so it can wobble.
 - Journey scenes are the `TOUR_STEPS` list in `tour.js`. A moment has words (`t`), a place to point at (`at`), either a glowing spot (`act`, `do`) or a button (`go`), and a question (`ask`). `low` keeps more room under the map on phones for a tall pop-out.
-- The scene 4 models are in `machine.js`: `MACHS` holds the words, `machBuild` the shapes. On the 2D map there's no model (`MACH.g` is empty), so anything pointing at it needs a fallback.
+- The scene 4 models are in `machine.js`: `MACHS` holds the words, `machBuild` the shapes. On the 2D map there's no kitchen (use `ketAt`) and no model (`MACH.g` is empty), so anything pointing at it needs a fallback.
 - `controls.minDistance` is raised near the ground (`landmarks.js`), so a close-up scene must be let through there or the camera stops short.
 - The closest-zoom limit (`zoomTick` in `landmarks.js`) must never move the camera during the journey or just after it closes: it caused two jumps in v0.18.1.
 - When scenes are added or reordered, check everything that opens one by number (`TOUR.street`), the glossary's way in, and shared links. The v0.18.1 code review found all three broken while every test passed.
@@ -125,6 +126,7 @@ Code:
 - A scene that zooms in to one thing must fix which thing it is (`TOUR.ln`, `TOUR.cty`), because the "busiest" can change when live figures refresh.
 - A button that keeps the visitor in the same moment must give keyboard focus back to itself (`SAY.fid`).
 - Labels on the map (`TAGS`) only name places that can be seen, so check each screen size for missing ones as well as colliding ones.
+- If a pop-out gets taller than its scene's `low` allows, it covers the glowing spot, and scene 2 has no other way on. Try the small phones on the 2D map too (`closer.js 320 640 s live.json lite`).
 - Journey pop-outs must fit 320x640 and a phone held sideways (844x390) without scrolling; those two sizes fail first.
 - The washing-machine line is hidden on purpose while the carbon service is serving an older half-hour.
 
