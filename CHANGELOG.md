@@ -4,7 +4,7 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the map's main menu and About panel matches the newest entry here.
 
-## v0.19.0 (23 December 2026)
+## v0.19.0 (23 December 2026, commit [e25e549](https://github.com/adnanr34/gb-power-map/commit/e25e549))
 The rest of the journey: the electricity comes home, and the question is answered.
 - **Drag through the day:** pull a marker along the last 24 hours, or jump to breakfast, noon, teatime or 3am, and see what would boil the kettle at that moment.
 - **Why the beat matters:** the scene now says what happens if it falls too far, as in August 2019. Hold a button to call for help (one press works too). Batteries are named and act first, then all the pumped hydro stations.
