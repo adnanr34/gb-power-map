@@ -43,16 +43,17 @@ Each script takes `width height tag`. It writes screenshots to `src/tests/out/` 
 | Script | What it checks |
 |---|---|
 | `smoke.js` | Main features: replay, scenarios, text view, share |
-| `journey.js` | Every moment of the journey at one size: the pop-out fits without scrolling, stays off the panels and the glowing spot, its question opens and closes, labels stay clear (`node journey.js 390 844 m 0-8 live.json [lite]`; about 25 seconds, skips 3D drawing) |
-| `beats.js` | How the journey behaves: buttons, glowing spots, Back, Skip, dots, the machines, lines and countries on both maps, the day, the 50 Hz pulse, keyboard, glossary, town search and cards (`node beats.js 1280 800 d live.json`; add `a`, `b` or `c` to run one part) |
+| `journey.js` | Every moment of the journey at one size: the pop-out fits without scrolling, stays off the panels and the glowing spot, its question opens and closes, labels stay clear (`node journey.js 390 844 m 0-9 live.json [lite]`; about 25 seconds, skips 3D drawing) |
+| `beats.js` | How the journey behaves: buttons, glowing spots, Back, Skip, dots, the machines, lines and countries on both maps, the day, the 50 Hz pulse, keyboard, glossary, town search and cards (`node beats.js 1280 800 d live.json`; add `a`, `b`, `c`, `d` (the day, the ride, the street and the ending) or `e` (the hold and the ride with movement on) to run one part) |
+| `longest.js` | The last scenes with their longest words (a forecast for tomorrow, Stornoway, Northern Ireland) on the two smallest screens (`node longest.js live.json`; quick) |
 | `motion.js` | Moves between scenes, frame by frame on its own clock: nothing changes while visible, labels close before the camera moves, stations never pop in or out (skips 3D drawing). `node motion.js 390 780 m pics 0-3` saves real frames of those moves to look at |
-| `pace.js` | Time to read: the glowing spot waits for the words, the old words stay as they were while the map sets off, and nothing changes by itself (`node pace.js 390 844 m live.json 0-3`, then `4-8`; about a minute each) |
+| `pace.js` | Time to read: the glowing spot waits for the words, the old words stay as they were while the map sets off, and nothing changes by itself (`node pace.js 390 844 m live.json 0-3`, then `4-6` and `7-9`; under two minutes each) |
 | `closer.js` | The things in the kitchen, the kettle's wobble, the closer views from eleven towns, every source in view when chosen, and the hint (`node closer.js 390 844 m live.json [lite]`; quick) |
 | `colours.js` | The colour-blind colours reach every coloured thing, stay easy to tell apart and show up on the map; no scene repeats a question; estimates are labelled (`node colours.js 390 844 m live.json [lite]`; quick) |
 | `cases.js` | What every pop-out and answer says live, in each what-if and in a replay; flags long ones (over 55 words) and bad figures (quick) |
 | `visitors.js` | Not a test: the six visitors of check B go through the whole journey their own way (`node visitors.js live.json [adult|student|savvy|keyboard|oldphone|colour]`); prints everything each one reads and counts touches and words, for judging the goal |
 | `perf_moves.js` | The heaviest frame in each move, and the page's own time per frame while the day plays |
-| `scenes.js` | Not a test: a contact sheet of every moment with its caption and word count (`node scenes.js 1280 800 d live.json - 0-3`; scenes run from 0 to 8; put `lite` in place of `-` for the 2D map) |
+| `scenes.js` | Not a test: a contact sheet of every moment with its caption and word count (`node scenes.js 1280 800 d live.json - 0-3`; scenes run from 0 to 9; put `lite` in place of `-` for the 2D map) |
 | `camera.js` | The camera never jumps (every Next, Back, after moving the map, and closing), what each closer view talks about is on the screen, shade follows the source buttons, and the details window is clear of the panels (skips 3D drawing). Add `a`, `b` or `c` at the end to run one part |
 | `journey_a11y.js` | Restoring settings after the journey, and an axe accessibility audit |
 | `menu_return.js` | ☰ → Main menu mid-journey, restoring settings, and axe |
@@ -91,6 +92,8 @@ Testing:
 - In screenshot scripts, set `localStorage['gbmap.liteAsked']='1'`, or the "Switch to 2D map" offer covers the page.
 - In the test page, `p.ready()` skips the reading time and `p.ready(ms,true)` keeps it. A script that presses the next thing must wait for the glowing spot or a button first, or it fails now and then.
 - `innerText` is empty while a pop-out is fading in; use `textContent` to compare words.
+- If every script times out while loading, the page has a typing mistake in its code: pull the script out of `index.html` and run `node --check` on it.
+- Test each new button from a fresh page: "Replay 24h" worked only if the visitor had opened the replay before. And test with the outside service down, counting requests.
 - To test large browser text, use the DevTools call `Page.setFontSizes` (standard 32) before the page loads.
 
 Design (what the owner told us after trying v0.18.0 and v0.18.1):
@@ -105,6 +108,12 @@ Design (what the owner told us after trying v0.18.0 and v0.18.1):
 Code:
 - Type sizes are in `rem`. Don't set a font size on `html`, or every `rem` shrinks with it.
 - An invisible tap area (`::after` with a negative `inset`) inside a scrolling box makes it scroll. In the journey card, extend upwards only.
+- Anything fetched from inside `tourTick` runs every frame: after a failure, wait before asking again (`fcLoad` in `ride.js`).
+- Don't put a changing value (such as the day's position) into a scene's HTML: the pop-out is redrawn and a drag is cut off. Set it afterwards, as `dayCard` does.
+- `tKit()` says whether the scene is in the kitchen (the first and the last). Don't test for scene 0.
+- The ride home is in `ride.js`: `ridePlan` picks the route on arrival, `rideGo` is a tween with its own `path`, and `rideSkip` brings it in to land. Anything that ends or skips a move must go through `rideSkip`.
+- Ofgem's price is in `CAPS` (`ride.js`) and needs a new line every three months.
+- The adult visitor's limit is 800 words, and v0.19.0 uses 799. Trim something before adding to the journey.
 - The 2D lite map has its own view. A change to the opening view must be checked there too, including with 2D already saved as the preference.
 - `build.py` matches exact lines in the template, so changing one of them means updating `build.py`.
 - The journey changes the map only through `FX` in `tour.js`: fade out, move, fade in. Anything new a scene shows needs a strength there (`FXK`) and in `fxNames`, or it will pop in.

@@ -4,6 +4,16 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the map's main menu and About panel matches the newest entry here.
 
+## v0.19.0 (23 December 2026)
+The rest of the journey: the electricity comes home, and the question is answered.
+- **Drag through the day:** pull a marker along the last 24 hours, or jump to breakfast, noon, teatime or 3am, and see what would boil the kettle at that moment.
+- **Why the beat matters:** the scene now says what happens if it falls too far, as in August 2019. Hold a button to call for help (one press works too). Batteries are named and act first, then all the pumped hydro stations.
+- **Ride home along the big lines (new scene):** set off from the biggest station of whichever source is making the most, and follow the lines to the big substation nearest your town. It's labelled as an example, because nobody's own power can be traced. Skip, an arrow key or a touch on the map hurries it along.
+- **Down your street, by touching the equipment:** grid supply point, substation, green box and meter, with the voltage falling at each.
+- **Your answer:** back in the same kitchen, the kettle clicks off. Your guess against the answer, how the power got there, what the boil cost, how much carbon it released, and when power should be cleaner (NESO's forecast).
+- **Smaller points:** kitchen comparisons say how big a boil is and that the survey covered homes in England; "How it's made" stays on the wind farm you were just looking at; the smallest phones get the colour key; the biggest stations are also given in words, for people who can't see the pins.
+- **Fixed before release:** a code review found seven faults, among them a button that did nothing and non-stop requests to the carbon service when it was down.
+
 ## v0.18.4 (23 December 2026, commit [45bc249](https://github.com/adnanr34/gb-power-map/commit/45bc249))
 What the visitors noticed: five fixes from playing the six visitors in v0.18.3.
 - **Colours that are easier to tell apart:** the colour-blind setting now covers the power sources too: the moving lights, pins, bar, charts and labels. Before, wind and nuclear looked almost the same to many people with red-green colour blindness. "Is it really a mix?" says where the setting is.

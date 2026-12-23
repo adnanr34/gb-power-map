@@ -22,7 +22,7 @@ let zz;const set=on=>E(on=>{const c=document.getElementById('cbT');c.checked=on;
  // no scene asks the same question twice
  const N=await E(()=>__W().STEPS.map(s=>s.B.length)),rep=[];for(let i=0;i<N.length;i++){const Q=[];for(let k=0;k<N[i];k++){await p.go(i,k);const q=await E(()=>{const b=document.getElementById('tourMore');return b&&b.textContent});if(q&&Q.includes(q))rep.push(i+'.'+k+' '+q);Q.push(q);if(q){await p.click$('#tourMore');const t=await txt();if(/undefined|NaN/.test(t))rep.push(i+'.'+k+' bad answer')}}}ok('no question comes round twice in a scene',!rep.length,rep.join());
  // estimates are labelled, and reported figures aren't
- await p.go(4,0);ok('the busiest line is called an estimate',/We estimate/.test(await txt()));await p.go(2);
+ await p.go(4,0);ok('the busiest line is called an estimate',/our estimate/.test(await txt()));await p.go(2);
  const e=await E(()=>{const w=__W(),S=w.SITES.filter(s=>(s.t==='off'||s.t==='on')&&s.out>30&&s.status!=='build'&&s.status!=='closed');return[S.findIndex(s=>s.units),S.findIndex(s=>!s.units)].map(i=>{if(i<0)return null;w.srcPick('wind',S[i]);return document.getElementById('tourBody').textContent})});
  ok('a station’s own figure isn’t called an estimate, and a shared-out one is',e[0]&&!/our estimate/.test(e[0])&&e[1]&&/our estimate/.test(e[1]),e.map(x=>x&&x.slice(-160)).join(' | '));
  // area-wide sites

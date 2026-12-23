@@ -457,7 +457,7 @@ const loadColor=(f,out)=>f<.6?out.copy(cLo).lerp(cMid,f/.6):out.copy(cMid).lerp(
 
 /* ---------- labels: few, zoom-aware, never overlapping ---------- */
 const labelsEl=$('labels'),labels=[];
-const APPVER='0.18.4';   // the release number, shown in the menu and About; matches CHANGELOG.md
+const APPVER='0.19.0';   // the release number, shown in the menu and About; matches CHANGELOG.md
 let LBLF=null,FOGX=0;   // when set (by the journey), decides which labels show
 function addLabel(text,cls,pos,prio,show){const el=document.createElement('div');el.className='lb '+cls;el.textContent=text;labelsEl.appendChild(el);const L={el,pos,prio,show,vis:false,w:0,h:0,text,cls};labels.push(L);return L}
 const v3=new THREE.Vector3(),placed=[];
@@ -485,7 +485,7 @@ function pick(cx,cy){const r=canvas.getBoundingClientRect();mouse.set((cx-r.left
  const ls=ray.intersectObjects(lineHits.filter(h=>h.visible),false);return ls.length?ls[0].object.userData:null}
 const selRing=new THREE.Mesh(new THREE.RingGeometry(.92,1,6),new THREE.MeshBasicMaterial({color:0xf2c14e,side:THREE.DoubleSide,depthTest:false}));selRing.rotation.x=-Math.PI/2;selRing.rotation.z=Math.PI/2;selRing.visible=false;selRing.renderOrder=5;scene.add(selRing);
 let down=null;
-canvas.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];tween=null});
+canvas.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];if(!rideSkip())tween=null});
 canvas.addEventListener('pointerup',e=>{if(!down)return;const moved=Math.hypot(e.clientX-down[0],e.clientY-down[1]);down=null;if(moved>6||tourTap(e.clientX,e.clientY))return;select(pick(e.clientX,e.clientY))});
 canvas.addEventListener('dblclick',e=>{const p=pick(e.clientX,e.clientY);const o=p&&(p.site||p.node);if(o)flyTo(o.x,o.z,22)});
 let lastMove=0;canvas.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons)return;const now=performance.now();if(now-lastMove<60)return;lastMove=now;const p=pick(e.clientX,e.clientY);hovered=p?(p.site||p.node||p.line):null;canvas.style.cursor=p?'pointer':''});
@@ -618,7 +618,8 @@ function start(data){
  const clock=new THREE.Clock(),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let time=0,frame=0;
  const fwd=new THREE.Vector3(),right=new THREE.Vector3(),hot=new THREE.Color();
  renderer.setAnimationLoop(()=>{const dt=Math.min(.05,clock.getDelta());time+=dt;frame++;
-  if(tween){tween.t+=dt/(tween.dur||1.4);const k=tween.t>=1?1:tween.sph?(tween.t<.5?4*tween.t**3:1-(-2*tween.t+2)**3/2):1-(1-tween.t)**3;
+  if(tween&&tween.path){tween.t=Math.min(1,tween.t+dt/tween.dur);tween.path(tween.t);if(tween.t>=1)tween=null}
+  else if(tween){tween.t+=dt/(tween.dur||1.4);const k=tween.t>=1?1:tween.sph?(tween.t<.5?4*tween.t**3:1-(-2*tween.t+2)**3/2):1-(1-tween.t)**3;
    // while zooming a long way, slide sideways in step with the zoom, so the picture never swoops at the close end
    const z0=tween.zoom?tween.a.radius:1,z1=tween.zoom?tween.b.radius:1;controls.target.lerpVectors(tween.ft,tween.tt,k<1&&Math.abs(z1/z0-1)>.05?(z0*Math.pow(z1/z0,k)-z0)/(z1-z0):k);
    if(tween.sph){const a=tween.a,b=tween.b,dth=Math.atan2(Math.sin(b.theta-a.theta),Math.cos(b.theta-a.theta));_sph.set(a.radius*Math.pow(b.radius/a.radius,k),a.phi+(b.phi-a.phi)*k,a.theta+dth*k);camera.position.setFromSpherical(_sph).add(controls.target)}

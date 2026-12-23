@@ -43,7 +43,6 @@ The team in `TEAM.md` looks after this plan: it says what counts as a release, h
 ### The way to v1.0
 | Next | Goal | Covers |
 |---|---|---|
-| **v0.19.0 The rest of the journey** | Bring the electricity home and answer the kettle question | 83 (without the price), 84–87, 104, and the smaller points under v0.18.4 (except the loading test) |
 | **v0.19.1 Model trial** (improvement) | Find out whether soft shading and weathering make the models look better | 112, on Pembroke and the shared gas station. Before-and-after pictures first; the live map changes only if the owner likes them |
 | **Real people try it** | See what trips up three to five real people | The six questions at the end of `PANEL.md`. The owner runs this; nothing is built |
 | **v0.20.0 Easy to explore** | Select what you meant to, and see every line | 41, 64, 66, 42, a loading test on a slow connection, and what tripped up real people |
@@ -55,6 +54,7 @@ Ideas to choose from, not a queue. They have names and no numbers; a start meeti
 | Idea | Covers |
 |---|---|
 | Build your own mix (the team's favourite to go first) | Its own section; also where the journey ends |
+| Pictures for the 2D street | On the 2D map the trip down the street has words and a glowing spot but nothing to look at (older-phone visitor, v0.19.0) |
 | The street in your own town | 99 (owner's request). Comes forward if real people notice the mismatch |
 | Nations on the map | 88 (owner's request) |
 | Models finished | Typical gas plant and nuclear station |
@@ -81,6 +81,7 @@ Text written before 2026-12-23 may use old numbers: "v0.18.5" is now v0.19.0, an
 | v0.18.2 Room to read | 90–98 (the owner's feedback on scenes 1 to 5, 2026-12-23) |
 | v0.18.3 A closer look (built 2026-12-23) | 100–103, 105, 106 (the owner's ideas after v0.18.2, 2026-12-23) |
 | v0.18.4 What the visitors noticed (built 2026-12-23) | 107–111 (findings from playing the six visitors in v0.18.3) |
+| v0.19.0 The rest of the journey (built 2026-12-23) | 83 (without the wholesale price), 84–87, 104, and the smaller points under v0.18.4 (except the loading test, which is in v0.20.0) |
 
 Check C is next due with v0.20.0, then with v1.0.0.
 
@@ -353,13 +354,13 @@ Check C is next due with v0.20.0, then with v1.0.0.
       - Across Britain: the map dims and the high-voltage network lights up and flows. Tap a line to see where it runs and roughly how much it's carrying (an estimate; say so). Learn more: "Why do we need such big lines?" (much of the wind is in Scotland and at sea, most people live further south, and when lines are full some wind farms are paid to make less)
       - Into and out of Britain: tap a neighbouring country to see whether it's sending or receiving (live). Learn more: "Why buy power from abroad?"
    (Items 83 to 87 are v0.19.0.)
-   - [ ] 83. (the wholesale price is after v1.0) **6. A day in seconds:** drag the sun across the sky, or a strip at thumb height, and see which sources would boil the kettle at breakfast, noon, teatime and 3am. The wholesale price moves with it: "Electricity cost 13p a unit at 10pm. By 4:30pm it was 17p." Say that wholesale is what suppliers pay. Free from Elexon every half hour (`/balancing/pricing/market-index`, £ per MWh; ignore rows priced 0; checked 2026-12-22 from the command line, so check it from a browser too), and add it to the saved snapshot
-   - [ ] 84. **7. Everyone boils a kettle:** the map's beat stumbles. Hold to call in the fast sources: all the batteries and pumped hydro stations, not Dinorwig alone. Learn more: "What happens if they're too slow?", with August 2019. Confirmed in Ofgem's report (read 2026-12-22): the beat fell below 48.8 Hz, about 1.15 million customers lost power, and supply was restored within 45 minutes. The example stays labelled as simplified
+   - [x] 83. (the wholesale price is after v1.0) **6. A day in seconds:** drag the sun across the sky, or a strip at thumb height, and see which sources would boil the kettle at breakfast, noon, teatime and 3am. The wholesale price moves with it: "Electricity cost 13p a unit at 10pm. By 4:30pm it was 17p." Say that wholesale is what suppliers pay. Free from Elexon every half hour (`/balancing/pricing/market-index`, £ per MWh; ignore rows priced 0; checked 2026-12-22 from the command line, so check it from a browser too), and add it to the saved snapshot
+   - [x] 84. **7. Everyone boils a kettle:** the map's beat stumbles. Hold to call in the fast sources: all the batteries and pumped hydro stations, not Dinorwig alone. Learn more: "What happens if they're too slow?", with August 2019. Confirmed in Ofgem's report (read 2026-12-22): the beat fell below 48.8 Hz, about 1.15 million customers lost power, and supply was restored within 45 minutes. The example stays labelled as simplified
       - Owner's feedback (2026-12-23): the scene never says why anyone should care about 50 Hz. Say it in the pop-out itself, not only behind the question: if the beat falls too far, some areas are cut off automatically to protect the rest, as in August 2019
       - Owner's feedback: Dinorwig gets a label and the batteries get nothing. Label the batteries too, and show them acting first
-   - [ ] 85. **8. Across the country:** the ride home begins. Leave from the source giving the most right now (say so) and ride the big lines to the substation nearest the visitor's town, or to the example street. The route is an illustration, not a trace of their own power. Learn more: "Why so many volts?"
-   - [ ] 86. **9. Down your street:** through the grid supply point, the substation and the green box to the kitchen, tapping each step as the voltage falls. It's the same example street for every town, labelled as one; item 99 places it by the visitor's town
-   - [ ] 87. **10. Your answer:** the kettle clicks off. The visitor's guess against the answer, "This is the energy mix that boils ten kettles right now", carbon in plain words ("Each unit releases about 205 g of CO₂. That's high for Britain."), cost ("Boiling yours costs about 3p"), and when power is likely to be cleaner (NESO's carbon forecast; say it's a forecast, and leave it out when the service is down)
+   - [x] 85. **8. Across the country:** the ride home begins. Leave from the source giving the most right now (say so) and ride the big lines to the substation nearest the visitor's town, or to the example street. The route is an illustration, not a trace of their own power. Learn more: "Why so many volts?"
+   - [x] 86. **9. Down your street:** through the grid supply point, the substation and the green box to the kitchen, tapping each step as the voltage falls. It's the same example street for every town, labelled as one; item 99 places it by the visitor's town
+   - [x] 87. **10. Your answer:** the kettle clicks off. The visitor's guess against the answer, "This is the energy mix that boils ten kettles right now", carbon in plain words ("Each unit releases about 205 g of CO₂. That's high for Britain."), cost ("Boiling yours costs about 3p"), and when power is likely to be cleaner (NESO's carbon forecast; say it's a forecast, and leave it out when the service is down)
       - Cost: a two-minute boil is about 0.1 kWh. Confirmed on Ofgem's page (2026-12-22): the price cap's average rate is 26.32p a unit to 31 December 2026 and 32.69p from 1 January to 31 March 2027, for Direct Debit, with no VAT on electricity from 1 October 2026 to 30 June 2027. Show the date; it changes every three months. Learn more: "Why doesn't my bill change every half hour?"; the fuller version stays in “Your power, your bill”
       - Owner's feedback (2026-12-23): the finish is abrupt, with no conclusion and no satisfying loop. Come back to the same kitchen where it began, let the kettle click off, and answer the opening question in a sentence or two (where it came from, how it got here) before offering what to do next
    - [x] 89. **Faults the panel met** (seen on the real page, v0.18.0)
@@ -406,7 +407,7 @@ Check C is next due with v0.20.0, then with v1.0.0.
    - [x] 109. The busiest line, and any station that doesn't report its own output, are labelled as our estimate
    - [x] 110. No scene asks the same question twice
    - [x] 111. Area-wide solar and wind sites are called groups of farms
-   - [ ] Smaller points from the same feedback, placed on 2026-12-23: say how big a boil the kitchen comparisons assume, and that the survey covers homes in England (all now in v0.19.0 except the loading test, which is in v0.20.0); keep scene 4 on the wind farm lit up in scene 2; a small colour key on the smallest phones; words for "bigger pin" and "hollow pins" that don't rely on sight; and a loading test on a slow connection
+   - [x] Smaller points from the same feedback, placed on 2026-12-23: say how big a boil the kitchen comparisons assume, and that the survey covers homes in England (all now in v0.19.0 except the loading test, which is in v0.20.0); keep scene 4 on the wind farm lit up in scene 2; a small colour key on the smallest phones; words for "bigger pin" and "hollow pins" that don't rely on sight; and a loading test on a slow connection
 
    **v0.19.0: The rest of the journey.** Items 83 to 87 above, with the owner's feedback added to 84 and 87, and item 104, plus the smaller points under v0.18.4 except the loading test. The team moved item 99 and the wholesale price in 83 to after v1.0 (`TEAM.md`, 2026-12-23). In 84, build on the question "What if it slowed too far?" added in v0.18.4. Keep to v0.18.3's closer view (103) and its rule of not repeating instructions (105). Testing: A in full with extra focus on speed; B in full for all six visitors, including the test of the goal. **Suggested model: Opus**.
    - [ ] 99. (after v1.0) **The street in the visitor's own town** (owner's request, 2026-12-23): choose Glasgow, and the kitchen and street are placed there. With no town, the usual spot is used
@@ -414,7 +415,17 @@ Check C is next due with v0.20.0, then with v1.0.0.
       - Keep clear of stations, substations, power lines, the coast, and the detailed London and Glasgow models
       - It's still the same example street, labelled as one. Towns in Northern Ireland keep the usual spot, because they're on a separate grid
       - Moving it must be quick, never happen while it's in view, and work when the town is changed mid-journey
-   - [ ] 104. **Tap the equipment to move on (with 85 and 86):** on the way home, the visitor taps the thing itself (grid supply point, substation, green box, meter) and the camera goes to the next, in place of the yellow button. Keyboard, screen-reader and 2D map visitors get the same steps
+   - [x] 104. **Tap the equipment to move on (with 85 and 86):** on the way home, the visitor taps the thing itself (grid supply point, substation, green box, meter) and the camera goes to the next, in place of the yellow button. Keyboard, screen-reader and 2D map visitors get the same steps
+
+   **What the six visitors said about v0.19.0** (played by Claude before publishing, 2026-12-23; clues, not proof). All six could answer the goal's four questions: what boils the kettle, how one source works, why the mix changes, and how it gets home. The curious adult on a phone read 799 words with 30 touches (706 and 23 in v0.18.4); six of the touches were extras.
+   - **Curious adult (phone, Bradford).** Liked: the ride, and coming back to the same kitchen to be told about their guess. Confused by: "unit" beside the carbon figure (fixed: it now says kWh). Would change: the street should be in Bradford (99)
+   - **Student (laptop, reads every question).** Liked: "Why so many volts?" straight after riding the lines. Confused by: the step from 132,000 to 33,000 volts happening at a substation that isn't drawn; the words say so. Would change: draw the missing substation
+   - **Energy-savvy visitor (large screen).** Liked: batteries acting before hydro, and the estimates labelled. Confused by: nothing says the ride takes the shortest way along the map's lines, not where power is really flowing. Would change: say so in the answer to the question
+   - **Keyboard and screen reader.** Liked: arrow keys move through the day, and each time is read out with its sources; Enter does what holding does. Confused by: the right arrow used to jump past the ride's ending (fixed). Would change: nothing blocking
+   - **Older phone (2D map, Stornoway).** Liked: being told the ride stops at Beauly, and how far there's still to go. Confused by: the street, which is only a glowing spot on the 2D map. Would change: small pictures of the equipment
+   - **Colour-blind visitor (laptop).** Liked: the day's sources named in words beside the chart. Confused by: the ride's first stretch keeping its old colour when the setting was changed (fixed). Would change: name the sources on the chart itself
+
+   **Keep up to date:** the cost in the last scene comes from `CAPS` in `ride.js`. Ofgem's price for April to June 2027 should be out in late February 2027; add it before 31 March, or the words will name an old price's months.
 
    **v0.19.1: Model trial** (improvement; agreed with the owner, 2026-12-23). Testing: A in full with extra focus on speed; B in full for the older-phone, curious-adult and colour-blind visitors. **Suggested model: Opus** (model work).
    - [ ] 112. **More solid, less like plastic**, on Pembroke and the shared gas station only (Staythorpe is a good one to look at): soft shading in corners, under roofs and where walls meet the ground, worked out in Blender or by script and stored in the model; and slight colour variation and weathering

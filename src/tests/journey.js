@@ -1,6 +1,6 @@
 // Every moment of the journey, at one size: node journey.js width height tag [first-last scene, from 0] [live.json] [lite]
 // Skips 3D drawing, so it's quick. Checks that each pop-out shows, fits without scrolling, stays on screen and off the panels, has room for its buttons, and that its question opens and closes; and that labels on the map stay clear.
-const open=require('./page');const[W,H,T]=[+process.argv[2],+process.argv[3],process.argv[4]],[A,Z]=(process.argv[5]||'0-8').split('-').map(Number),F=process.argv[6];
+const open=require('./page');const[W,H,T]=[+process.argv[2],+process.argv[3],process.argv[4]],[A,Z]=(process.argv[5]||'0-9').split('-').map(Number),F=process.argv[6];
 (async()=>{const p=await open(W,H,{live:F&&F!=='-'?F:null,lite:process.argv[7]==='lite'});let n=0,bad=0,tall=0;
  const look=()=>p.evaluate(()=>{const e=document.getElementById('tsay'),R=x=>x.getBoundingClientRect(),r=R(e),hit=(a,b)=>a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top,out=[],pan=['hud','bar','tour'].map(i=>document.getElementById(i)).filter(q=>getComputedStyle(q).visibility!=='hidden'&&+getComputedStyle(q).opacity>.1);
   if(!__W().SAY.on)out.push('no pop-out');for(const q of pan)if(hit(r,R(q)))out.push('covers '+q.id);if(r.left<0||r.top<0||r.right>innerWidth||r.bottom>innerHeight)out.push('off screen');

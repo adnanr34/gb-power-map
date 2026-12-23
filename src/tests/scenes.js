@@ -1,7 +1,7 @@
 // A contact sheet of every moment of the journey, for judging looks: node scenes.js width height tag [live.json or -] [lite, cb (colour-blind palette) or -] [first-last scene, from 0]
 // Prints each caption with its word count, then saves out/sc_<tag>.png (all moments side by side).
 const {chromium}=require('playwright');const fs=require('fs');const S=__dirname+'/out/',[W,H,T,F,L,R]=[+process.argv[2],+process.argv[3],...process.argv.slice(4)];
-const[A,Z]=(R||'0-8').split('-').map(Number);
+const[A,Z]=(R||'0-9').split('-').map(Number);
 (async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
  const p=await(await b.newContext({viewport:{width:W,height:H},reducedMotion:'reduce'})).newPage(),errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/Failed to load|ERR_/.test(m.text()))errs.push(m.text().slice(0,300))});
  await p.addInitScript(L=>{localStorage.setItem('gbmap.liteAsked','1');if(L==='lite')localStorage.setItem('gbmap.lite','1');if(L==='cb')localStorage.setItem('gbmap.cb','1')},L);

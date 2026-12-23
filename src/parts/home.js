@@ -57,7 +57,7 @@ const APPL={
  wash:{n:'Washing machine',s:'Washer',at:[HOUSE_X[3]+3,79,11],ic:'<path d="M4 2h16v20H4zM4 7h16M7 4.5h3"/><circle cx="12" cy="14.5" r="4.5"/>',t:'A typical wash uses about as much electricity as boiling the kettle <b>five times</b>.'},
  tv:{n:'TV',s:'TV',at:[HOUSE_X[3]+31,99,54],ic:'<path d="M2 4h20v13H2zM8 21h8M12 17v4"/>',t:'A typical flat-screen TV uses about as much in a <b>day</b> as boiling the kettle five times.'},
  phone:{n:'Phone charger',s:'Phone',at:[HOUSE_X[3]-20,97,31],ic:'<path d="M7 2h10v20H7zM11 19h2M13 6l-3 5h4l-3 5"/>',t:'Hardly anything. One boil of the kettle would charge a phone about <b>four times</b> (our estimate).'}};
-const APPL_SRC='Typical figures from a government survey of homes in 2010–11. Newer ones may use less.';
+const APPL_SRC='One boil is two minutes (three or four mugs). Figures: a government survey of homes in England, 2010–11.';
 async function homeUpgrade(){if(typeof STREET_GZ==='undefined')return;HOME.state='loading';
  try{const raw=Uint8Array.from(atob(STREET_GZ),c=>c.charCodeAt(0)),{G}=await lmGet(null,raw);homeMesh(G.street);homeKitchen(G);HOME.state='detailed'}
  catch(e){HOME.state='simple';HOME.err=String(e.message||e)}}
@@ -66,7 +66,7 @@ function homeKitchen(G){const mk=(L,x)=>{const g=new THREE.Group();for(const[k,g
  HOME.kit=mk(G.kitchen,0);HOME.front=mk(G.front,(HOUSE_X[3]-59)*.001);HOME.front.position.z=-.04;for(const c of HOME.front.children)c.geometry.translate(0,0,.04);HOME.kit.visible=false;
  // the kettle stands on its base, and turns about its foot when it wobbles
  HOME.ket=mk(G.kettle,0);HOME.ket.position.set((HOUSE_X[3]+12)*.001,.0272,-.089);HOME.kit.add(HOME.ket)}
-function homeOpen(dt){const to=typeof TOUR!=='undefined'&&TOUR.i===0?1:0;if(!HOME.front)return;HOME.open=wxReduce?to:clamp((HOME.open||0)+Math.sign(to-(HOME.open||0))*dt*1.1,0,1);if(!to&&HOME.open<.02)HOME.open=0;
+function homeOpen(dt){const to=typeof TOUR!=='undefined'&&tKit()?1:0;if(!HOME.front)return;HOME.open=wxReduce?to:clamp((HOME.open||0)+Math.sign(to-(HOME.open||0))*dt*1.1,0,1);if(!to&&HOME.open<.02)HOME.open=0;
  const e=HOME.open*HOME.open*(3-2*HOME.open);HOME.front.rotation.y=-e*2;HOME.kit.visible=HOME.open>0}
 // dots move while the camera is close; solar dots only while the sun is up
 const _hv=new THREE.Vector3(),_hm=new THREE.Matrix4();

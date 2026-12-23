@@ -38,7 +38,7 @@ If it's hard to tell, ask: "Would we tell a visitor about it as something new to
 > A first-time visitor can follow electricity to their own kettle, explore the map and trust the figures, on a phone or a computer.
 
 It's ready when:
-- [ ] the journey is finished, from the kitchen and back to it (v0.19.0)
+- [x] the journey is finished, from the kitchen and back to it (v0.19.0)
 - [ ] people can select what they meant to: at least 90% of taps and clicks right (it was 63% of taps on v0.17.1) (v0.20.0)
 - [ ] lines and cables join up and can be seen (v0.20.0)
 - [ ] three to five real people have tried it, and what tripped them up is fixed
@@ -68,6 +68,14 @@ The owner gets the result in the plain-English summary, with any changes to the 
 - Add each meeting to the log below in ten lines or fewer, newest first.
 
 ## Meeting log
+
+### 2026-12-23: end of v0.19.0 (The rest of the journey)
+- **Goal met:** the journey runs from the kitchen and back to it, and all six played visitors could answer the four questions. Real people haven't tried it yet.
+- **Went well:** building the trip home first and the day last; the ride reads clearly on a phone; speed is unchanged.
+- **Went wrong:** every test passed while seven faults were there. The code review found them, mostly in what happens when a service is down or something changes mid-scene.
+- **Length:** the adult reads 799 words (limit 800) with 30 touches (limit 29), after a round of trimming. Anything new in the journey should now replace something.
+- **Suggested to the owner:** let real people try the journey before the model trial (v0.19.1), because their findings matter more to v1.0; pictures for the 2D street go on the "After v1.0" list; add Ofgem's April price by 31 March 2027.
+- **The case against:** the model trial is small and already agreed, and finding people takes time, so it could run while the owner looks for them.
 
 ### 2026-12-23: first meeting (after v0.18.4)
 **Decided**

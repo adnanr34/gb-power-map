@@ -32,8 +32,8 @@ function liteDraw(dt){const cv=LITE.cv,x=LITE.cx,dpr=Math.min(devicePixelRatio,2
  const path=q=>{x.beginPath();q.pts.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b))};
  for(const q of P){path(q);x.strokeStyle=q.sel?'#ffcf3a':'rgba(30,40,40,.55)';x.lineWidth=q.w*zw+(q.sel?5:2);x.setLineDash([]);x.stroke()}
  // the journey's lit lines: the chosen ones glow, the rest fade back; they pulse together in "Keep the lights on"
- const lit=TOUR.i>=0&&FX.cur.glow?GLOWS[FX.cur.glow]():null,pul=lit&&TOUR_STEPS[TOUR.i].freq?.45+.55*GLOW.p.value:1;
- for(const q of P){const c=lit&&!q.planned?q.own.line?lit(q.own.line):q.own.site.t==='ic'&&(FX.cur.glow==='net'||FX.cur.glow==='ics')?tBeat().ctry&&q.own.site.country===(TOUR.cty||ctryTop())?'#ffffff':CABLE_PINK:null:null;if(c&&tBeat().hl&&q.own.line===(TOUR.ln||lnTop())){path(q);x.globalAlpha=1;x.strokeStyle='#17303a';x.lineWidth=q.w*zw+9;x.setLineDash([]);x.stroke();x.strokeStyle='#ffffff';x.lineWidth=q.w*zw+5;x.stroke();continue}path(q);x.globalAlpha=lit?c?pul:.3:1;x.strokeStyle=c||(q.planned?'#9aa4a8':'#'+q.p.col.getHexString());x.lineWidth=q.w*zw+(c?2:0);x.setLineDash(q.planned||(q.p.style!=='oh'&&!c)?[6,4]:[]);x.stroke()}
+ const lit=TOUR.i>=0&&FX.cur.glow?GLOWS[FX.cur.glow.split('|')[0]]():null,pul=lit&&TOUR_STEPS[TOUR.i].freq?.45+.55*GLOW.p.value:1;
+ for(const q of P){const c=lit&&!q.planned?q.own.line?lit(q.own.line):q.own.site.t==='ic'&&(FX.cur.glow==='net'||FX.cur.glow==='ics')?tBeat().ctry&&q.own.site.country===(TOUR.cty||ctryTop())?'#ffffff':CABLE_PINK:FX.cur.glow.startsWith('route')&&q.own.site===RIDE.site?srcCol(RIDE.k):null:null;if(c&&tBeat().hl&&q.own.line===(TOUR.ln||lnTop())){path(q);x.globalAlpha=1;x.strokeStyle='#17303a';x.lineWidth=q.w*zw+9;x.setLineDash([]);x.stroke();x.strokeStyle='#ffffff';x.lineWidth=q.w*zw+5;x.stroke();continue}path(q);x.globalAlpha=lit?c?pul:.3:1;x.strokeStyle=c||(q.planned?'#9aa4a8':'#'+q.p.col.getHexString());x.lineWidth=q.w*zw+(c?2:0);x.setLineDash(q.planned||(q.p.style!=='oh'&&!c)?[6,4]:[]);x.stroke()}
  x.globalAlpha=1;
  x.setLineDash([]);
  // flow dots travel the way power flows, faster on busier lines
@@ -42,7 +42,7 @@ function liteDraw(dt){const cv=LITE.cv,x=LITE.cx,dpr=Math.min(devicePixelRatio,2
   if(acc<8)continue;for(let t=((q.p.lo+1)%1)*gap;t<acc;t+=gap){const s=segs.find(s=>t<=s[5]+s[4])||segs[segs.length-1],f=(t-s[5])/(s[4]||1);x.beginPath();x.arc(s[0]+(s[2]-s[0])*f,s[1]+(s[3]-s[1])*f,Math.max(1.2,q.w*zw*.42),0,6.283);x.fill()}}}
  // cities
  const nCity=state.labels==='off'?0:V.s<6?6:V.s<12?(state.labels==='all'?24:12):99;x.font='600 12px Fredoka,Nunito,system-ui,sans-serif';x.textBaseline='middle';
- if(!(TOUR.i>=0&&FX.V&&!/^(kettle|line|mach|gsp|street)$/.test(FX.V.camK)))CITIES.slice(0,nCity).forEach(c=>{const[a,b]=liteS(...P_(c));if(a<-60||b<-20||a>W+60||b>H+20)return;x.fillStyle='#2d3a3a';x.beginPath();x.arc(a,b,2.5,0,6.283);x.fill();liteText(c[0],a+5,b,'#2d3a3a')});
+ if(!(TOUR.i>=0&&FX.V&&!/^(kettle|line|mach|gsp|prim|box|meter)$/.test(FX.V.camK)))CITIES.slice(0,nCity).forEach(c=>{const[a,b]=liteS(...P_(c));if(a<-60||b<-20||a>W+60||b>H+20)return;x.fillStyle='#2d3a3a';x.beginPath();x.arc(a,b,2.5,0,6.283);x.fill();liteText(c[0],a+5,b,'#2d3a3a')});
  // stations: a disc sized by capacity, filled in the fuel's colour by how much of it is running
  const S=SITES.filter(s=>state.f[s.t]).sort((a,b)=>b.mw-a.mw);
  for(const s of S){const[a,b]=liteS(s.x,s.z),r=liteR(s);if(a<-r||b<-r||a>W+r||b>H+r)continue;const T=TYPES[s.t],off=s.status==='closed'||s.status==='build',f=off?0:clamp(Math.abs(s.out||0)/(s.mw||1),0,1);

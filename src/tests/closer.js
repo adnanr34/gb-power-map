@@ -29,7 +29,7 @@ const page=require('./page');const[W,H,T,F,L]=[+process.argv[2],+process.argv[3]
  // both kinds of wind are the colour the key gives
  await p.go(1);ok('one colour for wind in the lights',lite||await E(()=>new Set(__W().TOUR.streams.P.map(q=>q.c)).has('#86e3c8')===false));
  // 105: only scene 1 explains tapping; the hint comes for someone who stops, sooner for someone who joined late
- const teach=[];for(const[i,k]of[[1,0],[2,0],[3,0],[4,0],[4,1],[4,2],[5,0],[6,0],[7,0],[8,0]]){await p.go(i,k);if(/\btap\b/i.test(await txt()))teach.push(i+1+'.'+k)}ok('later scenes talk only about electricity',!teach.length,teach.join());
+ const teach=[];for(const[i,k]of[[1,0],[2,0],[3,0],[4,0],[4,1],[4,2],[5,0],[6,0],[7,0],[7,1],[8,0],[8,1],[8,2],[8,3],[9,0],[9,1]]){await p.go(i,k);if(/\btap\b/i.test(await txt()))teach.push(i+1+'.'+k)}ok('later scenes talk only about electricity',!teach.length,teach.join());
  const nud=()=>E(()=>{const e=document.getElementById('tnud');if(!e.classList.contains('show'))return'';const r=e.getBoundingClientRect(),s=document.getElementById('tsay').getBoundingClientRect();return e.textContent+(r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight&&!(r.left<s.right&&r.right>s.left&&r.top<s.bottom&&r.bottom>s.top)?'':' BAD PLACE')});
  await E(()=>{const w=__W();w.tourEnd();w.tourStart(0);w.tourGo(1)});await p.ready();await E(()=>{__W().SAY.t=0});await p.waitForTimeout(400);ok('no hint for someone still reading',!await nud());await E(()=>{__W().SAY.t=13;__W().SAY.r=99});await p.waitForTimeout(300);const h=await nud();ok('a hint after a long pause',/glowing spot/.test(h)&&!/BAD/.test(h),h);
  await p.keyboard.press('Shift');await p.waitForTimeout(150);ok('and it goes as soon as they do something',!await nud());

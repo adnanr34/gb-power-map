@@ -13,7 +13,7 @@ const {chromium}=require('playwright');const fs=require('fs');const S=__dirname+
  await axe('main menu');await ck('wlGo');await axe('map');
  await ck('mixTap');await axe('full mix');console.log('  carbon:',await p.evaluate(()=>document.querySelector('.citile')?.innerText.replace(/\s+/g,' ')));await p.screenshot({path:S+T+'_mix.png'});
  await p.evaluate(()=>__W().tourStart(0));await p.waitForTimeout(400);console.log('  journey closes the mix panel:',await p.evaluate(()=>document.getElementById('mixMore').hidden));await axe('journey');
- for(const[i,k,n]of[[5,0,'journey day'],[3,1,'journey machine'],[4,2,'journey countries'],[6,1,'journey kettle test'],[7,1,'journey street']]){await p.evaluate(([i,k])=>__W().tourGo(i,k),[i,k]);await p.waitForTimeout(3500);await axe(n)}
+ for(const[i,k,n]of[[5,0,'journey day'],[3,1,'journey machine'],[4,2,'journey countries'],[6,1,'journey kettle test'],[7,1,'journey ride'],[8,1,'journey street'],[9,1,'journey answer']]){await p.evaluate(([i,k])=>__W().tourGo(i,k),[i,k]);await p.waitForTimeout(3500);await axe(n)}
  await p.evaluate(()=>document.getElementById('tourMore').click());await axe('journey, read more');await p.evaluate(()=>document.querySelector('.tans .gw').click());await p.waitForTimeout(400);await axe('journey glossary');await p.keyboard.press('Escape');
  await p.evaluate(()=>__W().tourGo(8));await axe('journey end');await p.keyboard.press('Escape');await p.evaluate(()=>document.getElementById('tourClose')?.click());
  await find('hinkley');await axe('station card');console.log('  card:',await p.evaluate(()=>document.getElementById('card').innerText.replace(/\s+/g,' ').slice(0,300)));await p.keyboard.press('Escape');
