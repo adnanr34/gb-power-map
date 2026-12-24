@@ -10,7 +10,7 @@ Use these as starting points for trials. The owner chooses the final layouts.
 
 ## World
 - Miniature uses soft shadows, muted materials, rounded edges and recognisable silhouettes. Illustrated uses lighter colours, clear outlines and simpler shading. Keep low-poly and 2D usable.
-- Use Pembroke as a reference for planted edges, local paving and detail that appears on approach. Keep the coast intact. Check for floating buildings, buried equipment, disconnected cables and competing labels. Protect night lights and fuel colours.
+- Use [Pembroke Model B](https://github.com/adnanr34/gb-power-map/commit/edd8070d52b9401c6ad28e55cdb64ae0eea517ae) as the visual benchmark. Fit buildings into the terrain with planted edges, connected roads and local paving. Keep each site recognisable at middle distance and reveal equipment as visitors approach. Adapt the layout and materials to each type of infrastructure. Keep the coast intact. Check for floating buildings, buried equipment, disconnected cables and competing labels. Protect night lights and fuel colours.
 - A landmark model can be illustrative. Avoid suggesting that invented equipment or modelled routes represent surveyed positions.
 
 ## Preview before publication
