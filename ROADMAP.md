@@ -1,10 +1,20 @@
 # Roadmap
 
-Planned updates, in suggested order. Tick items off as they're done. Reordered on 2026-12-20 now that detailed models can be made in Blender.
+## Proposed priorities · 24 December 2026
+
+Use [TEAM](TEAM.md) for approvals and [HANDOVER](HANDOVER.md) for current work. This proposal keeps the release commitments below. Historical sections include “Done”, “Design review prompt”, “Also done 2026-12-21” and “Why this order”. Completed release narratives and the original trial brief document earlier decisions. Carry forward outstanding items. The v0.20.0 plan, checks A–C, real visitor testing and v1.0 commitments remain active. No new development is authorised here.
+
+1. **Pembroke only, proposed v0.19.1 improvement.** [Review the published site](https://github.com/adnanr34/gb-power-map/issues/3) and [the rebuilt winner](https://github.com/adnanr34/gb-power-map/issues/6) separately. Claude integrates and optimises after approval. ChatGPT independently reviews the actual candidate. Preserve the five-unit silhouette, terrain, coast, night lighting, selection and gas filter at far, middle and close zoom. Show matched phone and desktop views in all three styles by day and night. Measure load size, drawing cost and frame times against PR 1, including a real older phone where available. Report missing evidence. Avoid new downloads. Run item 112 checks for Pembroke, A in full and B as specified below. Leave shared gas work open. If performance or integration falls short, keep PR 1 live and proceed to visitor testing.
+2. **Interface and exploration.** After the trial, watch 3–5 real visitors using [PANEL](PANEL.md). Feed difficulties into v0.20.0. [Compare three layouts](https://github.com/adnanr34/gb-power-map/issues/2) before committing to a redesign. Measure the [80% exploration target](DESIGN_SYSTEM.md) and subject visibility separately. Keep live controls, search, energy mix and return paths. Protect the 90% tap and click goal, connected visible lines, slow loading test and C audit. Split broad redesign work if needed. Keep v1.0 focused on its existing gates.
+3. **Journey.** Fix observed barriers before v1.0. For later changes test one action with a visible consequence, replacing words and taps. Preserve the kitchen opening and ending, optional explanations, camera continuity, keyboard, reduced motion, 2D and settings restoration.
+4. **Wider models and landscape.** After v1.0, revisit the shared gas trial including Staythorpe, then nuclear. Approve one family at a time against [Model B](DECISIONS.md). Check terrain, roads, planting, lighting and line ends with each site. Stage wider vegetation, weather and seasonal detail within the speed budget. Use live behaviour only where supported.
+5. **Future Network.** [Research two projects](https://github.com/adnanr34/gb-power-map/issues/4) in parallel when authorised. Follow [the source register](DATA_SOURCES.md). After v1.0, use item 14 for a fixed-camera comparison from today through 2050, with status, dates, uncertainty and a return to the prior live view. Reuse the timeline for history (15). Later compare published scenarios, constraints and delays without inferring local routes. Keep Build your own mix separate, clearly simulated and resettable.
+
+Revisit visitor feedback, accessibility and speed at every planning meeting. Preserve all named backlog items and dependencies below. The owner chooses the order after v1.0.
 
 ## How every update is checked (added 2026-12-20)
 
-Every item below goes through these steps before it's marked done. Items also list their own extra checks.
+Complete pre-release checks before publication. Close A8 and record the final merged commit for A9 on the issue after deployment. Batch the final changelog link as specified in TEAM. Items also list their own extra checks.
 
 ### A. Quality and performance checks (before every release)
 1. **No errors:** a scripted run through the main features (menu, map, journey, 24-hour replay, what-ifs, text view, 2D lite map) on a desktop-sized and a phone-sized screen, with no errors in the browser console.
@@ -14,11 +24,11 @@ Every item below goes through these steps before it's marked done. Items also li
 5. **Data cases:** live, replay, what-ifs, night and day, zero and negative figures (for example no sun, exporting, power flowing north), and the live feed failing (the free saved snapshot takes over).
 6. **Facts:** every new fact checked against a current official source; estimates and modelled figures labelled as such.
 7. **Leaves things as it found them:** features that change the view (the journey, for example) put the visitor's settings back afterwards.
-8. **Both copies updated:** the GitHub Pages site checked to be serving the new version, and the preview copy updated.
-9. **Version recorded** (added 2026-12-20): the version number raised and CHANGELOG.md updated with the release and its commit (plus a git tag such as `v0.10.0` when one can be pushed).
+8. **Preview and live verification.** Check the [required preview evidence](DESIGN_SYSTEM.md) before approval. After authorised merge verify Pages against the merged commit. Update any public mirror only with explicit permission.
+9. **Version recorded** (added 2026-12-20): the version number raised and CHANGELOG.md updated with the release and PR reference pending the final commit link (add a tag only if authorised and supported).
 
-### B. User testing (Claude plays the visitor)
-For every release people will see, Claude takes on these visitors, tries a set of everyday tasks on the real page at their screen size, and reports what they liked, what confused them, what didn't work and what they'd change. Fixes are made and the test repeated before release, and a short summary goes to the owner.
+### B. User testing (simulated visitor walkthroughs)
+For every release people will see, the assigned tester takes on these visitors, tries a set of everyday tasks on the real page at their screen size, and reports what they liked, what confused them, what didn't work and what they'd change. Fixes are made and the test repeated before release, and a short summary goes to the owner.
 
 **Focused testing (agreed 2026-12-21):** checks run once per release, not once per item. Section A always runs in full. In section B, the visitors a release could affect get a full walk-through and the others a quick look; a release that changes the interface (menus, panels, buttons, the bar) gets all six in full. For example, a colour change gets the colour-blind visitor in full, and heavier scenery gets the older-phone visitor in full.
 
@@ -38,12 +48,12 @@ Done 2026-12-20 with the v0.10.0 release (see item 9) and 2026-12-21 with v0.15.
 
 ## Release plan (updated 2026-12-23)
 
-The team in `TEAM.md` looks after this plan: it says what counts as a release, holds the v1.0 goal, and reviews the direction at the start and end of every release. If a release proves too big for one session, split it rather than dropping checks.
+The team in `TEAM.md` looks after this plan: it says what counts as a release, holds the v1.0 goal, and reviews the direction at the start and end of every release. If a release proves too big for one development session, split it rather than dropping checks.
 
 ### The way to v1.0
 | Next | Goal | Covers |
 |---|---|---|
-| **v0.19.1 Model trial** (improvement) | Find out whether soft shading and weathering make the models look better | 112, on Pembroke and the shared gas station. Before-and-after pictures first; the live map changes only if the owner likes them |
+| **Proposed v0.19.1, awaiting approval** | Review the published Pembroke change and remaining work on item 112 | PR 1 was unnumbered. Shared gas changes and full release checks remain outstanding. |
 | **Real people try it** | See what trips up three to five real people | The six questions at the end of `PANEL.md`. The owner runs this; nothing is built |
 | **v0.20.0 Easy to explore** | Select what you meant to, and see every line | 41, 64, 66, 42, a loading test on a slow connection, and what tripped up real people |
 | **v1.0.0** | The v1.0 goal in `TEAM.md` is met | Nothing new: checks A, B and C all pass on one version |
@@ -53,7 +63,7 @@ Ideas to choose from, not a queue. They have names and no numbers; a start meeti
 
 | Idea | Covers |
 |---|---|
-| Build your own mix (the team's favourite to go first) | Its own section; also where the journey ends |
+| Build your own mix | Its own section; also where the journey ends |
 | Machines that piece themselves together | Owner's request (2026-12-23): in scene 4 ("How it's made"), the parts inside a power source appear one by one, as if being assembled, so it's clear what each part is and how they join. For all the sources. Must keep: a way to skip it, no waiting before the visitor can act, the finished machine straight away with reduced motion, and something suitable on the 2D map, which has no model. It should replace words rather than add them (the journey is at its 800-word limit). Models are in `machine.js` |
 | Pictures for the 2D street | On the 2D map the trip down the street has words and a glowing spot but nothing to look at (older-phone visitor, v0.19.0) |
 | The street in your own town | 99 (owner's request). Comes forward if real people notice the mismatch |
@@ -310,7 +320,7 @@ Check C is next due with v0.20.0, then with v1.0.0.
    **Panel study, before v0.18.1 (owner's request, 2026-12-22).** Results in `PANEL.md`. Read it before v0.18.1.
    - [x] Twelve simulated consumers from across the UK answered the kettle question, explored v0.18.0 and said what form the journey should take. They're made up, so treat their wishes as ideas to test; the faults listed there are real
    - [x] The owner chose to add all the suggestions to v0.18.1 (2026-12-22). They're in items 78 to 87 and 89
-   - [ ] Optional: try the six questions at the end of `PANEL.md` on about five real people
+   - [ ] Required before v1.0 under the later team agreement. Try the six questions in `PANEL.md` with three to five real people and address the obstacles they encounter.
    - The owner's full question is now "Where does the electricity that powers my kettle come from **and how does it get to my home?**", so the trip home has two scenes (items 85 and 86)
 
    **v0.18.1: The map is the journey (owner's direction, 2026-12-22, after trying v0.18.0).** Testing: A in full with extra focus on speed; B in full for all six visitors. **Suggested model: Opus** (a new way of moving through the journey, on phone, desktop, keyboard and 2D map).
@@ -428,12 +438,14 @@ Check C is next due with v0.20.0, then with v1.0.0.
 
    **Keep up to date:** the cost in the last scene comes from `CAPS` in `ride.js`. Ofgem's price for April to June 2027 should be out in late February 2027; add it before 31 March, or the words will name an old price's months.
 
-   **v0.19.1: Model trial** (improvement; agreed with the owner, 2026-12-23). Testing: A in full with extra focus on speed; B in full for the older-phone, curious-adult and colour-blind visitors. **Suggested model: Opus** (model work).
+   **Original v0.19.1 model trial brief** (see proposed narrower scope above) (improvement; agreed with the owner, 2026-12-23). Testing: A in full with extra focus on speed; B in full for the older-phone, curious-adult and colour-blind visitors. **Suggested model: Opus** (model work).
+   Progress on 24 December: Pembroke only was published in [PR 1](https://github.com/adnanr34/gb-power-map/pull/1). The earlier comparison included Staythorpe. No wider rollout has been authorised.
+
    - [ ] 112. **More solid, less like plastic**, on Pembroke and the shared gas station only (Staythorpe is a good one to look at): soft shading in corners, under roofs and where walls meet the ground, worked out in Blender or by script and stored in the model; and slight colour variation and weathering
       - Build it in a copy first and show the owner before-and-after pictures, close up, by day and night, in all three art styles. Stop there until the owner agrees
       - Keep the crisp miniature look: no surface pictures (textures) in this trial. Fuel colours and the glow at night must still read clearly
       - Report what it adds to loading and drawing, and what doing every Blender model would add
-      - If the owner likes it, the end meeting decides when the rest follow. Later ideas, in order: detailed shared gas and nuclear stations (already under "Models finished"), more small parts (pipes, ladders, doors, railings), better trees and hedges, and free textures last (Poly Haven's are CC0, but its site isn't on this environment's allowed list)
+      - If the owner likes it, the end meeting recommends when the rest follow for owner approval. Later ideas, in order: detailed shared gas and nuclear stations (already under "Models finished"), more small parts (pipes, ladders, doors, railings), better trees and hedges, and free textures last (Poly Haven's are CC0, but its site isn't on this environment's allowed list)
 
    **Nations on the map.** Testing: A in full; B in full for the energy-savvy, colour-blind and curious-adult visitors. **Suggested model: Opus** (estimates that must be fair).
    - [ ] 88. A label for each of England, Scotland, Wales, Northern Ireland and Ireland, showing power made and power used, where data allows (owner's request, 2026-12-22). Call the set "UK nations and Ireland"
