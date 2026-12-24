@@ -4,7 +4,7 @@ Set up on 2026-12-23 at the owner's request. The team checks the direction at th
 
 ## Shared responsibilities
 
-The owner sets direction, selects designs and approves publication. For the trial, ChatGPT/Codex leads visual direction, 3D modelling, interface design, storytelling and Future Network research. Claude Code leads architecture, data integration, performance and technical review. Revisit these roles after [the blind Pembroke comparison](https://github.com/adnanr34/gb-power-map/issues/6). For this comparison only, both build independently from the same starting point in separate branches. Keep each entry private from the other builder until both are complete and withhold author identities from the owner until the visual vote. Either can implement. The other reviews the actual changes independently. A simulated panel cannot substitute for that review.
+The owner sets direction, selects designs and approves publication. Claude Code leads 3D modelling, landscape integration, architecture, data integration and performance. ChatGPT/Codex leads art direction, reference imagery, interface design, storytelling and Future Network design and research. The owner chose [Pembroke Model B](DECISIONS.md) as the visual benchmark. Either can implement. The other reviews the actual changes independently. A simulated panel cannot substitute for that review.
 
 1. Read [the handover](HANDOVER.md) and check the issue for scope, ownership and the latest branch. Follow the start meeting below before building a release.
 2. Use one branch per task from current main. Agree file ownership before parallel work. Keep changes to shared files sequential. Rebuild index.html from the combined source after integrating changes.
