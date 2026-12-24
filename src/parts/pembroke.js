@@ -67,7 +67,7 @@ function preparePembroke(s,parts){
   const geo=merge(walls.map(([,g])=>g)),col=new Uint8Array(geo.attributes.position.count*3);
   let i=0;
   for(const [key,g] of walls){
-   const p=g.attributes.position.array,c=SM[key].color;
+   const p=g.attributes.position.array,c=new THREE.Color({clad:0x86a7a4,cladB:0x427d87,roof:0x9db9b7}[key]);
    for(let j=0;j<p.length;j+=3){
     const shade=(1-.32*Math.exp(-Math.max(0,p[j+1])*10))*(.96+.04*Math.sin(31*p[j]+17*p[j+2]));
     col[i++]=255*c.r*shade*(key==='cladB'?.78:1);
@@ -117,6 +117,22 @@ function makePembrokeLayer(s,premium){
  function rod(a,b,r,col){let p=vec(...a),q=vec(...b),d=q.clone().sub(p),m=p.lerp(q,.5);add(new T.CylinderGeometry(r,r,d.length(),7).applyMatrix4(new T.Matrix4().makeRotationFromQuaternion(new T.Quaternion().setFromUnitVectors(vec(0,1,0),d.normalize()))),col,m.x,m.y,m.z)}
  function pipe(path,r,col){for(let i=1;i<path.length;i++)rod(path[i-1],path[i],r,col)}
  function ring(x,y,z,r,t,col){add(new T.TorusGeometry(r,t,4,20).rotateX(Math.PI/2),col,x,y,z)}
+ // Shallow curved metal roofs. The end profile closes the eaves and
+ // each narrow raised seam follows the same curve as the roof beneath.
+ function vault(x,y,z,width,depth,rise,colour,seams){
+  const a=width/2, profile=new T.Shape();
+  profile.moveTo(-a,-6);
+  profile.lineTo(a,-6);
+  profile.lineTo(a,0);
+  profile.quadraticCurveTo(0,rise*2,-a,0);
+  profile.closePath();
+  const body=new T.ExtrudeGeometry(profile,{depth,curveSegments:10,bevelEnabled:false});
+  add(body,colour,x,y,z-depth/2);
+  const arc=[];
+  for(let j=-5;j<=5;j++)arc.push(vec(a*j/5,rise*(1-j*j/25),0));
+  const strip=new T.TubeGeometry(new T.CatmullRomCurve3(arc),10,2.4,4,false);
+  for(let j=0;j<=seams;j++)add(strip.clone(),white,x,y+1,z-depth/2+j*depth/seams);
+ }
  function lamp(x,y,z){box(x,y,z,21,6,10,0xffedbe,1)}
  if(!premium){
  // Recessed bays, cladding seams and clerestory frames
@@ -129,13 +145,30 @@ function makePembrokeLayer(s,premium){
  if(!premium){
  box(x,65,161,86,130,8,ink);box(x,60,166,72,116,4,steel);
  for(let j=1;j<8;j++)box(x,14*j,169,72,2,2,grey);
- box(x,132,171,97,7,35,blue);
+ box(x,133,176,111,10,48,blue);box(x,137,200,112,5,5,white);
  box(x+58,32,163,21,62,7,orange);
- box(x,453,-330,262,11,373,grey);
- for(let j=-3;j<=3;j++){box(x+j*31,398,-147,4,95,6,white);box(x+127,227,-325+j*48,5,435,5,steel)}
- for(let z of [-242,-400]){box(x,468,z,175,24,94,steel);for(let j=-2;j<=2;j++)box(x+j*31,481,z,20,4,78,ink)}
+ // Five barrel roofs with raised clerestories and deep fascia shadows.
+ box(x,457,-330,269,10,377,blue);
+ vault(x,468,-330,270,378,46,0x77a3a6,6);
+ box(x,515,-330,64,20,284,ink);
+ box(x,528,-330,78,8,301,white);
+ for(let j=-3;j<=3;j++){
+  box(x+j*31,399,-146,4,96,6,white);
+  for(const side of [-1,1])box(x+side*127,348,-325+j*48,6,200,6,steel);
+ }
+ for(const side of [-1,1]){
+  box(x+side*127,416,-330,7,30,350,blue);
+  box(x+side*130,434,-330,9,5,360,white);
+
+ }
+ // Light, tapered outer jackets leave the orange fuel band and dark lip exposed.
+ for(const [lo,hi] of [[12,449],[458,649],[658,789],[881,970]]){
+  add(new T.CylinderGeometry(47-hi*.006,47-lo*.006,hi-lo,16,1,true),0xb7ccc9,x,(hi+lo)/2,-610);
+ }
+ box(x,335,-548,109,110,89,grey);
+ add(new T.CylinderGeometry(56,56,93,12).rotateX(Math.PI/2),steel,x,390,-548);
  for(let q of [-1,1]){box(x+q*91,339,-41,8,90,103,grey);box(x+q*96,310,-41,6,15,92,blue)}
- box(x,386,-40,181,9,122,white);
+ vault(x,387,-40,192,125,29,0xd8dece,2);
  for(let j=-2;j<=2;j++)box(x+j*31,345,17,6,66,4,steel);
  for(let j=0;j<3;j++)box(x,318+j*23,18,168,3,3,grey);
  box(x,259,160,30,7,11,ink);lamp(x,255,165);
@@ -143,15 +176,42 @@ function makePembrokeLayer(s,premium){
  }else{
  for(let h of [455,655]){ring(x,h+27,-610,54,2,orange);for(let j=0;j<8;j++){let a=j*Math.PI/4;box(x+54*Math.sin(a),h+12,-610+54*Math.cos(a),3,30,3,steel)}}
  for(let q of [-1,1])box(x+48,514,-610+q*10,3,939,3,steel);
- for(let j=0;j<35;j++)box(x+49,65+j*26,-610,3,3,20,steel);
- for(let j=0;j<2;j++){let u=x+108+j*15;pipe([[u,18,212],[u,165,212],[u,165,177],[u,309,177],[u,309,-112],[u,390,-112],[u,390,-165]],6,j?white:orange)}
- for(let j=0;j<6;j++){let z=-145-j*72;box(x+124,475,z,3,40,3,orange)}
- box(x+124,495,-325,3,3,365,orange);
+ for(let j=0;j<18;j++)box(x+49,78+j*51,-610,3,3,20,ink);
+ for(let j=0;j<2;j++){let u=x+116+j*15;pipe([[u,18,212],[u,165,212],[u,165,177],[u,358,177],[u,358,-112],[u,390,-112],[u,390,-165]],6,j?white:orange)}
+ for(let j=-3;j<=3;j++)for(let side of [-1,1]){
+  box(x+side*33,515,-330+j*40,4,22,5,white);
+ }
  }}
  if(!premium){
- // Roof ridge, roof ducts and landscaped verges
- box(0,325,62,1640,7,12,steel);
- for(let j=-8;j<=8;j++){let x=j*92;box(x,316,83,58,25,33,grey);box(x,330,83,62,5,35,white)}
+ // Projecting curved canopies break up the long southern elevation.
+ for(let i=-2;i<=2;i++){
+  const x=i*330;
+  vault(x,322,89,329,137,32,0x65939d,2);
+  box(x,303,152,326,23,9,blue);
+  for(let j=-2;j<=2;j++)box(x+60*j,303,157,51,13,5,0x94b8b4);
+ }
+ // Match the office to the hall and frame the forebay with a pump deck.
+ vault(260,124,600,320,145,23,0x648896,2);
+ box(260,59,668,54,112,10,blue);
+ box(260,39,684,80,6,46,white);
+ for(let z of [351,449])box(600,15,z,355,9,8,steel);
+ for(let x of [455,492,529]){
+  box(x,22,400,16,9,102,grey);
+  box(x,33,368,24,19,27,blue);
+ }
+ // Staggered groups of coastal scrub with a lighter upper crown.
+ for(let j=0;j<38;j++){
+  const left=j<19, t=j%19;
+  const x=(left?-1:1)*(968+24*Math.cos(9*j)),z=-660+t*78+15*Math.cos(2*j);
+  const r=24+12*(1+Math.sin(j*7));
+  const wx=s.x+s.sc*(x*Math.cos(group.rotation.y)+z*Math.sin(group.rotation.y))/1000;
+  const wz=s.z+s.sc*(z*Math.cos(group.rotation.y)-x*Math.sin(group.rotation.y))/1000;
+  const ground=groundY(wx,wz);
+  if(ground<.07)continue;
+  const h=(ground-group.position.y)*1000/s.sc;
+  add(new T.IcosahedronGeometry(r,0).scale(.88,1,1.16),0x415f42,x,h+r*.45,z);
+  add(new T.IcosahedronGeometry(.79*r,0),[0x729446,0x86a650,0x65884d][j%3],x-6,h+r*.96,z+5);
+ }
  for(let j=0;j<68;j++){let u=(j*37%71)/71;let x=j<31?-842+u*865:455+u*395,z=j<31?734+35*Math.sin(j*3):709+Math.sin(j*2)*48;
  add(new T.IcosahedronGeometry(12+j%12,0).scale(1.3,.81,1),[0x587737,0x829549,0x47652f][j%3],x,10,z)}
  }else{
