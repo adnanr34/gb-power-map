@@ -184,4 +184,4 @@ Use these when they're available in the session; if one is missing, carry on wit
 
 ## Hand-off to the next version
 
-In a new builder session explain the planned changes, checks and uncertainties in plain English. Stop for the owner’s separate go-ahead before editing, even after planning approval. Use the [prompt requirements](HANDOVER.md) at every transition. Include the roadmap model suggestion and `/model` guidance when handing work to Claude. After owner verification, hand back to a fresh ChatGPT planning session. Never start the next release here.
+In a new builder session explain the planned changes, checks and uncertainties in plain English. Stop for the owner’s separate go-ahead before editing, even after planning approval. Give the owner a [short prompt linked to the full brief](HANDOVER.md#ready-to-paste-prompts) at every transition. Include the roadmap model suggestion and `/model` guidance when handing work to Claude. After owner verification, hand back to a fresh ChatGPT planning session. Never start the next release here.
