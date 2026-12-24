@@ -6,25 +6,31 @@ Set up on 2026-12-23 at the owner's request. The team checks the direction at th
 
 The Product Owner has final say on design, scope, spending, merge and publication. ChatGPT/Codex leads product planning, creative direction, interface and user experience, interactive storytelling and Future Network design and research. Claude Code leads 3D modelling, landscape integration, architecture, data integration and performance. Either implements within its brief. The other assistant reviews independently. Split mixed work into separately owned changes so nobody reviews their own work.
 
-Apply this sequence to every release, including improvements and urgent fixes. Scale the paperwork to the change. Keep approvals, independent review and checks intact.
+Apply this sequence to every release, including improvements and urgent repairs. The sole exception is the exact emergency restoration below. Scale the paperwork to the change. Keep approvals, independent review and checks intact.
 
 1. Open a fresh ChatGPT planning session. Read [the checkpoint](HANDOVER.md) and verify GitHub and the live version.
 2. Review the roadmap, open issues, pull requests, prior lessons and real feedback. Run the start meeting below.
 3. Propose one visitor outcome, version, scope, exclusions, responsibilities, risks, measurable acceptance criteria and tests. Include the case against.
 4. Stop for the owner's scope approval. Return for approval if scope changes.
 5. For visual changes show comparable concepts, recommend one and record the owner's design choice. Use existing renders or mock-ups before coding. A coded trial needs its own approved scope.
-6. Give the owner a complete [development prompt](HANDOVER.md) for a fresh session with the chosen builder. Confirm the approved brief before editing.
+6. Give the owner a complete [development prompt](HANDOVER.md) for a fresh session with the chosen builder. The builder must explain the changes, files affected, checks and uncertainties in plain English and wait for a separate owner go-ahead before editing. Planning approval alone is insufficient.
 7. Start a dedicated branch from current main. Record its base, owner and files on the issue. Keep prototypes intact. Coordinate parallel tasks and serialize shared edits. Never push directly to main or use the snapshot data branch.
-8. Update the version and draft changelog, build from source, test and open a pull request with a private preview, evidence and gaps. Follow [design checks](DESIGN_SYSTEM.md) and [roadmap A–C](ROADMAP.md). Keep audit builds out of the release.
+8. Update the version and draft changelog, build from source, test and open a pull request with the preview evidence required for that change and any gaps. Share private links with the owner directly. Follow [design checks](DESIGN_SYSTEM.md) and [roadmap A–C](ROADMAP.md). Keep audit builds out of the release.
 9. Supply a fresh, read-only review prompt for the other assistant. Compare the exact candidate with its base, reproduce tests and inspect rendered views where applicable. Report defects by impact with file, reproduction steps and evidence. Separate preferences and unknowns. Automated reviews and simulations supplement this review.
-10. Give the owner a return prompt for the original development session. There the builder resolves agreed findings, records dispositions, retests and refreshes the preview. Recheck the final changes independently. If main moves, reconcile it, rebuild combined source and repeat affected checks and review.
+10. Give the owner a return prompt for the original development session. There the builder resolves agreed findings, records dispositions, retests and refreshes the preview. The builder supplies a second complete review prompt with the new commit and previous findings. The other assistant rechecks the fixes and final diff in a fresh read-only session and returns findings with a prompt for the original builder. Repeat after further edits. If main moves, reconcile it, rebuild combined source and repeat affected checks and review.
 11. Present the final commit, preview, acceptance results, unresolved risks and rollback plan to the owner. Stop for acceptance. Failed or missing required checks stay open.
 12. Obtain explicit permission to merge and publish that revision. Acceptance alone is insufficient. A changed candidate needs renewed approval. Merge only the approved PR. Treat a main merge as a Pages deployment. Public mirrors and tags require explicit coverage too.
 13. Verify Pages against the merged revision as described in [CLAUDE.md](CLAUDE.md). If it fails, report the difference, keep the release open and propose a fix or revert through an approved PR.
-14. Hold the end meeting. Record the merged commit, deployment evidence and remaining work. Update relevant docs, roadmap, changelog and handover. Put post-merge corrections through a reviewed documentation PR with owner merge approval. Request the owner's verification.
+14. Hold the end meeting. Record the merged commit, deployment evidence and remaining work. Put deployment URL, time, checks, results, lessons and follow-ups on the release issue promptly. Include planned documentation, roadmap, changelog and handover changes in the release PR at step 8. Batch routine post-release records, including the final commit link, into the next reviewed PR. Correct material inaccuracies promptly through an owner-approved PR. Request the owner's verification.
 15. Once verified, provide the complete prompt for the next fresh ChatGPT planning session. Stop here.
 
 For documentation alone, check links, consistency and changed paths. No app version bump or application release. Keep independent review and owner merge approval. Verify that the served application stays unchanged after merge.
+
+## Emergency restoration only
+
+If the live app breaks, identify the failure, last verified commit and impact of reverting. Obtain one explicit owner instruction to restore and publish that exact version. On a dedicated branch from current main restore only the application and its matching assets and source. Verify the rebuilt output against that version, preserve unrelated work and merge only the dedicated restoration PR. Stop if the target, scope or base changes or an exact match fails. Never bypass repository protections.
+
+Verify Pages immediately, record the incident and evidence on the issue and supply the other assistant a complete fresh read-only review prompt straight away. Review the restoration immediately after deployment. No new fixes, design changes or features qualify. Permanent repairs follow all 15 steps.
 
 ## Planning panel
 
@@ -94,6 +100,12 @@ The owner gets the result in the plain-English summary, with any changes to the 
 - Add each meeting to the log below in ten lines or fewer, newest first.
 
 ## Meeting log
+
+### 24 December 2026 — Owner decisions and Phase 0 record
+
+- The owner selected Claude’s Model B blind as a visual benchmark only. PR 1 remains the published Pembroke baseline.
+- The owner retained separate builder permission, independent rechecks and explicit publication approval. The 80% visibility figure is a design aim.
+- The [review outcomes](DECISIONS.md) concern documentation. No new release or rollout was approved.
 
 ### 2026-12-23: end of v0.19.0 (The rest of the journey)
 - **Goal met:** the journey runs from the kitchen and back to it, and all six played visitors could answer the four questions. Real people haven't tried it yet.

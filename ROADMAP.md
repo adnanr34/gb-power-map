@@ -2,7 +2,7 @@
 
 ## Proposed priorities · 24 December 2026
 
-Use [TEAM](TEAM.md) for approvals and [HANDOVER](HANDOVER.md) for current work. This proposal keeps the release commitments below. Older dated plans and prompts are historical. No new development is authorised here.
+Use [TEAM](TEAM.md) for approvals and [HANDOVER](HANDOVER.md) for current work. This proposal keeps the release commitments below. Historical sections include “Done”, “Design review prompt”, “Also done 2026-12-21” and “Why this order”. Completed release narratives and the original trial brief document earlier decisions. Carry forward outstanding items. The v0.20.0 plan, checks A–C, real visitor testing and v1.0 commitments remain active. No new development is authorised here.
 
 1. **Pembroke only, proposed v0.19.1 improvement.** [Review the published site](https://github.com/adnanr34/gb-power-map/issues/3) and [the rebuilt winner](https://github.com/adnanr34/gb-power-map/issues/6) separately. Claude integrates and optimises after approval. ChatGPT independently reviews the actual candidate. Preserve the five-unit silhouette, terrain, coast, night lighting, selection and gas filter at far, middle and close zoom. Show matched phone and desktop views in all three styles by day and night. Measure load size, drawing cost and frame times against PR 1, including a real older phone where available. Report missing evidence. Avoid new downloads. Run item 112 checks for Pembroke, A in full and B as specified below. Leave shared gas work open. If performance or integration falls short, keep PR 1 live and proceed to visitor testing.
 2. **Interface and exploration.** After the trial, watch 3–5 real visitors using [PANEL](PANEL.md). Feed difficulties into v0.20.0. [Compare three layouts](https://github.com/adnanr34/gb-power-map/issues/2) before committing to a redesign. Measure the [80% exploration target](DESIGN_SYSTEM.md) and subject visibility separately. Keep live controls, search, energy mix and return paths. Protect the 90% tap and click goal, connected visible lines, slow loading test and C audit. Split broad redesign work if needed. Keep v1.0 focused on its existing gates.
@@ -14,7 +14,7 @@ Revisit visitor feedback, accessibility and speed at every planning meeting. Pre
 
 ## How every update is checked (added 2026-12-20)
 
-Complete pre-release checks before publication. Close A8 and the final merged commit record in A9 after deployment. Items also list their own extra checks.
+Complete pre-release checks before publication. Close A8 and record the final merged commit for A9 on the issue after deployment. Batch the final changelog link as specified in TEAM. Items also list their own extra checks.
 
 ### A. Quality and performance checks (before every release)
 1. **No errors:** a scripted run through the main features (menu, map, journey, 24-hour replay, what-ifs, text view, 2D lite map) on a desktop-sized and a phone-sized screen, with no errors in the browser console.
@@ -24,8 +24,8 @@ Complete pre-release checks before publication. Close A8 and the final merged co
 5. **Data cases:** live, replay, what-ifs, night and day, zero and negative figures (for example no sun, exporting, power flowing north), and the live feed failing (the free saved snapshot takes over).
 6. **Facts:** every new fact checked against a current official source; estimates and modelled figures labelled as such.
 7. **Leaves things as it found them:** features that change the view (the journey, for example) put the visitor's settings back afterwards.
-8. **Preview and live verification.** Check the private candidate before approval. After authorised merge verify Pages against the merged commit. Update any public mirror only with explicit permission.
-9. **Version recorded** (added 2026-12-20): the version number raised and CHANGELOG.md updated with the release and its commit (add a tag only if authorised and supported).
+8. **Preview and live verification.** Check the [required preview evidence](DESIGN_SYSTEM.md) before approval. After authorised merge verify Pages against the merged commit. Update any public mirror only with explicit permission.
+9. **Version recorded** (added 2026-12-20): the version number raised and CHANGELOG.md updated with the release and PR reference pending the final commit link (add a tag only if authorised and supported).
 
 ### B. User testing (simulated visitor walkthroughs)
 For every release people will see, the assigned tester takes on these visitors, tries a set of everyday tasks on the real page at their screen size, and reports what they liked, what confused them, what didn't work and what they'd change. Fixes are made and the test repeated before release, and a short summary goes to the owner.
@@ -53,7 +53,7 @@ The team in `TEAM.md` looks after this plan: it says what counts as a release, h
 ### The way to v1.0
 | Next | Goal | Covers |
 |---|---|---|
-| **Model trial follow-up** | Review the published Pembroke change and remaining work on item 112 | PR 1 was unnumbered. Shared gas changes and full release checks remain outstanding. |
+| **Proposed v0.19.1, awaiting approval** | Review the published Pembroke change and remaining work on item 112 | PR 1 was unnumbered. Shared gas changes and full release checks remain outstanding. |
 | **Real people try it** | See what trips up three to five real people | The six questions at the end of `PANEL.md`. The owner runs this; nothing is built |
 | **v0.20.0 Easy to explore** | Select what you meant to, and see every line | 41, 64, 66, 42, a loading test on a slow connection, and what tripped up real people |
 | **v1.0.0** | The v1.0 goal in `TEAM.md` is met | Nothing new: checks A, B and C all pass on one version |

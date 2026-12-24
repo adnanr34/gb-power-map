@@ -18,4 +18,6 @@ The owner chose [Model B](https://github.com/adnanr34/gb-power-map/commit/edd807
 
 Both prototypes passed the zoom and gas filter checks. The phone views were simulated. Actual mobile speed and maintainability remain unscored. Publication and changes to other sites still need separate approval.
 
+Follow current owner instructions and the approved workflow on main when inspecting older revisions. Before PR 5 merges, use the owner’s instructions and the reviewed TEAM rules on `docs/shared-project-workflow`. Ignore obsolete direct-push instructions in old copies of CLAUDE.md, including pre-merge main. Never push directly to main.
+
 The trial branch is `claude/amazing-brown-rpsb8z`. ChatGPT and Claude developed competing entries independently. The owner selected B blind. The saved index at `edd8070` is identical to the published PR 1 page. In a separate checkout of the linked commit, run `python3 src/tools/build.py` from the root before visual review. Serve the rebuilt page over HTTP. Leave the prototype branch untouched. Use the result to judge form, materials and integration. Optimisation, integration into main, rollout and publication each remain outside the vote.

@@ -8,7 +8,7 @@ The owner is not a developer. Explain things in plain English, lead every update
 
 ## Shared workflow
 
-Start with [HANDOVER.md](HANDOVER.md), the relevant issue and [TEAM.md](TEAM.md). Read [PRODUCT_VISION.md](PRODUCT_VISION.md), [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) and [DATA_SOURCES.md](DATA_SOURCES.md) for project decisions. Check [AGENTS.md](AGENTS.md) for shared review criteria. Keep review-only tasks read-only. The branch and owner approval rules below apply to both assistants.
+Start with [HANDOVER.md](HANDOVER.md), the relevant issue and [TEAM.md](TEAM.md). Read [PRODUCT_VISION.md](PRODUCT_VISION.md), [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) and [DATA_SOURCES.md](DATA_SOURCES.md) for project decisions. Check [AGENTS.md](AGENTS.md) for shared review criteria. Keep review-only tasks read-only. Both assistants follow the branch and approval rules in [TEAM.md](TEAM.md). Keep AI model names and IDs out of commit messages.
 
 ## Where things are
 - `index.html`: the built site (generated; never edit by hand).
@@ -35,12 +35,18 @@ python3 src/tools/build.py          # writes index.html
 ```
 
 ## Test
+
+Use a home directory outside the checkout. Check port 8765 is free before starting. Keep the server running across commands and skip the stop command if the process has changed or exited.
 ```
 (cd src/tests && npm install)       # once per session, check Playwright availability
 src/tests/build_audit.sh            # from the repo root: builds index.html and audit.html (adds the __W() test hook)
-python3 -m http.server 8765 --bind 127.0.0.1 & server_pid=$!
+python3 -m http.server 8765 --bind 127.0.0.1 >"$HOME/.gb-map-8765.log" 2>&1 &
+echo "$!" > "$HOME/.gb-map-8765.pid"
 (cd src/tests && node smoke.js 1280 800 d)
-# After all tests, stop this server with kill "$server_pid"
+# In a later command, confirm the saved process is still this test server.
+ps -p "$(cat "$HOME/.gb-map-8765.pid")" -o pid,args
+# Only after confirming the command and working directory belong to this run
+kill "$(cat "$HOME/.gb-map-8765.pid")"
 ```
 
 Each script takes `width height tag`. It writes screenshots to `src/tests/out/` (git-ignored) and prints `errors []` when clean.
@@ -153,7 +159,7 @@ Code:
 
 Follow [the release workflow](TEAM.md) for both assistants. For application releases raise `APPVER` in `src/template.html`, draft the changelog, rebuild and check a clean build matches the proposed page. Run A in full, B as specified, C when due and all item checks. For Pembroke run `node pembroke.js` from `src/tests` against the audit build. Inspect rendered views separately.
 
-After explicit publication approval and merge, check the Pages run for the merged commit. Compare the SHA-256 of the cache-busted live index with the generated page in that commit. Check the displayed version, open the map and exercise the changed feature. Record the URL, commit, time and results. A matching version label alone missed the distinction between PR 1 and the previous release. Keep previews private. Updating a publicly shared copy requires separate permission.
+After explicit publication approval and merge, check the Pages run for the merged commit. Compare the SHA-256 of the cache-busted live index with the generated page in that commit. Check the displayed version, open the map and exercise the changed feature. Record the URL, commit, time and results. A matching version label alone missed the distinction between PR 1 and the previous release. Keep previews private. The legacy public Claude preview “GB power map” may predate PR 1. Its current contents are unverified. Updating it requires separate explicit owner permission. Follow [preview requirements](DESIGN_SYSTEM.md) for candidates.
 
 ## Working style
 - Use separate planning, development and independent review sessions. Return fixes to the original builder.
@@ -178,4 +184,4 @@ Use these when they're available in the session; if one is missing, carry on wit
 
 ## Hand-off to the next version
 
-Use the [prompt requirements](HANDOVER.md) at every transition. Include the roadmap model suggestion and `/model` guidance when handing work to Claude. After owner verification, hand back to a fresh ChatGPT planning session. Never start the next release here.
+In a new builder session explain the planned changes, checks and uncertainties in plain English. Stop for the owner’s separate go-ahead before editing, even after planning approval. Use the [prompt requirements](HANDOVER.md) at every transition. Include the roadmap model suggestion and `/model` guidance when handing work to Claude. After owner verification, hand back to a fresh ChatGPT planning session. Never start the next release here.

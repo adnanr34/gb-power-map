@@ -86,4 +86,4 @@ The site is built from the files in `src/` (`python3 src/tools/build.py` writes 
 
 ## For the owner
 
-Each release starts with a fresh ChatGPT planning session. You choose the scope and design. One assistant builds, the other reviews, and you decide whether to publish. We supply the [ready-to-paste prompts](HANDOVER.md) at every step. See [the release workflow](TEAM.md).
+Each release starts with a fresh ChatGPT planning session. You choose the scope and design. The builder explains the work and waits for your separate go-ahead. The other assistant reviews the work and rechecks corrections. You decide whether to publish. We supply the [ready-to-paste prompts](HANDOVER.md#ready-to-paste-prompts) at every step. See [the release workflow](TEAM.md).
