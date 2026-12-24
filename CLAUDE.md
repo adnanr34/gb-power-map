@@ -6,6 +6,10 @@ https://adnanr34.github.io/gb-power-map/
 
 The owner is not a developer. Explain things in plain English, lead every update report with the Pages link, and put any approval question in its own paragraph at the end.
 
+## Shared workflow
+
+Start with [HANDOVER.md](HANDOVER.md), the relevant issue and [TEAM.md](TEAM.md). Read [PRODUCT_VISION.md](PRODUCT_VISION.md), [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) and [DATA_SOURCES.md](DATA_SOURCES.md) for project decisions. Check [AGENTS.md](AGENTS.md) for shared review criteria. Keep review-only tasks read-only. The branch and owner approval rules below apply to both assistants.
+
 ## Where things are
 - `index.html`: the built site (generated; never edit by hand).
 - `terrain_*.jpg/webp`, `lm/*.bin`, `thumb.jpg`: site assets.
@@ -152,8 +156,8 @@ Hold the team's start meeting (`TEAM.md`) before step 1, then wait for the owner
    - Check A always runs in full.
    - Check B is focused on the visitors the change affects; all six for interface changes.
    - Check C runs every five items.
-3. Commit with `git -c user.name=adnanr34 commit`. Don't put model names or IDs in commits or files.
-4. Push with `git -c push.negotiate=true push -q origin main`, retrying up to 4 times. Tag pushes are refused by the cloud proxy, so CHANGELOG links commits instead.
+3. Commit on a dedicated task branch. Open a pull request with checks, limitations and a preview for visible work. Ask the other assistant to review the current commit.
+4. Resolve findings and rerun affected checks. Wait for the owner's explicit permission to publish. Merge the reviewed pull request into main only after approval.
 5. Wait for Pages: compare `curl "https://adnanr34.github.io/gb-power-map/index.html?nc=$RANDOM" | md5sum` with `md5sum index.html` every 20 s.
 6. Optionally update the preview artifact "GB power map" (slug `0a7d957d-6551-49ab-b900-9e4d507835d9`, shared publicly).
    - Use publish_files with `index.html` only, `shared_live:"public"` and `artifact_title:"GB power map"`.
@@ -187,7 +191,7 @@ When the owner says a version is verified and they're ready to move on, do not s
 3. Give them a ready-to-copy starting prompt in its own code block, filled in from ROADMAP.md, using this template:
 
 ```
-Read CLAUDE.md and ROADMAP.md for release vX.Y.Z ("Name") (items N, N, N), and TEAM.md. Hold the team's start meeting first and decide whether this is still the right next step. Before changing anything, tell me in plain English what this version will change on the map (one short line per item, plus anything else you plan to touch), what the team decided and the best case against it, which checks you'll run, and anything you're unsure about. Then stop and wait for me to agree. Once I agree, build it, run the checks the roadmap gives for this release (check A in full; full visitor walk-throughs for <the visitors listed for that release>), report the findings in plain English, then push to GitHub Pages and update the preview artifact. Finish with the team's end meeting: lessons learned, and suggested changes to the roadmap.
+Read CLAUDE.md and ROADMAP.md for release vX.Y.Z ("Name") (items N, N, N), and TEAM.md. Hold the team's start meeting first and decide whether this is still the right next step. Before changing anything, tell me in plain English what this version will change on the map (one short line per item, plus anything else you plan to touch), what the team decided and the best case against it, which checks you'll run, and anything you're unsure about. Then stop and wait for me to agree. Once I agree, build it, run the checks the roadmap gives for this release (check A in full; full visitor walk-throughs for <the visitors listed for that release>), report the findings in plain English, then open a pull request with preview evidence for independent review. Wait for my approval before merging and verifying GitHub Pages. Finish with the team's end meeting: lessons learned, and suggested changes to the roadmap.
 ```
 Every starting prompt must ask the new session to explain the planned changes and wait for the owner's go-ahead before building (the owner asked for this on 2026-12-21). When a session receives such a prompt, it reads the roadmap, gives that plain-English summary with the approval question in its own paragraph at the end, and changes no files until the owner agrees.
 4. Before finishing the release, make sure ROADMAP.md items are ticked, "Lessons learned" above is updated and CHANGELOG.md has the entry, so the new session starts from an accurate plan. If a release needs a different shape of prompt (for example "Build your own mix", which has its own section and no item numbers), adapt the template to match.

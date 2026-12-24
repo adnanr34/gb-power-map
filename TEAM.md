@@ -2,7 +2,19 @@
 
 Set up on 2026-12-23 at the owner's request. The team checks the direction at the start of every release, and takes lessons at the end.
 
-**These are roles that Claude plays, not real people.** They make sure each question gets asked from every side. They can't replace real visitors, and they don't cost anything extra.
+## Shared responsibilities
+
+The owner sets direction, selects designs and approves publication. ChatGPT/Codex normally leads product proposals, visual prototypes and research. Claude Code normally leads architecture and feature integration. Either can implement. The other reviews the actual changes independently. A simulated panel cannot substitute for that review.
+
+1. Read [the handover](HANDOVER.md) and check the issue for scope, ownership and the latest branch. Follow the start meeting below before building a release.
+2. Use one branch per task from current main. Agree file ownership before parallel work. Keep changes to shared files sequential. Rebuild index.html from the combined source after integrating changes.
+3. Open a pull request with reproduction steps, matched previews for visible changes, results and gaps. Use the [design checks](DESIGN_SYSTEM.md). Never post private information.
+4. For Claude-built work, request Codex review through GitHub when enabled, or give ChatGPT the pull request link. For ChatGPT-built work, ask Claude Code to inspect that link in a separate session. Supply the issue and commit. Record actual findings and retest fixes. Verify visual behaviour separately.
+5. Wait for the owner's publication decision. Merge only the reviewed scope, verify the Pages deployment against the merged commit, then complete the end meeting and handover. Keep small documentation tasks proportionate. No direct pushes to main.
+
+## Planning panel
+
+**The following perspectives are simulated by the assistant running the meeting.** They make sure each question gets asked from every side. They can't replace real visitors, and they don't cost anything extra.
 
 ## Who's on it
 | Role | Cares about | Always asks |

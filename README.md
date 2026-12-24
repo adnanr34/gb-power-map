@@ -6,6 +6,8 @@ lines and cables (thicker for higher voltage) carry animated flows.
 
 Live at **https://adnanr34.github.io/gb-power-map/**
 
+Working on the map? Start with the [handover](HANDOVER.md), [product vision](PRODUCT_VISION.md), [design checks](DESIGN_SYSTEM.md) and [source register](DATA_SOURCES.md). See [team roles](TEAM.md) and the [roadmap](ROADMAP.md) before proposing a release.
+
 - **Live generation:** *Live now* mode fetches real-time generation by fuel type and per-interconnector
   flows from Elexon's BMRS API every 5 minutes, straight from the browser. Line flows come from a simplified DC power-flow model. The other
   scenarios use approximate data (c. 2025). Tap the mix bar for the full generation mix.

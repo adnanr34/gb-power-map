@@ -2,7 +2,11 @@
 
 Each release of the GB power map is listed here, newest first. Version numbers follow the pattern **major.minor.patch**: the middle number goes up for each batch of new features, the last for small fixes. Each heading gives the commit the release was made at, so any past version can be looked at again on GitHub.
 
-The version shown in the map's main menu and About panel matches the newest entry here.
+The version shown in the main menu and About panel follows the latest numbered release.
+
+## Unnumbered update · 24 December 2026
+
+[PR 1](https://github.com/adnanr34/gb-power-map/pull/1) placed Pembroke on the terrain with planting, local paving, additional building detail, yard lighting and industrial fittings that appear as visitors approach. [Published commit](https://github.com/adnanr34/gb-power-map/commit/3f57ede). The displayed version stayed at v0.19.0. The shared gas model was unchanged.
 
 ## v0.19.0 (23 December 2026, commit [e25e549](https://github.com/adnanr34/gb-power-map/commit/e25e549))
 The rest of the journey: the electricity comes home, and the question is answered.
