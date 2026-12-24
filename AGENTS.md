@@ -1,6 +1,6 @@
 # Working on GB Power Map
 
-Start with [README](README.md), [Claude's technical notes](CLAUDE.md), [roadmap](ROADMAP.md), [team process](TEAM.md) and [handover](HANDOVER.md). Check the latest main branch, open issues and pull requests before editing. Use the issue to identify the builder, reviewer and files in scope.
+Follow the release sequence in [TEAM.md](TEAM.md) and supply [complete prompts](HANDOVER.md) at every transition. Planning and independent review are separate from development. Start with [README](README.md), [Claude's technical notes](CLAUDE.md), [roadmap](ROADMAP.md), [team process](TEAM.md) and [handover](HANDOVER.md). Check the latest main branch, open issues and pull requests before editing. Use the issue to identify the builder, reviewer and files in scope.
 
 Explain decisions in plain English. The owner chooses the design and authorises a release. A proposal, a prototype and permission to publish are separate decisions. For a review request, report findings without editing. Keep private conversations, keys and account information out of this public repository.
 

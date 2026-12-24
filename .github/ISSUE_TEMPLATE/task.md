@@ -18,3 +18,5 @@ title: ''
 ## Handover
 
 Branch, latest commit, preview, pull request and next action:
+
+Record planning, development or read-only review mode, version, base commit, risks, owner approvals and pending decisions. Link the reviewed revision and test evidence. Supply the owner with the complete prompt from HANDOVER.md at each transition.

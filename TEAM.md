@@ -2,15 +2,29 @@
 
 Set up on 2026-12-23 at the owner's request. The team checks the direction at the start of every release, and takes lessons at the end.
 
-## Shared responsibilities
+## Release workflow
 
-The owner sets direction, selects designs and approves publication. Claude Code leads 3D modelling, landscape integration, architecture, data integration and performance. ChatGPT/Codex leads art direction, reference imagery, interface design, storytelling and Future Network design and research. The owner chose [Pembroke Model B](DECISIONS.md) as the visual benchmark. Either can implement. The other reviews the actual changes independently. A simulated panel cannot substitute for that review.
+The Product Owner has final say on design, scope, spending, merge and publication. ChatGPT/Codex leads product planning, creative direction, interface and user experience, interactive storytelling and Future Network design and research. Claude Code leads 3D modelling, landscape integration, architecture, data integration and performance. Either implements within its brief. The other assistant reviews independently. Split mixed work into separately owned changes so nobody reviews their own work.
 
-1. Read [the handover](HANDOVER.md) and check the issue for scope, ownership and the latest branch. Follow the start meeting below before building a release.
-2. Use one branch per task from current main. Agree file ownership before parallel work. Keep changes to shared files sequential. Rebuild index.html from the combined source after integrating changes.
-3. Open a pull request with reproduction steps, matched previews for visible changes, results and gaps. Use the [design checks](DESIGN_SYSTEM.md). Never post private information.
-4. For Claude-built work, request Codex review through GitHub when enabled, or give ChatGPT the pull request link. For ChatGPT-built work, ask Claude Code to inspect that link in a separate session. Supply the issue and commit. Record actual findings and retest fixes. Verify visual behaviour separately.
-5. Wait for the owner's publication decision. Merge only the reviewed scope, verify the Pages deployment against the merged commit, then complete the end meeting and handover. Keep small documentation tasks proportionate. No direct pushes to main.
+Apply this sequence to every release, including improvements and urgent fixes. Scale the paperwork to the change. Keep approvals, independent review and checks intact.
+
+1. Open a fresh ChatGPT planning session. Read [the checkpoint](HANDOVER.md) and verify GitHub and the live version.
+2. Review the roadmap, open issues, pull requests, prior lessons and real feedback. Run the start meeting below.
+3. Propose one visitor outcome, version, scope, exclusions, responsibilities, risks, measurable acceptance criteria and tests. Include the case against.
+4. Stop for the owner's scope approval. Return for approval if scope changes.
+5. For visual changes show comparable concepts, recommend one and record the owner's design choice. Use existing renders or mock-ups before coding. A coded trial needs its own approved scope.
+6. Give the owner a complete [development prompt](HANDOVER.md) for a fresh session with the chosen builder. Confirm the approved brief before editing.
+7. Start a dedicated branch from current main. Record its base, owner and files on the issue. Keep prototypes intact. Coordinate parallel tasks and serialize shared edits. Never push directly to main or use the snapshot data branch.
+8. Update the version and draft changelog, build from source, test and open a pull request with a private preview, evidence and gaps. Follow [design checks](DESIGN_SYSTEM.md) and [roadmap A–C](ROADMAP.md). Keep audit builds out of the release.
+9. Supply a fresh, read-only review prompt for the other assistant. Compare the exact candidate with its base, reproduce tests and inspect rendered views where applicable. Report defects by impact with file, reproduction steps and evidence. Separate preferences and unknowns. Automated reviews and simulations supplement this review.
+10. Give the owner a return prompt for the original development session. There the builder resolves agreed findings, records dispositions, retests and refreshes the preview. Recheck the final changes independently. If main moves, reconcile it, rebuild combined source and repeat affected checks and review.
+11. Present the final commit, preview, acceptance results, unresolved risks and rollback plan to the owner. Stop for acceptance. Failed or missing required checks stay open.
+12. Obtain explicit permission to merge and publish that revision. Acceptance alone is insufficient. A changed candidate needs renewed approval. Merge only the approved PR. Treat a main merge as a Pages deployment. Public mirrors and tags require explicit coverage too.
+13. Verify Pages against the merged revision as described in [CLAUDE.md](CLAUDE.md). If it fails, report the difference, keep the release open and propose a fix or revert through an approved PR.
+14. Hold the end meeting. Record the merged commit, deployment evidence and remaining work. Update relevant docs, roadmap, changelog and handover. Put post-merge corrections through a reviewed documentation PR with owner merge approval. Request the owner's verification.
+15. Once verified, provide the complete prompt for the next fresh ChatGPT planning session. Stop here.
+
+For documentation alone, check links, consistency and changed paths. No app version bump or application release. Keep independent review and owner merge approval. Verify that the served application stays unchanged after merge.
 
 ## Planning panel
 
@@ -27,8 +41,8 @@ The owner sets direction, selects designs and approves publication. Claude Code 
 | **Quality lead** | Faults and checks | "How do we know it works? What are we leaving broken?" |
 
 ## What the team decides
-- **The team decides:** the order of work, what goes in a release, splitting one that's too big, moving items later, and whether something is a release, an improvement or an idea.
-- **Only the owner decides:** the v1.0 goal, dropping something the owner asked for (the team may move it later, and must say so), anything that costs money, and whether to start building.
+- **The team recommends** the order of work, what goes in a release, splitting one that's too big, moving items later, and whether something is a release, an improvement or an idea.
+- **The owner also decides** the v1.0 goal, dropping something the owner asked for (the team may propose moving it later and must say why), anything that costs money, and whether to start building.
 - The owner can overrule any decision, at any time, without giving a reason.
 
 ## What counts as a release
@@ -42,9 +56,9 @@ If it's hard to tell, ask: "Would we tell a visitor about it as something new to
 
 **A formal release** has one goal in one sentence, a start meeting, the owner's go-ahead, checks A and B (and C when due), a change log entry, an end meeting, and the owner's "verified".
 
-**An improvement** has at most five fixes, fits in one session, and gets check A plus check B for the visitors it affects. Its start and end meetings are a line or two each.
+**An improvement** has at most five fixes, fits in one development session, and gets A in full, B under the focused testing rules and C when due. Its start and end meetings are a line or two each.
 
-**No more than two improvements follow a formal release.** After that, move on, and put what's left on the list. Wrong figures, a broken page or something a visitor can't use are always fixed straight away and don't count towards the two.
+**No more than two improvements follow a formal release.** After that, move on, and put what's left on the list. Wrong figures, a broken page or something a visitor can't use take priority under the same workflow and don't count towards the two.
 
 ## v1.0
 > A first-time visitor can follow electricity to their own kettle, explore the map and trust the figures, on a phone or a computer.
@@ -62,7 +76,7 @@ Read this file, ROADMAP.md, the lessons in CLAUDE.md and anything the owner or r
 2. **Direction:** is this still the right next step towards v1.0? What has changed?
 3. **Each role speaks**, from evidence (a test result, the code, the owner's words, a real visitor), not taste.
 4. **The case against:** write down the best argument for not doing it, or for doing something else.
-5. **Decide:** what's in, what's out, whether it's a release or an improvement, and whether to split it.
+5. **Recommend** what's in, what's out, whether it's a release or an improvement, and whether to split it.
 
 The owner gets the result in the plain-English summary, with any changes to the plan first. **Nothing is built until the owner agrees.**
 
@@ -76,7 +90,7 @@ The owner gets the result in the plain-English summary, with any changes to the 
 
 ## Keeping it useful
 - A meeting is a page at most. If every role agrees straight away, look harder for the case against.
-- Comments from the visitors Claude plays are clues. On their own they can't add a release; a real person's or the owner's can.
+- Comments from the simulated visitors are clues. On their own they can't add a release; a real person's or the owner's can.
 - Add each meeting to the log below in ten lines or fewer, newest first.
 
 ## Meeting log

@@ -40,21 +40,7 @@ Working on the map? Start with the [handover](HANDOVER.md), [product vision](PRO
   built from the map's turbines, spinning at Britain's live wind output, with the menu (Start exploring, Your power’s journey, How it works,
   About the data, Text view) on the right. How it works and About the data open as screens in the menu, with Back to menu and
   Go to the map. Arrow keys move through the menu. Press *Menu* at the top of the map (top right on wide screens), then *Main menu*, to open it again.
-- **Your power’s journey** (main menu or Help; formerly the guided tour) steps (or, with Play, auto-plays) through four chapters with live figures in
-  plain words: making power, moving it (the supergrid lit up, and the live 50 Hz frequency), delivering it, and a
-  finale where streams of light from every running source pour into a Blender-made example street that shows substations, the underground cable,
-  the green street substation and homes with rooftop solar, with power flowing as glowing dots. Station cards show
-  how many homes' average use each station covers (Ofgem's typical 2,500 kWh a year).
-  Sixteen steps (since 2026-12-20) open with what the journey covers, then demand and the mix, wind, solar, nuclear, biomass at Drax, gas, pumped hydro,
-  links to other countries, the step-up to the transmission network, mains frequency, Scotland's wind heading south,
-  the street, the home and the live mix, ending with the live carbon intensity when that service has data.
-  The journey runs in a clear daytime presentation look with only a few major city labels. The camera moves in smooth
-  arcs; whole-country and Scotland views look along the line from Land's End to John o' Groats so the fuel pins stand up, other wide views end north up,
-  and the street and home use an isometric angle. Wide views dim the map so lit lines and columns stand out, and
-  "From station to grid" waits for the visitor to press "Pull back to see the network". Fuel pins (an icon per fuel, bigger for more output, never smaller than a readable minimum) show each source
-  on the map, keys tie the text's colours to the map, the station steps explain how nuclear, gas, solar and pumped hydro
-  make power, and the last step returns to the normal live view with every layer on. The visitor's own settings come
-  back if they leave the journey early.
+- **Your power’s journey** starts in the kitchen. Guess what powers your kettle, explore the sources, drag through the day and help balance the grid. Follow an example route home and see the mix, cost and carbon for a boil. The ten scenes include optional questions and ways to skip ahead.
 - **Menu and Settings:** the ☰ Menu button on the map opens a small menu: back to the main menu, Settings, Help or About.
   Settings (also in the main menu) holds the 2D lite map, tables, colour-blind colours, labels, flow animation,
   art style (Miniature, Illustrated or the new Low poly), soft-edge focus and quality. Low poly redraws the land and sea as flat-coloured
@@ -79,7 +65,7 @@ Working on the map? Start with the [handover](HANDOVER.md), [product vision](PRO
 - **Art style:** *Layers → Display → Art style* switches between *Miniature* (the default tilt-shift look) and
   *Illustrated*: flat banded colour and soft, simple shading, like a cel-shaded animation. Share links keep the
   style you're using. The 2D map keeps its own flat look.
-- **Models:** each power station sits on its own small raised plot with roads, trees and buildings drawn for its
+- **Models:** Pembroke sits directly on the terrain with planting and local paving. Many other stations sit on their own small raised plot with roads, trees and buildings drawn for their
   type (domed reactors, gas turbine halls and stacks, biomass domes, converter halls, dams and pumped-storage
   reservoirs on raised terraces). Overhead lines bend around the plots. Substations are fenced
   yards, each town has a raised centre with miniature landmarks (London's and Glasgow's landmarks, river walls, roads, cars and people are detailed models made with Blender, each city downloaded only when you fly close) ringed by gable-roofed houses and glass office towers, the coast has foam, and tilting towards the
@@ -92,12 +78,12 @@ Contains BMRS data © Elexon Limited copyright and database right 2026 ([licence
 Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0).
 Carbon intensity from the [Carbon Intensity API](https://carbonintensity.org.uk/) (NESO, CC BY 4.0).
 
-Open `index.html` in a browser, or serve the folder with any static host.
+Serve the folder over HTTP so the map can load its assets.
 
 ## Source code
 
 The site is built from the files in `src/` (`python3 src/tools/build.py` writes `index.html`). See `CLAUDE.md` for how to build, test and release.
 
-## For the owner: moving to the next version
-Each release is built in its own fresh session. When you've checked a release and are ready for the next, Claude will remind you to open a new session and will give you a prompt to paste (the rule is in `CLAUDE.md`, under "Hand-off to the next version"). The new session first tells you what that version will change and waits for you to agree before it builds anything.
+## For the owner
 
+Each release starts with a fresh ChatGPT planning session. You choose the scope and design. One assistant builds, the other reviews, and you decide whether to publish. We supply the [ready-to-paste prompts](HANDOVER.md) at every step. See [the release workflow](TEAM.md).

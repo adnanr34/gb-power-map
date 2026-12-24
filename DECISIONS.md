@@ -17,3 +17,5 @@ The owner approved setting up a shared workflow. One assistant builds and the ot
 The owner chose [Model B](https://github.com/adnanr34/gb-power-map/commit/edd8070d52b9401c6ad28e55cdb64ae0eea517ae) by Claude Code in the [blind comparison](https://github.com/adnanr34/gb-power-map/issues/6). Use it as the visual benchmark for future infrastructure. The owner also agreed to the [division of work](TEAM.md).
 
 Both prototypes passed the zoom and gas filter checks. The phone views were simulated. Actual mobile speed and maintainability remain unscored. Publication and changes to other sites still need separate approval.
+
+The trial branch is `claude/amazing-brown-rpsb8z`. ChatGPT and Claude developed competing entries independently. The owner selected B blind. The saved index at `edd8070` is identical to the published PR 1 page. In a separate checkout of the linked commit, run `python3 src/tools/build.py` from the root before visual review. Serve the rebuilt page over HTTP. Leave the prototype branch untouched. Use the result to judge form, materials and integration. Optimisation, integration into main, rollout and publication each remain outside the vote.

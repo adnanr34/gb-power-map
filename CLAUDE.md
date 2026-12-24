@@ -36,10 +36,11 @@ python3 src/tools/build.py          # writes index.html
 
 ## Test
 ```
-cd src/tests && npm install         # once per session (three 0.128 and axe-core; Playwright is preinstalled)
+(cd src/tests && npm install)       # once per session, check Playwright availability
 src/tests/build_audit.sh            # from the repo root: builds index.html and audit.html (adds the __W() test hook)
-python3 -m http.server 8765 &       # from the repo root; stop it afterwards with: pkill -f "http.server 8765"
-cd src/tests && node smoke.js 1280 800 d
+python3 -m http.server 8765 --bind 127.0.0.1 & server_pid=$!
+(cd src/tests && node smoke.js 1280 800 d)
+# After all tests, stop this server with kill "$server_pid"
 ```
 
 Each script takes `width height tag`. It writes screenshots to `src/tests/out/` (git-ignored) and prints `errors []` when clean.
@@ -77,7 +78,7 @@ Testing tips:
 - Use `reducedMotion:'reduce'` in screenshot scripts: the software GPU is slow, so camera flights are caught mid-move otherwise.
 - All the accessibility scripts skip 3D drawing now, so each takes about a minute or less. Only `smoke.js`, `lite_map.js`, `perf.js` and `perf_moves.js` still draw (two to four minutes each).
 - Wait for a pop-out to finish fading in before an axe audit, or it reports false contrast faults.
-- To show the owner a possible look before agreeing, copy the repo to the scratchpad and change the copy.
+- Use mock-ups before scope approval. For an approved coded trial use a separate copy and keep it off the live site.
 - Keep screenshots few and small (contact sheets), because they use a lot of usage.
 
 ## Lessons learned
@@ -148,23 +149,14 @@ Code:
 - Journey pop-outs must fit 320x640 and a phone held sideways (844x390) without scrolling; those two sizes fail first.
 - The washing-machine line is hidden on purpose while the carbon service is serving an older half-hour.
 
-## Release steps (check A, step 9, and the publish rules)
-Hold the team's start meeting (`TEAM.md`) before step 1, then wait for the owner's go-ahead. Hold the end meeting after step 6, put its suggestions in the release report, and commit its log and lessons.
+## Release steps
 
-1. Raise `APPVER` in `src/template.html`, add a `CHANGELOG.md` entry, and build.
-2. Run the checks the release needs (ROADMAP.md, "How every update is checked").
-   - Check A always runs in full.
-   - Check B is focused on the visitors the change affects; all six for interface changes.
-   - Check C runs every five items.
-3. Commit on a dedicated task branch. Open a pull request with checks, limitations and a preview for visible work. Ask the other assistant to review the current commit.
-4. Resolve findings and rerun affected checks. Wait for the owner's explicit permission to publish. Merge the reviewed pull request into main only after approval.
-5. Wait for Pages: compare `curl "https://adnanr34.github.io/gb-power-map/index.html?nc=$RANDOM" | md5sum` with `md5sum index.html` every 20 s.
-6. Optionally update the preview artifact "GB power map" (slug `0a7d957d-6551-49ab-b900-9e4d507835d9`, shared publicly).
-   - Use publish_files with `index.html` only, `shared_live:"public"` and `artifact_title:"GB power map"`.
-   - Call it "updated", not "published".
+Follow [the release workflow](TEAM.md) for both assistants. For application releases raise `APPVER` in `src/template.html`, draft the changelog, rebuild and check a clean build matches the proposed page. Run A in full, B as specified, C when due and all item checks. For Pembroke run `node pembroke.js` from `src/tests` against the audit build. Inspect rendered views separately.
+
+After explicit publication approval and merge, check the Pages run for the merged commit. Compare the SHA-256 of the cache-busted live index with the generated page in that commit. Check the displayed version, open the map and exercise the changed feature. Record the URL, commit, time and results. A matching version label alone missed the distinction between PR 1 and the previous release. Keep previews private. Updating a publicly shared copy requires separate permission.
 
 ## Working style
-- One fresh session per release keeps usage down. Everything needed is in this repo.
+- Use separate planning, development and independent review sessions. Return fixes to the original builder.
 - Each release in ROADMAP.md names a suggested model (see "Choosing a model" there). If the session is on a stronger model than suggested, that's fine. If it's on a lighter one and the work stalls, tell the owner to switch with `/model`.
 - Batch the owner's requests; send the rewrite and assumptions first if a hook asks for it.
 - Check outside facts (capacities, dates, rules) against official sources; label modelled figures as estimates.
@@ -184,15 +176,6 @@ Use these when they're available in the session; if one is missing, carry on wit
 - Use one main design plugin at a time: UI/UX Pro Max and Frontend Design overlap with Impeccable.
 - Keep making 3D models with the Blender scripts. Meshy is a paid service, so ask the owner first.
 
-## Hand-off to the next version (standing rule)
-When the owner says a version is verified and they're ready to move on, do not start the next version in this session. Instead, in your reply:
-1. Remind them, in plain English, to open a **new session** for the next version (one fresh session per release).
-2. Say which model ROADMAP.md suggests for it, and how to switch with `/model` (Opus for new models, graphics and calculations; Sonnet for clearly specified tuning).
-3. Give them a ready-to-copy starting prompt in its own code block, filled in from ROADMAP.md, using this template:
+## Hand-off to the next version
 
-```
-Read CLAUDE.md and ROADMAP.md for release vX.Y.Z ("Name") (items N, N, N), and TEAM.md. Hold the team's start meeting first and decide whether this is still the right next step. Before changing anything, tell me in plain English what this version will change on the map (one short line per item, plus anything else you plan to touch), what the team decided and the best case against it, which checks you'll run, and anything you're unsure about. Then stop and wait for me to agree. Once I agree, build it, run the checks the roadmap gives for this release (check A in full; full visitor walk-throughs for <the visitors listed for that release>), report the findings in plain English, then open a pull request with preview evidence for independent review. Wait for my approval before merging and verifying GitHub Pages. Finish with the team's end meeting: lessons learned, and suggested changes to the roadmap.
-```
-Every starting prompt must ask the new session to explain the planned changes and wait for the owner's go-ahead before building (the owner asked for this on 2026-12-21). When a session receives such a prompt, it reads the roadmap, gives that plain-English summary with the approval question in its own paragraph at the end, and changes no files until the owner agrees.
-4. Before finishing the release, make sure ROADMAP.md items are ticked, "Lessons learned" above is updated and CHANGELOG.md has the entry, so the new session starts from an accurate plan. If a release needs a different shape of prompt (for example "Build your own mix", which has its own section and no item numbers), adapt the template to match.
-
+Use the [prompt requirements](HANDOVER.md) at every transition. Include the roadmap model suggestion and `/model` guidance when handing work to Claude. After owner verification, hand back to a fresh ChatGPT planning session. Never start the next release here.

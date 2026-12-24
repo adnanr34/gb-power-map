@@ -1,20 +1,22 @@
-## What visitors will notice
+## Visitor outcome and approved scope
 
-Related issue and agreed scope:
+Issue, exclusions, scope approval and design decision
 
-## Checks and preview
+Builder, independent reviewer, base branch and commit, candidate branch and commit
 
-- [ ] Compared with current main and rebuilt from source if needed
-- [ ] Linked phone and desktop previews for visible changes
-- [ ] Recorded applicable roadmap checks, failures and untested areas
+## Evidence
 
-## Independent review
+- [ ] Compared with current main and verified clean regeneration from source
+- [ ] Supplied private preview and matched phone and desktop views for visible work
+- [ ] Recorded acceptance results, A, all six B reports with depth, C when due and item checks
+- [ ] Identified real devices, simulations, failures, gaps and rollback plan
+- [ ] For documentation checked links, consistency and changed paths
 
-Builder and reviewer:
-Reviewed commit and findings:
-Fixes and remaining concerns:
+## Review and release
 
-- [ ] A different reviewer checked the latest relevant changes
-- [ ] Owner approved publication for this scope
+- [ ] Supplied independent review prompt with exact revision
+- [ ] Recorded findings, agreed fixes, retests and independent review of final changes
+- [ ] Owner accepted candidate
+- [ ] Owner explicitly authorised merge and any publication for this revision
 
-Mark inapplicable checks explicitly. After merging, verify the published commit and update the handover.
+Mark inapplicable checks with reasons. After merge link deployment verification, updated records, owner verification and next planning handover. Keep private information out of this PR.
