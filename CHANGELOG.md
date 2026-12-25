@@ -4,7 +4,7 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the main menu and About panel follows the latest numbered release.
 
-## v0.19.3 · Room to breathe · draft, not published
+## v0.19.3 · Room to breathe · 25 December 2026
 
 The map was crowded, so the models are smaller and more of the country shows between them.
 - **Smaller models:** power stations, battery sites, cable stations, towns, houses and pylons are about a third smaller. Wind turbines and solar farms are a quarter smaller, and substations a fifth.

@@ -96,6 +96,7 @@ Testing:
 - Write up all six visitors in detail (liked, confused by, would change) before publishing, not after: v0.18.3's one-line summary hid five faults. Check a visitor's complaint against the code before fixing it; one of them was wrong.
 - Try things as a first-time visitor would, starting with their own town: the panel study (`PANEL.md`) found missing towns and a card left open for the wrong place.
 - `src/tests/page.js` opens the page for a test and skips 3D drawing from the very start, which cuts loading at desktop size from about 45 seconds to a few. Use it in new test scripts, and draw only in the ones that take pictures.
+- A test that finishes in a second or prints nothing hasn't tested anything: read its log, not just its exit code. `perf.js` takes scenes and one width (`node perf.js 0,2 1280`), not `width height tag`.
 - `beats.js`, `camera.js`, `journey_a11y.js`, `menu_return.js`, `screens_a11y.js` and `journey.js` need `width height tag`; a runner that leaves them out fails with `NaN`.
 - Stopping a test run leaves its browsers going and slows everything after: close the ones you started before running again.
 - Run at most three test scripts at once. More than that causes time-outs that look like faults; a crash saying "browser has been closed" usually means the runner's own time limit was too short.
