@@ -4,6 +4,15 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the main menu and About panel follows the latest numbered release.
 
+## v0.19.5 · Marchwood on the water · draft, not published
+Stage 2 of [the infrastructure plan](PHASE5.md): the pilot for the other gas stations.
+
+- Marchwood, near Southampton, is redrawn from the site plan in its environmental permit (EPR/BL6217IM/V011) and photographs: two tall boiler houses with chimneys through their roofs, blue stepped air intakes, the big turbine hall and the brick building by the water.
+- It has its own waterfront: a quay, a gravel wharf with a dredger alongside, moored yachts, a rocky shore and trees. Windows and lamps light up after dark.
+- The cooling fans have gone, because the real station is cooled by sea water.
+- The ground there is lower, and a short stretch of coast has moved inland to meet the quay. Distances are squeezed, and vehicles, doors and other small details are illustrative.
+- The parts are shared (`gaskit.js`), ready for other gas stations. From far away a plain copy takes over, with about a fourteenth of the detail, so that more stations like this won't slow the map.
+
 ## v0.19.4 · Everything joins up · 25 December 2026 · [PR 12](https://github.com/adnanr34/gb-power-map/pull/12), [8c76327](https://github.com/adnanr34/gb-power-map/commit/8c763270073d1517c9300a6f656f0f5bc1a37e48)
 Stage 1 of [the infrastructure plan](PHASE5.md).
 

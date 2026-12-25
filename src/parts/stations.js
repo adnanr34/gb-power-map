@@ -73,7 +73,7 @@ function buildBlobs(terr){
 const BLOB={by:{},hero:[],soft:{},mat:null};
 // when the detailed stations load, the patches of the buildings they replace go, and each gets one soft patch traced from its new model's footprint
 function heroBlobs(S,G){const m=new THREE.Matrix4().makeScale(0,0,0);for(const[im,i]of BLOB.hero){im.setMatrixAt(i,m);im.instanceMatrix.needsUpdate=true}
- const N=128;for(const s of S){if(s.hero.key==='staythorpe')continue;/* its shade is painted on its own ground */const{w,d}=siteLayout(s,s.sc),cv=document.createElement('canvas');cv.width=cv.height=N;const c=cv.getContext('2d',{willReadFrequently:true}),k=s.sc;c.beginPath();
+ const N=128;for(const s of S){if(DRAWN[s.hero.key])continue;/* its shade is painted on its own ground */const{w,d}=siteLayout(s,s.sc),cv=document.createElement('canvas');cv.width=cv.height=N;const c=cv.getContext('2d',{willReadFrequently:true}),k=s.sc;c.beginPath();
   for(const[,g]of G[s.hero.key]){const p=g.attributes.position.array;for(let i=0;i<p.length;i+=9){if((p[i+1]+p[i+4]+p[i+7])*k/3<.03)continue;
    for(let j=0;j<9;j+=3){const x=(p[i+j]*k/w+.5)*N,y=(p[i+j+2]*k/d+.5)*N;j?c.lineTo(x,y):c.moveTo(x,y)}c.closePath()}}
   c.fill();c.lineWidth=1;c.stroke();const im=c.getImageData(0,0,N,N),D=im.data;let a=new Float32Array(N*N);for(let i=0;i<a.length;i++)a[i]=D[i*4+3];
@@ -224,6 +224,7 @@ function buildSite(s){
   if(ghost){for(const[a,h]of[[.25,2.1],[-1.0,1.7]]){g.add(mesh(box(.04*sc,h*sc,.04*sc),SM.yellow,a*sc,.03,-.68*sc),mesh(box(.9*sc,.035*sc,.035*sc),SM.yellow,(a+.3)*sc,.03+h*sc,-.68*sc))}}
   top=pwr?.85*sc:.7*sc;
  }else if(s.name==='Staythorpe'){top=staythorpeSimple(g,x,z,sc,L.w,L.d,em);
+ }else if(s.name==='Marchwood'){top=marchwoodSimple(g,x,z,sc,L.w,L.d,em);
  }else if(s.t==='gas'){
   // variety: four layouts (mirrored and/or turned round), one boiler and chimney per ~420 MW unit, the turbine hall as long as its units,
   // and either an air-cooled condenser on stilts or a row of fan-assisted cooling cells; hero sites keep the plain layout for their Blender model

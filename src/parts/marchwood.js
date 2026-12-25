@@ -21,20 +21,21 @@ function marInYard(x,z,m=0){const P=MARW.edge;let c=false,b=1e9;for(let i=0,j=P.
 function marchwoodSimple(g,x,z,sc,w,d,em){
  g.rotation.y+=Math.PI;// so that the chimneys face the sea
  const a=g.rotation.y,C=Math.cos(a),S=Math.sin(a),f=sc/1000,Y=.125,P=TERG.attributes.position,old=new Map(),ease=t=>t*t*(3-2*t);
- const local=(px,pz)=>{const dx=px-x,dz=pz-z;return[(dx*C-dz*S)/f,(dz*C+dx*S)/f]},town=(px,pz)=>Math.min(1,...PLAZAS.map(q=>clamp((Math.hypot(px-q.x,pz-q.z)-q.R-.03)/.17,0,1)));
+ const local=(px,pz)=>{const dx=px-x,dz=pz-z;return[(dx*C-dz*S)/f,(dz*C+dx*S)/f]},town=(px,pz)=>Math.min(1,...PLAZAS.map(q=>clamp((Math.hypot(px-q.x,pz-q.z)-q.R-.02)/.11,0,1)));
  // the real station stands just above the tide: bring its ground down to a level shelf, and let the water in as far as the quay
  const ci=Math.round((x-HM.x0)/HST),cj=Math.round((z-HM.z0)/HST),R=Math.ceil(2.6/HST);
  for(let j=Math.max(0,cj-R);j<=Math.min(HH-1,cj+R);j++)for(let i=Math.max(0,ci-R);i<=Math.min(HW-1,ci+R);i++){
   const n=j*HW+i,px=P.getX(n),pz=P.getZ(n),[u,v]=local(px,pz);let y=HY[n];
   const shore=-1200-Math.max(0,u-820)*1.05;// the shore slants away beyond the end of the quay
   if(v<shore&&v>-2100&&u>-900&&u<1500)y=Math.min(y,-.32);
-  else if(HB[n]>=80){const e=Math.hypot(Math.max(0,-900-u,u-960)*(u<0?1.25:.62),Math.max(0,v-680,-1250-v)*(v<0?.6:1)),k=town(px,pz)*(1-ease(clamp((e-60)/470,0,1)));y+=(Y-y)*k}
+  else if(HB[n]>=80){const e=Math.hypot(Math.max(0,-1080-u,u-1060)*(u<0?1.25:.62),Math.max(0,v-800,-1250-v)*(v<0?.6:1)),k=town(px,pz)*(1-ease(clamp((e-60)/470,0,1)));y+=(Y-y)*k}
   if(y!==HY[n]){old.set(n,HY[n]);HY[n]=y;P.setY(n,y)}
  }
  P.needsUpdate=true;TERG.computeVertexNormals();g.position.y=Y-.0305;
  const was=(px,pz)=>{const i=Math.floor((px-HM.x0)/HST),j=Math.floor((pz-HM.z0)/HST),u=(px-HM.x0)/HST-i,v=(pz-HM.z0)/HST-j,h=(a,b)=>{const n=hIdx(a,b);return old.has(n)?old.get(n):HY[n]};return h(i,j)*(1-u)*(1-v)+h(i+1,j)*u*(1-v)+h(i,j+1)*(1-u)*v+h(i+1,j+1)*u*v};
  siteHouses((px,pz)=>{const[u,v]=local(px,pz);return marInYard(u,v,60)||(v<-700&&v>-2000&&u>-950&&u<1100)},(px,pz)=>{const e=groundY(px,pz)-was(px,pz);return Math.abs(e)>1e-4?e:0});
- SITE_KEEP.push((px,pz)=>{const[u,v]=local(px,pz);return u>-1150&&u<1300&&v>-1500&&v<950});
+ SITE_KEEP.push((px,pz)=>{const[u,v]=local(px,pz);return u>-1150&&u<1300&&v>-1200&&v<950});
+ SITE_FACETS.push({box:[-930,1060,-1080,800],at:(u,v)=>[x+(u*C+v*S)*f,z+(-u*S+v*C)*f]});
  g.userData.n0=g.children.length;const U=v=>v*f,B=(mt,bx,bz,bw,bd,bh,by=0)=>g.add(mesh(rbox(U(bw),U(bh),U(bd),U(8)),mt,U(bx),.03+U(by),U(bz)));
  g.add(mesh(box(U(1560),.003,U(1180)),SM.conc2,U(-60),.0306,U(-90),false));{const[a,b,c,e]=MARW.quay;B(SM.conc,(a+b)/2,(c+e)/2,b-a,e-c,200,-196)}
  for(const u of MARW.bx)B(SM.clad,u,MARW.bz,MARW.bw,MARW.bd,MARW.bh);{const[u,v,p,q,h]=MARW.gt;B(SM.white,u,v,p,q,h)}{const[u,v,p,q,h]=MARW.st;B(SM.clad,u,v,p,q,h)}
@@ -100,9 +101,8 @@ function marShip(K,lv){
    hull(-6,16,41,0x8d3b35);hull(16,46,42,0x2c3f52);K.block(30,y+44,0,280,14,62,0x3a4b58,0,4,2);K.block(30,y+56,0,262,5,46,0xcaa872,0,14,4);for(let j=0;j<4;j++)K.add(new THREE.ConeGeometry(30,17,9).scale(1.25,1,.72).translate(-68+j*66,y+67,0),0xd3b27c);
    K.block(-198,y+46,0,84,40,70,0xf0ede2,0,5,3);K.block(-192,y+85,0,66,28,60,0xf0ede2,0,5,3);K.block(-186,y+112,0,48,24,72,0xf0ede2,0,5,3);K.tube(-224,y+86,0,11,9,48,0xc65a35,12);K.bar(-182,y+158,0,3,46,3,0xe8e6dc);K.bar(190,y+80,0,4,58,4,0xe8e6dc)}
   if(lv===1){K.panes(-161.5,y+126,0,64,12,7,1,'x',3,.8);K.panes(-186,y+126,36.5,42,12,4,1,'z',5,.8);K.panes(-186,y+126,-36.5,42,12,4,1,'z',6,-.8);for(const q of[-1,1])for(let j=0;j<4;j++)K.bar(-226+j*19,y+64,q*35.4,8,8,1,0x33484f,5.5);
-   K.rod([-130,y+62,30],[170,y+74,30],3,C_Y,6);K.rod([170,y+60,-24],[60,y+128,-24],3,C_Y,6);K.rod([60,y+60,-24],[60,y+128,-24],2,C_Y,6);K.pool(-190,40,90,y+48,[.3,.22,.1])}
+   K.rod([-130,y+62,30],[170,y+74,30],3,GKC.yellow,6);K.rod([170,y+60,-24],[60,y+128,-24],3,GKC.yellow,6);K.rod([60,y+60,-24],[60,y+128,-24],2,GKC.yellow,6);K.pool(-190,40,90,y+48,[.3,.22,.1])}
   if(lv===2){K.rail([[-250,y+46,38],[150,y+46,40]],13,0xe8e6dc,30,1.2);K.rail([[-250,y+46,-38],[150,y+46,-40]],13,0xe8e6dc,30,1.2)}})}
-const C_Y=0xd9ab3a;
 
 const marParts=(K,lv)=>{
  const M=MARW,C=GKC,[gx,gz,gw,gd,gh]=M.gt,[sx,sz,sw,sd,sh]=M.st;
@@ -136,7 +136,7 @@ function marchwoodShell(K){
   K.wall(-570,-1190,150,86,5,2,[[20,C.foot],[74,C.brick]]);K.block(-570,72,-1190,160,7,96,C.cream,2,5,3);for(let j=0;j<4;j++)K.bar(-624+j*36,y*.5,c-4,26,-y*1.05,12,0x2a3236);for(let j=0;j<5;j++)K.bar(-642+j*36,y*.5,c-10,7,-y+16,20,C.conc);
   K.bar(760,y*.55,c-4,70,-y*.8,10,0x1f2a2e);K.add(new THREE.TorusGeometry(38,6,6,18,Math.PI).translate(760,y*.62,c-6),C.conc)}
  // screening woods, thickest inland
- let t=0;for(const[cx,cz,rx,rz,n]of[[-1010,60,40,330,9],[1050,-40,60,470,20],[-430,730,420,40,15],[720,700,300,44,13],[1010,-820,90,60,5],[-1000,-760,90,110,7],[120,900,620,60,14]])for(let i=0;i<n;i++){t++;const a=rnd(t)*6.28,r=Math.sqrt(rnd(t+.4)),x=cx+rx*r*Math.cos(a),z=cz+rz*r*Math.sin(a);if(marInYard(x,z,22)||(Math.abs(x-300)<60&&z>600)||(z>700&&z<860&&n<20&&Math.abs(z-790)<46))continue;K.tree(x,z,.62+.55*rnd(t+.8),t);if(i%2)K.bush(x+36*Math.cos(a*3),z+30*Math.sin(a*3),12+8*rnd(t),t,[0x5c8439,0xc9a938,0x4b7334])}
+ M.trees=[];let t=0;for(const[cx,cz,rx,rz,n]of[[-1010,60,40,330,9],[1050,-40,60,470,20],[-430,730,420,40,15],[720,700,300,44,13],[1010,-820,90,60,5],[-1000,-760,90,110,7],[120,900,620,60,14]])for(let i=0;i<n;i++){t++;const a=rnd(t)*6.28,r=Math.sqrt(rnd(t+.4)),x=cx+rx*r*Math.cos(a),z=cz+rz*r*Math.sin(a);if(marInYard(x,z,22)||(Math.abs(x-300)<60&&z>600)||(z>700&&z<860&&n<20&&Math.abs(z-790)<46))continue;const q=.62+.55*rnd(t+.8);K.tree(x,z,q,t);M.trees.push([x,z,q]);if(i%2)K.bush(x+36*Math.cos(a*3),z+30*Math.sin(a*3),12+8*rnd(t),t,[0x5c8439,0xc9a938,0x4b7334])}
  for(let i=0;i<26;i++){const x=750+170*rnd(i),z=-480+980*rnd(i+.5);K.bush(x,z,9+7*rnd(i+.2),i,[0x6f8f45,0xcbb044,0x5c8439])}
 }
 function marchwoodBuildings(K){
@@ -184,9 +184,21 @@ function marchwoodEquipment(K){
  for(let i=0;i<220;i++){const s=i%2,x=s?-730-330*rnd(i):830+340*rnd(i),z=-1010-130*rnd(i+.4),y=K.land(x,z);if(y<K.sea+4)continue;const h=10+13*rnd(i+.6);K.add(new THREE.ConeGeometry(1.7,h,3).rotateZ((rnd(i)-.5)*.35).translate(x,y+h/2,z),[0x8b9a4a,0x9c9a55,0xa08cb0,0x7d9246][i%4],-1)}
 }
 
+// the plain copy for a distance: the same outlines, without the parts nobody could see
+function marchwoodFar(K){
+ const M=MARW,C=GKC,[a,b,c,e]=M.quay;for(const[x,z,w,d,h]of M.solids)if(h>1)K.bar(x,h/2,z,w,h,d,h===84&&w===330?C.brick:h===110?C.blueD:C.pale);
+ for(const x of M.bx)K.bar(x,315,-60,196,178,110,C.blue);for(const[x,z]of M.stacks){K.tube(x,570,z,M.r,M.r,430,C.metal,10,0,true);for(const y of[660,908,966])K.tube(x,y-6,z,M.r+17,M.r+17,8,C.shade,10)}
+ K.bar((a+b)/2,(K.sea-60)/2,(c+e)/2,b-a,60-K.sea,e-c,0x9a9284);for(const[x,z,r,h,k]of[[300,-1150,92,72,0xd9bb86],[430,-1120,110,92,0xe0c592],[585,-1145,98,80,0xcfae78]])K.add(new THREE.ConeGeometry(r,h,8,1,true).translate(x,h/2+1,z),k);
+ K.bar(330,K.sea+18,-1352,500,56,80,0x2c3f52);K.bar(132,K.sea+90,-1352,84,90,70,0xf0ede2);
+ for(const[x,z]of MARY){K.bar(x,K.sea+8,z,84,14,22,0xf2f0e8);K.bar(x+10,K.sea+62,z,4,100,4,0xe8e6dc)}
+ for(const[x,z,q]of M.trees)K.add(new THREE.IcosahedronGeometry(33*q,0).translate(x,K.land(x,z)+44*q,z),0x5d8a3c,-1);
+}
+
 function prepareMarchwood(s,parts){
  const M=MARW,bands=merge(M.stacks.map(([x,z])=>new THREE.CylinderGeometry(M.r+1.4,M.r+1.4,46,28).translate(x,881,z)));bands.scale(.001,.001,.001);parts.push(['fuel',bands]);
  const p=sitePlace(s,M.solids,[['buildings',24,marchwoodBuildings,true],['equipment',14,marchwoodEquipment,false]]);
  const g=siteGroup(p,'Marchwood site'),G=MARG,ground=new THREE.Mesh(siteSheet(p.land,G.x,G.z,G.w,G.d,51,48,3,y=>y<p.sea-30),marchwoodPaint());ground.receiveShadow=true;ground.renderOrder=-2;
- g.add(ground);siteLayer(p,g,marchwoodShell,true);HEROS.meshes.push(...g.children);
+ g.add(ground);
+ const near=new THREE.Group(),far=new THREE.Group();far.visible=false;g.add(near,far);siteLayer(p,near,marchwoodShell,true);siteLayer(p,far,marchwoodFar,true);p.swap=[near,far,34];HEROS.meshes.push(ground,...near.children,...far.children);
 }
+DRAWN.marchwood={stacks:MARW.stacks,lights:MARW.lights,prepare:prepareMarchwood};

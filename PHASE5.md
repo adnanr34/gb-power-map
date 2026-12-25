@@ -1,6 +1,6 @@
 # Phase 5 plan: infrastructure
 
-Status: **approved by the owner on 25 December 2026, starting with stage 1.** Stage 1 was published as v0.19.4. The owner brought stage 2 forward, ahead of v1.0. A trial of Marchwood is drawn in `src/parts/gaskit.js` (parts other gas stations can reuse) and `src/parts/marchwood.js`. Neither file is part of the build yet: the owner is choosing from pictures. Before the other stations follow, the detailed shapes must also hide when far away, because about 37,000 triangles for each station would add up. Each later stage still needs the owner's go-ahead, and each release needs explicit permission to publish, as [TEAM.md](TEAM.md) says.
+Status: **approved by the owner on 25 December 2026, starting with stage 1.** Stage 1 was published as v0.19.4. The owner brought stage 2 forward, ahead of v1.0, and chose the Marchwood design from pictures. The pilot is built as v0.19.5, not published, and waits for the owner to try the private version. The other gas stations follow only after that. Each later stage still needs the owner's go-ahead, and each release needs explicit permission to publish, as [TEAM.md](TEAM.md) says.
 
 ## The goal
 Every piece of Britain's electricity system on the map looks like what it is, sits in its landscape and visibly joins the grid.
