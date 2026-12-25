@@ -205,7 +205,7 @@ rep("heat:true,ci:false,tilt:true,", "heat:true,ci:false,style:'mini',tilt:true,
 rep("if(state.tilt===undefined)state.tilt=true;", "if(state.tilt===undefined)state.tilt=true;if(state.style==='flat')state.style='cel';if(state.style!=='cel')state.style='mini';")
 rep("buildTV();buildLite();", "buildTV();buildLite();setStyle(state.style,true);")
 rep(" $('tilt').onchange=e=>{state.tilt=e.target.checked;snap()};", " $('tilt').onchange=e=>{state.tilt=e.target.checked;snap()};$('styleMode').onchange=e=>setStyle(e.target.value);")
-rep(" SITES.forEach(s=>{buildSite(s);"," declump();flattenSites();SITES.forEach(s=>{buildSite(s);")
+rep(" SITES.forEach(s=>{buildSite(s);"," declump();flattenSites();clearYards();SITES.forEach(s=>{buildSite(s);")
 assert 'tiles.' not in t, 'hex tiles left'
 assert 'postScene' in t and 'PX=' not in t, 'leftover pixel code'
 rep("buildLineBatches();mergeByType();", "buildLineBatches();mergeByType();buildBatteries();buildHome();")

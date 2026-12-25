@@ -11,6 +11,10 @@ const r=await p.evaluate(()=>{const w=__W(),S=w.SITES.filter(s=>s.x0!==undefined
  return{hit,sol,far:mv.filter(m=>m[1]>1.3).map(m=>m[0]),moved:mv.filter(m=>m[1]>.3).length,wet,on:w.turb.on.length,off:w.turb.off.length,biggestClosed:Math.max(...S.filter(s=>s.status==='closed').map(s=>s.sc)),biggest:Math.max(...S.map(s=>s.sc))}});
 console.log(tag,JSON.stringify(r));
 p.ok('no two stations overlap',!r.hit.length,r.hit.join('; '));
+const yard=await p.evaluate(()=>{const w=__W(),m=w.HOUSES[0].matrix.clone(),v=w.camera.position.clone(),O=[];let n=0;
+ for(const im of[w.HOUSES[0],w.TOWERS[0]])for(let i=0;i<im.count;i++){im.getMatrixAt(i,m);if(!m.elements[0]&&!m.elements[2])continue;v.setFromMatrixPosition(m);n++;const L=w.SITES.find(s=>{if(s.x0===undefined)return false;const L=w.siteLayout(s,s.sc),a=s.group.rotation.y,c=Math.cos(a),k=Math.sin(a),dx=v.x-s.x,dz=v.z-s.z;return Math.abs(dx*c-dz*k)<L.w/2&&Math.abs(dx*k+dz*c)<L.d/2});
+  if(L)O.push(L.name);else if(w.nodeList.some(q=>Math.hypot(q.x-v.x,q.z-v.z)<.25))O.push('a substation');else if(Math.abs(v.y-w.groundY(v.x,v.z))>.03)O.push('off the ground')}return{n,O}});
+p.ok('no house or office stands in a yard or off the ground',yard.n>300&&!yard.O.length,yard.n+' '+[...new Set(yard.O)].join(', '));
 p.ok('stations stand on land',!r.wet.length,r.wet.join(', '));
 p.ok('few stations are far from their real places',r.far.length<=3,r.far.join(', '));
 p.ok('every solar farm has all its panels, on free ground',r.sol.every(s=>s.got===s.want&&!s.keep),JSON.stringify(r.sol.filter(s=>s.got!==s.want||s.keep)));

@@ -32,6 +32,7 @@ function buildCities(){const H=[],T=[];
  T.forEach(([x,y,z,w,h,d,rot],i)=>{q.setFromAxisAngle(up,rot);m.compose(o.set(x,y,z),q,S.set(w,h,d));tow.setMatrixAt(i,m);col.setHex(i%3?0xffffff:0xe7ece9);tow.setColorAt(i,col);
   m.compose(o.set(x,y+h,z),q,S.set(w*1.04,.012,d*1.04));cap.setMatrixAt(i,m);
   const p=at(x,y+h,z,rot,-w*.18,d*.15);m.compose(p.clone(),q,S.set(w*.32,.03,d*.3));plant.setMatrixAt(i,m)});
+ TOWERS.push(tow,cap,plant);
  [body,roof,tow].forEach(im=>{if(im.instanceColor)im.instanceColor.needsUpdate=true})}
 
 /* ---------- nature: forests are painted into the relief texture */

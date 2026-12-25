@@ -10,6 +10,7 @@ The map was crowded, so the models are smaller and more of the country shows bet
 - **Smaller models:** power stations, battery sites, cable stations, towns, houses and pylons are about a third smaller. Wind turbines and solar farms are a quarter smaller, and substations a fifth.
 - **Closed coal stations** are now less than half their old size, so working stations stand out. They're still there to select.
 - **Nearer their real places:** fewer sites have to be moved apart, and fewer hang over the shoreline.
+- **Tidier towns:** houses and office blocks no longer stand inside power stations and substation yards, and seaside towns sit further back from the cliff, on lower mounds.
 - **Solar farms** keep all their panels. Seven of the eight were missing some where a town or station was in the way, and the South East and Lincolnshire farms had none at all.
 - **Easier to tap:** a tap that just misses a small station or substation now picks it.
 - **Closer views:** you can zoom in closer, and searching for a station or town flies nearer.

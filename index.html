@@ -1774,12 +1774,16 @@ function siteLand(x,z){
 
 // Ground a station has dressed for itself. Woods drawn later keep out, and the houses of a nearby town are taken out of the
 // station and set back down on the land around it.
-const SITE_KEEP=[],HOUSES=[],siteKeep=(x,z)=>SITE_KEEP.some(f=>f(x,z));
+const SITE_KEEP=[],HOUSES=[],TOWERS=[],siteKeep=(x,z)=>SITE_KEEP.some(f=>f(x,z));
 function siteHouses(inside,moved){
- const m=new THREE.Matrix4(),v=new THREE.Vector3(),[body]=HOUSES;if(!body)return;
- for(let i=0;i<body.count;i++){body.getMatrixAt(i,m);v.setFromMatrixPosition(m);const out=inside(v.x,v.z),dy=out?0:moved(v.x,v.z);if(!out&&!dy)continue;
-  for(const im of HOUSES){im.getMatrixAt(i,m);if(out)m.scale(v.set(0,0,0));else m.elements[13]+=dy;im.setMatrixAt(i,m);im.instanceMatrix.needsUpdate=true;v.setFromMatrixPosition(m)}}
+ const m=new THREE.Matrix4(),v=new THREE.Vector3();
+ for(const kind of[HOUSES,TOWERS])if(kind[0])for(let i=0;i<kind[0].count;i++){kind[0].getMatrixAt(i,m);if(!m.elements[0]&&!m.elements[2])continue;v.setFromMatrixPosition(m);const out=inside(v.x,v.z),dy=out?0:moved(v.x,v.z,v.y);if(!out&&!dy)continue;
+  for(const im of kind){im.getMatrixAt(i,m);if(out)m.scale(v.set(0,0,0));else m.elements[13]+=dy;im.setMatrixAt(i,m);im.instanceMatrix.needsUpdate=true}}
 }
+// towns are built first, so once the stations and substations have their places, take away any house or office standing in a
+// yard, and set the rest down on the ground that was levelled for them
+function clearYards(){const S=SITES.filter(s=>s.x0!==undefined).map(s=>[s,sitePoly(s,s.x0,s.z0,s.sc0,.1*SIZE.town)]),yard=(x,z)=>nodeList.some(n=>Math.hypot(n.x-x,n.z-z)<.45*SIZE.sub)||S.some(([s,Q])=>{if(Math.hypot(s.x0-x,s.z0-z)>3)return false;let sg=0;return Q.every(([a,b],i)=>{const[c,d]=Q[(i+1)%4],k=Math.sign((c-a)*(z-b)-(d-b)*(x-a));if(!sg)sg=k;return k===sg})});
+ siteHouses(yard,(x,z,y)=>groundY(x,z)-y)}
 
 // ---------- painting ground ----------
 function siteBrush(c,q){
@@ -3938,6 +3942,7 @@ function buildCities(){const H=[],T=[];
  T.forEach(([x,y,z,w,h,d,rot],i)=>{q.setFromAxisAngle(up,rot);m.compose(o.set(x,y,z),q,S.set(w,h,d));tow.setMatrixAt(i,m);col.setHex(i%3?0xffffff:0xe7ece9);tow.setColorAt(i,col);
   m.compose(o.set(x,y+h,z),q,S.set(w*1.04,.012,d*1.04));cap.setMatrixAt(i,m);
   const p=at(x,y+h,z,rot,-w*.18,d*.15);m.compose(p.clone(),q,S.set(w*.32,.03,d*.3));plant.setMatrixAt(i,m)});
+ TOWERS.push(tow,cap,plant);
  [body,roof,tow].forEach(im=>{if(im.instanceColor)im.instanceColor.needsUpdate=true})}
 
 /* ---------- nature: forests are painted into the relief texture */
@@ -4559,9 +4564,9 @@ const LM_GENERIC=[['church',-.08,-.05,0,'spire',.16],['market',.15,.12,0],['tree
 const lmMesh=[],PLAZAS=[],LM_REPORT={};
 // build one plaza: returns its top height (for the label)
 function buildPlaza(name,cx,cz,R){
- // coastal towns: slide the plaza inland until nearly all of it is on dry land
- const ox=cx,oz=cz;for(let it=0;it<6;it++){let dx=0,dz=0,dry=0,wet=0;for(let a=0;a<16;a++){const u=Math.cos(a*.3927)*R*.9,v=Math.sin(a*.3927)*R*.9;if(groundY(cx+u,cz+v)>.08){dx+=u;dz+=v;dry++}else wet++}
-  if(wet<2||!dry)break;cx+=dx/dry*.5;cz+=dz/dry*.5;const d=Math.hypot(cx-ox,cz-oz);if(d>R){cx=ox+(cx-ox)/d*R;cz=oz+(cz-oz)/d*R;break}}
+ // coastal towns: slide the plaza inland until nearly all of it is on dry land, back from the cliff
+ const ox=cx,oz=cz;for(let it=0;it<12;it++){let dx=0,dz=0,dry=0,wet=0;const low=Math.max(.08,groundY(cx,cz)-.3);for(let a=0;a<16;a++){const u=Math.cos(a*.3927)*R*.9,v=Math.sin(a*.3927)*R*.9;if(groundY(cx+u,cz+v)>low){dx+=u;dz+=v;dry++}else wet++}
+  if(wet<2||!dry)break;cx+=dx/dry*.5;cz+=dz/dry*.5;const d=Math.hypot(cx-ox,cz-oz);const far=1.6*R;if(d>far){cx=ox+(cx-ox)/d*far;cz=oz+(cz-oz)/d*far;break}}
  PLAZAS.push({x:cx,z:cz,R});const k=R/.5,rot=hash(cx,cz)*Math.PI*.5-Math.PI*.25;
  let hi=groundY(cx,cz),lo=hi;for(let a=0;a<16;a++)for(const f of[.5,1]){const y=groundY(cx+Math.cos(a*.3927)*R*f,cz+Math.sin(a*.3927)*R*f);hi=Math.max(hi,y);lo=Math.min(lo,y)}
  const y0=Math.max(hi+.01,.12),dep=(y0-Math.min(lo,y0)+.5)/k;
@@ -5968,7 +5973,7 @@ function start(data){
  for(const c of CITIES){const[x,z]=P(c[1],c[2]);c.node=nearestNode(x,z).id}
  buildCities();plazaNodes();
  SITES.sort((a,b)=>(a.t==='on'||a.t==='sol')-(b.t==='on'||b.t==='sol'));
- declump();flattenSites();SITES.forEach(s=>{buildSite(s);if(!s.n)s.n=nearestNode(s.x,s.z).id});
+ declump();flattenSites();clearYards();SITES.forEach(s=>{buildSite(s);if(!s.n)s.n=nearestNode(s.x,s.z).id});
  buildTurbines();buildLines();buildNature(terr);buildBlobs(terr);buildLineBatches();mergeByType();buildBatteries();buildHome();
  for(const e of emitters){e.site.group.updateMatrixWorld(true);e.pos=e.site.group.localToWorld(e.local.clone());e.parts=[]}
  // labels

@@ -17,12 +17,16 @@ function siteLand(x,z){
 
 // Ground a station has dressed for itself. Woods drawn later keep out, and the houses of a nearby town are taken out of the
 // station and set back down on the land around it.
-const SITE_KEEP=[],HOUSES=[],siteKeep=(x,z)=>SITE_KEEP.some(f=>f(x,z));
+const SITE_KEEP=[],HOUSES=[],TOWERS=[],siteKeep=(x,z)=>SITE_KEEP.some(f=>f(x,z));
 function siteHouses(inside,moved){
- const m=new THREE.Matrix4(),v=new THREE.Vector3(),[body]=HOUSES;if(!body)return;
- for(let i=0;i<body.count;i++){body.getMatrixAt(i,m);v.setFromMatrixPosition(m);const out=inside(v.x,v.z),dy=out?0:moved(v.x,v.z);if(!out&&!dy)continue;
-  for(const im of HOUSES){im.getMatrixAt(i,m);if(out)m.scale(v.set(0,0,0));else m.elements[13]+=dy;im.setMatrixAt(i,m);im.instanceMatrix.needsUpdate=true;v.setFromMatrixPosition(m)}}
+ const m=new THREE.Matrix4(),v=new THREE.Vector3();
+ for(const kind of[HOUSES,TOWERS])if(kind[0])for(let i=0;i<kind[0].count;i++){kind[0].getMatrixAt(i,m);if(!m.elements[0]&&!m.elements[2])continue;v.setFromMatrixPosition(m);const out=inside(v.x,v.z),dy=out?0:moved(v.x,v.z,v.y);if(!out&&!dy)continue;
+  for(const im of kind){im.getMatrixAt(i,m);if(out)m.scale(v.set(0,0,0));else m.elements[13]+=dy;im.setMatrixAt(i,m);im.instanceMatrix.needsUpdate=true}}
 }
+// towns are built first, so once the stations and substations have their places, take away any house or office standing in a
+// yard, and set the rest down on the ground that was levelled for them
+function clearYards(){const S=SITES.filter(s=>s.x0!==undefined).map(s=>[s,sitePoly(s,s.x0,s.z0,s.sc0,.1*SIZE.town)]),yard=(x,z)=>nodeList.some(n=>Math.hypot(n.x-x,n.z-z)<.45*SIZE.sub)||S.some(([s,Q])=>{if(Math.hypot(s.x0-x,s.z0-z)>3)return false;let sg=0;return Q.every(([a,b],i)=>{const[c,d]=Q[(i+1)%4],k=Math.sign((c-a)*(z-b)-(d-b)*(x-a));if(!sg)sg=k;return k===sg})});
+ siteHouses(yard,(x,z,y)=>groundY(x,z)-y)}
 
 // ---------- painting ground ----------
 function siteBrush(c,q){

@@ -615,9 +615,9 @@ const LM_GENERIC=[['church',-.08,-.05,0,'spire',.16],['market',.15,.12,0],['tree
 const lmMesh=[],PLAZAS=[],LM_REPORT={};
 // build one plaza: returns its top height (for the label)
 function buildPlaza(name,cx,cz,R){
- // coastal towns: slide the plaza inland until nearly all of it is on dry land
- const ox=cx,oz=cz;for(let it=0;it<6;it++){let dx=0,dz=0,dry=0,wet=0;for(let a=0;a<16;a++){const u=Math.cos(a*.3927)*R*.9,v=Math.sin(a*.3927)*R*.9;if(groundY(cx+u,cz+v)>.08){dx+=u;dz+=v;dry++}else wet++}
-  if(wet<2||!dry)break;cx+=dx/dry*.5;cz+=dz/dry*.5;const d=Math.hypot(cx-ox,cz-oz);if(d>R){cx=ox+(cx-ox)/d*R;cz=oz+(cz-oz)/d*R;break}}
+ // coastal towns: slide the plaza inland until nearly all of it is on dry land, back from the cliff
+ const ox=cx,oz=cz;for(let it=0;it<12;it++){let dx=0,dz=0,dry=0,wet=0;const low=Math.max(.08,groundY(cx,cz)-.3);for(let a=0;a<16;a++){const u=Math.cos(a*.3927)*R*.9,v=Math.sin(a*.3927)*R*.9;if(groundY(cx+u,cz+v)>low){dx+=u;dz+=v;dry++}else wet++}
+  if(wet<2||!dry)break;cx+=dx/dry*.5;cz+=dz/dry*.5;const d=Math.hypot(cx-ox,cz-oz);const far=1.6*R;if(d>far){cx=ox+(cx-ox)/d*far;cz=oz+(cz-oz)/d*far;break}}
  PLAZAS.push({x:cx,z:cz,R});const k=R/.5,rot=hash(cx,cz)*Math.PI*.5-Math.PI*.25;
  let hi=groundY(cx,cz),lo=hi;for(let a=0;a<16;a++)for(const f of[.5,1]){const y=groundY(cx+Math.cos(a*.3927)*R*f,cz+Math.sin(a*.3927)*R*f);hi=Math.max(hi,y);lo=Math.min(lo,y)}
  const y0=Math.max(hi+.01,.12),dep=(y0-Math.min(lo,y0)+.5)/k;
