@@ -1,10 +1,10 @@
 # GB Power Map handover
 
-Start with the role and revision in the owner's prompt. The brief below is for planning only. Builders and reviewers follow their named task and the [handover rules](#ready-to-paste-prompts). A handover never grants permission to edit, post, merge or publish.
+Follow the owner’s current task and [TEAM workflow](TEAM.md#release-workflow). Continue work in place when possible. The planning brief below applies only when planning. A handover grants no permission to edit, post, merge or publish.
 
 ## Next Session Brief
 
-**Fresh ChatGPT planning session · Phase 0 accepted · Proposed v0.19.1**
+**Planning checkpoint · v0.19.1 published and verified**
 
 Act as Product Development Lead and Creative Director. Use plain English with the Product Owner. Challenge assumptions and explain your recommendation. The goal is an explorable miniature electricity system where the map remains central.
 
@@ -14,42 +14,36 @@ Read [TEAM](TEAM.md), [ROADMAP](ROADMAP.md), [AGENTS](AGENTS.md), [CLAUDE](CLAUD
 
 ### Verified starting point
 
-- The owner accepted [PR 5](https://github.com/adnanr34/gb-power-map/pull/5) after all 12 corrections. Reviewed head on `docs/shared-project-workflow` was [b53d563](https://github.com/adnanr34/gb-power-map/commit/b53d5636a36044c40dc9e2f1269cfa7f4c999d3f). The same-session recheck was a one-time exception. Future rechecks use fresh sessions.
-- [Merge c3d281f](https://github.com/adnanr34/gb-power-map/commit/c3d281fd80ab901062e504300df8e18b49a5481f) changed documentation and templates only. [Pages succeeded](https://github.com/adnanr34/gb-power-map/actions/runs/51684717868). The owner accepted verification on 24 December 2026.
-- Both the homepage and a fresh index download matched [3f57ede](https://github.com/adnanr34/gb-power-map/commit/3f57ede63861e87eee311d2e2134f8cae2142a7a) byte for byte, v0.19.0 plus unnumbered [PR 1](https://github.com/adnanr34/gb-power-map/pull/1). Each was 1,176,614 bytes with SHA-256 `a03b3a4da931d4e40da7f9d3fd4e762b10b174a664595d1c50ea81c7fee9769c`. PR 1 had selected software-rendered and zoom/filter checks. Full release checks and real-device speed remain unverified.
-- Branch protection was off at this checkpoint. Never push directly to main. The PR 5 description and issue 6 comment were approved as drafts only. Ask before posting to GitHub.
+- [PR 8](https://github.com/adnanr34/gb-power-map/pull/8) published the integrated Pembroke model from `feature/pembroke-v0.19.1` at `1bb3708174012f658b6671be9622cf541469af3b`. [Merge 1597f27](https://github.com/adnanr34/gb-power-map/commit/1597f2720fe977f8fab3fe7f8a84f00dcbaf3e52) passed [Pages deployment](https://github.com/adnanr34/gb-power-map/actions/runs/51698700565). The homepage and cache-busted page matched the candidate byte for byte, SHA-256 `71330c5a7844932d01402e1a61a0b6506efd62762970279da8804de3196aded2`. The station asset matched too. The owner confirmed it works.
+- The owner waived independent review for this release. Older-phone speed remains unmeasured. Use the published model as the benchmark. Do not repeat the comparison or integration as a prerequisite to new work.
+- The [Phase 0 record](DECISIONS.md) is historical. The PR 5 description and issue 6 comment remain drafts only. Ask before posting.
 
 ### Separate open work
 
-Check status only. Do not start these tasks.
+Check the current status before acting. Keep these tasks separate. An open issue alone does not require a new review or authorise work.
 
 | Next task | Suggested lead | Return to the owner |
 | --- | --- | --- |
-| [6 · Model B follow-up](https://github.com/adnanr34/gb-power-map/issues/6) | ChatGPT | Independent review of the selected prototype, including intermediate zoom and mobile performance evidence |
+| [6 · Model B comparison](https://github.com/adnanr34/gb-power-map/issues/6) | ChatGPT | Selection complete. Preserve the result and any remaining evidence gaps. |
 | [2 · Interface](https://github.com/adnanr34/gb-power-map/issues/2) | ChatGPT | Three comparable layouts and a recommendation before implementation |
 | [3 · Pembroke](https://github.com/adnanr34/gb-power-map/issues/3) | Claude Code | Independent read-only review of PR 1, risks and missing evidence |
 | [4 · Future Network](https://github.com/adnanr34/gb-power-map/issues/4) | ChatGPT | Two sourced project examples for Claude to check |
 
 The owner chose Claude’s **Model B** blind as the visual benchmark only. Preserve `claude/amazing-brown-rpsb8z` at [edd8070](https://github.com/adnanr34/gb-power-map/commit/edd8070d52b9401c6ad28e55cdb64ae0eea517ae). Its saved index shows PR 1. Only a later authorised review may rebuild it from source in isolation using `python3 src/tools/build.py`. Follow [current branch rules](DECISIONS.md), ignore historical push instructions and never edit index.html by hand.
 
+### Current responsibilities
+
+- **Claude Code leads phases 5 and 6**, infrastructure and landscape together. The proposed first pilot is Staythorpe on `claude/infrastructure-landscape-staythorpe`. Check whether work has started before creating a branch. Present a site-specific plan and wait for the owner's go-ahead. Compare terrain, roads, planting, lighting, selection and performance against the existing site. Preserve Pembroke. A pilot does not authorise rollout across the gas fleet.
+- **ChatGPT leads the interface and journey.** For issue 2, compare three layouts using matched views before implementation. Treat 80% map visibility as an aim. Preserve accessibility, search, selection, live controls and 2D. Keep changes separate from Claude’s model work.
+- Protect the existing v1.0 commitments. Observe three to five real visitors, address obstacles, aim for at least 90% correct taps and clicks and verify connected, visible lines. Run the scheduled v0.20.0 audit. Preserve the six simulated perspectives, the backlog and checks A–C.
+
 ### Planning deliverable and stopping point
 
-1. Run the simulated start meeting in TEAM. Assess whether Pembroke is still the right priority. Include the strongest case against it and whether a read-only assessment should precede integration. Keep the published site review separate from the prototype assessment.
-2. Propose one goal, exclusions, risks, measurable acceptance criteria, preview and test plan, roles and session order. Consider Claude Code building and ChatGPT reviewing on proposed branch `feature/pembroke-v0.19.1`. No candidate or preview exists at this checkpoint. Exclude shared gas, Staythorpe, other sites, interface, journey, Future Network and unrelated architecture. Retain item 112 follow-ups.
-3. Use ROADMAP and DESIGN_SYSTEM for detail. Cover the five-unit silhouette, terrain, coast, lighting, overlap, intermediate zoom, selection and gas filtering. Require matched day/night views across styles, phone and desktop, private interaction, 2D and accessibility. Compare loading and frame costs with PR 1, consider wider rollout costs and identify missing device evidence. Keep PR 1 live if the candidate falls short.
-4. Explain effects on real visitor testing, v0.20.0 and v1.0. Preserve checks A, B and C as applicable, six visitor perspectives, 90% selection accuracy, connected visible lines, three to five real visitors and the existing backlog. A previous 960 × 640 view suggested about 35% panel coverage. Treat 80% visibility as an aim alongside usable controls and subject visibility. Check the Ofgem deadline of 31 March 2027 and outstanding battery and station sources.
-5. Present decisions and **stop for planning approval**. No edits, branch creation, prototype builds, issue work, posts, merging or publication. After approval, present appropriate concepts and obtain design decisions before providing a short builder prompt. The builder must separately explain the work and wait for the owner's go-ahead.
+Use the simulated start panel internally. Recommend one visitor outcome, scope, exclusions, risks, evidence, checks and builder. Carry forward existing decisions. For a planning-only request, stop with the recommendation and unresolved owner choices. No implementation, posts or publication.
 
-### Six points carried forward
+### Other outstanding records
 
-For a later approved documentation batch. No action in planning.
-
-1. Distinguish the owner-verified [v0.19.0](https://github.com/adnanr34/gb-power-map/commit/e25e549c48c62222a9f9591e08012f3c668f8395) restoration reference from published PR 1. Restoring the former would remove PR 1 and requires explicit permission.
-2. Clarify owner-only Cloud preview access and check the owner can open the link.
-3. Use a full GitHub address for DESIGN_SYSTEM in the PR template.
-4. Reconcile the interface decision wording with proposed Pembroke-first sequencing.
-5. Use “aim” for 80% visibility and specify Model B only, excluding shared gas, in the roadmap row.
-6. Record [Intertek R66141](https://www.gov.uk/government/publications/household-electricity-survey) evidence. Page 271 reports half of wash cycles below 0.5 kWh. Page 363 reports 199 kWh/year for LCD televisions.
+Check the Ofgem update due by 31 March 2027 and pending battery and station sources. Preserve the [Intertek R66141](https://www.gov.uk/government/publications/household-electricity-survey) follow-up for wash cycles (page 271) and LCD televisions (page 363). For restoration use the last verified release applicable to the incident and the [emergency procedure](TEAM.md#emergency-restoration-only). The earlier v0.19.0 baseline predates both Pembroke releases.
 
 ## Ready-to-paste prompts
 
@@ -63,16 +57,8 @@ Use plain English. Stop for my approval. No edits, builds, posts, merges or publ
 
 ### How to hand over
 
-At every transition the outgoing assistant checks the latest refs, updates the authorised task record and supplies one short, filled-in block. Keep the complete context in the brief and linked records. The owner never assembles a prompt.
+Keep routine discussions, tests and fixes with the builder. Use the authorised issue, PR or branch brief as the shared record. If posting is not authorised, keep the record in chat. Share private previews directly with the owner.
 
-- Keep the next planning brief on main through reviewed PRs. Prepare its successor in the release PR, mark unknown merge evidence pending and link to the release record. Verify actual deployment and owner acceptance before handing over. Batch later file updates under TEAM step 14.
-- For active tasks use the named issue, PR or branch brief. Include scope, risks, decisions, exclusions, acceptance criteria, exact revisions, evidence, untested areas, findings, next action and stopping point there. Keep parallel work separate. Send private preview links only in chat.
-- During read-only work or without posting permission, leave GitHub untouched. Include any missing decisions, findings and links directly in the short prompt. If the record is inaccessible or stale, report the gap before proceeding. Never infer permission from a branch or task description.
-- For each task prompt name the assistant, session type, role, repository, task link, branch, exact commit and authority limit. Include the base for reviews and the previous commit for rechecks. Verify refs before acting. Fill all details yourself.
+When work actually moves, the outgoing assistant verifies the references and supplies one short, complete block. Link to the record and fill in anything missing. Include the repository and live links, task, role, branch, base and exact candidate where available, approved decisions, scope, exclusions, risks, checks, evidence, unresolved issues, next action and authority limits. A reviewer gets the exact comparison and specific risk. Include previous findings for a targeted follow-up.
 
-| Destination | Instructions to include |
-| --- | --- |
-| Fresh builder | Summarise the approved scope, risks and tests. Wait for separate permission before editing. Follow TEAM through preview and review handoff. |
-| Fresh other assistant | Review the pinned diff read-only. Check evidence, report ranked findings and provide a return prompt for the original builder. No edits or posts. |
-| Original builder | Address only agreed findings, retest and refresh evidence. Provide the new commit and a fresh independent recheck prompt. |
-| Fresh independent recheck | Review corrections against prior findings and the full candidate against its base. Return results and a short return prompt. Stop for owner acceptance and separate explicit merge permission. |
+The receiving assistant reads the record directly. If access fails, explain the gap once. Never ask the owner to write technical prompts, carry routine messages back and forth or start a new session for a minor correction.

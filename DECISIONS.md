@@ -2,6 +2,14 @@
 
 Record outcome, reason, scope, evidence and open questions here. Use the issue for work in progress.
 
+## Current workflow after v0.19.1
+
+The owner wants to avoid repeated review cycles and acting as a messenger. [TEAM](TEAM.md#release-workflow) governs current work. One builder handles routine checks, fixes and verification. Use independent review for high-risk changes or at the owner’s request. Preserve the emergency exception, quality checks and owner control of design, development and publication.
+
+[PR 8](https://github.com/adnanr34/gb-power-map/pull/8) published the integrated Model B at Pembroke. The owner verified it. Claude Code leads infrastructure and landscape, with Staythorpe proposed first. ChatGPT leads interface design. No fleet-wide rollout follows from this assignment.
+
+The records below describe earlier decisions. The former mandatory handover and repeat-review rules are superseded.
+
 ## 24 December 2026 — Pembroke
 
 The owner chose the integrated terrain direction and authorised publication of [PR 1](https://github.com/adnanr34/gb-power-map/pull/1). Removing the raised platform helped the site belong in the landscape. Layered detail keeps fine fittings for closer views. Limit this decision to Pembroke. Verify the approach independently before extending it.
@@ -18,7 +26,7 @@ The owner chose [Model B](https://github.com/adnanr34/gb-power-map/commit/edd807
 
 Both prototypes passed the zoom and gas filter checks. The phone views were simulated. Actual mobile speed and maintainability remain unscored. Publication and changes to other sites still need separate approval.
 
-Follow current owner instructions and the approved workflow on main when inspecting older revisions. Before PR 5 merges, use the owner’s instructions and the reviewed TEAM rules on `docs/shared-project-workflow`. Ignore obsolete direct-push instructions in old copies of CLAUDE.md, including pre-merge main. Never push directly to main.
+Follow current owner instructions and the approved workflow on main when inspecting older revisions. Ignore obsolete direct-push instructions in old copies of CLAUDE.md, including pre-merge main. Never push directly to main.
 
 The trial branch is `claude/amazing-brown-rpsb8z`. ChatGPT and Claude developed competing entries independently. The owner selected B blind. The saved index at `edd8070` is identical to the published PR 1 page. In a separate checkout of the linked commit, run `python3 src/tools/build.py` from the root before visual review. Serve the rebuilt page over HTTP. Leave the prototype branch untouched. Use the result to judge form, materials and integration. Optimisation, integration into main, rollout and publication each remain outside the vote.
 

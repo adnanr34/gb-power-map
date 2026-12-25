@@ -162,7 +162,7 @@ Follow [the release workflow](TEAM.md) for both assistants. For application rele
 After explicit publication approval and merge, check the Pages run for the merged commit. Compare the SHA-256 of the cache-busted live index with the generated page in that commit. Check the displayed version, open the map and exercise the changed feature. Record the URL, commit, time and results. A matching version label alone missed the distinction between PR 1 and the previous release. Keep previews private. The legacy public Claude preview “GB power map” may predate PR 1. Its current contents are unverified. Updating it requires separate explicit owner permission. Follow [preview requirements](DESIGN_SYSTEM.md) for candidates.
 
 ## Working style
-- Use separate planning, development and independent review sessions. Return fixes to the original builder.
+- Own routine work through testing and fixes in this session. Apply [TEAM’s review rule](TEAM.md#when-to-seek-a-second-opinion). Keep the owner out of technical exchanges.
 - Each release in ROADMAP.md names a suggested model (see "Choosing a model" there). If the session is on a stronger model than suggested, that's fine. If it's on a lighter one and the work stalls, tell the owner to switch with `/model`.
 - Batch the owner's requests; send the rewrite and assumptions first if a hook asks for it.
 - Check outside facts (capacities, dates, rules) against official sources; label modelled figures as estimates.
@@ -173,7 +173,7 @@ Use these when they're available in the session; if one is missing, carry on wit
 | Plugin or skill | Use it for |
 |---|---|
 | Impeccable (`impeccable:impeccable`) | Main design plugin: critique, layout, animation and polish. Refine the map's existing look; don't redesign it unless the owner asks |
-| UI Design Review (`ui-design-review:ui-review`) | Second opinion before releases that change the interface: a ranked list of problems. Let the owner choose what to fix |
+| UI Design Review (`ui-design-review:ui-review`) | Optional interface critique. Resolve defects within scope and surface only meaningful choices |
 | Superpowers (`superpowers:*`) | How the work is done: planning, tracing the cause of bugs, checking before calling work done |
 | Design (`design:ux-copy`, `design:accessibility-review`) | Wording of journey text, glossary and cards; accessibility beyond the axe audit |
 | `dataviz` (built in) | Before building or changing any chart, dial or meter |
@@ -184,4 +184,4 @@ Use these when they're available in the session; if one is missing, carry on wit
 
 ## Hand-off to the next version
 
-In a new builder session explain the planned changes, checks and uncertainties in plain English. Stop for the owner’s separate go-ahead before editing, even after planning approval. Give the owner a [short prompt linked to the full brief](HANDOVER.md#ready-to-paste-prompts) at every transition. Include the roadmap model suggestion and `/model` guidance when handing work to Claude. After owner verification, hand back to a fresh ChatGPT planning session. Never start the next release here.
+Explain the planned app changes, checks and uncertainties, then wait for the owner's separate go-ahead before editing. Honour prior decisions. Keep routine fixes and retests here. On an actual transfer supply [one short prompt](HANDOVER.md#ready-to-paste-prompts). After verification stop until the owner chooses the next task.

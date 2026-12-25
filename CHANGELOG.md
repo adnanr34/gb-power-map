@@ -4,7 +4,7 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the main menu and About panel follows the latest numbered release.
 
-## v0.19.1 · Pembroke preview · Unpublished
+## v0.19.1 · Pembroke · [PR 8](https://github.com/adnanr34/gb-power-map/pull/8) · [1597f27](https://github.com/adnanr34/gb-power-map/commit/1597f2720fe977f8fab3fe7f8a84f00dcbaf3e52)
 
 Pembroke now has five chimneys with steam that responds to generation, a painted yard that follows the shoreline and lit buildings after dark. Zoom in to see the pipework, roof details and switchyard. The small fittings are illustrative. The station reuses shared points in its 3D shapes and uses a smaller yard texture to reduce memory use. Other gas stations retain their existing designs.
 
