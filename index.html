@@ -1398,7 +1398,7 @@ function buildBlobs(terr){
 const BLOB={by:{},hero:[],soft:{},mat:null};
 // when the detailed stations load, the patches of the buildings they replace go, and each gets one soft patch traced from its new model's footprint
 function heroBlobs(S,G){const m=new THREE.Matrix4().makeScale(0,0,0);for(const[im,i]of BLOB.hero){im.setMatrixAt(i,m);im.instanceMatrix.needsUpdate=true}
- const N=128;for(const s of S){const{w,d}=siteLayout(s,s.sc),cv=document.createElement('canvas');cv.width=cv.height=N;const c=cv.getContext('2d',{willReadFrequently:true}),k=s.sc;c.beginPath();
+ const N=128;for(const s of S){if(s.hero.key==='staythorpe')continue;/* its shade is painted on its own ground */const{w,d}=siteLayout(s,s.sc),cv=document.createElement('canvas');cv.width=cv.height=N;const c=cv.getContext('2d',{willReadFrequently:true}),k=s.sc;c.beginPath();
   for(const[,g]of G[s.hero.key]){const p=g.attributes.position.array;for(let i=0;i<p.length;i+=9){if((p[i+1]+p[i+4]+p[i+7])*k/3<.03)continue;
    for(let j=0;j<9;j+=3){const x=(p[i+j]*k/w+.5)*N,y=(p[i+j+2]*k/d+.5)*N;j?c.lineTo(x,y):c.moveTo(x,y)}c.closePath()}}
   c.fill();c.lineWidth=1;c.stroke();const im=c.getImageData(0,0,N,N),D=im.data;let a=new Float32Array(N*N);for(let i=0;i<a.length;i++)a[i]=D[i*4+3];
@@ -1867,10 +1867,10 @@ function siteKit(land,solids){
   lorry(x,z,cab,load,ry){const g=[[skin([[8,-8,0,62,14,3],[42,-8,0,62,14,3],[45,-8,0,60,12,3]]),load,0],[skin([[4,70,0,13,14,4],[26,70,0,13,14,4],[37,67,0,9,12,4]]),cab,0],[new THREE.BoxGeometry(3,11,22).translate(81.5,27,0),0x33444f,4],[new THREE.BoxGeometry(136,4,16).translate(4,7,0),0x38454d,0]];for(const dx of[-56,-40,28,70])g.push([new THREE.CylinderGeometry(6.4,6.4,29,10).rotateX(Math.PI/2).translate(dx,5,0),0x24292d,0]);for(const[a,c,k]of g)K.add(a.rotateY(ry).translate(x,4,z),c,k)},
   // weeping willow: a low crown with strands hanging to the ground
   willow(x,z,s,seed){const y=land(x,z),r=siteRnd,G=[0x8aa458,0x7b984e,0x97ad63][Math.floor(r(seed)*3)];K.tube(x,y-8,z,6*s,4*s,34*s,0x6f5b40,5,0,true);
-   const T1=new T.Color(G),part=(dx,dy,dz,w,h,k,l)=>{const g=new T.IcosahedronGeometry(1,1),p=g.attributes.position,n=g.attributes.normal;for(let i=0;i<p.count;i++){const vx=p.getX(i),vy=p.getY(i),vz=p.getZ(i),low=Math.max(0,-vy),q=1+.1*Math.sin(vx*9+seed+k)*Math.cos(vz*8+k);p.setXYZ(i,vx*w*s*q*(1+.22*low),vy*h*s*(vy<0?1.25:1),vz*w*s*q*(1+.22*low));n.setXYZ(i,vx,vy*.7+.2,vz)}add(g.translate(x+dx*s,y+dy*s,z+dz*s),T1.clone().offsetHSL(0,0,l),-1)};
-   part(0,52,0,24,20,1,.02);for(let i=0;i<5;i++){const a=i/5*6.283+r(seed),d=15+4*r(seed+i);part(Math.cos(a)*d,33+5*r(seed+i*3),Math.sin(a)*d,12.5,22,i+2,-.03+.04*r(seed+i*7))}},
+   const T1=new T.Color(G),part=(dx,dy,dz,w,h,k,l)=>{const g=new T.SphereGeometry(1,k>1?6:8,k>1?4:5),p=g.attributes.position,n=g.attributes.normal;for(let i=0;i<p.count;i++){const vx=p.getX(i),vy=p.getY(i),vz=p.getZ(i),low=Math.max(0,-vy),q=1+.1*Math.sin(vx*9+seed+k)*Math.cos(vz*8+k);p.setXYZ(i,vx*w*s*q*(1+.22*low),vy*h*s*(vy<0?1.25:1),vz*w*s*q*(1+.22*low));n.setXYZ(i,vx,vy*.7+.2,vz)}add(g.translate(x+dx*s,y+dy*s,z+dz*s),T1.clone().offsetHSL(0,0,l),-1)};
+   part(0,52,0,24,20,1,.02);for(let i=0;i<4;i++){const a=i/4*6.283+r(seed)*3,d=15+4*r(seed+i);part(Math.cos(a)*d,33+5*r(seed+i*3),Math.sin(a)*d,14.5,22,i+2,-.03+.04*r(seed+i*7))}},
   // hedge along [x, z] corners, with a tree now and then
-  hedge(P,seed=0,trees=.06,s=13){for(let i=1;i<P.length;i++){const[a,b]=[P[i-1],P[i]],L=Math.hypot(b[0]-a[0],b[1]-a[1]),m=Math.max(1,Math.round(L/(s*1.9)));
+  hedge(P,seed=0,trees=.06,s=13){for(let i=1;i<P.length;i++){const[a,b]=[P[i-1],P[i]],L=Math.hypot(b[0]-a[0],b[1]-a[1]),m=Math.max(1,Math.round(L/(s*2.15)));
    for(let j=0;j<m;j++){const n=seed+i*61+j,f=(j+.5)/m,x=a[0]+(b[0]-a[0])*f+4*(siteRnd(n)-.5),z=a[1]+(b[1]-a[1])*f+4*(siteRnd(n+.5)-.5);if(siteRnd(n+.2)<trees)K.tree(x,z,.5+.35*siteRnd(n+.7),n);else K.bush(x,z,s*(.8+.4*siteRnd(n+.3)),n,[0x567c37,0x668b40,0x4b7334])}}},
   // several leafy lobes on a trunk
   tree(x,z,s,seed){const y=land(x,z),r=siteRnd,G=[0x5d8a3c,0x6f9a45,0x4c7936,0x86a650][Math.floor(r(seed)*4)];K.tube(x,y-8,z,5*s,3*s,34*s,0x75593d,5,0,true);
@@ -2412,14 +2412,14 @@ function staythorpeShell(K){
  // bridge for the pipes from the pump house to the cooling towers
  for(const q of[-1,1])K.pipe([[STAY.pump[0]+q*12,14,STAY.pump[1]+30*-1],[545+q*12,14,700],[545+q*12,14,520],[545+q*12,-12,490]],8,0x6f8f8c,24,8);
  // fields: hedges, with a tree here and there
- STAY.fields.forEach((F,i)=>{const P=F.slice(2);K.hedge([...P,P[0]].slice(0,i===4?3:5),i*400,.09,12)});
+ STAY.fields.forEach((F,i)=>{const P=F.slice(2);K.hedge([...P,P[0]].slice(0,i===4?3:5),i*400,.06,15)});
  // willows and alders by the water, thicker where the river leaves the scene
- let t=0;for(let i=4;i<S.length-3;i++){const[x,z,w,nx,nz]=S[i],end=i<20||i>S.length-21;for(const side of[1,-1])for(let j=0;j<(end?3:1);j++){t++;if(rnd(t+.1)>(end?.8:side>0?.13:.34))continue;const o=side*(w+(end?16:118)+(end?150:70)*rnd(t+.3)),a=x+nx*o,b=z+nz*o;if(stayInYard(a,b,60)||Math.hypot(a-STAY.pump[0],b-STAY.pump[1])<130)continue;(rnd(t+.6)<.55?K.willow:K.tree)(a,b,.66+.5*rnd(t+.8),t+900)}}
+ let t=0;for(let i=4;i<S.length-3;i++){const[x,z,w,nx,nz]=S[i],end=i<17||i>S.length-18;for(const side of[1,-1])for(let j=0;j<(end?2:1);j++){t++;if(rnd(t+.1)>(end?.92:side>0?.13:.34))continue;const o=side*(w+(end?16:118)+(end?150:70)*rnd(t+.3)),a=x+nx*o,b=z+nz*o;if(stayInYard(a,b,60)||Math.hypot(a-STAY.pump[0],b-STAY.pump[1])<130)continue;(rnd(t+.6)<.55?K.willow:K.tree)(a,b,.66+.5*rnd(t+.8),t+900)}}
  // screening woods west and east of the yard, and where the railway fades out
  const clear=(x,z)=>!stayInYard(x,z,34)&&!(z<-745&&Math.abs(z+850)<62)&&!(x<-800&&z>520&&z<900)&&stayNear(x,z)[0]>250;
  for(const[cx,cz,rx,rz,n]of[[-900,-470,46,200,7],[-905,300,50,150,6],[1020,-430,26,250,5],[1030,420,60,110,6],[760,730,130,50,6],[200,740,330,34,7],[-420,745,300,40,8],[-1250,-690,120,60,8],[-1240,-880,110,50,6],[2080,-620,170,80,9],[2100,-830,170,60,7],[1420,430,90,60,5]])
   for(let i=0;i<n;i++){t++;const a=rnd(t)*6.28,r=Math.sqrt(rnd(t+.4)),x=cx+rx*r*Math.cos(a),z=cz+rz*r*Math.sin(a);if(!clear(x,z))continue;K.tree(x,z,.6+.55*rnd(t+.8),t);if(i%2)K.bush(x+36*Math.cos(a*3),z+30*Math.sin(a*3),12+7*rnd(t),t)}
- K.hedge([[-700,690],[-300,700],[300,702],[520,696]],5000,.04,12);K.hedge([[-1040,-770],[-300,-792],[620,-788],[1040,-764]],5400,.03,11);
+ K.hedge([[-700,690],[-300,700],[300,702],[520,696]],5000,.04,14);K.hedge([[-1040,-770],[-300,-792],[620,-788],[1040,-764]],5400,.03,14);
  for(const[x,z]of[[-660,505],[-420,520],[300,520],[470,560],[520,620],[330,625],[655,520],[660,610]])K.tree(x,z,.56,x+z);
 }
 
@@ -2474,8 +2474,6 @@ function staythorpeBuildings(K){
   for(const t of[.36,.413]){const p=c.getPointAt(t),d=c.getTangentAt(t),ry=Math.atan2(-d.z,d.x),y=K.land(p.x,p.z)+10,put=(g,col,k=0)=>K.add(g.rotateY(ry).translate(p.x,y,p.z),col,k);
    put(K.skin([[6,0,0,100,17,5],[20,0,0,100,18,5],[34,0,0,100,17.5,5],[42,0,0,97,13,6],[44,0,0,94,8,5]]),0x4d6d86);put(K.skin([[19,0,0,100.6,18.6,5],[25,0,0,100.6,18.6,5]],false),0xe9e4d2);for(const q of[-1,1])for(let j=0;j<8;j++)put(new THREE.BoxGeometry(17,9,1.2).translate(-80+j*23,31,q*18),0x33484f,5.4);
    for(const q of[-66,66])put(new THREE.BoxGeometry(34,8,24).translate(q,2,0),0x2d3432)}}
- // reeds along both edges of the river
- const S=stayRiver();for(let i=7;i<S.length-7;i++)for(const side of[1,-1])for(let j=0;j<3;j++){const n=i*17+j*3+side;if(rnd(n)<.45)continue;const[x,z,w,nx,nz]=S[i],o=side*(w-5+12*rnd(n+.2)),u=(rnd(n+.4)-.5)*36,a=x+nx*o-nz*u,b=z+nz*o+nx*u;if(Math.hypot(a-STAY.pump[0],b-STAY.pump[1])<90)continue;const y=K.land(a,b);for(let q=0;q<4;q++){const h=11+13*rnd(n+q*.17);K.add(new THREE.ConeGeometry(1.5,h,3).rotateZ((rnd(n+q)-.5)*.35).translate(a+(rnd(n*3+q)-.5)*17,y+h/2,b+(rnd(n*5+q)-.5)*9),[0x8b9a4a,0x9c9a55,0x6d8a42,0x7d9246][q],-1)}}
  // straw bales in the cut field
  for(let i=0;i<11;i++){const u=rnd(i+.3),v=rnd(i+.8),x=720+430*u+60*v,z=960+260*v-40*u,y=K.land(x,z);K.add(new THREE.CylinderGeometry(13,13,20,12).rotateX(Math.PI/2).rotateY(rnd(i)*3).translate(x,y+13,z),0xd9c078)}
  // light after dark
@@ -2517,6 +2515,8 @@ function staythorpeEquipment(K){
  // rowing boat moored by the reeds; two swans
  {const[x,z,ry]=stayAt(.3,58),y=K.land(x,z)+5,g=K.skin([[0,0,0,18,6,5],[6,0,0,22,9,7],[8,0,0,22,9,7],[8,0,0,20,7,6],[3,0,0,17,5,4]]);K.add(g.rotateY(ry+1.2).translate(x,y,z),0x7a4f36)}
  for(const[t,o]of[[.62,-20],[.632,8]]){const[x,z]=stayAt(t,o),y=K.land(x,z)+6;K.add(new THREE.IcosahedronGeometry(6,1).scale(1.4,.7,.9).translate(x,y+2,z),0xf6f4ec);K.rod([x+7,y+3,z],[x+10,y+14,z],1.3,0xf6f4ec,5);K.add(new THREE.IcosahedronGeometry(2,0).translate(x+11.5,y+14,z),0xf6f4ec)}
+ // reeds along both edges of the river
+ const S=stayRiver();for(let i=7;i<S.length-7;i++)for(const side of[1,-1])for(let j=0;j<3;j++){const n=i*17+j*3+side;if(rnd(n)<.45)continue;const[x,z,w,nx,nz]=S[i],o=side*(w-5+12*rnd(n+.2)),u=(rnd(n+.4)-.5)*36,a=x+nx*o-nz*u,b=z+nz*o+nx*u;if(Math.hypot(a-STAY.pump[0],b-STAY.pump[1])<90)continue;const y=K.land(a,b);for(let q=0;q<4;q++){const h=11+13*rnd(n+q*.17);K.add(new THREE.ConeGeometry(1.5,h,3).rotateZ((rnd(n+q)-.5)*.35).translate(a+(rnd(n*3+q)-.5)*17,y+h/2,b+(rnd(n*5+q)-.5)*9),[0x8b9a4a,0x9c9a55,0x6d8a42,0x7d9246][q],-1)}}
  for(let i=0;i<50;i++){const x=i<25?-700+300*rnd(i):260+280*rnd(i),z=495+140*rnd(i+.5);K.add(new THREE.IcosahedronGeometry(1.8+1.8*rnd(i+.2),0).translate(x,4.5,z),[0xe3c75c,0xe9e4d2,0xc77f8e,0x7f9f4e][i%4])}
 }
 
@@ -2525,7 +2525,7 @@ function prepareStaythorpe(s,parts){
  const bands=merge(STAY.units.map(x=>new THREE.CylinderGeometry(36.5,37,84,24).translate(x,862,STAY.stack)));bands.scale(.001,.001,.001);parts.push(['fuel',bands]);
  const p=sitePlace(s,STAY.solids,[['buildings',24,staythorpeBuildings,true],['equipment',14,staythorpeEquipment,false]]);
  p.tick=()=>{STAYT.value=RM()?0:performance.now()/1e3%3600};
- const g=siteGroup(p,'Staythorpe site'),G=STAYG,ground=new THREE.Mesh(siteSheet(p.land,G.x,G.z,G.w,G.d,84,53,3),staythorpePaint());ground.receiveShadow=true;ground.renderOrder=-2;
+ const g=siteGroup(p,'Staythorpe site'),G=STAYG,ground=new THREE.Mesh(siteSheet(p.land,G.x,G.z,G.w,G.d,70,44,3),staythorpePaint());ground.receiveShadow=true;ground.renderOrder=-2;
  const water=staythorpeRiver(p.land);water.renderOrder=-1;g.add(ground,water);siteLayer(p,g,staythorpeShell,true);HEROS.meshes.push(...g.children);
 }
 /* wind turbine models made in Blender (tools/blender/turbines.py): gzip, base64 */
@@ -5352,9 +5352,9 @@ function buildNight(){const rnd=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)
  for(const c of CITIES.concat(XTOWNS)){if(c.x===undefined)continue;const w=c[3]||.5,n=Math.round(40+w*62),sp=.9+Math.sqrt(w)*1.25;
   town.push([c.x,c.top+.25,c.z,0xffc47c,.5+Math.min(w,4)*.08,-1]);
   for(let i=0;i<n;i++){const a=rnd()*6.283,r=Math.abs(gauss())*sp,x=c.x+Math.cos(a)*r,z=c.z+Math.sin(a)*r;if(!isLand(x,z))continue;
-   town.push([x,groundY(x,z)+.08,z,rnd()<.82?0xffa64a:0xffe2b0,.06+rnd()*.06,-1])}
+   const l=[x,groundY(x,z)+.08,z,rnd()<.82?0xffa64a:0xffe2b0,.06+rnd()*.06,-1];if(!siteKeep(x,z))town.push(l)}// none in a station's yard, river or fields
   // a few lit roads leading out of town
-  for(let k=0;k<3+Math.min(3,w|0);k++){const a=rnd()*6.283;for(let j=1;j<9;j++){const r=sp*.6+j*.32,x=c.x+Math.cos(a)*r+gauss()*.05,z=c.z+Math.sin(a)*r+gauss()*.05;if(!isLand(x,z))break;town.push([x,groundY(x,z)+.07,z,0xffa94d,.05,-1])}}}
+  for(let k=0;k<3+Math.min(3,w|0);k++){const a=rnd()*6.283;for(let j=1;j<9;j++){const r=sp*.6+j*.32,x=c.x+Math.cos(a)*r+gauss()*.05,z=c.z+Math.sin(a)*r+gauss()*.05;if(!isLand(x,z))break;if(!siteKeep(x,z))town.push([x,groundY(x,z)+.07,z,0xffa94d,.05,-1])}}}
  nightPoints('town',town);poolMat=glowPools();
  const per={};const add=(t,p)=>(per[t]=per[t]||[]).push(p);
  for(const s of SITES){if(s.t==='off'||s.t==='on')continue;const G=s.group.position,r=(s.foot||.6)*.85,y0=G.y+.16,k=s.t==='sol'?2:s.t==='nuc'?10:7;

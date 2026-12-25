@@ -191,14 +191,14 @@ function staythorpeShell(K){
  // bridge for the pipes from the pump house to the cooling towers
  for(const q of[-1,1])K.pipe([[STAY.pump[0]+q*12,14,STAY.pump[1]+30*-1],[545+q*12,14,700],[545+q*12,14,520],[545+q*12,-12,490]],8,0x6f8f8c,24,8);
  // fields: hedges, with a tree here and there
- STAY.fields.forEach((F,i)=>{const P=F.slice(2);K.hedge([...P,P[0]].slice(0,i===4?3:5),i*400,.09,12)});
+ STAY.fields.forEach((F,i)=>{const P=F.slice(2);K.hedge([...P,P[0]].slice(0,i===4?3:5),i*400,.06,15)});
  // willows and alders by the water, thicker where the river leaves the scene
- let t=0;for(let i=4;i<S.length-3;i++){const[x,z,w,nx,nz]=S[i],end=i<20||i>S.length-21;for(const side of[1,-1])for(let j=0;j<(end?3:1);j++){t++;if(rnd(t+.1)>(end?.8:side>0?.13:.34))continue;const o=side*(w+(end?16:118)+(end?150:70)*rnd(t+.3)),a=x+nx*o,b=z+nz*o;if(stayInYard(a,b,60)||Math.hypot(a-STAY.pump[0],b-STAY.pump[1])<130)continue;(rnd(t+.6)<.55?K.willow:K.tree)(a,b,.66+.5*rnd(t+.8),t+900)}}
+ let t=0;for(let i=4;i<S.length-3;i++){const[x,z,w,nx,nz]=S[i],end=i<17||i>S.length-18;for(const side of[1,-1])for(let j=0;j<(end?2:1);j++){t++;if(rnd(t+.1)>(end?.92:side>0?.13:.34))continue;const o=side*(w+(end?16:118)+(end?150:70)*rnd(t+.3)),a=x+nx*o,b=z+nz*o;if(stayInYard(a,b,60)||Math.hypot(a-STAY.pump[0],b-STAY.pump[1])<130)continue;(rnd(t+.6)<.55?K.willow:K.tree)(a,b,.66+.5*rnd(t+.8),t+900)}}
  // screening woods west and east of the yard, and where the railway fades out
  const clear=(x,z)=>!stayInYard(x,z,34)&&!(z<-745&&Math.abs(z+850)<62)&&!(x<-800&&z>520&&z<900)&&stayNear(x,z)[0]>250;
  for(const[cx,cz,rx,rz,n]of[[-900,-470,46,200,7],[-905,300,50,150,6],[1020,-430,26,250,5],[1030,420,60,110,6],[760,730,130,50,6],[200,740,330,34,7],[-420,745,300,40,8],[-1250,-690,120,60,8],[-1240,-880,110,50,6],[2080,-620,170,80,9],[2100,-830,170,60,7],[1420,430,90,60,5]])
   for(let i=0;i<n;i++){t++;const a=rnd(t)*6.28,r=Math.sqrt(rnd(t+.4)),x=cx+rx*r*Math.cos(a),z=cz+rz*r*Math.sin(a);if(!clear(x,z))continue;K.tree(x,z,.6+.55*rnd(t+.8),t);if(i%2)K.bush(x+36*Math.cos(a*3),z+30*Math.sin(a*3),12+7*rnd(t),t)}
- K.hedge([[-700,690],[-300,700],[300,702],[520,696]],5000,.04,12);K.hedge([[-1040,-770],[-300,-792],[620,-788],[1040,-764]],5400,.03,11);
+ K.hedge([[-700,690],[-300,700],[300,702],[520,696]],5000,.04,14);K.hedge([[-1040,-770],[-300,-792],[620,-788],[1040,-764]],5400,.03,14);
  for(const[x,z]of[[-660,505],[-420,520],[300,520],[470,560],[520,620],[330,625],[655,520],[660,610]])K.tree(x,z,.56,x+z);
 }
 
@@ -253,8 +253,6 @@ function staythorpeBuildings(K){
   for(const t of[.36,.413]){const p=c.getPointAt(t),d=c.getTangentAt(t),ry=Math.atan2(-d.z,d.x),y=K.land(p.x,p.z)+10,put=(g,col,k=0)=>K.add(g.rotateY(ry).translate(p.x,y,p.z),col,k);
    put(K.skin([[6,0,0,100,17,5],[20,0,0,100,18,5],[34,0,0,100,17.5,5],[42,0,0,97,13,6],[44,0,0,94,8,5]]),0x4d6d86);put(K.skin([[19,0,0,100.6,18.6,5],[25,0,0,100.6,18.6,5]],false),0xe9e4d2);for(const q of[-1,1])for(let j=0;j<8;j++)put(new THREE.BoxGeometry(17,9,1.2).translate(-80+j*23,31,q*18),0x33484f,5.4);
    for(const q of[-66,66])put(new THREE.BoxGeometry(34,8,24).translate(q,2,0),0x2d3432)}}
- // reeds along both edges of the river
- const S=stayRiver();for(let i=7;i<S.length-7;i++)for(const side of[1,-1])for(let j=0;j<3;j++){const n=i*17+j*3+side;if(rnd(n)<.45)continue;const[x,z,w,nx,nz]=S[i],o=side*(w-5+12*rnd(n+.2)),u=(rnd(n+.4)-.5)*36,a=x+nx*o-nz*u,b=z+nz*o+nx*u;if(Math.hypot(a-STAY.pump[0],b-STAY.pump[1])<90)continue;const y=K.land(a,b);for(let q=0;q<4;q++){const h=11+13*rnd(n+q*.17);K.add(new THREE.ConeGeometry(1.5,h,3).rotateZ((rnd(n+q)-.5)*.35).translate(a+(rnd(n*3+q)-.5)*17,y+h/2,b+(rnd(n*5+q)-.5)*9),[0x8b9a4a,0x9c9a55,0x6d8a42,0x7d9246][q],-1)}}
  // straw bales in the cut field
  for(let i=0;i<11;i++){const u=rnd(i+.3),v=rnd(i+.8),x=720+430*u+60*v,z=960+260*v-40*u,y=K.land(x,z);K.add(new THREE.CylinderGeometry(13,13,20,12).rotateX(Math.PI/2).rotateY(rnd(i)*3).translate(x,y+13,z),0xd9c078)}
  // light after dark
@@ -296,6 +294,8 @@ function staythorpeEquipment(K){
  // rowing boat moored by the reeds; two swans
  {const[x,z,ry]=stayAt(.3,58),y=K.land(x,z)+5,g=K.skin([[0,0,0,18,6,5],[6,0,0,22,9,7],[8,0,0,22,9,7],[8,0,0,20,7,6],[3,0,0,17,5,4]]);K.add(g.rotateY(ry+1.2).translate(x,y,z),0x7a4f36)}
  for(const[t,o]of[[.62,-20],[.632,8]]){const[x,z]=stayAt(t,o),y=K.land(x,z)+6;K.add(new THREE.IcosahedronGeometry(6,1).scale(1.4,.7,.9).translate(x,y+2,z),0xf6f4ec);K.rod([x+7,y+3,z],[x+10,y+14,z],1.3,0xf6f4ec,5);K.add(new THREE.IcosahedronGeometry(2,0).translate(x+11.5,y+14,z),0xf6f4ec)}
+ // reeds along both edges of the river
+ const S=stayRiver();for(let i=7;i<S.length-7;i++)for(const side of[1,-1])for(let j=0;j<3;j++){const n=i*17+j*3+side;if(rnd(n)<.45)continue;const[x,z,w,nx,nz]=S[i],o=side*(w-5+12*rnd(n+.2)),u=(rnd(n+.4)-.5)*36,a=x+nx*o-nz*u,b=z+nz*o+nx*u;if(Math.hypot(a-STAY.pump[0],b-STAY.pump[1])<90)continue;const y=K.land(a,b);for(let q=0;q<4;q++){const h=11+13*rnd(n+q*.17);K.add(new THREE.ConeGeometry(1.5,h,3).rotateZ((rnd(n+q)-.5)*.35).translate(a+(rnd(n*3+q)-.5)*17,y+h/2,b+(rnd(n*5+q)-.5)*9),[0x8b9a4a,0x9c9a55,0x6d8a42,0x7d9246][q],-1)}}
  for(let i=0;i<50;i++){const x=i<25?-700+300*rnd(i):260+280*rnd(i),z=495+140*rnd(i+.5);K.add(new THREE.IcosahedronGeometry(1.8+1.8*rnd(i+.2),0).translate(x,4.5,z),[0xe3c75c,0xe9e4d2,0xc77f8e,0x7f9f4e][i%4])}
 }
 
@@ -304,6 +304,6 @@ function prepareStaythorpe(s,parts){
  const bands=merge(STAY.units.map(x=>new THREE.CylinderGeometry(36.5,37,84,24).translate(x,862,STAY.stack)));bands.scale(.001,.001,.001);parts.push(['fuel',bands]);
  const p=sitePlace(s,STAY.solids,[['buildings',24,staythorpeBuildings,true],['equipment',14,staythorpeEquipment,false]]);
  p.tick=()=>{STAYT.value=RM()?0:performance.now()/1e3%3600};
- const g=siteGroup(p,'Staythorpe site'),G=STAYG,ground=new THREE.Mesh(siteSheet(p.land,G.x,G.z,G.w,G.d,84,53,3),staythorpePaint());ground.receiveShadow=true;ground.renderOrder=-2;
+ const g=siteGroup(p,'Staythorpe site'),G=STAYG,ground=new THREE.Mesh(siteSheet(p.land,G.x,G.z,G.w,G.d,70,44,3),staythorpePaint());ground.receiveShadow=true;ground.renderOrder=-2;
  const water=staythorpeRiver(p.land);water.renderOrder=-1;g.add(ground,water);siteLayer(p,g,staythorpeShell,true);HEROS.meshes.push(...g.children);
 }
