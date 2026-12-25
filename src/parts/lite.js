@@ -17,7 +17,7 @@ function liteClamp(){const V=LITE.V;V.s=clamp(V.s,3,90);V.x=clamp(V.x,-45,45);V.
 // every visible cable or line part, with its owner, colour, width and flow direction
 function liteParts(){const out=[];
  for(const l of lines)for(const p of l.parts){if(!p.vis||!p.xz)continue;out.push({p,own:{line:l},w:LITE_KV[l.kv]||2,dir:l.flow>=0?1:-1,load:l.planned?0:Math.min(1,Math.abs(l.flow)/l.rating),planned:l.planned,sel:selected===l})}
- for(const c of cables){const s=c.site;if(!state.f[s.t])continue;for(const p of s.parts){if(!p.vis||!p.xz)continue;const sg=s.t==='ic'||s.t==='bat',f=sg?(s.out||0):Math.max(0,s.out||0);out.push({p,own:{site:s},w:1.5,dir:sg&&f<0?-1:1,load:Math.min(1,Math.abs(f)/(s.mw||1)),sel:selected===s})}}
+ for(const c of cables){const s=c.site;if(!state.f[s.t])continue;for(const p of s.parts){if(!p.vis||!p.xz)continue;const sg=s.t==='ic'||s.t==='bat'||s.sub==='ps',f=sg?(s.out||0):Math.max(0,s.out||0);out.push({p,own:{site:s},w:1.5,dir:sg&&f<0?-1:1,load:Math.min(1,Math.abs(f)/(s.mw||1)),sel:selected===s})}}
  return out}
 function liteDraw(dt){const cv=LITE.cv,x=LITE.cx,dpr=Math.min(devicePixelRatio,2),W=cv.clientWidth,H=cv.clientHeight;
  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
@@ -28,7 +28,7 @@ function liteDraw(dt){const cv=LITE.cv,x=LITE.cx,dpr=Math.min(devicePixelRatio,2
  if(state.ci&&state.scen==='live'&&ciTex){ciPaint();x.globalAlpha=.55;x.drawImage(liteCI(),ox,oy,HW*HST*V.s,HH*HST*V.s);x.globalAlpha=1}
  // lines: a dark casing, then the colour (load colour when "colour by how full" is on)
  const P=liteParts(),anim=state.flow&&!wxReduce,zw=clamp(Math.sqrt(V.s/8),.8,2.2);x.lineCap=x.lineJoin='round';
- for(const q of P){q.pts=q.p.xz.map(([a,b])=>liteS(a,b))}
+ for(const q of P){q.pts=(q.p.jc?[q.p.jc,...q.p.xz]:q.p.xz).map(([a,b])=>liteS(a,b))}
  const path=q=>{x.beginPath();q.pts.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b))};
  for(const q of P){path(q);x.strokeStyle=q.sel?'#ffcf3a':'rgba(30,40,40,.55)';x.lineWidth=q.w*zw+(q.sel?5:2);x.setLineDash([]);x.stroke()}
  // the journey's lit lines: the chosen ones glow, the rest fade back; they pulse together in "Keep the lights on"

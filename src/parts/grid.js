@@ -24,9 +24,9 @@ function subGeos(){const B=(w,h,d,x,y,z)=>new THREE.BoxGeometry(w,h,d).translate
  const T=[],Bu=[];for(const x of[-.17,0,.17]){const z=.08;T.push(B(.08,.07,.07,x,.033,z),B(.084,.008,.074,x,.103,z));for(let k=0;k<5;k++)for(const sd of[-1,1])T.push(B(.006,.055,.03,x+(k-2)*.015,.04,z+sd*.05));
   T.push(new THREE.CylinderGeometry(.012,.012,.06,8).rotateZ(Math.PI/2).translate(x,.13,z-.025));for(const k of[-1,0,1])Bu.push(C(.006,.045,x+k*.022,.111,z+.012,6),C(.011,.006,x+k*.022,.13,z+.012,8),C(.011,.006,x+k*.022,.142,z+.012,8))}
  // gantries: lattice posts with beams, hanging insulators, busbar along the back
- const S=[];for(const x of[-.24,-.08,.08,.24])for(const z of[-.06,-.16]){S.push(B(.012,.17,.012,x,.033,z));for(let k=0;k<3;k++)S.push(B(.004,.004,.014,x,.07+k*.05,z))}
- for(const z of[-.06,-.16])S.push(B(.5,.014,.014,0,.2,z));S.push(B(.5,.006,.006,0,.12,-.11),B(.5,.006,.006,0,.14,-.11));
- for(const x of[-.16,0,.16])for(const z of[-.06,-.16])Bu.push(C(.007,.04,x,.16,z,6));
+ const S=[];for(const x of[-.24,-.08,.08,.24])for(const z of[-.06,-.16]){S.push(B(.014,.25,.014,x,.033,z));for(let k=0;k<4;k++)S.push(B(.004,.004,.014,x,.07+k*.05,z))}
+ for(const z of[-.06,-.16])S.push(B(.52,.018,.018,0,.28,z));S.push(B(.5,.006,.006,0,.12,-.11),B(.5,.006,.006,0,.14,-.11));
+ for(const x of[-.16,0,.16])for(const z of[-.06,-.16])Bu.push(C(.008,.045,x,.235,z,6));
  // control building with a lit window band and a flat roof
  const hut=B(.15,.075,.1,.19,.033,.15+.02),win=B(.152,.014,.102,.19,.075,.17),roof=B(.16,.01,.11,.19,.108,.17);
  return[['slab',slab],['lawn',lawn],['grav',grav],['fence',merge(F)],['dark',merge(T)],['white',merge(Bu)],['steel',merge(S)],['hut',hut],['win',win],['roof',roof]]}
@@ -60,9 +60,9 @@ function pylonThin(){const n0=pylons.length,keep=[],G=new Map(),D=.42,key=(x,z)=
 
 // overhead conductors: two cables (one per side of the tower), clipped to the arms at each pylon and sagging in between.
 // 'ys' is the tower-top height at each pylon; 'arm' is the sideways offset the line shader opens up as you zoom in
-function ohTube(pts,ys,big){const S=[],n=pts.length,w=.22*(big?1.25:1)*SIZE.pylon;let len=0;
+function ohTube(pts,ys,big){const E=[lineEnd(pts[0],pts[1]),lineEnd(pts[pts.length-1],pts[pts.length-2])];pts=pts.slice();if(E[0])pts[0]=E[0];if(E[1])pts[pts.length-1]=E[1];const S=[],n=pts.length,w=.22*(big?1.25:1)*SIZE.pylon;let len=0;
  const dir=i=>{const a=pts[Math.max(i-1,0)],b=pts[Math.min(i+1,n-1)],L=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return[(b[1]-a[1])/L,-(b[0]-a[0])/L]};
- const hang=i=>{const g=groundY(...pts[i]);return g+(ys[i]-g)*.915};
+ const hang=i=>{const e=i===0?E[0]:i===n-1?E[1]:null;if(e)return e[2];const g=groundY(pts[i][0],pts[i][1]);return g+(ys[i]-g)*.915};
  for(let i=0;i<n-1;i++){const[x0,z0]=pts[i],[x1,z1]=pts[i+1],L=Math.hypot(x1-x0,z1-z0),m=Math.max(2,Math.min(8,Math.ceil(L/.3))),[a0,b0]=dir(i),[a1,b1]=dir(i+1),h0=hang(i),h1=hang(i+1),sag=Math.min(.26,.045*L*L)*SIZE.pylon;
   for(let k=i?1:0;k<=m;k++){const f=k/m,x=x0+(x1-x0)*f,z=z0+(z1-z0)*f,e=(n===2?Math.min(1,4*Math.min(f,1-f)):i===0?f:i===n-2?1-f:1)*w;
    S.push([x,Math.max(h0+(h1-h0)*f-4*sag*f*(1-f),groundY(x,z)+.14*SIZE.pylon),z,(a0+(a1-a0)*f)*e,(b0+(b1-b0)*f)*e])}}

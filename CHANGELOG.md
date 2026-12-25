@@ -4,6 +4,17 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the main menu and About panel follows the latest numbered release.
 
+## v0.19.4 · Everything joins up · draft, not published
+Stage 1 of [the infrastructure plan](PHASE5.md).
+
+- Every working site now has a link drawn to the grid. 78 had none: all the gas, nuclear, biomass, hydro, battery, solar and onshore wind sites.
+- Gas, nuclear, biomass and hydro stations use overhead lines. Wind, solar and batteries use buried cables. The station's details say the route is an example.
+- Overhead lines come down onto the substation's equipment. They used to stop in the air above it.
+- Buried cables are striped light and dark, and follow the ground, so they show up on any surface, by day and night. Undersea cables are brighter and thicker.
+- 30 substations that were hidden inside a station, or cut into one, now stand beside it. Only the model moves: the power-flow figures are unchanged.
+- Corrected: Severn Power feeds the grid in south Wales. The map had it joining at Seabank, across the Severn.
+- New test, `joins.js`, fails if a line, cable or site is ever left unconnected.
+
 ## v0.19.3 · Room to breathe · 25 December 2026
 
 The map was crowded, so the models are smaller and more of the country shows between them.

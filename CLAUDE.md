@@ -72,6 +72,7 @@ Each script takes `width height tag`. It writes screenshots to `src/tests/out/` 
 | `settings_a11y.js` | Settings in the menu and panel, axe, Tab trap, Esc |
 | `pembroke.js` | The stations drawn by script: detail levels, steam, chimney lights and the gas filter (`node pembroke.js`, then `node pembroke.js Staythorpe`, which also checks the river runs downhill and no house stands in the yard) |
 | `sizes.js` | Sites don't overlap, stand on land and stay near their real places; solar farms keep all their panels; near-miss taps; how close the camera goes (quick) |
+| `joins.js` | Every line, cable and working site reaches its substation, lines end on the equipment, and no substation is hidden inside a station (`node joins.js`; add `v` to list the substations that were moved; quick) |
 | `perf.js` | Triangles and draw calls against the speed budget in ROADMAP.md |
 | `replay_text.js` | Replay text and the no-data note |
 | `lite_map.js` | The 2D lite map |
@@ -164,6 +165,9 @@ Code:
 - Land points are 0.25 apart, too coarse to dig a river bed: level the flood plain, lay the water on top and let grassy banks give it depth. Give a site's ground to `SITE_KEEP` so low-poly woods and big facets stay out of it.
 - Trees are the costly part of a landscape: many small round shapes, each drawn again for its shadow. Count triangles by area before trimming, and put reeds and other tiny things in the closest layer, which casts no shadow.
 - To show that a change left everything else alone, compare positions with the old build, and check that the one thing that should differ does: two runs of the same build also look "identical".
+- Links from sites to the grid are in `joins.js`. A substation's model may be moved clear of a station, but distances and town matching use its first place (`hx`, `hz`), or the power flows change. Compare every flow with the old build after touching either.
+- `nearestNode` runs before the substations are moved as well as after, so `hx` may not exist yet.
+- On the 2D map a site is one dot at its centre, so anything that starts at a plot's edge needs its own start there (`jc`).
 - Journey pop-outs must fit 320x640 and a phone held sideways (844x390) without scrolling; those two sizes fail first.
 - The washing-machine line is hidden on purpose while the carbon service is serving an older half-hour.
 

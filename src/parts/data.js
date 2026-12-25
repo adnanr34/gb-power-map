@@ -75,7 +75,7 @@ const RAW=[
  ['gas','Rocksavage & Carrington',-2.55,53.37,1690,{n:'STAL'}],
  ['gas','Didcot B',-1.27,51.62,1450,{n:'DIDC'}],
  ['gas','Seabank',-2.68,51.54,1150,{n:'SEAB'}],
- ['gas','Severn Power',-2.97,51.55,850,{n:'SEAB'}],
+ ['gas','Severn Power',-2.97,51.55,850,{n:'CILF'}],
  ['gas','Spalding & Sutton Bridge',0.0,52.78,1710,{n:'WALP'}],
  ['gas','Marchwood',-1.45,50.89,900,{n:'NURS'}],
  ['gas','Shoreham',-0.25,50.83,420,{n:'BOLN'}],
