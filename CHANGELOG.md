@@ -4,7 +4,7 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the main menu and About panel follows the latest numbered release.
 
-## v0.19.4 · Everything joins up · 25 December 2026
+## v0.19.4 · Everything joins up · 25 December 2026 · [PR 12](https://github.com/adnanr34/gb-power-map/pull/12), [8c76327](https://github.com/adnanr34/gb-power-map/commit/8c763270073d1517c9300a6f656f0f5bc1a37e48)
 Stage 1 of [the infrastructure plan](PHASE5.md).
 
 - Every working site now has a link drawn to the grid. 78 had none: all the gas, nuclear, biomass, hydro, battery, solar and onshore wind sites.
