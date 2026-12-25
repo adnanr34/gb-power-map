@@ -225,7 +225,9 @@ function buildSite(s){
   // variety: four layouts (mirrored and/or turned round), one boiler and chimney per ~420 MW unit, the turbine hall as long as its units,
   // and either an air-cooled condenser on stilts or a row of fan-assisted cooling cells; hero sites keep the plain layout for their Blender model
   const{w,d}=L,hw=w/2,hd=d/2;if(s.name==='Pembroke')pembrokeGround(g,x,z,w,d);else plot(g,x,z,w,d,'gas');const hv=HERO[s.name]?0:Math.floor(hash(s.lon*3.1,s.lat*1.7)*4)%4,fx=hv&1?-1:1,X=v=>v*fx;if(hv&2)g.rotation.y+=Math.PI;
-  const u=clamp(Math.round(s.mw/420),1,4),hl=(.55+.2*u)*sc,x0=-.03*sc-hl/2,dx=hl/u,sh=(.86+.07*u)*sc,cells=!HERO[s.name]&&hash(s.lat*2.3,s.lon*.7)<.5;
+  // Allocate a steam source per Pembroke stack before the particle buffer is sized.
+  // The detailed site reuses these sources for steam and red warning lights.
+  const u=s.name==='Pembroke'?PEMB.units.length:clamp(Math.round(s.mw/420),1,4),hl=(.55+.2*u)*sc,x0=-.03*sc-hl/2,dx=hl/u,sh=(.86+.07*u)*sc,cells=!HERO[s.name]&&hash(s.lat*2.3,s.lon*.7)<.5;
   road(g,-hw+.08,.6*sc,hw-.08,.6*sc,.06);
   pad(g,X(-.03*sc),-.15*sc,hl+.06*sc,.8*sc);hall(g,hl,.28*sc,.34*sc,SM.cladB,X(-.03*sc),.3*sc,SM.roof,'vault');
   for(let i=0;i<u;i++){const px=X(x0+dx*(i+.5)),hwu=Math.min(dx*.55,.34*sc);
