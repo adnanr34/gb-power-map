@@ -28,7 +28,7 @@ Measured on v0.19.3:
 - The usual map view draws about 2.0 million triangles, which is the baseline in [ROADMAP.md](ROADMAP.md).
 
 ## Three rules
-1. **Families, not one-offs.** Staythorpe's drawing added about 17 KB to a 535 KB page (compressed). Drawing all 22 gas stations that way would make the page about half as big again. Each family gets one good kit of parts and a few layouts. Only stations people would recognise get their own model.
+1. **Families, not one-offs.** Staythorpe's drawing added about 17 KB to a 535 KB page (compressed). Drawing the other 20 gas stations that way would make the page about 60% bigger. Each family gets one good kit of parts and a few layouts. Only stations people would recognise get their own model.
 2. **One family at a time.** Each starts with one private pilot. The rest follow only if the owner likes it.
 3. **Real first, then simplified.** Look at the site plan and photographs before drawing. Say what is illustrative.
 
