@@ -1,9 +1,8 @@
 /* ---------- Pembroke: five gas units on the edge of Milford Haven ----------
- Everything here is drawn by script, with nothing extra to download. Lengths are in thousandths of the
+ Everything here is drawn by script with the shared tools in sitekit.js, with nothing extra to download. Lengths are in thousandths of the
  station's scale (the 1000-high chimneys stand for about 75 m), x runs along the row of units and +z faces the front.
    pembrokeGround   levels the land when the map is built, and dresses the simple model used from far away
    pembrokePaint    paints the yard, roads and soft contact shadows
-   pembrokeKit      small set of shape makers; each layer ends up as one mesh, plus one for its pools of light
    pembrokeShell    the main shapes, always shown once the detailed stations have loaded
    pembrokeBuildings, pembrokeEquipment   finer things that appear as the camera comes closer
  Small fittings are illustrative, not surveyed. */
@@ -16,15 +15,8 @@ const PEMB={
  roads:[[58,[-935,-520],[-935,430],[935,430],[935,-738],[-190,-738]],[50,[-935,300],[-935,470],[-1010,560],[-1050,700],[-1130,850],[-1180,910]],[44,[62,430],[62,706],[440,706],[440,430]],[44,[-165,200],[-165,430]],[44,[495,200],[495,430]]],
  yard:[[-975,-500],[-800,-560],[-420,-690],[-180,-785],[420,-790],[960,-775],[985,-300],[975,250],[985,520],[930,665],[640,690],[470,745],[40,745],[-240,700],[-560,715],[-860,705],[-985,500],[-990,0]],
  pond:[[560,850],[660,800],[790,815],[850,880],[790,950],[680,935],[590,965],[530,915]],
- rnd:i=>{const s=Math.sin(i*127.1+11.7)*43758.5453;return s-Math.floor(s)}
+ rnd:siteRnd
 };
-// height of the drawn land, following the same triangles as the terrain mesh, so that things laid on it neither sink nor float
-function pembrokeLand(x,z){
- const fx=(x-HM.x0)/HST,fz=(z-HM.z0)/HST,i=Math.floor(fx),j=Math.floor(fz),u=fx-i,w=fz-j;
- const a=HY[hIdx(i,j)],b=HY[hIdx(i+1,j)],c=HY[hIdx(i,j+1)],d=HY[hIdx(i+1,j+1)];
- if((i+j)&1)return u+w<=1?a+(b-a)*u+(c-a)*w:d+(c-d)*(1-u)+(b-d)*(1-w);
- return w>=u?a+(d-c)*u+(c-a)*w:a+(b-a)*u+(d-b)*w;
-}
 function pembrokeGround(g,x,z,w,d){
  const a=g.rotation.y,C=Math.cos(a),S=Math.sin(a),k=w/2;
  const Y=Math.max(.13,groundY(x,z)),P=TERG.attributes.position;
@@ -51,12 +43,7 @@ function pembrokePaint(){
  // resolution for high quality, and use a smaller surface on lower settings.
  const N=Q.lvl>=2?512:1024,cv=document.createElement('canvas');cv.width=cv.height=N;
  const c=cv.getContext('2d'),q=N/2600,rnd=PEMB.rnd,TAU=Math.PI*2;c.setTransform(q,0,0,q,1300*q,1150*q);c.lineCap=c.lineJoin='round';
- const rect=(col,x,z,w,d)=>{c.fillStyle=col;c.fillRect(x-w/2,z-d/2,w,d)};
- const blobby=P=>{c.beginPath();const n=P.length,m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];c.moveTo(...m(P[n-1],P[0]));for(let i=0;i<n;i++)c.quadraticCurveTo(...P[i],...m(P[i],P[(i+1)%n]));c.closePath()};
- const line=(P,r=60)=>{c.beginPath();c.moveTo(...P[0]);for(let i=1;i<P.length-1;i++)c.arcTo(...P[i],...P[i+1],r);c.lineTo(...P[P.length-1])};
- const stroke=(col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.stroke()};
- // soft-edged copy of the current path (a far-off shape that casts only its shadow here, which every browser can draw)
- const soft=(col,blur,draw)=>{c.save();c.shadowColor=col;c.shadowBlur=blur*q;c.shadowOffsetX=6000*q;c.translate(-6000,0);c.fillStyle='#000';draw();c.restore()};
+ const{rect,blobby,line,stroke,soft}=siteBrush(c,q);
  // worn grass, thinning out into the hillside
  for(const[col,b]of[['rgba(136,142,88,.6)',150],['rgba(158,150,108,.75)',46]])soft(col,b,()=>{blobby(PEMB.yard);c.fill()});
  // gravel, with a ragged edge
@@ -91,127 +78,6 @@ function pembrokePaint(){
  for(const[blur,al]of[[80,.34],[26,.42]])for(const[x,z,w,d,h]of PEMB.solids)soft(`rgba(30,34,38,${al*Math.min(1,.45+h/400)})`,blur*Math.min(1,.35+h/300),()=>c.fillRect(x-w/2,z-d/2,w,d));
  const t=new THREE.CanvasTexture(cv);t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
  return new THREE.MeshStandardMaterial({map:t,transparent:true,depthWrite:false,roughness:.95,envMapIntensity:.05,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
-}
-
-// ---------- one material for the whole station ----------
-// The `kind` of each part picks its finish: 0 plain, 1 ribbed wall, 2 seamed roof, 4 glass, 5 to 5.9 windows that light up (brighter with the fraction), 6 lamps.
-function pembrokeMaterial(){
- const m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.74,envMapIntensity:.2});m.extensions={derivatives:true};
- m.onBeforeCompile=sh=>{sh.uniforms.uNt=U_NIGHT;
-  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute float kind;varying float vK;varying vec3 vL,vLn;').replace('#include <begin_vertex>','#include <begin_vertex>\nvK=kind;vL=position;vLn=normal;');
-  sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
-uniform float uNt;varying float vK;varying vec3 vL,vLn;float pk;
-float ph(vec2 p){return fract(sin(dot(p,vec2(12.99,78.23)))*43758.5453);}
-// a groove of the given spacing, fading out before it gets finer than a pixel
-float pgr(float c,float s){float w=fwidth(c)/s,t=abs(fract(c/s)-.5)*2.;return smoothstep(.62,.95,t)*(1.-smoothstep(.22,.6,w));}`)
-  .replace('#include <color_fragment>',`#include <color_fragment>
-pk=floor(vK+.02);
-if(pk>.5&&pk<2.5){float side=step(.6,abs(vLn.x)),c=pk<1.5?mix(vL.x,vL.z,side):vL.x,j=pk<1.5?vL.y:vL.z;
- float near=1.-smoothstep(.1,.5,fwidth(c)/80.);
- diffuseColor.rgb*=1.-.2*pgr(c,pk<1.5?11.:20.)-.13*pgr(j+31.,pk<1.5?72.:125.);
- diffuseColor.rgb*=1.+near*(.07*(ph(floor(vec2(c/44.,(j+31.)/72.)+.5))-.5)-.05*ph(vec2(floor(c/9.),3.))*(pk<1.5?1.:0.));}
-`).replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nif(pk>3.5&&pk<5.5)roughnessFactor=.16;')
-  .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
-if(pk>4.5&&pk<5.5)totalEmissiveRadiance+=vec3(1.,.7,.34)*uNt*(.12+1.1*fract(vK+.02));
-else if(pk>5.5)totalEmissiveRadiance+=vec3(1.,.86,.6)*(.12+.95*uNt);
-else totalEmissiveRadiance+=diffuseColor.rgb*vec3(.10,.13,.2)*uNt;`)};
- return m;
-}
-
-// ---------- shape makers ----------
-function pembrokeKit(land){
- const T=THREE,list=[],glow=[],V=(x,y,z)=>new T.Vector3(x,y,z);
- const add=(g,col,kind=0)=>{list.push([g,new T.Color(col),kind]);return g};
- // a skin over rounded rectangles [y, centre x, centre z, half width, half depth, corner]: its bevels catch the light like a moulded kit
- const skin=(rings,cap=true,n=3)=>{const p=[],ix=[],m=4*(n+1);
-  for(const[y,x,z,w,d,r0]of rings){const r=Math.min(r0,w,d);for(let q=0;q<4;q++)for(let i=0;i<=n;i++){const a=(q+i/n)*Math.PI/2,sx=q===0||q===3?1:-1,sz=q<2?1:-1;p.push(x+sx*(w-r)+r*Math.cos(a),y,z+sz*(d-r)+r*Math.sin(a))}}
-  for(let k=0;k+1<rings.length;k++)for(let i=0;i<m;i++){const a=k*m+i,b=k*m+(i+1)%m;ix.push(a,a+m,b,b,a+m,b+m)}
-  if(cap){const l=rings[rings.length-1],o=(rings.length-1)*m,t=p.length/3;p.push(l[1],l[0],l[2]);for(let i=0;i<m;i++)ix.push(t,o+(i+1)%m,o+i)}
-  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setIndex(ix);g.computeVertexNormals();return g};
- const K={list,glow,V,add,skin,land,
-  // rounded block standing on y
-  block(x,y,z,w,h,d,col,kind=0,r=8,b=Math.min(5,h/3)){return add(skin([[y,x,z,w/2,d/2,r],[y+Math.min(40,h*.4),x,z,w/2,d/2,r],[y+h-b,x,z,w/2,d/2,r],[y+h-b*.3,x,z,w/2-b*.3,d/2-b*.3,r],[y+h,x,z,w/2-b,d/2-b,Math.max(1,r-b)]]),col,kind)},
-  // wall built up in bands of colour: [height, colour], ...
-  wall(x,z,w,d,r,y,bands){for(const[t,col]of bands){add(skin([[y,x,z,w/2,d/2,r],[y+(t-y)*.35,x,z,w/2,d/2,r],[t,x,z,w/2,d/2,r]],false),col,1);y=t}},
-  // small plain box, centred
-  bar(x,y,z,w,h,d,col,kind=0,ry=0,rx=0){const g=new T.BoxGeometry(w,h,d);
-   // nobody sees under the low ones
-   if(rx)g.rotateX(rx);else if(y<150&&y-h/2>-9){const q=Array.from(g.index.array);q.splice(18,6);g.setIndex(q)}
-   if(ry)g.rotateY(ry);return add(g.translate(x,y,z),col,kind)},
-  // duct running along z: [z, x, y, half width, half height, corner]
-  duct(R,col,kind=0){return add(skin(R.map(([z,x,y,w,h,r])=>[z,x,-y,w,h,r])).rotateX(Math.PI/2),col,kind)},
-  tube(x,y,z,r0,r1,h,col,n=16,kind=0,open=false,hs=1){return add(new T.CylinderGeometry(r1,r0,h,n,hs,open).translate(x,y+h/2,z),col,kind)},
-  rod(a,b,r,col,n=6){const p=V(...a),d=V(...b).sub(p),L=d.length();return add(new T.CylinderGeometry(r,r,L,n,1,true).applyMatrix4(new T.Matrix4().makeRotationFromQuaternion(new T.Quaternion().setFromUnitVectors(V(0,1,0),d.normalize()))).translate((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2),col)},
-  // pipe with rounded bends
-  pipe(P,r,col,bend=r*3,n=8){const path=new T.CurvePath(),v=P.map(p=>V(...p));let s=v[0],k=0;
-   for(let i=1;i<v.length;i++){const last=i===v.length-1,e=last?v[i]:v[i].clone().lerp(v[i-1],Math.min(.45,bend/v[i].distanceTo(v[i-1])));path.add(new T.LineCurve3(s,e));k++;
-    if(!last){const f=v[i].clone().lerp(v[i+1],Math.min(.45,bend/v[i].distanceTo(v[i+1])));path.add(new T.QuadraticBezierCurve3(e,v[i],f));k+=4;s=f}}
-   const pts=[];for(const c of path.curves)for(const q of c.getPoints(c.isLineCurve3?1:4))if(!pts.length||pts[pts.length-1].distanceTo(q)>.01)pts.push(q);
-   const pl=new T.CurvePath();for(let i=1;i<pts.length;i++)pl.add(new T.LineCurve3(pts[i-1],pts[i]));
-   // rings at the points themselves, so that long straights cost next to nothing
-   const pos=[],nor=[],ix=[];let N=V(0,1,0);
-   pts.forEach((c,i)=>{const t=pts[Math.min(i+1,pts.length-1)].clone().sub(pts[Math.max(i-1,0)]).normalize();N=N.clone().addScaledVector(t,-N.dot(t));if(N.lengthSq()<.01)N=V(1,0,0).addScaledVector(t,-t.x);if(N.lengthSq()<.01)N=V(0,0,1);N.normalize();const B=t.clone().cross(N);
-    for(let j=0;j<n;j++){const a=j/n*Math.PI*2,q=N.clone().multiplyScalar(Math.cos(a)).addScaledVector(B,Math.sin(a));nor.push(q.x,q.y,q.z);pos.push(c.x+q.x*r,c.y+q.y*r,c.z+q.z*r);if(i){const A=(i-1)*n+j,D=(i-1)*n+(j+1)%n;ix.push(A,D,A+n,D,D+n,A+n)}}});
-   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('normal',new T.Float32BufferAttribute(nor,3));g.setIndex(ix);return add(g,col)},
-  ring(x,y,z,r,t,col,n=20){return add(new T.TorusGeometry(r,t,3,n).rotateX(Math.PI/2).translate(x,y,z),col)},
-  // handrail through [x, y, z] corners: two rails and posts
-  rail(P,h=15,col=0xd6b45a,gap=36,t=1.5){for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],L=Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]),m=Math.max(1,Math.round(L/gap));
-   for(const f of[.55,1])K.rod([a[0],a[1]+h*f,a[2]],[b[0],b[1]+h*f,b[2]],t,col,4);
-   for(let j=0;j<=m;j++){const f=j/m;K.bar(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f+h/2,a[2]+(b[2]-a[2])*f,t*1.7,h,t*1.7,col)}}},
-  // barrel roof, curved across x: a sheet with thickness, and filled gable ends below it
-  barrel(x,y,z0,z1,w,rise,th,col,gable){const n=14,f=(i,o)=>{const u=i/n*2-1;return[x+u*(w+o),y+rise*(1-u*u)+o]};
-   const strip=(A,B,flip)=>{const p=[],ix=[];A.forEach((a,i)=>{p.push(...a,...B[i]);if(i){const j=2*i;flip?ix.push(j-2,j,j-1,j-1,j,j+1):ix.push(j-2,j-1,j,j-1,j+1,j)}});const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setIndex(ix);g.computeVertexNormals();return g};
-   const E=(o,z)=>Array.from({length:n+1},(_,i)=>[...f(i,o),z]);
-   add(strip(E(th,z0),E(th,z1)),col,2);add(strip(E(0,z1),E(th,z1),true),0xdfe1da);add(strip(E(0,z0),E(th,z0)),0xdfe1da);
-   for(const s of[-1,1]){K.bar(x+s*(w+th*.5),y+th*.35,(z0+z1)/2,th*1.4,th*1.7,z1-z0,0xdfe1da)}
-   const base=E(0,z1-7).map(p=>[p[0],y-1,p[2]]);add(strip(base,E(0,z1-7),true),gable,1);add(strip(base.map(p=>[p[0],p[1],z0+7]),E(0,z0+7)),gable,1)},
-  // glazing: a dark frame with separate panes, some of them lit at night; face 'z' looks forward, 'x' to the side
-  panes(x,y,z,w,h,n,rows,face='z',seed=0,lit=.6,frame=0x39474f){const sx=face==='x',B=(u,v,o,a,b,t,col,k)=>sx?K.bar(x+o,v,z+u,t,b,a,col,k):K.bar(x+u,v,z+o,a,b,t,col,k);
-   B(0,y,0,w,h,4,frame);const pw=w/n,ph=h/rows;for(let i=0;i<n;i++)for(let j=0;j<rows;j++){const r=PEMB.rnd(seed+i*13+j*57);B((i+.5)*pw-w/2,y-h/2+(j+.5)*ph,Math.sign(lit)*2.4,pw-4,ph-4,1.6,[0x4b6d7e,0x587e8c,0x3f5e70][Math.floor(r*3)],r<Math.abs(lit)?5+Math.min(.93,.25+r):4)}},
-  person(x,z,y=0,ry=0,vest=0xf0992e){K.tube(x,y,z,3.4,3.8,11,0x2c3a4c,6);K.tube(x,y+11,z,4.4,3.6,9,vest,6);add(new T.IcosahedronGeometry(3.1,1).translate(x,y+22.4,z),0xf4f1e6)},
-  car(x,z,col,ry=0,y=4){const g=[[skin([[0,0,0,26,11,6],[8,0,0,27,12,6],[12,0,0,25,10.5,6]]),col,0],[skin([[11,-2,0,17,10,5],[19,-3,0,12,8.4,4]]),0x33444f,4],[skin([[18.6,-3,0,12,8.4,4],[20,-3,0,10,7,4]]),col,0]];
-   for(const dx of[-16,16])g.push([new T.CylinderGeometry(5,5,24.6,10).rotateX(Math.PI/2).translate(dx,1.5,0),0x24292d,0]);for(const[a,b,k]of g)add(a.rotateY(ry).translate(x,y,z),b,k)},
-  // several leafy lobes on a trunk
-  tree(x,z,s,seed){const y=land(x,z),r=PEMB.rnd,G=[0x5d8a3c,0x6f9a45,0x4c7936,0x86a650][Math.floor(r(seed)*4)];K.tube(x,y-8,z,5*s,3*s,34*s,0x75593d,5,0,true);
-   const lobe=(dx,dy,dz,q,k)=>{const g=new T.IcosahedronGeometry(q*s,k),p=g.attributes.position,n=g.attributes.normal;for(let i=0;i<p.count;i++){const v=V(p.getX(i),p.getY(i),p.getZ(i)).normalize(),e=1+.16*Math.sin(v.x*7+seed)*Math.cos(v.z*6+v.y*5+seed);p.setXYZ(i,v.x*q*s*e,v.y*q*s*e*.92,v.z*q*s*e);n.setXYZ(i,v.x,v.y,v.z)}
-    add(g.translate(x+dx*s,y+dy*s,z+dz*s),new T.Color(G).offsetHSL(0,0,(dy-52)*.0016),-1)};
-   const a=r(seed+1)*6.3;lobe(0,48,0,27,1);lobe(17*Math.cos(a),40,17*Math.sin(a),19,0);lobe(-14*Math.cos(a+.8),58,-14*Math.sin(a+.8),18,0)},
-  bush(x,z,s,seed,cols=[0x5c8439,0x7b9a48,0x4b7334]){const y=land(x,z);add(new T.IcosahedronGeometry(s,s>18?1:0).scale(1.25,.8,1.05).rotateY(seed).translate(x,y+s*.3,z),cols[Math.floor(PEMB.rnd(seed)*cols.length)],-1)},
-  // light that shows only after dark: a pool on the ground, and a wash up a wall
-  pool(x,z,r,y=7,col=[.5,.33,.14]){const n=20,p=[],k=[];for(let i=0;i<n;i++)for(const[a,q,f]of[[0,0,1],[i+1,.45,.42],[i,.45,.42],[i,.45,.42],[i+1,.45,.42],[i,1,0],[i,1,0],[i+1,.45,.42],[i+1,1,0]]){const t=a/n*Math.PI*2;p.push(x+Math.cos(t)*r*q,y,z+Math.sin(t)*r*q);k.push(col[0]*f,col[1]*f,col[2]*f)}glow.push([p,k])},
-  wash(x,y,z,w,h,ry=0,col=[.5,.36,.18]){const p=[],k=[],C=Math.cos(ry),S=Math.sin(ry),P=[[-1,1,0],[-.35,1,0],[.35,1,0],[1,1,0],[-.7,.45,0],[-.2,.45,.5],[.2,.45,.5],[.7,.45,0],[-.3,0,0],[-.12,0,1],[.12,0,1],[.3,0,0]];
-   for(let r=0;r<2;r++)for(let i=0;i<3;i++){const a=r*4+i;for(const j of[a+4,a+5,a,a,a+5,a+1]){const[u,v,f]=P[j];p.push(x+u*w/2*C,y+v*h,z-u*w/2*S);k.push(col[0]*f,col[1]*f,col[2]*f)}}glow.push([p,k])},
-  // join everything, darkening corners, undersides of neighbours and the foot of each wall
-  bake(){
-   // Keep shared vertices within each part. Separate parts retain their own
-   // normals, colours and paint finishes even where their edges coincide.
-   let n=0,indices=0;
-   for(const [g] of list){
-    n+=g.attributes.position.count;
-    indices+=g.index?g.index.count:g.attributes.position.count;
-   }
-   const Index=n<65536?Uint16Array:Uint32Array,ix=new Index(indices);
-   const pos=new Float32Array(n*3),nor=new Float32Array(n*3),col=new Uint8Array(n*3),kind=new Float32Array(n);
-   let o=0,next=0;
-   for(const[g,c,k]of list){
-    const p=g.attributes.position.array,m=g.attributes.normal.array,cnt=p.length/3;
-    const tint=.985+.03*PEMB.rnd(next*.01);
-    if(g.index){for(const index of g.index.array)ix[next++]=o+index}
-    else{for(let i=0;i<cnt;i++)ix[next++]=o+i}
-    pos.set(p,o*3);nor.set(m,o*3);kind.fill(Math.max(0,k),o,o+cnt);
-    for(let i=0;i<cnt;i++){const j=i*3,x=p[j],y=p[j+1],z=p[j+2],nx=m[j],ny=m[j+1],nz=m[j+2];let a=1;
-     if(k===-1)a=.76+.3*Math.max(-.6,ny);
-     else if(k<4){a-=.26*(1-Math.max(0,ny))*Math.exp(-Math.max(0,y)/38);
-      for(const[bx,bz,w,d,h]of PEMB.solids){const dx=Math.max(Math.abs(x-bx)-w/2,0)*Math.sign(bx-x),dz=Math.max(Math.abs(z-bz)-d/2,0)*Math.sign(bz-z),dy=Math.min(h-y,0),q=Math.hypot(dx,dy,dz);if(q<4||q>190)continue;const f=(dx*nx+dy*ny+dz*nz)/q;if(f>-.2)a-=.3*(f*.8+.2)*(1-q/190)**2}}
-     const shade=255*Math.max(.42,a)*tint,base=(o+i)*3;
-     col[base]=Math.min(255,shade*c.r);
-     col[base+1]=Math.min(255,shade*c.g);
-     col[base+2]=Math.min(255,shade*c.b)}
-    o+=cnt}
-   const G=new T.BufferGeometry();G.setIndex(new T.BufferAttribute(ix,1));G.setAttribute('position',new T.BufferAttribute(pos,3));G.setAttribute('normal',new T.BufferAttribute(nor,3));G.setAttribute('color',new T.BufferAttribute(col,3,true));G.setAttribute('kind',new T.BufferAttribute(kind,1));return G},
-  bakeGlow(){const p=[],k=[];for(const[a,b]of glow){for(const v of a)p.push(v);for(const v of b)k.push(v)}const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(p,3));G.setAttribute('color',new T.Float32BufferAttribute(k,3));return G}
- };
- return K;
 }
 
 // colours: slate at the foot rising to pale grey, so that the big shapes sit down into the landscape
@@ -332,7 +198,7 @@ function pembrokeBuildings(K){
  // reeds, meadow flowers
  for(let i=0;i<46;i++){const a=i/46*6.283,x=690+168*Math.cos(a)*(1+.04*Math.sin(i*5)),z=880+84*Math.sin(a);if(rnd(i)<.25)continue;const y=K.land(x,z);for(let j=0;j<3;j++)K.add(new THREE.ConeGeometry(2.6,24+12*rnd(i+j),4).translate(x+(rnd(i*3+j)-.5)*18,y+12,z+(rnd(i*5+j)-.5)*14),[0x8b9a4a,0xa79f58,0x6d8a42][j],-1)}
  // street lamps and light after dark
- for(const[x,z,s]of[[-800,466,-1],[-480,394,1],[-250,466,-1],[230,394,1],[430,466,-1],[700,394,1],[900,466,-1],[968,-250,0],[968,150,0],[-968,150,2],[-968,-250,2],[150,672,3],[380,672,3]]){const dx=s===0?-26:s===2?26:0,dz=s===3?22:s===1?26:s===-1?-26:0;K.tube(x,0,z,2.8,1.8,92,C.ink,6);K.bar(x+dx/2,92,z+dz/2,Math.abs(dx)||3,3,Math.abs(dz)||3,C.ink);K.bar(x+dx,90,z+dz,dx?16:9,3.5,dx?9:16,0xfff0c8,6);K.pool(x+dx,z+dz,125)}
+ for(const[x,z,s]of[[-800,466,-1],[-480,394,1],[-250,466,-1],[230,394,1],[430,466,-1],[700,394,1],[900,466,-1],[968,-250,0],[968,150,0],[-968,150,2],[-968,-250,2],[150,672,3],[380,672,3]])K.lamp(x,z,s);
  for(const x of units){K.bar(x-84,99,186,44,3,4,0xfff0c8,6);K.pool(x-84,200,92,7,[.55,.38,.17]);K.wash(x+20,34,162,250,150);K.pool(x+6,250,80,8,[.3,.24,.13]);
   // the chimneys are lit from below, and the gaps between boilers glow
   const g=new THREE.CylinderGeometry(37,41,330,16,3,true).translate(x,205,-610).toNonIndexed(),p=Array.from(g.attributes.position.array),k=[];for(let j=1;j<p.length;j+=3){const f=Math.max(0,1-(p[j]-40)/330)**1.6;k.push(.42*f,.3*f,.15*f)}K.glow.push([p,k]);
@@ -360,9 +226,8 @@ function pembrokeEquipment(K){
   K.rail([[x-44,3,288],[x+56,3,288]],18,C.galv,25,1.2);
  });
  // fences follow the ground
- const fence=(P,h=30)=>{for(let i=1;i<P.length;i++){const[a,b]=[P[i-1],P[i]],L=Math.hypot(b[0]-a[0],b[1]-a[1]),m=Math.round(L/46);for(let j=0;j<=m;j++){const x=a[0]+(b[0]-a[0])*j/m,z=a[1]+(b[1]-a[1])*j/m,y=K.land(x,z);K.bar(x,y+h/2,z,2.6,h,2.6,0x5c6e66);if(j){const u=a[0]+(b[0]-a[0])*(j-1)/m,v=a[1]+(b[1]-a[1])*(j-1)/m,w=K.land(u,v);for(const f of[.12,.4,.68,.96])K.rod([u,w+h*f,v],[x,y+h*f,z],.9,0x7c8f86,3)}}}};
- fence([[-900,758],[30,772],[470,772],[960,700],[1005,520],[1005,-790],[-190,-800]]);fence([[-990,430],[-990,-470],[-890,-560]]);
- fence([[-874,460],[-386,460],[-386,684],[-874,684],[-874,460]],24);
+ K.fence([[-900,758],[30,772],[470,772],[960,700],[1005,520],[1005,-790],[-190,-800]]);K.fence([[-990,430],[-990,-470],[-890,-560]]);
+ K.fence([[-874,460],[-386,460],[-386,684],[-874,684],[-874,460]],24);
  // trestle rails
  K.rail([[-970,2,-545],[-970,2,-840],[-1028,2,-842],[-1028,2,-966],[-842,2,-966],[-842,2,-842],[-900,2,-840],[-900,2,-545]],15,Y,40);
  // tanks: rim rails, spiral of steps
@@ -371,8 +236,7 @@ function pembrokeEquipment(K){
  const cols=[0xd8dad6,0xa4473b,0x3f6d91,0x2f3a42,0xe5e2d6,0x7f8f86];
  for(let j=0;j<9;j++)if(j!==3&&j!==7)K.car(115+j*34,714,cols[(j*5)%6],Math.PI/2);
  K.car(-420,418,0xe9e7dc);K.car(640,443,0x3f6d91,Math.PI);K.car(944,60,0xa4473b,Math.PI/2);
- const lorry=(x,z,cab,load,ry)=>{const g=[[K.skin([[8,-8,0,62,14,3],[42,-8,0,62,14,3],[45,-8,0,60,12,3]]),load,0],[K.skin([[4,70,0,13,14,4],[26,70,0,13,14,4],[37,67,0,9,12,4]]),cab,0],[new THREE.BoxGeometry(3,11,22).translate(81.5,27,0),0x33444f,4],[new THREE.BoxGeometry(136,4,16).translate(4,7,0),C.ink,0]];for(const dx of[-56,-40,28,70])g.push([new THREE.CylinderGeometry(6.4,6.4,29,10).rotateX(Math.PI/2).translate(dx,5,0),0x24292d,0]);for(const[a,c,k]of g)K.add(a.rotateY(ry).translate(x,4,z),c,k)};
- lorry(-60,443,0xe9e7dc,0x5f8794,Math.PI);lorry(495,262,C.yellow,0xd9d8cc,Math.PI/2);
+ K.lorry(-60,443,0xe9e7dc,0x5f8794,Math.PI);K.lorry(495,262,C.yellow,0xd9d8cc,Math.PI/2);
  // people at work, stores, a skip and spare pipe
  for(const[x,z,v]of[[-160,232],[-146,240],[158,196],[300,250,0xd6e04a],[318,246],[160,470],[-740,640,0xd6e04a],[-120,300],[580,262,0xd6e04a],[790,650],[-930,-840],[-918,-834,0xd6e04a],[210,676,0x5d7da0],[224,680,0xb5564a]])K.person(x,z,2,0,v);
  for(const[x,z,c]of[[905,330,0x5f8794],[905,260,0xb8613f],[-890,250,0x7f9a6a]])K.block(x,3,z,30,32,62,c,1,2,2);
@@ -385,44 +249,13 @@ function pembrokeEquipment(K){
 }
 
 // ---------- fitting it into the map ----------
-let pembroke=null;
 function preparePembroke(s,parts){
  // every part of the downloaded model is replaced here. Only the coloured chimney bands go through the shared mesh, so they keep the colour the visitor sees for gas.
  const bands=merge(PEMB.units.flatMap(x=>[new THREE.CylinderGeometry(36.5,37,84,24).translate(x,855,-610)]));bands.scale(.001,.001,.001);
  parts.splice(0,parts.length,['fuel',bands]);
- const f=s.sc/1000,base=s.group.position.y+.031,at=new THREE.Vector3(),m=s.group.matrixWorld;
- const land=(x,z)=>{at.set(x*f,0,z*f).applyMatrix4(m);return(pembrokeLand(at.x,at.z)-base)/f};
- const material=pembrokeMaterial(),light=new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,vertexColors:true,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3});
- pembroke={s,land,sea:-base/f,material,light,building:null,equipment:null};
+ const p=sitePlace(s,PEMB.solids,[['buildings',24,pembrokeBuildings,true],['equipment',14,pembrokeEquipment,false]]);
  // the painted yard, laid over the land in small squares and left out over the sea
- const n=52,st=2600/n,pos=[],uv=[],ix=[];
- for(let j=0;j<=n;j++)for(let i=0;i<=n;i++){const x=-1300+i*st,z=-1150+j*st;pos.push(x,land(x,z)+3,z);uv.push(i/n,1-j/n);
-  if(i&&j){const d=j*(n+1)+i,c=d-1,b=d-n-1,a=b-1;if(Math.min(...[a,b,c,d].map(q=>pos[q*3+1]))>-120)ix.push(a,c,b,b,c,d)}}
- const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));geo.setIndex(ix);geo.computeVertexNormals();
- const g=pembrokeGroup('Pembroke site');const yard=new THREE.Mesh(geo,pembrokePaint());yard.receiveShadow=true;yard.renderOrder=-1;g.add(yard);
- pembrokeLayer(g,pembrokeShell,true);HEROS.meshes.push(...g.children);
-}
-function pembrokeGroup(name){
- const{s}=pembroke,g=new THREE.Group();g.name=name;g.position.copy(s.group.position);g.position.y+=.031;g.rotation.y=s.group.rotation.y;g.scale.setScalar(s.sc/1000);TG.gas.add(g);return g;
-}
-function pembrokeLayer(g,build,shadow){
- const K=pembrokeKit(pembroke.land);K.sea=pembroke.sea;build(K);
- const m=new THREE.Mesh(K.bake(),pembroke.material);m.receiveShadow=true;m.castShadow=shadow;g.add(m);
- if(K.glow.length){const l=new THREE.Mesh(K.bakeGlow(),pembroke.light);l.renderOrder=2;g.add(l)}
- return g;
-}
-// Distances are in map units. A small gap between showing and hiding stops flicker while orbiting.
-function updatePembroke(){
- if(!pembroke||HEROS.state!=='detailed'||!TG.gas.visible)return;
- const d=camera.position.distanceTo(pembroke.s.group.position),night=U_NIGHT.value;
- pembroke.light.opacity=night;pembroke.light.visible=night>.01;
- for(const[key,limit,build,name]of[['building',24,pembrokeBuildings,'Pembroke: buildings'],['equipment',14,pembrokeEquipment,'Pembroke: equipment']]){
-  let g=pembroke[key];
-  if(!g){
-   if(d>=limit)continue;
-   g=pembroke[key]=pembrokeLayer(pembrokeGroup(name),build,key==='building'&&innerWidth>=700);
-   if(CEL.on)celFlag();if(LP.on)lpFlat(true);renderer.shadowMap.needsUpdate=true;
-  }
-  const show=d<limit+(g.visible?1:0);if(show!==g.visible){g.visible=show;renderer.shadowMap.needsUpdate=true}
- }
+ const geo=siteSheet(p.land,-1300,-1150,2600,2600,52,52,3,low=>low<=-120);
+ const g=siteGroup(p,'Pembroke site');const yard=new THREE.Mesh(geo,pembrokePaint());yard.receiveShadow=true;yard.renderOrder=-1;g.add(yard);
+ siteLayer(p,g,pembrokeShell,true);HEROS.meshes.push(...g.children);
 }

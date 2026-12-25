@@ -22,6 +22,7 @@ function buildCities(){const H=[],T=[];
  const gable=new THREE.ExtrudeGeometry(new THREE.Shape([new THREE.Vector2(-.58,0),new THREE.Vector2(.58,0),new THREE.Vector2(0,.5)]),{depth:1.1,bevelEnabled:false}).translate(0,0,-.55);
  const I=(g,mt,n,sh=true)=>{const im=new THREE.InstancedMesh(g,mt,n);im.castShadow=sh;im.receiveShadow=true;scene.add(im);return im};
  const body=I(rbox(1,1,1,.1),bMat,H.length),roof=I(gable,roofMat,H.length),chim=I(new THREE.BoxGeometry(1,1,1).translate(0,.5,0),chimMat,H.length);
+ HOUSES.push(body,roof,chim);
  const tow=I(new THREE.BoxGeometry(1,1,1).translate(0,.5,0),tMat,T.length),cap=I(new THREE.BoxGeometry(1,1,1).translate(0,.5,0),capMat,T.length),plant=I(new THREE.BoxGeometry(1,1,1).translate(0,.5,0),capMat,T.length);
  const m=new THREE.Matrix4(),q=new THREE.Quaternion(),col=new THREE.Color(),up=new THREE.Vector3(0,1,0),v=new THREE.Vector3(),o=new THREE.Vector3(),S=new THREE.Vector3();
  const at=(x,y,z,rot,lx,lz)=>v.set(lx,0,lz).applyQuaternion(q.setFromAxisAngle(up,rot)).add(o.set(x,y,z));

@@ -221,6 +221,7 @@ function buildSite(s){
   trees(g,[[-hw+.18*sc,-hd+.16*sc],[-hw+.3*sc,-hd+.14*sc],[hw-.16*sc,-hd+.14*sc],[-hw+.15*sc,.3*sc],[-hw+.15*sc,.05*sc],[.0,.72*sc],[.55*sc,.72*sc],[hw-.16*sc,.72*sc],[hw-.16*sc,-.08*sc],[-.05*sc,-hd+.14*sc]],sc);
   if(ghost){for(const[a,h]of[[.25,2.1],[-1.0,1.7]]){g.add(mesh(box(.04*sc,h*sc,.04*sc),SM.yellow,a*sc,.03,-.68*sc),mesh(box(.9*sc,.035*sc,.035*sc),SM.yellow,(a+.3)*sc,.03+h*sc,-.68*sc))}}
   top=pwr?.85*sc:.7*sc;
+ }else if(s.name==='Staythorpe'){top=staythorpeSimple(g,x,z,sc,L.w,L.d,em);
  }else if(s.t==='gas'){
   // variety: four layouts (mirrored and/or turned round), one boiler and chimney per ~420 MW unit, the turbine hall as long as its units,
   // and either an air-cooled condenser on stilts or a row of fan-assisted cooling cells; hero sites keep the plain layout for their Blender model

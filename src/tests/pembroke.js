@@ -1,50 +1,73 @@
 // Run against the audit build on localhost, like the other page.js tests.
+// node pembroke.js [Staythorpe]   the stations drawn by script; Pembroke if none is named
 const assert = require('node:assert/strict');
 const page = require('./page');
+const NAME = process.argv[2] || 'Pembroke';
+// stacks as x and z, the width of the ground picture on low quality
+const WANT = {
+ Pembroke: {stacks: [-660,-330,0,330,660].map(x => [x,1000,-610]), ground: 512},
+ Staythorpe: {stacks: [-560,-230,100,430].map(x => [x,1000,-620]), ground: 832}
+}[NAME];
 
 (async () => {
  const p = await page(1000, 700);
  try {
   await p.evaluate(() => {const q=document.getElementById('qMode'); q.value='low'; q.dispatchEvent(new Event('change'));});
   await p.waitForFunction(() => !__W().tw() && document.getElementById('wlGo').offsetParent === null);
-  const plumes = () => p.evaluate(() => {
+  const plumes = () => p.evaluate(NAME => {
    const w = __W(), opacity = w.STEAM.geometry.attributes.aSA;
-   return w.emitters.flatMap((e,i) => e.site.name !== 'Pembroke' ? [] : [{
+   return w.emitters.flatMap((e,i) => e.site.name !== NAME ? [] : [{
     source: e.local.toArray().map((v,j) => Math.round(1000*(v-(j === 1 ? .031 : 0))/e.site.sc)),
     active: [0,1,2,3].some(k => opacity.getY(4*i+k)>0)
    }]);
-  });
-  assert.equal((await plumes()).length, 5);
+  }, NAME);
+  assert.equal((await plumes()).length, WANT.stacks.length);
   await p.evaluate(() => __W().heroLoad());
   await p.waitForFunction(() => __W().HEROS.state === 'detailed');
   const zoom = async (distance, expected) => {
-   await p.evaluate(distance => {
-    const w = __W(), site = w.SITES.find(s => s.name === 'Pembroke');
+   await p.evaluate(([distance, NAME]) => {
+    const w = __W(), site = w.SITES.find(s => s.name === NAME);
     w.controls.target.copy(site.group.position);
     w.camera.position.copy(site.group.position);
     w.camera.position.y += distance * .6;
     w.camera.position.z += distance * .8;
     w.controls.update();
-   }, distance);
-   await p.waitForFunction(n => __W().TG.gas.children.filter(o =>
-    o.name.startsWith('Pembroke:') && o.visible).length === n, expected);
+   }, [distance, NAME]);
+   await p.waitForFunction(([n, NAME]) => __W().TG.gas.children.filter(o =>
+    o.name.startsWith(NAME+':') && o.visible).length === n, [expected, NAME]);
   };
   await zoom(18, 1);
   await zoom(7, 2);
   await zoom(30, 0);
   await zoom(7, 2);
-  assert.equal(await p.evaluate(() => __W().TG.gas.children.filter(o =>
-   o.name.startsWith('Pembroke:')).length), 2);
+  assert.equal(await p.evaluate(NAME => __W().TG.gas.children.filter(o =>
+   o.name.startsWith(NAME+':')).length, NAME), 2);
   const stacks = await plumes();
-  assert.deepEqual(stacks.map(e => e.source), [-660,-330,0,330,660].map(x => [x,1000,-610]));
+  assert.deepEqual(stacks.map(e => e.source), WANT.stacks);
   assert.ok(stacks.every(e => e.active));
-  assert.equal(await p.evaluate(() => {
-   const site = __W().TG.gas.children.find(g => g.name === 'Pembroke site');
+  assert.equal(await p.evaluate(NAME => {
+   const site = __W().TG.gas.children.find(g => g.name === NAME+' site');
    return site.children[0].material.map.image.width;
-  }), 512);
+  }, NAME), WANT.ground);
+  if (NAME === 'Staythorpe') {
+   const land = await p.evaluate(() => {
+    const w = __W(), s = w.SITES.find(s => s.name === 'Staythorpe'), river = w.TG.gas.children.find(g => g.name === 'Staythorpe site').children.find(m => m.name === 'Trent');
+    const v = s.group.position.clone(), m = s.group.matrix.clone(), a = river.geometry.attributes.position;
+    river.updateWorldMatrix(true, false);
+    const y = [], under = [];
+    for (let i = 4; i < a.count; i += 9) {v.fromBufferAttribute(a, i).applyMatrix4(river.matrixWorld); y.push(v.y); under.push(v.y - w.siteLand(v.x, v.z));}
+    const homes = [];
+    for (let i = 0; i < w.HOUSES[0].count; i++) {w.HOUSES[0].getMatrixAt(i, m); if (!m.elements[0] && !m.elements[2]) continue;
+     v.setFromMatrixPosition(m); const q = s.group.worldToLocal(v.clone()).multiplyScalar(1000 / s.sc); if (Math.abs(q.x - 80) < 900 && Math.abs(q.z + 35) < 700) homes.push([q.x|0, q.z|0]);}
+    return {rise: Math.max(...y.slice(1).map((h, i) => h - y[i])), fall: y[0] - y[y.length-1], under: Math.min(...under), over: Math.max(...under), homes};
+   });
+   assert.ok(land.rise < .01 && land.fall > 0, 'the river runs downhill all the way ' + JSON.stringify(land));
+   assert.ok(land.under > 0 && land.over < .03, 'the water lies on the land ' + JSON.stringify(land));
+   assert.deepEqual(land.homes, [], 'no houses inside the station');
+  }
   await p.evaluate(() => __W().setTod('night'));
   await p.waitForFunction(() => __W().nightGrp.gas_hero.visible);
-  assert.equal(await p.evaluate(() => __W().nightGrp.gas_hero.geometry.attributes.position.count), 5);
+  assert.equal(await p.evaluate(() => __W().nightGrp.gas_hero.geometry.attributes.position.count), 9); // the red lights of both: Pembroke has five chimneys, Staythorpe four
   await p.click$('[data-t="gas"]');
   await p.waitForFunction(() => !__W().nightGrp.gas_hero.visible);
   assert.ok((await plumes()).every(e => !e.active));
@@ -53,7 +76,7 @@ const page = require('./page');
   await p.waitForFunction(() => __W().nightGrp.gas_hero.visible);
   assert.ok((await plumes()).every(e => e.active));
   assert.deepEqual(p.errs, []);
-  console.log('Pembroke detail levels, steam, warning lights and gas filter passed');
+  console.log(NAME+' detail levels, steam, warning lights and gas filter passed');
  } finally {
   await p.end();
  }

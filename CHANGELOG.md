@@ -4,6 +4,17 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the main menu and About panel follows the latest numbered release.
 
+## v0.19.2 · Staythorpe and the River Trent · draft, not published
+
+Staythorpe in Nottinghamshire has been rebuilt, with the countryside around it.
+- **The station:** four separate generating units, each with its own chimney and its own low bank of cooling towers, as in its environmental permit. Its tall chimneys now have only a light wisp, because the site was designed to avoid visible plumes.
+- **The River Trent:** the first river in the countryside on this map. It flows past the station between grassy banks, with willows, fields and hedges, and fades into the land at both ends. The water stands still for visitors who ask for less movement.
+- **Around it:** the Lincoln to Nottingham railway, a lane to the village and warm lighting after dark. Zoom in for the smaller details.
+- **Fixed:** three houses that poked up through the old station have been removed, and low-poly land no longer pokes up through painted ground.
+- **Illustrative:** where each building, field and fitting stands, and the river's exact course. The power line joining the station to the grid isn't drawn yet.
+
+Pembroke and every other station keep their designs.
+
 ## v0.19.1 · Pembroke · [PR 8](https://github.com/adnanr34/gb-power-map/pull/8) · [1597f27](https://github.com/adnanr34/gb-power-map/commit/1597f2720fe977f8fab3fe7f8a84f00dcbaf3e52)
 
 Pembroke now has five chimneys with steam that responds to generation, a painted yard that follows the shoreline and lit buildings after dark. Zoom in to see the pipework, roof details and switchyard. The small fittings are illustrative. The station reuses shared points in its 3D shapes and uses a smaller yard texture to reduce memory use. Other gas stations retain their existing designs.

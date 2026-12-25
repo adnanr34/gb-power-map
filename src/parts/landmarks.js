@@ -535,16 +535,17 @@ async function lmCity(name){const C=LMC[name];if(!C||C.state)return;C.state='loa
 // fetch a detailed city once the camera comes within reach of it
 function lmNear(){for(const n in LMC){const C=LMC[n];if(!C.state&&camera.position.distanceTo(new THREE.Vector3(C.x,C.y,C.z))<C.R+24)lmCity(n)}}
 // hero power stations: their own buildings stay in one small group per site, swapped for a detailed Blender model when the camera comes close
-const HERO={'Drax':'drax','Sizewell B':'sizewell','Hinkley Point C':'hinkley','Pembroke':'pembroke','Dinorwig':'dinorwig'},HEROS={state:null,err:null,meshes:[]};
+const HERO={'Drax':'drax','Sizewell B':'sizewell','Hinkley Point C':'hinkley','Pembroke':'pembroke','Dinorwig':'dinorwig','Staythorpe':'staythorpe'},HEROS={state:null,err:null,meshes:[]};
 // the hero sites' own buildings join the normal per-type merge; we only note where they sit in it, so they can be flattened away later
 const HEROSET=new Set(),HERORANGES=[];
 function heroPrep(s){s.hero={key:HERO[s.name]};for(const c of s.group.children.slice(s.group.userData.n0||0))c.traverse(o=>{if(o.isMesh&&o.material!==hitMat)HEROSET.add(o)})}
 async function heroLoad(){if(HEROS.state)return;HEROS.state='loading';
  try{const{H,G}=await lmGet('lm/stations.bin');const S=SITES.filter(s=>s.hero);
+  G.staythorpe=[];H.staythorpe={em:STAY.units.map(x=>[x/1000,1,STAY.stack/1000])};// drawn by script, so it isn't in the file
   const miss=S.filter(s=>!G[s.hero.key]).map(s=>s.hero.key);if(miss.length)throw new Error('missing '+miss);
   const B={},avi={},M4=new THREE.Matrix4(),L4=new THREE.Matrix4();
   for(const s of S){const k=s.hero.key;s.group.updateMatrixWorld(true);/* 'fuel' parts take the station's colour from the key */M4.copy(s.group.matrixWorld).multiply(L4.makeTranslation(0,.031,0)).multiply(new THREE.Matrix4().makeScale(s.sc,s.sc,s.sc));
-   if(k==='pembroke')preparePembroke(s,G[k]);
+   if(k==='pembroke')preparePembroke(s,G[k]);if(k==='staythorpe')prepareStaythorpe(s,G[k]);
    for(const[mk,geo]of G[k]){
     if(k==='pembroke'&&['clad','cladB','roof'].includes(mk))continue;
     const kk=s.t+'|'+(SM[mk]||mk==='fuel'?mk:'clad');(B[kk]=B[kk]||[]).push(geo.clone().applyMatrix4(M4))}
@@ -638,7 +639,7 @@ function buildPlaza(name,cx,cz,R){
  return{y:y0,x:cx,z:cz}}
 // the zoom limit eases from 6 down to 1.4 when the view is centred on or near a town plaza, so the miniatures can be seen close up;
 // it rises slowly again away from them, so the camera drifts back out rather than jumping
-function zoomTick(){if(!PLAZAS.length)return;carTick(performance.now());lmNear();heroNear();updatePembroke();const t=controls.target;let e=1e9;for(const p of PLAZAS)e=Math.min(e,Math.hypot(t.x-p.x,t.z-p.z)-p.R);if(typeof HOME!=='undefined'&&HOME.g)e=Math.min(e,Math.hypot(t.x-HOME.x,t.z-HOME.z)-1.3);
+function zoomTick(){if(!PLAZAS.length)return;carTick(performance.now());lmNear();heroNear();updateSites();const t=controls.target;let e=1e9;for(const p of PLAZAS)e=Math.min(e,Math.hypot(t.x-p.x,t.z-p.z)-p.R);if(typeof HOME!=='undefined'&&HOME.g)e=Math.min(e,Math.hypot(t.x-HOME.x,t.z-HOME.z)-1.3);
  // the limit never moves the camera during the journey, and closing it leaves the view alone: the limit waits until the visitor zooms out
  const r=camera.position.distanceTo(t),u=clamp((e-.3)/1.5,0,1);let want=tKit()||(MACH.g&&FX.V&&FX.V.mach)||(TOUR.i>=0&&FX.V&&FX.V.near)?.2:1.4+4.6*u*u*(3-2*u);const md=controls.minDistance;if(TOUR.i>=0)want=Math.min(want,r);else if(TOUR.hold){if(r>=want)TOUR.hold=false;else want=r}controls.minDistance=want<md?want:md+(want-md)*.06;
  const nr=clamp(camera.position.distanceTo(t)*.08,.06,.5);if(Math.abs(nr-camera.near)>.01){camera.near=nr;camera.updateProjectionMatrix()}}

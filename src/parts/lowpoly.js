@@ -7,7 +7,10 @@ function lpBuild(){
  const ST=3,nx=Math.floor((HW-1)/ST),nz=Math.floor((HH-1)/ST),S=HST*ST,J=.32*S;
  // grid points, nudged a little so the facets look hand-cut rather than ruled; heights follow the relief exactly
  const V=[];for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){const edge=i===0||j===0||i===nx||j===nz;let x=HM.x0+i*S,z=HM.z0+j*S;
-  if(!edge){x+=(lpHash(i,j)-.5)*J;z+=(lpHash(j+.5,i+.3)-.5)*J}V.push([x,groundY(x,z),z])}
+  if(!edge){x+=(lpHash(i,j)-.5)*J;z+=(lpHash(j+.5,i+.3)-.5)*J}let y=groundY(x,z);
+  // beside ground a station has dressed, a big facet must not poke up through its fields: sit no higher than the dressed ground next to it
+  if(!edge)for(let k=0;k<16;k++){const r=k<8?.5:1,px=x+Math.cos(k*.785)*S*r,pz=z+Math.sin(k*.785)*S*r;if(siteKeep(px,pz))y=Math.min(y,groundY(px,pz)-.004)}
+  V.push([x,y,z])}
  const pos=[],col=[],c=new THREE.Color(),tmp=new THREE.Color();
  const SAND=0xf1dc9c,GRASS=[0xa6d35c,0x97c853,0x8bbf4c],FOREST=[0x6fae47,0x649f42],ROCK=[0xa3a39d,0x8f908c,0x9b9a94],SNOW=0xf3f5f7,
   SHALLOW=0x8fe0dc,MID=0x4cbcd6,DEEP=0x2b86c0;
@@ -38,7 +41,7 @@ function lpBuild(){
  LP.sea.onBeforeRender=()=>{LP.u.t.value=RM()?0:performance.now()/1e3};scene.add(LP.sea);
  lpTrees();LP.built=true}
 // low-poly woods: round broadleaf trees in the lowlands, cone conifers on higher ground, kept off towns, stations and roads
-function lpTrees(){const B=[],C=[],occ=(x,z)=>(HOME.g&&Math.hypot(x-HOME.x,z-HOME.z)<1.6)||(typeof isOcc==='function'&&isOcc(x,z))||(typeof onPlot==='function'&&onPlot(x,z));
+function lpTrees(){const B=[],C=[],occ=(x,z)=>(HOME.g&&Math.hypot(x-HOME.x,z-HOME.z)<1.6)||siteKeep(x,z)||(typeof isOcc==='function'&&isOcc(x,z))||(typeof onPlot==='function'&&onPlot(x,z));
  for(let k=0;k<40000&&B.length+C.length<7000;k++){const x=HM.x0+lpHash(k*.731,1.3)*(HW-1)*HST,z=HM.z0+lpHash(2.1,k*.517)*(HH-1)*HST,y=groundY(x,z);
   if(y<.42||y>1.7)continue;const n=lpHash(Math.floor(x/3),Math.floor(z/3));if(n<.55)continue;// woods come in patches
   if(occ(x,z))continue;(y>1.05?C:B).push([x,y,z,.7+lpHash(x,z)*.6])}

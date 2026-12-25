@@ -30,8 +30,8 @@ Working on the map? Start with the [handover](HANDOVER.md), [product vision](PRO
 - **Day and night** follow your clock, or the replayed time.
 - **Saved data:** a free GitHub Actions job (`.github/workflows/snapshot.yml`, running `tools/snapshot.py`) saves the
   latest figures every half hour to the `data` branch; the map falls back to it when Elexon can't be reached.
-- **Detailed stations:** Drax, Sizewell B, Hinkley Point C, Pembroke and Dinorwig are Blender models (`lm/stations.bin`),
-  loaded only when you fly close.
+- **Detailed stations:** Drax, Sizewell B, Hinkley Point C and Dinorwig are Blender models (`lm/stations.bin`),
+  loaded only when you fly close. Pembroke and Staythorpe are drawn by script on ground levelled and painted for them (`src/parts/sitekit.js` holds the shared tools).
 - **Welcome and About:** a loading screen, and an *About* panel (from the main menu or ☰ Menu) explaining Great Britain vs the UK, where each figure comes from, a glossary, credits, licences and privacy.
 - **Batteries:** twelve of the largest battery storage sites, modelled in Blender, show live charging (blue light
   strips) or discharging (green) from Elexon unit data; the stats bar shows the national battery figure from every
@@ -65,7 +65,7 @@ Working on the map? Start with the [handover](HANDOVER.md), [product vision](PRO
 - **Art style:** *Layers → Display → Art style* switches between *Miniature* (the default tilt-shift look) and
   *Illustrated*: flat banded colour and soft, simple shading, like a cel-shaded animation. Share links keep the
   style you're using. The 2D map keeps its own flat look.
-- **Models:** Pembroke sits directly on the terrain with planting and local paving. Many other stations sit on their own small raised plot with roads, trees and buildings drawn for their
+- **Models:** Pembroke sits directly on the terrain with planting and local paving, and Staythorpe on a flood plain beside the River Trent. Many other stations sit on their own small raised plot with roads, trees and buildings drawn for their
   type (domed reactors, gas turbine halls and stacks, biomass domes, converter halls, dams and pumped-storage
   reservoirs on raised terraces). Overhead lines bend around the plots. Substations are fenced
   yards, each town has a raised centre with miniature landmarks (London's and Glasgow's landmarks, river walls, roads, cars and people are detailed models made with Blender, each city downloaded only when you fly close) ringed by gable-roofed houses and glass office towers, the coast has foam, and tilting towards the
