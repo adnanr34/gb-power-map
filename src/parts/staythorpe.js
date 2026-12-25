@@ -363,3 +363,4 @@ function prepareStaythorpe(s,parts){
  const g=siteGroup(p,'Staythorpe site'),G=STAYG,ground=new THREE.Mesh(siteSheet(p.land,G.x,G.z,G.w,G.d,66,53,3),staythorpePaint());ground.receiveShadow=true;ground.renderOrder=-2;
  const water=staythorpeRiver(p.land);water.renderOrder=-1;g.add(ground,water);siteLayer(p,g,staythorpeShell,true);HEROS.meshes.push(...g.children);
 }
+DRAWN.staythorpe={stacks:STAY.stacks,lights:STAY.lights,prepare:prepareStaythorpe};

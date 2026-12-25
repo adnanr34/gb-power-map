@@ -1,12 +1,13 @@
 // Run against the audit build on localhost, like the other page.js tests.
-// node pembroke.js [Staythorpe]   the stations drawn by script; Pembroke if none is named
+// node pembroke.js [Staythorpe|Marchwood]   the stations drawn by script; Pembroke if none is named
 const assert = require('node:assert/strict');
 const page = require('./page');
 const NAME = process.argv[2] || 'Pembroke';
 // stacks as x and z, the width of the ground picture on low quality
 const WANT = {
  Pembroke: {stacks: [-660,-330,0,330,660].map(x => [x,1000,-610]), ground: 512},
- Staythorpe: {stacks: [-504,-416,6,94].map(z => [530,1000,z]), ground: 832}
+ Staythorpe: {stacks: [-504,-416,6,94].map(z => [530,1000,z]), ground: 832},
+ Marchwood: {stacks: [130,450].map(x => [x,1000,-399]), ground: 704}
 }[NAME];
 
 (async () => {
@@ -66,9 +67,29 @@ const WANT = {
    assert.ok(land.under > 0 && land.over < .03, 'the water lies on the land ' + JSON.stringify(land));
    assert.deepEqual(land.homes, [], 'no houses inside the station');
   }
+  if (NAME === 'Marchwood') {
+   const site = await p.evaluate(() => {
+    const w = __W(), s = w.SITES.find(s => s.name === 'Marchwood'), g = w.TG.gas.children.find(g => g.name === 'Marchwood site'), [near, far] = g.children.filter(c => c.isGroup), v = s.group.position.clone(), m = s.group.matrix.clone();
+    const h = (x, z) => {v.set(x*s.sc/1000, 0, z*s.sc/1000).applyMatrix4(s.group.matrixWorld); return w.siteLand(v.x, v.z)};
+    const yard = [], sea = [], wet = [], homes = [];
+    for (let x = -900; x <= 900; x += 150) {for (let z = -650; z <= 600; z += 125) yard.push(h(x, z)); if (Math.abs(x) < 700) sea.push(h(x, -1360))}
+    for (const im of [w.HOUSES[0], w.TOWERS[0]]) for (let i = 0; i < im.count; i++) {im.getMatrixAt(i, m); if (!m.elements[0] && !m.elements[2]) continue; v.setFromMatrixPosition(m); const q = s.group.worldToLocal(v.clone()).multiplyScalar(1000/s.sc); if (Math.abs(q.x) < 960 && q.z > -1300 && q.z < 640) homes.push([q.x|0, q.z|0])}
+    const n = o => {let k = 0; o.traverse(c => {if (c.geometry) k += c.geometry.index.count/3}); return k};
+    return {bump: Math.max(...yard) - Math.min(...yard), sea: Math.max(...sea), homes, near: near.visible, far: far.visible, tri: [n(near), n(far)]};
+   });
+   assert.ok(site.bump < .02, 'the yard is level ' + JSON.stringify(site));
+   assert.ok(site.sea < 0, 'there is water beside the quay ' + JSON.stringify(site));
+   assert.deepEqual(site.homes, [], 'no houses inside the station');
+   assert.ok(site.near && !site.far && site.tri[1] < site.tri[0] / 8, 'the plain copy is much lighter ' + JSON.stringify(site));
+   await zoom(45, 0);
+   assert.deepEqual(await p.evaluate(() => __W().TG.gas.children.find(g => g.name === 'Marchwood site').children.filter(c => c.isGroup).map(c => c.visible)), [false, true], 'the plain copy takes over at a distance');
+   await zoom(7, 2);
+   assert.deepEqual(await p.evaluate(() => __W().TG.gas.children.find(g => g.name === 'Marchwood site').children.filter(c => c.isGroup).map(c => c.visible)), [true, false]);
+   console.log('Marchwood ' + JSON.stringify(site));
+  }
   await p.evaluate(() => __W().setTod('night'));
   await p.waitForFunction(() => __W().nightGrp.gas_hero.visible);
-  assert.equal(await p.evaluate(() => __W().nightGrp.gas_hero.geometry.attributes.position.count), 9); // the red lights of both: Pembroke has five chimneys, Staythorpe four
+  assert.equal(await p.evaluate(() => __W().nightGrp.gas_hero.geometry.attributes.position.count), 11); // the red lights of all three: Pembroke has five chimneys, Staythorpe four, Marchwood two
   await p.click$('[data-t="gas"]');
   await p.waitForFunction(() => !__W().nightGrp.gas_hero.visible);
   assert.ok((await plumes()).every(e => !e.active));

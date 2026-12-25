@@ -1,6 +1,6 @@
 # Phase 5 plan: infrastructure
 
-Status: **approved by the owner on 25 December 2026, starting with stage 1.** Stage 1 is built as v0.19.4 with option B (stations overhead; wind, solar and batteries buried) and approved for publication on 25 December 2026. Each later stage still needs the owner's go-ahead, and each release needs explicit permission to publish, as [TEAM.md](TEAM.md) says.
+Status: **approved by the owner on 25 December 2026, starting with stage 1.** Stage 1 was published as v0.19.4. The owner brought stage 2 forward, ahead of v1.0, and chose the Marchwood design from pictures. The owner was sent a private version of the pilot, then approved it for publication as v0.19.5. The other gas stations still need their own go-ahead. Each later stage still needs the owner's go-ahead, and each release needs explicit permission to publish, as [TEAM.md](TEAM.md) says.
 
 ## The goal
 Every piece of Britain's electricity system on the map looks like what it is, sits in its landscape and visibly joins the grid.

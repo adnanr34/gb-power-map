@@ -33,7 +33,8 @@ The owner chose Claude’s **Model B** blind as the visual benchmark only. Prese
 
 ### Current responsibilities
 
-- **Claude Code leads phases 5 and 6**, infrastructure and landscape together. The proposed first pilot is Staythorpe on `claude/infrastructure-landscape-staythorpe`. Check whether work has started before creating a branch. Present a site-specific plan and wait for the owner's go-ahead. Compare terrain, roads, planting, lighting, selection and performance against the existing site. Preserve Pembroke. A pilot does not authorise rollout across the gas fleet.
+- **Claude Code leads phases 5 and 6**, infrastructure, landscape and environment, from the latest main. Staythorpe (v0.19.2), smaller models (v0.19.3), grid connections (v0.19.4) and Marchwood on its waterfront (v0.19.5) are published. [PHASE5](PHASE5.md) gives the order. Avoid unrelated interface changes, tell the owner about any change that affects the shared interface or camera, and get approval before publishing.
+- **The rebrand** to “What Powers the UK?” and its interface redesign are a private prototype led by ChatGPT, built on v0.19.4 (owner update after v0.19.4). ChatGPT brings later published releases into it. Leave names, titles and interface to that work. No extra review or handover is needed.
 - **ChatGPT leads the interface and journey.** For issue 2, compare three layouts using matched views before implementation. Treat 80% map visibility as an aim. Preserve accessibility, search, selection, live controls and 2D. Keep changes separate from Claude’s model work.
 - Protect the existing v1.0 commitments. Observe three to five real visitors, address obstacles, aim for at least 90% correct taps and clicks and verify connected, visible lines. Run the scheduled v0.20.0 audit. Preserve the six simulated perspectives, the backlog and checks A–C.
 

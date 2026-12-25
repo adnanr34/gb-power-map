@@ -535,17 +535,17 @@ async function lmCity(name){const C=LMC[name];if(!C||C.state)return;C.state='loa
 // fetch a detailed city once the camera comes within reach of it
 function lmNear(){for(const n in LMC){const C=LMC[n];if(!C.state&&camera.position.distanceTo(new THREE.Vector3(C.x,C.y,C.z))<C.R+24)lmCity(n)}}
 // hero power stations: their own buildings stay in one small group per site, swapped for a detailed Blender model when the camera comes close
-const HERO={'Drax':'drax','Sizewell B':'sizewell','Hinkley Point C':'hinkley','Pembroke':'pembroke','Dinorwig':'dinorwig','Staythorpe':'staythorpe'},HEROS={state:null,err:null,meshes:[]};
+const HERO={'Drax':'drax','Sizewell B':'sizewell','Hinkley Point C':'hinkley','Pembroke':'pembroke','Dinorwig':'dinorwig','Staythorpe':'staythorpe','Marchwood':'marchwood'},HEROS={state:null,err:null,meshes:[]};
 // the hero sites' own buildings join the normal per-type merge; we only note where they sit in it, so they can be flattened away later
 const HEROSET=new Set(),HERORANGES=[];
 function heroPrep(s){s.hero={key:HERO[s.name]};for(const c of s.group.children.slice(s.group.userData.n0||0))c.traverse(o=>{if(o.isMesh&&o.material!==hitMat)HEROSET.add(o)})}
 async function heroLoad(){if(HEROS.state)return;HEROS.state='loading';
  try{const{H,G}=await lmGet('lm/stations.bin');const S=SITES.filter(s=>s.hero);
-  G.staythorpe=[];H.staythorpe={em:STAY.stacks.map(([x,z])=>[x/1000,1,z/1000])};// drawn by script, so it isn't in the file
+  for(const k in DRAWN){G[k]=[];H[k]={em:DRAWN[k].stacks.map(([x,z])=>[x/1000,1,z/1000])}}// drawn by script, so they aren't in the file
   const miss=S.filter(s=>!G[s.hero.key]).map(s=>s.hero.key);if(miss.length)throw new Error('missing '+miss);
   const B={},avi={},M4=new THREE.Matrix4(),L4=new THREE.Matrix4();
   for(const s of S){const k=s.hero.key;s.group.updateMatrixWorld(true);/* 'fuel' parts take the station's colour from the key */M4.copy(s.group.matrixWorld).multiply(L4.makeTranslation(0,.031,0)).multiply(new THREE.Matrix4().makeScale(s.sc,s.sc,s.sc));
-   if(k==='pembroke')preparePembroke(s,G[k]);if(k==='staythorpe')prepareStaythorpe(s,G[k]);
+   if(k==='pembroke')preparePembroke(s,G[k]);if(DRAWN[k])DRAWN[k].prepare(s,G[k]);
    for(const[mk,geo]of G[k]){
     if(k==='pembroke'&&['clad','cladB','roof'].includes(mk))continue;
     const kk=s.t+'|'+(SM[mk]||mk==='fuel'?mk:'clad');(B[kk]=B[kk]||[]).push(geo.clone().applyMatrix4(M4))}
