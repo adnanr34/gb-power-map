@@ -71,6 +71,7 @@ Each script takes `width height tag`. It writes screenshots to `src/tests/out/` 
 | `widths.js` | Eight screen widths, every journey moment: nothing runs off the side (`node widths.js live.json`; about two minutes) |
 | `settings_a11y.js` | Settings in the menu and panel, axe, Tab trap, Esc |
 | `pembroke.js` | The stations drawn by script: detail levels, steam, chimney lights and the gas filter (`node pembroke.js`, then `node pembroke.js Staythorpe`, which also checks the river runs downhill and no house stands in the yard) |
+| `sizes.js` | Sites don't overlap, stand on land and stay near their real places; solar farms keep all their panels; near-miss taps; how close the camera goes (quick) |
 | `perf.js` | Triangles and draw calls against the speed budget in ROADMAP.md |
 | `replay_text.js` | Replay text and the no-data note |
 | `lite_map.js` | The 2D lite map |
@@ -153,6 +154,8 @@ Code:
 - A button that keeps the visitor in the same moment must give keyboard focus back to itself (`SAY.fid`).
 - Labels on the map (`TAGS`) only name places that can be seen, so check each screen size for missing ones as well as colliding ones.
 - If a pop-out gets taller than its scene's `low` allows, it covers the glowing spot, and scene 2 has no other way on. Try the small phones on the 2D map too (`closer.js 320 640 s live.json lite`).
+- How big everything is drawn is `SIZE` in `template.html` (stations, closed stations, towns, pylons, substations, turbines, solar). Change it there, then run `sizes.js`: it checks nothing overlaps, stands in the sea, loses panels or is hard to tap.
+- Separating crowded sites (`declump`) once checked only that a site's middle stayed on land, so 13 of them hung over the sea. It counts wet corners now.
 - Stations drawn by script (`pembroke.js`, `staythorpe.js`) share the tools in `sitekit.js`: shapes, painted ground, detail levels and night light. Add a new one there and in `HERO` (`landmarks.js`), not by copying a file.
 - Before drawing a real station, look at the site plan in its environmental permit (often on the last pages) and at real photographs. Staythorpe was built once from the permit's words alone, with the wrong layout, and had to be rebuilt.
 - To draw something at an angle, use `K.turn(x,z,angle,draw)` in `sitekit.js`: draw it round 0, 0 as if it faced the front. Add a row of small `solids` for its shading, because those can't be turned.

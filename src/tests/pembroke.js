@@ -29,6 +29,7 @@ const WANT = {
     const w = __W(), site = w.SITES.find(s => s.name === NAME);
     w.controls.target.copy(site.group.position);
     w.camera.position.copy(site.group.position);
+    distance *= w.SIZE.site; // smaller models show their detail from closer
     w.camera.position.y += distance * .6;
     w.camera.position.z += distance * .8;
     w.controls.update();

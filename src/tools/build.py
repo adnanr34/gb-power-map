@@ -126,16 +126,16 @@ rep("s.parts=route([[s.x,s.z],[n.x,n.z]],'dc',.06,1,{site:s})", "s.parts=route([
 rep("s.parts=[...route([[s.cx,s.cz],[s.x,s.z]],'dc',.08,1.5,{site:s}),...route([[s.x,s.z],[n.x,n.z]],'ug',.06,1,{site:s})]", "s.parts=[...route([[s.cx,s.cz],[s.x,s.z]],'dc',.05,1.2,{site:s}),...route([[s.x,s.z],[n.x,n.z]],'ug',.04,.9,{site:s})]")
 rep("P3.push([(x+x2)/2,(ys[i]+ys[i+1])/2-.16,(z+z2)/2])", "P3.push([(x+x2)/2,(ys[i]+ys[i+1])/2-.22,(z+z2)/2])")
 a = t.index(" const pg=merge([new THREE.CylinderGeometry(.02,.08,1,4)"); b = t.index("scene.add(pylons.mesh);", a) + len("scene.add(pylons.mesh);")
-t = t[:a] + " const pg=pylonGeo(),pm=toy(0x8e959a,{roughness:.55,metalness:.3,envMapIntensity:.3}),m=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler();\n pylonThin();pylons.mesh=new THREE.InstancedMesh(pg,pm,pylons.length);pylons.mesh.castShadow=true;pylons.forEach(([x,y,z,h,big,yaw],i)=>{const s=big?1.25:1;m.compose(new THREE.Vector3(x,y,z),q.setFromEuler(e.set(0,yaw||0,0)),new THREE.Vector3(s,h,s));pylons.mesh.setMatrixAt(i,m)});scene.add(pylons.mesh);" + t[b:]
+t = t[:a] + " const pg=pylonGeo(),pm=toy(0x8e959a,{roughness:.55,metalness:.3,envMapIntensity:.3}),m=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler();\n pylonThin();pylons.mesh=new THREE.InstancedMesh(pg,pm,pylons.length);pylons.mesh.castShadow=true;pylons.forEach(([x,y,z,h,big,yaw],i)=>{const s=(big?1.25:1)*SIZE.pylon;m.compose(new THREE.Vector3(x,y,z),q.setFromEuler(e.set(0,yaw||0,0)),new THREE.Vector3(s,h,s));pylons.mesh.setMatrixAt(i,m)});scene.add(pylons.mesh);" + t[b:]
 rep("if(isLand(x,z))pylons.push([x,groundY(x,z),z,ys[i]-groundY(x,z),r>.09]);", "if(isLand(x,z)&&!onPlot(x,z)){const[px,pz]=pts[Math.min(i+1,pts.length-1)],[qx,qz]=pts[Math.max(i-1,0)];pylons.push([x,groundY(x,z),z,ys[i]-groundY(x,z),r>.04,Math.atan2(px-qx,pz-qz)])}")
 a = t.index(" const sg=hexCap(.3,.05,.04,24)"); b = t.index("n.y=y}", a)
 t = t[:a] + """ const SG=subGeos(),grav=toy(0xb7b1a3,{roughness:1,envMapIntensity:.04}),sm=[toy(0xa59f92,{roughness:.95}),grav,toy(0xa59f92)],dk=toy(0x4a5157,{roughness:.7}),st=toy(0x9aa1a6,{roughness:.45,metalness:.35}),hut=toy(0xd9d4c8,{roughness:.85});
  const SMAT={slab:SM.conc2,lawn:SM.lawn,grav,fence:st,dark:dk,white:SM.white,steel:st,hut,win:SM.win,roof:SM.roof};
  const subs=SG.map(([k,g])=>[g,SMAT[k]]).map(([g,mt])=>{const im=new THREE.InstancedMesh(g,mt,nodeList.length);im.castShadow=im.receiveShadow=true;scene.add(im);return im});
- const sm4=new THREE.Matrix4(),sq=new THREE.Quaternion(),se=new THREE.Euler(),sv=new THREE.Vector3(1,1,1);
+ const sm4=new THREE.Matrix4(),sq=new THREE.Quaternion(),se=new THREE.Euler(),sv=new THREE.Vector3(1,1,1).multiplyScalar(SIZE.sub);
  for(const n of nodeList){let y=groundY(n.x,n.z);for(const[a,b]of[[.3,0],[-.3,0],[0,.25],[0,-.25]])y=Math.max(y,groundY(n.x+a,n.z+b));y=Math.max(y,.1);
   sm4.compose(new THREE.Vector3(n.x,y,n.z),sq.setFromEuler(se.set(0,hash(n.x,n.z)*Math.PI,0)),sv);subs.forEach(im=>im.setMatrixAt(n.i,sm4));
-  const h=new THREE.Mesh(new THREE.CylinderGeometry(.6,.6,1.6,6).translate(0,.5,0),hitMat);h.position.set(n.x,y,n.z);h.userData.node=n;scene.add(h);hits.push(h);""" + t[b:]
+  const h=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,1.1,6).translate(0,.35,0),hitMat);h.position.set(n.x,y,n.z);h.userData.node=n;scene.add(h);hits.push(h);""" + t[b:]
 a = t.index('/* ---------- cables and lines ---------- */')
 t = t[:a] + part('grid.js') + t[a:]
 # night lighting: continuous time of day from the viewer's clock, night lights, dimmer lines at night

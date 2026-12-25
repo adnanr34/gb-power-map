@@ -4,7 +4,19 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the main menu and About panel follows the latest numbered release.
 
-## v0.19.2 · Staythorpe and the River Trent · 25 December 2026
+## v0.19.3 · Room to breathe · draft, not published
+
+The map was crowded, so the models are smaller and more of the country shows between them.
+- **Smaller models:** power stations, battery sites, cable stations, towns, houses and pylons are about a third smaller. Wind turbines and solar farms are a quarter smaller, and substations a fifth.
+- **Closed coal stations** are now less than half their old size, so working stations stand out. They're still there to select.
+- **Nearer their real places:** fewer sites have to be moved apart, and fewer hang over the shoreline.
+- **Solar farms** keep all their panels. Seven of the eight were missing some where a town or station was in the way, and the South East and Lincolnshire farms had none at all.
+- **Easier to tap:** a tap that just misses a small station or substation now picks it.
+- **Closer views:** you can zoom in closer, and searching for a station or town flies nearer.
+
+Sizes still follow each station's capacity, never its live output.
+
+## v0.19.2 · Staythorpe and the River Trent · [PR 10](https://github.com/adnanr34/gb-power-map/pull/10) · [98b8723](https://github.com/adnanr34/gb-power-map/commit/98b8723d7b43c02e8d16614ab4a0c65a4d89b8de)
 
 Staythorpe in Nottinghamshire has been rebuilt to follow the real site plan and photographs, with the countryside around it.
 - **The station:** two large pale halls, each shared by two units, and four bare metal chimneys standing in two close pairs. Three long banks hold 28 cooling fans, two big white tanks stand beside the chimneys, and the old brick pump house sits on its arches above the river. The chimneys now have only a light wisp, because the site was designed to avoid visible plumes.

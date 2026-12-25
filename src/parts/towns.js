@@ -11,13 +11,13 @@ const towCanvas=document.createElement('canvas');towCanvas.width=16;towCanvas.he
 const tMat=toy(0xffffff,{roughness:.4,map:new THREE.CanvasTexture(towCanvas),emissive:0xffc36b,emissiveMap:new THREE.CanvasTexture(towGlow),emissiveIntensity:0});
 const capMat=toy(0x6f767c,{roughness:.8}),chimMat=toy(0x8a5a48,{roughness:.9});
 function buildCities(){const H=[],T=[];
- for(const c of CITIES.concat(XTOWNS)){const[name,lon,lat,w]=c;const R=clamp(.5+.08*w,.56,1.3),pz=buildPlaza(name,...P(lon,lat),R),x=pz.x,z=pz.z,y0=pz.y,n=Math.round(6+w*7),sp=.26,grid=hash(x,z)*Math.PI,r0=R+.1;
+ for(const c of CITIES.concat(XTOWNS)){const[name,lon,lat,w]=c;const R=SIZE.town*clamp(.5+.08*w,.56,1.3),pz=buildPlaza(name,...P(lon,lat),R),x=pz.x,z=pz.z,y0=pz.y,n=Math.round(6+w*7),sp=.26*SIZE.town,grid=hash(x,z)*Math.PI,r0=R+.1*SIZE.town,Z=SIZE.town;
   for(let i=0;i<n;i++){const r=r0+sp*.8*Math.sqrt(i+.3),a=i*2.39996,px=x+Math.cos(a)*r,pz=z+Math.sin(a)*r,t=tileAt(px,pz);if(!t||!t.land)continue;
    // streets run on a loose grid, so buildings mostly share an orientation
    const rot=grid+(rnd()<.8?0:Math.PI/2)+(rnd()-.5)*.15;
-   if(w>=1.5&&i<n*.22){const h=(.5+rnd()*.6*Math.min(w/3,1.6))*.55;T.push([px,t.top,pz,.17+rnd()*.05,h,.15+rnd()*.04,rot])}
-   else{const hw=.14+rnd()*.06,h=(.22+rnd()*.12)*.6;H.push([px,t.top,pz,hw,h,.13+rnd()*.04,rot,i])}}
-  occ(x,z,r0+sp*.8*Math.sqrt(n)+.2);c.x=x;c.z=z;c.top=Math.max(groundY(x,z)+(.55+Math.min(w,4)*.3),y0+.5*R/.5)}
+   if(w>=1.5&&i<n*.22){const h=Z*(.5+rnd()*.6*Math.min(w/3,1.6))*.55;T.push([px,t.top,pz,Z*(.17+rnd()*.05),h,Z*(.15+rnd()*.04),rot])}
+   else{const hw=Z*(.14+rnd()*.06),h=Z*(.22+rnd()*.12)*.6;H.push([px,t.top,pz,hw,h,Z*(.13+rnd()*.04),rot,i])}}
+  occ(x,z,r0+sp*.8*Math.sqrt(n)+.2*Z);c.x=x;c.z=z;c.top=Math.max(groundY(x,z)+(.55+Math.min(w,4)*.3)*Z,y0+.5*R/.5)}
  finishPlazas();
  const gable=new THREE.ExtrudeGeometry(new THREE.Shape([new THREE.Vector2(-.58,0),new THREE.Vector2(.58,0),new THREE.Vector2(0,.5)]),{depth:1.1,bevelEnabled:false}).translate(0,0,-.55);
  const I=(g,mt,n,sh=true)=>{const im=new THREE.InstancedMesh(g,mt,n);im.castShadow=sh;im.receiveShadow=true;scene.add(im);return im};

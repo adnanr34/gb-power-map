@@ -204,7 +204,7 @@ function updateSites(){
   if(!TG[p.s.t].visible)continue;
   const d=camera.position.distanceTo(p.s.group.position),night=U_NIGHT.value;
   p.light.opacity=night;p.light.visible=night>.01;if(p.tick)p.tick();
-  for(const[key,limit,build,shadow]of p.layers){
+  for(const[key,far,build,shadow]of p.layers){const limit=far*SIZE.site;// smaller models show their detail from closer, at the same size on the screen
    let g=p.drawn[key];
    if(!g){
     if(d>=limit)continue;
