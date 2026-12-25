@@ -1,0 +1,281 @@
+// Exploration uses the existing map, fuel symbols, data and sheet controls.
+// The journey retains its own controls and camera choreography.
+function fuelBadge(k){
+ const base=k==='off'?'M3 20q2 2 4 0t4 0t4 0t4 0':k==='on'?'M3 21l9-3 9 3':'';
+ const art=base?MIXI(k).replace('</svg>',`<path d="${base}" fill="none" stroke-width="1.7"/></svg>`):MIXI(k);
+ return `<span aria-hidden="true" class="fuel fuel-${k}" style="--fuel:${META[k].c};--pen:${mixInk(META[k].c)}">${art}</span>`;
+}
+function readingTime(){
+ if(state.scen!=='live')return 'Simulation';
+ const d=VIEW||LIVE;
+ if(!d)return 'Loading';
+ const date=t=>new Date(t).toLocaleDateString('en-GB',{timeZone:'Europe/London'});
+ const status=VIEW?'Replay':liveSrc!=='direct'?'Saved':Date.now()-Date.parse(d.at)>1200000?'Latest':'Live';
+ return status+' '+ukTime(d.at,date(d.at)!==date(Date.now()));
+}
+function renderDock(){
+ if(!R.byType)return;
+ const bt=R.byType,positive=k=>Math.max(0,bt[k]||0);
+ const sorted=order.filter(k=>positive(k)>0).sort((a,b)=>positive(b)-positive(a));
+ const total=sorted.reduce((n,k)=>n+positive(k),0);
+ const wind=positive('on')+positive('off'),lead=sorted[0]||'oth',isWind=wind>=positive(lead);
+ const name=isWind?'wind':lead==='ic'?'imports':lead==='hyd'?'hydro':META[lead].name.toLowerCase();
+ const title=total?Math.round((isWind?wind:positive(lead))*100/total)+'% '+name:'GB supply';
+ const symbol=isWind?fuelBadge('off'):fuelBadge(lead);
+
+ $('glance').innerHTML=symbol+`<span><b>${title}</b><small>${readingTime()}</small></span>
+  <span class="load"><b>${gw(R.demand)} GW</b><small>Demand</small></span>
+  <span class="leaders">${sorted.slice(0,4).map(fuelBadge).join('')}</span>`;
+ const sim=state.scen!=='live';
+ $('quickReplay').textContent=sim?'Return to live':'24h replay';
+ $('energyReplay').textContent=sim?'What if…':!$('rp').hidden?'Back to replay':'24h replay';
+ $('goLive').textContent=sim||VIEW?'Return to live':liveSrc==='direct'?'Refresh data':'Try live data';
+ $('extraStats').innerHTML=$('stats').innerHTML;
+ $('moreNote').textContent=[$('headline').textContent,$('wash').hidden?'':$('wash').textContent,$('live').hidden?'':$('live').textContent].filter(Boolean).join(' ');
+}
+function energyRows(rows,v,gen,pc,low,ren,nm,f1){
+ $('sourceTime').textContent=state.scen==='live'?readingTime()+' UK · Elexon':SCEN[state.scen].label+' · Simulation';
+ $('energySum').innerHTML=`<b>${gw(gen)} GW supply</b><span>${f1(pc(low))}% low-carbon</span><span>${f1(pc(ren))}% renewable</span>`;
+ $('sources').innerHTML=rows.filter(k=>v(k)>0).map(k=>{
+  const p=pc(v(k));
+  return `<li>${fuelBadge(k)}<strong>${nm(k)}</strong><span>${gw(v(k))} GW</span><b>${f1(p)}%</b>
+   <div aria-hidden="true"><i style="width:${p}%;background:${META[k].c}"></i></div></li>`;
+ }).join('');
+}
+let energyReturn=null;
+function moreFigures(open){
+ $('bar').classList.toggle('allData',open);
+ $('moreTools').hidden=!open;
+ $('allFigures').setAttribute('aria-expanded',open);
+ $('allFigures').textContent=open?'‹ Back to summary':'All sources, flows and notes  ›';
+ $('bar').scrollTop=0;
+}
+function openEnergy(e){
+ for(const id of PANELS)if(!$(id).hidden)toggle(id,false);
+ renderDock();energyReturn=e.currentTarget;
+ $('energy').hidden=false;
+ $('mixMore').hidden=false;
+ $('glance').setAttribute('aria-expanded','true');
+ $('openEnergy').setAttribute('aria-expanded','true');
+ moreFigures(false);
+ renderMix();
+ $('fold').focus({preventScroll:true});
+}
+function closeEnergy(focus=false){
+ if($('energy').hidden)return;
+ $('energy').hidden=true;
+ $('mixMore').hidden=true;
+ moreFigures(false);
+ $('glance').setAttribute('aria-expanded','false');
+ $('openEnergy').setAttribute('aria-expanded','false');
+ if(focus)energyReturn?.focus({preventScroll:true});
+}
+function showScenarios(){
+ closeEnergy();
+ const dialog=$('experiments');
+ dialog.append($('hudBody'));
+ $('hudBody').hidden=false;
+ scenOpen(true);
+ dialog.showModal();
+}
+function setReading(open){
+ const card=$('card');
+ if(!open){card.classList.remove('notesOpen');const notes=$('cardBody').querySelector('details');if(notes)notes.open=false}
+ card.classList.toggle('reading',open);
+ card.scrollTop=0;
+ $('siteDetails').setAttribute('aria-expanded',open);
+ $('siteDetails').textContent=open?'Back':'Site details';
+}
+function siteSummary(){
+ const s=selected,body=$('cardBody'),site=s?.t&&s.mw!==undefined;
+ const name=body.querySelector('h2')?.textContent||s.name||'Selection';
+ const type=body.querySelector('.ct')?.textContent||'Region';
+ const values=body.querySelectorAll('.kv b');
+ let info='';
+ if(site){
+  const label=state.scen!=='live'?'simulated':s.t==='ic'?'':s.units?'declared':'estimated';
+  info=s.status&&['closed','build'].includes(s.status)?stName[s.status]:
+   [values[1]?.textContent,label].filter(Boolean).join(' ');
+  info+=' · '+fmt(s.mw)+' MW capacity';
+ }
+ $('siteLabel').innerHTML=`<div>${site?fuelBadge(s.t):''}<div><small>${esc(type)} · ${readingTime()}</small><h2>${esc(name)}</h2></div></div>${info?'<strong>'+esc(info)+'</strong>':''}`;
+ $('siteDetails').textContent=$('card').classList.contains('reading')?'Back':site?'Site details':'Details';
+ $('findNode').hidden=!(site&&NI[s.n]);
+ if(site&&!tourOpen()){
+  // Preserve the actual glossary, unit definitions and link metadata.
+  const rows=body.querySelectorAll('.kv'),output=rows[1];
+  const notes=document.createElement('details');
+  notes.innerHTML='<summary>How it works and data sources</summary>';
+  notes.open=$('card').classList.contains('notesOpen');
+  notes.ontoggle=()=>{if(notes.isConnected)$('card').classList.toggle('notesOpen',notes.open)};
+  if(output)output.firstElementChild.textContent=state.scen!=='live'?'Simulated output':s.t==='ic'?'Flow':s.units?'Declared output':'Estimated output';
+  for(const p of body.querySelectorAll('p.mute')){
+   if(p.textContent.startsWith('Live from Elexon'))p.textContent=p.textContent.replace('Live from','From');
+   if(p.textContent.startsWith('Live flow'))p.textContent='Flow on this link from Elexon.';
+  }
+  for(const child of [...body.children])if(child!==rows[0]&&child!==output&&!child.matches('h2,.ct'))notes.append(child);
+  body.append(notes);
+ }
+}
+// Retain the camera only for automatic framing. A visitor's own move wins.
+let beforeFocus=null;
+function rememberMap(){
+ if(tourOpen()||beforeFocus)return;
+ beforeFocus=LITE.on?{lite:{...LITE.V}}:{pos:camera.position.clone(),target:controls.target.clone()};
+}
+function leaveSite(){
+ const saved=beforeFocus;
+ beforeFocus=null;
+ if(!saved||tourOpen())return;
+ if(LITE.on&&saved.lite){Object.assign(LITE.V,saved.lite);LITE.dirty=true}
+ if(!LITE.on&&saved.pos){
+  tween={t:RM()?1:0,ft:controls.target.clone(),fp:camera.position.clone(),tt:saved.target,tp:saved.pos};
+ }
+}
+function fitSelection(){
+ if(!selected||tourOpen()||selected.x===undefined)return;
+ if(LITE.on){
+  const [,y]=liteS(selected.x,selected.z);
+  if(y>$('card').getBoundingClientRect().top-24){
+   rememberMap();LITE.V.x=selected.x;LITE.V.z=selected.z;liteClamp();LITE.dirty=true;
+  }
+  return;
+ }
+ if(tween)return;
+ const p=new THREE.Vector3(selected.x,selected.y||0,selected.z).project(camera);
+ const top=$('card').getBoundingClientRect().top;
+ if((1-p.y)*innerHeight/2>top-24){
+  rememberMap();
+  flyTo(selected.x,selected.z,camera.position.distanceTo(controls.target),controls.getPolarAngle());
+ }
+}
+function focusStation(s){
+ rememberMap();
+ const close=s.hero&&s.t!=='off';
+ flyTo(s.x,s.z,close?(mob()?9:7):s.t==='off'?26:14,close ? .94 : .9);
+}
+function stepZoom(factor){
+ beforeFocus=null;
+ if(LITE.on){liteZoom(1/factor,innerWidth/2,innerHeight/2);return}
+ tween=null;
+ const off=camera.position.clone().sub(controls.target);
+ camera.position.copy(controls.target).add(off.setLength(clamp(off.length()*factor,controls.minDistance,controls.maxDistance)));
+ controls.update();
+}
+// Keep native scrolling until a vertical drag starts at the top of a sheet.
+function bindSheetSwipe(el){
+ const mix=el.id==='bar',reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ let drag=null,settle=null;
+ function reset(){
+  drag=null;
+  el.style.removeProperty('translate');
+ }
+ el.addEventListener('touchstart',e=>{
+  reset();
+  if(e.touches.length!==1||tourOpen()||el.scrollTop>0||
+     e.target.closest('input,select,textarea,#rp')||
+     (mix&&$('energy').hidden&&!$('rp').hidden))return;
+  const {clientX:x,clientY:y}=e.touches[0];
+  const expanded=mix?!$('energy').hidden:el.classList.contains('reading');
+  drag={x,y,expanded,dy:0};
+ },{passive:true});
+ el.addEventListener('touchmove',e=>{
+  if(!drag)return;
+  if(!e.cancelable||e.touches.length!==1)return reset();
+  const dx=e.touches[0].clientX-drag.x,dy=e.touches[0].clientY-drag.y;
+  if(!drag.active){
+   if(Math.max(Math.abs(dx),Math.abs(dy))<5)return;
+   if(Math.abs(dx)>=Math.abs(dy)||el.scrollTop>0||
+      (dy<0&&drag.expanded)||(dy>0&&mix&&!drag.expanded))return reset();
+   settle?.cancel();
+   drag.active=true;
+   drag.sign=Math.sign(dy);
+  }
+  e.preventDefault();
+  drag.dy=drag.sign* Math.max(0,dy*drag.sign);
+  // Resist lifting the compact card away from the bottom edge.
+  drag.offset=drag.dy<0?Math.max(-48,drag.dy*.45):drag.dy;
+  el.style.translate='0 '+drag.offset+'px';
+ },{passive:false});
+ el.addEventListener('touchcancel',reset);
+ el.addEventListener('touchend',e=>{
+  const swipe=drag;
+  reset();
+  if(!swipe?.active||tourOpen())return;
+  if(e.cancelable)e.preventDefault(); // Don't also tap a button under the finger.
+  const previous=el.getBoundingClientRect().top+swipe.offset;
+  if(Math.abs(swipe.dy)>=32){
+   if(swipe.dy<0){
+    if(mix)$('openEnergy').click();
+    else setReading(true);
+   }else if(mix)closeEnergy(true);
+   else $('close').click();
+  }
+  if(!reduce.matches&&el.offsetHeight){
+   const delta=previous-el.getBoundingClientRect().top;
+   settle=el.animate([{translate:'0 '+delta+'px'},{translate:'0 0'}],
+    {duration:190,easing:'ease-out'});
+  }
+ },{passive:false});
+}
+
+function buildExplorer(){
+ const q=$('q'),dialog=$('experiments');
+ $('brand').innerHTML=fuelBadge('off')+'What Powers the UK?';
+
+ $('replayMix').onclick=openEnergy;
+ $('hud').insertBefore($('qbox'),$('hud').querySelector('.row'));
+ $('menuBtn').setAttribute('aria-label','Menu');
+
+
+ const placeholder=()=>q.placeholder=innerWidth<355||parseFloat(getComputedStyle(document.documentElement).fontSize)>20?'Search':mob()?'Town or station':'Find a town, station or substation';
+ placeholder();addEventListener('resize',placeholder);
+ q.addEventListener('focus',()=>{closeEnergy();for(const id of PANELS)if(!$(id).hidden)toggle(id,false)});
+ const moved=()=>{beforeFocus=null};
+ controls.addEventListener('start',moved);
+ for(const event of ['pointerdown','wheel'])$('lite').addEventListener(event,moved);
+ addEventListener('keydown',e=>{if(!e.target.matches('input,select')&&/^(Arrow.+|[wasd+_=\-])$/i.test(e.key))moved()});
+ $('nearer').onclick=()=>stepZoom(.75);
+ $('further').onclick=()=>stepZoom(1/.75);
+ for(const id of ['glance','openEnergy','siteMix'])$(id).onclick=openEnergy;
+ $('fold').onclick=()=>closeEnergy(true);
+ $('allFigures').onclick=()=>moreFigures($('moreTools').hidden);
+ $('flows').onclick=()=>{closeEnergy(true);toggle('icpanel',true)};
+ $('mixShare').onclick=share;
+ $('siteDetails').onclick=()=>setReading(!$('card').classList.contains('reading'));
+ $('findNode').onclick=()=>{rememberMap();const node=NI[selected.n];select({node});cardFly();$('siteDetails').focus()};
+ $('close').onclick=()=>{select(null);$(LITE.on?'lite':'c').focus({preventScroll:true})};
+ dialog.onclose=()=>{$('hud').append($('hudBody'));scenOpen(false);syncUI();$('menuBtn').focus()};
+ $('scen').addEventListener('click',e=>{if(!dialog.open)return;$('hudBody').hidden=false;if(e.target.dataset.s==='live')dialog.close()});
+ const backLive=()=>{rpOpen(false);$('scen').querySelector('[data-s=live]').click()};
+ $('quickReplay').onclick=()=>state.scen==='live'?rpOpen():backLive();
+ $('energyReplay').onclick=()=>{
+  if(state.scen!=='live'){showScenarios();return}
+  closeEnergy();rpOpen(true);$('rpClose').focus();
+ };
+ $('goLive').onclick=async()=>{
+  if(VIEW||state.scen!=='live'){backLive();closeEnergy(true);return}
+  const b=$('goLive');b.disabled=true;b.textContent='Checking…';
+  try{await refreshLive()}finally{b.disabled=false;renderDock();toast(liveSrc==='direct'?readingTime():'Live unavailable · '+readingTime())}
+ };
+ $('rpClose').addEventListener('click',()=>{if(!tourOpen())requestAnimationFrame(()=>$(selected?'siteMix':'openEnergy').focus())});
+ // The handle is optional. All sheet states have visible keyboard controls too.
+ for(const id of ['bar','card']){
+  const el=$(id);let startY=null;
+  bindSheetSwipe(el);
+  el.addEventListener('pointerdown',e=>{
+   if(e.pointerType==='touch')return;
+   if(tourOpen()||e.target.closest('button,input,a')||e.clientY-el.getBoundingClientRect().top>28)return;
+   startY=e.clientY;el.setPointerCapture(e.pointerId);
+  });
+  el.addEventListener('pointercancel',()=>startY=null);
+  el.addEventListener('pointerup',e=>{
+   if(startY===null)return;
+   const dy=e.clientY-startY;startY=null;
+   if(Math.abs(dy)<35)return;
+   if(id==='bar'){if(dy>0)closeEnergy(true);else if($('energy').hidden)$('openEnergy').click()}
+   else if(dy>0&&!el.classList.contains('reading'))$('close').click();
+   else setReading(dy<0);
+  });
+ }
+}

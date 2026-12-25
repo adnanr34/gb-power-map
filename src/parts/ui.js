@@ -32,6 +32,7 @@ function hudStart(){let c=null,seen=null;try{c=localStorage.getItem('gbmap.hud')
  if(innerWidth<=700||innerHeight<=500)return false;return c?c==='1':!seen}
 const tight=()=>mob()||!state.ui.hud; // search is behind its icon
 function toggle(id,open){const el=$(id),btn=$(id+'Btn'),o=open??el.hidden;
+ if(o&&!tourOpen())closeEnergy();
  if(o)for(const p of PANELS)if(p!==id&&!$(p).hidden)toggle(p,false);
  if(o!==el.hidden){syncSheet();return}
  el.hidden=!o;if(btn)btn.setAttribute('aria-expanded',o);el.style.transform='';
@@ -44,9 +45,9 @@ function syncSheet(){const any=PANELS.some(p=>!$(p).hidden);$('scrim').hidden=!(
 function placePanel(id){const p=$(id);if(mob()){p.style.removeProperty('--pt');p.style.removeProperty('--pl');return}
  const h=$('hud').getBoundingClientRect(),b=($(id+'Btn')||$('menuBtn')).getBoundingClientRect(),w=p.offsetWidth;
  p.style.setProperty('--pt',Math.round(h.bottom+8)+'px');p.style.setProperty('--pl',Math.round(Math.max(12,Math.min(b.left-8,h.right-w)))+'px')}
-function escUI(){const open=PANELS.find(p=>!$(p).hidden);if(open){toggle(open,false);return}if(!$('scen').hidden&&$('hudBody').contains(document.activeElement)){scenOpen(false);$('scenBtn').focus();return}if(!$('results').hidden){closeResults();return}if(!$('mixMore').hidden){mixOpen(false);$('mixTap').focus();return}select(null)}
+function escUI(){if($('experiments').open)return;if(!$('energy').hidden){closeEnergy(true);return}if(!tourOpen()&&!$('rp').hidden){$('rpClose').click();return}if(!tourOpen()&&$('card').classList.contains('reading')){setReading(false);$('siteDetails').focus();return}const open=PANELS.find(p=>!$(p).hidden);if(open){toggle(open,false);return}if(!$('scen').hidden&&$('hudBody').contains(document.activeElement)){scenOpen(false);$('scenBtn').focus();return}if(!$('results').hidden){closeResults();return}if(!$('mixMore').hidden){mixOpen(false);$('mixTap').focus();return}if(selected&&!tourOpen())$('close').click();else select(null)}
 // full generation mix, opened from the stats bar
-function mixOpen(o){o=o??$('mixMore').hidden;$('mixMore').hidden=!o;$('mixTap').setAttribute('aria-expanded',o);$('mixTap').title=o?'Hide the full generation mix':'Show the full generation mix';if(o){if(!state.ui.bar){state.ui.bar=true;syncUI()}renderMix()}}
+function mixOpen(o){if(!tourOpen()&&!$('energy').hidden){closeEnergy();return}o=o??$('mixMore').hidden;$('mixMore').hidden=!o;$('mixTap').setAttribute('aria-expanded',o);$('mixTap').title=o?'Hide the full generation mix':'Show the full generation mix';if(o){if(!state.ui.bar){state.ui.bar=true;syncUI()}renderMix()}}
 // mix bar icons: a tiny pictogram per source, in dark or white ink depending on the slice's colour
 const MIXP={w:'<path d="M12 12v9M12 12 9 3.5M12 12l7.5 3.5M12 12 4.5 15.5" fill="none" stroke-width="2.6"/>',sol:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" fill="none" stroke-width="2.2"/>',
  nuc:'<g fill="none" stroke-width="1.9"><ellipse cx="12" cy="12" rx="9.5" ry="3.6"/><ellipse cx="12" cy="12" rx="9.5" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.6" transform="rotate(-60 12 12)"/></g><circle cx="12" cy="12" r="2"/>',
@@ -64,6 +65,7 @@ function renderMix(){const el=$('mixMore');if(el.hidden||!R.byType)return;
  const gen=keys.reduce((a,k)=>a+v(k),0)||1,pc=x=>x/gen*100,f1=x=>x<.05?'0':x<10?x.toFixed(1):x.toFixed(0);
  const ren=['off','on','sol','hyd','bio'].reduce((a,k)=>a+v(k),0),low=ren+v('nuc'),rows=keys.slice().sort((a,b)=>v(b)-v(a));
  const nm=k=>k==='ic'?'Imports':k==='coal'?'Coal':k==='hyd'?'Hydro':META[k].name;
+ if(!$('energy').hidden)energyRows(rows,v,gen,pc,low,ren,nm,f1);
  const when=state.scen==='live'&&VIEW?`Replay: Elexon data for ${ukTime(VIEW.at,new Date(VIEW.at).toDateString()!==new Date().toDateString())} UK time`:state.scen==='live'&&LIVE?`${liveSrc==='direct'?'Live':'Latest'} Elexon data for ${ukTime(LIVE.at,new Date(LIVE.at).toDateString()!==new Date().toDateString())} UK time`:`Scenario: ${esc(SCEN[state.scen].label)} (modelled)`;
  const ic=R.ic||0;
  el.innerHTML=`<h2 id="mixH">Generation mix</h2><p class="sub">${when}</p>
@@ -88,7 +90,7 @@ function wxNote(){const el=$('wxNote');if(!el)return;const cred='Weather data by
  if(state.wx!=='live'){el.innerHTML=`${wxName(state.wx)==='Off'?'Weather is off.':'This is a preset, not the real weather.'} Choose <b>Live</b> for current conditions. Wind turbines always follow the grid data.`;return}
  if(WXL.ok){const t=WXL.at?ukTime(WXL.at+'Z'):'';el.innerHTML=`Current conditions at ${WXL.pts.length} places across GB and Northern Ireland${t?`, as of ${t} UK time`:''}: <b>${wxName(WXL.kind).toLowerCase()}</b> overall. Clouds, rain and storms sit where they're reported. ${cred}`}
  else el.innerHTML=WXL.busy||!WXL.tried?`Loading live weather… ${cred}`:`Live weather couldn't load in this view, so it shows fair weather instead. ${cred}`}
-function skyChip(){const g=todTarget(),k=g.el>4?'day':g.el>-6?'dusk':'night',clock=g.k==='clock';
+function skyChip(){const g=todTarget();document.body.classList.toggle('afterDark',g.el<0);const k=g.el>4?'day':g.el>-6?'dusk':'night',clock=g.k==='clock';
  const txt=clock?(VIEW?new Date(VIEW.at):new Date()).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):{day:'Day',dusk:'Dusk',night:'Night'}[g.k]||'';
  const live=state.wx==='live',wk=live?(WXL.ok?WXL.kind:'fair'):state.wx,w=state.wx!=='off'?wxName(wk)+(live?(WXL.ok?' (live)':' (live weather unavailable)'):' (preset)'):'';
  $('skyBtn').innerHTML=`<span class="si">${ICO[k]}</span>${w?`<span class="si">${ICO[wk]}</span>`:''}<span class="st">${txt}</span>`;
@@ -112,7 +114,7 @@ function placeGo(p,fly=true){const o=placeObj(p);if(fly)flyTo(o.x,o.z,p[3]?30:22
 let SX=[],hits_=[],act=-1;
 function buildSearch(){SX=[];const add=(name,kind,c,go,extra='',w=0)=>SX.push({name,kind,c,go,w,l:plain(name+' '+extra)});
  REGIONS.forEach(r=>add(r[0],'Region','#2f8f6b',()=>{select(null);flyTo(r[1],r[2],r[3],r[0]==='All GB'?.62:.9)},'',1e6));
- SITES.forEach(s=>add(s.name,s.sub==='ps'?'Pumped storage':s.t==='ic'?`Interconnector to ${s.country}`:KIND[s.t],TYPES[s.t].c,()=>{if(!state.f[s.t]){state.f[s.t]=1;applyFilters();syncUI();snap()}flyTo(s.x,s.z,s.t==='off'?26:14);select({site:s})},s.country||'',s.mw));
+ SITES.forEach(s=>add(s.name,s.sub==='ps'?'Pumped storage':s.t==='ic'?`Interconnector to ${s.country}`:KIND[s.t],TYPES[s.t].c,()=>{if(!state.f[s.t]){state.f[s.t]=1;applyFilters();syncUI();snap()}focusStation(s);select({site:s})},s.country||'',s.mw));
  CITIES.forEach(c=>add(c[0],'Town or city','#f2b33d',()=>{flyTo(c.x,c.z,18);select({city:Object.assign(c,{foot:1.1,y:groundY(c.x,c.z)})})},CITY_ALT[c[0]]||'',c[3]*1e3));
  PLACES.forEach((p,i)=>add(placeName(p),p[3]?'City in Northern Ireland':'Town or city','#f2b33d',()=>placeGo(p),p[5]||'',p[3]?900:Math.max(1,200-i*.14)));add('Dublin','City in Ireland','#f2b33d',()=>placeGo(DUBLIN),'',900);
  nodeList.forEach(n=>add(n.name,'Substation','#a7acb0',()=>{flyTo(n.x,n.z,14);select({node:n})},'',0));
@@ -127,24 +129,24 @@ function renderResults(head){const ul=$('results'),q=$('q').value.trim();
  ul.innerHTML=(head?`<li class="rh" role="presentation">${head}</li>`:'')+(hits_.length?hits_.map((x,i)=>`<li role="option" id="sr${i}" data-i="${i}" aria-selected="${i===act}" style="--c:${x.c}"><i></i><span>${hl(x.name)}</span><small>${esc(x.kind)}</small></li>`).join(''):`<li class="none" role="presentation">Nothing called “${esc(q)}” on the map</li>`);
  ul.hidden=false;$('q').setAttribute('aria-expanded','true');$('q').setAttribute('aria-activedescendant',act>=0?'sr'+act:'')}
 function closeResults(){$('results').hidden=true;$('q').setAttribute('aria-expanded','false');$('q').removeAttribute('aria-activedescendant')}
-function choose(i){const x=hits_[i];if(!x)return;closeResults();$('q').value='';$('qClear').hidden=true;if(mob()||matchMedia('(pointer:coarse)').matches)$('q').blur();else if(tight())searchToggle(false);PANELS.forEach(p=>toggle(p,false));x.go()}
+function choose(i){const x=hits_[i];if(!x)return;closeResults();$('q').value='';$('qClear').hidden=true;if(mob()||matchMedia('(pointer:coarse)').matches)$('q').blur();else if(tight())searchToggle(false);PANELS.forEach(p=>toggle(p,false));rememberMap();x.go();if(selected&&!tourOpen())$('siteDetails').focus({preventScroll:true})}
 function moveAct(d){if(!hits_.length)return;act=(act+d+hits_.length)%hits_.length;for(const li of $('results').querySelectorAll('[role=option]'))li.setAttribute('aria-selected',+li.dataset.i===act);$('q').setAttribute('aria-activedescendant','sr'+act);$('sr'+act)?.scrollIntoView({block:'nearest'})}
 
 // larger screens: the details window sits at the right, under the top card; when it would meet an open panel (or there's no room) it moves to the left of it
-function placeCard(){const c=$('card'),S=c.style;for(const k of['--cr','--ch','--cb'])S.removeProperty(k);if(c.hidden||mob()||innerHeight<=500)return;
+function placeCard(){if(!tourOpen())return;const c=$('card'),S=c.style;for(const k of['--cr','--ch','--cb'])S.removeProperty(k);if(c.hidden||mob()||innerHeight<=500)return;
  const sc=c.scrollTop,W=c.offsetWidth,need=c.offsetHeight,R=id=>$(id).getBoundingClientRect(),hud=R('hud'),pan=PANELS.filter(p=>!$(p).hidden).map(R),tr=$('tour').hidden?null:R('tour'),bar=$('bar').getBoundingClientRect();
  let best=null;for(const r of[innerWidth-12,...pan.map(p=>p.left-8),hud.left-8]){const x=r-W;if(x<12)continue;const hit=o=>o.left<r&&o.right>x;
   let bot=bar.top-10;if(tr&&hit(tr))bot=Math.min(bot,tr.top-8);const top=Math.max(12,...[hud,...pan].filter(hit).map(o=>o.bottom+8)),h=bot-top;
   if(!best||h>best.h)best={r,bot,h};if(h>=Math.min(need,260))break}
  if(!best)return;S.setProperty('--cr',Math.round(innerWidth-best.r)+'px');S.setProperty('--cb',Math.round(innerHeight-best.bot)+'px');S.setProperty('--ch',Math.round(Math.max(140,best.h))+'px');c.scrollTop=sc}
 function cardUI(){let q=0;const go=()=>{cancelAnimationFrame(q);q=requestAnimationFrame(placeCard)};addEventListener('resize',go);if(window.ResizeObserver){const o=new ResizeObserver(go);for(const id of['hud','bar','tour',...PANELS])o.observe($(id))}}
-function cardDeco(){placeCard();const c=$('card'),ct=c.querySelector('.ct');c.style.setProperty('--c',ct?ct.style.getPropertyValue('--c'):'');
+function cardDeco(){siteSummary();placeCard();const c=$('card'),ct=c.querySelector('.ct');c.style.setProperty('--c',ct?ct.style.getPropertyValue('--c'):'');
  const S_=selected;const T=S_&&S_.t&&S_.mw!==undefined&&TYPES[S_.t],i=T&&ct&&ct.querySelector('i');if(i){const b=document.createElement('span');b.className='badge';b.style.color=mixInk(T.c);b.innerHTML=MIXI(S_.t);i.replaceWith(b)}
  $('cardFly').hidden=!S_||(S_.x===undefined&&!(S_.a&&S_.b))}
-function cardFly(){const S_=selected;if(!S_)return;if(S_.x!==undefined)flyTo(S_.x,S_.z,S_.t==='off'?26:14);else if(S_.a)flyTo((S_.a.x+S_.b.x)/2,(S_.a.z+S_.b.z)/2,Math.max(26,(S_.len||20)*1.1),.75)}
+function cardFly(){const S_=selected;if(!S_)return;if(S_.mw!==undefined&&S_.t)focusStation(S_);else if(S_.x!==undefined)flyTo(S_.x,S_.z,14);else if(S_.a)flyTo((S_.a.x+S_.b.x)/2,(S_.a.z+S_.b.z)/2,Math.max(26,(S_.len||20)*1.1),.75)}
 
 let hintT=0,hintUp=null;
-function hint(){clearTimeout(hintT);let seen=null;try{seen=localStorage.getItem('gbmap.hint')}catch(e){}if(seen)return;
+function hint(){if(!tourOpen())return;clearTimeout(hintT);let seen=null;try{seen=localStorage.getItem('gbmap.hint')}catch(e){}if(seen)return;
  const touch=matchMedia('(pointer:coarse)').matches;
  $('hintTx').innerHTML=touch?'<b>Drag</b> to move, <b>pinch</b> to zoom, <b>two fingers</b> to rotate. Tap anything for details.':'<b>Drag</b> to move, <b>scroll</b> to zoom, <b>right-drag</b> to rotate. Click anything for details.';
  const h=$('hint'),done=()=>{if(h.hidden)return;h.hidden=true;try{localStorage.setItem('gbmap.hint','1')}catch(e){}};h.hidden=false;$('hintOk').onclick=done;
@@ -152,10 +154,10 @@ function hint(){clearTimeout(hintT);let seen=null;try{seen=localStorage.getItem(
 
 // the main menu: shown each time the map opens (not for shared links to a view, the text view or the no-WebGL path);
 // welcome(true) reopens it any time, from the Menu button or from Help
-function welcome(force){let seen=null;try{seen=localStorage.getItem('gbmap.welcome')}catch(e){}
+function welcome(force){
  if(force){for(const p of PANELS)if(!$(p).hidden)toggle(p,false);if(typeof tourOpen==='function'&&tourOpen())tourEnd();clearTimeout(hintT);$('hint').hidden=true}
  else if(parseLink()||location.hash==='#tv'||(typeof NOGL!=='undefined'&&NOGL)||/[?&]nowelcome\b/.test(location.search))return false;
- const w=$('welcome'),bg=['map','hud','bar'].map($).filter(Boolean);
+ const w=$('welcome'),bg=[...document.body.children].filter(el=>el!==w&&!el.inert&&!el.matches('script,style,#loading'));
  if(matchMedia('(pointer:coarse)').matches)$('wlMove').innerHTML='<b>Drag to move, pinch to zoom</b> and use two fingers to rotate. Tap anything for details.';
  // How it works and About the data open as screens inside the menu, each with Back to menu and Go to the map
  const ab=$('about'),abB=$('wlAboutBody'),sb=$('setBody'),sbB=$('wlSetBody'),PG={wlHow:'wlHowBox',wlAbout:'wlAboutBox',wlSet:'wlSetBox'};let from=null;
@@ -164,23 +166,26 @@ function welcome(force){let seen=null;try{seen=localStorage.getItem('gbmap.welco
   if(box!=='wlAboutBox')[...abB.children].forEach(e=>ab.appendChild(e));
   // Settings uses the same controls as the Settings panel on the map: they move into the menu page and back
   if(box==='wlSetBox'&&!sbB.firstChild)[...sb.children].forEach(e=>sbB.appendChild(e));if(box!=='wlSetBox')[...sbB.children].forEach(e=>sb.appendChild(e));
-  if(box){from=id;requestAnimationFrame(()=>$(box).querySelector('h3').focus({preventScroll:true}))}else if(from){const f=$(from);from=null;requestAnimationFrame(()=>f.focus({preventScroll:true}))}};
- const close=then=>{if(w.hidden)return;page(null);w.hidden=true;menuTurbineStop();bg.forEach(e=>e.inert=false);try{localStorage.setItem('gbmap.welcome','1');}catch(e){}
+  w.scrollTop=0;if(box){from=id;requestAnimationFrame(()=>$(box).querySelector('h3').focus({preventScroll:true}))}else if(from){const f=$(from);from=null;requestAnimationFrame(()=>f.focus())}};
+ const close=then=>{if(w.hidden)return;stopOpeningFrame();page(null);w.hidden=true;bg.forEach(e=>e.inert=false);try{localStorage.setItem('gbmap.welcome','1');}catch(e){}
   if(then)then();else{hint();const m=typeof LITE!=='undefined'&&LITE.on?$('lite'):$('c');m.focus({preventScroll:true})}};
  $('wlGo').onclick=()=>close();$('wlTv').onclick=()=>close(()=>tvOpen(true));$('wlTour').onclick=()=>close(()=>tourStart(0));
  $('wlHow').onclick=()=>page('wlHow');$('wlAbout').onclick=()=>page('wlAbout');$('wlSet').onclick=()=>page('wlSet');w.querySelectorAll('.wlBack').forEach(b=>b.onclick=()=>page(null));w.querySelectorAll('.wlMap').forEach(b=>b.onclick=()=>close());page(null);
- w.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();if(w.classList.contains('paged'))page(null);else close();return}
+ w.onkeydown=e=>{
+  // Menu navigation must not pan the map or start a search behind it.
+  e.stopPropagation();
+  if(e.key==='Escape'){e.preventDefault();if(w.classList.contains('paged'))page(null);else close();return}
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){const m=[...w.querySelectorAll('.wlmenu button')],i=m.indexOf(document.activeElement);if(i>=0){e.preventDefault();m[(i+(e.key==='ArrowDown'?1:m.length-1))%m.length].focus()}return}
   if(e.key==='Tab'){const f=[...w.querySelectorAll('button,summary,a[href],input,select')].filter(e=>e.offsetParent!==null),i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}};
  // the lighter-map suggestion waits until the menu closes, so it never covers the menu
  {const la=$('liteAsk');if(la&&!la.hidden&&typeof LITE!=='undefined'){la.hidden=true;LITE.asked=false;setTimeout(liteOffer,4e3)}}
- bg.forEach(e=>e.inert=true);w.hidden=false;menuTurbineStart();requestAnimationFrame(()=>$('wlGo').focus({preventScroll:true}));return true}
+ bg.forEach(e=>e.inert=true);w.hidden=false;w.scrollTop=0;requestAnimationFrame(()=>$('wlGo').focus());return true}
 
 // the ☰ button on the map opens a small menu: back to the main menu, Settings, About
-function hamUI(){const b=$('menuBtn'),m=$('hamMenu'),items=()=>[...m.querySelectorAll('[role=menuitem]')];
- const place=()=>{const r=b.getBoundingClientRect();m.style.left=Math.max(8,r.left)+'px';m.style.top=(r.bottom+6)+'px'};
+function hamUI(){const b=$('menuBtn'),m=$('hamMenu'),items=()=>[...m.querySelectorAll('[role=menuitem]')].filter(el=>el.offsetWidth);
+ const place=()=>{const r=b.getBoundingClientRect();m.style.left=Math.max(8,r.right-m.offsetWidth)+'px';m.style.top=(r.bottom+6)+'px'};
  const show=(o,focus=true)=>{if(o===!m.hidden)return;m.hidden=!o;b.setAttribute('aria-expanded',o);if(o){place();if(focus)items()[0].focus()}else if(m.contains(document.activeElement))b.focus({preventScroll:true})};
- b.onclick=()=>{for(const p of PANELS)if(!$(p).hidden)toggle(p,false);show(m.hidden)};
+ b.onclick=()=>{if(!tourOpen())closeEnergy();for(const p of PANELS)if(!$(p).hidden)toggle(p,false);show(m.hidden)};
  b.onkeydown=e=>{if(e.key==='ArrowDown'){e.preventDefault();show(true)}};
  m.onkeydown=e=>{const it=items(),i=it.indexOf(document.activeElement);
   if(e.key==='Escape'){e.preventDefault();e.stopPropagation();show(false)}
@@ -188,6 +193,10 @@ function hamUI(){const b=$('menuBtn'),m=$('hamMenu'),items=()=>[...m.querySelect
   else if(e.key==='Home'||e.key==='End'){e.preventDefault();it[e.key==='Home'?0:it.length-1].focus()}
   else if(e.key==='Tab')show(false,false)};
  const pick=f=>()=>{m.hidden=true;b.setAttribute('aria-expanded',false);f()};
+ $('hmWind').onclick=pick(()=>toggle('wpanel',true));
+ $('hmText').onclick=pick(()=>tvOpen(true,b));
+ $('hmScen').onclick=pick(showScenarios);
+ $('hmShare').onclick=pick(()=>{b.focus();share()});
  $('hmMain').onclick=pick(()=>welcome(true));$('hmTour').onclick=pick(()=>{tourStart(0);TOUR.ret=b});$('hmHelp').onclick=pick(()=>{lastFocus=b;toggle('help',true)});$('hmSet').onclick=pick(()=>{lastFocus=b;toggle('settings',true)});$('hmAbout').onclick=pick(()=>{lastFocus=b;toggle('about',true)});
  document.addEventListener('pointerdown',e=>{if(!m.hidden&&!m.contains(e.target)&&!b.contains(e.target))show(false,false)},true);
  addEventListener('resize',()=>{if(!m.hidden)place()})
@@ -198,7 +207,7 @@ function hamUI(){const b=$('menuBtn'),m=$('hamMenu'),items=()=>[...m.querySelect
 function searchClear(){$('hud').classList.remove('srch');$('qBtn').setAttribute('aria-expanded',false)}
 function searchToggle(o){const h=$('hud'),b=$('qBtn');o=o??!h.classList.contains('srch');h.classList.toggle('srch',o);b.setAttribute('aria-expanded',o);if(o)$('q').focus();else if(document.activeElement===$('q'))b.focus()}
 function scenOpen(o){$('scen').hidden=!o;$('scenBtn').setAttribute('aria-expanded',o)}
-function buildUI(){cardUI();
+function buildUI(){cardUI();buildExplorer();
  // the big focus frame round the map (and the ring on the menu's first button) is for keyboard users: hidden while someone is using touch or a mouse
  {const b=document.body.classList;b.toggle('ptr',matchMedia('(pointer:coarse)').matches);addEventListener('pointerdown',()=>b.add('ptr'),true);addEventListener('keydown',()=>b.remove('ptr'),true)}
  document.querySelectorAll('.cyr').forEach(e=>e.textContent=new Date().getFullYear()); // Elexon's licence asks for the year in its credit
@@ -247,8 +256,29 @@ function syncUI(){document.querySelectorAll('#scen button').forEach(b=>b.setAttr
  $('hudWhat').hidden=state.ui.hud||state.scen==='live';$('hudWhat').firstChild.textContent='Scenario: '+SCEN[state.scen].label;
  $('wind').value=state.wind;$('windv').textContent=state.wind+'%';$('dem').value=state.demand;$('demv').textContent=state.demand.toFixed(1)+' GW';
  document.querySelectorAll('#types .chip').forEach(b=>b.setAttribute('aria-pressed',!!state.f[b.dataset.t]));document.querySelectorAll('#ltypes .chip').forEach(b=>b.setAttribute('aria-pressed',!!state.lf[b.dataset.l]));
- $('hudBody').hidden=!state.ui.hud;$('hudMin').textContent=state.ui.hud?'▴':'▾';$('hudMin').setAttribute('aria-expanded',state.ui.hud);$('hudMin').setAttribute('aria-label',state.ui.hud?'Collapse panel':'Expand panel');
+ $('hudBody').hidden=!state.ui.hud&&!$('experiments').open;$('hudMin').textContent=state.ui.hud?'▴':'▾';$('hudMin').setAttribute('aria-expanded',state.ui.hud);$('hudMin').setAttribute('aria-label',state.ui.hud?'Collapse panel':'Expand panel');
  $('bar').classList.toggle('min',!state.ui.bar);$('barMin').textContent=state.ui.bar?'▾':'▴ Stats';$('barMin').setAttribute('aria-expanded',state.ui.bar);$('barMin').setAttribute('aria-label',state.ui.bar?'Collapse stats':'Show stats');
  $('tilt').checked=state.tilt;$('qMode').value=state.quality||'auto';$('lblMode').value=state.labels;$('flowT').checked=state.flow;$('heat').checked=state.heat;$('heatKey').hidden=!state.heat;
  markRadios($('todSeg'),state.tod);markRadios($('wxGrid'),state.wx);skyChip();
  $('liveDot').className=state.scen==='live'&&$('live').className==='on'?'on':'';$('liveDot').title=state.scen==='live'?'Live data':''}
+
+// The menu now looks directly onto the map. Keep wind figures in How it works.
+function menuWind(){const el=$('wlWind');if(!el)return;if(!R.byType){el.textContent='';return}const w=Math.max(0,R.byType.off||0)+Math.max(0,R.byType.on||0),gen=order.reduce((a,k)=>a+Math.max(0,R.byType[k]||0),0)||1;
+ el.textContent=gw(w)+' GW from wind · '+Math.round(w/gen*100)+'% of GB supply · '+readingTime()}
+
+// Match the opening composition to the shape of the screen. Once the visitor
+// leaves the title, resizing or returning to the menu must preserve their camera.
+const portraitOpening=matchMedia('(orientation: portrait)');
+function frameOpening(){
+ if(!$('welcome').hidden&&!LITE.on){
+  linkView({v:portraitOpening.matches?'15,26,147,43,55':'-7,23,140,-26,58'});
+ }
+}
+function stopOpeningFrame(){
+ portraitOpening.removeEventListener('change',frameOpening);
+}
+function openingView(){
+ if($('welcome').hidden||LITE.on)return homeView();
+ frameOpening();
+ portraitOpening.addEventListener('change',frameOpening);
+}

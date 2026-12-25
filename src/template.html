@@ -461,7 +461,7 @@ const loadColor=(f,out)=>f<.6?out.copy(cLo).lerp(cMid,f/.6):out.copy(cMid).lerp(
 
 /* ---------- labels: few, zoom-aware, never overlapping ---------- */
 const labelsEl=$('labels'),labels=[];
-const APPVER='0.19.4';   // the release number, shown in the menu and About; matches CHANGELOG.md
+const APPVER='0.19.4 · Phase 1 preview';   // the release number, shown in the menu and About; matches CHANGELOG.md
 let LBLF=null,FOGX=0;   // when set (by the journey), decides which labels show
 function addLabel(text,cls,pos,prio,show){const el=document.createElement('div');el.className='lb '+cls;el.textContent=text;labelsEl.appendChild(el);const L={el,pos,prio,show,vis:false,w:0,h:0,text,cls};labels.push(L);return L}
 const v3=new THREE.Vector3(),placed=[];
@@ -474,6 +474,7 @@ function updateLabels(){const W=innerWidth,H=innerHeight,zoom=camera.position.di
   if(LBLF&&SAY.on&&SAY.hot){const h=SAY.hot,w=L.w/2;if(L.sx+w>h[0]-42&&L.sx-w<h[0]+42&&L.sy-4>h[1]-42&&L.sy-L.h-8<h[1]+42)L.sx=Math.round(L.sx<h[0]?h[0]-44-w:h[0]+44+w)}   // nor under the glowing spot: a name slides out beside it
   if(tc&&tc.height&&L.sx+L.w/2>tc.left&&L.sx-L.w/2<tc.right&&L.sy-4>tc.top&&L.sy-L.h-8<tc.bottom){if(L.sy-L.h-8>tc.top+8){hide(L);continue}L.sy=Math.floor(tc.top)+2}   // just above the journey's pop-out, never half under it
   const x0=L.sx-L.w/2-3,x1=L.sx+L.w/2+3,y0=L.sy-L.h-10,y1=L.sy-6;
+  if(!LBLF&&(x0<0||x1>W||y0<0||y1>H)){hide(L);continue}
   if(!L.force&&placed.some(r=>x0<r[2]&&x1>r[0]&&y0<r[3]&&y1>r[1])){hide(L);continue}
   placed.push([x0,y0,x1,y1]);if(!L.vis){L.el.style.display='block';L.vis=true}L.el.style.transform=`translate(${L.sx-Math.round(L.w/2)}px,${L.sy-L.h-8}px)`}}
 // during the journey a label fades away where it stood
@@ -501,9 +502,9 @@ canvas.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];if(!rideSki
 canvas.addEventListener('pointerup',e=>{if(!down)return;const moved=Math.hypot(e.clientX-down[0],e.clientY-down[1]);down=null;if(moved>6||tourTap(e.clientX,e.clientY))return;select(pick(e.clientX,e.clientY,e.pointerType==='mouse'?8:24))});
 canvas.addEventListener('dblclick',e=>{const p=pick(e.clientX,e.clientY);const o=p&&(p.site||p.node);if(o)flyTo(o.x,o.z,15)});
 let lastMove=0;canvas.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons)return;const now=performance.now();if(now-lastMove<60)return;lastMove=now;const p=pick(e.clientX,e.clientY);hovered=p?(p.site||p.node||p.line):null;canvas.style.cursor=p?'pointer':''});
-function select(p){if(TOUR.i>=0&&(mob()||innerHeight<=500)){tourFact(p);p=null}selected=p?(p.site||p.node||p.line||p.city):null;
+function select(p){if(!tourOpen()){closeEnergy();setReading(false);if(!p)leaveSite()}if(TOUR.i>=0&&(mob()||innerHeight<=500)){tourFact(p);p=null}selected=p?(p.site||p.node||p.line||p.city):null;
  if(selected&&selected.x!==undefined){selRing.visible=true;const r=(selected.foot||.8)+.25;selRing.scale.set(r,r,r);selRing.position.set(selected.x,(selected.group?selected.group.position.y:(selected.y??groundY(selected.x,selected.z)))+.14,selected.z)}else selRing.visible=false;
- renderCard()}
+ renderCard();if(p)fitSelection()}
 $('close').onclick=()=>select(null);
 const stName={build:'Under construction',part:'Partly operating, still commissioning',closed:'Closed'};
 const modeName={oh:'Overhead line',ug:'Underground cable',dc:'Subsea HVDC link'};
@@ -543,8 +544,8 @@ function renderCard(){const c=$('card'),b=$('cardBody');if(!selected){c.hidden=t
 let tween=null;
 const _sph=new THREE.Spherical();
 function flyTo(tx,tz,dist,polar=.9){if(typeof LITE!=='undefined'&&LITE.on){liteFly(tx,tz,dist);return}const off=camera.position.clone().sub(controls.target),az=Math.atan2(off.x,off.z);
- tween={t:0,ft:controls.target.clone(),fp:camera.position.clone(),tt:new THREE.Vector3(tx,0,tz),tp:new THREE.Vector3(tx+dist*Math.sin(polar)*Math.sin(az),dist*Math.cos(polar),tz+dist*Math.sin(polar)*Math.cos(az))}}
-const keys={};addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;keys[e.key.toLowerCase()]=1;if(e.key==='Escape'){select(null);toggle('layers',false);toggle('help',false)}});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);
+ tween={t:matchMedia('(prefers-reduced-motion: reduce)').matches?1:0,ft:controls.target.clone(),fp:camera.position.clone(),tt:new THREE.Vector3(tx,0,tz),tp:new THREE.Vector3(tx+dist*Math.sin(polar)*Math.sin(az),dist*Math.cos(polar),tz+dist*Math.sin(polar)*Math.cos(az))}}
+const keys={};addEventListener('keydown',e=>{if(e.defaultPrevented||$('experiments').open||/INPUT|SELECT/.test(e.target.tagName))return;keys[e.key.toLowerCase()]=1;if(e.key==='Escape'){select(null);toggle('layers',false);toggle('help',false)}});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);
 
 /* ---------- moods ---------- */
 const MOODS={day:{sky:0x9fd2ea,hemi:.62,sun:1.0,sc:0xfff2d8,sp:[-50,80,40],em:0,sea:0x2a86c0},dusk:{sky:0xd9967a,hemi:.42,sun:.85,sc:0xffb27a,sp:[-80,35,10],em:.6,sea:0x2a6f9c},night:{sky:0x0d1b34,hemi:.32,sun:.45,sc:0x9fb6ff,sp:[40,70,-30],em:1.2,sea:0x1b4a78}};
@@ -592,7 +593,7 @@ function update(){dispatch();paintLines();
  $('stats').innerHTML=`<div><b>${gw(R.demand)} GW</b>demand</div><div><b>${windP.toFixed(0)}%</b>wind</div><div><b>${gw(Math.abs(ic))} GW</b>${ic>=0?'imported':'exported'}</div><div title="Estimated by a simplified model of the network, not measured"><b>${gw(Math.abs(R.b6))} GW</b>${R.b6>=0?'Scotland → England':'England → Scotland'}</div>`;
  const cand={...bt,wind:bt.off+bt.on};delete cand.off;delete cand.on;delete cand.ic;const top=Object.keys(cand).sort((a,b)=>cand[b]-cand[a])[0],topName=top==='wind'?'wind':META[top].name.replace(' & pumped storage','').toLowerCase();
  $('headline').innerHTML=headline(topName,(cand[top]/gen*100).toFixed(0));
- liveStatus();renderCard();if(typeof tvSoon==='function')tvSoon();if(typeof LITE!=='undefined')LITE.dirty=true;snap()}
+ liveStatus();renderCard();renderDock();if(typeof tvSoon==='function')tvSoon();if(typeof LITE!=='undefined')LITE.dirty=true;snap()}
 
 const snap=()=>window.claude?.hot?.snapshot?.(()=>({...state}));
 
@@ -642,6 +643,12 @@ function start(data){
   const kzm=(keys['+']||keys['=']?1:0)-(keys['-']||keys['_']?1:0);if(kzm){const off=camera.position.clone().sub(controls.target),d=clamp(off.length()*(1-kzm*1.3*dt),controls.minDistance,controls.maxDistance);camera.position.copy(controls.target).add(off.setLength(d))}
   const before=controls.target.clone();controls.target.x=clamp(controls.target.x,-40,40);controls.target.z=clamp(controls.target.z,-75,65);camera.position.add(controls.target.clone().sub(before));
   camLimits(dt);controls.update();
+  // A selection ring drawn through a close model can obscure the entire site.
+  if(selected&&selected.x!==undefined){
+   const maxRadius=Math.min(innerWidth,innerHeight)*.22;
+   const unitsPerPixel=camera.position.distanceTo(selRing.position)*2*Math.tan(camera.fov*Math.PI/360)/innerHeight;
+   selRing.visible=TOUR.i>=0||selRing.scale.x<maxRadius*unitsPerPixel;
+  }
   const zoom=camera.position.distanceTo(controls.target);pylons.mesh.visible=!!state.lf.oh&&zoom<75;
   const anim=state.flow&&!reduce;
   if(anim){for(const l of lines){if(l.planned)continue;const f=l.flow/l.rating,v=Math.abs(l.flow)>5?Math.sign(f)*(.15+1.4*Math.min(Math.abs(f),1.3))*dt:0;for(const p of l.parts)p.m.material.uniforms.uOff.value+=v}

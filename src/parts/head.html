@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GB power map</title>
+<title>What Powers the UK?</title>
 <link rel="artifact-thumbnail" href="thumb.jpg">
 <meta name="claude:search" content="An explorable 3D map of Great Britain's electricity system styled as a hyper-realistic miniature relief model photographed with a tilt-shift lens: exaggerated real terrain of Great Britain and Ireland in low warm sunlight, with a turquoise sea over real sea-floor depth. Live mode shows real-time GB generation by fuel and interconnector flows from Elexon. Power stations, wind farms, hydro, solar and interconnectors are sized by capacity; overhead lines, underground cables and subsea cables carry animated power flows. Pan, rotate, zoom, switch scenarios, collapse panels and click anything for details.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -405,86 +405,24 @@ body.ptr :is(#c,#lite):focus-visible,body.ptr #welcome #wlMenu #wlGo:focus-visib
 .tvopen.inl{width:auto;margin:0;min-height:30px;padding:2px 10px;font-size:var(--t-body)}
 @media (max-width:700px){.tvin{padding:0 12px 30px}#tvH{font-size:var(--t-head)}#tv th,#tv td{padding:6px 8px}}
 
-/* loading screen: the turbine and bar animate with transforms so they keep moving while the map is built */
-#loading{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;background:radial-gradient(ellipse at 50% 38%,#d9f1f7 0,#bfe6f2 55%,#a9dbe9 100%)}
-#loading .ldart{position:relative;width:120px;height:150px;margin-bottom:6px}
-#loading .ldtower{position:absolute;left:0;top:0;width:120px;height:150px}
-#loading .ldrotor{position:absolute;left:30px;top:16px;width:60px;height:60px;animation:ldspin 2.4s linear infinite;will-change:transform}
-#loading .ldrotor svg{width:100%;height:100%;display:block}
-#loading .ldt{font:600 1.875rem/1.1 var(--round);color:#24553f;margin:0}
-#loading .lds{font:600 var(--t-head) var(--round);color:#3c6b58;margin:4px 0 18px}
-#loading .ldbar{width:min(260px,70vw);height:8px;border-radius:999px;background:rgba(36,85,63,.15);overflow:hidden}
-#loading .ldbar i{display:block;width:40%;height:100%;border-radius:999px;background:#277b5b;animation:ldbar 1.5s ease-in-out infinite;will-change:transform}
-#loading .ldtip{font:500 var(--t-body)/1.4 "Nunito",system-ui,sans-serif;color:#35514a;margin:16px 20px 0;max-width:420px;text-align:center;min-height:2.8em}
-/* the loading screen wears the main menu's look: sky over sea, clouds, white rounded lettering */
-#loading{background:linear-gradient(#2369b8,#5fa3dc 52%,#9ccbe6 70%,#4a8fc8 70%,#2d6ea8);color:#fff;overflow:hidden}
-#loading::before,#loading::after{content:"";position:absolute;background:#fff;border-radius:999px;opacity:.92;box-shadow:40px -18px 0 6px #fff,86px 2px 0 -2px #fff}
-#loading::before{width:120px;height:38px;left:8%;top:16%}#loading::after{width:96px;height:30px;right:14%;top:27%;opacity:.8}
-#loading .ldtower *{fill:#fff;stroke:rgba(20,60,110,.3)}#loading .ldtower ellipse{fill:rgba(10,40,80,.25);stroke:none}
-#loading .ldrotor svg *{fill:#fff;stroke:rgba(20,60,110,.3)}
-#loading .ldt{font:600 2.5rem/1 var(--round);color:#fff;text-shadow:0 2px 12px rgba(10,40,80,.45);text-align:center}
-#loading .lds{font:600 var(--t-head)/1.3 var(--round);color:#e7f2fb;text-shadow:0 1px 6px rgba(10,40,80,.5);margin:8px 0 22px}
-#loading .ldbar{background:rgba(255,255,255,.28)}#loading .ldbar i{background:#fff}
-#loading .ldtip{color:#fff;font-weight:600;text-shadow:0 1px 6px rgba(10,40,80,.6)}
-#loading .ldart,#loading p,#loading .ldbar{position:relative;z-index:1}
-@media (max-width:700px){#loading .ldt{font-size:1.875rem}#loading .lds{font-size:var(--t-body)}}
 #loading .lderr{color:#fff!important;background:rgba(138,42,28,.85);padding:8px 14px;border-radius:12px;font:600 var(--t-head) var(--round);color:#8a2a1c;max-width:440px;text-align:center;margin:14px 20px 0}
 @keyframes ldspin{to{transform:rotate(360deg)}}
 @keyframes ldbar{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
-@media (prefers-reduced-motion:reduce){#loading .ldrotor,#loading .ldbar i{animation:none}#loading .ldbar i{width:100%;opacity:.5}}
-/* main menu: a full-screen title screen, like a video game */
-#welcome{position:fixed;inset:0;z-index:8;overflow:hidden;background:linear-gradient(#2369b8,#5fa3dc 55%,#9ccbe6 75%,#6f9a45 75%);color:#fff}
-#welcome[hidden]{display:none}
-#wlTurb{position:absolute;inset:0;width:100%;height:100%;display:block}
-#welcome::after{content:"";position:absolute;top:0;bottom:0;right:0;width:60%;background:radial-gradient(closest-side at 62% 50%,rgba(8,30,60,.45),rgba(8,30,60,0));pointer-events:none}
-#welcome .wlin,.wlwind,.wlfine{z-index:1}
 /* small buttons get a bigger tap area (towards 44px) without looking bigger */
 #hud .row button,#scenBtn,#card .tools button,#hint button,#hudLive,.ciShow,.tmore{position:relative}
 :is(#hud .row button,#scenBtn,#card .tools button,#hint button,#hudLive,.ciShow)::after{content:"";position:absolute;inset:-4px -2px}
 .tmore::after{content:"";position:absolute;inset:-20px -4px 0}
 button.gw{position:relative;padding:2px 0}button.gw::after{content:"";position:absolute;inset:-4px -2px}
 .tans p:has(>.tmore.gw){margin:0}.tans .tmore.gw{min-height:44px}.tans .tmore.gw::after{content:none}
-#welcome .wlin{position:absolute;right:max(5vw,24px);top:24px;bottom:64px;width:min(380px,44vw);overflow:auto;text-align:center;padding:8px;display:flex;flex-direction:column}
-#welcome .wlin::before,#welcome .wlin::after{content:"";margin:auto}#welcome .wlin>*{flex:none}#welcome .wlin>.wlpage{flex:0 1 auto}
-.wllogo{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0 0 18px}
-.wllogo svg{width:58px;height:58px;filter:drop-shadow(0 2px 6px rgba(10,40,80,.35))}
-#wlH{font:600 2.625rem/1 var(--round);margin:0;color:#fff;text-shadow:0 2px 12px rgba(10,40,80,.45)}
-#wlH:focus{outline:none}
-.wllead{margin:4px 0 0;font:600 var(--t-head)/1.3 var(--round);color:#e7f2fb;text-shadow:0 1px 6px rgba(10,40,80,.5)}
-.wlmenu{display:grid;grid-template-columns:1fr 1fr;gap:7px;width:min(290px,100%);margin:0 auto;padding:4px;list-style:none}
-.wlmenu button{width:100%;min-height:44px;padding:9px 14px;border-radius:14px;font:600 var(--t-head)/1.1 var(--round);color:#fff;background:rgba(14,46,84,.62);box-shadow:none;transition:background .15s}
-.wlmenu button:hover{background:rgba(14,46,84,.85)}
-#wlMenu li:nth-child(-n+2){grid-column:1/-1}#wlMenu li:nth-child(n+3) button{font-size:var(--t-body);height:100%}
-#wlTour{min-height:50px}#welcome #wlTour{background:rgba(14,46,84,.85);box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
-#wlGo{background:var(--acc);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),0 4px 14px rgba(10,40,80,.35);min-height:50px}#wlGo:hover{background:#1f6a4d}
-#welcome .wlmenu button:focus-visible{outline:3px solid #ffb547;outline-offset:2px}
 .wlpage{text-align:left;background:rgba(255,253,246,.96);color:var(--ink);border-radius:16px;box-shadow:0 18px 48px rgba(10,30,60,.35);padding:16px 18px 14px;display:flex;flex-direction:column;min-height:0;max-height:100%}
 .wlpage h3{font:600 var(--t-head) var(--round);color:#24553f;margin:0 0 10px}.wlpage h3:focus{outline:none}
 .wlpbody{overflow:auto;font-size:var(--t-body);line-height:1.45;min-height:0;flex:1 1 auto;padding-right:4px}
 .wlpbtns{display:flex;gap:8px;margin-top:12px}.wlpbtns button{flex:1;font:600 var(--t-body) var(--round);min-height:42px;border-radius:12px}
 .wlpage[hidden],.wlmenu[hidden]{display:none}
-#welcome.paged .wlin{width:min(560px,60vw);right:max(4vw,20px)}#welcome.paged .wllogo{margin-bottom:10px}#welcome.paged .wllogo svg{width:40px;height:40px}#welcome.paged #wlH{font-size:1.875rem}
 .wllist{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:9px}
 .wllist li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}
 .wllist svg{width:30px;height:30px;display:block}
 .wlnote{font-size:var(--t-body);color:var(--mute);background:#f4efe1;border-radius:12px;padding:8px 11px;margin:0}
-.wlwind{position:absolute;left:max(3vw,16px);bottom:18px;margin:0;max-width:calc(100% - 480px);font:600 var(--t-body)/1.3 var(--round);color:#fff;background:rgba(14,46,84,.62);border-radius:12px;padding:5px 11px}.wlwind:empty{display:none}
-.wlwind b{font-size:var(--t-head)}
-@media(max-width:19em){.wlwind{display:none}}
-.wlfine{position:fixed;right:max(3vw,16px);bottom:18px;margin:0;background:rgba(14,46,84,.7);border-radius:10px;padding:4px 10px;max-width:420px;text-align:right;font-size:var(--t-cap);color:#eef5fb;text-shadow:0 1px 5px rgba(10,40,80,.8)}
-@media (max-width:700px){
- #welcome::after{display:none}
- #welcome .wlin{left:0;right:0;top:auto;bottom:0;width:auto;max-height:78%;padding:20px 16px 12px;background:linear-gradient(rgba(12,34,60,0),rgba(12,34,60,.55) 22%,rgba(12,34,60,.78))}
- .wllogo{margin-bottom:10px}.wllogo svg{width:40px;height:40px}#wlH{font-size:1.875rem}.wllead{font-size:var(--t-body)}
- #welcome.paged .wlin{width:auto;right:0;max-height:88%;display:flex;flex-direction:column}#welcome.paged .wllogo{display:none}
- .wlwind{left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);box-sizing:border-box;top:12px;bottom:auto;text-align:center}
- .wlfine{position:static;margin:12px auto 0;text-align:center}#welcome.paged .wlfine{display:none}}
-@media (max-width:700px) and (max-height:640px){#welcome .wlin{max-height:calc(100% - 50px);padding-top:8px}.wlmenu{gap:5px}#welcome .wllogo svg{display:none}}
-/* short screens, such as a phone on its side: two columns of buttons, and the small print keeps its own strip */
-@media (max-height:560px){#welcome .wlin{top:8px;padding-top:4px}#welcome .wllogo{margin-bottom:8px;gap:0}#welcome .wllogo svg{display:none}#wlH{font-size:1.75rem}.wllead{margin:0;font-size:var(--t-body)}
- .wlmenu{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:min(400px,100%)}.wlmenu button,#wlGo{min-height:44px;font-size:var(--t-body);padding:6px 8px}}
-@media (max-height:560px) and (max-width:700px){#welcome .wlin,#welcome.paged .wlin{max-height:none;top:34px}}
-@media (max-height:560px) and (min-width:701px){#welcome .wlin{width:min(400px,46vw);right:max(3vw,16px)}.wlfine{bottom:10px}.wlwind{bottom:10px}#welcome.paged .wllogo{display:none}}
 /* about panel */
 #about.drawer{width:380px}
 #settings.drawer{width:340px}@media(max-width:700px){#about.drawer,#settings.drawer{width:auto}}.tg select{flex:none}#setBody .tg,#wlSetBody .tg{min-height:40px}#wlSetBody .tvopen{max-width:340px}
@@ -511,13 +449,30 @@ button.gw{position:relative;padding:2px 0}button.gw::after{content:"";position:a
 <div id="labels" aria-hidden="true" tabindex="-1"></div></main>
 <div id="noGL" class="panel" role="region" aria-label="About this map" hidden><p><b>Showing the 2D map.</b> This browser can’t draw the 3D map, because WebGL is unavailable or turned off. Everything else works: the live figures, cards, replay and carbon layer.</p><div class="row"><button id="noGLok" class="tvx">OK</button><button id="noGLtv">Open the text view</button></div></div>
 <div id="liteAsk" class="panel" role="region" aria-label="Lighter map suggestion" hidden><p>The 3D map is running slowly on this device. A flat 2D map shows the same live data and is much lighter.</p><div class="row"><button id="liteYes" class="tvx">Switch to 2D map</button><button id="liteNo">Keep 3D</button></div><p class="note">You can switch any time in Menu → Settings.</p></div>
+<script>
+const DEG2=Math.PI/180;
+// sun elevation/azimuth for GB (54.5N) on today's date at the viewer's local clock time
+function clockSun(d=new Date()){
+ const doy=(d-new Date(d.getFullYear(),0,0))/864e5,jan=new Date(d.getFullYear(),0,1).getTimezoneOffset(),dst=d.getTimezoneOffset()<jan?1:0;
+ const h=d.getHours()+d.getMinutes()/60-dst,decl=23.44*DEG2*Math.sin(2*Math.PI*(284+doy)/365),lat=54.5*DEG2;
+ const eq=9.87*Math.sin(2*(2*Math.PI*(doy-81)/364))-7.53*Math.cos(2*Math.PI*(doy-81)/364)-1.5*Math.sin(2*Math.PI*(doy-81)/364);
+ const H=(h+eq/60-2.5/15-12)*15*DEG2; // solar time at 2.5W: the middle of GB
+ const el=Math.asin(Math.sin(lat)*Math.sin(decl)+Math.cos(lat)*Math.cos(decl)*Math.cos(H));
+ const az=Math.atan2(Math.sin(H),Math.cos(H)*Math.sin(lat)-Math.tan(decl)*Math.cos(lat))/DEG2+180;
+ return{el:el/DEG2,az}}
+// Match the map before the terrain and renderer load. A shared view takes priority.
+const openingSky=new URLSearchParams(location.search).get('opening');
+const startSky=new URLSearchParams(location.hash.slice(1)).get('tod')||openingSky;
+document.body.classList.toggle('afterDark',startSky==='night'||startSky==='dusk'||
+ (startSky!=='day'&&clockSun().el<0));
+</script>
 <div id="loading" role="status" aria-label="Loading the map">
  <div class="ldart" aria-hidden="true">
-  <svg class="ldtower" viewBox="0 0 120 150"><ellipse cx="60" cy="142" rx="34" ry="6" fill="#9cc9a2"/><path d="M57 46h6l3 96h-12z" fill="#fffdf6" stroke="#7d9a91" stroke-width="2" stroke-linejoin="round"/><rect x="53" y="40" width="14" height="9" rx="3" fill="#fffdf6" stroke="#7d9a91" stroke-width="2"/></svg>
-  <div class="ldrotor"><svg viewBox="0 0 60 60"><g fill="#fffdf6" stroke="#7d9a91" stroke-width="1.8" stroke-linejoin="round"><path d="M30 30 27.5 4Q30 1 32.5 4z"/><path d="M30 30 27.5 4Q30 1 32.5 4z" transform="rotate(120 30 30)"/><path d="M30 30 27.5 4Q30 1 32.5 4z" transform="rotate(240 30 30)"/></g><circle cx="30" cy="30" r="4" fill="#277b5b"/></svg></div>
+  <svg class="island" viewBox="0 0 430 280"><circle cx="215" cy="143" r="127" fill="#bce9e3"/><circle cx="286" cy="84" r="29" fill="#ffcf5c"/><path fill="#fffdf3" d="M83 122q0-17 20-17 14-34 42-5 30-4 31 22zm157-15q4-15 21-14 19-25 37 2 19-3 20 12z"/><ellipse cx="215" cy="228" rx="182" ry="37" fill="#52bbc0"/><ellipse cx="215" cy="225" rx="155" ry="28" fill="none" stroke="#b7eee4" stroke-width="3"/><path d="M69 211l16 21 63 8 23 10 81-4 50-17 36 2 23-22" fill="#866f56"/><path d="M69 211Q130 125 207 178Q284 130 361 209L329 223 292 221 245 238 171 241 133 230 86 224Z" fill="#8dc361"/><path d="M70 211Q175 169 294 222L245 238 171 241 133 230 86 224Z" fill="#a8d478"/><path d="M275 206Q212 211 227 239" stroke="#f9db98" stroke-width="8" fill="none"/><g transform="translate(238 137) scale(0.49)"><path fill="#c7e0dc" d="M-3 0h6l3 98H-6z"/><path fill="#fffdf3" d="M-3 0h3v98h-6z"/><g class="rotor"><path transform="rotate(20)" fill="#fffdf3" d="M0 1Q-9 -4 -2 -64Q0 -71 2 -64L5 -14Q6 -4 0 1"/><path transform="rotate(140)" fill="#fffdf3" d="M0 1Q-9 -4 -2 -64Q0 -71 2 -64L5 -14Q6 -4 0 1"/><path transform="rotate(260)" fill="#fffdf3" d="M0 1Q-9 -4 -2 -64Q0 -71 2 -64L5 -14Q6 -4 0 1"/></g><circle r="6" fill="#164749"/><circle r="3.3" fill="#ffce57"/></g><g transform="translate(115 199) scale(1.15)"><ellipse cx="6" rx="13" ry="4" fill="#16484a55"/><path d="M0 0v-14" stroke="#684a38" stroke-width="4"/><path d="M-10 -6L0 -37 10 -6Z" fill="#116154"/><path d="M-10 -6L0 -37V-6" fill="#309472"/></g><g transform="translate(132 207) scale(0.85)"><ellipse cx="6" rx="13" ry="4" fill="#16484a55"/><path d="M0 0v-14" stroke="#684a38" stroke-width="4"/><path d="M-10 -6L0 -37 10 -6Z" fill="#116154"/><path d="M-10 -6L0 -37V-6" fill="#309472"/></g><g transform="translate(315 201) scale(1.3)"><ellipse cx="6" rx="13" ry="4" fill="#16484a55"/><path d="M0 0v-14" stroke="#684a38" stroke-width="4"/><path d="M-10 -6L0 -37 10 -6Z" fill="#116154"/><path d="M-10 -6L0 -37V-6" fill="#309472"/></g><g transform="translate(332 211) scale(0.78)"><ellipse cx="6" rx="13" ry="4" fill="#16484a55"/><path d="M0 0v-14" stroke="#684a38" stroke-width="4"/><path d="M-10 -6L0 -37 10 -6Z" fill="#116154"/><path d="M-10 -6L0 -37V-6" fill="#309472"/></g><g transform="translate(277 194) scale(0.6)"><path d="M0 0v-20l13-15 13 15V0Z" fill="#fff4d1"/><path d="M26 0v-20h29V0" fill="#d8c292"/><path d="M-3 -19l16-19h28l17 19H25L13 -32 2 -19" fill="#cd6244"/><path d="M9 0v-13h8V0" fill="#165453"/><path d="M32 -13h7v8h-7zm12 0h7v-8h-7z" fill="#266061"/></g><g transform="translate(249 211) scale(0.91)"><path d="M0 0v-20l13-15 13 15V0Z" fill="#fff4d1"/><path d="M26 0v-20h29V0" fill="#d8c292"/><path d="M-3 -19l16-19h28l17 19H25L13 -32 2 -19" fill="#cd6244"/><path d="M9 0v-13h8V0" fill="#165453"/><path d="M32 -13h7v8h-7zm12 0h7v-8h-7z" fill="#266061"/></g><g transform="translate(202 220) scale(0.82)"><ellipse cx="6" rx="13" ry="4" fill="#16484a55"/><path d="M0 0v-14" stroke="#684a38" stroke-width="4"/><path d="M-10 -6L0 -37 10 -6Z" fill="#116154"/><path d="M-10 -6L0 -37V-6" fill="#309472"/></g><g transform="translate(170 108) scale(1.1)"><path fill="#c7e0dc" d="M-3 0h6l3 98H-6z"/><path fill="#fffdf3" d="M-3 0h3v98h-6z"/><g class="rotor"><path transform="rotate(20)" fill="#fffdf3" d="M0 1Q-9 -4 -2 -64Q0 -71 2 -64L5 -14Q6 -4 0 1"/><path transform="rotate(140)" fill="#fffdf3" d="M0 1Q-9 -4 -2 -64Q0 -71 2 -64L5 -14Q6 -4 0 1"/><path transform="rotate(260)" fill="#fffdf3" d="M0 1Q-9 -4 -2 -64Q0 -71 2 -64L5 -14Q6 -4 0 1"/></g><circle r="6" fill="#164749"/><circle r="3.3" fill="#ffce57"/></g><g transform="translate(145 223) scale(0.68)"><ellipse cx="6" rx="13" ry="4" fill="#16484a55"/><path d="M0 0v-14" stroke="#684a38" stroke-width="4"/><path d="M-10 -6L0 -37 10 -6Z" fill="#116154"/><path d="M-10 -6L0 -37V-6" fill="#309472"/></g></svg>
+  <svg class="island" viewBox="0 0 430 280"><circle cx="215" cy="143" r="127" fill="#164955"/><circle cx="286" cy="84" r="29" fill="#ffcf5c"/><circle cx="276" cy="75" r="26" fill="#164955"/><path stroke="#fff7d6" stroke-width="3" d="M131 81h10m-5-5v10m87-49h8m-4-4v8m87 80h10m-5-5v10M108 146h6m-3-3v6"/><ellipse cx="215" cy="228" rx="182" ry="37" fill="#52bbc0"/><ellipse cx="215" cy="225" rx="155" ry="28" fill="none" stroke="#b7eee4" stroke-width="3"/><path d="M69 211l16 21 63 8 23 10 81-4 50-17 36 2 23-22" fill="#866f56"/><path d="M69 211Q130 125 207 178Q284 130 361 209L329 223 292 221 245 238 171 241 133 230 86 224Z" fill="#488064"/><path d="M70 211Q175 169 294 222L245 238 171 241 133 230 86 224Z" fill="#5c9569"/><path d="M275 206Q212 211 227 239" stroke="#f9db98" stroke-width="8" fill="none"/><g transform="translate(238 137) scale(0.49)"><path fill="#c7e0dc" d="M-3 0h6l3 98H-6z"/><path fill="#fffdf3" d="M-3 0h3v98h-6z"/><g class="rotor"><path transform="rotate(20)" fill="#fffdf3" d="M0 1Q-9 -4 -2 -64Q0 -71 2 -64L5 -14Q6 -4 0 1"/><path transform="rotate(140)" fill="#fffdf3" d="M0 1Q-9 -4 -2 -64Q0 -71 2 -64L5 -14Q6 -4 0 1"/><path transform="rotate(260)" fill="#fffdf3" d="M0 1Q-9 -4 -2 -64Q0 -71 2 -64L5 -14Q6 -4 0 1"/></g><circle r="6" fill="#164749"/><circle r="3.3" fill="#ffce57"/></g><g transform="translate(115 199) scale(1.15)"><ellipse cx="6" rx="13" ry="4" fill="#16484a55"/><path d="M0 0v-14" stroke="#684a38" stroke-width="4"/><path d="M-10 -6L0 -37 10 -6Z" fill="#116154"/><path d="M-10 -6L0 -37V-6" fill="#309472"/></g><g transform="translate(132 207) scale(0.85)"><ellipse cx="6" rx="13" ry="4" fill="#16484a55"/><path d="M0 0v-14" stroke="#684a38" stroke-width="4"/><path d="M-10 -6L0 -37 10 -6Z" fill="#116154"/><path d="M-10 -6L0 -37V-6" fill="#309472"/></g><g transform="translate(315 201) scale(1.3)"><ellipse cx="6" rx="13" ry="4" fill="#16484a55"/><path d="M0 0v-14" stroke="#684a38" stroke-width="4"/><path d="M-10 -6L0 -37 10 -6Z" fill="#116154"/><path d="M-10 -6L0 -37V-6" fill="#309472"/></g><g transform="translate(332 211) scale(0.78)"><ellipse cx="6" rx="13" ry="4" fill="#16484a55"/><path d="M0 0v-14" stroke="#684a38" stroke-width="4"/><path d="M-10 -6L0 -37 10 -6Z" fill="#116154"/><path d="M-10 -6L0 -37V-6" fill="#309472"/></g><g transform="translate(277 194) scale(0.6)"><path d="M0 0v-20l13-15 13 15V0Z" fill="#fff4d1"/><path d="M26 0v-20h29V0" fill="#d8c292"/><path d="M-3 -19l16-19h28l17 19H25L13 -32 2 -19" fill="#cd6244"/><path d="M9 0v-13h8V0" fill="#165453"/><path d="M32 -13h7v8h-7zm12 0h7v-8h-7z" fill="#ffda67"/></g><g transform="translate(249 211) scale(0.91)"><path d="M0 0v-20l13-15 13 15V0Z" fill="#fff4d1"/><path d="M26 0v-20h29V0" fill="#d8c292"/><path d="M-3 -19l16-19h28l17 19H25L13 -32 2 -19" fill="#cd6244"/><path d="M9 0v-13h8V0" fill="#165453"/><path d="M32 -13h7v8h-7zm12 0h7v-8h-7z" fill="#ffda67"/></g><g transform="translate(202 220) scale(0.82)"><ellipse cx="6" rx="13" ry="4" fill="#16484a55"/><path d="M0 0v-14" stroke="#684a38" stroke-width="4"/><path d="M-10 -6L0 -37 10 -6Z" fill="#116154"/><path d="M-10 -6L0 -37V-6" fill="#309472"/></g><g transform="translate(170 108) scale(1.1)"><path fill="#c7e0dc" d="M-3 0h6l3 98H-6z"/><path fill="#fffdf3" d="M-3 0h3v98h-6z"/><g class="rotor"><path transform="rotate(20)" fill="#fffdf3" d="M0 1Q-9 -4 -2 -64Q0 -71 2 -64L5 -14Q6 -4 0 1"/><path transform="rotate(140)" fill="#fffdf3" d="M0 1Q-9 -4 -2 -64Q0 -71 2 -64L5 -14Q6 -4 0 1"/><path transform="rotate(260)" fill="#fffdf3" d="M0 1Q-9 -4 -2 -64Q0 -71 2 -64L5 -14Q6 -4 0 1"/></g><circle r="6" fill="#164749"/><circle r="3.3" fill="#ffce57"/></g><g transform="translate(145 223) scale(0.68)"><ellipse cx="6" rx="13" ry="4" fill="#16484a55"/><path d="M0 0v-14" stroke="#684a38" stroke-width="4"/><path d="M-10 -6L0 -37 10 -6Z" fill="#116154"/><path d="M-10 -6L0 -37V-6" fill="#309472"/></g></svg>
  </div>
- <p class="ldt">GB power grid</p>
- <p class="lds">Britain’s electricity, live</p>
+ <p class="ldt">What Powers the UK?</p>
+ <p class="lds">Discover where your electricity comes from.</p>
  <div class="ldbar" aria-hidden="true"><i></i></div>
  <p class="ldtip" id="ldTip">Building the island…</p>
  <noscript><p class="lderr">This map needs JavaScript turned on.</p></noscript>
@@ -525,6 +480,8 @@ button.gw{position:relative;padding:2px 0}button.gw::after{content:"";position:a
 <script>(function(){var T=["Building the island…","Interconnectors are cables that link Britain’s grid to other countries. Power can flow either way.","The grid runs at 50 hertz: supply and demand are balanced second by second.","Wind farms in Scotland often send power south to England.","Kettles going on at half-time can make demand jump: the “TV pickup”."],i=0,el=document.getElementById('ldTip');var t=setInterval(function(){if(!document.getElementById('loading')){clearInterval(t);return}i=(i+1)%T.length;el.textContent=T[i]},3200)})();</script>
 
 <header id="hud" class="panel">
+ <div class="bNew" id="brand" aria-hidden="true"></div>
+ <div class="bNew" id="magnify"><button id="nearer" aria-label="Zoom in">+</button><button id="further" aria-label="Zoom out">−</button></div>
  <div class="row"><button id="menuBtn" title="Menu" aria-haspopup="menu" aria-expanded="false" aria-controls="hamMenu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button><h1><span id="liveDot" aria-hidden="true"></span><span class="tt">GB <span class="hp">power </span>grid</span></h1>
   <button id="skyBtn" aria-expanded="false" aria-controls="sky" aria-label="Sky: time of day and weather"></button>
   <button id="wpanelBtn" aria-expanded="false" aria-controls="wpanel" aria-label="Wind"></button>
@@ -532,11 +489,16 @@ button.gw{position:relative;padding:2px 0}button.gw::after{content:"";position:a
   <button id="qBtn" class="icon" aria-expanded="false" aria-controls="qbox" aria-label="Search" title="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
   <button id="hudMin" class="chev" aria-expanded="true" aria-controls="hudBody" aria-label="Collapse panel">▴</button></div>
  <div id="hamMenu" role="menu" aria-labelledby="menuBtn" hidden>
- <button role="menuitem" id="hmMain">Main menu</button>
+ <strong class="bNew">Explore</strong>
  <button role="menuitem" id="hmTour">Your power’s journey</button>
- <button role="menuitem" id="hmSet">Settings</button>
+ <button role="menuitem" class="bNew" id="hmWind">Wind speed and direction</button>
+ <button role="menuitem" class="bNew" id="hmScen">What if…</button>
+ <button role="menuitem" class="bNew" id="hmText">Text view and tables</button>
+ <button role="menuitem" class="bNew" id="hmShare">Share this view</button>
+ <button role="menuitem" id="hmSet">Settings and 2D map</button>
  <button role="menuitem" id="hmHelp">Help</button>
- <button role="menuitem" id="hmAbout">About</button>
+ <button role="menuitem" id="hmAbout">About and data sources</button>
+ <button role="menuitem" id="hmMain">Main menu</button>
 </div>
  <div class="sbox" id="qbox" role="search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
   <input id="q" type="text" autocomplete="off" spellcheck="false" placeholder="Search stations, places, substations" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" aria-label="Search the map (press / to focus)">
@@ -556,9 +518,13 @@ button.gw{position:relative;padding:2px 0}button.gw::after{content:"";position:a
  </div>
 </header>
 
+<dialog id="experiments" aria-labelledby="expTitle" class="panel">
+ <form method="dialog"><button aria-label="Close scenarios">×</button></form><h2 id="expTitle">What if?</h2>
+ <p>Change the wind and demand in a simulated grid. Select Live now to return.</p>
+</dialog>
 <div id="scrim" hidden></div>
 <section id="tv" role="dialog" aria-modal="true" aria-labelledby="tvH" hidden>
- <div class="tvin"><div class="tvhead"><h2 id="tvH" tabindex="-1">GB power grid: the figures</h2><div class="tvbtns"><button id="tvMenu">◂ Back to menu</button><button id="tvClose" class="tvx">Go to the map</button></div></div>
+ <div class="tvin"><div class="tvhead"><h2 id="tvH" tabindex="-1">What Powers the UK? — GB figures</h2><div class="tvbtns"><button id="tvMenu">◂ Back to menu</button><button id="tvClose" class="tvx">Go to the map</button></div></div>
  <div id="tvBody"></div></div></section>
 
 <section id="sky" class="panel" role="dialog" aria-labelledby="skyH" hidden>
@@ -635,22 +601,25 @@ button.gw{position:relative;padding:2px 0}button.gw::after{content:"";position:a
  </div>
 </section>
 
-<section id="welcome" role="dialog" aria-modal="true" aria-labelledby="wlH" aria-describedby="wlLead" hidden>
- <canvas id="wlTurb" aria-hidden="true"></canvas>
+<section id="welcome" role="dialog" aria-modal="true" aria-labelledby="wlH" aria-describedby="wlLead wlCoverage" hidden>
  <div class="wlin">
-  <div class="wllogo"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="none" stroke="#fff" stroke-width="3.5"/><path d="M30 31V52" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><g fill="#fff"><path d="M30 29c-1.5-6-1.2-13 .3-19 1.6 5.5 1.7 12.5-.3 19z"/><path d="M30 29c-1.5-6-1.2-13 .3-19 1.6 5.5 1.7 12.5-.3 19z" transform="rotate(120 30 29)"/><path d="M30 29c-1.5-6-1.2-13 .3-19 1.6 5.5 1.7 12.5-.3 19z" transform="rotate(240 30 29)"/></g><circle cx="30" cy="29" r="3" fill="#277b5b"/></svg>
-   <h2 id="wlH" tabindex="-1">GB power grid</h2><p class="wllead" id="wlLead">Britain’s electricity, live</p></div>
+  <div class="wllogo">
+   <svg aria-hidden="true" viewBox="0 0 180 180"><circle cx="90" cy="90" r="89" fill="#86dcd1"/><g transform="translate(90 78) scale(0.84)"><path fill="#163d3d" d="M-3 0h6l3 98H-6z"/><path fill="#163d3d" d="M-3 0h3v98h-6z"/><g class=""><path transform="rotate(20)" fill="#163d3d" d="M0 1Q-9 -4 -2 -64Q0 -71 2 -64L5 -14Q6 -4 0 1"/><path transform="rotate(140)" fill="#163d3d" d="M0 1Q-9 -4 -2 -64Q0 -71 2 -64L5 -14Q6 -4 0 1"/><path transform="rotate(260)" fill="#163d3d" d="M0 1Q-9 -4 -2 -64Q0 -71 2 -64L5 -14Q6 -4 0 1"/></g><circle r="6" fill="#164749"/><circle r="3.3" fill="#ffce57"/></g><path d="M40 150q25 -10 50 0t50 0" fill="none" stroke="#163d3d" stroke-width="8" stroke-linecap="round"/></svg>
+   <h2 id="wlH" tabindex="-1">What Powers the UK?</h2>
+   <p class="wllead" id="wlLead">Discover where your electricity comes from.</p>
+  </div>
   <ul class="wlmenu" id="wlMenu">
-   <li><button id="wlGo">Start exploring</button></li>
-   <li><button id="wlTour">Your power’s journey</button></li>
-   <li><button id="wlHow">How it works</button></li>
-   <li><button id="wlSet">Settings</button></li>
-   <li><button id="wlAbout">About the data</button></li>
-   <li><button id="wlTv">Text view</button></li>
+   <li><button id="wlGo"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>Start exploring</button></li>
+   <li><button id="wlTour"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19h10a4 4 0 0 0 0-8H9a3 3 0 0 1 0-6h8 M14 2l3 3-3 3 M5 17a2 2 0 1 0 .01 4A2 2 0 0 0 5 17"/></svg>Your power’s journey</button></li>
+   <li><button id="wlHow"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 1 0 0 18 M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3v-.2"/></svg>How it works</button></li>
+   <li><button id="wlSet"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h5m4 0h9M8 5h4v4H8zM3 17h10m4 0h4m-8-2h4v4h-4z"/></svg>Settings</button></li>
+   <li><button id="wlAbout"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h17M9 16v-5m5 5V6m5 10V9"/></svg>About the data</button></li>
+   <li><button id="wlTv"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3M12 4v16m-4 0h8"/></svg>Text view</button></li>
   </ul>
   <div id="wlHowBox" class="wlpage" role="region" aria-labelledby="wlHowH" hidden>
    <h3 id="wlHowH" tabindex="-1">How it works</h3>
    <div class="wlpbody">
+   <p id="wlWind"></p>
    <ul class="wllist">
     <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#e8f3ec"/><circle cx="11" cy="13" r="4" fill="#3aa0c8"/><circle cx="22" cy="12" r="4" fill="#f2b33d"/><circle cx="12" cy="23" r="4" fill="#9b6fd0"/><circle cx="23" cy="23" r="4" fill="#e9503f"/></svg><span>A miniature model of Great Britain’s power system with live output from Elexon, updated every five minutes. <b>Colours show the source:</b> wind, solar, nuclear, gas and more. Lines animate to show power flowing.</span></li>
     <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#e8f3ec"/><path d="M13 25v-9.5a2 2 0 0 1 4 0V19m0-1.5a2 2 0 0 1 4 0V19m0-.5a2 2 0 0 1 4 0V23c0 2.5-2 4.5-4.5 4.5H17c-1.5 0-2.7-.7-3.5-1.9L10 20.5a1.8 1.8 0 0 1 3-2" fill="#fffdf6" stroke="#277b5b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="wlMove"><b>Drag to move, scroll to zoom</b> and right-drag to rotate. Click anything for details.</span></li>
@@ -667,12 +636,11 @@ button.gw{position:relative;padding:2px 0}button.gw::after{content:"";position:a
   </div>
   <div id="wlAboutBox" class="wlpage" role="region" aria-labelledby="wlAboutH" hidden>
    <h3 id="wlAboutH" tabindex="-1">About the data</h3>
-   <div class="wlpbody" id="wlAboutBody"></div>
+   <div class="wlpbody"><p class="wlnote"><span id="wlVer"></span> An independent project with no affiliation to National Grid, NESO or Elexon.</p><div id="wlAboutBody"></div></div>
    <div class="wlpbtns"><button class="wlBack">◂ Back to menu</button><button class="wlMap tvx">Go to the map</button></div>
   </div>
-  <p class="wlfine"><span id="wlVer"></span> Use the <b>Menu</b> button on the map to come back here. An independent project, not an official National Grid, NESO or Elexon product.</p>
+  <p class="wlfine" id="wlCoverage">Currently covering Great Britain. Northern Ireland is planned for a future update.</p>
  </div>
- <p id="wlWind" class="wlwind"></p>
 </section>
 
 <section id="about" class="panel drawer" role="dialog" aria-labelledby="aboutH" hidden>
@@ -754,12 +722,28 @@ button.gw{position:relative;padding:2px 0}button.gw::after{content:"";position:a
   <p class="note">Contains BMRS data © Elexon Limited copyright and database right <span class="cyr">2026</span> (<a href="https://www.elexon.co.uk/bsc/data/balancing-mechanism-reporting-agent/copyright-licence-bmrs-data/" target="_blank" rel="noopener">licence</a>). Other sources and licences are listed under About.</p></details>
 </section>
 
-<section id="card" class="panel" hidden aria-live="polite"><div class="tools"><button id="cardShare" aria-label="Share a link to this" title="Share a link to this"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button><button id="cardFly" aria-label="Fly to this" title="Fly to this"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button><button id="cardMin" aria-expanded="true" aria-label="Collapse details">▴</button><button id="close" aria-label="Close">×</button></div><div id="cardBody"></div></section>
+<section id="card" class="panel" hidden aria-live="polite"><div class="tools"><button id="cardShare" aria-label="Share a link to this" title="Share a link to this"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button><button id="cardFly" aria-label="Fly to this" title="Fly to this"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button><button id="cardMin" aria-expanded="true" aria-label="Collapse details">▴</button><button id="close" aria-label="Close">×</button></div><div class="bNew" id="siteSummary">
+  <div id="siteLabel"></div>
+  <div class="bActions"><button id="siteMix">GB mix</button><button class="honey" id="siteDetails" aria-expanded="false" aria-controls="cardBody">Site details</button></div>
+ </div><div id="cardBody"></div><button class="bNew" id="findNode" hidden>Find substation</button></section>
 
 <div id="toast" class="panel" role="status" hidden></div>
 <div id="hint" class="panel" role="status" hidden><span id="hintTx"></span><button id="hintOk">Got it</button></div>
 
 <footer id="bar" class="panel">
+ <div class="bNew" id="dock">
+  <button id="glance" aria-controls="energy" aria-expanded="false"></button>
+  <button id="quickReplay">24h replay</button>
+  <button id="openEnergy" class="honey" aria-controls="energy" aria-expanded="false">GB mix <span aria-hidden="true">⌃</span></button>
+ </div>
+ <section class="bNew" id="energy" hidden aria-labelledby="energyTitle">
+  <button id="fold" aria-label="Close electricity mix">×</button>
+  <div id="overview"><h2 id="energyTitle">GB electricity mix</h2><div id="sourceTime"></div><div id="energySum"></div></div>
+  <ul id="sources"></ul>
+  <button id="allFigures" aria-expanded="false" aria-controls="mixMore">All sources, flows and notes <span aria-hidden="true">›</span></button>
+  <div id="energyBtns" class="bActions"><button id="energyReplay">24h replay</button><button class="honey" id="goLive">Try live data</button></div>
+ </section>
+ <div class="bNew" id="moreTools" hidden><button id="flows">Imports and exports</button><button id="mixShare">Share view</button><div id="extraStats"></div><p id="moreNote"></p></div>
  <section id="mixMore" hidden aria-labelledby="mixH"></section>
  <section id="rp" hidden aria-label="Replay the last 24 hours">
   <button id="rpPlay" class="rpc" aria-label="Play the last 24 hours" disabled></button>
@@ -767,7 +751,7 @@ button.gw{position:relative;padding:2px 0}button.gw::after{content:"";position:a
   <span id="rpTime" aria-live="off">Live</span>
   <button id="rpLive" class="rpl" disabled>Live</button>
   <button id="rpClose" class="rpc" aria-label="Close replay" title="Close replay">×</button>
-  <p id="rpNote" aria-live="polite"></p>
+  <p id="rpNote" aria-live="polite"></p><button id="replayMix" class="bNew">GB mix</button>
  </section>
  <div id="barBody">
   <div id="stats" role="group" aria-label="Key figures"></div>
