@@ -663,6 +663,30 @@ body:not(.touring) #bar:has(#rp:not([hidden])):has(#energy:not([hidden])){paddin
  #dock .leaders,#dock .load,#brand{display:none}
  #magnify{bottom:12px}
 }
+/* Keep normal exploration clear on short landscape screens. */
+@media (orientation:landscape) and (max-height:500px) and (max-width:820px){
+ body:not(.touring) #hud{width:min(100% - 24px,clamp(296px,50vw,370px))}
+ body:not(.touring) #bar:has(#energy[hidden]):has(#rp[hidden]){width:min(100% - 24px,clamp(296px,52vw,384px))}
+ #dock{min-height:56px;padding:7px 10px 5px;gap:6px}
+ #dock::before{top:4px}
+ #quickReplay,#glance .load{display:none}
+ #glance{gap:8px}
+ #glance>span:first-child{width:32px}
+ #glance b{font-size:1.1rem}
+ #glance small{font-size:.8rem}
+ #openEnergy{padding:6px 10px;min-width:98px}
+ #magnify{bottom:12px}
+}
+@media (min-width:540px) and (max-height:500px){
+ body:not(.touring) #card:not(.reading){padding:12px 14px 9px}
+ #card:not(.reading) #siteSummary{display:flex;min-height:68px;gap:10px;flex-wrap:wrap}
+ #card:not(.reading) #siteLabel{flex:1 1 235px}
+ #card:not(.reading) #siteLabel>div{padding-right:0}
+ #card:not(.reading) #siteLabel h2{font-size:1.28rem}
+ #card:not(.reading) #siteLabel strong{margin:4px 0 0;font-size:.85rem}
+ #card:not(.reading) #siteSummary .bActions{margin:0 32px 0 0;min-width:0;gap:6px;flex-wrap:wrap}
+ #card:not(.reading) .bActions button{padding:6px 10px;font-size:.87rem}
+}
 /* The same sun position drives the illustration, welcome menu and map. */
 #loading{
  display:flex;flex-direction:column;align-items:center;justify-content:safe center;overflow:auto;
@@ -6818,7 +6842,7 @@ function buildExplorer(){
  $('menuBtn').setAttribute('aria-label','Menu');
 
 
- const placeholder=()=>q.placeholder=innerWidth<355||parseFloat(getComputedStyle(document.documentElement).fontSize)>20?'Search':mob()?'Town or station':'Find a town, station or substation';
+ const placeholder=()=>q.placeholder=innerWidth<355||matchMedia('(orientation: landscape) and (max-height: 500px)').matches||parseFloat(getComputedStyle(document.documentElement).fontSize)>20?'Search':mob()?'Town or station':'Find a town, station or substation';
  placeholder();addEventListener('resize',placeholder);
  q.addEventListener('focus',()=>{closeEnergy();for(const id of PANELS)if(!$(id).hidden)toggle(id,false)});
  const moved=()=>{beforeFocus=null};

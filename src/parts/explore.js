@@ -232,7 +232,7 @@ function buildExplorer(){
  $('menuBtn').setAttribute('aria-label','Menu');
 
 
- const placeholder=()=>q.placeholder=innerWidth<355||parseFloat(getComputedStyle(document.documentElement).fontSize)>20?'Search':mob()?'Town or station':'Find a town, station or substation';
+ const placeholder=()=>q.placeholder=innerWidth<355||matchMedia('(orientation: landscape) and (max-height: 500px)').matches||parseFloat(getComputedStyle(document.documentElement).fontSize)>20?'Search':mob()?'Town or station':'Find a town, station or substation';
  placeholder();addEventListener('resize',placeholder);
  q.addEventListener('focus',()=>{closeEnergy();for(const id of PANELS)if(!$(id).hidden)toggle(id,false)});
  const moved=()=>{beforeFocus=null};
