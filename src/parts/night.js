@@ -64,13 +64,13 @@ function buildNight(){const rnd=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)
  for(const c of CITIES.concat(XTOWNS)){if(c.x===undefined)continue;const w=c[3]||.5,n=Math.round(40+w*62),sp=.9+Math.sqrt(w)*1.25;
   town.push([c.x,c.top+.25,c.z,0xffc47c,.5+Math.min(w,4)*.08,-1]);
   for(let i=0;i<n;i++){const a=rnd()*6.283,r=Math.abs(gauss())*sp,x=c.x+Math.cos(a)*r,z=c.z+Math.sin(a)*r;if(!isLand(x,z))continue;
-   town.push([x,groundY(x,z)+.08,z,rnd()<.82?0xffa64a:0xffe2b0,.06+rnd()*.06,-1])}
+   const l=[x,groundY(x,z)+.08,z,rnd()<.82?0xffa64a:0xffe2b0,.06+rnd()*.06,-1];if(!siteKeep(x,z))town.push(l)}// none in a station's yard, river or fields
   // a few lit roads leading out of town
-  for(let k=0;k<3+Math.min(3,w|0);k++){const a=rnd()*6.283;for(let j=1;j<9;j++){const r=sp*.6+j*.32,x=c.x+Math.cos(a)*r+gauss()*.05,z=c.z+Math.sin(a)*r+gauss()*.05;if(!isLand(x,z))break;town.push([x,groundY(x,z)+.07,z,0xffa94d,.05,-1])}}}
+  for(let k=0;k<3+Math.min(3,w|0);k++){const a=rnd()*6.283;for(let j=1;j<9;j++){const r=sp*.6+j*.32,x=c.x+Math.cos(a)*r+gauss()*.05,z=c.z+Math.sin(a)*r+gauss()*.05;if(!isLand(x,z))break;if(!siteKeep(x,z))town.push([x,groundY(x,z)+.07,z,0xffa94d,.05,-1])}}}
  nightPoints('town',town);poolMat=glowPools();
  const per={};const add=(t,p)=>(per[t]=per[t]||[]).push(p);
  for(const s of SITES){if(s.t==='off'||s.t==='on')continue;const G=s.group.position,r=(s.foot||.6)*.85,y0=G.y+.16,k=s.t==='sol'?2:s.t==='nuc'?10:7;
-  for(let i=0;i<k;i++){const a=i/k*6.283+rnd()*.4;add(s.t,[G.x+Math.cos(a)*r,y0,G.z+Math.sin(a)*r,s.t==='nuc'?0xdfeeff:0xffd8a0,.1,-1])}}
+  for(let i=0;i<k;i++){const a=i/k*6.283+rnd()*.4;if(s.name==='Staythorpe'){const v=s.group.localToWorld(new THREE.Vector3(STAY.lights[i][0]*s.sc/1000,.03+.092*s.sc,STAY.lights[i][1]*s.sc/1000));add('gas',[v.x,v.y,v.z,0xffd8a0,.1,-1]);continue}add(s.t,[G.x+Math.cos(a)*r,y0,G.z+Math.sin(a)*r,s.t==='nuc'?0xdfeeff:0xffd8a0,.1,-1])}}
  for(const e of emitters)if(!e.site.hero)add(e.site.t,[e.pos.x,e.pos.y+.08,e.pos.z,0xff2a1a,.2,rnd()]);
  for(const k of['off','on'])for(const tb of turb[k])add(k,[tb.x,tb.y+1.3*tb.k,tb.z,0xff2a1a,.16,(tb.x*.013+tb.z*.007)%1*.12+(k==='off'?.0:.5)]);
  for(const t in per)nightPoints(t,per[t]);

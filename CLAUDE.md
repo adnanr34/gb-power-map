@@ -70,6 +70,7 @@ Each script takes `width height tag`. It writes screenshots to `src/tests/out/` 
 | `menu_return.js` | ☰ → Main menu mid-journey, restoring settings, and axe |
 | `widths.js` | Eight screen widths, every journey moment: nothing runs off the side (`node widths.js live.json`; about two minutes) |
 | `settings_a11y.js` | Settings in the menu and panel, axe, Tab trap, Esc |
+| `pembroke.js` | The stations drawn by script: detail levels, steam, chimney lights and the gas filter (`node pembroke.js`, then `node pembroke.js Staythorpe`, which also checks the river runs downhill and no house stands in the yard) |
 | `perf.js` | Triangles and draw calls against the speed budget in ROADMAP.md |
 | `replay_text.js` | Replay text and the no-data note |
 | `lite_map.js` | The 2D lite map |
@@ -152,6 +153,13 @@ Code:
 - A button that keeps the visitor in the same moment must give keyboard focus back to itself (`SAY.fid`).
 - Labels on the map (`TAGS`) only name places that can be seen, so check each screen size for missing ones as well as colliding ones.
 - If a pop-out gets taller than its scene's `low` allows, it covers the glowing spot, and scene 2 has no other way on. Try the small phones on the 2D map too (`closer.js 320 640 s live.json lite`).
+- Stations drawn by script (`pembroke.js`, `staythorpe.js`) share the tools in `sitekit.js`: shapes, painted ground, detail levels and night light. Add a new one there and in `HERO` (`landmarks.js`), not by copying a file.
+- Before drawing a real station, look at the site plan in its environmental permit (often on the last pages) and at real photographs. Staythorpe was built once from the permit's words alone, with the wrong layout, and had to be rebuilt.
+- To draw something at an angle, use `K.turn(x,z,angle,draw)` in `sitekit.js`: draw it round 0, 0 as if it faced the front. Add a row of small `solids` for its shading, because those can't be turned.
+- The map's scenery comes from one run of random numbers (`rnd`). A new station model must use as many as the old one did (Staythorpe keeps seven trees), or every later house, tree and wind turbine moves. Use `siteRnd` inside a station.
+- Land points are 0.25 apart, too coarse to dig a river bed: level the flood plain, lay the water on top and let grassy banks give it depth. Give a site's ground to `SITE_KEEP` so low-poly woods and big facets stay out of it.
+- Trees are the costly part of a landscape: many small round shapes, each drawn again for its shadow. Count triangles by area before trimming, and put reeds and other tiny things in the closest layer, which casts no shadow.
+- To show that a change left everything else alone, compare positions with the old build, and check that the one thing that should differ does: two runs of the same build also look "identical".
 - Journey pop-outs must fit 320x640 and a phone held sideways (844x390) without scrolling; those two sizes fail first.
 - The washing-machine line is hidden on purpose while the carbon service is serving an older half-hour.
 

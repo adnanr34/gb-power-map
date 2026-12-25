@@ -1079,7 +1079,10 @@ function lpBuild(){
  const ST=3,nx=Math.floor((HW-1)/ST),nz=Math.floor((HH-1)/ST),S=HST*ST,J=.32*S;
  // grid points, nudged a little so the facets look hand-cut rather than ruled; heights follow the relief exactly
  const V=[];for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){const edge=i===0||j===0||i===nx||j===nz;let x=HM.x0+i*S,z=HM.z0+j*S;
-  if(!edge){x+=(lpHash(i,j)-.5)*J;z+=(lpHash(j+.5,i+.3)-.5)*J}V.push([x,groundY(x,z),z])}
+  if(!edge){x+=(lpHash(i,j)-.5)*J;z+=(lpHash(j+.5,i+.3)-.5)*J}let y=groundY(x,z);
+  // beside ground a station has dressed, a big facet must not poke up through its fields: sit no higher than the dressed ground next to it
+  if(!edge)for(let k=0;k<16;k++){const r=k<8?.5:1,px=x+Math.cos(k*.785)*S*r,pz=z+Math.sin(k*.785)*S*r;if(siteKeep(px,pz))y=Math.min(y,groundY(px,pz)-.004)}
+  V.push([x,y,z])}
  const pos=[],col=[],c=new THREE.Color(),tmp=new THREE.Color();
  const SAND=0xf1dc9c,GRASS=[0xa6d35c,0x97c853,0x8bbf4c],FOREST=[0x6fae47,0x649f42],ROCK=[0xa3a39d,0x8f908c,0x9b9a94],SNOW=0xf3f5f7,
   SHALLOW=0x8fe0dc,MID=0x4cbcd6,DEEP=0x2b86c0;
@@ -1110,7 +1113,7 @@ function lpBuild(){
  LP.sea.onBeforeRender=()=>{LP.u.t.value=RM()?0:performance.now()/1e3};scene.add(LP.sea);
  lpTrees();LP.built=true}
 // low-poly woods: round broadleaf trees in the lowlands, cone conifers on higher ground, kept off towns, stations and roads
-function lpTrees(){const B=[],C=[],occ=(x,z)=>(HOME.g&&Math.hypot(x-HOME.x,z-HOME.z)<1.6)||(typeof isOcc==='function'&&isOcc(x,z))||(typeof onPlot==='function'&&onPlot(x,z));
+function lpTrees(){const B=[],C=[],occ=(x,z)=>(HOME.g&&Math.hypot(x-HOME.x,z-HOME.z)<1.6)||siteKeep(x,z)||(typeof isOcc==='function'&&isOcc(x,z))||(typeof onPlot==='function'&&onPlot(x,z));
  for(let k=0;k<40000&&B.length+C.length<7000;k++){const x=HM.x0+lpHash(k*.731,1.3)*(HW-1)*HST,z=HM.z0+lpHash(2.1,k*.517)*(HH-1)*HST,y=groundY(x,z);
   if(y<.42||y>1.7)continue;const n=lpHash(Math.floor(x/3),Math.floor(z/3));if(n<.55)continue;// woods come in patches
   if(occ(x,z))continue;(y>1.05?C:B).push([x,y,z,.7+lpHash(x,z)*.6])}
@@ -1395,7 +1398,7 @@ function buildBlobs(terr){
 const BLOB={by:{},hero:[],soft:{},mat:null};
 // when the detailed stations load, the patches of the buildings they replace go, and each gets one soft patch traced from its new model's footprint
 function heroBlobs(S,G){const m=new THREE.Matrix4().makeScale(0,0,0);for(const[im,i]of BLOB.hero){im.setMatrixAt(i,m);im.instanceMatrix.needsUpdate=true}
- const N=128;for(const s of S){const{w,d}=siteLayout(s,s.sc),cv=document.createElement('canvas');cv.width=cv.height=N;const c=cv.getContext('2d',{willReadFrequently:true}),k=s.sc;c.beginPath();
+ const N=128;for(const s of S){if(s.hero.key==='staythorpe')continue;/* its shade is painted on its own ground */const{w,d}=siteLayout(s,s.sc),cv=document.createElement('canvas');cv.width=cv.height=N;const c=cv.getContext('2d',{willReadFrequently:true}),k=s.sc;c.beginPath();
   for(const[,g]of G[s.hero.key]){const p=g.attributes.position.array;for(let i=0;i<p.length;i+=9){if((p[i+1]+p[i+4]+p[i+7])*k/3<.03)continue;
    for(let j=0;j<9;j+=3){const x=(p[i+j]*k/w+.5)*N,y=(p[i+j+2]*k/d+.5)*N;j?c.lineTo(x,y):c.moveTo(x,y)}c.closePath()}}
   c.fill();c.lineWidth=1;c.stroke();const im=c.getImageData(0,0,N,N),D=im.data;let a=new Float32Array(N*N);for(let i=0;i<a.length;i++)a[i]=D[i*4+3];
@@ -1616,6 +1619,7 @@ function buildSite(s){
   trees(g,[[-hw+.18*sc,-hd+.16*sc],[-hw+.3*sc,-hd+.14*sc],[hw-.16*sc,-hd+.14*sc],[-hw+.15*sc,.3*sc],[-hw+.15*sc,.05*sc],[.0,.72*sc],[.55*sc,.72*sc],[hw-.16*sc,.72*sc],[hw-.16*sc,-.08*sc],[-.05*sc,-hd+.14*sc]],sc);
   if(ghost){for(const[a,h]of[[.25,2.1],[-1.0,1.7]]){g.add(mesh(box(.04*sc,h*sc,.04*sc),SM.yellow,a*sc,.03,-.68*sc),mesh(box(.9*sc,.035*sc,.035*sc),SM.yellow,(a+.3)*sc,.03+h*sc,-.68*sc))}}
   top=pwr?.85*sc:.7*sc;
+ }else if(s.name==='Staythorpe'){top=staythorpeSimple(g,x,z,sc,L.w,L.d,em);
  }else if(s.t==='gas'){
   // variety: four layouts (mirrored and/or turned round), one boiler and chimney per ~420 MW unit, the turbine hall as long as its units,
   // and either an air-cooled condenser on stilts or a row of fan-assisted cooling cells; hero sites keep the plain layout for their Blender model
@@ -1740,104 +1744,46 @@ function buildSite(s){
  s.foot=foot;s.top=g.position.y+top;
  if(s.t!=='off')occ(x,z,foot+.3);
 }
-/* ---------- Pembroke: five gas units on the edge of Milford Haven ----------
- Everything here is drawn by script, with nothing extra to download. Lengths are in thousandths of the
- station's scale (the 1000-high chimneys stand for about 75 m), x runs along the row of units and +z faces the front.
-   pembrokeGround   levels the land when the map is built, and dresses the simple model used from far away
-   pembrokePaint    paints the yard, roads and soft contact shadows
-   pembrokeKit      small set of shape makers; each layer ends up as one mesh, plus one for its pools of light
-   pembrokeShell    the main shapes, always shown once the detailed stations have loaded
-   pembrokeBuildings, pembrokeEquipment   finer things that appear as the camera comes closer
- Small fittings are illustrative, not surveyed. */
-const PEMB={
- units:[-660,-330,0,330,660],
- // solid shapes that shade the ground and their neighbours: x, z, width, depth, height
- solids:[...[-660,-330,0,330,660].flatMap(x=>[[x,30,286,250,240],[x,-330,232,290,430],[x,-610,96,96,300],[x,238,104,58,60]]),
-  [0,15,1600,190,185],[250,585,300,92,84],[352,640,96,110,84],[-300,560,84,150,60],[735,575,104,104,96],[858,575,104,104,96],[590,560,110,70,48]],
- // roads: width, then corner points
- roads:[[58,[-935,-520],[-935,430],[935,430],[935,-738],[-190,-738]],[50,[-935,300],[-935,470],[-1010,560],[-1050,700],[-1130,850],[-1180,910]],[44,[62,430],[62,706],[440,706],[440,430]],[44,[-165,200],[-165,430]],[44,[495,200],[495,430]]],
- yard:[[-975,-500],[-800,-560],[-420,-690],[-180,-785],[420,-790],[960,-775],[985,-300],[975,250],[985,520],[930,665],[640,690],[470,745],[40,745],[-240,700],[-560,715],[-860,705],[-985,500],[-990,0]],
- pond:[[560,850],[660,800],[790,815],[850,880],[790,950],[680,935],[590,965],[530,915]],
- rnd:i=>{const s=Math.sin(i*127.1+11.7)*43758.5453;return s-Math.floor(s)}
-};
+/* ---------- tools shared by the stations that are drawn by script and set into their landscape ----------
+ Pembroke (pembroke.js) and Staythorpe (staythorpe.js) use these. Lengths are in thousandths of a station's scale,
+ x runs along the front and +z faces it. Each station keeps its own layout, paint and shapes in its own file.
+   siteLand      height of the drawn land under a point
+   siteBrush     canvas helpers for painting ground
+   siteMaterial  the one finish they share
+   siteKit       shape makers; each layer ends up as one mesh, plus one for its pools of light
+   sitePlace     a station's record: where it stands, its layers and how near they show */
+const siteRnd=i=>{const s=Math.sin(i*127.1+11.7)*43758.5453;return s-Math.floor(s)};
 // height of the drawn land, following the same triangles as the terrain mesh, so that things laid on it neither sink nor float
-function pembrokeLand(x,z){
+function siteLand(x,z){
  const fx=(x-HM.x0)/HST,fz=(z-HM.z0)/HST,i=Math.floor(fx),j=Math.floor(fz),u=fx-i,w=fz-j;
  const a=HY[hIdx(i,j)],b=HY[hIdx(i+1,j)],c=HY[hIdx(i,j+1)],d=HY[hIdx(i+1,j+1)];
  if((i+j)&1)return u+w<=1?a+(b-a)*u+(c-a)*w:d+(c-d)*(1-u)+(b-d)*(1-w);
  return w>=u?a+(d-c)*u+(c-a)*w:a+(b-a)*u+(d-b)*w;
 }
-function pembrokeGround(g,x,z,w,d){
- const a=g.rotation.y,C=Math.cos(a),S=Math.sin(a),k=w/2;
- const Y=Math.max(.13,groundY(x,z)),P=TERG.attributes.position;
- const ci=Math.round((x-HM.x0)/HST),cj=Math.round((z-HM.z0)/HST),R=Math.ceil(4/HST);
- // level the site and ease back into the hillside; the sea floor and the shore are left alone
- for(let j=Math.max(0,cj-R);j<=Math.min(HH-1,cj+R);j++)for(let i=Math.max(0,ci-R);i<=Math.min(HW-1,ci+R);i++){
-  const n=j*HW+i,dx=P.getX(n)-x,dz=P.getZ(n)-z,u=dx*C-dz*S,v=dz*C+dx*S;
-  const r=Math.hypot(Math.max(0,Math.abs(u)-w/2),Math.max(0,Math.abs(v)-d/2));
-  if(r>1.02||HB[n]<80)continue;
-  let f=clamp((r-.32)/.7,0,1);f=f*f*(3-2*f);
-  HY[n]=Y+(HY[n]-Y)*f;P.setY(n,HY[n]);
- }
- P.needsUpdate=true;TERG.computeVertexNormals();g.position.y=Y-.0305;
- // everything added from here on belongs to the simple model, and goes when the detailed one arrives
- g.userData.n0=g.children.length;
- const slab=(u,v,l,b)=>g.add(mesh(box(l*k,.003,b*k),SM.conc2,u*k,.0306,v*k,false));
- slab(0,-.1,1.8,1);slab(-.56,.56,.6,.28);slab(.3,.6,.4,.24);
- road(g,-.93*k,.43*k,.93*k,.43*k,.05*k);road(g,.93*k,-.6*k,.93*k,.43*k,.05*k);
+
+// Ground a station has dressed for itself. Woods drawn later keep out, and the houses of a nearby town are taken out of the
+// station and set back down on the land around it.
+const SITE_KEEP=[],HOUSES=[],siteKeep=(x,z)=>SITE_KEEP.some(f=>f(x,z));
+function siteHouses(inside,moved){
+ const m=new THREE.Matrix4(),v=new THREE.Vector3(),[body]=HOUSES;if(!body)return;
+ for(let i=0;i<body.count;i++){body.getMatrixAt(i,m);v.setFromMatrixPosition(m);const out=inside(v.x,v.z),dy=out?0:moved(v.x,v.z);if(!out&&!dy)continue;
+  for(const im of HOUSES){im.getMatrixAt(i,m);if(out)m.scale(v.set(0,0,0));else m.elements[13]+=dy;im.setMatrixAt(i,m);im.instanceMatrix.needsUpdate=true;v.setFromMatrixPosition(m)}}
 }
 
-// ---------- the painted yard ----------
-function pembrokePaint(){
- // Size the yard once when the station loads. Keep the prototype's phone
- // resolution for high quality, and use a smaller surface on lower settings.
- const N=Q.lvl>=2?512:1024,cv=document.createElement('canvas');cv.width=cv.height=N;
- const c=cv.getContext('2d'),q=N/2600,rnd=PEMB.rnd,TAU=Math.PI*2;c.setTransform(q,0,0,q,1300*q,1150*q);c.lineCap=c.lineJoin='round';
+// ---------- painting ground ----------
+function siteBrush(c,q){
  const rect=(col,x,z,w,d)=>{c.fillStyle=col;c.fillRect(x-w/2,z-d/2,w,d)};
  const blobby=P=>{c.beginPath();const n=P.length,m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];c.moveTo(...m(P[n-1],P[0]));for(let i=0;i<n;i++)c.quadraticCurveTo(...P[i],...m(P[i],P[(i+1)%n]));c.closePath()};
  const line=(P,r=60)=>{c.beginPath();c.moveTo(...P[0]);for(let i=1;i<P.length-1;i++)c.arcTo(...P[i],...P[i+1],r);c.lineTo(...P[P.length-1])};
  const stroke=(col,w)=>{c.strokeStyle=col;c.lineWidth=w;c.stroke()};
  // soft-edged copy of the current path (a far-off shape that casts only its shadow here, which every browser can draw)
  const soft=(col,blur,draw)=>{c.save();c.shadowColor=col;c.shadowBlur=blur*q;c.shadowOffsetX=6000*q;c.translate(-6000,0);c.fillStyle='#000';draw();c.restore()};
- // worn grass, thinning out into the hillside
- for(const[col,b]of[['rgba(136,142,88,.6)',150],['rgba(158,150,108,.75)',46]])soft(col,b,()=>{blobby(PEMB.yard);c.fill()});
- // gravel, with a ragged edge
- blobby(PEMB.yard);c.fillStyle='#a9a390';c.fill();
- c.save();blobby(PEMB.yard);c.clip();
- for(let i=0;i<9000;i++){c.fillStyle=['rgba(214,207,186,.34)','rgba(92,88,76,.26)','rgba(140,146,96,.24)'][i%3];const s=3+rnd(i)*6;c.fillRect(-1000+2000*rnd(i+.3),-800+1560*rnd(i+.7),s,s*.8)}
- c.restore();
- for(let i=0;i<PEMB.yard.length;i++){const A=PEMB.yard[i],B=PEMB.yard[(i+1)%PEMB.yard.length],L=Math.hypot(B[0]-A[0],B[1]-A[1]);
-  for(let t=0;t<L;t+=13){const r=rnd(i*97+t),f=t/L;c.fillStyle=r>.5?'rgba(112,134,70,.75)':'rgba(131,146,84,.7)';c.beginPath();c.ellipse(A[0]+(B[0]-A[0])*f+(rnd(t+i)-.5)*46,A[1]+(B[1]-A[1])*f+(rnd(t*3+i)-.5)*46,6+15*r,5+9*rnd(r),r*3,0,TAU);c.fill()}}
- // lawns
- const lawn=(P,col='#87a05a')=>{blobby(P);stroke('#d0cab8',9);c.fillStyle=col;c.fill();c.save();c.clip();for(let i=0;i<30;i++){c.fillStyle=i%2?'rgba(158,184,102,.28)':'rgba(82,112,50,.12)';c.fillRect(-1000+i*70,440,35,360)}c.restore()};
- lawn([[95,470],[250,466],[405,470],[412,530],[250,524],[95,530]]);lawn([[-262,480],[-20,476],[26,560],[24,690],[-110,690],[-240,655]]);lawn([[482,640],[620,648],[900,640],[880,672],[620,682],[480,690]]);
- // concrete around each unit, cast in bays
- for(const x of PEMB.units)for(let i=0;i<4;i++)for(let j=0;j<11;j++){const r=rnd(x+i*7+j*31),t=172+r*17|0;rect(`rgb(${t+6},${t+3},${t-8})`,x-123+i*82,-655+j*88,80,86)}
- rect('#b9b5a6',0,322,1800,72);for(let i=0;i<=22;i++)rect('rgba(92,88,78,.5)',-900+i*82,322,3,72);
- // roads: pale kerb, dark surface, wheel tracks, then dashes
- for(const[w,...P]of PEMB.roads){line(P);stroke('#cbc6b6',w+13)}
- for(const[w,...P]of PEMB.roads){line(P);stroke('#73767a',w)}
- for(const[w,...P]of PEMB.roads){line(P);stroke('rgba(150,152,150,.22)',w*.62);line(P);stroke('rgba(115,118,122,1)',w*.2);c.setLineDash([24,30]);c.lineCap='butt';line(P);stroke('#e6e2d2',3.6);c.setLineDash([]);c.lineCap='round'}
- // zebra crossing and stop lines, car park, transformer bays, switchyard stone
- for(let i=0;i<6;i++)rect('#ece8da',160,408+i*10,42,5.5);
- rect('#7c7e80',250,704,330,62);for(let i=0;i<=9;i++)rect('#e8e4d6',98+i*34,716,2.6,38);
- for(const x of PEMB.units){rect('#8d897d',x,238,128,84);rect('#c2beb0',x,238,120,76);rect('#99958a',x,238,108,64);c.strokeStyle='#d8b040';c.lineWidth=3;c.strokeRect(x-126,165,84,92);for(let i=0;i<4;i++){c.beginPath();c.moveTo(x-124+i*21,255);c.lineTo(x-104+i*21,235);c.stroke()}}
- rect('#cdc8b9',-630,572,494,232);rect('#b7b4ab',-630,572,480,218);
- for(let i=0;i<1700;i++){const s=3+rnd(i+.1)*4;rect(i%2?'rgba(228,225,214,.55)':'rgba(96,95,90,.35)',-868+476*rnd(i),465+214*rnd(i+.5),s,s)}
- rect('#bcb8aa',795,575,262,140);rect('#b1ad9f',590,560,150,104);
- // stains and patches
- for(let i=0;i<60;i++){c.fillStyle=i%3?'rgba(66,62,54,.07)':'rgba(236,230,212,.09)';c.beginPath();c.ellipse(-880+1760*rnd(i+3),-640+1040*rnd(i+9),20+60*rnd(i),12+26*rnd(i+1),rnd(i)*3,0,TAU);c.fill()}
- // pond margin
- soft('rgba(120,112,70,.8)',36,()=>{blobby(PEMB.pond);c.fill()});blobby(PEMB.pond);stroke('#a39a72',26);c.fillStyle='#4d7470';c.fill();
- // contact shadows: a wide soft one, then a tight dark one
- for(const[blur,al]of[[80,.34],[26,.42]])for(const[x,z,w,d,h]of PEMB.solids)soft(`rgba(30,34,38,${al*Math.min(1,.45+h/400)})`,blur*Math.min(1,.35+h/300),()=>c.fillRect(x-w/2,z-d/2,w,d));
- const t=new THREE.CanvasTexture(cv);t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
- return new THREE.MeshStandardMaterial({map:t,transparent:true,depthWrite:false,roughness:.95,envMapIntensity:.05,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
+ return{rect,blobby,line,stroke,soft};
 }
 
-// ---------- one material for the whole station ----------
+// ---------- one material for every detailed station ----------
 // The `kind` of each part picks its finish: 0 plain, 1 ribbed wall, 2 seamed roof, 4 glass, 5 to 5.9 windows that light up (brighter with the fraction), 6 lamps.
-function pembrokeMaterial(){
+function siteMaterial(){
  const m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.74,envMapIntensity:.2});m.extensions={derivatives:true};
  m.onBeforeCompile=sh=>{sh.uniforms.uNt=U_NIGHT;
   sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute float kind;varying float vK;varying vec3 vL,vLn;').replace('#include <begin_vertex>','#include <begin_vertex>\nvK=kind;vL=position;vLn=normal;');
@@ -1861,7 +1807,8 @@ else totalEmissiveRadiance+=diffuseColor.rgb*vec3(.10,.13,.2)*uNt;`)};
 }
 
 // ---------- shape makers ----------
-function pembrokeKit(land){
+// `solids` are the big shapes that shade their neighbours: x, z, width, depth, height
+function siteKit(land,solids){
  const T=THREE,list=[],glow=[],V=(x,y,z)=>new T.Vector3(x,y,z);
  const add=(g,col,kind=0)=>{list.push([g,new T.Color(col),kind]);return g};
  // a skin over rounded rectangles [y, centre x, centre z, half width, half depth, corner]: its bevels catch the light like a moulded kit
@@ -1871,6 +1818,9 @@ function pembrokeKit(land){
   if(cap){const l=rings[rings.length-1],o=(rings.length-1)*m,t=p.length/3;p.push(l[1],l[0],l[2]);for(let i=0;i<m;i++)ix.push(t,o+(i+1)%m,o+i)}
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setIndex(ix);g.computeVertexNormals();return g};
  const K={list,glow,V,add,skin,land,
+  // draw a group of parts round 0, 0, then turn it and stand it at x, z
+  turn(x,z,ry,draw){const a=list.length,b=glow.length,m=new T.Matrix4().makeRotationY(ry).setPosition(x,0,z),v=V(0,0,0);draw();for(let i=a;i<list.length;i++)list[i][0].applyMatrix4(m);
+   for(let i=b;i<glow.length;i++){const p=glow[i][0];for(let j=0;j<p.length;j+=3){v.set(p[j],p[j+1],p[j+2]).applyMatrix4(m);p[j]=v.x;p[j+1]=v.y;p[j+2]=v.z}}},
   // rounded block standing on y
   block(x,y,z,w,h,d,col,kind=0,r=8,b=Math.min(5,h/3)){return add(skin([[y,x,z,w/2,d/2,r],[y+Math.min(40,h*.4),x,z,w/2,d/2,r],[y+h-b,x,z,w/2,d/2,r],[y+h-b*.3,x,z,w/2-b*.3,d/2-b*.3,r],[y+h,x,z,w/2-b,d/2-b,Math.max(1,r-b)]]),col,kind)},
   // wall built up in bands of colour: [height, colour], ...
@@ -1909,16 +1859,28 @@ function pembrokeKit(land){
    const base=E(0,z1-7).map(p=>[p[0],y-1,p[2]]);add(strip(base,E(0,z1-7),true),gable,1);add(strip(base.map(p=>[p[0],p[1],z0+7]),E(0,z0+7)),gable,1)},
   // glazing: a dark frame with separate panes, some of them lit at night; face 'z' looks forward, 'x' to the side
   panes(x,y,z,w,h,n,rows,face='z',seed=0,lit=.6,frame=0x39474f){const sx=face==='x',B=(u,v,o,a,b,t,col,k)=>sx?K.bar(x+o,v,z+u,t,b,a,col,k):K.bar(x+u,v,z+o,a,b,t,col,k);
-   B(0,y,0,w,h,4,frame);const pw=w/n,ph=h/rows;for(let i=0;i<n;i++)for(let j=0;j<rows;j++){const r=PEMB.rnd(seed+i*13+j*57);B((i+.5)*pw-w/2,y-h/2+(j+.5)*ph,Math.sign(lit)*2.4,pw-4,ph-4,1.6,[0x4b6d7e,0x587e8c,0x3f5e70][Math.floor(r*3)],r<Math.abs(lit)?5+Math.min(.93,.25+r):4)}},
+   B(0,y,0,w,h,4,frame);const pw=w/n,ph=h/rows;for(let i=0;i<n;i++)for(let j=0;j<rows;j++){const r=siteRnd(seed+i*13+j*57);B((i+.5)*pw-w/2,y-h/2+(j+.5)*ph,Math.sign(lit)*2.4,pw-4,ph-4,1.6,[0x4b6d7e,0x587e8c,0x3f5e70][Math.floor(r*3)],r<Math.abs(lit)?5+Math.min(.93,.25+r):4)}},
   person(x,z,y=0,ry=0,vest=0xf0992e){K.tube(x,y,z,3.4,3.8,11,0x2c3a4c,6);K.tube(x,y+11,z,4.4,3.6,9,vest,6);add(new T.IcosahedronGeometry(3.1,1).translate(x,y+22.4,z),0xf4f1e6)},
   car(x,z,col,ry=0,y=4){const g=[[skin([[0,0,0,26,11,6],[8,0,0,27,12,6],[12,0,0,25,10.5,6]]),col,0],[skin([[11,-2,0,17,10,5],[19,-3,0,12,8.4,4]]),0x33444f,4],[skin([[18.6,-3,0,12,8.4,4],[20,-3,0,10,7,4]]),col,0]];
    for(const dx of[-16,16])g.push([new T.CylinderGeometry(5,5,24.6,10).rotateX(Math.PI/2).translate(dx,1.5,0),0x24292d,0]);for(const[a,b,k]of g)add(a.rotateY(ry).translate(x,y,z),b,k)},
+  // post-and-wire fence that follows the ground
+  fence(P,h=30){for(let i=1;i<P.length;i++){const[a,b]=[P[i-1],P[i]],L=Math.hypot(b[0]-a[0],b[1]-a[1]),m=Math.round(L/46);for(let j=0;j<=m;j++){const x=a[0]+(b[0]-a[0])*j/m,z=a[1]+(b[1]-a[1])*j/m,y=K.land(x,z);K.bar(x,y+h/2,z,2.6,h,2.6,0x5c6e66);if(j){const u=a[0]+(b[0]-a[0])*(j-1)/m,v=a[1]+(b[1]-a[1])*(j-1)/m,w=K.land(u,v);for(const f of[.12,.4,.68,.96])K.rod([u,w+h*f,v],[x,y+h*f,z],.9,0x7c8f86,3)}}}},
+  // street lamp with its pool of light; s says which way the arm points (0 left, 2 right, 1 and 3 forward, -1 back)
+  lamp(x,z,s){const dx=s===0?-26:s===2?26:0,dz=s===3?22:s===1?26:s===-1?-26:0;K.tube(x,0,z,2.8,1.8,92,0x38454d,6);K.bar(x+dx/2,92,z+dz/2,Math.abs(dx)||3,3,Math.abs(dz)||3,0x38454d);K.bar(x+dx,90,z+dz,dx?16:9,3.5,dx?9:16,0xfff0c8,6);K.pool(x+dx,z+dz,125)},
+  lorry(x,z,cab,load,ry){const g=[[skin([[8,-8,0,62,14,3],[42,-8,0,62,14,3],[45,-8,0,60,12,3]]),load,0],[skin([[4,70,0,13,14,4],[26,70,0,13,14,4],[37,67,0,9,12,4]]),cab,0],[new THREE.BoxGeometry(3,11,22).translate(81.5,27,0),0x33444f,4],[new THREE.BoxGeometry(136,4,16).translate(4,7,0),0x38454d,0]];for(const dx of[-56,-40,28,70])g.push([new THREE.CylinderGeometry(6.4,6.4,29,10).rotateX(Math.PI/2).translate(dx,5,0),0x24292d,0]);for(const[a,c,k]of g)K.add(a.rotateY(ry).translate(x,4,z),c,k)},
+  // weeping willow: a low crown with strands hanging to the ground
+  willow(x,z,s,seed){const y=land(x,z),r=siteRnd,G=[0x8aa458,0x7b984e,0x97ad63][Math.floor(r(seed)*3)];K.tube(x,y-8,z,6*s,4*s,34*s,0x6f5b40,5,0,true);
+   const T1=new T.Color(G),part=(dx,dy,dz,w,h,k,l)=>{const g=new T.SphereGeometry(1,k>1?6:8,k>1?4:5),p=g.attributes.position,n=g.attributes.normal;for(let i=0;i<p.count;i++){const vx=p.getX(i),vy=p.getY(i),vz=p.getZ(i),low=Math.max(0,-vy),q=1+.1*Math.sin(vx*9+seed+k)*Math.cos(vz*8+k);p.setXYZ(i,vx*w*s*q*(1+.22*low),vy*h*s*(vy<0?1.25:1),vz*w*s*q*(1+.22*low));n.setXYZ(i,vx,vy*.7+.2,vz)}add(g.translate(x+dx*s,y+dy*s,z+dz*s),T1.clone().offsetHSL(0,0,l),-1)};
+   part(0,52,0,24,20,1,.02);for(let i=0;i<4;i++){const a=i/4*6.283+r(seed)*3,d=15+4*r(seed+i);part(Math.cos(a)*d,33+5*r(seed+i*3),Math.sin(a)*d,14.5,22,i+2,-.03+.04*r(seed+i*7))}},
+  // hedge along [x, z] corners, with a tree now and then
+  hedge(P,seed=0,trees=.06,s=13){for(let i=1;i<P.length;i++){const[a,b]=[P[i-1],P[i]],L=Math.hypot(b[0]-a[0],b[1]-a[1]),m=Math.max(1,Math.round(L/(s*2.15)));
+   for(let j=0;j<m;j++){const n=seed+i*61+j,f=(j+.5)/m,x=a[0]+(b[0]-a[0])*f+4*(siteRnd(n)-.5),z=a[1]+(b[1]-a[1])*f+4*(siteRnd(n+.5)-.5);if(siteRnd(n+.2)<trees)K.tree(x,z,.5+.35*siteRnd(n+.7),n);else K.bush(x,z,s*(.8+.4*siteRnd(n+.3)),n,[0x567c37,0x668b40,0x4b7334])}}},
   // several leafy lobes on a trunk
-  tree(x,z,s,seed){const y=land(x,z),r=PEMB.rnd,G=[0x5d8a3c,0x6f9a45,0x4c7936,0x86a650][Math.floor(r(seed)*4)];K.tube(x,y-8,z,5*s,3*s,34*s,0x75593d,5,0,true);
+  tree(x,z,s,seed){const y=land(x,z),r=siteRnd,G=[0x5d8a3c,0x6f9a45,0x4c7936,0x86a650][Math.floor(r(seed)*4)];K.tube(x,y-8,z,5*s,3*s,34*s,0x75593d,5,0,true);
    const lobe=(dx,dy,dz,q,k)=>{const g=new T.IcosahedronGeometry(q*s,k),p=g.attributes.position,n=g.attributes.normal;for(let i=0;i<p.count;i++){const v=V(p.getX(i),p.getY(i),p.getZ(i)).normalize(),e=1+.16*Math.sin(v.x*7+seed)*Math.cos(v.z*6+v.y*5+seed);p.setXYZ(i,v.x*q*s*e,v.y*q*s*e*.92,v.z*q*s*e);n.setXYZ(i,v.x,v.y,v.z)}
     add(g.translate(x+dx*s,y+dy*s,z+dz*s),new T.Color(G).offsetHSL(0,0,(dy-52)*.0016),-1)};
    const a=r(seed+1)*6.3;lobe(0,48,0,27,1);lobe(17*Math.cos(a),40,17*Math.sin(a),19,0);lobe(-14*Math.cos(a+.8),58,-14*Math.sin(a+.8),18,0)},
-  bush(x,z,s,seed,cols=[0x5c8439,0x7b9a48,0x4b7334]){const y=land(x,z);add(new T.IcosahedronGeometry(s,s>18?1:0).scale(1.25,.8,1.05).rotateY(seed).translate(x,y+s*.3,z),cols[Math.floor(PEMB.rnd(seed)*cols.length)],-1)},
+  bush(x,z,s,seed,cols=[0x5c8439,0x7b9a48,0x4b7334]){const y=land(x,z);add(new T.IcosahedronGeometry(s,s>18?1:0).scale(1.25,.8,1.05).rotateY(seed).translate(x,y+s*.3,z),cols[Math.floor(siteRnd(seed)*cols.length)],-1)},
   // light that shows only after dark: a pool on the ground, and a wash up a wall
   pool(x,z,r,y=7,col=[.5,.33,.14]){const n=20,p=[],k=[];for(let i=0;i<n;i++)for(const[a,q,f]of[[0,0,1],[i+1,.45,.42],[i,.45,.42],[i,.45,.42],[i+1,.45,.42],[i,1,0],[i,1,0],[i+1,.45,.42],[i+1,1,0]]){const t=a/n*Math.PI*2;p.push(x+Math.cos(t)*r*q,y,z+Math.sin(t)*r*q);k.push(col[0]*f,col[1]*f,col[2]*f)}glow.push([p,k])},
   wash(x,y,z,w,h,ry=0,col=[.5,.36,.18]){const p=[],k=[],C=Math.cos(ry),S=Math.sin(ry),P=[[-1,1,0],[-.35,1,0],[.35,1,0],[1,1,0],[-.7,.45,0],[-.2,.45,.5],[.2,.45,.5],[.7,.45,0],[-.3,0,0],[-.12,0,1],[.12,0,1],[.3,0,0]];
@@ -1937,14 +1899,14 @@ function pembrokeKit(land){
    let o=0,next=0;
    for(const[g,c,k]of list){
     const p=g.attributes.position.array,m=g.attributes.normal.array,cnt=p.length/3;
-    const tint=.985+.03*PEMB.rnd(next*.01);
+    const tint=.985+.03*siteRnd(next*.01);
     if(g.index){for(const index of g.index.array)ix[next++]=o+index}
     else{for(let i=0;i<cnt;i++)ix[next++]=o+i}
     pos.set(p,o*3);nor.set(m,o*3);kind.fill(Math.max(0,k),o,o+cnt);
     for(let i=0;i<cnt;i++){const j=i*3,x=p[j],y=p[j+1],z=p[j+2],nx=m[j],ny=m[j+1],nz=m[j+2];let a=1;
      if(k===-1)a=.76+.3*Math.max(-.6,ny);
      else if(k<4){a-=.26*(1-Math.max(0,ny))*Math.exp(-Math.max(0,y)/38);
-      for(const[bx,bz,w,d,h]of PEMB.solids){const dx=Math.max(Math.abs(x-bx)-w/2,0)*Math.sign(bx-x),dz=Math.max(Math.abs(z-bz)-d/2,0)*Math.sign(bz-z),dy=Math.min(h-y,0),q=Math.hypot(dx,dy,dz);if(q<4||q>190)continue;const f=(dx*nx+dy*ny+dz*nz)/q;if(f>-.2)a-=.3*(f*.8+.2)*(1-q/190)**2}}
+      for(const[bx,bz,w,d,h]of solids){const dx=Math.max(Math.abs(x-bx)-w/2,0)*Math.sign(bx-x),dz=Math.max(Math.abs(z-bz)-d/2,0)*Math.sign(bz-z),dy=Math.min(h-y,0),q=Math.hypot(dx,dy,dz);if(q<4||q>190)continue;const f=(dx*nx+dy*ny+dz*nz)/q;if(f>-.2)a-=.3*(f*.8+.2)*(1-q/190)**2}}
      const shade=255*Math.max(.42,a)*tint,base=(o+i)*3;
      col[base]=Math.min(255,shade*c.r);
      col[base+1]=Math.min(255,shade*c.g);
@@ -1954,6 +1916,131 @@ function pembrokeKit(land){
   bakeGlow(){const p=[],k=[];for(const[a,b]of glow){for(const v of a)p.push(v);for(const v of b)k.push(v)}const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(p,3));G.setAttribute('color',new T.Float32BufferAttribute(k,3));return G}
  };
  return K;
+}
+
+// ---------- fitting stations into the map ----------
+const sitePlaces=[];
+// layers: [name, distance at which it appears, function that draws it, whether it casts shadows]
+function sitePlace(s,solids,layers){
+ const f=s.sc/1000,base=s.group.position.y+.031,at=new THREE.Vector3(),m=s.group.matrixWorld;
+ const land=(x,z)=>{at.set(x*f,0,z*f).applyMatrix4(m);return(siteLand(at.x,at.z)-base)/f};
+ const light=new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,vertexColors:true,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3});
+ const p={s,land,sea:-base/f,solids,material:siteMaterial(),light,layers,drawn:{}};sitePlaces.push(p);return p;
+}
+function siteGroup(p,name){
+ const s=p.s,g=new THREE.Group();g.name=name;g.position.copy(s.group.position);g.position.y+=.031;g.rotation.y=s.group.rotation.y;g.scale.setScalar(s.sc/1000);TG[s.t].add(g);return g;
+}
+function siteLayer(p,g,build,shadow){
+ const K=siteKit(p.land,p.solids);K.sea=p.sea;build(K);
+ const m=new THREE.Mesh(K.bake(),p.material);m.receiveShadow=true;m.castShadow=shadow;g.add(m);
+ if(K.glow.length){const l=new THREE.Mesh(K.bakeGlow(),p.light);l.renderOrder=2;g.add(l)}
+ return g;
+}
+// a sheet laid over the land in small squares: x and z ranges, squares each way, height above the land, and which squares to leave out
+function siteSheet(land,x0,z0,w,d,nx,nz,lift,skip){
+ const pos=[],uv=[],ix=[];
+ for(let j=0;j<=nz;j++)for(let i=0;i<=nx;i++){const x=x0+i*w/nx,z=z0+j*d/nz;pos.push(x,land(x,z)+lift,z);uv.push(i/nx,1-j/nz);
+  if(i&&j){const e=j*(nx+1)+i,c=e-1,A=e-nx-2,B=A+1;if(!skip||!skip(Math.min(...[A,B,c,e].map(q=>pos[q*3+1]))))ix.push(A,c,B,B,c,e)}}
+ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));geo.setIndex(ix);geo.computeVertexNormals();return geo;
+}
+// Distances are in map units. A small gap between showing and hiding stops flicker while orbiting.
+function updateSites(){
+ if(HEROS.state!=='detailed')return;
+ for(const p of sitePlaces){
+  if(!TG[p.s.t].visible)continue;
+  const d=camera.position.distanceTo(p.s.group.position),night=U_NIGHT.value;
+  p.light.opacity=night;p.light.visible=night>.01;if(p.tick)p.tick();
+  for(const[key,limit,build,shadow]of p.layers){
+   let g=p.drawn[key];
+   if(!g){
+    if(d>=limit)continue;
+    g=p.drawn[key]=siteLayer(p,siteGroup(p,p.s.name+': '+key),build,shadow&&innerWidth>=700);
+    if(CEL.on)celFlag();if(LP.on)lpFlat(true);renderer.shadowMap.needsUpdate=true;
+   }
+   const show=d<limit+(g.visible?1:0);if(show!==g.visible){g.visible=show;renderer.shadowMap.needsUpdate=true}
+  }
+ }
+}
+/* ---------- Pembroke: five gas units on the edge of Milford Haven ----------
+ Everything here is drawn by script with the shared tools in sitekit.js, with nothing extra to download. Lengths are in thousandths of the
+ station's scale (the 1000-high chimneys stand for about 75 m), x runs along the row of units and +z faces the front.
+   pembrokeGround   levels the land when the map is built, and dresses the simple model used from far away
+   pembrokePaint    paints the yard, roads and soft contact shadows
+   pembrokeShell    the main shapes, always shown once the detailed stations have loaded
+   pembrokeBuildings, pembrokeEquipment   finer things that appear as the camera comes closer
+ Small fittings are illustrative, not surveyed. */
+const PEMB={
+ units:[-660,-330,0,330,660],
+ // solid shapes that shade the ground and their neighbours: x, z, width, depth, height
+ solids:[...[-660,-330,0,330,660].flatMap(x=>[[x,30,286,250,240],[x,-330,232,290,430],[x,-610,96,96,300],[x,238,104,58,60]]),
+  [0,15,1600,190,185],[250,585,300,92,84],[352,640,96,110,84],[-300,560,84,150,60],[735,575,104,104,96],[858,575,104,104,96],[590,560,110,70,48]],
+ // roads: width, then corner points
+ roads:[[58,[-935,-520],[-935,430],[935,430],[935,-738],[-190,-738]],[50,[-935,300],[-935,470],[-1010,560],[-1050,700],[-1130,850],[-1180,910]],[44,[62,430],[62,706],[440,706],[440,430]],[44,[-165,200],[-165,430]],[44,[495,200],[495,430]]],
+ yard:[[-975,-500],[-800,-560],[-420,-690],[-180,-785],[420,-790],[960,-775],[985,-300],[975,250],[985,520],[930,665],[640,690],[470,745],[40,745],[-240,700],[-560,715],[-860,705],[-985,500],[-990,0]],
+ pond:[[560,850],[660,800],[790,815],[850,880],[790,950],[680,935],[590,965],[530,915]],
+ rnd:siteRnd
+};
+function pembrokeGround(g,x,z,w,d){
+ const a=g.rotation.y,C=Math.cos(a),S=Math.sin(a),k=w/2;
+ const Y=Math.max(.13,groundY(x,z)),P=TERG.attributes.position;
+ const ci=Math.round((x-HM.x0)/HST),cj=Math.round((z-HM.z0)/HST),R=Math.ceil(4/HST);
+ // level the site and ease back into the hillside; the sea floor and the shore are left alone
+ for(let j=Math.max(0,cj-R);j<=Math.min(HH-1,cj+R);j++)for(let i=Math.max(0,ci-R);i<=Math.min(HW-1,ci+R);i++){
+  const n=j*HW+i,dx=P.getX(n)-x,dz=P.getZ(n)-z,u=dx*C-dz*S,v=dz*C+dx*S;
+  const r=Math.hypot(Math.max(0,Math.abs(u)-w/2),Math.max(0,Math.abs(v)-d/2));
+  if(r>1.02||HB[n]<80)continue;
+  let f=clamp((r-.32)/.7,0,1);f=f*f*(3-2*f);
+  HY[n]=Y+(HY[n]-Y)*f;P.setY(n,HY[n]);
+ }
+ P.needsUpdate=true;TERG.computeVertexNormals();g.position.y=Y-.0305;
+ // everything added from here on belongs to the simple model, and goes when the detailed one arrives
+ g.userData.n0=g.children.length;
+ const slab=(u,v,l,b)=>g.add(mesh(box(l*k,.003,b*k),SM.conc2,u*k,.0306,v*k,false));
+ slab(0,-.1,1.8,1);slab(-.56,.56,.6,.28);slab(.3,.6,.4,.24);
+ road(g,-.93*k,.43*k,.93*k,.43*k,.05*k);road(g,.93*k,-.6*k,.93*k,.43*k,.05*k);
+}
+
+// ---------- the painted yard ----------
+function pembrokePaint(){
+ // Size the yard once when the station loads. Keep the prototype's phone
+ // resolution for high quality, and use a smaller surface on lower settings.
+ const N=Q.lvl>=2?512:1024,cv=document.createElement('canvas');cv.width=cv.height=N;
+ const c=cv.getContext('2d'),q=N/2600,rnd=PEMB.rnd,TAU=Math.PI*2;c.setTransform(q,0,0,q,1300*q,1150*q);c.lineCap=c.lineJoin='round';
+ const{rect,blobby,line,stroke,soft}=siteBrush(c,q);
+ // worn grass, thinning out into the hillside
+ for(const[col,b]of[['rgba(136,142,88,.6)',150],['rgba(158,150,108,.75)',46]])soft(col,b,()=>{blobby(PEMB.yard);c.fill()});
+ // gravel, with a ragged edge
+ blobby(PEMB.yard);c.fillStyle='#a9a390';c.fill();
+ c.save();blobby(PEMB.yard);c.clip();
+ for(let i=0;i<9000;i++){c.fillStyle=['rgba(214,207,186,.34)','rgba(92,88,76,.26)','rgba(140,146,96,.24)'][i%3];const s=3+rnd(i)*6;c.fillRect(-1000+2000*rnd(i+.3),-800+1560*rnd(i+.7),s,s*.8)}
+ c.restore();
+ for(let i=0;i<PEMB.yard.length;i++){const A=PEMB.yard[i],B=PEMB.yard[(i+1)%PEMB.yard.length],L=Math.hypot(B[0]-A[0],B[1]-A[1]);
+  for(let t=0;t<L;t+=13){const r=rnd(i*97+t),f=t/L;c.fillStyle=r>.5?'rgba(112,134,70,.75)':'rgba(131,146,84,.7)';c.beginPath();c.ellipse(A[0]+(B[0]-A[0])*f+(rnd(t+i)-.5)*46,A[1]+(B[1]-A[1])*f+(rnd(t*3+i)-.5)*46,6+15*r,5+9*rnd(r),r*3,0,TAU);c.fill()}}
+ // lawns
+ const lawn=(P,col='#87a05a')=>{blobby(P);stroke('#d0cab8',9);c.fillStyle=col;c.fill();c.save();c.clip();for(let i=0;i<30;i++){c.fillStyle=i%2?'rgba(158,184,102,.28)':'rgba(82,112,50,.12)';c.fillRect(-1000+i*70,440,35,360)}c.restore()};
+ lawn([[95,470],[250,466],[405,470],[412,530],[250,524],[95,530]]);lawn([[-262,480],[-20,476],[26,560],[24,690],[-110,690],[-240,655]]);lawn([[482,640],[620,648],[900,640],[880,672],[620,682],[480,690]]);
+ // concrete around each unit, cast in bays
+ for(const x of PEMB.units)for(let i=0;i<4;i++)for(let j=0;j<11;j++){const r=rnd(x+i*7+j*31),t=172+r*17|0;rect(`rgb(${t+6},${t+3},${t-8})`,x-123+i*82,-655+j*88,80,86)}
+ rect('#b9b5a6',0,322,1800,72);for(let i=0;i<=22;i++)rect('rgba(92,88,78,.5)',-900+i*82,322,3,72);
+ // roads: pale kerb, dark surface, wheel tracks, then dashes
+ for(const[w,...P]of PEMB.roads){line(P);stroke('#cbc6b6',w+13)}
+ for(const[w,...P]of PEMB.roads){line(P);stroke('#73767a',w)}
+ for(const[w,...P]of PEMB.roads){line(P);stroke('rgba(150,152,150,.22)',w*.62);line(P);stroke('rgba(115,118,122,1)',w*.2);c.setLineDash([24,30]);c.lineCap='butt';line(P);stroke('#e6e2d2',3.6);c.setLineDash([]);c.lineCap='round'}
+ // zebra crossing and stop lines, car park, transformer bays, switchyard stone
+ for(let i=0;i<6;i++)rect('#ece8da',160,408+i*10,42,5.5);
+ rect('#7c7e80',250,704,330,62);for(let i=0;i<=9;i++)rect('#e8e4d6',98+i*34,716,2.6,38);
+ for(const x of PEMB.units){rect('#8d897d',x,238,128,84);rect('#c2beb0',x,238,120,76);rect('#99958a',x,238,108,64);c.strokeStyle='#d8b040';c.lineWidth=3;c.strokeRect(x-126,165,84,92);for(let i=0;i<4;i++){c.beginPath();c.moveTo(x-124+i*21,255);c.lineTo(x-104+i*21,235);c.stroke()}}
+ rect('#cdc8b9',-630,572,494,232);rect('#b7b4ab',-630,572,480,218);
+ for(let i=0;i<1700;i++){const s=3+rnd(i+.1)*4;rect(i%2?'rgba(228,225,214,.55)':'rgba(96,95,90,.35)',-868+476*rnd(i),465+214*rnd(i+.5),s,s)}
+ rect('#bcb8aa',795,575,262,140);rect('#b1ad9f',590,560,150,104);
+ // stains and patches
+ for(let i=0;i<60;i++){c.fillStyle=i%3?'rgba(66,62,54,.07)':'rgba(236,230,212,.09)';c.beginPath();c.ellipse(-880+1760*rnd(i+3),-640+1040*rnd(i+9),20+60*rnd(i),12+26*rnd(i+1),rnd(i)*3,0,TAU);c.fill()}
+ // pond margin
+ soft('rgba(120,112,70,.8)',36,()=>{blobby(PEMB.pond);c.fill()});blobby(PEMB.pond);stroke('#a39a72',26);c.fillStyle='#4d7470';c.fill();
+ // contact shadows: a wide soft one, then a tight dark one
+ for(const[blur,al]of[[80,.34],[26,.42]])for(const[x,z,w,d,h]of PEMB.solids)soft(`rgba(30,34,38,${al*Math.min(1,.45+h/400)})`,blur*Math.min(1,.35+h/300),()=>c.fillRect(x-w/2,z-d/2,w,d));
+ const t=new THREE.CanvasTexture(cv);t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+ return new THREE.MeshStandardMaterial({map:t,transparent:true,depthWrite:false,roughness:.95,envMapIntensity:.05,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
 }
 
 // colours: slate at the foot rising to pale grey, so that the big shapes sit down into the landscape
@@ -2074,7 +2161,7 @@ function pembrokeBuildings(K){
  // reeds, meadow flowers
  for(let i=0;i<46;i++){const a=i/46*6.283,x=690+168*Math.cos(a)*(1+.04*Math.sin(i*5)),z=880+84*Math.sin(a);if(rnd(i)<.25)continue;const y=K.land(x,z);for(let j=0;j<3;j++)K.add(new THREE.ConeGeometry(2.6,24+12*rnd(i+j),4).translate(x+(rnd(i*3+j)-.5)*18,y+12,z+(rnd(i*5+j)-.5)*14),[0x8b9a4a,0xa79f58,0x6d8a42][j],-1)}
  // street lamps and light after dark
- for(const[x,z,s]of[[-800,466,-1],[-480,394,1],[-250,466,-1],[230,394,1],[430,466,-1],[700,394,1],[900,466,-1],[968,-250,0],[968,150,0],[-968,150,2],[-968,-250,2],[150,672,3],[380,672,3]]){const dx=s===0?-26:s===2?26:0,dz=s===3?22:s===1?26:s===-1?-26:0;K.tube(x,0,z,2.8,1.8,92,C.ink,6);K.bar(x+dx/2,92,z+dz/2,Math.abs(dx)||3,3,Math.abs(dz)||3,C.ink);K.bar(x+dx,90,z+dz,dx?16:9,3.5,dx?9:16,0xfff0c8,6);K.pool(x+dx,z+dz,125)}
+ for(const[x,z,s]of[[-800,466,-1],[-480,394,1],[-250,466,-1],[230,394,1],[430,466,-1],[700,394,1],[900,466,-1],[968,-250,0],[968,150,0],[-968,150,2],[-968,-250,2],[150,672,3],[380,672,3]])K.lamp(x,z,s);
  for(const x of units){K.bar(x-84,99,186,44,3,4,0xfff0c8,6);K.pool(x-84,200,92,7,[.55,.38,.17]);K.wash(x+20,34,162,250,150);K.pool(x+6,250,80,8,[.3,.24,.13]);
   // the chimneys are lit from below, and the gaps between boilers glow
   const g=new THREE.CylinderGeometry(37,41,330,16,3,true).translate(x,205,-610).toNonIndexed(),p=Array.from(g.attributes.position.array),k=[];for(let j=1;j<p.length;j+=3){const f=Math.max(0,1-(p[j]-40)/330)**1.6;k.push(.42*f,.3*f,.15*f)}K.glow.push([p,k]);
@@ -2102,9 +2189,8 @@ function pembrokeEquipment(K){
   K.rail([[x-44,3,288],[x+56,3,288]],18,C.galv,25,1.2);
  });
  // fences follow the ground
- const fence=(P,h=30)=>{for(let i=1;i<P.length;i++){const[a,b]=[P[i-1],P[i]],L=Math.hypot(b[0]-a[0],b[1]-a[1]),m=Math.round(L/46);for(let j=0;j<=m;j++){const x=a[0]+(b[0]-a[0])*j/m,z=a[1]+(b[1]-a[1])*j/m,y=K.land(x,z);K.bar(x,y+h/2,z,2.6,h,2.6,0x5c6e66);if(j){const u=a[0]+(b[0]-a[0])*(j-1)/m,v=a[1]+(b[1]-a[1])*(j-1)/m,w=K.land(u,v);for(const f of[.12,.4,.68,.96])K.rod([u,w+h*f,v],[x,y+h*f,z],.9,0x7c8f86,3)}}}};
- fence([[-900,758],[30,772],[470,772],[960,700],[1005,520],[1005,-790],[-190,-800]]);fence([[-990,430],[-990,-470],[-890,-560]]);
- fence([[-874,460],[-386,460],[-386,684],[-874,684],[-874,460]],24);
+ K.fence([[-900,758],[30,772],[470,772],[960,700],[1005,520],[1005,-790],[-190,-800]]);K.fence([[-990,430],[-990,-470],[-890,-560]]);
+ K.fence([[-874,460],[-386,460],[-386,684],[-874,684],[-874,460]],24);
  // trestle rails
  K.rail([[-970,2,-545],[-970,2,-840],[-1028,2,-842],[-1028,2,-966],[-842,2,-966],[-842,2,-842],[-900,2,-840],[-900,2,-545]],15,Y,40);
  // tanks: rim rails, spiral of steps
@@ -2113,8 +2199,7 @@ function pembrokeEquipment(K){
  const cols=[0xd8dad6,0xa4473b,0x3f6d91,0x2f3a42,0xe5e2d6,0x7f8f86];
  for(let j=0;j<9;j++)if(j!==3&&j!==7)K.car(115+j*34,714,cols[(j*5)%6],Math.PI/2);
  K.car(-420,418,0xe9e7dc);K.car(640,443,0x3f6d91,Math.PI);K.car(944,60,0xa4473b,Math.PI/2);
- const lorry=(x,z,cab,load,ry)=>{const g=[[K.skin([[8,-8,0,62,14,3],[42,-8,0,62,14,3],[45,-8,0,60,12,3]]),load,0],[K.skin([[4,70,0,13,14,4],[26,70,0,13,14,4],[37,67,0,9,12,4]]),cab,0],[new THREE.BoxGeometry(3,11,22).translate(81.5,27,0),0x33444f,4],[new THREE.BoxGeometry(136,4,16).translate(4,7,0),C.ink,0]];for(const dx of[-56,-40,28,70])g.push([new THREE.CylinderGeometry(6.4,6.4,29,10).rotateX(Math.PI/2).translate(dx,5,0),0x24292d,0]);for(const[a,c,k]of g)K.add(a.rotateY(ry).translate(x,4,z),c,k)};
- lorry(-60,443,0xe9e7dc,0x5f8794,Math.PI);lorry(495,262,C.yellow,0xd9d8cc,Math.PI/2);
+ K.lorry(-60,443,0xe9e7dc,0x5f8794,Math.PI);K.lorry(495,262,C.yellow,0xd9d8cc,Math.PI/2);
  // people at work, stores, a skip and spare pipe
  for(const[x,z,v]of[[-160,232],[-146,240],[158,196],[300,250,0xd6e04a],[318,246],[160,470],[-740,640,0xd6e04a],[-120,300],[580,262,0xd6e04a],[790,650],[-930,-840],[-918,-834,0xd6e04a],[210,676,0x5d7da0],[224,680,0xb5564a]])K.person(x,z,2,0,v);
  for(const[x,z,c]of[[905,330,0x5f8794],[905,260,0xb8613f],[-890,250,0x7f9a6a]])K.block(x,3,z,30,32,62,c,1,2,2);
@@ -2127,46 +2212,380 @@ function pembrokeEquipment(K){
 }
 
 // ---------- fitting it into the map ----------
-let pembroke=null;
 function preparePembroke(s,parts){
  // every part of the downloaded model is replaced here. Only the coloured chimney bands go through the shared mesh, so they keep the colour the visitor sees for gas.
  const bands=merge(PEMB.units.flatMap(x=>[new THREE.CylinderGeometry(36.5,37,84,24).translate(x,855,-610)]));bands.scale(.001,.001,.001);
  parts.splice(0,parts.length,['fuel',bands]);
- const f=s.sc/1000,base=s.group.position.y+.031,at=new THREE.Vector3(),m=s.group.matrixWorld;
- const land=(x,z)=>{at.set(x*f,0,z*f).applyMatrix4(m);return(pembrokeLand(at.x,at.z)-base)/f};
- const material=pembrokeMaterial(),light=new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,vertexColors:true,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3});
- pembroke={s,land,sea:-base/f,material,light,building:null,equipment:null};
+ const p=sitePlace(s,PEMB.solids,[['buildings',24,pembrokeBuildings,true],['equipment',14,pembrokeEquipment,false]]);
  // the painted yard, laid over the land in small squares and left out over the sea
- const n=52,st=2600/n,pos=[],uv=[],ix=[];
- for(let j=0;j<=n;j++)for(let i=0;i<=n;i++){const x=-1300+i*st,z=-1150+j*st;pos.push(x,land(x,z)+3,z);uv.push(i/n,1-j/n);
-  if(i&&j){const d=j*(n+1)+i,c=d-1,b=d-n-1,a=b-1;if(Math.min(...[a,b,c,d].map(q=>pos[q*3+1]))>-120)ix.push(a,c,b,b,c,d)}}
- const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));geo.setIndex(ix);geo.computeVertexNormals();
- const g=pembrokeGroup('Pembroke site');const yard=new THREE.Mesh(geo,pembrokePaint());yard.receiveShadow=true;yard.renderOrder=-1;g.add(yard);
- pembrokeLayer(g,pembrokeShell,true);HEROS.meshes.push(...g.children);
+ const geo=siteSheet(p.land,-1300,-1150,2600,2600,52,52,3,low=>low<=-120);
+ const g=siteGroup(p,'Pembroke site');const yard=new THREE.Mesh(geo,pembrokePaint());yard.receiveShadow=true;yard.renderOrder=-1;g.add(yard);
+ siteLayer(p,g,pembrokeShell,true);HEROS.meshes.push(...g.children);
 }
-function pembrokeGroup(name){
- const{s}=pembroke,g=new THREE.Group();g.name=name;g.position.copy(s.group.position);g.position.y+=.031;g.rotation.y=s.group.rotation.y;g.scale.setScalar(s.sc/1000);TG.gas.add(g);return g;
+/* ---------- Staythorpe: four gas units beside the River Trent in Nottinghamshire ----------
+ Drawn by script with the shared tools in sitekit.js. Lengths are in thousandths of the station's scale (the 1000-high
+ chimneys stand for 75 m), x runs from the cooling towers to the chimneys and +z faces the river.
+ The arrangement follows the site plan in the Environment Agency permit (EPR/VP3538XX/V005, schedule 7) and photographs of
+ the real station: two halls, each shared by two units; chimneys in two close pairs; three long banks holding 28 cooling fans;
+ two big tanks beside the chimneys; the old brick pump house on its arches; the bend of the Trent; the railway to the north.
+ Distances are squeezed together so that it fits on the map. Doors, fittings, fields and small buildings are illustrative.
+   staythorpeSimple   levels the land when the map is built, and draws the simple model used from far away
+   staythorpePaint    paints the yard, fields, railway bed, river banks and soft contact shadows
+   staythorpeRiver    the moving water
+   staythorpeShell, staythorpeBuildings, staythorpeEquipment   the shapes, in order of how close the camera must be */
+const STAY={
+ halls:[-460,50],hx:60,bx:330,cx:530, // centre of each hall (z); then x of the halls, boilers and chimneys
+ // each unit: centre of its boiler, of its half of the hall, and of its chimney (z)
+ units:[[-578,-560,-504],[-342,-360,-416],[-68,-50,6],[168,150,94]],
+ tanks:[[790,-560],[790,-345]],
+ // cooling banks: first fan, how many; all run the same way
+ banks:[[-430,-330,7],[-343,-106,14],[-435,257,7]],run:[-.788,.616],pitch:58,turn:.6636,
+ wells:[[-565,540,70,96],[-490,474,36,58]], // tanks beside the pump house: x, z, radius, height
+ // the whole compound, and the paved part of it
+ edge:[[-835,-690],[-660,-742],[900,-742],[968,-690],[972,150],[900,290],[640,345],[-60,360],[-235,430],[-420,560],[-560,650],[-690,640],[-860,560],[-1010,430],[-1012,330],[-900,190],[-840,-20]],
+ yard:[[-300,-745],[620,-742],[925,-742],[972,-600],[970,40],[880,150],[700,215],[660,350],[200,352],[-220,350],[-312,250],[-306,-200],[-312,-600]],
+ // roads: width, then corner points
+ roads:[[42,[-258,-712],[928,-712],[928,95],[642,95]],[46,[-258,-712],[-258,308],[642,308],[642,-712]],[42,[-258,-205],[642,-205]],[42,[-258,-712],[-640,-712],[-640,-640]],
+  [38,[-258,-300],[-359,-239],[-690,20],[-800,106]],[40,[-258,-20],[-330,30],[-927,496],[-1030,640],[-1080,780],[-1230,815],[-1420,800]],[36,[-258,308],[-300,350],[-400,428]]],
+ rail:[[-1330,-775],[-900,-842],[0,-866],[1000,-832],[1750,-765],[2260,-690]],
+ river:[[420,2150],[0,1960],[-460,1660],[-770,1300],[-800,1060],[-646,865],[-400,695],[-110,605],[250,570],[650,565],[1050,520],[1560,345],[2050,340],[2450,250]],half:92,
+ // fields: colour, way the rows run, corners. Bare soil, oilseed rape and young corn, as in spring
+ fields:[['116,160,70',.2,[-560,1080],[-330,900],[-60,810],[330,775],[370,1130],[-420,1290]],['214,190,52',1.35,[-330,1385],[390,1215],[450,1600],[60,1740]],['148,108,82',-.12,[470,775],[980,735],[1070,1130],[520,1190]],
+  ['150,112,86',1.45,[1050,-640],[1490,-590],[1500,-190],[1060,-160]],['140,170,84',.1,[1060,-90],[1440,-110],[1400,120],[1065,215]],['214,190,52',.15,[1160,740],[1660,560],[1760,900],[1240,1090]]],
+ // where the lights stand that show from far away at night
+ lights:[[-240,-690],[-240,280],[620,-190],[620,290],[-700,60],[-560,300],[900,-150]],
+ S:null
+};
+{const[dx,dz]=STAY.run;STAY.fans=STAY.banks.map(([x,z,n])=>Array.from({length:n},(_,i)=>[x+dx*i*STAY.pitch,z+dz*i*STAY.pitch]));STAY.mid=STAY.banks.map(([x,z,n])=>[x+dx*(n-1)*STAY.pitch/2,z+dz*(n-1)*STAY.pitch/2,n])}
+STAY.stacks=STAY.units.map(u=>[STAY.cx,u[2]]);
+// solid shapes that shade the ground and their neighbours: x, z, width, depth, height (a cooling bank is a row of small ones)
+STAY.blocks=[...STAY.halls.map(z=>[STAY.hx,z,300,400,215]),...STAY.units.flatMap(([b,,c])=>[[STAY.bx,b,190,130,400],[STAY.cx,c,80,80,300],[-160,b,58,62,60]]),...STAY.tanks.map(([x,z])=>[x,z,160,160,120]),[790,-90,150,120,70],[-385,-640,190,62,46],[-560,-545,170,96,70]];
+STAY.solids=[...STAY.blocks,...STAY.fans.flat().map(([x,z])=>[x,z,86,86,88]),...STAY.wells.map(([x,z,r,h])=>[x,z,r*1.8,r*1.8,h])];
+// the river's centre line: x, z, half width, and the direction across it (towards the station)
+function stayRiver(){
+ if(STAY.S)return STAY.S;const n=128,c=new THREE.CatmullRomCurve3(STAY.river.map(([x,z])=>new THREE.Vector3(x,0,z)),false,'centripetal'),S=[];
+ for(let i=0;i<=n;i++){const t=i/n,p=c.getPointAt(t),d=c.getTangentAt(t),e=Math.min(t,1-t);S.push([p.x,p.z,STAY.half*(.62+.38*Math.min(1,e*7))*(1+.09*Math.sin(t*23)),d.z,-d.x])}
+ return STAY.S=S;
 }
-function pembrokeLayer(g,build,shadow){
- const K=pembrokeKit(pembroke.land);K.sea=pembroke.sea;build(K);
- const m=new THREE.Mesh(K.bake(),pembroke.material);m.receiveShadow=true;m.castShadow=shadow;g.add(m);
- if(K.glow.length){const l=new THREE.Mesh(K.bakeGlow(),pembroke.light);l.renderOrder=2;g.add(l)}
- return g;
+const stayAt=(t,off)=>{const S=stayRiver(),[x,z,w,nx,nz]=S[Math.round(t*(S.length-1))];return[x+nx*off,z+nz*off,Math.atan2(nx,nz)]};
+// nearest point on the river: how far away, and how far along
+function stayNear(x,z){let b=1e9,k=0;const S=stayRiver();for(let i=0;i<S.length;i++){const d=(S[i][0]-x)**2+(S[i][1]-z)**2;if(d<b){b=d;k=i}}return[Math.sqrt(b),k/(S.length-1),S[k][2]]}
+// inside the compound, or within m of its edge
+function stayInYard(x,z,m=0){
+ const P=STAY.edge;let c=false,b=1e9;for(let i=0,j=P.length-1;i<P.length;j=i++){const[ax,az]=P[i],[bx,bz]=P[j];if((az>z)!==(bz>z)&&x<(bx-ax)*(z-az)/(bz-az)+ax)c=!c;const u=bx-ax,v=bz-az,t=clamp(((x-ax)*u+(z-az)*v)/(u*u+v*v),0,1);b=Math.min(b,(ax+u*t-x)**2+(az+v*t-z)**2)}
+ return m<0?c&&b>m*m:c||b<m*m;
 }
-// Distances are in map units. A small gap between showing and hiding stops flicker while orbiting.
-function updatePembroke(){
- if(!pembroke||HEROS.state!=='detailed'||!TG.gas.visible)return;
- const d=camera.position.distanceTo(pembroke.s.group.position),night=U_NIGHT.value;
- pembroke.light.opacity=night;pembroke.light.visible=night>.01;
- for(const[key,limit,build,name]of[['building',24,pembrokeBuildings,'Pembroke: buildings'],['equipment',14,pembrokeEquipment,'Pembroke: equipment']]){
-  let g=pembroke[key];
-  if(!g){
-   if(d>=limit)continue;
-   g=pembroke[key]=pembrokeLayer(pembrokeGroup(name),build,key==='building'&&innerWidth>=700);
-   if(CEL.on)celFlag();if(LP.on)lpFlat(true);renderer.shadowMap.needsUpdate=true;
-  }
-  const show=d<limit+(g.visible?1:0);if(show!==g.visible){g.visible=show;renderer.shadowMap.needsUpdate=true}
+
+function staythorpeSimple(g,x,z,sc,w,d,em){
+ const a=g.rotation.y,C=Math.cos(a),S=Math.sin(a),f=sc/1000,Y=Math.max(.13,groundY(x,z)),P=TERG.attributes.position;
+ const local=(px,pz)=>{const dx=px-x,dz=pz-z;return[(dx*C-dz*S)/f,(dz*C+dx*S)/f]},old=new Map(),town=(px,pz)=>Math.min(1,...PLAZAS.map(q=>clamp((Math.hypot(px-q.x,pz-q.z)-q.R-.12)/.4,0,1)));
+ // a flood plain is flat: level the yard, then a wide strip along the river that falls gently downstream
+ const ci=Math.round((x-HM.x0)/HST),cj=Math.round((z-HM.z0)/HST),R=Math.ceil(5/HST),ease=t=>t*t*(3-2*t),ends=[0,1].map(t=>{const[u,v]=stayAt(t,0);return groundY(x+(u*C+v*S)*f,z+(-u*S+v*C)*f)});
+ for(let j=Math.max(0,cj-R);j<=Math.min(HH-1,cj+R);j++)for(let i=Math.max(0,ci-R);i<=Math.min(HW-1,ci+R);i++){
+  const n=j*HW+i,px=P.getX(n),pz=P.getZ(n);if(HB[n]<80)continue;const[u,v]=local(px,pz);
+  const[r,t]=stayNear(u,v),fall=t<.34?ends[0]+(Y-ends[0])*ease(t/.34):t<.68?Y:Y+(ends[1]-Y)*ease((t-.68)/.32);
+  let y=HY[n];const kr=town(px,pz)*(1-ease(clamp((r-270)/560,0,1)));y+=(fall-y)*kr;
+  const ry=Math.hypot(Math.max(0,-960-u,u-1000),Math.max(0,-900-v,v-640)),ky=town(px,pz)*(1-ease(clamp((ry-150)/480,0,1)));y+=(Y-y)*ky;
+  if(y!==HY[n]){old.set(n,HY[n]);HY[n]=y;P.setY(n,y)}
  }
+ P.needsUpdate=true;TERG.computeVertexNormals();g.position.y=Y-.0305;
+ const was=(px,pz)=>{const i=Math.floor((px-HM.x0)/HST),j=Math.floor((pz-HM.z0)/HST),u=(px-HM.x0)/HST-i,v=(pz-HM.z0)/HST-j,h=(a,b)=>{const n=hIdx(a,b);return old.has(n)?old.get(n):HY[n]};return h(i,j)*(1-u)*(1-v)+h(i+1,j)*u*(1-v)+h(i,j+1)*(1-u)*v+h(i+1,j+1)*u*v};
+ siteHouses((px,pz)=>{const[u,v]=local(px,pz);return stayInYard(u,v,40)},(px,pz)=>{const e=groundY(px,pz)-was(px,pz);return Math.abs(e)>1e-4?e:0});
+ SITE_KEEP.push((px,pz)=>{const[u,v]=local(px,pz);if(u<-1300||u>2600||v<-1050||v>2350)return false;return stayInYard(u,v,200)||stayNear(u,v)[0]<330||STAY.fields.some(F=>{let c=false;const Q=F.slice(2);for(let i=0,j=Q.length-1;i<Q.length;j=i++)if((Q[i][1]>v)!==(Q[j][1]>v)&&u<(Q[j][0]-Q[i][0])*(v-Q[i][1])/(Q[j][1]-Q[i][1])+Q[i][0])c=!c;return c})});
+ // ---- the simple model: it goes when the detailed one arrives ----
+ g.userData.n0=g.children.length;const U=v=>v*f,B=(mt,bx,by,bz,bw,bh,bd)=>g.add(mesh(rbox(U(bw),U(bh),U(bd),U(8)),mt,U(bx),.03+U(by),U(bz)));
+ // the river, seen from far off
+ {const Q=stayRiver(),pos=[],ix=[];Q.forEach(([u,v,h,nx,nz],i)=>{const k=Math.min(1,Math.min(i,Q.length-1-i)/9);for(const q of[1,-1]){const lu=u+nx*h*q*k,lv=v+nz*h*q*k;pos.push(U(lu),siteLand(x+(lu*C+lv*S)*f,z+(-lu*S+lv*C)*f)-g.position.y+.007,U(lv))}if(i){const o=2*i;ix.push(o-2,o-1,o,o-1,o+1,o)}});
+  const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));q.setIndex(ix);q.computeVertexNormals();if(q.attributes.normal.getY(20)<0){ix.reverse();q.setIndex(ix);q.computeVertexNormals()}const plain=q.toNonIndexed();plain.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(plain.attributes.position.count*2),2));g.add(mesh(plain,SM.water,0,0,0,false))}
+ g.add(mesh(box(U(1240),.003,U(1090)),SM.conc2,U(335),.0306,U(-197),false));road(g,U(-258),U(-205),U(928),U(-205),U(46));road(g,U(-258),U(308),U(642),U(308),U(46));
+ for(const v of STAY.halls){B(SM.white,STAY.hx,0,v,300,205,400);for(const q of[-150,-50,50,150])B(SM.conc2,STAY.hx-40,204,v+q,190,30,62)}
+ for(const[b]of STAY.units)B(SM.clad,STAY.bx,0,b,190,398,130);
+ for(const[u,v]of STAY.stacks){stack(g,SM.white,U(u),.03,U(v),U(35),U(1000),1,SACC.gas);em(U(u),U(1000)+.03,U(v),.3)}
+ for(const[u,v]of STAY.tanks)g.add(mesh(cyl(U(80),U(80),U(122),20),SM.white,U(u),.03+U(61),U(v)));
+ for(const[u,v,n]of STAY.mid){const q=mesh(rbox(U(n*STAY.pitch),U(86),U(92),U(5)),SM.conc,U(u),.03,U(v));q.rotation.y=STAY.turn;g.add(q)}
+ for(const[u,v]of STAY.fans.flat())g.add(mesh(cyl(U(21),U(24),U(26),12),SM.white,U(u),.03+U(98),U(v)));
+ trees(g,[[-780,-420],[-846,-640],[1010,-300],[1010,60],[420,410],[120,415],[-1050,120]].map(([p,q])=>[U(p),U(q)]),sc);
+ return U(1000);
+}
+
+// ---------- the painted ground ----------
+const STAYG={x:-1430,z:-1010,w:3900,d:3150};
+function staythorpePaint(){
+ // one picture for the yard and the land round it, a little finer than Pembroke's yard at full quality and smaller on lower settings
+ const N=Q.lvl>=2?832:1664,cv=document.createElement('canvas'),q=N/STAYG.w;cv.width=N;cv.height=Math.round(STAYG.d*q);
+ const c=cv.getContext('2d'),rnd=siteRnd,TAU=Math.PI*2;c.setTransform(q,0,0,q,-STAYG.x*q,-STAYG.z*q);c.lineCap=c.lineJoin='round';
+ const{rect,blobby,line,stroke,soft}=siteBrush(c,q),river=()=>{c.beginPath();stayRiver().forEach(([x,z],i)=>i?c.lineTo(x,z):c.moveTo(x,z))};
+ const poly=P=>{c.beginPath();P.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath()},turned=(x,z,a,draw)=>{c.save();c.translate(x,z);c.rotate(-a);draw();c.restore()},disc=(x,z,r)=>{c.beginPath();c.arc(x,z,r,0,TAU)};
+ // the flood plain: lusher grass along the water
+ const wide=(col,w,blur)=>{c.save();c.shadowColor=col;c.shadowBlur=blur*q;c.shadowOffsetX=6000*q;c.translate(-6000,0);river();c.strokeStyle='#000';c.lineWidth=w;c.stroke();c.restore()};
+ wide('rgba(142,168,84,.55)',430,170);
+ // fields: rows follow each field, with a worn headland round the edge and tractor lines through the crops
+ STAY.fields.forEach(([col,ang,...P],n)=>{const soil=n===2||n===3;soft(`rgba(${col},${soil?.92:.8})`,20,()=>{poly(P);c.fill()});c.save();poly(P);c.clip();const cx=P.reduce((a,p)=>a+p[0],0)/P.length,cz=P.reduce((a,p)=>a+p[1],0)/P.length;c.translate(cx,cz);c.rotate(ang);
+  for(let i=-34;i<35;i++){c.fillStyle=i%2?'rgba(255,240,196,.1)':soil?'rgba(70,44,30,.2)':'rgba(58,74,26,.13)';c.fillRect(-560,i*16,1120,8)}
+  for(let i=0;i<70;i++){c.fillStyle=i%2?'rgba(255,244,190,.09)':'rgba(60,56,28,.09)';c.beginPath();c.ellipse(-450+900*rnd(i+n*9),-420+840*rnd(i+n*9+.5),30+60*rnd(i),12+22*rnd(i+.2),0,0,TAU);c.fill()}
+  if(!soil&&n!==4)for(let i=-4;i<5;i++){c.fillStyle='rgba(92,84,48,.24)';c.fillRect(-560,i*118,1120,4);c.fillRect(-560,i*118+13,1120,4)}c.restore();
+  poly(P);stroke('rgba(74,98,42,.6)',22)});
+ // river banks: damp grass, mud, then dark water under the moving surface
+ wide('rgba(84,108,48,.75)',2*STAY.half+74,34);wide('rgba(128,112,74,.9)',2*STAY.half+22,12);wide('rgba(52,92,92,1)',2*STAY.half-6,8);
+ // railway: trodden edge, ballast and sleepers (the rails are drawn on top)
+ line(STAY.rail,400);stroke('rgba(122,132,82,.5)',104);line(STAY.rail,400);stroke('#8f887c',64);line(STAY.rail,400);stroke('#a59d8f',50);c.setLineDash([7,13]);c.lineCap='butt';line(STAY.rail,400);stroke('#5b5149',40);c.setLineDash([]);c.lineCap='round';
+ // the lane to the village, on a grassy verge
+ line(STAY.roads[5].slice(3));stroke('rgba(132,146,86,.7)',74);
+ // mown grass inside the fence, then gravel with a ragged edge under the units
+ soft('rgba(136,156,84,.8)',40,()=>{poly(STAY.edge);c.fill()});c.save();poly(STAY.edge);c.clip();c.rotate(-STAY.turn);for(let i=-50;i<60;i++){c.fillStyle=i%2?'rgba(168,190,106,.2)':'rgba(82,112,50,.12)';c.fillRect(-1600,i*30,3200,15)}c.restore();
+ const Y=STAY.yard;soft('rgba(158,150,108,.75)',42,()=>{blobby(Y);c.fill()});blobby(Y);c.fillStyle='#b0ab98';c.fill();c.save();blobby(Y);c.clip();
+ for(let i=0;i<7000;i++){c.fillStyle=['rgba(220,214,194,.34)','rgba(94,90,78,.24)','rgba(140,146,96,.2)'][i%3];const s=3+rnd(i)*6;c.fillRect(-330+1320*rnd(i+.3),-750+1110*rnd(i+.7),s,s*.8)}c.restore();
+ for(let i=0;i<Y.length;i++){const A=Y[i],B=Y[(i+1)%Y.length],L=Math.hypot(B[0]-A[0],B[1]-A[1]);
+  for(let t=0;t<L;t+=15){const r=rnd(i*97+t),f=t/L;c.fillStyle=r>.5?'rgba(112,134,70,.75)':'rgba(131,146,84,.7)';c.beginPath();c.ellipse(A[0]+(B[0]-A[0])*f+(rnd(t+i)-.5)*40,A[1]+(B[1]-A[1])*f+(rnd(t*3+i)-.5)*40,6+13*r,5+8*rnd(r),r*3,0,TAU);c.fill()}}
+ // concrete round each pair of units, cast in bays
+ for(const h of STAY.halls)for(let i=0;i<11;i++)for(let j=0;j<6;j++){const r=rnd(h+i*7+j*31),t=178+r*16|0;rect(`rgb(${t+5},${t+3},${t-6})`,-189+i*78,h-190+j*76,76,74)}
+ // the two big tanks stand in a walled pit
+ rect('#c9c4b5',790,-452,232,450);rect('#a8a496',790,-452,218,436);rect('#c2bdae',790,-452,218,7);for(const[x,z]of STAY.tanks){disc(x,z,90);c.fillStyle='#c4c0b2';c.fill()}
+ rect('#bcb8aa',790,-90,184,156);
+ // aprons under the cooling banks and the tanks by the pump house
+ for(const[x,z,n]of STAY.mid)turned(x,z,STAY.turn,()=>{rect('#cbc6b6',0,0,n*STAY.pitch+58,150);rect('#aaa697',0,0,n*STAY.pitch+48,140);for(let i=0;i<=n;i++)rect('rgba(92,88,78,.4)',(i-n/2)*STAY.pitch,0,3,140)});
+ for(const[x,z,r]of STAY.wells){disc(x,z,r+24);c.fillStyle='#cbc6b6';c.fill();disc(x,z,r+18);c.fillStyle='#aaa697';c.fill()}
+ turned(-352,470,STAY.turn,()=>{rect('#cbc6b6',0,0,300,132);rect('#aeaa9b',0,0,290,122);for(let i=0;i<8;i++)rect('rgba(92,88,78,.35)',-126+i*36,0,2.6,122)});
+ // roads: pale kerb, dark surface, wheel tracks, then dashes
+ for(const[w,...P]of STAY.roads){line(P,44);stroke('#cbc6b6',w+12)}for(const[w,...P]of STAY.roads){line(P,44);stroke('#73767a',w)}
+ for(const[w,...P]of STAY.roads){line(P,44);stroke('rgba(150,152,150,.22)',w*.62);line(P,44);stroke('rgba(115,118,122,1)',w*.2);c.setLineDash([24,30]);c.lineCap='butt';line(P,44);stroke('#e6e2d2',3.6);c.setLineDash([]);c.lineCap='round'}
+ for(let i=0;i<5;i++)rect('#ece8da',-276+i*9,-460,5,40);
+ // staff car park
+ rect('#cbc6b6',-735,-566,164,204);rect('#7c7e80',-735,-566,154,194);for(const x of[-776,-694])for(let i=0;i<=6;i++)rect('#e8e4d6',x,-656+i*30,42,2.6);
+ // transformer bays, with hatching where nobody may park
+ for(const[b]of STAY.units){rect('#8d897d',-160,b,92,122);rect('#c2beb0',-160,b,84,114);rect('#99958a',-160,b,72,102)}
+ c.strokeStyle='#d8b040';c.lineWidth=3;for(const h of STAY.halls){c.strokeRect(-222,h-34,118,68);for(let i=0;i<5;i++){c.beginPath();c.moveTo(-220+i*23,h+32);c.lineTo(-196+i*23,h-32);c.stroke()}}
+ for(let i=0;i<60;i++){c.fillStyle=i%3?'rgba(66,62,54,.07)':'rgba(236,230,212,.09)';c.beginPath();c.ellipse(-250+1150*rnd(i+3),-700+980*rnd(i+9),20+60*rnd(i),12+26*rnd(i+1),rnd(i)*3,0,TAU);c.fill()}
+ // contact shadows: a wide soft one, then a tight dark one
+ const dark=(h,al)=>`rgba(30,34,38,${al*Math.min(1,.45+h/400)})`;
+ for(const[blur,al]of[[80,.34],[26,.42]]){for(const[x,z,w,d,h]of STAY.blocks)soft(dark(h,al),blur*Math.min(1,.35+h/300),()=>w===80||w===160?(disc(x,z,w/2),c.fill()):c.fillRect(x-w/2,z-d/2,w,d));
+  for(const[x,z,r,h]of STAY.wells)soft(dark(h,al),blur*.6,()=>{disc(x,z,r);c.fill()});
+  for(const[x,z,n]of STAY.mid)soft(dark(90,al),blur*.65,()=>turned(x,z,STAY.turn,()=>c.fillRect(-n*STAY.pitch/2,-46,n*STAY.pitch,92)))}
+ // the river, railway and lane dissolve into the land where the dressed ground ends
+ c.globalCompositeOperation='destination-out';for(const[x,z,r]of[[...STAY.river[0],560],[...STAY.river[STAY.river.length-1],620],[...STAY.rail[0],240],[...STAY.rail[5],330],[-1420,800,170]]){const g=c.createRadialGradient(x,z,r*(r>500?.3:.2),x,z,r);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(x-r,z-r,2*r,2*r)}
+ c.globalCompositeOperation='source-over';
+ const t=new THREE.CanvasTexture(cv);t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+ return new THREE.MeshStandardMaterial({map:t,transparent:true,depthWrite:false,roughness:.95,envMapIntensity:.05,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
+}
+
+// ---------- the Trent ----------
+const STAYT={value:0};
+function staythorpeRiver(land){
+ const S=stayRiver(),pos=[],uv=[],ix=[],n=8;let L=0;
+ S.forEach(([x,z,w,nx,nz],i)=>{if(i)L+=Math.hypot(x-S[i-1][0],z-S[i-1][1]);for(let j=0;j<=n;j++){const q=1-2*j/n,a=x+nx*w*q,b=z+nz*w*q;pos.push(a,land(a,b)+5,b);uv.push(L,q);if(i&&j){const e=i*(n+1)+j,d=e-1,h=e-n-1,g=h-1;ix.push(g,h,d,h,e,d)}}});
+ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));geo.setIndex(ix);geo.computeVertexNormals();
+ if(geo.attributes.normal.getY(30)<0){ix.reverse();geo.setIndex(ix);geo.computeVertexNormals()}
+ const m=new THREE.MeshStandardMaterial({color:0x3b686b,roughness:.24,envMapIntensity:.55,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
+ // colour deepens towards the middle; long ripples drift downstream and fade before they get finer than a pixel
+ m.extensions={derivatives:true};m.onBeforeCompile=sh=>{sh.uniforms.uT=STAYT;sh.uniforms.uDark=U_NIGHT;sh.uniforms.uLen={value:L};
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vR;').replace('#include <begin_vertex>','#include <begin_vertex>\nvR=uv;');
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
+uniform float uT,uLen,uDark;varying vec2 vR;
+float rh(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float rn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(rh(i),rh(i+vec2(1,0)),f.x),mix(rh(i+vec2(0,1)),rh(i+vec2(1,1)),f.x),f.y);}`)
+  .replace('#include <color_fragment>',`#include <color_fragment>
+{float e=abs(vR.y),px=fwidth(vR.x),near=1.-smoothstep(2.,9.,px),mid=1.-smoothstep(8.,40.,px);
+ float broad=rn(vec2(vR.x*.006-uT*.12,vR.y*2.2)),s=rn(vec2(vR.x*.03-uT*.6,vR.y*13.))*.6+rn(vec2(vR.x*.075-uT*1.2,vR.y*27.+3.))*.4;
+ diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.26,.36,.27),smoothstep(.5,1.,e+.12*(broad-.5)));
+ diffuseColor.rgb*=1.+mid*.22*(broad-.5)*(1.-e*.5);
+ diffuseColor.rgb+=near*(.075*smoothstep(.62,.78,s)-.02*smoothstep(.45,.25,s));
+ diffuseColor.rgb*=1.-.42*uDark;
+ diffuseColor.a*=(1.-smoothstep(.86,1.,e))*smoothstep(90.+130.*broad,760.,vR.x)*smoothstep(90.+130.*broad,760.,uLen-vR.x)*.94;}`)};
+ const w=new THREE.Mesh(geo,m);w.receiveShadow=true;w.name='Trent';return w;
+}
+
+// colours: pale grey cladding, white roofs and bare metal, set down on a darker foot
+const STAYC={foot:0x58656c,low:0x74889a,mid:0xadbbc3,pale:0xdde1de,cream:0xdcdcd3,roof:0xc2c9c8,white:0xe6e6df,trim:0xe9e8df,ink:0x39444a,steel:0x9aa5a8,metal:0xccd5da,shade:0x8d989d,conc:0xb9b5a8,yellow:0xd9ab3a,galv:0xb9c0be,pipe:0xc8ccc8,green:0x64876f,brick:0x9c5f48};
+// work along one unit: its boiler lies at -z, its transformer at +z; `s` points across towards the chimneys' centre line
+const stayUnits=(K,f)=>STAY.units.forEach(([b,h,c],i)=>K.turn(STAY.hx,b,-Math.PI/2,()=>f(h-b,c-b,i,i%2?-1:1)));
+const stayBanks=(K,f)=>STAY.mid.forEach(([x,z,n],i)=>K.turn(x,z,STAY.turn,()=>f(n,n*STAY.pitch,i)));
+
+function staythorpeShell(K){
+ const C=STAYC,rnd=siteRnd,CH=-470;
+ for(const z of STAY.halls){const x=STAY.hx;
+  // turbine hall for two units: a crisp pale box, a parapet, and white raised roofs side by side
+  K.wall(x,z,300,400,8,0,[[24,C.foot],[86,C.low],[196,C.pale]]);
+  K.add(K.skin([[194,x,z,153,203,9],[206,x,z,153,203,9],[206,x,z,147,197,7],[198,x,z,146,196,6]]),C.trim);
+  for(const q of[-150,-50,50,150]){K.block(x-38,197,z+q,196,34,66,C.cream,1,5,3);K.block(x-38,230,z+q,204,6,74,C.white,2,5,2)}
+  // lower workshops along the west front, between the transformers
+  K.block(x-168,0,z,40,64,92,C.low,1,4,2);K.block(x-168,63,z,46,5,98,C.roof,2,4,2);
+ }
+ stayUnits(K,(hx,cx,i,s)=>{
+  // boiler: a tall plain casing, a paler crown, and an open deck on top
+  K.wall(0,-270,130,190,9,0,[[26,C.foot],[120,C.low],[250,C.mid],[376,C.pale]]);
+  K.add(K.skin([[374,0,-270,69,99,9],[384,0,-270,69,99,9],[384,0,-270,63,93,7],[378,0,-270,62,92,7]]),C.trim);
+  K.block(0,378,-306,86,34,84,C.cream,1,8,4);
+  // air intake over the hall roof, with a sloping hood
+  K.block(hx,230,-104,140,70,72,C.pale,1,7,4);K.block(hx,197,-104,112,36,54,C.steel,0,6,2);K.add(new THREE.BoxGeometry(148,6,92).rotateX(-.2).translate(hx,306,-100),C.white);
+  // flue bends across to the chimney, which stands beside its twin
+  K.duct([[-452,cx,120,24,64,8],[-425,cx*.92,140,34,86,10],[-392,cx*.42,166,46,112,10],[-362,0,184,56,132,10]],C.steel);
+  // chimney: bare metal in courses, each a little different, with a dark lip
+  K.tube(cx,0,CH,46,45,14,C.conc,20);
+  for(let j=0,y=12;j<8;j++){const h=j?116:90;K.tube(cx,y,CH,j?34:38,j===7?33.5:34,h+1,j?[0xbac5cb,C.metal,0xc3cdd2,0xd6dee2][j%4]:0x7f8f99,20,0,true);K.tube(cx,y+h-3,CH,35.6,35.6,4,C.shade,20,0,true);y+=h}
+  K.tube(cx,908,CH,33.6,33.6,86,0x97a3a9,20,0,true);K.ring(cx,993,CH,32.6,3.6,0x4a5459);K.add(new THREE.CircleGeometry(32,20).rotateX(-Math.PI/2).translate(cx,984,CH),0x171b1e);
+  // transformer between blast walls
+  K.block(0,8,220,58,42,40,C.green,0,6,4);
+ });
+ // each pair of chimneys shares two broad platforms
+ for(const z of STAY.halls)for(const y of[498,900])K.block(STAY.cx,y,z,104,6,190,C.shade,0,46,2);
+ // big tanks: shallow cone roofs, inside a low wall
+ for(const[x,z]of STAY.tanks){K.tube(x,0,z,84,84,8,C.conc,32);K.tube(x,8,z,80,80,108,C.white,36,0,true);for(const y of[44,80,113])K.tube(x,y,z,81.4,81.4,3,C.roof,36,0,true);K.add(new THREE.ConeGeometry(83,17,36,1,false).translate(x,124.5,z),C.cream)}
+ for(const q of[-1,1]){K.bar(790+q*112,9,-452,6,18,446,C.conc);K.bar(790,9,-452+q*222,230,18,6,C.conc)}K.bar(790,9,-452,220,18,5,C.conc);
+ // stores by the tanks; brick workshops and white-roofed offices near the gate
+ K.wall(790,-90,150,120,8,0,[[18,C.foot],[64,C.mid]]);K.block(790,63,-90,160,7,130,C.white,2,8,3);
+ K.wall(-385,-640,190,62,5,0,[[42,C.brick]]);K.block(-385,41,-640,200,7,72,C.white,2,5,2);
+ K.block(-560,0,-545,170,68,96,C.cream,0,8,3);K.block(-560,67,-545,180,7,106,C.white,2,9,2);K.block(-560,74,-545,70,18,44,C.pale,1,5,3);
+ // cooling banks: cast base, dark band of louvres, deck, and a row of fans in pale cylinders
+ stayBanks(K,(n,L)=>{
+  K.block(0,0,0,L+14,9,104,C.conc,0,4,2);K.block(0,8,0,L,36,84,C.mid,1,3,2);K.block(0,42,0,L-6,30,76,C.ink,0,2,1);K.block(0,70,0,L+6,12,94,C.pale,1,3,2);K.block(0,81,0,L+10,4,98,C.trim,0,3,1);
+  for(let i=0;i<n;i++){const x=(i-(n-1)/2)*STAY.pitch;K.tube(x,84,0,24.5,21.5,16,C.cream,18,1,true);K.tube(x,100,0,21.5,23,12,C.trim,18,1,true);K.add(new THREE.CircleGeometry(21.6,18).rotateX(-Math.PI/2).translate(x,104,0),C.ink)}
+ });
+ // tanks beside the pump house
+ for(const[x,z,r,h]of STAY.wells){K.tube(x,0,z,r+3,r+3,7,C.conc,28);K.tube(x,7,z,r,r,h-7,C.white,28,0,true);K.tube(x,h*.5,z,r+1.2,r+1.2,3,C.roof,28,0,true);K.add(new THREE.ConeGeometry(r+2,r*.2,28).translate(x,h+r*.1,z),C.cream)}
+ // low flood banks either side of the river
+ const S=stayRiver();for(const side of[1,-1]){const prof=[[112,-3],[140,8],[160,9],[196,-3]],p=[],ix=[];let n=0;
+  S.forEach(([x,z,w,nx,nz],i)=>{if(i<9||i>S.length-10)return;const e=Math.min(1,(i-9)/6,(S.length-10-i)/6)*(side>0&&stayInYard(x+nx*150,z+nz*150,26)?0:1);prof.forEach(([o,h])=>{const a=x+nx*(o+w-95)*side,b=z+nz*(o+w-95)*side;p.push(a,K.land(a,b)+(h<0?h:h*e*(.75+.5*rnd(i*3+side))-3*(1-e)),b)});if(n)for(let j=0;j<3;j++){const a=(n-1)*4+j,b=a+1,c=a+4,d=c+1;side>0?ix.push(a,b,c,b,d,c):ix.push(a,c,b,b,c,d)}n++});
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setIndex(ix);g.computeVertexNormals();if(g.attributes.normal.getY(41)<0){ix.reverse();g.setIndex(ix);g.computeVertexNormals()}K.add(g,0x64803f,-1)}
+ // the old pump house: long, brick, two storeys, standing on a stone river wall with arches
+ {const t=stayNear(-345,455)[1],[x,z,ry]=stayAt(t,142);STAY.pump=[x,z,ry,t];
+  K.turn(x,z,ry,()=>{K.block(0,-6,-18,270,24,92,C.conc,0,3,3);K.wall(0,0,196,58,3,16,[[30,0x7f4c3a],[92,C.brick]]);K.block(0,91,0,204,7,66,0xc7bfae,0,3,2);K.block(0,97,0,188,4,50,C.roof,2,3,1);
+   K.wall(118,4,42,46,3,16,[[62,C.brick]]);K.block(118,61,4,48,6,52,0xc7bfae,0,3,2);
+   for(let i=-2;i<3;i++){K.add(new THREE.CircleGeometry(17,14,0,Math.PI).rotateY(Math.PI).translate(i*46,-3,-64.8),0x1c2629);K.add(new THREE.TorusGeometry(18.5,2.4,4,14,Math.PI).rotateY(Math.PI).translate(i*46,-3,-65),0xd0c8b6)}})}
+ // fields: hedges, with a tree here and there
+ STAY.fields.forEach((F,i)=>{const P=F.slice(2);K.hedge([...P,P[0]].slice(0,i===4?3:9),i*400,.06,15)});
+ // willows and alders by the water, thicker where the river leaves the scene
+ let t=0;for(let i=4;i<S.length-3;i++){const[x,z,w,nx,nz]=S[i],end=i<20||i>S.length-22;for(const side of[1,-1])for(let j=0;j<(end?2:1);j++){t++;if(rnd(t+.1)>(end?.8:side>0?.12:.27))continue;const o=side*(w+(end?16:118)+(end?150:70)*rnd(t+.3)),a=x+nx*o,b=z+nz*o;if(stayInYard(a,b,40)||stayNear(a,b)[0]<w+12)continue;(rnd(t+.6)<.55?K.willow:K.tree)(a,b,.66+.5*rnd(t+.8),t+900)}}
+ // screening woods round the yard, and where the railway fades out
+ const clear=(x,z)=>!stayInYard(x,z,26)&&!(z<-745&&Math.abs(z+850)<62)&&!(x<-900&&z>470&&z<900)&&stayNear(x,z)[0]>200;
+ for(const[cx,cz,rx,rz,n]of[[-900,-420,46,200,8],[1050,-430,34,250,5],[1040,90,34,120,4],[420,410,250,24,5],[-1250,-690,120,60,8],[-1240,-880,110,50,6],[2080,-620,170,80,8],[2100,-830,170,60,6],[-960,1010,60,130,6]])
+  for(let i=0;i<n;i++){t++;const a=rnd(t)*6.28,r=Math.sqrt(rnd(t+.4)),x=cx+rx*r*Math.cos(a),z=cz+rz*r*Math.sin(a);if(!clear(x,z))continue;K.tree(x,z,.6+.55*rnd(t+.8),t);if(i%2)K.bush(x+36*Math.cos(a*3),z+30*Math.sin(a*3),12+7*rnd(t),t)}
+ K.hedge([[-1040,-770],[-300,-792],[620,-788],[1040,-764]],5400,.03,14);
+ for(const[x,z]of[[-557,-405],[-636,-338],[-690,-372],[-723,-262],[-790,-300],[-792,-196],[-862,40],[-805,-80],[-690,600],[-470,-430]])K.tree(x,z,.52+.16*rnd(x),x+z);
+}
+
+// ---------- closer: glazing, doors, plant on the roofs, pipework, the rails ----------
+function staythorpeBuildings(K){
+ const C=STAYC,rnd=siteRnd,digit=[,'bc','abged','abgcd','fgbc'],lampC=0xfff0c8,CH=-470;
+ stayUnits(K,(hx,cx,i,s)=>{
+  // hall front: roller door under a canopy, glazing, louvres, unit number
+  const dx=hx-s*62;K.bar(dx,44,151,58,82,5,C.trim);for(let j=0;j<7;j++)K.bar(dx,9+j*10.8,154.5,49,9,3,j===4?0x7f98a0:0xd0d3cc);K.block(dx,88,162,68,5,26,C.yellow,0,4,2);
+  K.panes(hx,150,151,176,42,8,2,'z',i*17,.7);
+  {const q=7,x=hx+s*66,y=110;K.bar(x,y,151,26,36,3,0x52666e);for(const[k,a,b,w,h]of[['a',0,2,2*q,3],['g',0,0,2*q,3],['d',0,-2,2*q,3],['f',-1,1,3,2*q],['b',1,1,3,2*q],['e',-1,-1,3,2*q],['c',1,-1,3,2*q]])if(digit[i+1].includes(k))K.bar(x+a*q,y+b*q,153.5,w,h,3,0xf1efe4)}
+  // intake louvres
+  for(const q of[-1,1])for(let j=0;j<6;j++)K.bar(hx+q*71,240+j*9.5,-104,4,4,62,j%2?C.trim:C.steel);for(let j=0;j<6;j++)K.bar(hx,240+j*9.5,-67,128,4,4,j%2?C.trim:C.steel);
+  // enclosed conductors from the hall to the transformer
+  for(let j=-1;j<2;j++)K.pipe([[j*15,96,148],[j*15,96,214],[j*15,74,214]],4.2,C.steel,10);
+  // boiler: outside steel frame, bracing, louvre bands, doors
+  for(const q of[-1,1]){for(const z of[-358,-300,-240,-182])K.bar(q*68,188,z,6,376,7,C.steel);for(const y of[96,190,284])K.bar(q*68,y,-270,6,5,180,C.steel);
+   K.rod([q*70,96,-300],[q*70,190,-240],2.2,C.steel,4);K.rod([q*70,190,-240],[q*70,284,-300],2.2,C.steel,4);K.bar(q*66,334,-270,3,46,130,C.ink);for(let j=0;j<5;j++)K.bar(q*68,315+j*9.5,-270,4,3.4,128,C.steel)}
+  K.bar(0,322,-366,96,54,3,C.ink);for(let j=0;j<6;j++)K.bar(0,301+j*8.6,-368,94,3.4,5,C.steel);for(const q of[-1,1])K.bar(q*52,188,-367,7,372,6,C.steel);K.bar(0,272,-367,108,5,6,C.steel);
+  // steam drum, silencers and vents on the open deck
+  K.add(new THREE.CylinderGeometry(15,15,104,14).rotateZ(Math.PI/2).translate(0,406,-222),C.pipe);for(const q of[-1,1]){K.add(new THREE.SphereGeometry(15,12,8).scale(.6,1,1).translate(q*52,406,-222),C.pipe);K.bar(q*34,388,-222,9,18,26,C.steel)}
+  for(const q of[-1,0,1]){K.tube(q*27,411,-314,8,8,32,C.pipe,12);K.tube(q*27,443,-314,11,11,5,C.steel,12)}
+  K.pipe([[s*40,406,-222],[s*58,406,-222],[s*58,406,-186],[s*58,250,-166],[s*58,214,-150]],6,C.trim,14);
+  // stiffeners round the flue
+  for(const[z,x,y,w,h]of[[-376,cx*.2,176,108,250],[-408,cx*.66,154,84,204],[-438,cx*.96,131,62,154]]){K.bar(x,y+h/2-2,z,w,7,6,C.shade);for(const q of[-1,1])K.bar(x+q*w/2,y,z,6,h,6,C.shade)}
+  // transformer: fins, oil tank, bushings, blast walls
+  for(const q of[-1,1]){for(let j=0;j<5;j++)K.bar(q*36,30,206+j*7,12,34,3,0x56775f);K.block(q*52,0,220,7,62,78,C.conc,0,2,2)}
+  K.add(new THREE.CylinderGeometry(6.5,6.5,44,12).rotateZ(Math.PI/2).translate(0,60,206),C.green);
+  for(let j=-1;j<2;j++){K.tube(j*17,50,230,3,2.1,24,0xa9674c,8);for(let k=0;k<3;k++)K.tube(j*17,54+k*6,230,5.2,5.2,2,0xa9674c,8)}
+ });
+ STAY.halls.forEach((z,n)=>{const x=STAY.hx;
+  // long side walls: a run of glazing, service doors, cooling louvres
+  for(const q of[-1,1]){K.panes(x-20,150,z+q*201,220,34,11,1,'z',n*40+q,.62*q);for(let j=0;j<4;j++)K.bar(x-104+j*64,66,z+q*201,34,40,3,C.ink);for(let j=0;j<4;j++)for(let k=0;k<4;k++)K.bar(x-104+j*64,52+k*9,z+q*203,32,3,4,C.steel);K.bar(x+116,24,z+q*201,24,42,4,C.trim);K.bar(x+116,23,z+q*203.5,18,38,3,0x4d6f7c);K.bar(x,107,z+q*201.5,296,4,4,C.trim)}
+  // rooflights along each raised roof, ventilators in the valleys
+  for(const q of[-150,-50,50,150]){for(let j=0;j<4;j++)K.add(new THREE.BoxGeometry(30,4,34).translate(x-110+j*48,236,z+q),0x86a8b2,j%2?5.3:4);K.panes(x-138,214,z+q,54,16,4,1,'x',q+n,-.6)}
+  for(const q of[-100,0,100])for(let j=0;j<3;j++){K.tube(x-100+j*62,198,z+q,8,8,9,C.steel,10);K.tube(x-100+j*62,207,z+q,12,9,5,C.trim,12)}
+  // the pair of chimneys: ties, platform struts
+  for(const y of[240,370,620,750])K.bar(STAY.cx,y,z,10,6,30,C.steel);for(const y of[496,898])for(const a of[-1,1])for(const b of[-1,1])K.rod([STAY.cx+a*46,y,z+b*70],[STAY.cx+a*24,y-34,z+b*52],2.2,C.steel,4);
+  K.panes(x-168-22,40,z,76,20,4,1,'x',n*7+3,-.8);
+  // cooling water mains leave underground towards the banks
+  for(const q of[-1,1])K.pipe([[x-150,20,z+q*34],[x-214,20,z+q*34],[x-226,-8,z+q*34]],9,0x7899a2,14);
+  // steam and water pipes between the boilers
+  for(let j=0;j<3;j++)K.pipe([[x+210+j*22,150+j*34,z-52],[x+210+j*22,150+j*34,z+52]],[7,5.5,6][j],[C.pipe,C.yellow,0x7899a2][j]);
+  K.block(x+256,0,z,120,46,64,C.mid,1,4,2);K.block(x+256,45,z,126,5,70,C.roof,2,4,2);
+ });
+ // cooling banks: louvre slats, cell divisions, fan blades, rails of pipe, end doors
+ stayBanks(K,(n,L,i)=>{
+  for(const q of[-1,1]){for(let j=0;j<4;j++)K.bar(0,47+j*6.4,q*39,L-8,2,5,C.steel,0,0,q*.5);for(let j=0;j<=n;j++)K.bar((j-n/2)*STAY.pitch,40,q*42,5,64,6,C.trim);K.panes(q*(L/2+.4),28,0,22,32,1,1,'x',i,.2*q)}
+  for(let j=0;j<n;j++){const x=(j-(n-1)/2)*STAY.pitch;for(let k=0;k<3;k++)K.bar(x,107,0,39,1.6,5,C.steel,0,k*1.047+j);K.tube(x,106,0,4,3,5,C.trim,8)}
+  K.pipe([[-L/2+20,20,-60],[L/2-20,20,-60]],8,0x7899a2);for(let j=0;j<n;j+=2)K.pipe([[(j-(n-1)/2)*STAY.pitch,20,-60],[(j-(n-1)/2)*STAY.pitch,34,-60],[(j-(n-1)/2)*STAY.pitch,34,-42]],5,0x7899a2,8);
+  K.block(L/2+34,0,-20,34,34,50,C.cream,1,4,2);
+ });
+ // stores, brick workshops, offices
+ K.panes(790,40,-29.4,120,20,6,1,'z',120,.6);K.bar(714.5,24,-90,3,44,50,C.trim);K.panes(-385,24,-608.6,160,18,9,1,'z',130,.7);K.panes(-385,24,-671.4,160,18,9,1,'z',131,-.7);
+ for(let f=0;f<2;f++){K.panes(-560,20+f*28,-496.5,150,17,9,1,'z',f*9+3,.75);K.panes(-560,20+f*28,-593.5,150,17,9,1,'z',f*9+40,-.7);K.panes(-474.5,20+f*28,-545,80,17,5,1,'x',f*5+70,.8);K.panes(-645.5,20+f*28,-545,80,17,5,1,'x',f*5+80,-.8)}
+ K.block(-560,38,-484,44,4,26,C.yellow,0,4,2);
+ // gas main: yellow, over the road on a steel bridge, along the front of the halls
+ const G=[[790,16,-28],[790,16,20],[700,16,20],[700,96,20],[592,96,20],[592,96,278],[592,30,278],[-90,30,278]];K.pipe(G,6.5,C.yellow,18);K.pipe(G.slice(2).map(([x,y,z],i)=>[x+(i<3?0:i<5?16:0),y,z+(i<3?14:i<4?14:14)]),5,C.pipe,18);
+ for(const x of[700,592]){for(const z of[14,40])K.bar(x+(x<600?8:0),46,z,6,92,6,C.steel);K.bar(x+(x<600?8:0),89,27,8,5,34,C.steel)}for(const z of[120,220]){K.bar(600,44,z,6,88,6,C.steel);K.bar(600,88,z,34,5,7,C.steel)}for(let j=0;j<6;j++)K.bar(-60+j*118,13,285,6,26,24,C.conc);
+ K.pipe([[230,30,278],[230,30,262],[230,120,262],[230,120,250]],4.5,C.yellow,12);
+ // railway: two rails, and a pair of coaches passing
+ {const c=new THREE.CatmullRomCurve3(STAY.rail.map(([x,z])=>new THREE.Vector3(x,0,z)),false,'centripetal'),L=[];for(let i=5;i<=54;i++){const t=i/60,p=c.getPointAt(t),d=c.getTangentAt(t);L.push([p.x,p.z,d.z,-d.x])}
+  for(const s of[-12,12])for(let i=1;i<L.length;i++){const[a,b]=[L[i-1],L[i]],p=[a[0]+a[2]*s,a[1]+a[3]*s],q=[b[0]+b[2]*s,b[1]+b[3]*s];K.rod([p[0],K.land(...p)+8,p[1]],[q[0],K.land(...q)+8,q[1]],2,0x9b9690,4)}
+  for(const t of[.36,.413]){const p=c.getPointAt(t),d=c.getTangentAt(t),ry=Math.atan2(-d.z,d.x),y=K.land(p.x,p.z)+10,put=(g,col,k=0)=>K.add(g.rotateY(ry).translate(p.x,y,p.z),col,k);
+   put(K.skin([[6,0,0,100,17,5],[20,0,0,100,18,5],[34,0,0,100,17.5,5],[42,0,0,97,13,6],[44,0,0,94,8,5]]),0x4d6d86);put(K.skin([[19,0,0,100.6,18.6,5],[25,0,0,100.6,18.6,5]],false),0xe9e4d2);for(const q of[-1,1])for(let j=0;j<8;j++)put(new THREE.BoxGeometry(17,9,1.2).translate(-80+j*23,31,q*18),0x33484f,5.4);
+   for(const q of[-66,66])put(new THREE.BoxGeometry(34,8,24).translate(q,2,0),0x2d3432)}}
+ // light after dark
+ for(const[x,z,s]of[[-284,-560,2],[-284,-90,2],[-284,180,2],[100,-228,1],[420,-228,1],[100,334,-1],[420,334,-1],[668,-560,0],[668,-300,0],[668,200,0],[954,-300,0],[954,-20,0],[-470,-686,1],[-560,-170,3],[-600,160,3],[-790,350,3]])K.lamp(x,z,s);
+ // pump house: tall windows between brick piers, door, crane beam, and a rack that keeps weed out of the pumps
+ {const[x,z,ry]=STAY.pump;K.turn(x,z,ry,()=>{
+  for(const q of[-1,1]){for(let i=0;i<7;i++){const u=-81+i*27;K.bar(u,72,q*29.4,15,24,2,0x33484f,q>0||i%2?5.6:5.2);K.bar(u,38,q*29.4,15,30,2,0xcfae66);K.bar(u,58.5,q*30,18,3,4,0xd0c8b6)}for(let i=0;i<=7;i++)K.bar(-94.5+i*27,53,q*30.5,6,74,4,0x8a503c);K.bar(0,86,q*30,198,3,4,0xd0c8b6)}
+  K.bar(118,34,28,18,34,2,0x54707a);K.bar(118,54,29,24,3,5,lampC,6);for(let i=0;i<=10;i++)K.bar(-130+i*26,26,-60,2.4,18,2.4,C.galv);for(const y of[27,35])K.bar(0,y,-60,262,1.8,1.8,C.galv);
+  for(let i=0;i<9;i++)K.bar(-160-i*20,0,-52-i*.6,7,20,7,0x6d5a43);K.bar(-240,8,-54,176,6,8,0x7d684e);K.pool(0,46,120,18,[.42,.3,.14])});
+  for(const q of[-1,1])K.pipe([[x+q*11-30,14,z-36],[x+q*11-60,14,z-90],[x+q*11-66,-12,z-104]],8,0x7899a2,16)}
+ stayUnits(K,(hx,cx,i,s)=>{const dx=hx-s*62;K.bar(dx,96,174,34,3,4,lampC,6);K.pool(dx,196,80,7,[.55,.38,.17]);K.wash(hx,60,155,190,120);K.wash(0,380,-172,110,34,0,[.2,.16,.09]);
+  const g=new THREE.CylinderGeometry(35,39,330,16,3,true).translate(cx,205,CH).toNonIndexed(),p=Array.from(g.attributes.position.array),k=[];for(let j=1;j<p.length;j+=3){const f=Math.max(0,1-(p[j]-40)/330)**1.6;k.push(.42*f,.3*f,.15*f)}K.glow.push([p,k])});
+ for(const z of STAY.halls){K.pool(STAY.cx,z,150,8,[.34,.24,.11]);K.wash(STAY.hx-20,30,z+205,260,130)}
+ stayBanks(K,(n,L)=>{for(let j=0;j<n;j+=3)K.pool((j-(n-1)/2)*STAY.pitch,62,90,8,[.24,.2,.12])});
+}
+
+// ---------- closest: rails, ladders, fences, vehicles, people, animals ----------
+function staythorpeEquipment(K){
+ const C=STAYC,rnd=siteRnd,Y=C.yellow,CH=-470;
+ stayUnits(K,(hx,cx,i,s)=>{
+  K.rail([[-61,384,-179],[61,384,-179],[61,384,-361],[-61,384,-361],[-61,384,-179]],15,Y,42);
+  // zigzag stair on the side of the boiler that faces its twin
+  {let y=4,z=-200;for(let f=0;f<6;f++){const e=f%2?-1:1,z1=z+e*-84,y1=y+62;for(const q of[0,16])K.rod([s*(74+q),y,z],[s*(74+q),y1,z1],1.7,C.steel,4);for(let j=1;j<9;j++)K.bar(s*82,y+62*j/9,z+(z1-z)*j/9,16,1.8,8,C.galv);K.rod([s*91,y+15,z],[s*91,y1+15,z1],1.3,Y,4);K.bar(s*82,y1,z1-e*9,20,3,20,C.steel);y=y1;z=z1}for(const z of[-196,-290])K.bar(s*91,190,z,4,380,4,C.steel)}
+  // chimney ladder in its cage
+  for(const q of[-6,6])K.bar(cx-s*39,470,CH+q,2,860,2,C.steel);for(let j=0;j<40;j++)K.bar(cx-s*39,60+j*21.4,CH,2,2,12,C.steel);
+  for(const q of[-88,88])K.tube(hx+q,0,153,2.4,2.4,196,C.trim,6,0,true);
+  K.rail([[-46,3,266],[46,3,266]],18,C.galv,25,1.2);
+ });
+ // rails round the shared platforms
+ for(const z of STAY.halls)for(const y of[504,906]){const P=[];for(let j=0;j<=16;j++){const a=j/16*6.283,e=Math.sin(a);P.push([STAY.cx+49*Math.cos(a),y,z+44*Math.sign(e)*(Math.abs(e)>.01)+49*e])}K.rail(P,15,Y,30)}
+ // round the edge of each raised roof on the halls
+ for(const z of STAY.halls)K.rail([[-86,206,z+196],[206,206,z+196],[206,206,z-196],[-86,206,z-196]],13,Y,56);
+ // walkways along the fans, and stairs up to them
+ stayBanks(K,(n,L)=>{const a=L/2+2;K.rail([[-a,85,-46],[a,85,-46],[a,85,46],[-a,85,46],[-a,85,-46]],12,Y,58);for(let j=0;j<10;j++)K.bar(-a-8-(9-j)*8,6+j*8.6,24,9,2,18,C.steel);for(const q of[-9,9])K.rod([-a-82,18,24+q],[-a-4,98,24+q],1.3,Y,4)});
+ // tanks: rim rails and a spiral of steps
+ for(const[x,z,r,h]of[...STAY.tanks.map(([x,z])=>[x,z,80,116]),...STAY.wells]){K.ring(x,h+13,z,r-2,1.3,Y,28);for(let j=0;j<14;j++)K.bar(x+(r-2)*Math.cos(j*.4488),h+6,z+(r-2)*Math.sin(j*.4488),1.8,15,1.8,Y);const m=Math.round(h/5);for(let j=0;j<m;j++){const a=.4+j*(9/r);K.bar(x+(r+5)*Math.cos(a),6+j*5,z+(r+5)*Math.sin(a),11,2,7,C.steel,0,-a)}}
+ K.fence([...STAY.edge.slice(12),...STAY.edge.slice(0,8)]);
+ // vehicles: a full car park, lorries, a crane truck by the pump house
+ const cols=[0xd8dad6,0xa4473b,0x3f6d91,0x2f3a42,0xe5e2d6,0x7f8f86];for(const[x,n]of[[-776,1],[-694,8]])for(let j=0;j<6;j++)if((j*3+n)%5)K.car(x,-641+j*30,cols[(j*5+n)%6],n>5?0:Math.PI);
+ K.car(-248,-330,0xe9e7dc,Math.PI/2);K.car(330,298,0x3f6d91,Math.PI);K.car(938,-180,0xa4473b,Math.PI/2);K.lorry(330,-214,C.yellow,0xd9d8cc,0);K.lorry(-590,239,0xe9e7dc,0x5f8794,STAY.turn);
+ for(const[x,z,v]of[[-210,-455],[-200,-448],[-180,55,0xd6e04a],[430,-190],[-560,-470,0x5d7da0],[-540,-464,0xb5564a],[520,250],[700,-190,0xd6e04a],[-470,40],[-690,330,0xd6e04a],[-330,425,0xd6e04a]])K.person(x,z,2,0,v);
+ for(const[x,z,c]of[[880,40,0x5f8794],[840,40,0xb8613f],[-470,-560,0x7f9a6a]])K.block(x,3,z,30,32,62,c,1,2,2);
+ for(let j=0;j<5;j++)K.add(new THREE.CylinderGeometry(5,5,80,8).rotateX(Math.PI/2).translate(740+(j<3?j*11:j*11-27.5),j<3?7:16,50),j%2?C.yellow:C.pipe);
+ // an angler across the water, cattle in the meadow
+ {const T=.52,[x,z]=stayAt(T,-106),y=K.land(x,z)+4,[a,b]=stayAt(T,-40);K.person(x,z,y,0,0x5d7da0);K.rod([x,y+17,z],[a,y+34,b],.7,0x4a3a2c,4);K.block(x+16,y,z+3,12,8,9,0x5a7a4a,0,2,1);K.add(new THREE.ConeGeometry(26,24,7).scale(1,.7,1).translate(x-40,y+14,z+10),0x54724a)}
+ for(let i=0;i<9;i++){const x=1110+280*rnd(i+.2),z=-50+200*rnd(i+.7),y=K.land(x,z),ry=rnd(i)*6,col=[0x5b3d2c,0xefe9dc,0x2f2b29][i%3],put=(g,c)=>K.add(g.rotateY(ry).translate(x,y,z),c);put(K.skin([[7,0,0,10,4.4,3],[13,0,0,11,5,3],[17,0,0,9.5,3.4,2]]),col);put(new THREE.BoxGeometry(6,6,5).translate(13,15,0),col);for(const a of[-7,7])for(const b of[-3,3])put(new THREE.BoxGeometry(2,8,2).translate(a,4,b),0x3a2f29)}
+ // rowing boat moored by the reeds; two swans
+ {const[x,z,ry]=stayAt(.6,-58),y=K.land(x,z)+5,g=K.skin([[0,0,0,18,6,5],[6,0,0,22,9,7],[8,0,0,22,9,7],[8,0,0,20,7,6],[3,0,0,17,5,4]]);K.add(g.rotateY(ry+1.2).translate(x,y,z),0x7a4f36)}
+ for(const[t,o]of[[.46,-20],[.472,8]]){const[x,z]=stayAt(t,o),y=K.land(x,z)+6;K.add(new THREE.IcosahedronGeometry(6,1).scale(1.4,.7,.9).translate(x,y+2,z),0xf6f4ec);K.rod([x+7,y+3,z],[x+10,y+14,z],1.3,0xf6f4ec,5);K.add(new THREE.IcosahedronGeometry(2,0).translate(x+11.5,y+14,z),0xf6f4ec)}
+ // reeds along both edges of the river
+ const S=stayRiver();for(let i=7;i<S.length-7;i++)for(const side of[1,-1])for(let j=0;j<3;j++){const n=i*17+j*3+side;if(rnd(n)<.55)continue;const[x,z,w,nx,nz]=S[i],o=side*(w-5+12*rnd(n+.2)),u=(rnd(n+.4)-.5)*36,a=x+nx*o-nz*u,b=z+nz*o+nx*u;if(Math.hypot(a-STAY.pump[0],b-STAY.pump[1])<190)continue;const y=K.land(a,b);for(let q=0;q<4;q++){const h=11+13*rnd(n+q*.17);K.add(new THREE.ConeGeometry(1.5,h,3).rotateZ((rnd(n+q)-.5)*.35).translate(a+(rnd(n*3+q)-.5)*17,y+h/2,b+(rnd(n*5+q)-.5)*9),[0x8b9a4a,0x9c9a55,0x6d8a42,0x7d9246][q],-1)}}
+ // flowers by the offices
+ for(let i=0;i<40;i++){const x=-650+180*rnd(i),z=-478+26*rnd(i+.5);K.add(new THREE.IcosahedronGeometry(1.8+1.8*rnd(i+.2),0).translate(x,4.5,z),[0xe3c75c,0xe9e4d2,0xc77f8e,0x7f9f4e][i%4])}
+}
+
+function prepareStaythorpe(s,parts){
+ // only the coloured chimney bands go through the shared mesh, so they keep the colour the visitor sees for gas
+ const bands=merge(STAY.stacks.map(([x,z])=>new THREE.CylinderGeometry(35.6,35.6,78,24).translate(x,948,z)));bands.scale(.001,.001,.001);parts.push(['fuel',bands]);
+ const p=sitePlace(s,STAY.solids,[['buildings',24,staythorpeBuildings,true],['equipment',14,staythorpeEquipment,false]]);
+ p.tick=()=>{STAYT.value=RM()?0:performance.now()/1e3%3600};
+ const g=siteGroup(p,'Staythorpe site'),G=STAYG,ground=new THREE.Mesh(siteSheet(p.land,G.x,G.z,G.w,G.d,66,53,3),staythorpePaint());ground.receiveShadow=true;ground.renderOrder=-2;
+ const water=staythorpeRiver(p.land);water.renderOrder=-1;g.add(ground,water);siteLayer(p,g,staythorpeShell,true);HEROS.meshes.push(...g.children);
 }
 /* wind turbine models made in Blender (tools/blender/turbines.py): gzip, base64 */
 const TURB_GZ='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';
@@ -3498,6 +3917,7 @@ function buildCities(){const H=[],T=[];
  const gable=new THREE.ExtrudeGeometry(new THREE.Shape([new THREE.Vector2(-.58,0),new THREE.Vector2(.58,0),new THREE.Vector2(0,.5)]),{depth:1.1,bevelEnabled:false}).translate(0,0,-.55);
  const I=(g,mt,n,sh=true)=>{const im=new THREE.InstancedMesh(g,mt,n);im.castShadow=sh;im.receiveShadow=true;scene.add(im);return im};
  const body=I(rbox(1,1,1,.1),bMat,H.length),roof=I(gable,roofMat,H.length),chim=I(new THREE.BoxGeometry(1,1,1).translate(0,.5,0),chimMat,H.length);
+ HOUSES.push(body,roof,chim);
  const tow=I(new THREE.BoxGeometry(1,1,1).translate(0,.5,0),tMat,T.length),cap=I(new THREE.BoxGeometry(1,1,1).translate(0,.5,0),capMat,T.length),plant=I(new THREE.BoxGeometry(1,1,1).translate(0,.5,0),capMat,T.length);
  const m=new THREE.Matrix4(),q=new THREE.Quaternion(),col=new THREE.Color(),up=new THREE.Vector3(0,1,0),v=new THREE.Vector3(),o=new THREE.Vector3(),S=new THREE.Vector3();
  const at=(x,y,z,rot,lx,lz)=>v.set(lx,0,lz).applyQuaternion(q.setFromAxisAngle(up,rot)).add(o.set(x,y,z));
@@ -4048,16 +4468,17 @@ async function lmCity(name){const C=LMC[name];if(!C||C.state)return;C.state='loa
 // fetch a detailed city once the camera comes within reach of it
 function lmNear(){for(const n in LMC){const C=LMC[n];if(!C.state&&camera.position.distanceTo(new THREE.Vector3(C.x,C.y,C.z))<C.R+24)lmCity(n)}}
 // hero power stations: their own buildings stay in one small group per site, swapped for a detailed Blender model when the camera comes close
-const HERO={'Drax':'drax','Sizewell B':'sizewell','Hinkley Point C':'hinkley','Pembroke':'pembroke','Dinorwig':'dinorwig'},HEROS={state:null,err:null,meshes:[]};
+const HERO={'Drax':'drax','Sizewell B':'sizewell','Hinkley Point C':'hinkley','Pembroke':'pembroke','Dinorwig':'dinorwig','Staythorpe':'staythorpe'},HEROS={state:null,err:null,meshes:[]};
 // the hero sites' own buildings join the normal per-type merge; we only note where they sit in it, so they can be flattened away later
 const HEROSET=new Set(),HERORANGES=[];
 function heroPrep(s){s.hero={key:HERO[s.name]};for(const c of s.group.children.slice(s.group.userData.n0||0))c.traverse(o=>{if(o.isMesh&&o.material!==hitMat)HEROSET.add(o)})}
 async function heroLoad(){if(HEROS.state)return;HEROS.state='loading';
  try{const{H,G}=await lmGet('lm/stations.bin');const S=SITES.filter(s=>s.hero);
+  G.staythorpe=[];H.staythorpe={em:STAY.stacks.map(([x,z])=>[x/1000,1,z/1000])};// drawn by script, so it isn't in the file
   const miss=S.filter(s=>!G[s.hero.key]).map(s=>s.hero.key);if(miss.length)throw new Error('missing '+miss);
   const B={},avi={},M4=new THREE.Matrix4(),L4=new THREE.Matrix4();
   for(const s of S){const k=s.hero.key;s.group.updateMatrixWorld(true);/* 'fuel' parts take the station's colour from the key */M4.copy(s.group.matrixWorld).multiply(L4.makeTranslation(0,.031,0)).multiply(new THREE.Matrix4().makeScale(s.sc,s.sc,s.sc));
-   if(k==='pembroke')preparePembroke(s,G[k]);
+   if(k==='pembroke')preparePembroke(s,G[k]);if(k==='staythorpe')prepareStaythorpe(s,G[k]);
    for(const[mk,geo]of G[k]){
     if(k==='pembroke'&&['clad','cladB','roof'].includes(mk))continue;
     const kk=s.t+'|'+(SM[mk]||mk==='fuel'?mk:'clad');(B[kk]=B[kk]||[]).push(geo.clone().applyMatrix4(M4))}
@@ -4151,7 +4572,7 @@ function buildPlaza(name,cx,cz,R){
  return{y:y0,x:cx,z:cz}}
 // the zoom limit eases from 6 down to 1.4 when the view is centred on or near a town plaza, so the miniatures can be seen close up;
 // it rises slowly again away from them, so the camera drifts back out rather than jumping
-function zoomTick(){if(!PLAZAS.length)return;carTick(performance.now());lmNear();heroNear();updatePembroke();const t=controls.target;let e=1e9;for(const p of PLAZAS)e=Math.min(e,Math.hypot(t.x-p.x,t.z-p.z)-p.R);if(typeof HOME!=='undefined'&&HOME.g)e=Math.min(e,Math.hypot(t.x-HOME.x,t.z-HOME.z)-1.3);
+function zoomTick(){if(!PLAZAS.length)return;carTick(performance.now());lmNear();heroNear();updateSites();const t=controls.target;let e=1e9;for(const p of PLAZAS)e=Math.min(e,Math.hypot(t.x-p.x,t.z-p.z)-p.R);if(typeof HOME!=='undefined'&&HOME.g)e=Math.min(e,Math.hypot(t.x-HOME.x,t.z-HOME.z)-1.3);
  // the limit never moves the camera during the journey, and closing it leaves the view alone: the limit waits until the visitor zooms out
  const r=camera.position.distanceTo(t),u=clamp((e-.3)/1.5,0,1);let want=tKit()||(MACH.g&&FX.V&&FX.V.mach)||(TOUR.i>=0&&FX.V&&FX.V.near)?.2:1.4+4.6*u*u*(3-2*u);const md=controls.minDistance;if(TOUR.i>=0)want=Math.min(want,r);else if(TOUR.hold){if(r>=want)TOUR.hold=false;else want=r}controls.minDistance=want<md?want:md+(want-md)*.06;
  const nr=clamp(camera.position.distanceTo(t)*.08,.06,.5);if(Math.abs(nr-camera.near)>.01){camera.near=nr;camera.updateProjectionMatrix()}}
@@ -4846,7 +5267,7 @@ function buildLite(){const cv=LITE.cv=$('lite');LITE.cx=cv.getContext('2d');
 
 /* ---------- labels: few, zoom-aware, never overlapping ---------- */
 const labelsEl=$('labels'),labels=[];
-const APPVER='0.19.1';   // the release number, shown in the menu and About; matches CHANGELOG.md
+const APPVER='0.19.2';   // the release number, shown in the menu and About; matches CHANGELOG.md
 let LBLF=null,FOGX=0;   // when set (by the journey), decides which labels show
 function addLabel(text,cls,pos,prio,show){const el=document.createElement('div');el.className='lb '+cls;el.textContent=text;labelsEl.appendChild(el);const L={el,pos,prio,show,vis:false,w:0,h:0,text,cls};labels.push(L);return L}
 const v3=new THREE.Vector3(),placed=[];
@@ -4990,13 +5411,13 @@ function buildNight(){const rnd=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)
  for(const c of CITIES.concat(XTOWNS)){if(c.x===undefined)continue;const w=c[3]||.5,n=Math.round(40+w*62),sp=.9+Math.sqrt(w)*1.25;
   town.push([c.x,c.top+.25,c.z,0xffc47c,.5+Math.min(w,4)*.08,-1]);
   for(let i=0;i<n;i++){const a=rnd()*6.283,r=Math.abs(gauss())*sp,x=c.x+Math.cos(a)*r,z=c.z+Math.sin(a)*r;if(!isLand(x,z))continue;
-   town.push([x,groundY(x,z)+.08,z,rnd()<.82?0xffa64a:0xffe2b0,.06+rnd()*.06,-1])}
+   const l=[x,groundY(x,z)+.08,z,rnd()<.82?0xffa64a:0xffe2b0,.06+rnd()*.06,-1];if(!siteKeep(x,z))town.push(l)}// none in a station's yard, river or fields
   // a few lit roads leading out of town
-  for(let k=0;k<3+Math.min(3,w|0);k++){const a=rnd()*6.283;for(let j=1;j<9;j++){const r=sp*.6+j*.32,x=c.x+Math.cos(a)*r+gauss()*.05,z=c.z+Math.sin(a)*r+gauss()*.05;if(!isLand(x,z))break;town.push([x,groundY(x,z)+.07,z,0xffa94d,.05,-1])}}}
+  for(let k=0;k<3+Math.min(3,w|0);k++){const a=rnd()*6.283;for(let j=1;j<9;j++){const r=sp*.6+j*.32,x=c.x+Math.cos(a)*r+gauss()*.05,z=c.z+Math.sin(a)*r+gauss()*.05;if(!isLand(x,z))break;if(!siteKeep(x,z))town.push([x,groundY(x,z)+.07,z,0xffa94d,.05,-1])}}}
  nightPoints('town',town);poolMat=glowPools();
  const per={};const add=(t,p)=>(per[t]=per[t]||[]).push(p);
  for(const s of SITES){if(s.t==='off'||s.t==='on')continue;const G=s.group.position,r=(s.foot||.6)*.85,y0=G.y+.16,k=s.t==='sol'?2:s.t==='nuc'?10:7;
-  for(let i=0;i<k;i++){const a=i/k*6.283+rnd()*.4;add(s.t,[G.x+Math.cos(a)*r,y0,G.z+Math.sin(a)*r,s.t==='nuc'?0xdfeeff:0xffd8a0,.1,-1])}}
+  for(let i=0;i<k;i++){const a=i/k*6.283+rnd()*.4;if(s.name==='Staythorpe'){const v=s.group.localToWorld(new THREE.Vector3(STAY.lights[i][0]*s.sc/1000,.03+.092*s.sc,STAY.lights[i][1]*s.sc/1000));add('gas',[v.x,v.y,v.z,0xffd8a0,.1,-1]);continue}add(s.t,[G.x+Math.cos(a)*r,y0,G.z+Math.sin(a)*r,s.t==='nuc'?0xdfeeff:0xffd8a0,.1,-1])}}
  for(const e of emitters)if(!e.site.hero)add(e.site.t,[e.pos.x,e.pos.y+.08,e.pos.z,0xff2a1a,.2,rnd()]);
  for(const k of['off','on'])for(const tb of turb[k])add(k,[tb.x,tb.y+1.3*tb.k,tb.z,0xff2a1a,.16,(tb.x*.013+tb.z*.007)%1*.12+(k==='off'?.0:.5)]);
  for(const t in per)nightPoints(t,per[t]);

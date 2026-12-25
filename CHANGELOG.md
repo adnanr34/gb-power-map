@@ -4,6 +4,17 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the main menu and About panel follows the latest numbered release.
 
+## v0.19.2 · Staythorpe and the River Trent · 25 December 2026
+
+Staythorpe in Nottinghamshire has been rebuilt to follow the real site plan and photographs, with the countryside around it.
+- **The station:** two large pale halls, each shared by two units, and four bare metal chimneys standing in two close pairs. Three long banks hold 28 cooling fans, two big white tanks stand beside the chimneys, and the old brick pump house sits on its arches above the river. The chimneys now have only a light wisp, because the site was designed to avoid visible plumes.
+- **The River Trent:** the first river in the countryside on this map. It sweeps round the station in a wide bend, between grassy banks with willows, and fades into the land at both ends. The water stands still for visitors who ask for less movement.
+- **Around it:** the Lincoln to Nottingham railway, a lane to the village, fields of bare soil, oilseed rape and young corn, and warm lighting after dark. Zoom in for the smaller details.
+- **Fixed:** houses that poked up through the old station have been removed, and low-poly land no longer pokes up through painted ground.
+- **Illustrative:** distances are squeezed together to fit the map. The fields, doors, fittings and small buildings are illustrative, and so are the orange chimney bands, which mark gas stations across the map. The big substation across the railway and the line joining it to the station aren't drawn.
+
+Pembroke and every other station keep their designs.
+
 ## v0.19.1 · Pembroke · [PR 8](https://github.com/adnanr34/gb-power-map/pull/8) · [1597f27](https://github.com/adnanr34/gb-power-map/commit/1597f2720fe977f8fab3fe7f8a84f00dcbaf3e52)
 
 Pembroke now has five chimneys with steam that responds to generation, a painted yard that follows the shoreline and lit buildings after dark. Zoom in to see the pipework, roof details and switchyard. The small fittings are illustrative. The station reuses shared points in its 3D shapes and uses a smaller yard texture to reduce memory use. Other gas stations retain their existing designs.
