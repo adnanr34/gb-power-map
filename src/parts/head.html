@@ -554,15 +554,19 @@ document.body.classList.toggle('afterDark',startSky==='night'||startSky==='dusk'
 <div id="tpops" aria-hidden="true"><svg id="tpopS"></svg></div>
 <section id="gpop" class="panel" role="dialog" aria-labelledby="gpopH" hidden><div class="head"><h2 id="gpopH"></h2><button id="gpopX" class="icon" aria-label="Close glossary">×</button></div><div id="gpopB" tabindex="0" role="region" aria-label="Definitions"></div></section>
 <div id="tstory">
-<section id="tsay" class="panel" role="region" aria-labelledby="tourH" tabindex="-1"><h2 id="tourH" class="vh"></h2><div id="tourBody" aria-live="polite"></div></section>
+<section id="tsay" class="panel" role="region" aria-labelledby="tourH" tabindex="-1"><h2 id="tourH" class="vh"></h2><button id="jGrip" type="button" aria-expanded="true" aria-controls="tourBody" aria-label="Fold story card"><span></span></button><div id="tourBody" aria-live="polite"></div></section>
 <button id="thot" type="button" hidden><span id="thotI" aria-hidden="true"></span><span id="thotT" class="vh"></span></button>
 <span id="tnud" aria-hidden="true"></span>
 <p id="tourFact" class="panel" role="status"></p>
 </div>
+<dialog id="chapters" aria-labelledby="jTitle">
+ <header><h2 id="jTitle">Your power’s journey</h2><button type="button" id="jClose" aria-label="Close chapters">×</button></header>
+ <div id="tourNav" role="group" aria-label="Jump to a chapter"></div>
+ </dialog>
 <section id="tour" class="panel" role="navigation" aria-label="Your power’s journey: move between scenes" hidden>
- <span id="tourN" class="vh" aria-live="polite"></span><button id="tourBack" class="tq" type="button" title="Go back and read it again"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg>Back</button>
- <div id="tourNav" role="group" aria-label="Jump to a scene"></div>
- <button id="tourNext" class="tq" type="button">Skip</button><button id="tourX" class="tq" type="button" aria-label="Close Your power’s journey" title="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+ <span id="tourN" class="vh" aria-live="polite"></span><button id="tourBack" class="tq" type="button" aria-label="Back" title="Go back and read it again"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg></button>
+ <button id="jGuide" type="button" aria-haspopup="dialog" aria-controls="chapters"><span id="jName"></span><span id="jTrack" aria-hidden="true"></span></button>
+ <button id="tourNext" class="tq" type="button" title="Next" aria-label="Next"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6"/></svg></button><button id="tourX" class="tq" type="button" aria-label="Close Your power’s journey" title="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
 </section>
 
 <section id="layers" class="panel drawer" role="dialog" aria-labelledby="layersH" hidden>

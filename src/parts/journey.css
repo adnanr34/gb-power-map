@@ -1,0 +1,96 @@
+/* Journey uses the exploration colours. Keep the scene and its controls separate. */
+body.touring :is(#hud,#tsay,#tour,#chapters,#tourFact,#gpop,.tpop){
+ --ink:var(--forest);--mute:var(--slate);--line:var(--rule);
+ color:var(--forest);background:var(--paper);border:0;border-radius:23px;box-shadow:var(--lift)
+}
+body.touring #hud{width:max-content;max-width:calc(100% - 20px);padding:5px 7px;left:auto;right:12px}
+body.touring #hud h1{display:none}
+body.touring #hud .row button,body.touring #tour .tq,#jClose{
+ background:var(--fern);color:var(--forest);box-shadow:none;border:0;border-radius:50%;padding:0;width:44px;min-width:44px;height:44px
+}
+body.touring #hud .row button{width:auto;border-radius:24px;padding:0 9px}
+body.touring #tour{gap:5px;flex-wrap:nowrap;padding:5px 7px;width:min(410px,100% - 20px)}
+body.touring #tourBack{justify-content:center;margin:0}
+body.touring #tour #tourNext{background:#ffcd59;color:#153936}
+body.touring #tour button:hover,#jClose:hover,#tourNav button:hover{filter:brightness(.94)}
+#jGuide,#jGrip{border:none;background:none;box-shadow:none;color:var(--forest);cursor:pointer;font:600 .94rem/1.15 var(--round);min-height:44px}
+#jGuide{flex:1;min-width:0;padding:0 6px}
+#jName{display:flex;align-items:center;gap:6px;justify-content:center}
+#jName span:first-of-type{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(#jName,#tourNav) svg{width:21px;height:21px;flex:none;fill:none;stroke:var(--leaf);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#jTrack{display:flex;gap:3px;margin:5px 0 0}
+#jTrack i{height:5px;flex:1;border-radius:9px;background:var(--rule)}
+#jTrack .past{background:var(--leaf)}
+#jTrack .here{background:#ffbf39;box-shadow:0 0 0 1px #a26a00;flex:1.8}
+#chapters{width:min(410px,100% - 20px);max-height:calc(100dvh - 34px);padding:0 13px 14px;overscroll-behavior:contain}
+#chapters::backdrop{background:#05262a73}
+#chapters header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;background:var(--paper);padding:12px 4px;z-index:1}
+#jTitle{margin:0;font:600 1.4rem/1.1 var(--round)}
+#jClose{font:500 1.7rem var(--round);cursor:pointer}
+#tourNav{display:grid;gap:3px}
+#tourNav button{display:flex;gap:12px;text-align:left;padding:7px 12px;width:100%;height:auto;min-height:48px;background:var(--paper);color:var(--forest);font:600 1rem/1.2 var(--round);border-radius:15px;overflow-wrap:anywhere}
+#tourNav button::before{display:none}
+#tourNav button b{color:var(--slate);font-size:.84rem;width:20px;flex:none;text-align:center}
+#tourNav button.on{background:var(--fern);box-shadow:inset 4px 0 #ffc648}
+#tourNav button:is(:focus-visible,:hover){background:var(--fern)}
+#tsay,#tsay.wide{width:min(390px,100% - 20px);padding:0 17px 13px;overflow-wrap:anywhere}
+#jGrip{display:grid;place-items:center;width:100%;min-height:28px;padding:0;touch-action:none}
+#jGrip span:empty{background:var(--slate);opacity:.52;border-radius:8px;width:38px;height:4px}
+#tsay.folded{padding:0;width:min(180px,100% - 20px)}
+#tsay.folded #tourBody{display:none}
+#tsay.folded #jGrip{min-height:44px}
+#tsay.folded #jGrip span::before{content:"⌃  "}
+#tourBody h3{font-size:1.38rem;letter-spacing:-.015em}
+#tourBody>p{margin:5px 0 10px;line-height:1.36}
+#tsay .ttown input{background:var(--fern);border:1px solid var(--slate);width:100%;color:var(--forest)}
+#townQ::placeholder{color:var(--slate)}
+#tsay :is(.tsrc,.ttown,.tseg,.tcs,.tln) button{background:var(--fern);color:var(--forest);box-shadow:none}
+#tsay :is(.tsrc,.ttown,.tseg,.tcs,.tln) button[aria-pressed=true]{background:var(--paper);border:2px solid var(--leaf);color:var(--forest)}
+#tsay :is(.tsrc,.ttown,.tseg,.tcs,.tln) button:hover{box-shadow:inset 0 0 0 2px var(--leaf)}
+#tsay .tgo,#tsay #townEx{background:#ffcd59;color:#153936;border:0;box-shadow:0 3px 0 #d99e30;border-radius:16px;margin:4px 0 7px}
+#tsay .tgo:hover,#tsay #townEx:hover{background:#ffda80}
+#tsay :is(.task,.gw){background:none;color:var(--leaf);text-decoration-color:currentColor;box-shadow:none}
+#tsay .task{margin:0;font-size:.92rem}
+#tsay .task span{text-decoration:none}
+#tsay .task::before{background:var(--fern);color:var(--leaf)}
+#tsay .apps svg{stroke:var(--leaf)}
+body.touring :is(#tour,#tsay,#chapters) button:focus-visible{outline:3px solid var(--leaf);outline-offset:-3px}
+@media(max-width:700px){
+ body.touring #tour{left:10px;right:10px;bottom:var(--gap)}
+ body.touring #bar{left:10px;right:10px;bottom:calc(var(--gap) + 62px);border-radius:17px}
+ body.touring #hud{left:50%;right:auto;translate:-50% 0;top:var(--gap)}
+ #tsay,#tsay.wide{width:calc(100% - 20px)}
+}
+@media(max-width:370px){
+ #jName svg{display:none}
+ #jName{gap:2px;font-size:.85rem}
+ #tsay{padding-inline:12px}
+}
+@media(min-width:701px) and (max-height:500px){
+ body.touring #tour{bottom:6px;right:8px}
+ #tsay,#tsay.wide{width:min(370px,44vw)}
+}
+#tsay .tsrc.mini button{padding-inline:0;font-size:.78rem;overflow-wrap:normal}
+#tsay .tsrc.mini button span:last-child{white-space:nowrap}
+#tsay .tsrc.mini:not(.six){grid-template-columns:repeat(8,minmax(0,1fr))}
+@media(max-width:365px){#tsay .tsrc.mini:not(.six){grid-template-columns:repeat(4,1fr)}}
+#tsay .tvolt li{background:var(--fern);color:var(--forest)}
+#tsay .tvolt li.on{background:#ffcd59;color:#153936}
+#tsay .tvolt{flex-wrap:wrap}
+#tsay .tvolt li{white-space:nowrap}
+#tsay{container:story / inline-size}
+@container story (width < 18rem){
+ #tsay .tsrc.mini.six{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #tsay .tsrc:not(.mini),#tsay .tcs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #tsay :is(.tseg,.tdayr,.tfq,.tln){flex-wrap:wrap}
+ #tsay .tseg button{flex-basis:6rem}
+}
+@container story (width < 19rem){
+ #tsay .tvolt{display:grid;grid-template-columns:1fr;gap:4px}
+ #tsay .tvolt li::after{display:none}
+}
+#tsay #tourBody .tsrc.mini{display:grid;grid-auto-flow:row}
+#tsay #tourBody .tsrc.mini button{width:100%}
+@container story (width < 19rem){
+ #tsay #tourBody .tsrc.mini:not(.six){grid-template-columns:repeat(4,minmax(0,1fr))}
+}

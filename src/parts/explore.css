@@ -1,11 +1,11 @@
 /* Concept B. Keep journey positioning independent of exploration. */
 body.touring .bNew,.bNew[hidden],#experiments:not([open]){display:none!important}
-body:not(.touring){
+body{
  --paper:#fffcf1;--forest:#153936;--leaf:#096657;--fern:#e6efdf;--slate:#49615b;
  --rule:#d7dfd2;--lift:0 3px 0 #092b2830,0 6px 22px #102f3033;
  --gap:max(12px,env(safe-area-inset-bottom));
 }
-body.afterDark:not(.touring){
+body.afterDark{
  --paper:#102d37;--forest:#fff9e7;--leaf:#9de4d0;--fern:#214551;--slate:#bfd4d7;--rule:#345563;
 }
 body:not(.touring) :is(#hud,#bar,#card){
