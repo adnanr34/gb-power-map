@@ -8,6 +8,13 @@ Set up on 2026-12-23 at the owner's request. The team checks the direction at th
 
 ChatGPT/Codex leads product planning, creative direction, interface design, storytelling and Future Network research. Claude Code leads infrastructure models, landscape, architecture, data integration and performance. Either can build within the agreed scope. The Product Owner decides scope, design, spending, rollout, merge and publication.
 
+### Parallel work on Phases 1, 5 and 6
+
+- **Phase 1 · ChatGPT/Codex** owns the interface, navigation and opening experience. The approved prototype name is **What Powers the UK?** Its electricity figures currently cover Great Britain. Keep that coverage clear until Northern Ireland is included.
+- **Phases 5 and 6 · Claude Code** owns infrastructure, landscape and environment. Keep interface edits limited to what the phase needs. Each builder starts from current main on a separate branch and can continue while the other phase is in progress.
+- **Shared changes.** Read the latest merged work before building. In the existing change description, flag any changes to camera behaviour, model scale, selection, shared controls or the build process. Name the affected files and behaviour. Use the repository record so the owner need not relay messages.
+- **Integration.** ChatGPT/Codex brings subsequent published changes into the private Phase 1 prototype, preserves the previous preview and rebuilds from the combined source. Check the opening views, station selection, mobile gestures and affected infrastructure before presenting the combined preview. The release workflow below still applies, including separate permissions for posting and publishing.
+
 ### From idea to release
 
 1. **Agree the outcome.** Check main, the live app, open issues and PRs, prior decisions and real feedback. Run the start panel below internally. Recommend one outcome, exclusions, risks and measurable checks. Show comparable concepts where helpful. Record the owner's scope and design choices. Before building, explain the changes and uncertainties in plain English and wait for the owner's explicit go-ahead. Planning alone does not authorise development. Carry forward decisions already made.
