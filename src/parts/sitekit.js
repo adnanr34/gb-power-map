@@ -1,5 +1,5 @@
 /* ---------- tools shared by the stations that are drawn by script and set into their landscape ----------
- Pembroke (pembroke.js) and Staythorpe (staythorpe.js) use these. Lengths are in thousandths of a station's scale,
+ Pembroke (pembroke.js), Staythorpe (staythorpe.js) and Marchwood (marchwood.js, with gaskit.js) use these. Lengths are in thousandths of a station's scale,
  x runs along the front and +z faces it. Each station keeps its own layout, paint and shapes in its own file.
    siteLand      height of the drawn land under a point
    siteBrush     canvas helpers for painting ground
@@ -17,6 +17,8 @@ function siteLand(x,z){
 
 // Ground a station has dressed for itself. Woods drawn later keep out, and the houses of a nearby town are taken out of the
 // station and set back down on the land around it.
+// ground too close to the water for the low-poly style's big facets, so it gets smaller ones: a box in the station's lengths, and how to place it
+const SITE_FACETS=[];
 const SITE_KEEP=[],HOUSES=[],TOWERS=[],siteKeep=(x,z)=>SITE_KEEP.some(f=>f(x,z));
 function siteHouses(inside,moved){
  const m=new THREE.Matrix4(),v=new THREE.Vector3();
@@ -178,6 +180,8 @@ function siteKit(land,solids){
 
 // ---------- fitting stations into the map ----------
 const sitePlaces=[];
+// stations drawn entirely by script, by the name they have in HERO: where their chimneys and far-off lights stand, and what draws them
+const DRAWN={};
 // layers: [name, distance at which it appears, function that draws it, whether it casts shadows]
 function sitePlace(s,solids,layers){
  const f=s.sc/1000,base=s.group.position.y+.031,at=new THREE.Vector3(),m=s.group.matrixWorld;
@@ -208,6 +212,8 @@ function updateSites(){
   if(!TG[p.s.t].visible)continue;
   const d=camera.position.distanceTo(p.s.group.position),night=U_NIGHT.value;
   p.light.opacity=night;p.light.visible=night>.01;if(p.tick)p.tick();
+  // from far away the shapes give way to a plain copy, so that many detailed stations don't add up
+  if(p.swap){const[near,plain,far]=p.swap,show=d<far*SIZE.site+(near.visible?1:0);if(show!==near.visible){near.visible=show;plain.visible=!show;renderer.shadowMap.needsUpdate=true}}
   for(const[key,far,build,shadow]of p.layers){const limit=far*SIZE.site;// smaller models show their detail from closer, at the same size on the screen
    let g=p.drawn[key];
    if(!g){

@@ -27,6 +27,11 @@ function lpBuild(){
   for(const p of[a,b,d]){pos.push(p[0],p[1],p[2]);col.push(c.r,c.g,c.b)}};
  for(let j=0;j<nz;j++)for(let i=0;i<nx;i++){const a=V[j*(nx+1)+i],b=V[j*(nx+1)+i+1],d=V[(j+1)*(nx+1)+i],e=V[(j+1)*(nx+1)+i+1];
   if((i+j)&1){tri(a,d,b);tri(b,d,e)}else{tri(a,d,e);tri(a,e,b)}}
+ // a shelf of small facets under a waterside station, with sides that go down below the sea
+ for(const{box:[x0,x1,z0,z1],at}of SITE_FACETS){const N=5,W=[],put=(a,b,d,h)=>{c.setHex(h).multiplyScalar(.95+lpHash(a[0]*3.1,d[2]*2.7)*.1);for(const p of[a,b,d]){pos.push(...p);col.push(c.r,c.g,c.b)}};
+  for(let j=0;j<=N;j++)for(let i=0;i<=N;i++){const[x,z]=at(x0+(x1-x0)*i/N,z0+(z1-z0)*j/N);W.push([x,groundY(x,z)-.004,z])}const q=(i,j)=>W[j*(N+1)+i],low=p=>[p[0],-.45,p[2]];
+  for(let j=0;j<N;j++)for(let i=0;i<N;i++){const h=GRASS[(i*2+j)%3];put(q(i,j),q(i,j+1),q(i+1,j),h);put(q(i+1,j),q(i,j+1),q(i+1,j+1),h)}
+  for(let i=0;i<N;i++)for(const[a,b]of[[q(i+1,0),q(i,0)],[q(i,N),q(i+1,N)],[q(0,i),q(0,i+1)],[q(N,i+1),q(N,i)]].map(([a,b])=>[b,a])){put(a,b,low(a),SAND);put(b,low(b),low(a),SAND)}}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.computeVertexNormals();
  LP.ter=new THREE.Mesh(g,toy(0xffffff,{vertexColors:true,flatShading:true,roughness:.95,envMapIntensity:.08}));LP.ter.receiveShadow=LP.ter.castShadow=true;LP.ter.userData.lpKeep=1;scene.add(LP.ter);
  // open ocean beyond the relief grid

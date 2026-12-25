@@ -49,7 +49,7 @@ for x, y in [
     sm = sm.replace(x, y)
 t = t[:a] + sm + t[b:]
 a = t.index('const towerGeo='); b = t.index('const _m=new THREE.Matrix4()')
-t = t[:a] + part('stations.js') + part('sitekit.js') + part('pembroke.js') + part('staythorpe.js') + part('turbines.js') + part('wind.js') + part('batteries.js') + part('battery.js') + part('imex.js') + part('street.js') + part('home.js') + part('machine.js') + part('tour.js') + part('ride.js') + t[b:]
+t = t[:a] + part('stations.js') + part('sitekit.js') + part('pembroke.js') + part('staythorpe.js') + part('gaskit.js') + part('marchwood.js') + part('turbines.js') + part('wind.js') + part('batteries.js') + part('battery.js') + part('imex.js') + part('street.js') + part('home.js') + part('machine.js') + part('tour.js') + part('ride.js') + t[b:]
 rep("else if(s.t==='ic')s.out=s.mw*ic/icCap;", "else if(s.t==='ic')s.out=s.mw*ic/icCap;else if(s.t==='bat')s.out=s.mw*(sc.bat||0);")
 rep("if(S_.sub==='ps'&&out<0)outTxt=`${fmt(-out)} MW pumping uphill`;", "if(S_.sub==='ps'&&out<0)outTxt=`${fmt(-out)} MW pumping uphill`;if(S_.t==='bat')outTxt=Math.abs(out)<1?'Idle':out>0?`${fmt(out)} MW discharging`:`${fmt(-out)} MW charging`;")
 t, n = re.subn(r"function spinTurbines\(time,speed\)\{.*\n.*\n", '', t, count=1); assert n == 1

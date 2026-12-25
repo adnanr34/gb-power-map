@@ -4,16 +4,25 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the main menu and About panel follows the latest numbered release.
 
-## v0.20.0-rc.1 · What Powers the UK? · Phase 1 candidate
+## v0.20.0-rc.2 · What Powers the UK? · Phase 1 candidate
 
-Private candidate for review. Pull request and publication pending.
+Candidate for [PR #15](https://github.com/adnanr34/gb-power-map/pull/15). Includes the Marchwood release from v0.19.5. Publication pending.
 
 - Explore a larger map with compact search and controls. Open the electricity mix or a station card for more detail. Swipe cards on mobile or use the buttons and keyboard.
 - Follow the existing ten Journey chapters using an illustrated guide and fold the story away to see the map.
 - Updated the opening screen, settings, weather, layers, scenarios and replay. The electricity figures cover Great Britain. Northern Ireland is planned.
 - The wider Journey redesign, selection targets and cable improvements remain separate work.
 
-## v0.19.4 · Everything joins up · 25 December 2026
+## v0.19.5 · Marchwood on the water · 25 December 2026
+Stage 2 of [the infrastructure plan](PHASE5.md): the pilot for the other gas stations.
+
+- Marchwood, near Southampton, is redrawn from the site plan in its environmental permit (EPR/BL6217IM/V011) and photographs: two tall boiler houses with chimneys through their roofs, blue stepped air intakes, the big turbine hall and the brick building by the water.
+- It has its own waterfront: a quay, a gravel wharf with a dredger alongside, moored yachts, a rocky shore and trees. Windows and lamps light up after dark.
+- The cooling fans have gone, because the real station is cooled by sea water.
+- The ground there is lower, and a short stretch of coast has moved inland to meet the quay. Distances are squeezed, and vehicles, doors and other small details are illustrative.
+- The parts are shared (`gaskit.js`), ready for other gas stations. From far away a plain copy takes over, with about a fourteenth of the detail, so that more stations like this won't slow the map.
+
+## v0.19.4 · Everything joins up · 25 December 2026 · [PR 12](https://github.com/adnanr34/gb-power-map/pull/12), [8c76327](https://github.com/adnanr34/gb-power-map/commit/8c763270073d1517c9300a6f656f0f5bc1a37e48)
 Stage 1 of [the infrastructure plan](PHASE5.md).
 
 - Every working site now has a link drawn to the grid. 78 had none: all the gas, nuclear, biomass, hydro, battery, solar and onshore wind sites.
