@@ -4,7 +4,7 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the main menu and About panel follows the latest numbered release.
 
-## v0.19.2 · Staythorpe and the River Trent · draft, not published
+## v0.19.2 · Staythorpe and the River Trent · 25 December 2026
 
 Staythorpe in Nottinghamshire has been rebuilt to follow the real site plan and photographs, with the countryside around it.
 - **The station:** two large pale halls, each shared by two units, and four bare metal chimneys standing in two close pairs. Three long banks hold 28 cooling fans, two big white tanks stand beside the chimneys, and the old brick pump house sits on its arches above the river. The chimneys now have only a light wisp, because the site was designed to avoid visible plumes.
