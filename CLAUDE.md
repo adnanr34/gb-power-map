@@ -154,6 +154,8 @@ Code:
 - Labels on the map (`TAGS`) only name places that can be seen, so check each screen size for missing ones as well as colliding ones.
 - If a pop-out gets taller than its scene's `low` allows, it covers the glowing spot, and scene 2 has no other way on. Try the small phones on the 2D map too (`closer.js 320 640 s live.json lite`).
 - Stations drawn by script (`pembroke.js`, `staythorpe.js`) share the tools in `sitekit.js`: shapes, painted ground, detail levels and night light. Add a new one there and in `HERO` (`landmarks.js`), not by copying a file.
+- Before drawing a real station, look at the site plan in its environmental permit (often on the last pages) and at real photographs. Staythorpe was built once from the permit's words alone, with the wrong layout, and had to be rebuilt.
+- To draw something at an angle, use `K.turn(x,z,angle,draw)` in `sitekit.js`: draw it round 0, 0 as if it faced the front. Add a row of small `solids` for its shading, because those can't be turned.
 - The map's scenery comes from one run of random numbers (`rnd`). A new station model must use as many as the old one did (Staythorpe keeps seven trees), or every later house, tree and wind turbine moves. Use `siteRnd` inside a station.
 - Land points are 0.25 apart, too coarse to dig a river bed: level the flood plain, lay the water on top and let grassy banks give it depth. Give a site's ground to `SITE_KEEP` so low-poly woods and big facets stay out of it.
 - Trees are the costly part of a landscape: many small round shapes, each drawn again for its shadow. Count triangles by area before trimming, and put reeds and other tiny things in the closest layer, which casts no shadow.

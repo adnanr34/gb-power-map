@@ -1818,6 +1818,9 @@ function siteKit(land,solids){
   if(cap){const l=rings[rings.length-1],o=(rings.length-1)*m,t=p.length/3;p.push(l[1],l[0],l[2]);for(let i=0;i<m;i++)ix.push(t,o+(i+1)%m,o+i)}
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setIndex(ix);g.computeVertexNormals();return g};
  const K={list,glow,V,add,skin,land,
+  // draw a group of parts round 0, 0, then turn it and stand it at x, z
+  turn(x,z,ry,draw){const a=list.length,b=glow.length,m=new T.Matrix4().makeRotationY(ry).setPosition(x,0,z),v=V(0,0,0);draw();for(let i=a;i<list.length;i++)list[i][0].applyMatrix4(m);
+   for(let i=b;i<glow.length;i++){const p=glow[i][0];for(let j=0;j<p.length;j+=3){v.set(p[j],p[j+1],p[j+2]).applyMatrix4(m);p[j]=v.x;p[j+1]=v.y;p[j+2]=v.z}}},
   // rounded block standing on y
   block(x,y,z,w,h,d,col,kind=0,r=8,b=Math.min(5,h/3)){return add(skin([[y,x,z,w/2,d/2,r],[y+Math.min(40,h*.4),x,z,w/2,d/2,r],[y+h-b,x,z,w/2,d/2,r],[y+h-b*.3,x,z,w/2-b*.3,d/2-b*.3,r],[y+h,x,z,w/2-b,d/2-b,Math.max(1,r-b)]]),col,kind)},
   // wall built up in bands of colour: [height, colour], ...
@@ -2221,41 +2224,57 @@ function preparePembroke(s,parts){
 }
 /* ---------- Staythorpe: four gas units beside the River Trent in Nottinghamshire ----------
  Drawn by script with the shared tools in sitekit.js. Lengths are in thousandths of the station's scale (the 1000-high
- chimneys stand for 75 m), x runs east along the row of units and +z faces south, towards the river.
- From the Environment Agency permit (EPR/VP3538XX/V005): four units, each with its own 75 m chimney and its own bank of low
- cooling towers built to avoid visible plumes; make-up water from the Trent; the Lincoln to Nottingham railway along the north.
- Where each building stands, the fields and the small fittings are illustrative, not surveyed.
+ chimneys stand for 75 m), x runs from the cooling towers to the chimneys and +z faces the river.
+ The arrangement follows the site plan in the Environment Agency permit (EPR/VP3538XX/V005, schedule 7) and photographs of
+ the real station: two halls, each shared by two units; chimneys in two close pairs; three long banks holding 28 cooling fans;
+ two big tanks beside the chimneys; the old brick pump house on its arches; the bend of the Trent; the railway to the north.
+ Distances are squeezed together so that it fits on the map. Doors, fittings, fields and small buildings are illustrative.
    staythorpeSimple   levels the land when the map is built, and draws the simple model used from far away
    staythorpePaint    paints the yard, fields, railway bed, river banks and soft contact shadows
    staythorpeRiver    the moving water
    staythorpeShell, staythorpeBuildings, staythorpeEquipment   the shapes, in order of how close the camera must be */
 const STAY={
- units:[-560,-230,100,430],stack:-620,
- // solid shapes that shade the ground and their neighbours: x, z, width, depth, height
- solids:[...[-560,-230,100,430].flatMap(x=>[[x,-70,250,240,215],[x,-380,172,232,390],[x,-620,92,92,300],[x+4,112,58,56,60],[x,330,236,104,66]]),
-  [-585,565,230,84,78],[-505,612,74,92,78],[-110,568,110,82,58],[35,568,104,104,40],[165,568,104,104,40],[770,560,120,66,48],[750,-20,150,64,54]],
- yard:[[-800,-640],[-660,-728],[0,-742],[620,-738],[935,-700],[985,-400],[975,100],[968,430],[890,570],[700,655],[300,672],[-300,668],[-690,662],[-806,590],[-822,200],[-828,-300]],
+ halls:[-460,50],hx:60,bx:330,cx:530, // centre of each hall (z); then x of the halls, boilers and chimneys
+ // each unit: centre of its boiler, of its half of the hall, and of its chimney (z)
+ units:[[-578,-560,-504],[-342,-360,-416],[-68,-50,6],[168,150,94]],
+ tanks:[[790,-560],[790,-345]],
+ // cooling banks: first fan, how many; all run the same way
+ banks:[[-430,-330,7],[-343,-106,14],[-435,257,7]],run:[-.788,.616],pitch:58,turn:.6636,
+ wells:[[-565,540,70,96],[-490,474,36,58]], // tanks beside the pump house: x, z, radius, height
+ // the whole compound, and the paved part of it
+ edge:[[-835,-690],[-660,-742],[900,-742],[968,-690],[972,150],[900,290],[640,345],[-60,360],[-235,430],[-420,560],[-560,650],[-690,640],[-860,560],[-1010,430],[-1012,330],[-900,190],[-840,-20]],
+ yard:[[-300,-745],[620,-742],[925,-742],[972,-600],[970,40],[880,150],[700,215],[660,350],[200,352],[-220,350],[-312,250],[-306,-200],[-312,-600]],
  // roads: width, then corner points
- roads:[[46,[-765,440],[-765,530],[-900,600],[-1040,650],[-1070,770],[-1230,815],[-1420,800]],[54,[-765,-690],[-765,455],[915,455],[915,-690],[-765,-690]],[50,[-765,205],[915,205]],[42,[585,455],[585,730]]],
+ roads:[[42,[-258,-712],[928,-712],[928,95],[642,95]],[46,[-258,-712],[-258,308],[642,308],[642,-712]],[42,[-258,-205],[642,-205]],[42,[-258,-712],[-640,-712],[-640,-640]],
+  [38,[-258,-300],[-359,-239],[-690,20],[-800,106]],[40,[-258,-20],[-330,30],[-927,496],[-1030,640],[-1080,780],[-1230,815],[-1420,800]],[36,[-258,308],[-300,350],[-400,428]]],
  rail:[[-1330,-775],[-900,-842],[0,-866],[1000,-832],[1750,-765],[2260,-690]],
- river:[[-1560,1400],[-1200,1262],[-700,1070],[-100,985],[480,930],[880,740],[1160,505],[1560,335],[2050,340],[2450,250]],half:95,
- // fields: colour, way the rows run, corners
- fields:[['206,186,112',.2,[-620,1245],[-40,1135],[60,1420],[-520,1540]],['122,158,74',1.3,[60,1125],[540,1070],[690,1340],[150,1420]],['196,178,118',-.5,[655,1035],[985,850],[1270,1150],[800,1330]],
-  ['150,172,84',1.45,[1050,-640],[1490,-590],[1500,-190],[1060,-160]],['176,184,104',.1,[1060,-90],[1440,-110],[1400,170],[1065,330]],['134,164,80',.9,[1620,500],[2060,500],[2110,800],[1700,870]]],
+ river:[[420,2150],[0,1960],[-460,1660],[-770,1300],[-800,1060],[-646,865],[-400,695],[-110,605],[250,570],[650,565],[1050,520],[1560,345],[2050,340],[2450,250]],half:92,
+ // fields: colour, way the rows run, corners. Bare soil, oilseed rape and young corn, as in spring
+ fields:[['116,160,70',.2,[-560,1080],[-330,900],[-60,810],[330,775],[370,1130],[-420,1290]],['214,190,52',1.35,[-330,1385],[390,1215],[450,1600],[60,1740]],['148,108,82',-.12,[470,775],[980,735],[1070,1130],[520,1190]],
+  ['150,112,86',1.45,[1050,-640],[1490,-590],[1500,-190],[1060,-160]],['140,170,84',.1,[1060,-90],[1440,-110],[1400,120],[1065,215]],['214,190,52',.15,[1160,740],[1660,560],[1760,900],[1240,1090]]],
  // where the lights stand that show from far away at night
- lights:[[-792,-200],[-792,330],[942,-200],[942,130],[-330,470],[265,470],[800,470]],
+ lights:[[-240,-690],[-240,280],[620,-190],[620,290],[-700,60],[-560,300],[900,-150]],
  S:null
 };
+{const[dx,dz]=STAY.run;STAY.fans=STAY.banks.map(([x,z,n])=>Array.from({length:n},(_,i)=>[x+dx*i*STAY.pitch,z+dz*i*STAY.pitch]));STAY.mid=STAY.banks.map(([x,z,n])=>[x+dx*(n-1)*STAY.pitch/2,z+dz*(n-1)*STAY.pitch/2,n])}
+STAY.stacks=STAY.units.map(u=>[STAY.cx,u[2]]);
+// solid shapes that shade the ground and their neighbours: x, z, width, depth, height (a cooling bank is a row of small ones)
+STAY.blocks=[...STAY.halls.map(z=>[STAY.hx,z,300,400,215]),...STAY.units.flatMap(([b,,c])=>[[STAY.bx,b,190,130,400],[STAY.cx,c,80,80,300],[-160,b,58,62,60]]),...STAY.tanks.map(([x,z])=>[x,z,160,160,120]),[790,-90,150,120,70],[-385,-640,190,62,46],[-560,-545,170,96,70]];
+STAY.solids=[...STAY.blocks,...STAY.fans.flat().map(([x,z])=>[x,z,86,86,88]),...STAY.wells.map(([x,z,r,h])=>[x,z,r*1.8,r*1.8,h])];
 // the river's centre line: x, z, half width, and the direction across it (towards the station)
 function stayRiver(){
- if(STAY.S)return STAY.S;const n=96,c=new THREE.CatmullRomCurve3(STAY.river.map(([x,z])=>new THREE.Vector3(x,0,z)),false,'centripetal'),S=[];
- for(let i=0;i<=n;i++){const t=i/n,p=c.getPointAt(t),d=c.getTangentAt(t),e=Math.min(t,1-t);S.push([p.x,p.z,STAY.half*(.62+.38*Math.min(1,e*5))*(1+.09*Math.sin(t*23)),d.z,-d.x])}
+ if(STAY.S)return STAY.S;const n=128,c=new THREE.CatmullRomCurve3(STAY.river.map(([x,z])=>new THREE.Vector3(x,0,z)),false,'centripetal'),S=[];
+ for(let i=0;i<=n;i++){const t=i/n,p=c.getPointAt(t),d=c.getTangentAt(t),e=Math.min(t,1-t);S.push([p.x,p.z,STAY.half*(.62+.38*Math.min(1,e*7))*(1+.09*Math.sin(t*23)),d.z,-d.x])}
  return STAY.S=S;
 }
 const stayAt=(t,off)=>{const S=stayRiver(),[x,z,w,nx,nz]=S[Math.round(t*(S.length-1))];return[x+nx*off,z+nz*off,Math.atan2(nx,nz)]};
 // nearest point on the river: how far away, and how far along
 function stayNear(x,z){let b=1e9,k=0;const S=stayRiver();for(let i=0;i<S.length;i++){const d=(S[i][0]-x)**2+(S[i][1]-z)**2;if(d<b){b=d;k=i}}return[Math.sqrt(b),k/(S.length-1),S[k][2]]}
-const stayInYard=(x,z,m=0)=>x>-830-m&&x<985+m&&z>-745-m&&z<672+m;
+// inside the compound, or within m of its edge
+function stayInYard(x,z,m=0){
+ const P=STAY.edge;let c=false,b=1e9;for(let i=0,j=P.length-1;i<P.length;j=i++){const[ax,az]=P[i],[bx,bz]=P[j];if((az>z)!==(bz>z)&&x<(bx-ax)*(z-az)/(bz-az)+ax)c=!c;const u=bx-ax,v=bz-az,t=clamp(((x-ax)*u+(z-az)*v)/(u*u+v*v),0,1);b=Math.min(b,(ax+u*t-x)**2+(az+v*t-z)**2)}
+ return m<0?c&&b>m*m:c||b<m*m;
+}
 
 function staythorpeSimple(g,x,z,sc,w,d,em){
  const a=g.rotation.y,C=Math.cos(a),S=Math.sin(a),f=sc/1000,Y=Math.max(.13,groundY(x,z)),P=TERG.attributes.position;
@@ -2264,75 +2283,86 @@ function staythorpeSimple(g,x,z,sc,w,d,em){
  const ci=Math.round((x-HM.x0)/HST),cj=Math.round((z-HM.z0)/HST),R=Math.ceil(5/HST),ease=t=>t*t*(3-2*t),ends=[0,1].map(t=>{const[u,v]=stayAt(t,0);return groundY(x+(u*C+v*S)*f,z+(-u*S+v*C)*f)});
  for(let j=Math.max(0,cj-R);j<=Math.min(HH-1,cj+R);j++)for(let i=Math.max(0,ci-R);i<=Math.min(HW-1,ci+R);i++){
   const n=j*HW+i,px=P.getX(n),pz=P.getZ(n);if(HB[n]<80)continue;const[u,v]=local(px,pz);
-  const[r,t]=stayNear(u,v),fall=t<.45?ends[0]+(Y-ends[0])*ease(t/.45):Y+(ends[1]-Y)*ease((t-.45)/.55);
+  const[r,t]=stayNear(u,v),fall=t<.34?ends[0]+(Y-ends[0])*ease(t/.34):t<.68?Y:Y+(ends[1]-Y)*ease((t-.68)/.32);
   let y=HY[n];const kr=town(px,pz)*(1-ease(clamp((r-270)/560,0,1)));y+=(fall-y)*kr;
-  const ry=Math.hypot(Math.max(0,-830-u,u-1000),Math.max(0,-900-v,v-690)),ky=town(px,pz)*(1-ease(clamp((ry-150)/480,0,1)));y+=(Y-y)*ky;
+  const ry=Math.hypot(Math.max(0,-960-u,u-1000),Math.max(0,-900-v,v-640)),ky=town(px,pz)*(1-ease(clamp((ry-150)/480,0,1)));y+=(Y-y)*ky;
   if(y!==HY[n]){old.set(n,HY[n]);HY[n]=y;P.setY(n,y)}
  }
  P.needsUpdate=true;TERG.computeVertexNormals();g.position.y=Y-.0305;
  const was=(px,pz)=>{const i=Math.floor((px-HM.x0)/HST),j=Math.floor((pz-HM.z0)/HST),u=(px-HM.x0)/HST-i,v=(pz-HM.z0)/HST-j,h=(a,b)=>{const n=hIdx(a,b);return old.has(n)?old.get(n):HY[n]};return h(i,j)*(1-u)*(1-v)+h(i+1,j)*u*(1-v)+h(i,j+1)*(1-u)*v+h(i+1,j+1)*u*v};
  siteHouses((px,pz)=>{const[u,v]=local(px,pz);return stayInYard(u,v,40)},(px,pz)=>{const e=groundY(px,pz)-was(px,pz);return Math.abs(e)>1e-4?e:0});
- SITE_KEEP.push((px,pz)=>{const[u,v]=local(px,pz);if(u<-1700||u>2600||v<-1050||v>1700)return false;return stayInYard(u,v,230)||stayNear(u,v)[0]<330||STAY.fields.some(F=>{let c=false;const Q=F.slice(2);for(let i=0,j=Q.length-1;i<Q.length;j=i++)if((Q[i][1]>v)!==(Q[j][1]>v)&&u<(Q[j][0]-Q[i][0])*(v-Q[i][1])/(Q[j][1]-Q[i][1])+Q[i][0])c=!c;return c})});
+ SITE_KEEP.push((px,pz)=>{const[u,v]=local(px,pz);if(u<-1300||u>2600||v<-1050||v>2350)return false;return stayInYard(u,v,200)||stayNear(u,v)[0]<330||STAY.fields.some(F=>{let c=false;const Q=F.slice(2);for(let i=0,j=Q.length-1;i<Q.length;j=i++)if((Q[i][1]>v)!==(Q[j][1]>v)&&u<(Q[j][0]-Q[i][0])*(v-Q[i][1])/(Q[j][1]-Q[i][1])+Q[i][0])c=!c;return c})});
  // ---- the simple model: it goes when the detailed one arrives ----
  g.userData.n0=g.children.length;const U=v=>v*f,B=(mt,bx,by,bz,bw,bh,bd)=>g.add(mesh(rbox(U(bw),U(bh),U(bd),U(8)),mt,U(bx),.03+U(by),U(bz)));
  // the river, seen from far off
  {const Q=stayRiver(),pos=[],ix=[];Q.forEach(([u,v,h,nx,nz],i)=>{const k=Math.min(1,Math.min(i,Q.length-1-i)/9);for(const q of[1,-1]){const lu=u+nx*h*q*k,lv=v+nz*h*q*k;pos.push(U(lu),siteLand(x+(lu*C+lv*S)*f,z+(-lu*S+lv*C)*f)-g.position.y+.007,U(lv))}if(i){const o=2*i;ix.push(o-2,o-1,o,o-1,o+1,o)}});
   const q=new THREE.BufferGeometry();q.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));q.setIndex(ix);q.computeVertexNormals();if(q.attributes.normal.getY(20)<0){ix.reverse();q.setIndex(ix);q.computeVertexNormals()}const plain=q.toNonIndexed();plain.setAttribute('uv',new THREE.Float32BufferAttribute(new Float32Array(plain.attributes.position.count*2),2));g.add(mesh(plain,SM.water,0,0,0,false))}
- g.add(mesh(box(U(1760),.003,U(1340)),SM.conc2,U(75),.0306,U(-35),false));road(g,U(-765),U(205),U(915),U(205),U(50));road(g,U(-765),U(455),U(915),U(455),U(50));
- for(const u of STAY.units){B(SM.clad,u,0,-70,250,215,240);B(SM.roof,u,213,-70,252,8,242);B(SM.clad,u,215,-70,120,34,200);B(SM.clad,u,0,-380,172,390,232);B(SM.roof,u,388,-380,176,8,236);B(SM.conc,u,0,330,236,60,104);
-  for(let i=0;i<4;i++)g.add(mesh(cyl(U(23),U(21),U(18),14),SM.conc2,U(u-84+i*56),.03+U(60),U(330)));stack(g,SM.clad,U(u),.03,U(STAY.stack),U(35),U(1000),1,SACC.gas);em(U(u),U(1000)+.03,U(STAY.stack),.3)}
- B(SM.white,-585,0,565,230,78,84);B(SM.conc2,750,0,-330,240,10,460);
- trees(g,[[-840,-420],[-846,60],[1010,-300],[1010,200],[330,600],[-260,600],[-840,420]].map(([p,q])=>[U(p),U(q)]),sc);
+ g.add(mesh(box(U(1240),.003,U(1090)),SM.conc2,U(335),.0306,U(-197),false));road(g,U(-258),U(-205),U(928),U(-205),U(46));road(g,U(-258),U(308),U(642),U(308),U(46));
+ for(const v of STAY.halls){B(SM.white,STAY.hx,0,v,300,205,400);for(const q of[-150,-50,50,150])B(SM.conc2,STAY.hx-40,204,v+q,190,30,62)}
+ for(const[b]of STAY.units)B(SM.clad,STAY.bx,0,b,190,398,130);
+ for(const[u,v]of STAY.stacks){stack(g,SM.white,U(u),.03,U(v),U(35),U(1000),1,SACC.gas);em(U(u),U(1000)+.03,U(v),.3)}
+ for(const[u,v]of STAY.tanks)g.add(mesh(cyl(U(80),U(80),U(122),20),SM.white,U(u),.03+U(61),U(v)));
+ for(const[u,v,n]of STAY.mid){const q=mesh(rbox(U(n*STAY.pitch),U(86),U(92),U(5)),SM.conc,U(u),.03,U(v));q.rotation.y=STAY.turn;g.add(q)}
+ for(const[u,v]of STAY.fans.flat())g.add(mesh(cyl(U(21),U(24),U(26),12),SM.white,U(u),.03+U(98),U(v)));
+ trees(g,[[-780,-420],[-846,-640],[1010,-300],[1010,60],[420,410],[120,415],[-1050,120]].map(([p,q])=>[U(p),U(q)]),sc);
  return U(1000);
 }
 
 // ---------- the painted ground ----------
-const STAYG={x:-1650,z:-1010,w:4200,d:2660};
+const STAYG={x:-1430,z:-1010,w:3900,d:3150};
 function staythorpePaint(){
  // one picture for the yard and the land round it, a little finer than Pembroke's yard at full quality and smaller on lower settings
  const N=Q.lvl>=2?832:1664,cv=document.createElement('canvas'),q=N/STAYG.w;cv.width=N;cv.height=Math.round(STAYG.d*q);
  const c=cv.getContext('2d'),rnd=siteRnd,TAU=Math.PI*2;c.setTransform(q,0,0,q,-STAYG.x*q,-STAYG.z*q);c.lineCap=c.lineJoin='round';
- const{rect,blobby,line,stroke,soft}=siteBrush(c,q),Y=STAY.yard,river=()=>{c.beginPath();stayRiver().forEach(([x,z],i)=>i?c.lineTo(x,z):c.moveTo(x,z))};
+ const{rect,blobby,line,stroke,soft}=siteBrush(c,q),river=()=>{c.beginPath();stayRiver().forEach(([x,z],i)=>i?c.lineTo(x,z):c.moveTo(x,z))};
+ const poly=P=>{c.beginPath();P.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath()},turned=(x,z,a,draw)=>{c.save();c.translate(x,z);c.rotate(-a);draw();c.restore()},disc=(x,z,r)=>{c.beginPath();c.arc(x,z,r,0,TAU)};
  // the flood plain: lusher grass along the water
  const wide=(col,w,blur)=>{c.save();c.shadowColor=col;c.shadowBlur=blur*q;c.shadowOffsetX=6000*q;c.translate(-6000,0);river();c.strokeStyle='#000';c.lineWidth=w;c.stroke();c.restore()};
  wide('rgba(142,168,84,.55)',430,170);
- // fields let the land's own texture show through; rows follow each field
- STAY.fields.forEach(([col,ang,...P],n)=>{const path=()=>{c.beginPath();P.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath()};
-  soft(`rgba(${col},.6)`,30,()=>{path();c.fill()});c.save();path();c.clip();const cx=P.reduce((a,p)=>a+p[0],0)/P.length,cz=P.reduce((a,p)=>a+p[1],0)/P.length;c.translate(cx,cz);c.rotate(ang);
-  for(let i=-26;i<27;i++){c.fillStyle=i%2?'rgba(255,246,196,.13)':'rgba(58,74,26,.14)';c.fillRect(-420,i*16,840,8)}
-  if(n!==4)for(let i=-3;i<4;i++){c.fillStyle='rgba(92,84,48,.2)';c.fillRect(-420,i*112,840,4);c.fillRect(-420,i*112+13,840,4)}c.restore();
-  path();stroke('rgba(74,98,42,.55)',22)});
+ // fields: rows follow each field, with a worn headland round the edge and tractor lines through the crops
+ STAY.fields.forEach(([col,ang,...P],n)=>{const soil=n===2||n===3;soft(`rgba(${col},${soil?.92:.8})`,20,()=>{poly(P);c.fill()});c.save();poly(P);c.clip();const cx=P.reduce((a,p)=>a+p[0],0)/P.length,cz=P.reduce((a,p)=>a+p[1],0)/P.length;c.translate(cx,cz);c.rotate(ang);
+  for(let i=-34;i<35;i++){c.fillStyle=i%2?'rgba(255,240,196,.1)':soil?'rgba(70,44,30,.2)':'rgba(58,74,26,.13)';c.fillRect(-560,i*16,1120,8)}
+  for(let i=0;i<70;i++){c.fillStyle=i%2?'rgba(255,244,190,.09)':'rgba(60,56,28,.09)';c.beginPath();c.ellipse(-450+900*rnd(i+n*9),-420+840*rnd(i+n*9+.5),30+60*rnd(i),12+22*rnd(i+.2),0,0,TAU);c.fill()}
+  if(!soil&&n!==4)for(let i=-4;i<5;i++){c.fillStyle='rgba(92,84,48,.24)';c.fillRect(-560,i*118,1120,4);c.fillRect(-560,i*118+13,1120,4)}c.restore();
+  poly(P);stroke('rgba(74,98,42,.6)',22)});
  // river banks: damp grass, mud, then dark water under the moving surface
  wide('rgba(84,108,48,.75)',2*STAY.half+74,34);wide('rgba(128,112,74,.9)',2*STAY.half+22,12);wide('rgba(52,92,92,1)',2*STAY.half-6,8);
  // railway: trodden edge, ballast and sleepers (the rails are drawn on top)
  line(STAY.rail,400);stroke('rgba(122,132,82,.5)',104);line(STAY.rail,400);stroke('#8f887c',64);line(STAY.rail,400);stroke('#a59d8f',50);c.setLineDash([7,13]);c.lineCap='butt';line(STAY.rail,400);stroke('#5b5149',40);c.setLineDash([]);c.lineCap='round';
  // the lane to the village, on a grassy verge
- line(STAY.roads[0].slice(1));stroke('rgba(132,146,86,.7)',74);
- // yard: worn grass thinning out, gravel with a ragged edge
- for(const[col,b]of[['rgba(136,142,88,.6)',130],['rgba(158,150,108,.75)',42]])soft(col,b,()=>{blobby(Y);c.fill()});
- blobby(Y);c.fillStyle='#aca794';c.fill();c.save();blobby(Y);c.clip();
- for(let i=0;i<9000;i++){c.fillStyle=['rgba(216,210,190,.34)','rgba(94,90,78,.25)','rgba(140,146,96,.24)'][i%3];const s=3+rnd(i)*6;c.fillRect(-840+1840*rnd(i+.3),-750+1430*rnd(i+.7),s,s*.8)}c.restore();
+ line(STAY.roads[5].slice(3));stroke('rgba(132,146,86,.7)',74);
+ // mown grass inside the fence, then gravel with a ragged edge under the units
+ soft('rgba(136,156,84,.8)',40,()=>{poly(STAY.edge);c.fill()});c.save();poly(STAY.edge);c.clip();c.rotate(-STAY.turn);for(let i=-50;i<60;i++){c.fillStyle=i%2?'rgba(168,190,106,.2)':'rgba(82,112,50,.12)';c.fillRect(-1600,i*30,3200,15)}c.restore();
+ const Y=STAY.yard;soft('rgba(158,150,108,.75)',42,()=>{blobby(Y);c.fill()});blobby(Y);c.fillStyle='#b0ab98';c.fill();c.save();blobby(Y);c.clip();
+ for(let i=0;i<7000;i++){c.fillStyle=['rgba(220,214,194,.34)','rgba(94,90,78,.24)','rgba(140,146,96,.2)'][i%3];const s=3+rnd(i)*6;c.fillRect(-330+1320*rnd(i+.3),-750+1110*rnd(i+.7),s,s*.8)}c.restore();
  for(let i=0;i<Y.length;i++){const A=Y[i],B=Y[(i+1)%Y.length],L=Math.hypot(B[0]-A[0],B[1]-A[1]);
-  for(let t=0;t<L;t+=13){const r=rnd(i*97+t),f=t/L;c.fillStyle=r>.5?'rgba(112,134,70,.75)':'rgba(131,146,84,.7)';c.beginPath();c.ellipse(A[0]+(B[0]-A[0])*f+(rnd(t+i)-.5)*46,A[1]+(B[1]-A[1])*f+(rnd(t*3+i)-.5)*46,6+15*r,5+9*rnd(r),r*3,0,TAU);c.fill()}}
- // lawns along the front
- for(const P of[[[-700,490],[-400,486],[-396,640],[-690,640]],[[250,490],[400,486],[545,490],[548,634],[400,642],[250,636]],[[625,492],[690,490],[690,630],[628,634]]]){blobby(P);stroke('#d0cab8',9);c.fillStyle='#87a05a';c.fill();c.save();c.clip();for(let i=0;i<48;i++){c.fillStyle=i%2?'rgba(158,184,102,.28)':'rgba(82,112,50,.12)';c.fillRect(-720+i*32,470,16,200)}c.restore()}
- // concrete under each unit, cast in bays, and round its cooling towers
- for(const x of STAY.units)for(let i=0;i<4;i++){for(let j=0;j<10;j++){const r=rnd(x+i*7+j*31),t=174+r*17|0;rect(`rgb(${t+5},${t+3},${t-7})`,x-117+i*78,-658+j*84,76,82)}for(let j=0;j<2;j++){const t=176+rnd(x+i+j*9)*12|0;rect(`rgb(${t+5},${t+4},${t-4})`,x-106+i*71,298+j*66,69,64)}}
- // grid compound: stone chippings inside a kerb
- rect('#cdc8b9',750,-330,276,500);rect('#b9b6ad',750,-330,264,488);for(let i=0;i<1500;i++){const s=3+rnd(i+.1)*4;rect(i%2?'rgba(228,225,214,.55)':'rgba(96,95,90,.33)',622+256*rnd(i),-570+480*rnd(i+.5),s,s)}
- rect('#bcb8aa',100,568,264,126);rect('#b1ad9f',770,566,170,120);
+  for(let t=0;t<L;t+=15){const r=rnd(i*97+t),f=t/L;c.fillStyle=r>.5?'rgba(112,134,70,.75)':'rgba(131,146,84,.7)';c.beginPath();c.ellipse(A[0]+(B[0]-A[0])*f+(rnd(t+i)-.5)*40,A[1]+(B[1]-A[1])*f+(rnd(t*3+i)-.5)*40,6+13*r,5+8*rnd(r),r*3,0,TAU);c.fill()}}
+ // concrete round each pair of units, cast in bays
+ for(const h of STAY.halls)for(let i=0;i<11;i++)for(let j=0;j<6;j++){const r=rnd(h+i*7+j*31),t=178+r*16|0;rect(`rgb(${t+5},${t+3},${t-6})`,-189+i*78,h-190+j*76,76,74)}
+ // the two big tanks stand in a walled pit
+ rect('#c9c4b5',790,-452,232,450);rect('#a8a496',790,-452,218,436);rect('#c2bdae',790,-452,218,7);for(const[x,z]of STAY.tanks){disc(x,z,90);c.fillStyle='#c4c0b2';c.fill()}
+ rect('#bcb8aa',790,-90,184,156);
+ // aprons under the cooling banks and the tanks by the pump house
+ for(const[x,z,n]of STAY.mid)turned(x,z,STAY.turn,()=>{rect('#cbc6b6',0,0,n*STAY.pitch+58,150);rect('#aaa697',0,0,n*STAY.pitch+48,140);for(let i=0;i<=n;i++)rect('rgba(92,88,78,.4)',(i-n/2)*STAY.pitch,0,3,140)});
+ for(const[x,z,r]of STAY.wells){disc(x,z,r+24);c.fillStyle='#cbc6b6';c.fill();disc(x,z,r+18);c.fillStyle='#aaa697';c.fill()}
+ turned(-352,470,STAY.turn,()=>{rect('#cbc6b6',0,0,300,132);rect('#aeaa9b',0,0,290,122);for(let i=0;i<8;i++)rect('rgba(92,88,78,.35)',-126+i*36,0,2.6,122)});
  // roads: pale kerb, dark surface, wheel tracks, then dashes
- for(const[w,...P]of STAY.roads){line(P);stroke('#cbc6b6',w+13)}for(const[w,...P]of STAY.roads){line(P);stroke('#73767a',w)}
- for(const[w,...P]of STAY.roads){line(P);stroke('rgba(150,152,150,.22)',w*.62);line(P);stroke('rgba(115,118,122,1)',w*.2);c.setLineDash([24,30]);c.lineCap='butt';line(P);stroke('#e6e2d2',3.6);c.setLineDash([]);c.lineCap='round'}
- for(let i=0;i<6;i++)rect('#ece8da',-440,433+i*10,42,5.5);
- rect('#7c7e80',-290,576,190,150);for(const z of[522,630])for(let i=0;i<=6;i++)rect('#e8e4d6',-380+i*30,z,2.6,40);rect('#73767a',-290,490,40,40);
- // transformer bays
- for(const x of STAY.units){rect('#8d897d',x+4,112,120,80);rect('#c2beb0',x+4,112,112,72);rect('#99958a',x+4,112,100,60)}
- for(let i=0;i<60;i++){c.fillStyle=i%3?'rgba(66,62,54,.07)':'rgba(236,230,212,.09)';c.beginPath();c.ellipse(-760+1660*rnd(i+3),-640+1040*rnd(i+9),20+60*rnd(i),12+26*rnd(i+1),rnd(i)*3,0,TAU);c.fill()}
+ for(const[w,...P]of STAY.roads){line(P,44);stroke('#cbc6b6',w+12)}for(const[w,...P]of STAY.roads){line(P,44);stroke('#73767a',w)}
+ for(const[w,...P]of STAY.roads){line(P,44);stroke('rgba(150,152,150,.22)',w*.62);line(P,44);stroke('rgba(115,118,122,1)',w*.2);c.setLineDash([24,30]);c.lineCap='butt';line(P,44);stroke('#e6e2d2',3.6);c.setLineDash([]);c.lineCap='round'}
+ for(let i=0;i<5;i++)rect('#ece8da',-276+i*9,-460,5,40);
+ // staff car park
+ rect('#cbc6b6',-735,-566,164,204);rect('#7c7e80',-735,-566,154,194);for(const x of[-776,-694])for(let i=0;i<=6;i++)rect('#e8e4d6',x,-656+i*30,42,2.6);
+ // transformer bays, with hatching where nobody may park
+ for(const[b]of STAY.units){rect('#8d897d',-160,b,92,122);rect('#c2beb0',-160,b,84,114);rect('#99958a',-160,b,72,102)}
+ c.strokeStyle='#d8b040';c.lineWidth=3;for(const h of STAY.halls){c.strokeRect(-222,h-34,118,68);for(let i=0;i<5;i++){c.beginPath();c.moveTo(-220+i*23,h+32);c.lineTo(-196+i*23,h-32);c.stroke()}}
+ for(let i=0;i<60;i++){c.fillStyle=i%3?'rgba(66,62,54,.07)':'rgba(236,230,212,.09)';c.beginPath();c.ellipse(-250+1150*rnd(i+3),-700+980*rnd(i+9),20+60*rnd(i),12+26*rnd(i+1),rnd(i)*3,0,TAU);c.fill()}
  // contact shadows: a wide soft one, then a tight dark one
- for(const[blur,al]of[[80,.34],[26,.42]])for(const[x,z,w,d,h]of STAY.solids)soft(`rgba(30,34,38,${al*Math.min(1,.45+h/400)})`,blur*Math.min(1,.35+h/300),()=>c.fillRect(x-w/2,z-d/2,w,d));
+ const dark=(h,al)=>`rgba(30,34,38,${al*Math.min(1,.45+h/400)})`;
+ for(const[blur,al]of[[80,.34],[26,.42]]){for(const[x,z,w,d,h]of STAY.blocks)soft(dark(h,al),blur*Math.min(1,.35+h/300),()=>w===80||w===160?(disc(x,z,w/2),c.fill()):c.fillRect(x-w/2,z-d/2,w,d));
+  for(const[x,z,r,h]of STAY.wells)soft(dark(h,al),blur*.6,()=>{disc(x,z,r);c.fill()});
+  for(const[x,z,n]of STAY.mid)soft(dark(90,al),blur*.65,()=>turned(x,z,STAY.turn,()=>c.fillRect(-n*STAY.pitch/2,-46,n*STAY.pitch,92)))}
  // the river, railway and lane dissolve into the land where the dressed ground ends
- c.globalCompositeOperation='destination-out';for(const[x,z,r]of[[...STAY.river[0],620],[...STAY.river[9],620],[...STAY.rail[0],240],[...STAY.rail[5],330],[-1420,800,170]]){const g=c.createRadialGradient(x,z,r*(r>600?.3:.2),x,z,r);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(x-r,z-r,2*r,2*r)}
+ c.globalCompositeOperation='destination-out';for(const[x,z,r]of[[...STAY.river[0],560],[...STAY.river[STAY.river.length-1],620],[...STAY.rail[0],240],[...STAY.rail[5],330],[-1420,800,170]]){const g=c.createRadialGradient(x,z,r*(r>500?.3:.2),x,z,r);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(x-r,z-r,2*r,2*r)}
  c.globalCompositeOperation='source-over';
  const t=new THREE.CanvasTexture(cv);t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
  return new THREE.MeshStandardMaterial({map:t,transparent:true,depthWrite:false,roughness:.95,envMapIntensity:.05,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
@@ -2364,168 +2394,197 @@ float rn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(rh(i)
  const w=new THREE.Mesh(geo,m);w.receiveShadow=true;w.name='Trent';return w;
 }
 
-// colours: sage cladding and warm cream, to tell it apart from Pembroke's slate blue
-const STAYC={foot:0x5a605a,low:0x5f7568,mid:0x8ea294,pale:0xc6cfc0,cream:0xdcd8c8,roof:0xa3aca5,trim:0xe4e1d4,ink:0x3a4543,steel:0x9aa5a3,conc:0xb6b1a3,yellow:0xd0a13c,galv:0xb9c0be,pipe:0xc6cac2,green:0x5e8168};
+// colours: pale grey cladding, white roofs and bare metal, set down on a darker foot
+const STAYC={foot:0x58656c,low:0x74889a,mid:0xadbbc3,pale:0xdde1de,cream:0xdcdcd3,roof:0xc2c9c8,white:0xe6e6df,trim:0xe9e8df,ink:0x39444a,steel:0x9aa5a8,metal:0xccd5da,shade:0x8d989d,conc:0xb9b5a8,yellow:0xd9ab3a,galv:0xb9c0be,pipe:0xc8ccc8,green:0x64876f,brick:0x9c5f48};
+// work along one unit: its boiler lies at -z, its transformer at +z; `s` points across towards the chimneys' centre line
+const stayUnits=(K,f)=>STAY.units.forEach(([b,h,c],i)=>K.turn(STAY.hx,b,-Math.PI/2,()=>f(h-b,c-b,i,i%2?-1:1)));
+const stayBanks=(K,f)=>STAY.mid.forEach(([x,z,n],i)=>K.turn(x,z,STAY.turn,()=>f(n,n*STAY.pitch,i)));
 
 function staythorpeShell(K){
- const C=STAYC,rnd=siteRnd;
- for(const x of STAY.units){
-  // turbine hall: a crisp box with a parapet and a raised rooflight along its length
-  K.wall(x,-70,250,240,8,0,[[26,C.foot],[92,C.low],[158,C.mid],[212,C.pale]]);
-  K.add(K.skin([[210,x,-70,128,123,9],[221,x,-70,128,123,9],[221,x,-70,122,117,7],[213,x,-70,121,116,6]]),C.trim);
-  K.block(x,212,-62,116,38,196,C.cream,1,6,5);K.block(x,249,-62,126,6,206,C.roof,2,6,2);
-  // lower annexe along the front, with a sloping roof
-  K.block(x-44,0,58,150,74,36,C.low,1,5,2);K.add(new THREE.BoxGeometry(158,5,44).rotateX(.24).translate(x-44,78,59),C.roof,2);
-  // boiler: a tall plain casing, a paler crown, and an open deck on top
-  K.wall(x,-380,172,232,10,0,[[26,C.foot],[128,C.low],[262,C.mid],[372,C.pale]]);
-  K.add(K.skin([[370,x,-380,90,120,10],[380,x,-380,90,120,10],[380,x,-380,84,114,8],[374,x,-380,83,113,8]]),C.trim);
-  K.block(x,374,-420,110,38,108,C.cream,1,10,5);
-  // hot gas crosses from turbine to boiler, widening as it goes
-  K.duct([[-272,x,170,80,122,8],[-240,x,140,66,88,8],[-184,x,118,48,56,8]],C.steel);
-  // air intake: a filter house on the back of the hall roof, with a sloping hood
-  K.block(x,268,-162,206,66,74,C.pale,1,8,5);K.block(x,216,-162,168,54,54,C.steel,0,6,2);K.add(new THREE.BoxGeometry(214,6,92).rotateX(-.2).translate(x,342,-160),C.trim);
-  // flue to the chimney
-  K.duct([[-598,x,110,28,70,10],[-552,x,136,54,96,10],[-494,x,168,72,126,10]],C.steel);
-  K.tube(x,0,-620,58,54,18,C.conc,20);K.tube(x,16,-620,42,36,150,0x8b9791,20,0,true);K.tube(x,165,-620,36,34,640,0xc9cdc4,20,0,true,5);K.tube(x,804,-620,34,33,124,0xb3b9b2,20,0,true);
-  K.tube(x,926,-620,33.5,33.5,66,0x4a5353,20,0,true);K.ring(x,993,-620,32,4,0x343c3a);K.add(new THREE.CircleGeometry(31,20).rotateX(-Math.PI/2).translate(x,984,-620),0x171b1a);
-  for(const h of[420,770])K.tube(x,h,-620,49,49,5,0x7e8986,20);
-  // transformer
-  K.block(x+4,8,112,62,42,38,C.green,0,6,4);
-  // cooling towers: basin, dark air inlets, pale casing, and a fan in each cell
-  K.block(x,0,330,240,12,108,C.conc,0,5,3);K.block(x,11,330,222,26,90,C.ink,0,3,1);K.block(x,34,330,232,24,100,C.cream,1,5,2);K.block(x,57,330,236,5,104,C.trim,0,5,2);
-  for(let i=0;i<4;i++){K.tube(x-84+i*56,61,330,21,24,20,C.pale,18,0,true);K.add(new THREE.CircleGeometry(22.5,18).rotateX(-Math.PI/2).translate(x-84+i*56,74,330),C.ink)}
+ const C=STAYC,rnd=siteRnd,CH=-470;
+ for(const z of STAY.halls){const x=STAY.hx;
+  // turbine hall for two units: a crisp pale box, a parapet, and white raised roofs side by side
+  K.wall(x,z,300,400,8,0,[[24,C.foot],[86,C.low],[196,C.pale]]);
+  K.add(K.skin([[194,x,z,153,203,9],[206,x,z,153,203,9],[206,x,z,147,197,7],[198,x,z,146,196,6]]),C.trim);
+  for(const q of[-150,-50,50,150]){K.block(x-38,197,z+q,196,34,66,C.cream,1,5,3);K.block(x-38,230,z+q,204,6,74,C.white,2,5,2)}
+  // lower workshops along the west front, between the transformers
+  K.block(x-168,0,z,40,64,92,C.low,1,4,2);K.block(x-168,63,z,46,5,98,C.roof,2,4,2);
  }
- // offices with planted roofs, control building beside the grid compound
- for(const[x,z,w,d]of[[-585,565,230,84],[-505,612,74,92]]){K.block(x,0,z,w,76,d,C.cream,0,10,4);K.block(x,74,z,w+8,6,d+8,C.trim,0,12,2);K.add(K.skin([[80,x,z,w/2-6,d/2-6,8],[83,x,z,w/2-10,d/2-10,8]]),0x7f9a55)}
- K.block(750,0,-20,150,50,64,C.mid,1,8,4);K.block(750,49,-20,158,6,72,C.roof,2,8,2);
- // water treatment house and two round settling tanks; gas reception
- K.wall(-110,568,110,82,8,0,[[16,C.foot],[52,C.mid]]);K.block(-110,51,568,118,7,90,C.roof,2,8,2);
- for(const x of[35,165]){K.tube(x,0,568,51,51,36,C.conc,28,0,true);K.add(new THREE.RingGeometry(46,52,28).rotateX(-Math.PI/2).translate(x,36,568),C.trim);K.add(new THREE.CircleGeometry(47,28).rotateX(-Math.PI/2).translate(x,28,568),0x5f8f8a,4)}
- K.block(770,0,560,120,44,66,C.mid,1,8,4);K.block(770,43,560,126,6,72,C.roof,0,8,2);
+ stayUnits(K,(hx,cx,i,s)=>{
+  // boiler: a tall plain casing, a paler crown, and an open deck on top
+  K.wall(0,-270,130,190,9,0,[[26,C.foot],[120,C.low],[250,C.mid],[376,C.pale]]);
+  K.add(K.skin([[374,0,-270,69,99,9],[384,0,-270,69,99,9],[384,0,-270,63,93,7],[378,0,-270,62,92,7]]),C.trim);
+  K.block(0,378,-306,86,34,84,C.cream,1,8,4);
+  // air intake over the hall roof, with a sloping hood
+  K.block(hx,230,-104,140,70,72,C.pale,1,7,4);K.block(hx,197,-104,112,36,54,C.steel,0,6,2);K.add(new THREE.BoxGeometry(148,6,92).rotateX(-.2).translate(hx,306,-100),C.white);
+  // flue bends across to the chimney, which stands beside its twin
+  K.duct([[-452,cx,120,24,64,8],[-425,cx*.92,140,34,86,10],[-392,cx*.42,166,46,112,10],[-362,0,184,56,132,10]],C.steel);
+  // chimney: bare metal in courses, each a little different, with a dark lip
+  K.tube(cx,0,CH,46,45,14,C.conc,20);
+  for(let j=0,y=12;j<8;j++){const h=j?116:90;K.tube(cx,y,CH,j?34:38,j===7?33.5:34,h+1,j?[0xbac5cb,C.metal,0xc3cdd2,0xd6dee2][j%4]:0x7f8f99,20,0,true);K.tube(cx,y+h-3,CH,35.6,35.6,4,C.shade,20,0,true);y+=h}
+  K.tube(cx,908,CH,33.6,33.6,86,0x97a3a9,20,0,true);K.ring(cx,993,CH,32.6,3.6,0x4a5459);K.add(new THREE.CircleGeometry(32,20).rotateX(-Math.PI/2).translate(cx,984,CH),0x171b1e);
+  // transformer between blast walls
+  K.block(0,8,220,58,42,40,C.green,0,6,4);
+ });
+ // each pair of chimneys shares two broad platforms
+ for(const z of STAY.halls)for(const y of[498,900])K.block(STAY.cx,y,z,104,6,190,C.shade,0,46,2);
+ // big tanks: shallow cone roofs, inside a low wall
+ for(const[x,z]of STAY.tanks){K.tube(x,0,z,84,84,8,C.conc,32);K.tube(x,8,z,80,80,108,C.white,36,0,true);for(const y of[44,80,113])K.tube(x,y,z,81.4,81.4,3,C.roof,36,0,true);K.add(new THREE.ConeGeometry(83,17,36,1,false).translate(x,124.5,z),C.cream)}
+ for(const q of[-1,1]){K.bar(790+q*112,9,-452,6,18,446,C.conc);K.bar(790,9,-452+q*222,230,18,6,C.conc)}K.bar(790,9,-452,220,18,5,C.conc);
+ // stores by the tanks; brick workshops and white-roofed offices near the gate
+ K.wall(790,-90,150,120,8,0,[[18,C.foot],[64,C.mid]]);K.block(790,63,-90,160,7,130,C.white,2,8,3);
+ K.wall(-385,-640,190,62,5,0,[[42,C.brick]]);K.block(-385,41,-640,200,7,72,C.white,2,5,2);
+ K.block(-560,0,-545,170,68,96,C.cream,0,8,3);K.block(-560,67,-545,180,7,106,C.white,2,9,2);K.block(-560,74,-545,70,18,44,C.pale,1,5,3);
+ // cooling banks: cast base, dark band of louvres, deck, and a row of fans in pale cylinders
+ stayBanks(K,(n,L)=>{
+  K.block(0,0,0,L+14,9,104,C.conc,0,4,2);K.block(0,8,0,L,36,84,C.mid,1,3,2);K.block(0,42,0,L-6,30,76,C.ink,0,2,1);K.block(0,70,0,L+6,12,94,C.pale,1,3,2);K.block(0,81,0,L+10,4,98,C.trim,0,3,1);
+  for(let i=0;i<n;i++){const x=(i-(n-1)/2)*STAY.pitch;K.tube(x,84,0,24.5,21.5,16,C.cream,18,1,true);K.tube(x,100,0,21.5,23,12,C.trim,18,1,true);K.add(new THREE.CircleGeometry(21.6,18).rotateX(-Math.PI/2).translate(x,104,0),C.ink)}
+ });
+ // tanks beside the pump house
+ for(const[x,z,r,h]of STAY.wells){K.tube(x,0,z,r+3,r+3,7,C.conc,28);K.tube(x,7,z,r,r,h-7,C.white,28,0,true);K.tube(x,h*.5,z,r+1.2,r+1.2,3,C.roof,28,0,true);K.add(new THREE.ConeGeometry(r+2,r*.2,28).translate(x,h+r*.1,z),C.cream)}
  // low flood banks either side of the river
  const S=stayRiver();for(const side of[1,-1]){const prof=[[112,-3],[140,8],[160,9],[196,-3]],p=[],ix=[];let n=0;
-  S.forEach(([x,z,w,nx,nz],i)=>{if(i<9||i>S.length-10)return;const e=Math.min(1,(i-9)/6,(S.length-10-i)/6);prof.forEach(([o,h])=>{const a=x+nx*(o+w-95)*side,b=z+nz*(o+w-95)*side;p.push(a,K.land(a,b)+(h<0?h:h*e*(.75+.5*rnd(i*3+side))-3*(1-e)),b)});if(n)for(let j=0;j<3;j++){const a=(n-1)*4+j,b=a+1,c=a+4,d=c+1;side>0?ix.push(a,b,c,b,d,c):ix.push(a,c,b,b,c,d)}n++});
+  S.forEach(([x,z,w,nx,nz],i)=>{if(i<9||i>S.length-10)return;const e=Math.min(1,(i-9)/6,(S.length-10-i)/6)*(side>0&&stayInYard(x+nx*150,z+nz*150,26)?0:1);prof.forEach(([o,h])=>{const a=x+nx*(o+w-95)*side,b=z+nz*(o+w-95)*side;p.push(a,K.land(a,b)+(h<0?h:h*e*(.75+.5*rnd(i*3+side))-3*(1-e)),b)});if(n)for(let j=0;j<3;j++){const a=(n-1)*4+j,b=a+1,c=a+4,d=c+1;side>0?ix.push(a,b,c,b,d,c):ix.push(a,c,b,b,c,d)}n++});
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setIndex(ix);g.computeVertexNormals();if(g.attributes.normal.getY(41)<0){ix.reverse();g.setIndex(ix);g.computeVertexNormals()}K.add(g,0x64803f,-1)}
- // river intake: pump house on the bank, screens in the water
- {const[x,z,ry]=stayAt(.55,136),[a,b]=stayAt(.55,86);STAY.pump=[x,z,ry,a,b];const y=K.land(x,z),put=(g,u,h,v,col,k=0)=>K.add(g.translate(u,h,v).rotateY(ry).translate(x,y,z),col,k);
-  put(new THREE.BoxGeometry(118,20,84),0,4,4,C.conc);put(new THREE.BoxGeometry(92,44,54),0,34,10,0xa9765a);put(new THREE.BoxGeometry(102,6,64),0,58,10,C.roof,2);put(new THREE.BoxGeometry(104,16,30),0,2,-50,C.conc)}
- // bridge for the pipes from the pump house to the cooling towers
- for(const q of[-1,1])K.pipe([[STAY.pump[0]+q*12,14,STAY.pump[1]+30*-1],[545+q*12,14,700],[545+q*12,14,520],[545+q*12,-12,490]],8,0x6f8f8c,24,8);
+ // the old pump house: long, brick, two storeys, standing on a stone river wall with arches
+ {const t=stayNear(-345,455)[1],[x,z,ry]=stayAt(t,142);STAY.pump=[x,z,ry,t];
+  K.turn(x,z,ry,()=>{K.block(0,-6,-18,270,24,92,C.conc,0,3,3);K.wall(0,0,196,58,3,16,[[30,0x7f4c3a],[92,C.brick]]);K.block(0,91,0,204,7,66,0xc7bfae,0,3,2);K.block(0,97,0,188,4,50,C.roof,2,3,1);
+   K.wall(118,4,42,46,3,16,[[62,C.brick]]);K.block(118,61,4,48,6,52,0xc7bfae,0,3,2);
+   for(let i=-2;i<3;i++){K.add(new THREE.CircleGeometry(17,14,0,Math.PI).rotateY(Math.PI).translate(i*46,-3,-64.8),0x1c2629);K.add(new THREE.TorusGeometry(18.5,2.4,4,14,Math.PI).rotateY(Math.PI).translate(i*46,-3,-65),0xd0c8b6)}})}
  // fields: hedges, with a tree here and there
- STAY.fields.forEach((F,i)=>{const P=F.slice(2);K.hedge([...P,P[0]].slice(0,i===4?3:5),i*400,.06,15)});
+ STAY.fields.forEach((F,i)=>{const P=F.slice(2);K.hedge([...P,P[0]].slice(0,i===4?3:9),i*400,.06,15)});
  // willows and alders by the water, thicker where the river leaves the scene
- let t=0;for(let i=4;i<S.length-3;i++){const[x,z,w,nx,nz]=S[i],end=i<17||i>S.length-18;for(const side of[1,-1])for(let j=0;j<(end?2:1);j++){t++;if(rnd(t+.1)>(end?.92:side>0?.13:.34))continue;const o=side*(w+(end?16:118)+(end?150:70)*rnd(t+.3)),a=x+nx*o,b=z+nz*o;if(stayInYard(a,b,60)||Math.hypot(a-STAY.pump[0],b-STAY.pump[1])<130)continue;(rnd(t+.6)<.55?K.willow:K.tree)(a,b,.66+.5*rnd(t+.8),t+900)}}
- // screening woods west and east of the yard, and where the railway fades out
- const clear=(x,z)=>!stayInYard(x,z,34)&&!(z<-745&&Math.abs(z+850)<62)&&!(x<-800&&z>520&&z<900)&&stayNear(x,z)[0]>250;
- for(const[cx,cz,rx,rz,n]of[[-900,-470,46,200,7],[-905,300,50,150,6],[1020,-430,26,250,5],[1030,420,60,110,6],[760,730,130,50,6],[200,740,330,34,7],[-420,745,300,40,8],[-1250,-690,120,60,8],[-1240,-880,110,50,6],[2080,-620,170,80,9],[2100,-830,170,60,7],[1420,430,90,60,5]])
+ let t=0;for(let i=4;i<S.length-3;i++){const[x,z,w,nx,nz]=S[i],end=i<20||i>S.length-22;for(const side of[1,-1])for(let j=0;j<(end?2:1);j++){t++;if(rnd(t+.1)>(end?.8:side>0?.12:.27))continue;const o=side*(w+(end?16:118)+(end?150:70)*rnd(t+.3)),a=x+nx*o,b=z+nz*o;if(stayInYard(a,b,40)||stayNear(a,b)[0]<w+12)continue;(rnd(t+.6)<.55?K.willow:K.tree)(a,b,.66+.5*rnd(t+.8),t+900)}}
+ // screening woods round the yard, and where the railway fades out
+ const clear=(x,z)=>!stayInYard(x,z,26)&&!(z<-745&&Math.abs(z+850)<62)&&!(x<-900&&z>470&&z<900)&&stayNear(x,z)[0]>200;
+ for(const[cx,cz,rx,rz,n]of[[-900,-420,46,200,8],[1050,-430,34,250,5],[1040,90,34,120,4],[420,410,250,24,5],[-1250,-690,120,60,8],[-1240,-880,110,50,6],[2080,-620,170,80,8],[2100,-830,170,60,6],[-960,1010,60,130,6]])
   for(let i=0;i<n;i++){t++;const a=rnd(t)*6.28,r=Math.sqrt(rnd(t+.4)),x=cx+rx*r*Math.cos(a),z=cz+rz*r*Math.sin(a);if(!clear(x,z))continue;K.tree(x,z,.6+.55*rnd(t+.8),t);if(i%2)K.bush(x+36*Math.cos(a*3),z+30*Math.sin(a*3),12+7*rnd(t),t)}
- K.hedge([[-700,690],[-300,700],[300,702],[520,696]],5000,.04,14);K.hedge([[-1040,-770],[-300,-792],[620,-788],[1040,-764]],5400,.03,14);
- for(const[x,z]of[[-660,505],[-420,520],[300,520],[470,560],[520,620],[330,625],[655,520],[660,610]])K.tree(x,z,.56,x+z);
+ K.hedge([[-1040,-770],[-300,-792],[620,-788],[1040,-764]],5400,.03,14);
+ for(const[x,z]of[[-557,-405],[-636,-338],[-690,-372],[-723,-262],[-790,-300],[-792,-196],[-862,40],[-805,-80],[-690,600],[-470,-430]])K.tree(x,z,.52+.16*rnd(x),x+z);
 }
 
-// ---------- closer: glazing, doors, plant on the roofs, the grid compound, the rails ----------
+// ---------- closer: glazing, doors, plant on the roofs, pipework, the rails ----------
 function staythorpeBuildings(K){
- const C=STAYC,rnd=siteRnd,digit=[,'bc','abged','abgcd','fgbc'],lampC=0xfff0c8;
- STAY.units.forEach((x,i)=>{
-  // hall: tall glazing in the front, roller door, unit number, lit rooflight
-  K.panes(x-30,150,51,170,58,7,2,'z',i*17,.7);K.bar(x+82,50,51,66,92,5,C.trim);for(let j=0;j<8;j++)K.bar(x+82,10+j*10.8,54.5,57,9,3,j===5?0x7f9890:0xc9ccc2);K.block(x+82,98,62,76,5,26,C.yellow,0,4,2);
-  for(const q of[-1,1])K.panes(x+q*59,233,-62,170,22,8,1,'x',i*9+q,.75*q);K.panes(x-44,40,77,128,24,6,1,'z',i*23+5,.6);
-  for(let j=0;j<3;j++)K.bar(x-44+(j-1)*44,16,77.5,26,24,3,C.ink);
-  const s=7,dx=x+86,dy=160;K.bar(dx,dy,51,26,36,3,C.low);for(const[k,a,b,w,h]of[['a',0,2,2*s,3],['g',0,0,2*s,3],['d',0,-2,2*s,3],['f',-1,1,3,2*s],['b',1,1,3,2*s],['e',-1,-1,3,2*s],['c',1,-1,3,2*s]])if(digit[i+1].includes(k))K.bar(dx+a*s,dy+b*s,53.5,w,h,3,0xf1efe4);
-  for(const q of[-1,1])for(let j=0;j<3;j++){K.tube(x+q*92,213,-130+j*56,9,9,10,C.steel,10);K.tube(x+q*92,223,-130+j*56,13,10,5,C.trim,12)}
-  // filter house louvres on three sides
-  for(const q of[-1,1])for(let j=0;j<5;j++)K.bar(x+q*104,280+j*10,-162,4,4,64,j%2?C.trim:C.steel);for(let j=0;j<5;j++)K.bar(x,280+j*10,-124,190,4,4,j%2?C.trim:C.steel);
-  // boiler: outside steel frame, cross bracing, galleries, doors
-  for(const q of[-1,1]){for(const z of[-488,-416,-344,-272]){K.bar(x+q*90,186,z,6,372,7,C.steel)}for(const y of[100,196,292])K.bar(x+q*90,y,-380,6,5,220,C.steel);
-   K.rod([x+q*92,100,-416],[x+q*92,196,-344],2.2,C.steel,4);K.rod([x+q*92,196,-344],[x+q*92,292,-416],2.2,C.steel,4);K.bar(x+q*88,334,-380,3,44,150,C.ink);for(let j=0;j<5;j++)K.bar(x+q*90,316+j*9,-380,4,3.4,148,C.steel)}
-  // steam drum on the open deck, vents, valves
-  K.add(new THREE.CylinderGeometry(16,16,140,14).rotateZ(Math.PI/2).translate(x,404,-318),C.pipe);for(const q of[-1,1]){K.add(new THREE.SphereGeometry(16,12,8).scale(.6,1,1).translate(x+q*70,404,-318),C.pipe);K.bar(x+q*44,384,-318,10,20,28,C.steel)}
-  for(const q of[-1,0,1]){K.tube(x+q*36,411,-432,9,9,34,C.pipe,12);K.tube(x+q*36,445,-432,12,12,5,C.steel,12)}
-  K.pipe([[x-56,404,-318],[x-80,404,-318],[x-80,404,-240],[x-80,300,-240],[x-80,230,-196]],6,C.trim,14);
-  for(const[z,y,w,h]of[[-206,124,120,130],[-250,148,146,190]]){K.bar(x,y+h/2-4,z,w-14,8,7,0x7b8783);for(const q of[-1,1])K.bar(x+q*(w/2-4),y,z,8,h-12,7,0x7b8783)}
-  // transformer: fins, bushings, blast walls, overhead connection to the compound
-  for(const q of[-1,1]){for(let j=0;j<5;j++)K.bar(x+4+q*39,30,98+j*7,13,34,3,0x51745a);K.block(x+4+q*60,0,112,7,60,76,C.conc,0,2,2)}
-  for(let j=-1;j<2;j++){K.tube(x+4+j*18,50,120,3,2.1,24,0xa9674c,8);for(let k=0;k<3;k++)K.tube(x+4+j*18,54+k*6,120,5.2,5.2,2,0xa9674c,8)}
-  // cooling towers: inlet slats, cell divisions, fan blades, header pipe from the condenser
-  for(const q of[-1,1]){for(let j=0;j<3;j++)K.bar(x,16+j*7,330+q*47,220,2,5,C.steel,0,0,q*.5);for(let j=0;j<=4;j++)K.bar(x-112+j*56,24,330+q*48,5,28,6,C.trim)}
-  for(let j=0;j<4;j++){const a=x-84+j*56;for(let k=0;k<3;k++)K.bar(a,76,330,41,1.6,5,C.steel,0,k*1.047+j);K.tube(a,75,330,4,3,5,C.trim,8)}
-  K.pipe([[x-60,14,76],[x-60,14,150],[x-60,-10,172]],9,0x7f9b96,18);K.pipe([[x-60,-10,240],[x-60,14,256],[x-60,14,284]],9,0x7f9b96,12);
+ const C=STAYC,rnd=siteRnd,digit=[,'bc','abged','abgcd','fgbc'],lampC=0xfff0c8,CH=-470;
+ stayUnits(K,(hx,cx,i,s)=>{
+  // hall front: roller door under a canopy, glazing, louvres, unit number
+  const dx=hx-s*62;K.bar(dx,44,151,58,82,5,C.trim);for(let j=0;j<7;j++)K.bar(dx,9+j*10.8,154.5,49,9,3,j===4?0x7f98a0:0xd0d3cc);K.block(dx,88,162,68,5,26,C.yellow,0,4,2);
+  K.panes(hx,150,151,176,42,8,2,'z',i*17,.7);
+  {const q=7,x=hx+s*66,y=110;K.bar(x,y,151,26,36,3,0x52666e);for(const[k,a,b,w,h]of[['a',0,2,2*q,3],['g',0,0,2*q,3],['d',0,-2,2*q,3],['f',-1,1,3,2*q],['b',1,1,3,2*q],['e',-1,-1,3,2*q],['c',1,-1,3,2*q]])if(digit[i+1].includes(k))K.bar(x+a*q,y+b*q,153.5,w,h,3,0xf1efe4)}
+  // intake louvres
+  for(const q of[-1,1])for(let j=0;j<6;j++)K.bar(hx+q*71,240+j*9.5,-104,4,4,62,j%2?C.trim:C.steel);for(let j=0;j<6;j++)K.bar(hx,240+j*9.5,-67,128,4,4,j%2?C.trim:C.steel);
+  // enclosed conductors from the hall to the transformer
+  for(let j=-1;j<2;j++)K.pipe([[j*15,96,148],[j*15,96,214],[j*15,74,214]],4.2,C.steel,10);
+  // boiler: outside steel frame, bracing, louvre bands, doors
+  for(const q of[-1,1]){for(const z of[-358,-300,-240,-182])K.bar(q*68,188,z,6,376,7,C.steel);for(const y of[96,190,284])K.bar(q*68,y,-270,6,5,180,C.steel);
+   K.rod([q*70,96,-300],[q*70,190,-240],2.2,C.steel,4);K.rod([q*70,190,-240],[q*70,284,-300],2.2,C.steel,4);K.bar(q*66,334,-270,3,46,130,C.ink);for(let j=0;j<5;j++)K.bar(q*68,315+j*9.5,-270,4,3.4,128,C.steel)}
+  K.bar(0,322,-366,96,54,3,C.ink);for(let j=0;j<6;j++)K.bar(0,301+j*8.6,-368,94,3.4,5,C.steel);for(const q of[-1,1])K.bar(q*52,188,-367,7,372,6,C.steel);K.bar(0,272,-367,108,5,6,C.steel);
+  // steam drum, silencers and vents on the open deck
+  K.add(new THREE.CylinderGeometry(15,15,104,14).rotateZ(Math.PI/2).translate(0,406,-222),C.pipe);for(const q of[-1,1]){K.add(new THREE.SphereGeometry(15,12,8).scale(.6,1,1).translate(q*52,406,-222),C.pipe);K.bar(q*34,388,-222,9,18,26,C.steel)}
+  for(const q of[-1,0,1]){K.tube(q*27,411,-314,8,8,32,C.pipe,12);K.tube(q*27,443,-314,11,11,5,C.steel,12)}
+  K.pipe([[s*40,406,-222],[s*58,406,-222],[s*58,406,-186],[s*58,250,-166],[s*58,214,-150]],6,C.trim,14);
+  // stiffeners round the flue
+  for(const[z,x,y,w,h]of[[-376,cx*.2,176,108,250],[-408,cx*.66,154,84,204],[-438,cx*.96,131,62,154]]){K.bar(x,y+h/2-2,z,w,7,6,C.shade);for(const q of[-1,1])K.bar(x+q*w/2,y,z,6,h,6,C.shade)}
+  // transformer: fins, oil tank, bushings, blast walls
+  for(const q of[-1,1]){for(let j=0;j<5;j++)K.bar(q*36,30,206+j*7,12,34,3,0x56775f);K.block(q*52,0,220,7,62,78,C.conc,0,2,2)}
+  K.add(new THREE.CylinderGeometry(6.5,6.5,44,12).rotateZ(Math.PI/2).translate(0,60,206),C.green);
+  for(let j=-1;j<2;j++){K.tube(j*17,50,230,3,2.1,24,0xa9674c,8);for(let k=0;k<3;k++)K.tube(j*17,54+k*6,230,5.2,5.2,2,0xa9674c,8)}
  });
- // offices, treatment house, control building, gas reception
- for(let f=0;f<2;f++){K.panes(-600,25+f*32,608,150,20,8,1,'z',f*9+3,.75);K.panes(-585,25+f*32,522,200,20,10,1,'z',f*9+40,-.7);K.panes(-505,25+f*32,659,58,20,3,1,'z',f*5+60,.8);K.panes(-467,25+f*32,612,70,20,4,1,'x',f*5+70,.8);K.panes(-701,25+f*32,565,66,20,3,1,'x',f*5+80,-.8)}
- for(let j=0;j<5;j++)K.bar(-672+j*34,87,555,27,2.5,40,0x2f4d73,4,0,.22);
- K.panes(-110,30,610,84,16,5,1,'z',120,.6);K.bar(-54,22,568,3,36,24,C.trim);K.panes(750,28,13,120,16,6,1,'z',130,.6);K.bar(700,20,-53,22,36,3,C.trim);K.panes(770,25,594,84,16,4,1,'z',140,.5);
- for(const x of[35,165]){K.bar(x,41,568,104,3,9,C.steel);K.tube(x,20,568,5,5,24,C.steel,10);for(const q of[-1,1])K.bar(x,48,568+q*5,104,1.6,1.4,C.yellow)}
- for(let j=0;j<3;j++){K.add(new THREE.CylinderGeometry(8,8,56,12).rotateX(Math.PI/2).translate(735+j*32,16,626),j%2?C.yellow:C.pipe)}
- // yellow gas main along the front of the units
- K.pipe([[735,16,598],[700,16,598],[700,16,482],[700,-8,470]],5,C.yellow,14);K.pipe([[700,-8,180],[700,26,166],[-700,26,166],[-700,26,40],[-700,-6,30]],6,C.yellow,18);for(let j=0;j<=12;j++)K.bar(-690+j*115,12,166,6,24,6,C.conc);
- for(const x of STAY.units)K.pipe([[x+118,26,166],[x+118,26,90],[x+118,70,64],[x+118,70,50]],4.5,C.yellow,14);
- // grid compound: gantries across, busbars along, rows of switchgear
- for(const z of[-540,-430,-320,-210,-120]){for(const x of[645,750,855]){for(const s of[-1,1])K.rod([x,3,z+s*10],[x,96,z+s*2],2.5,C.galv,5);K.bar(x,50,z,3,3,13,C.galv)}K.bar(750,98,z,222,4,9,C.galv);K.bar(750,106,z,222,3,3,C.galv);for(let j=0;j<10;j++)K.bar(650+j*22,102,z,2,9,2,C.galv,0,0,0)}
- for(const x of[676,700,724,776,800,824]){K.rod([x,92,-540],[x,92,-120],1.8,0xd6d9d2,5);for(const z of[-485,-375,-265,-165]){K.bar(x,14,z,5,24,5,C.galv);K.tube(x,26,z,3.4,2.4,24,0xa9674c,7);K.rod([x,50,z],[x,92,z+22],1.6,0x8f5a45,4)}}
- for(const z of[-485,-265])for(const x of[700,800])K.block(x,3,z+40,56,24,20,C.pale,0,4,3);
- // conductors from each transformer rise to the compound, over the road-side gantry
- for(const[i,x]of STAY.units.entries())for(let j=-1;j<2;j++)K.rod([x+4+j*18,74,120],[x+4+j*18,96+i*4,146],1.3,0x8f9a96,4);
- for(let j=0;j<3;j++)K.rod([-600+j*4,97,146+j*7-7],[640,108,146+j*7-7],1.4,0xb9beb6,4);for(const x of[-690,-395,-65,265,600])for(const s of[-1,1])K.rod([x,3,146+s*13],[x,112,146+s*9],2.4,C.galv,5);for(const x of[-690,-395,-65,265,600])K.bar(x,112,146,4,4,30,C.galv);
- for(let j=0;j<3;j++)K.rod([640,108,146+j*7-7],[700+j*24,100,-118],1.4,0xb9beb6,4);
+ STAY.halls.forEach((z,n)=>{const x=STAY.hx;
+  // long side walls: a run of glazing, service doors, cooling louvres
+  for(const q of[-1,1]){K.panes(x-20,150,z+q*201,220,34,11,1,'z',n*40+q,.62*q);for(let j=0;j<4;j++)K.bar(x-104+j*64,66,z+q*201,34,40,3,C.ink);for(let j=0;j<4;j++)for(let k=0;k<4;k++)K.bar(x-104+j*64,52+k*9,z+q*203,32,3,4,C.steel);K.bar(x+116,24,z+q*201,24,42,4,C.trim);K.bar(x+116,23,z+q*203.5,18,38,3,0x4d6f7c);K.bar(x,107,z+q*201.5,296,4,4,C.trim)}
+  // rooflights along each raised roof, ventilators in the valleys
+  for(const q of[-150,-50,50,150]){for(let j=0;j<4;j++)K.add(new THREE.BoxGeometry(30,4,34).translate(x-110+j*48,236,z+q),0x86a8b2,j%2?5.3:4);K.panes(x-138,214,z+q,54,16,4,1,'x',q+n,-.6)}
+  for(const q of[-100,0,100])for(let j=0;j<3;j++){K.tube(x-100+j*62,198,z+q,8,8,9,C.steel,10);K.tube(x-100+j*62,207,z+q,12,9,5,C.trim,12)}
+  // the pair of chimneys: ties, platform struts
+  for(const y of[240,370,620,750])K.bar(STAY.cx,y,z,10,6,30,C.steel);for(const y of[496,898])for(const a of[-1,1])for(const b of[-1,1])K.rod([STAY.cx+a*46,y,z+b*70],[STAY.cx+a*24,y-34,z+b*52],2.2,C.steel,4);
+  K.panes(x-168-22,40,z,76,20,4,1,'x',n*7+3,-.8);
+  // cooling water mains leave underground towards the banks
+  for(const q of[-1,1])K.pipe([[x-150,20,z+q*34],[x-214,20,z+q*34],[x-226,-8,z+q*34]],9,0x7899a2,14);
+  // steam and water pipes between the boilers
+  for(let j=0;j<3;j++)K.pipe([[x+210+j*22,150+j*34,z-52],[x+210+j*22,150+j*34,z+52]],[7,5.5,6][j],[C.pipe,C.yellow,0x7899a2][j]);
+  K.block(x+256,0,z,120,46,64,C.mid,1,4,2);K.block(x+256,45,z,126,5,70,C.roof,2,4,2);
+ });
+ // cooling banks: louvre slats, cell divisions, fan blades, rails of pipe, end doors
+ stayBanks(K,(n,L,i)=>{
+  for(const q of[-1,1]){for(let j=0;j<4;j++)K.bar(0,47+j*6.4,q*39,L-8,2,5,C.steel,0,0,q*.5);for(let j=0;j<=n;j++)K.bar((j-n/2)*STAY.pitch,40,q*42,5,64,6,C.trim);K.panes(q*(L/2+.4),28,0,22,32,1,1,'x',i,.2*q)}
+  for(let j=0;j<n;j++){const x=(j-(n-1)/2)*STAY.pitch;for(let k=0;k<3;k++)K.bar(x,107,0,39,1.6,5,C.steel,0,k*1.047+j);K.tube(x,106,0,4,3,5,C.trim,8)}
+  K.pipe([[-L/2+20,20,-60],[L/2-20,20,-60]],8,0x7899a2);for(let j=0;j<n;j+=2)K.pipe([[(j-(n-1)/2)*STAY.pitch,20,-60],[(j-(n-1)/2)*STAY.pitch,34,-60],[(j-(n-1)/2)*STAY.pitch,34,-42]],5,0x7899a2,8);
+  K.block(L/2+34,0,-20,34,34,50,C.cream,1,4,2);
+ });
+ // stores, brick workshops, offices
+ K.panes(790,40,-29.4,120,20,6,1,'z',120,.6);K.bar(714.5,24,-90,3,44,50,C.trim);K.panes(-385,24,-608.6,160,18,9,1,'z',130,.7);K.panes(-385,24,-671.4,160,18,9,1,'z',131,-.7);
+ for(let f=0;f<2;f++){K.panes(-560,20+f*28,-496.5,150,17,9,1,'z',f*9+3,.75);K.panes(-560,20+f*28,-593.5,150,17,9,1,'z',f*9+40,-.7);K.panes(-474.5,20+f*28,-545,80,17,5,1,'x',f*5+70,.8);K.panes(-645.5,20+f*28,-545,80,17,5,1,'x',f*5+80,-.8)}
+ K.block(-560,38,-484,44,4,26,C.yellow,0,4,2);
+ // gas main: yellow, over the road on a steel bridge, along the front of the halls
+ const G=[[790,16,-28],[790,16,20],[700,16,20],[700,96,20],[592,96,20],[592,96,278],[592,30,278],[-90,30,278]];K.pipe(G,6.5,C.yellow,18);K.pipe(G.slice(2).map(([x,y,z],i)=>[x+(i<3?0:i<5?16:0),y,z+(i<3?14:i<4?14:14)]),5,C.pipe,18);
+ for(const x of[700,592]){for(const z of[14,40])K.bar(x+(x<600?8:0),46,z,6,92,6,C.steel);K.bar(x+(x<600?8:0),89,27,8,5,34,C.steel)}for(const z of[120,220]){K.bar(600,44,z,6,88,6,C.steel);K.bar(600,88,z,34,5,7,C.steel)}for(let j=0;j<6;j++)K.bar(-60+j*118,13,285,6,26,24,C.conc);
+ K.pipe([[230,30,278],[230,30,262],[230,120,262],[230,120,250]],4.5,C.yellow,12);
  // railway: two rails, and a pair of coaches passing
  {const c=new THREE.CatmullRomCurve3(STAY.rail.map(([x,z])=>new THREE.Vector3(x,0,z)),false,'centripetal'),L=[];for(let i=5;i<=54;i++){const t=i/60,p=c.getPointAt(t),d=c.getTangentAt(t);L.push([p.x,p.z,d.z,-d.x])}
   for(const s of[-12,12])for(let i=1;i<L.length;i++){const[a,b]=[L[i-1],L[i]],p=[a[0]+a[2]*s,a[1]+a[3]*s],q=[b[0]+b[2]*s,b[1]+b[3]*s];K.rod([p[0],K.land(...p)+8,p[1]],[q[0],K.land(...q)+8,q[1]],2,0x9b9690,4)}
   for(const t of[.36,.413]){const p=c.getPointAt(t),d=c.getTangentAt(t),ry=Math.atan2(-d.z,d.x),y=K.land(p.x,p.z)+10,put=(g,col,k=0)=>K.add(g.rotateY(ry).translate(p.x,y,p.z),col,k);
    put(K.skin([[6,0,0,100,17,5],[20,0,0,100,18,5],[34,0,0,100,17.5,5],[42,0,0,97,13,6],[44,0,0,94,8,5]]),0x4d6d86);put(K.skin([[19,0,0,100.6,18.6,5],[25,0,0,100.6,18.6,5]],false),0xe9e4d2);for(const q of[-1,1])for(let j=0;j<8;j++)put(new THREE.BoxGeometry(17,9,1.2).translate(-80+j*23,31,q*18),0x33484f,5.4);
    for(const q of[-66,66])put(new THREE.BoxGeometry(34,8,24).translate(q,2,0),0x2d3432)}}
- // straw bales in the cut field
- for(let i=0;i<11;i++){const u=rnd(i+.3),v=rnd(i+.8),x=720+430*u+60*v,z=960+260*v-40*u,y=K.land(x,z);K.add(new THREE.CylinderGeometry(13,13,20,12).rotateX(Math.PI/2).rotateY(rnd(i)*3).translate(x,y+13,z),0xd9c078)}
  // light after dark
- for(const[x,z,s]of[[-700,232,1],[-395,232,1],[-65,232,1],[265,232,1],[600,232,1],[-600,430,-1],[-65,430,-1],[430,430,-1],[800,430,-1],[942,-200,0],[942,130,0],[-792,-200,2],[-792,330,2],[-330,510,3],[-250,510,3]])K.lamp(x,z,s);
- // pump house: door, windows with a sill, lamp over the door, and a rack that keeps weed out of the pumps
- {const[x,z,ry]=STAY.pump,y=K.land(x,z),put=(w,h,d,u,v,q,col,k=0)=>K.add(new THREE.BoxGeometry(w,h,d).translate(u,v,q).rotateY(ry).translate(x,y,z),col,k);
-  for(const u of[-28,0,28]){put(17,20,2,u,36,-17.5,0x33484f,u?5.6:5.2);put(21,3,4,u,24.5,-18,C.trim)}put(17,30,2,-22,29,37.5,0x54707a);put(22,3,5,-22,46,38.5,lampC,6);put(24,16,2,18,36,37.5,0x33484f,5.7);
-  for(let i=0;i<13;i++)put(2,20,2,-46+i*7.7,6,-66,C.ink);put(98,3,4,0,16,-66,C.yellow)}
- for(const x of STAY.units){K.bar(x+82,106,74,40,3,4,lampC,6);K.pool(x+82,94,86,7,[.55,.38,.17]);K.wash(x-20,86,56,220,120);K.pool(x,330,150,8,[.26,.22,.14]);K.wash(x,378,-262,150,34,0,[.2,.16,.09]);
-  const g=new THREE.CylinderGeometry(37,41,330,16,3,true).translate(x,205,-620).toNonIndexed(),p=Array.from(g.attributes.position.array),k=[];for(let j=1;j<p.length;j+=3){const f=Math.max(0,1-(p[j]-40)/330)**1.6;k.push(.42*f,.3*f,.15*f)}K.glow.push([p,k]);K.pool(x+165,-380,120,8,[.34,.24,.11])}
- K.pool(750,-330,200,8,[.22,.24,.24]);{const[x,z]=STAY.pump;K.pool(x,z,130,16,[.42,.3,.14])}
+ for(const[x,z,s]of[[-284,-560,2],[-284,-90,2],[-284,180,2],[100,-228,1],[420,-228,1],[100,334,-1],[420,334,-1],[668,-560,0],[668,-300,0],[668,200,0],[954,-300,0],[954,-20,0],[-470,-686,1],[-560,-170,3],[-600,160,3],[-790,350,3]])K.lamp(x,z,s);
+ // pump house: tall windows between brick piers, door, crane beam, and a rack that keeps weed out of the pumps
+ {const[x,z,ry]=STAY.pump;K.turn(x,z,ry,()=>{
+  for(const q of[-1,1]){for(let i=0;i<7;i++){const u=-81+i*27;K.bar(u,72,q*29.4,15,24,2,0x33484f,q>0||i%2?5.6:5.2);K.bar(u,38,q*29.4,15,30,2,0xcfae66);K.bar(u,58.5,q*30,18,3,4,0xd0c8b6)}for(let i=0;i<=7;i++)K.bar(-94.5+i*27,53,q*30.5,6,74,4,0x8a503c);K.bar(0,86,q*30,198,3,4,0xd0c8b6)}
+  K.bar(118,34,28,18,34,2,0x54707a);K.bar(118,54,29,24,3,5,lampC,6);for(let i=0;i<=10;i++)K.bar(-130+i*26,26,-60,2.4,18,2.4,C.galv);for(const y of[27,35])K.bar(0,y,-60,262,1.8,1.8,C.galv);
+  for(let i=0;i<9;i++)K.bar(-160-i*20,0,-52-i*.6,7,20,7,0x6d5a43);K.bar(-240,8,-54,176,6,8,0x7d684e);K.pool(0,46,120,18,[.42,.3,.14])});
+  for(const q of[-1,1])K.pipe([[x+q*11-30,14,z-36],[x+q*11-60,14,z-90],[x+q*11-66,-12,z-104]],8,0x7899a2,16)}
+ stayUnits(K,(hx,cx,i,s)=>{const dx=hx-s*62;K.bar(dx,96,174,34,3,4,lampC,6);K.pool(dx,196,80,7,[.55,.38,.17]);K.wash(hx,60,155,190,120);K.wash(0,380,-172,110,34,0,[.2,.16,.09]);
+  const g=new THREE.CylinderGeometry(35,39,330,16,3,true).translate(cx,205,CH).toNonIndexed(),p=Array.from(g.attributes.position.array),k=[];for(let j=1;j<p.length;j+=3){const f=Math.max(0,1-(p[j]-40)/330)**1.6;k.push(.42*f,.3*f,.15*f)}K.glow.push([p,k])});
+ for(const z of STAY.halls){K.pool(STAY.cx,z,150,8,[.34,.24,.11]);K.wash(STAY.hx-20,30,z+205,260,130)}
+ stayBanks(K,(n,L)=>{for(let j=0;j<n;j+=3)K.pool((j-(n-1)/2)*STAY.pitch,62,90,8,[.24,.2,.12])});
 }
 
 // ---------- closest: rails, ladders, fences, vehicles, people, animals ----------
 function staythorpeEquipment(K){
- const C=STAYC,rnd=siteRnd,Y=C.yellow;
- STAY.units.forEach((x,i)=>{
-  K.rail([[x-82,380,-268],[x+82,380,-268],[x+82,380,-492],[x-82,380,-492],[x-82,380,-268]],15,Y,44);
-  // zigzag stair on the east side of the boiler
-  {let y=4,z=-290;for(let f=0;f<6;f++){const s=f%2?-1:1,z1=z+s*-84,y1=y+62;for(const q of[0,18])K.rod([x+98+q,y,z],[x+98+q,y1,z1],1.7,C.steel,4);for(let j=1;j<9;j++)K.bar(x+107,y+62*j/9,z+(z1-z)*j/9,18,1.8,8,C.galv);K.rod([x+117,y+15,z],[x+117,y1+15,z1],1.3,Y,4);K.bar(x+107,y1,z1-s*9,22,3,20,C.steel);y=y1;z=z1}for(const z of[-284,-380])K.bar(x+117,190,z,4,380,4,C.steel)}
-  for(const h of[425,775]){for(const f of[8,15])K.ring(x,h+f,-620,48,1.4,Y,16);for(let j=0;j<10;j++){const a=j*.628;K.bar(x+48*Math.cos(a),h+8,-620+48*Math.sin(a),2,15,2,Y)}}
-  for(const q of[-6,6])K.bar(x+41,560,-620+q,2,880,2,C.steel);for(let j=0;j<42;j++)K.bar(x+41,130+j*21,-620,2,2,12,C.steel);
-  for(const q of[-121,121])K.tube(x+q,0,53,2.4,2.4,210,C.trim,6,0,true);
-  // walkway round the fans, and steps up to it
-  K.rail([[x-116,62,282],[x+116,62,282],[x+116,62,378],[x-116,62,378],[x-116,62,282]],12,Y,38);for(let j=0;j<7;j++)K.bar(x+128+(6-j)*7,6+j*9,330,8,2,18,C.steel);for(const q of[-9,9])K.rod([x+172,6,330+q],[x+122,72,330+q],1.3,Y,4);
-  if(i<3)K.pipe([[x+90,120,-460],[x+150,120,-460],[x+150,8,-460]],6,0x7f9b96,14);
+ const C=STAYC,rnd=siteRnd,Y=C.yellow,CH=-470;
+ stayUnits(K,(hx,cx,i,s)=>{
+  K.rail([[-61,384,-179],[61,384,-179],[61,384,-361],[-61,384,-361],[-61,384,-179]],15,Y,42);
+  // zigzag stair on the side of the boiler that faces its twin
+  {let y=4,z=-200;for(let f=0;f<6;f++){const e=f%2?-1:1,z1=z+e*-84,y1=y+62;for(const q of[0,16])K.rod([s*(74+q),y,z],[s*(74+q),y1,z1],1.7,C.steel,4);for(let j=1;j<9;j++)K.bar(s*82,y+62*j/9,z+(z1-z)*j/9,16,1.8,8,C.galv);K.rod([s*91,y+15,z],[s*91,y1+15,z1],1.3,Y,4);K.bar(s*82,y1,z1-e*9,20,3,20,C.steel);y=y1;z=z1}for(const z of[-196,-290])K.bar(s*91,190,z,4,380,4,C.steel)}
+  // chimney ladder in its cage
+  for(const q of[-6,6])K.bar(cx-s*39,470,CH+q,2,860,2,C.steel);for(let j=0;j<40;j++)K.bar(cx-s*39,60+j*21.4,CH,2,2,12,C.steel);
+  for(const q of[-88,88])K.tube(hx+q,0,153,2.4,2.4,196,C.trim,6,0,true);
+  K.rail([[-46,3,266],[46,3,266]],18,C.galv,25,1.2);
  });
- K.fence([[-420,684],[300,690],[545,686]]);K.fence([[625,684],[720,668],[905,580],[988,430],[996,-400],[948,-712],[620,-756],[0,-760],[-670,-744],[-818,-650],[-845,-300],[-838,200],[-828,480]]);
- K.fence([[612,-582],[888,-582],[888,-76],[612,-76],[612,-582]],24);
- for(const x of[35,165])K.ring(x,48,568,49,1.2,Y,24);
- // vehicles: a full car park, a lorry at the cooling towers, a tanker leaving
- const cols=[0xd8dad6,0xa4473b,0x3f6d91,0x2f3a42,0xe5e2d6,0x7f8f86];for(const[z,n]of[[522,1],[630,8]])for(let j=0;j<6;j++)if((j*3+n)%5)K.car(-365+j*30,z,cols[(j*5+n)%6],Math.PI/2);
- K.car(-240,192,0xe9e7dc);K.car(300,468,0x3f6d91,Math.PI);K.car(902,-40,0xa4473b,Math.PI/2);K.lorry(120,443,C.yellow,0xd9d8cc,0);K.lorry(-120,218,0xe9e7dc,0x6d8f7c,Math.PI);
- for(const[x,z,v]of[[-330,250],[-318,258],[160,246,0xd6e04a],[-520,522,0x5d7da0],[-420,585,0xb5564a],[100,470],[640,300,0xd6e04a],[250,130],[-80,140,0xd6e04a],[720,-60]])K.person(x,z,2,0,v);
- for(const[x,z,c]of[[-700,-560,0x5f8794],[-700,-480,0xb8613f],[955,-560,0x7f9a6a]])K.block(x,3,z,30,32,62,c,1,2,2);
- // gravel path along the flood bank, an angler, cattle in the meadow
- {const[x,z,ry]=stayAt(.37,104),y=K.land(x,z)+4;K.person(x,z,y,0,0x5d7da0);K.rod([x,y+17,z],[...stayAt(.37,40).slice(0,1),y+34,stayAt(.37,40)[1]],.7,0x4a3a2c,4);K.block(x+16,y,z+3,12,8,9,0x5a7a4a,0,2,1);K.add(new THREE.ConeGeometry(26,24,7).scale(1,.7,1).translate(x-40,y+14,z-10),0x54724a)}
- for(let i=0;i<9;i++){const x=1110+280*rnd(i+.2),z=-40+250*rnd(i+.7),y=K.land(x,z),ry=rnd(i)*6,col=[0x5b3d2c,0xefe9dc,0x2f2b29][i%3],put=(g,c)=>K.add(g.rotateY(ry).translate(x,y,z),c);put(K.skin([[7,0,0,10,4.4,3],[13,0,0,11,5,3],[17,0,0,9.5,3.4,2]]),col);put(new THREE.BoxGeometry(6,6,5).translate(13,15,0),col);for(const a of[-7,7])for(const b of[-3,3])put(new THREE.BoxGeometry(2,8,2).translate(a,4,b),0x3a2f29)}
+ // rails round the shared platforms
+ for(const z of STAY.halls)for(const y of[504,906]){const P=[];for(let j=0;j<=16;j++){const a=j/16*6.283,e=Math.sin(a);P.push([STAY.cx+49*Math.cos(a),y,z+44*Math.sign(e)*(Math.abs(e)>.01)+49*e])}K.rail(P,15,Y,30)}
+ // round the edge of each raised roof on the halls
+ for(const z of STAY.halls)K.rail([[-86,206,z+196],[206,206,z+196],[206,206,z-196],[-86,206,z-196]],13,Y,56);
+ // walkways along the fans, and stairs up to them
+ stayBanks(K,(n,L)=>{const a=L/2+2;K.rail([[-a,85,-46],[a,85,-46],[a,85,46],[-a,85,46],[-a,85,-46]],12,Y,58);for(let j=0;j<10;j++)K.bar(-a-8-(9-j)*8,6+j*8.6,24,9,2,18,C.steel);for(const q of[-9,9])K.rod([-a-82,18,24+q],[-a-4,98,24+q],1.3,Y,4)});
+ // tanks: rim rails and a spiral of steps
+ for(const[x,z,r,h]of[...STAY.tanks.map(([x,z])=>[x,z,80,116]),...STAY.wells]){K.ring(x,h+13,z,r-2,1.3,Y,28);for(let j=0;j<14;j++)K.bar(x+(r-2)*Math.cos(j*.4488),h+6,z+(r-2)*Math.sin(j*.4488),1.8,15,1.8,Y);const m=Math.round(h/5);for(let j=0;j<m;j++){const a=.4+j*(9/r);K.bar(x+(r+5)*Math.cos(a),6+j*5,z+(r+5)*Math.sin(a),11,2,7,C.steel,0,-a)}}
+ K.fence([...STAY.edge.slice(12),...STAY.edge.slice(0,8)]);
+ // vehicles: a full car park, lorries, a crane truck by the pump house
+ const cols=[0xd8dad6,0xa4473b,0x3f6d91,0x2f3a42,0xe5e2d6,0x7f8f86];for(const[x,n]of[[-776,1],[-694,8]])for(let j=0;j<6;j++)if((j*3+n)%5)K.car(x,-641+j*30,cols[(j*5+n)%6],n>5?0:Math.PI);
+ K.car(-248,-330,0xe9e7dc,Math.PI/2);K.car(330,298,0x3f6d91,Math.PI);K.car(938,-180,0xa4473b,Math.PI/2);K.lorry(330,-214,C.yellow,0xd9d8cc,0);K.lorry(-590,239,0xe9e7dc,0x5f8794,STAY.turn);
+ for(const[x,z,v]of[[-210,-455],[-200,-448],[-180,55,0xd6e04a],[430,-190],[-560,-470,0x5d7da0],[-540,-464,0xb5564a],[520,250],[700,-190,0xd6e04a],[-470,40],[-690,330,0xd6e04a],[-330,425,0xd6e04a]])K.person(x,z,2,0,v);
+ for(const[x,z,c]of[[880,40,0x5f8794],[840,40,0xb8613f],[-470,-560,0x7f9a6a]])K.block(x,3,z,30,32,62,c,1,2,2);
+ for(let j=0;j<5;j++)K.add(new THREE.CylinderGeometry(5,5,80,8).rotateX(Math.PI/2).translate(740+(j<3?j*11:j*11-27.5),j<3?7:16,50),j%2?C.yellow:C.pipe);
+ // an angler across the water, cattle in the meadow
+ {const T=.52,[x,z]=stayAt(T,-106),y=K.land(x,z)+4,[a,b]=stayAt(T,-40);K.person(x,z,y,0,0x5d7da0);K.rod([x,y+17,z],[a,y+34,b],.7,0x4a3a2c,4);K.block(x+16,y,z+3,12,8,9,0x5a7a4a,0,2,1);K.add(new THREE.ConeGeometry(26,24,7).scale(1,.7,1).translate(x-40,y+14,z+10),0x54724a)}
+ for(let i=0;i<9;i++){const x=1110+280*rnd(i+.2),z=-50+200*rnd(i+.7),y=K.land(x,z),ry=rnd(i)*6,col=[0x5b3d2c,0xefe9dc,0x2f2b29][i%3],put=(g,c)=>K.add(g.rotateY(ry).translate(x,y,z),c);put(K.skin([[7,0,0,10,4.4,3],[13,0,0,11,5,3],[17,0,0,9.5,3.4,2]]),col);put(new THREE.BoxGeometry(6,6,5).translate(13,15,0),col);for(const a of[-7,7])for(const b of[-3,3])put(new THREE.BoxGeometry(2,8,2).translate(a,4,b),0x3a2f29)}
  // rowing boat moored by the reeds; two swans
- {const[x,z,ry]=stayAt(.3,58),y=K.land(x,z)+5,g=K.skin([[0,0,0,18,6,5],[6,0,0,22,9,7],[8,0,0,22,9,7],[8,0,0,20,7,6],[3,0,0,17,5,4]]);K.add(g.rotateY(ry+1.2).translate(x,y,z),0x7a4f36)}
- for(const[t,o]of[[.62,-20],[.632,8]]){const[x,z]=stayAt(t,o),y=K.land(x,z)+6;K.add(new THREE.IcosahedronGeometry(6,1).scale(1.4,.7,.9).translate(x,y+2,z),0xf6f4ec);K.rod([x+7,y+3,z],[x+10,y+14,z],1.3,0xf6f4ec,5);K.add(new THREE.IcosahedronGeometry(2,0).translate(x+11.5,y+14,z),0xf6f4ec)}
+ {const[x,z,ry]=stayAt(.6,-58),y=K.land(x,z)+5,g=K.skin([[0,0,0,18,6,5],[6,0,0,22,9,7],[8,0,0,22,9,7],[8,0,0,20,7,6],[3,0,0,17,5,4]]);K.add(g.rotateY(ry+1.2).translate(x,y,z),0x7a4f36)}
+ for(const[t,o]of[[.46,-20],[.472,8]]){const[x,z]=stayAt(t,o),y=K.land(x,z)+6;K.add(new THREE.IcosahedronGeometry(6,1).scale(1.4,.7,.9).translate(x,y+2,z),0xf6f4ec);K.rod([x+7,y+3,z],[x+10,y+14,z],1.3,0xf6f4ec,5);K.add(new THREE.IcosahedronGeometry(2,0).translate(x+11.5,y+14,z),0xf6f4ec)}
  // reeds along both edges of the river
- const S=stayRiver();for(let i=7;i<S.length-7;i++)for(const side of[1,-1])for(let j=0;j<3;j++){const n=i*17+j*3+side;if(rnd(n)<.45)continue;const[x,z,w,nx,nz]=S[i],o=side*(w-5+12*rnd(n+.2)),u=(rnd(n+.4)-.5)*36,a=x+nx*o-nz*u,b=z+nz*o+nx*u;if(Math.hypot(a-STAY.pump[0],b-STAY.pump[1])<90)continue;const y=K.land(a,b);for(let q=0;q<4;q++){const h=11+13*rnd(n+q*.17);K.add(new THREE.ConeGeometry(1.5,h,3).rotateZ((rnd(n+q)-.5)*.35).translate(a+(rnd(n*3+q)-.5)*17,y+h/2,b+(rnd(n*5+q)-.5)*9),[0x8b9a4a,0x9c9a55,0x6d8a42,0x7d9246][q],-1)}}
- for(let i=0;i<50;i++){const x=i<25?-700+300*rnd(i):260+280*rnd(i),z=495+140*rnd(i+.5);K.add(new THREE.IcosahedronGeometry(1.8+1.8*rnd(i+.2),0).translate(x,4.5,z),[0xe3c75c,0xe9e4d2,0xc77f8e,0x7f9f4e][i%4])}
+ const S=stayRiver();for(let i=7;i<S.length-7;i++)for(const side of[1,-1])for(let j=0;j<3;j++){const n=i*17+j*3+side;if(rnd(n)<.55)continue;const[x,z,w,nx,nz]=S[i],o=side*(w-5+12*rnd(n+.2)),u=(rnd(n+.4)-.5)*36,a=x+nx*o-nz*u,b=z+nz*o+nx*u;if(Math.hypot(a-STAY.pump[0],b-STAY.pump[1])<190)continue;const y=K.land(a,b);for(let q=0;q<4;q++){const h=11+13*rnd(n+q*.17);K.add(new THREE.ConeGeometry(1.5,h,3).rotateZ((rnd(n+q)-.5)*.35).translate(a+(rnd(n*3+q)-.5)*17,y+h/2,b+(rnd(n*5+q)-.5)*9),[0x8b9a4a,0x9c9a55,0x6d8a42,0x7d9246][q],-1)}}
+ // flowers by the offices
+ for(let i=0;i<40;i++){const x=-650+180*rnd(i),z=-478+26*rnd(i+.5);K.add(new THREE.IcosahedronGeometry(1.8+1.8*rnd(i+.2),0).translate(x,4.5,z),[0xe3c75c,0xe9e4d2,0xc77f8e,0x7f9f4e][i%4])}
 }
 
 function prepareStaythorpe(s,parts){
  // only the coloured chimney bands go through the shared mesh, so they keep the colour the visitor sees for gas
- const bands=merge(STAY.units.map(x=>new THREE.CylinderGeometry(36.5,37,84,24).translate(x,862,STAY.stack)));bands.scale(.001,.001,.001);parts.push(['fuel',bands]);
+ const bands=merge(STAY.stacks.map(([x,z])=>new THREE.CylinderGeometry(35.6,35.6,78,24).translate(x,948,z)));bands.scale(.001,.001,.001);parts.push(['fuel',bands]);
  const p=sitePlace(s,STAY.solids,[['buildings',24,staythorpeBuildings,true],['equipment',14,staythorpeEquipment,false]]);
  p.tick=()=>{STAYT.value=RM()?0:performance.now()/1e3%3600};
- const g=siteGroup(p,'Staythorpe site'),G=STAYG,ground=new THREE.Mesh(siteSheet(p.land,G.x,G.z,G.w,G.d,70,44,3),staythorpePaint());ground.receiveShadow=true;ground.renderOrder=-2;
+ const g=siteGroup(p,'Staythorpe site'),G=STAYG,ground=new THREE.Mesh(siteSheet(p.land,G.x,G.z,G.w,G.d,66,53,3),staythorpePaint());ground.receiveShadow=true;ground.renderOrder=-2;
  const water=staythorpeRiver(p.land);water.renderOrder=-1;g.add(ground,water);siteLayer(p,g,staythorpeShell,true);HEROS.meshes.push(...g.children);
 }
 /* wind turbine models made in Blender (tools/blender/turbines.py): gzip, base64 */
@@ -4415,7 +4474,7 @@ const HEROSET=new Set(),HERORANGES=[];
 function heroPrep(s){s.hero={key:HERO[s.name]};for(const c of s.group.children.slice(s.group.userData.n0||0))c.traverse(o=>{if(o.isMesh&&o.material!==hitMat)HEROSET.add(o)})}
 async function heroLoad(){if(HEROS.state)return;HEROS.state='loading';
  try{const{H,G}=await lmGet('lm/stations.bin');const S=SITES.filter(s=>s.hero);
-  G.staythorpe=[];H.staythorpe={em:STAY.units.map(x=>[x/1000,1,STAY.stack/1000])};// drawn by script, so it isn't in the file
+  G.staythorpe=[];H.staythorpe={em:STAY.stacks.map(([x,z])=>[x/1000,1,z/1000])};// drawn by script, so it isn't in the file
   const miss=S.filter(s=>!G[s.hero.key]).map(s=>s.hero.key);if(miss.length)throw new Error('missing '+miss);
   const B={},avi={},M4=new THREE.Matrix4(),L4=new THREE.Matrix4();
   for(const s of S){const k=s.hero.key;s.group.updateMatrixWorld(true);/* 'fuel' parts take the station's colour from the key */M4.copy(s.group.matrixWorld).multiply(L4.makeTranslation(0,.031,0)).multiply(new THREE.Matrix4().makeScale(s.sc,s.sc,s.sc));

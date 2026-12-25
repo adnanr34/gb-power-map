@@ -6,12 +6,12 @@ The version shown in the main menu and About panel follows the latest numbered r
 
 ## v0.19.2 · Staythorpe and the River Trent · draft, not published
 
-Staythorpe in Nottinghamshire has been rebuilt, with the countryside around it.
-- **The station:** four separate generating units, each with its own chimney and its own low bank of cooling towers, as in its environmental permit. Its tall chimneys now have only a light wisp, because the site was designed to avoid visible plumes.
-- **The River Trent:** the first river in the countryside on this map. It flows past the station between grassy banks, with willows, fields and hedges, and fades into the land at both ends. The water stands still for visitors who ask for less movement.
-- **Around it:** the Lincoln to Nottingham railway, a lane to the village and warm lighting after dark. Zoom in for the smaller details.
-- **Fixed:** three houses that poked up through the old station have been removed, and low-poly land no longer pokes up through painted ground.
-- **Illustrative:** where each building, field and fitting stands, and the river's exact course. The power line joining the station to the grid isn't drawn yet.
+Staythorpe in Nottinghamshire has been rebuilt to follow the real site plan and photographs, with the countryside around it.
+- **The station:** two large pale halls, each shared by two units, and four bare metal chimneys standing in two close pairs. Three long banks hold 28 cooling fans, two big white tanks stand beside the chimneys, and the old brick pump house sits on its arches above the river. The chimneys now have only a light wisp, because the site was designed to avoid visible plumes.
+- **The River Trent:** the first river in the countryside on this map. It sweeps round the station in a wide bend, between grassy banks with willows, and fades into the land at both ends. The water stands still for visitors who ask for less movement.
+- **Around it:** the Lincoln to Nottingham railway, a lane to the village, fields of bare soil, oilseed rape and young corn, and warm lighting after dark. Zoom in for the smaller details.
+- **Fixed:** houses that poked up through the old station have been removed, and low-poly land no longer pokes up through painted ground.
+- **Illustrative:** distances are squeezed together to fit the map. The fields, doors, fittings and small buildings are illustrative, and so are the orange chimney bands, which mark gas stations across the map. The big substation across the railway and the line joining it to the station aren't drawn.
 
 Pembroke and every other station keep their designs.
 

@@ -6,7 +6,7 @@ const NAME = process.argv[2] || 'Pembroke';
 // stacks as x and z, the width of the ground picture on low quality
 const WANT = {
  Pembroke: {stacks: [-660,-330,0,330,660].map(x => [x,1000,-610]), ground: 512},
- Staythorpe: {stacks: [-560,-230,100,430].map(x => [x,1000,-620]), ground: 832}
+ Staythorpe: {stacks: [-504,-416,6,94].map(z => [530,1000,z]), ground: 832}
 }[NAME];
 
 (async () => {
@@ -58,7 +58,7 @@ const WANT = {
     for (let i = 4; i < a.count; i += 9) {v.fromBufferAttribute(a, i).applyMatrix4(river.matrixWorld); y.push(v.y); under.push(v.y - w.siteLand(v.x, v.z));}
     const homes = [];
     for (let i = 0; i < w.HOUSES[0].count; i++) {w.HOUSES[0].getMatrixAt(i, m); if (!m.elements[0] && !m.elements[2]) continue;
-     v.setFromMatrixPosition(m); const q = s.group.worldToLocal(v.clone()).multiplyScalar(1000 / s.sc); if (Math.abs(q.x - 80) < 900 && Math.abs(q.z + 35) < 700) homes.push([q.x|0, q.z|0]);}
+     v.setFromMatrixPosition(m); const q = s.group.worldToLocal(v.clone()).multiplyScalar(1000 / s.sc); if (Math.abs(q.x - 80) < 890 && Math.abs(q.z + 200) < 530 || Math.abs(q.x + 700) < 300 && Math.abs(q.z - 425) < 175) homes.push([q.x|0, q.z|0]);}
     return {rise: Math.max(...y.slice(1).map((h, i) => h - y[i])), fall: y[0] - y[y.length-1], under: Math.min(...under), over: Math.max(...under), homes};
    });
    assert.ok(land.rise < .01 && land.fall > 0, 'the river runs downhill all the way ' + JSON.stringify(land));
