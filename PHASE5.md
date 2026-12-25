@@ -1,6 +1,6 @@
 # Phase 5 plan: infrastructure
 
-Status: **proposed, waiting for the owner's approval** (25 December 2026). Nothing here authorises building or publishing. Each stage still needs the owner's go-ahead, and each release needs explicit permission to publish, as [TEAM.md](TEAM.md) says.
+Status: **approved by the owner on 25 December 2026, starting with stage 1.** Stage 1 is at step 2: the owner is choosing the look from pictures. Each later stage still needs the owner's go-ahead, and each release needs explicit permission to publish, as [TEAM.md](TEAM.md) says.
 
 ## The goal
 Every piece of Britain's electricity system on the map looks like what it is, sits in its landscape and visibly joins the grid.
