@@ -36,7 +36,7 @@ function toggle(id,open){const el=$(id),btn=$(id+'Btn'),o=open??el.hidden;
  if(o)for(const p of PANELS)if(p!==id&&!$(p).hidden)toggle(p,false);
  if(o!==el.hidden){syncSheet();return}
  el.hidden=!o;if(btn)btn.setAttribute('aria-expanded',o);el.style.transform='';
- if(o){if(!el.contains(document.activeElement))lastFocus=document.activeElement;if(id==='wpanel')windPanel();if(id==='icpanel'){placeIC();icPanel()}
+ if(o){el.scrollTop=0;if(!el.contains(document.activeElement))lastFocus=document.activeElement;if(id==='wpanel')windPanel();if(id==='icpanel'){placeIC();icPanel()}
   requestAnimationFrame(()=>{const f=el.querySelector('[role=tab][aria-selected=true],[role=radio][aria-checked=true],input:not([type=checkbox]),.switch,button:not(.grab):not([data-close]),summary');f&&f.focus({preventScroll:true})})}
  else if(el.contains(document.activeElement)||document.activeElement===document.body){const vis=e=>e&&document.contains(e)&&e.offsetParent!==null;syncSheet();([lastFocus,btn,$('menuBtn'),$('helpBtn')].find(vis)||$('c')).focus({preventScroll:true})}
  syncSheet();if(o&&id!=='icpanel')placePanel(id)}
@@ -184,12 +184,19 @@ function welcome(force){
 // the ☰ button on the map opens a small menu: back to the main menu, Settings, About
 function hamUI(){const b=$('menuBtn'),m=$('hamMenu'),items=()=>[...m.querySelectorAll('[role=menuitem]')].filter(el=>el.offsetWidth);
  const place=()=>{const r=b.getBoundingClientRect();m.style.left=Math.max(8,r.right-m.offsetWidth)+'px';m.style.top=(r.bottom+6)+'px'};
- const show=(o,focus=true)=>{if(o===!m.hidden)return;m.hidden=!o;b.setAttribute('aria-expanded',o);if(o){place();if(focus)items()[0].focus()}else if(m.contains(document.activeElement))b.focus({preventScroll:true})};
+ const show=(o,focus=true)=>{if(o===!m.hidden)return;m.hidden=!o;b.setAttribute('aria-expanded',o);if(o){m.scrollTop=0;place();if(focus)items()[0].focus()}else if(m.contains(document.activeElement))b.focus({preventScroll:true})};
+ bindSheetSwipe(m,()=>show(false));
  b.onclick=()=>{if(!tourOpen())closeEnergy();for(const p of PANELS)if(!$(p).hidden)toggle(p,false);show(m.hidden)};
  b.onkeydown=e=>{if(e.key==='ArrowDown'){e.preventDefault();show(true)}};
  m.onkeydown=e=>{const it=items(),i=it.indexOf(document.activeElement);
   if(e.key==='Escape'){e.preventDefault();e.stopPropagation();show(false)}
-  else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();it[(i+(e.key==='ArrowDown'?1:it.length-1))%it.length].focus()}
+  else if(['ArrowDown','ArrowUp','ArrowRight','ArrowLeft'].includes(e.key)){
+   e.preventDefault();
+   const two=it.length>2&&it[1].offsetTop===it[2].offsetTop;
+   const step=two&&(e.key==='ArrowDown'||e.key==='ArrowUp')?2:1;
+   const next=e.key==='ArrowDown'||e.key==='ArrowRight'?(i===0?1:i+step):(i===0?it.length-1:Math.max(0,i-step));
+   it[next>=it.length?0:next].focus();
+  }
   else if(e.key==='Home'||e.key==='End'){e.preventDefault();it[e.key==='Home'?0:it.length-1].focus()}
   else if(e.key==='Tab')show(false,false)};
  const pick=f=>()=>{m.hidden=true;b.setAttribute('aria-expanded',false);f()};
@@ -207,15 +214,15 @@ function hamUI(){const b=$('menuBtn'),m=$('hamMenu'),items=()=>[...m.querySelect
 function searchClear(){$('hud').classList.remove('srch');$('qBtn').setAttribute('aria-expanded',false)}
 function searchToggle(o){const h=$('hud'),b=$('qBtn');o=o??!h.classList.contains('srch');h.classList.toggle('srch',o);b.setAttribute('aria-expanded',o);if(o)$('q').focus();else if(document.activeElement===$('q'))b.focus()}
 function scenOpen(o){$('scen').hidden=!o;$('scenBtn').setAttribute('aria-expanded',o)}
-function buildUI(){cardUI();buildExplorer();
+function buildUI(){cardUI();buildExplorer();buildControlIcons();
  // the big focus frame round the map (and the ring on the menu's first button) is for keyboard users: hidden while someone is using touch or a mouse
  {const b=document.body.classList;b.toggle('ptr',matchMedia('(pointer:coarse)').matches);addEventListener('pointerdown',()=>b.add('ptr'),true);addEventListener('keydown',()=>b.remove('ptr'),true)}
  document.querySelectorAll('.cyr').forEach(e=>e.textContent=new Date().getFullYear()); // Elexon's licence asks for the year in its credit
  $('scenBtn').onclick=()=>scenOpen($('scen').hidden);$('hudLive').onclick=()=>{$('scen').querySelector('[data-s=live]').click();$('hudMin').focus()};
  $('scen').innerHTML=Object.entries(SCEN).map(([k,s])=>`<button data-s="${k}">${s.label}</button>`).join('');
- $('scen').onclick=e=>{const k=e.target.dataset.s;if(!k)return;state.scen=k;state.wind=SCEN[k].wind;state.demand=SCEN[k].demand;syncUI();update();setMood(SCEN[k].mood);skyChip()};
+ $('scen').onclick=e=>{const k=e.target.closest('button')?.dataset.s;if(!k)return;state.scen=k;state.wind=SCEN[k].wind;state.demand=SCEN[k].demand;syncUI();update();setMood(SCEN[k].mood);skyChip()};
  $('types').innerHTML=Object.entries(TYPES).map(([k,t])=>{const S=SITES.filter(s=>s.t===k),cap=S.reduce((a,s)=>a+s.mw,0),nm=SHORT[k]||t.name;
-  return`<button class="chip" data-t="${k}" aria-pressed="true" style="--c:${t.c}" title="${t.name}: ${S.length} ${S.length===1?'site':'sites'}"><i></i><span>${nm}<small>${gw(cap)} GW</small></span></button>`}).join('');
+  return`<button class="chip" data-t="${k}" aria-pressed="true" style="--c:${t.c}" title="${t.name}: ${S.length} ${S.length===1?'site':'sites'}">${fuelBadge(k)}<span>${nm}<small>${gw(cap)} GW</small></span></button>`}).join('');
  $('types').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.t;state.f[k]=state.f[k]?0:1;applyFilters();syncUI();snap()};
  document.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{for(const k in TYPES)state.f[k]=+b.dataset.all;applyFilters();syncUI();snap()});
  $('ltypes').innerHTML=[['oh','Overhead lines','On pylons'],['ug','Underground cables','Cities, wind, solar, batteries'],['ss','Subsea cables','HVDC, wind farms, Europe']].map(([k,n,d])=>`<button class="chip" data-l="${k}" aria-pressed="true"><span class="sw ${k}"></span><span>${n}<small>${d}</small></span></button>`).join('');
@@ -237,7 +244,7 @@ function buildUI(){cardUI();buildExplorer();
  $('layersBtn').onclick=()=>toggle('layers');hamUI();{const v=`Version ${APPVER}`,cl='https://github.com/adnanr34/gb-power-map/blob/main/CHANGELOG.md';$('wlVer').textContent=v+'.';$('aboutVer').innerHTML=`${v}. <a href="${cl}" target="_blank" rel="noopener">What’s changed</a>`}$('skyBtn').onclick=()=>toggle('sky');windUI();imexUI();tourUI();
  document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>toggle(b.dataset.close,false));
  $('scrim').onclick=()=>PANELS.forEach(p=>toggle(p,false));
- PANELS.forEach(p=>sheetDrag($(p)));
+ PANELS.forEach(p=>{sheetDrag($(p));bindSheetSwipe($(p),()=>toggle(p,false))});
  addEventListener('resize',()=>{syncSheet();for(const p of PANELS)if(!$(p).hidden)p==='icpanel'?placeIC():placePanel(p)});
  // search
  buildSearch();const q=$('q');

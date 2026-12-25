@@ -756,6 +756,164 @@ body:has(#welcome:not([hidden])) :is(#labels,#hud,#bar,#card,#noGL,#hint,#liteAs
  .wlmenu li:nth-child(n+3) button{justify-content:flex-start;padding-inline:12px}
  .wlmenu button{font-size:.875rem}
 }
+/* Map tools share the exploration palette and keep the current map visible. */
+body:not(.touring) :is(.drawer,#sky,#wpanel,#icpanel,#experiments,#hamMenu){
+ --ink:var(--forest);--mute:var(--slate);--line:var(--rule);--card:var(--paper);
+ color:var(--forest);background:var(--paper);box-shadow:var(--lift);border-radius:24px;
+ padding:15px 18px 18px;overscroll-behavior:contain;overflow-wrap:anywhere
+}
+body:not(.touring) :is(.drawer,#sky,#wpanel,#icpanel):not(.sheet){
+ width:min(400px,100vw - 24px);max-height:calc(100dvh - var(--pt,86px) - 26px);z-index:6
+}
+body:not(.touring) #icpanel:not(.sheet){width:min(360px,100vw - 24px);max-height:calc(100dvh - 200px)}
+body:not(.touring) :is(.drawer,#sky,#wpanel,#icpanel) .head{display:flex;gap:6px;margin:0 0 10px;align-items:center}
+body:not(.touring) :is(.drawer,#sky,#wpanel,#icpanel) h2,#experiments #expTitle{
+ font:600 1.43rem/1.12 var(--round)!important;display:flex;align-items:center;gap:10px;letter-spacing:-.015em
+}
+.mapSymbol{width:32px;height:32px;padding:6px;background:var(--fern);color:var(--leaf);border-radius:50%;flex:none;pointer-events:none}
+body:not(.touring) :is(.drawer,#sky,#wpanel,#icpanel) [data-close],#experiments form button{
+ flex:none;width:44px;height:44px;padding:0;border-radius:50%;background:transparent;color:var(--ink);font:700 1.45rem Nunito,system-ui;box-shadow:none
+}
+body:not(.touring) :is(.drawer,#sky,#wpanel,#icpanel) .grab{touch-action:none;background:var(--paper);z-index:2}
+body:not(.touring) :is(.drawer,#sky,#wpanel,#icpanel) .grab:before{background:var(--slate);opacity:.5;height:4px;width:36px}
+body:not(.touring) :is(.drawer,#sky,#wpanel,#icpanel,#experiments,#hamMenu) :focus-visible{
+ outline:3px solid #d48814;outline-offset:-2px
+}
+body:not(.touring) :is(.drawer,#sky,#wpanel,#icpanel) a{color:var(--leaf);text-decoration:underline}
+body:not(.touring) #hamMenu{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(368px,100vw - 20px);gap:6px;padding:16px
+}
+body:not(.touring) #hamMenu strong{grid-column:1/-1;padding:0 4px 5px}
+body:not(.touring) #hamMenu button{
+ display:flex;align-items:center;gap:7px;padding:7px 5px;border:0;border-radius:16px;line-height:1.15;
+ color:var(--forest);font-size:.93rem;white-space:normal;min-height:52px
+}
+body:not(.touring) #hamMenu button::after{display:none}
+body:not(.touring) #hamMenu #hmTour{
+ grid-column:1/-1;background:#ffca51;color:#153936;padding:10px;font:600 1.15rem var(--round);margin-bottom:4px
+}
+#hmTour .mapSymbol{background:#fff1b2;color:#103b3c}
+body:not(.touring) #hamMenu #hmTour::after{display:block;content:'→';margin-left:auto;padding-right:6px}
+#hamMenu :is(#hmWind,#hmText) .mapSymbol{background:#cce9fa;color:#19536a}
+#hamMenu :is(#hmScen,#hmAbout) .mapSymbol{background:#efdffd;color:#643983}
+#hamMenu :is(#hmShare,#hmHelp) .mapSymbol{background:#ffe1c4;color:#884120}
+body:not(.touring):has(#hamMenu:not([hidden])) #bar{visibility:hidden}
+body:not(.touring) :is(#sky .lab,#setBody h4,#wlSetBody h4){font:800 .86rem Nunito,system-ui;color:var(--leaf);margin:12px 0 6px}
+body:not(.touring) :is(#todSeg,#wxGrid,#layers .ltabs,#scen){
+ background:transparent;padding:0;gap:6px;grid-template-columns:repeat(4,minmax(0,1fr))
+}
+body:not(.touring) :is(#todSeg,#wxGrid,#layers .ltabs,#scen,.mini) button{
+ background:var(--fern);color:var(--forest);border-radius:14px;box-shadow:none;
+ font:800 .86rem/1.2 Nunito,system-ui;white-space:normal;min-height:44px;border:0
+}
+body:not(.touring) :is(#todSeg,#wxGrid) button{gap:6px;min-height:65px;padding:8px 2px}
+body:not(.touring) :is(#todSeg,#wxGrid) svg{width:27px;height:27px}
+body:not(.touring) :is(#todSeg,#wxGrid,#scen,#layers .ltabs) button:is([aria-checked=true],[aria-pressed=true],[aria-selected=true]){
+ background:#ffce62;color:#153936;box-shadow:inset 0 -3px #90541726
+}
+body:not(.touring) :is(#todSeg,#wxGrid,#scen,#layers .ltabs,.mini) button:hover{box-shadow:inset 0 0 0 2px var(--slate)}
+body:not(.touring) :is(#wxNote,#liteWhy,#help p.note){font-size:.875rem;color:var(--slate);margin:14px 0 0;line-height:1.45}
+body:not(.touring) #layers .ltabs{grid-template-columns:1fr 1fr 1.35fr}
+#layers .mini button{min-width:44px;padding:6px 10px}
+#layers .mini{margin-bottom:8px}
+body:not(.touring) #layers .chips{gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
+body:not(.touring) #layers .chips.one{grid-template-columns:1fr}
+body:not(.touring) #layers .chip{
+ border-radius:15px;box-shadow:inset 0 0 0 1px var(--rule);padding:7px;min-height:54px;
+ background:transparent;color:var(--slate);white-space:normal
+}
+body:not(.touring) #layers .chip[aria-pressed=true]{background:var(--fern);color:var(--forest);box-shadow:none}
+#layers .chip .fuel{display:grid;width:31px;overflow:visible}
+#layers .chip small{color:var(--slate);font-size:.78rem;margin-top:2px}
+#layers .chip[aria-pressed=false] .fuel{filter:grayscale(1);opacity:.55}
+#layers .chip[aria-pressed=false]>span:last-child{text-decoration:line-through}
+body:not(.touring) :is(#setBody,#wlSetBody,#layers) .tg{
+ font:800 .96rem/1.24 Nunito,system-ui;min-height:50px;padding:10px 0;gap:8px;border-bottom:1px solid var(--line)
+}
+:is(#setBody,#wlSetBody) .tg:has(select){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,43%)}
+:is(#setBody,#wlSetBody) .tg small{font:600 .84rem/1.3 Nunito,system-ui;color:var(--mute);margin-top:3px}
+:is(#setBody,#wlSetBody) select{width:100%;min-height:44px;font:800 .9rem Nunito,system-ui;background:var(--fern);color:var(--forest);padding:6px;border:0;border-radius:12px}
+#welcome .wlpage{--fern:#e6efdf;--leaf:#096657;--forest:#153936}
+body:not(.touring) :is(#setBody,#wlSetBody,#layers) .switch{background:#74847f;flex:none}
+body:not(.touring) :is(#setBody,#wlSetBody,#layers) .switch:checked{background:#087359;box-shadow:0 0 0 2px var(--fern)}
+body:not(.touring) :is(#setBody,#wlSetBody) #tvBtn,#help #tourBtn,#experiments #expDone{
+ width:100%;max-width:none;border-radius:22px;background:#ffca51;color:#153936;font:800 .95rem Nunito,system-ui;
+ min-height:46px;padding:10px 14px;box-shadow:none;margin:10px 0 0;white-space:normal
+}
+body:not(.touring) :is(#about,#help,#wlAboutBody) details{border:0;border-bottom:1px solid var(--line);padding:0}
+body:not(.touring) :is(#about,#help,#wlAboutBody) summary{font:600 1.04rem/1.28 var(--round);padding:14px 2px;color:var(--ink)}
+body:not(.touring) :is(#about,#help,#wlAboutBody) :is(p,li){font-size:.91rem;line-height:1.48}
+body:not(.touring) #help kbd,body:not(.touring) #help .tvopen{background:var(--fern);color:var(--forest)}
+body:not(.touring) #experiments{max-height:88dvh;width:min(436px,100vw - 20px);padding:20px;overflow:auto}
+#experiments #expTitle{min-height:44px}
+#experiments #hudBody{overflow:visible;max-height:none;padding:0;margin:0}
+#experiments p{font-size:.93rem;line-height:1.45}
+#experiments #scen{grid-template-columns:repeat(2,minmax(0,1fr))}
+#experiments #scen button{padding:10px 7px;min-height:58px;font-size:.98rem}
+#experiments #whatif{grid-template-columns:1fr;gap:8px;padding:8px 0}
+#experiments .sl span{font:800 .95rem Nunito,system-ui;color:var(--ink)}
+#experiments .sl input{width:100%;height:32px;accent-color:var(--leaf)}
+#experiments #expDone{background:#103b3c;color:#fffcf1}
+.afterDark #experiments #expDone{background:#c1f5dd;color:#153936}
+body:not(.touring) #bar:has(#rp:not([hidden])):has(#energy[hidden]){padding:14px 18px;background:var(--paper);color:var(--forest);--ink:var(--forest);--mute:var(--slate)}
+body:not(.touring) #rp:not([hidden]){
+ grid-template-columns:auto minmax(0,1fr) auto auto;
+ grid-template-areas:"title title time close" "play track track latest" "note note note mix";
+ border:none;gap:6px 10px;padding:0;margin:0
+}
+#replayTitle{grid-area:title;font:600 1.3rem/1.1 var(--round)}
+body:not(.touring) #rp #rpTime{grid-area:time;color:var(--leaf);font-size:1rem;min-width:0}
+body:not(.touring) #rp #rpClose{grid-area:close;color:inherit;background:transparent;box-shadow:none}
+body:not(.touring) #rp #rpPlay{grid-area:play;width:44px;height:44px;color:#153936;background:#ffca51;box-shadow:none}
+body:not(.touring) #rpTrack{grid-area:track}
+body:not(.touring) #rp #rpLive{grid-area:latest;min-height:44px;border-radius:20px;background:var(--fern);color:var(--forest);box-shadow:none}
+body:not(.touring) #rp #rpNote{grid-area:note;font-size:.85rem}
+body:not(.touring) #rp #replayMix{grid-area:mix;min-height:44px;background:var(--fern);color:var(--leaf);border-radius:22px;box-shadow:none}
+@media(max-width:700px){
+ body:not(.touring) :is(.drawer,#sky,#wpanel,#icpanel).sheet,body:not(.touring) #hamMenu,body:not(.touring) #experiments{
+  position:fixed;left:10px!important;right:10px;top:auto!important;bottom:max(10px,env(safe-area-inset-bottom))!important;
+  max-height:calc(100dvh - 104px)!important;width:auto;margin:auto;padding:0 14px 14px;z-index:8;overflow:auto
+ }
+ body:not(.touring) #hamMenu,body:not(.touring) #experiments{padding-top:20px}
+ body:not(.touring) :is(#hamMenu,#experiments)::before{content:"";position:absolute;top:8px;left:calc(50% - 18px);width:36px;height:4px;border-radius:4px;background:var(--slate);opacity:.55}
+ body:not(.touring) #bar:has(#rp:not([hidden])):has(#energy[hidden]){padding:10px 12px}
+ body:not(.touring) #rp:not([hidden]){grid-template-areas:"title title title close" "time time time time" "play track track latest" "note note note mix";gap:3px 7px}
+ body:not(.touring) #rp #rpTime{text-align:left}
+}
+#experiments .sl output{color:var(--leaf)}
+body:not(.touring) :is(#settings,#about,#help,#sky,#layers,#wpanel,#experiments,#hamMenu,#wlSetBox,#rp){
+ container:tools / inline-size
+}
+@container tools (width < 19rem){
+ body:not(.touring) #sky :is(#todSeg,#wxGrid){grid-template-columns:repeat(2,minmax(0,1fr))}
+ body:not(.touring) #layers .chips{grid-template-columns:1fr}
+ body:not(.touring) #layers .ltabs{grid-template-columns:1fr 1fr}
+ #layers .ltabs button:last-child{grid-column:1/-1}
+}
+@container tools (width < 16rem){
+ body:not(.touring) #hamMenu button{grid-column:1/-1}
+ :is(#setBody,#wlSetBody) .tg:has(select){grid-template-columns:1fr}
+ body:not(.touring) #experiments #scen,body:not(.touring) #layers .ltabs{grid-template-columns:1fr}
+ #layers .mini{flex-wrap:wrap}
+ #layers .mini span.note{flex-basis:100%!important}
+ #wpanel .wtop{flex-wrap:wrap}
+ body:not(.touring) #rp #rpNote,body:not(.touring) #rp #replayMix{grid-column:1/-1;grid-row:auto}
+ body:not(.touring) #rp #rpLive{grid-column:1/-1;grid-row:auto}
+ body:not(.touring) #rpTrack{grid-column:2/-1}
+ body:not(.touring) #rp #rpTime{grid-column:1/-1;grid-row:2}
+ #replayTitle{font-size:1.02rem}
+}
+@media(min-width:1000px){
+ /* Keep the centre clear while trying weather and layer changes. */
+ body:not(.touring) :is(.drawer,#sky,#wpanel):not(.sheet){
+  right:20px;left:auto;max-height:calc(100dvh - var(--pt,84px) - 120px)
+ }
+ body.paned #magnify{visibility:hidden}
+}
+@media(min-width:1000px) and (max-height:620px){
+ body:not(.touring) :is(.drawer,#sky,#wpanel):not(.sheet){max-height:calc(100dvh - var(--pt,84px) - 20px)}
+ body.paned #bar{visibility:hidden}
+}
 </style>
 </head>
 <body>
@@ -805,15 +963,15 @@ document.body.classList.toggle('afterDark',startSky==='night'||startSky==='dusk'
   <button id="qBtn" class="icon" aria-expanded="false" aria-controls="qbox" aria-label="Search" title="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
   <button id="hudMin" class="chev" aria-expanded="true" aria-controls="hudBody" aria-label="Collapse panel">▴</button></div>
  <div id="hamMenu" role="menu" aria-labelledby="menuBtn" hidden>
- <strong class="bNew">Explore</strong>
+ <strong class="bNew" role="presentation">Explore the map</strong>
  <button role="menuitem" id="hmTour">Your power’s journey</button>
- <button role="menuitem" class="bNew" id="hmWind">Wind speed and direction</button>
- <button role="menuitem" class="bNew" id="hmScen">What if…</button>
- <button role="menuitem" class="bNew" id="hmText">Text view and tables</button>
- <button role="menuitem" class="bNew" id="hmShare">Share this view</button>
- <button role="menuitem" id="hmSet">Settings and 2D map</button>
+ <button role="menuitem" class="bNew" id="hmWind">Wind conditions</button>
+ <button role="menuitem" class="bNew" id="hmScen">What if?</button>
+ <button role="menuitem" class="bNew" id="hmText">Data tables</button>
+ <button role="menuitem" class="bNew" id="hmShare">Share view</button>
+ <button role="menuitem" id="hmSet">Settings</button>
  <button role="menuitem" id="hmHelp">Help</button>
- <button role="menuitem" id="hmAbout">About and data sources</button>
+ <button role="menuitem" id="hmAbout">About the data</button>
  <button role="menuitem" id="hmMain">Main menu</button>
 </div>
  <div class="sbox" id="qbox" role="search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
@@ -836,7 +994,8 @@ document.body.classList.toggle('afterDark',startSky==='night'||startSky==='dusk'
 
 <dialog id="experiments" aria-labelledby="expTitle" class="panel">
  <form method="dialog"><button aria-label="Close scenarios">×</button></form><h2 id="expTitle">What if?</h2>
- <p>Change the wind and demand in a simulated grid. Select Live now to return.</p>
+ <p>Choose a scenario, then adjust wind and electricity demand. Choose <b>Live now</b> to leave the simulation.</p>
+ <button id="expDone" type="button">View the map</button>
 </dialog>
 <div id="scrim" hidden></div>
 <section id="tv" role="dialog" aria-modal="true" aria-labelledby="tvH" hidden>
@@ -845,7 +1004,7 @@ document.body.classList.toggle('afterDark',startSky==='night'||startSky==='dusk'
 
 <section id="sky" class="panel" role="dialog" aria-labelledby="skyH" hidden>
  <button class="grab" aria-label="Close sky panel" tabindex="-1"></button>
- <div class="head row"><h2 id="skyH" style="font:600 var(--t-head) var(--round);margin:0;flex:1">Sky</h2><button class="icon" data-close="sky" aria-label="Close">×</button></div>
+ <div class="head row"><h2 id="skyH" style="font:600 var(--t-head) var(--round);margin:0;flex:1">Time &amp; weather</h2><button class="icon" data-close="sky" aria-label="Close">×</button></div>
  <div class="lab" id="todL">Time of day</div>
  <div class="seg" id="todSeg" role="radiogroup" aria-labelledby="todL"></div>
  <div class="lab" id="wxL">Weather</div>
@@ -855,7 +1014,7 @@ document.body.classList.toggle('afterDark',startSky==='night'||startSky==='dusk'
 
 <section id="wpanel" class="panel" role="dialog" aria-labelledby="windH" hidden>
  <button class="grab" aria-label="Close wind panel" tabindex="-1"></button>
- <div class="head row"><h2 id="windH" style="font:600 var(--t-head) var(--round);margin:0;flex:1">Wind</h2><button class="icon" data-close="wpanel" aria-label="Close">×</button></div>
+ <div class="head row"><h2 id="windH" style="font:600 var(--t-head) var(--round);margin:0;flex:1">Wind conditions</h2><button class="icon" data-close="wpanel" aria-label="Close">×</button></div>
  <div id="windBody" aria-live="polite"></div>
  <label class="wchk"><input type="checkbox" id="wArrows"> Show wind arrows on the map</label>
 </section>
@@ -888,7 +1047,7 @@ document.body.classList.toggle('afterDark',startSky==='night'||startSky==='dusk'
   <button role="tab" id="tab-lines" aria-controls="pane-lines" aria-selected="false" tabindex="-1">Lines</button>
   <button role="tab" id="tab-disp" aria-controls="pane-disp" aria-selected="false" tabindex="-1">Carbon map</button></div>
  <div class="pane" id="pane-src" role="tabpanel" aria-labelledby="tab-src">
-  <div class="mini"><span class="note" style="margin:0;flex:1">Bigger models, more capacity</span><button data-all="1">All</button><button data-all="0">None</button></div>
+  <div class="mini"><span class="note" style="margin:0;flex:1">Model size shows capacity</span><button data-all="1">All</button><button data-all="0">None</button></div>
   <div class="chips" id="types" role="group" aria-label="Power sources"></div></div>
  <div class="pane" id="pane-lines" role="tabpanel" aria-labelledby="tab-lines" hidden>
   <div class="chips one" id="ltypes" role="group" aria-label="Cable and line types"></div>
@@ -905,15 +1064,17 @@ document.body.classList.toggle('afterDark',startSky==='night'||startSky==='dusk'
  <button class="grab" aria-label="Close settings" tabindex="-1"></button>
  <div class="head"><h2 id="setH">Settings</h2><button class="icon" data-close="settings" aria-label="Close">×</button></div>
  <div id="setBody">
-  <label class="tg"><span class="nm">2D map (lite)<small style="display:block">Flat and much lighter, for slower devices</small></span><input type="checkbox" class="switch" id="liteT"></label>
+  <h4>Map and accessibility</h4>
+  <label class="tg"><span class="nm">2D map (lite)<small style="display:block">A flat view for slower devices</small></span><input type="checkbox" class="switch" id="liteT"></label>
   <p class="note" id="liteWhy" hidden>This browser can’t show the 3D map (WebGL is unavailable or turned off), so the 2D map is always on.</p>
-  <button id="tvBtn" class="tvopen">Show the figures as tables</button>
+  <button id="tvBtn" class="tvopen">Open data tables</button>
   <label class="tg"><span class="nm">Colour-blind-friendly colours<small style="display:block">Power sources, carbon map and line loads</small></span><input type="checkbox" class="switch" id="cbT"></label>
-  <label class="tg">Labels <select id="lblMode" aria-label="Labels" style="margin-left:auto"><option value="key">Key places</option><option value="all">More places</option><option value="off">None</option></select></label>
+  <h4>Appearance</h4>
+  <label class="tg"><span>Map labels</span> <select id="lblMode" aria-label="Labels" style="margin-left:auto"><option value="key">Key places</option><option value="all">More places</option><option value="off">None</option></select></label>
   <label class="tg"><span class="nm">Animate power flow</span><input type="checkbox" class="switch" id="flowT" checked></label>
-  <label class="tg"><span class="nm">Art style<small style="display:block">Illustrated: soft, simple shading. Low poly: faceted land, sea and trees</small></span><select id="styleMode" aria-label="Art style" style="margin-left:auto"><option value="mini">Miniature</option><option value="cel">Illustrated</option><option value="low">Low poly (new)</option></select></label>
+  <label class="tg"><span class="nm">Art style<small style="display:block">Illustrated uses soft shading. Low poly gives the landscape angular shapes.</small></span><select id="styleMode" aria-label="Art style" style="margin-left:auto"><option value="mini">Miniature</option><option value="cel">Illustrated</option><option value="low">Low poly (new)</option></select></label>
   <label class="tg"><span class="nm">Miniature focus (soft edges)</span><input type="checkbox" class="switch" id="tilt" checked></label>
-  <label class="tg"><span class="nm">Quality<small id="qNow"></small></span><select id="qMode" aria-label="Graphics quality" style="margin-left:auto"><option value="auto">Auto</option><option value="high">High</option><option value="low">Low (faster)</option></select></label>
+  <label class="tg"><span class="nm">Graphics quality<small id="qNow"></small></span><select id="qMode" aria-label="Graphics quality" style="margin-left:auto"><option value="auto">Auto</option><option value="high">High</option><option value="low">Low (faster)</option></select></label>
  </div>
 </section>
 
@@ -1000,6 +1161,7 @@ document.body.classList.toggle('afterDark',startSky==='night'||startSky==='dusk'
  <details><summary>Not an official product</summary>
   <p>This is an independent, non-commercial project. It isn’t made by or endorsed by National Grid, NESO, Elexon or the Carbon Intensity API.</p>
   <p>Figures can be delayed, estimated or simply wrong. Don’t rely on them for safety, trading or money decisions.</p></details>
+ <p class="note">Northern Ireland is planned for a future update.</p>
  <p class="ver" id="aboutVer"></p>
  <details><summary>Credits and licences</summary>
   <ul>
@@ -1027,10 +1189,14 @@ document.body.classList.toggle('afterDark',startSky==='night'||startSky==='dusk'
  <button id="tourBtn" class="aboutopen">Your power’s journey: how electricity gets from power stations to your home</button>
  <details open><summary>Getting around</summary>
   <p>Search for a station, town or substation to fly straight to it.</p>
+  <p>Tap <b>GB mix</b> to see where Britain’s electricity comes from. On a phone, swipe up on the energy bar or a station card to open it. Swipe down from the top to close it.</p>
   <p>Drag to pan. Right-drag or two fingers to rotate. Scroll or pinch to zoom. <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or the arrow keys also pan, <kbd>+</kbd> and <kbd>−</kbd> zoom, <kbd>/</kbd> jumps to search and <kbd>Esc</kbd> closes panels.</p>
   <p>Click a station, line, cable, substation or city for details. Double-click to fly to it.</p>
   <p>Prefer numbers to a 3D map, or using a screen reader? <button id="tvHelp" class="tvopen inl">Open the text view</button> lists every figure as tables. On a slower device, turn on <b>2D map (lite)</b> in Menu → Settings for a flat map with the same live data.</p></details>
- <details><summary>What you're seeing</summary>
+ <details><summary>Trying a different day</summary>
+  <p>Open <b>GB mix</b> and choose <b>24h replay</b>. Drag along the graph to see an earlier time. Saved history shows when the recording ends.</p>
+  <p>Choose <b>What if?</b> in the map menu to change wind and demand in a simulation. The weather controls only change how the map looks.</p></details>
+ <details><summary>What you’re seeing</summary>
   <p>Live now uses Elexon's national totals by fuel (every 5 minutes) and each interconnector's flow. Station outputs share those totals by capacity, and line flows come from a simplified power-flow model.</p>
   <p>In Live now the light follows your clock: the sun's height for Britain today at your local time, so evenings bring town lights, lit stations and blinking aviation lights on chimneys and turbines. Change it, or try demo weather, with the sky button at the top.</p>
   <p>The other scenarios use approximate capacities and locations (c. 2025) and let you set wind and demand.</p>
@@ -1062,10 +1228,11 @@ document.body.classList.toggle('afterDark',startSky==='night'||startSky==='dusk'
  <div class="bNew" id="moreTools" hidden><button id="flows">Imports and exports</button><button id="mixShare">Share view</button><div id="extraStats"></div><p id="moreNote"></p></div>
  <section id="mixMore" hidden aria-labelledby="mixH"></section>
  <section id="rp" hidden aria-label="Replay the last 24 hours">
+  <strong class="bNew" id="replayTitle">24-hour replay</strong>
   <button id="rpPlay" class="rpc" aria-label="Play the last 24 hours" disabled></button>
   <div id="rpTrack"><canvas id="rpSpark" aria-hidden="true"></canvas><input id="rpRange" type="range" min="0" max="287" step="1" value="287" disabled aria-label="Replay time"></div>
   <span id="rpTime" aria-live="off">Live</span>
-  <button id="rpLive" class="rpl" disabled>Live</button>
+  <button id="rpLive" class="rpl" disabled>Latest</button>
   <button id="rpClose" class="rpc" aria-label="Close replay" title="Close replay">×</button>
   <p id="rpNote" aria-live="polite"></p><button id="replayMix" class="bNew">GB mix</button>
  </section>
@@ -2996,13 +3163,13 @@ function windChip(){const b=$('wpanelBtn');if(!b)return;const w=windNational();
 function windCard(s){const w=windAt(s.x,s.z);if(!w)return'';const mph=Math.round(w.ws*MPH),f=clamp((s.out||0)/(s.mw||1),0,1);
  return`<div class="kv"><span>Local wind${w.live?'':' (preset)'}</span><b>${mph} mph from the ${COMPASS_AB[dirIdx(w.from)]}</b></div><p class="mute">${s.status==='build'&&!s.out?'Not yet generating.':f<.01?'Turbines parked: not generating right now.':`Turbines face into the wind and turn at a speed set by this farm’s output (${gw_('loadfactor',(f*100).toFixed(0)+'% of capacity')}).`}</p>`}
 function windPanel(){const w=windNational(),F=windFarms(),el=$('windBody');
- const farms=`<div class="kv"><span>Wind farms ${VIEW?'at '+ukTime(VIEW.at):'now'}</span><b>${gw(F.o)} GW</b></div><div class="kv"><span>Share of their capacity</span><b>${F.c?(F.o/F.c*100).toFixed(0):0}%</b></div>`;
- if(!w){el.innerHTML=`<p class="note">Waiting for live wind readings from Open-Meteo. If they can’t be reached, choose a weather preset in the Sky panel.</p>${farms}`;return}
+ const farms=`<div class="kv"><span>Wind farms · ${readingTime()}</span><b>${gw(F.o)} GW</b></div><div class="kv"><span>Share of their capacity</span><b>${F.c?(F.o/F.c*100).toFixed(0):0}%</b></div>`;
+ if(!w){el.innerHTML=`<p class="note">Waiting for live wind readings from Open-Meteo. If they can’t be reached, choose a weather preset in Time &amp; weather.</p>${farms}`;return}
  const mph=Math.round(w.ws*MPH),d=COMPASS16[dirIdx(w.from)];let ex='';
  if(w.live&&WXL.pts.length){const ps=WXL.pts.map((p,i)=>({p,n:WXL_NAMES[i]})).filter(o=>o.n);ps.sort((a,b)=>b.p.ws-a.p.ws);const hi=ps[0],lo=ps[ps.length-1];
   if(hi&&lo)ex=`<div class="kv"><span>Windiest</span><b>${esc(hi.n)}, ${Math.round(hi.p.ws*MPH)} mph</b></div><div class="kv"><span>Calmest</span><b>${esc(lo.n)}, ${Math.round(lo.p.ws*MPH)} mph</b></div>`}
  el.innerHTML=`<div class="wtop">${compassSVG(w.from,112,true)}<div><p class="wbig">${mph} <small>mph</small></p><p class="wsub">${beaufort(mph)}</p><p class="wsub">from the <b>${d}</b></p></div></div>
- <p class="note">${w.live?`Average of live readings at ${WXL.pts.length} places${WXL.at?', '+esc(String(WXL.at).slice(11,16))+' UTC':''}, 10 m above the ground (Open-Meteo). Turbine hubs are much higher, where the wind is usually stronger.`:'From the weather preset you chose in the Sky panel, not the real weather.'}</p>${ex}${farms}
+ <p class="note">${w.live?`Average of live readings at ${WXL.pts.length} places${WXL.at?', '+esc(String(WXL.at).slice(11,16))+' UTC':''}, 10 m above the ground (Open-Meteo). Turbine hubs are much higher, where the wind is usually stronger.`:'From the weather preset you chose in Time &amp; weather, not the real weather.'}</p>${ex}${farms}
  <p class="note">The arrow shows where the wind is blowing <i>to</i>. On the map, each turbine turns to face into its local wind and spins at a speed set by its farm’s output from the grid data. Turbines stop in very light wind, or in storms (often above about 55 mph).</p>`}
 // short place names for the readings, in the same order as WXL_PTS
 const WXL_NAMES=['Shetland','Caithness','Lewis','Inverness','Aberdeen','Fort William','Edinburgh','Glasgow','Belfast','Derry','Newcastle','Carlisle','Leeds','Manchester','Anglesey','Lincoln','Norwich','Birmingham','Aberystwyth','Cardiff','Bristol','London','Kent','Southampton','Plymouth'];
@@ -5188,20 +5355,22 @@ function frameAt(H,i){i=clamp(i,0,H.n-1);const t=H.t0+i*H.step,fuel={};for(const
 
 /* replay bar */
 const RP={i:0,play:null,raf:0};
-function rpLabel(i){const H=HIST.H,t=new Date(H.t0+i*H.step),today=t.toDateString()===new Date().toDateString();
- return(today?'Today ':'Yesterday ')+t.toLocaleTimeString('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit'})}
-function rpSet(i,live){const H=HIST.H;if(!H)return;RP.i=clamp(i,0,H.n-1);const r=$('rpRange');r.value=RP.i;r.setAttribute('aria-valuetext',rpLabel(RP.i)+' UK time');
- VIEW=live?null:frameAt(H,RP.i);$('rpTime').textContent=live?'Live':rpLabel(RP.i);$('rp').classList.toggle('past',!live);$('rpLive').disabled=!!live;
+function rpLabel(i){
+ const H=HIST.H,t=new Date(H.t0+i*H.step);
+ return t.toLocaleString('en-GB',{timeZone:'Europe/London',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' UK';
+}
+function rpSet(i,live){const H=HIST.H;if(!H)return;RP.i=clamp(i,0,H.n-1);const r=$('rpRange');r.value=RP.i;r.setAttribute('aria-valuetext',rpLabel(RP.i)+' time');
+ VIEW=live?null:frameAt(H,RP.i);$('rpTime').textContent=live?readingTime():rpLabel(RP.i);$('rp').classList.toggle('past',!live);$('rpLive').disabled=!!live;
  if(!RP.raf)RP.raf=requestAnimationFrame(()=>{RP.raf=0;update();setMood();liveStatus();skyChip()})}
 function rpStop(){if(RP.play){clearInterval(RP.play);RP.play=null}$('rpPlay').innerHTML=ICO_PLAY;$('rpPlay').setAttribute('aria-label','Play the last 24 hours')}
 function rpToggle(){if(RP.play){rpStop();return}const H=HIST.H;if(!H)return;if(RP.i>=H.n-1||!VIEW)rpSet(0);
  $('rpPlay').innerHTML=ICO_PAUSE;$('rpPlay').setAttribute('aria-label','Pause');
  RP.play=setInterval(()=>{if(RP.i>=HIST.H.n-1){rpStop();rpSet(HIST.H.n-1,true);return}rpSet(RP.i+1)},matchMedia('(prefers-reduced-motion:reduce)').matches?400:160)}
 function rpReady(H,src){HIST.H=H;HIST.src=src;HIST.st=H.u?'full':'nat';const r=$('rpRange');r.max=H.n-1;r.disabled=false;$('rpPlay').disabled=false;
- drawSpark();if(VIEW)rpSet(Math.min(RP.i,H.n-1));else{RP.i=H.n-1;r.value=RP.i;$('rpTime').textContent='Live'}rpNote()}
+ drawSpark();if(VIEW)rpSet(Math.min(RP.i,H.n-1));else{RP.i=H.n-1;r.value=RP.i;$('rpTime').textContent=readingTime()}rpNote()}
 function rpNote(){const H=HIST.H,el=$('rpNote');if(!H){el.textContent=HIST.st==='loading'?'Loading the last 24 hours from Elexon…':'History isn\u2019t available right now.';return}
- const end=new Date(H.t0+(H.n-1)*H.step).toLocaleTimeString('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit'});
- el.textContent=(HIST.src==='direct'?'Last 24 hours':'Saved history: the 24 hours up to '+end)+(H.u?'':HIST.st==='nat'?' \u00b7 loading station detail\u2026':' \u00b7 national totals only')}
+ const end=rpLabel(H.n-1);
+ el.textContent=(HIST.src==='direct'?'Last 24 hours':'Saved history ending '+end)+(H.u?'':HIST.st==='nat'?' \u00b7 loading station detail\u2026':' \u00b7 national totals only')}
 async function rpOpen(o){o=o??$('rp').hidden;$('rp').hidden=!o;$('rpBtn').setAttribute('aria-expanded',o);$('rpBtn').classList.toggle('on',o);
  if(!o){rpStop();if(VIEW)rpSet(RP.i,true);return}
  if(!state.ui.bar){state.ui.bar=true;syncUI()}
@@ -6010,7 +6179,7 @@ function toggle(id,open){const el=$(id),btn=$(id+'Btn'),o=open??el.hidden;
  if(o)for(const p of PANELS)if(p!==id&&!$(p).hidden)toggle(p,false);
  if(o!==el.hidden){syncSheet();return}
  el.hidden=!o;if(btn)btn.setAttribute('aria-expanded',o);el.style.transform='';
- if(o){if(!el.contains(document.activeElement))lastFocus=document.activeElement;if(id==='wpanel')windPanel();if(id==='icpanel'){placeIC();icPanel()}
+ if(o){el.scrollTop=0;if(!el.contains(document.activeElement))lastFocus=document.activeElement;if(id==='wpanel')windPanel();if(id==='icpanel'){placeIC();icPanel()}
   requestAnimationFrame(()=>{const f=el.querySelector('[role=tab][aria-selected=true],[role=radio][aria-checked=true],input:not([type=checkbox]),.switch,button:not(.grab):not([data-close]),summary');f&&f.focus({preventScroll:true})})}
  else if(el.contains(document.activeElement)||document.activeElement===document.body){const vis=e=>e&&document.contains(e)&&e.offsetParent!==null;syncSheet();([lastFocus,btn,$('menuBtn'),$('helpBtn')].find(vis)||$('c')).focus({preventScroll:true})}
  syncSheet();if(o&&id!=='icpanel')placePanel(id)}
@@ -6158,12 +6327,19 @@ function welcome(force){
 // the ☰ button on the map opens a small menu: back to the main menu, Settings, About
 function hamUI(){const b=$('menuBtn'),m=$('hamMenu'),items=()=>[...m.querySelectorAll('[role=menuitem]')].filter(el=>el.offsetWidth);
  const place=()=>{const r=b.getBoundingClientRect();m.style.left=Math.max(8,r.right-m.offsetWidth)+'px';m.style.top=(r.bottom+6)+'px'};
- const show=(o,focus=true)=>{if(o===!m.hidden)return;m.hidden=!o;b.setAttribute('aria-expanded',o);if(o){place();if(focus)items()[0].focus()}else if(m.contains(document.activeElement))b.focus({preventScroll:true})};
+ const show=(o,focus=true)=>{if(o===!m.hidden)return;m.hidden=!o;b.setAttribute('aria-expanded',o);if(o){m.scrollTop=0;place();if(focus)items()[0].focus()}else if(m.contains(document.activeElement))b.focus({preventScroll:true})};
+ bindSheetSwipe(m,()=>show(false));
  b.onclick=()=>{if(!tourOpen())closeEnergy();for(const p of PANELS)if(!$(p).hidden)toggle(p,false);show(m.hidden)};
  b.onkeydown=e=>{if(e.key==='ArrowDown'){e.preventDefault();show(true)}};
  m.onkeydown=e=>{const it=items(),i=it.indexOf(document.activeElement);
   if(e.key==='Escape'){e.preventDefault();e.stopPropagation();show(false)}
-  else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();it[(i+(e.key==='ArrowDown'?1:it.length-1))%it.length].focus()}
+  else if(['ArrowDown','ArrowUp','ArrowRight','ArrowLeft'].includes(e.key)){
+   e.preventDefault();
+   const two=it.length>2&&it[1].offsetTop===it[2].offsetTop;
+   const step=two&&(e.key==='ArrowDown'||e.key==='ArrowUp')?2:1;
+   const next=e.key==='ArrowDown'||e.key==='ArrowRight'?(i===0?1:i+step):(i===0?it.length-1:Math.max(0,i-step));
+   it[next>=it.length?0:next].focus();
+  }
   else if(e.key==='Home'||e.key==='End'){e.preventDefault();it[e.key==='Home'?0:it.length-1].focus()}
   else if(e.key==='Tab')show(false,false)};
  const pick=f=>()=>{m.hidden=true;b.setAttribute('aria-expanded',false);f()};
@@ -6181,15 +6357,15 @@ function hamUI(){const b=$('menuBtn'),m=$('hamMenu'),items=()=>[...m.querySelect
 function searchClear(){$('hud').classList.remove('srch');$('qBtn').setAttribute('aria-expanded',false)}
 function searchToggle(o){const h=$('hud'),b=$('qBtn');o=o??!h.classList.contains('srch');h.classList.toggle('srch',o);b.setAttribute('aria-expanded',o);if(o)$('q').focus();else if(document.activeElement===$('q'))b.focus()}
 function scenOpen(o){$('scen').hidden=!o;$('scenBtn').setAttribute('aria-expanded',o)}
-function buildUI(){cardUI();buildExplorer();
+function buildUI(){cardUI();buildExplorer();buildControlIcons();
  // the big focus frame round the map (and the ring on the menu's first button) is for keyboard users: hidden while someone is using touch or a mouse
  {const b=document.body.classList;b.toggle('ptr',matchMedia('(pointer:coarse)').matches);addEventListener('pointerdown',()=>b.add('ptr'),true);addEventListener('keydown',()=>b.remove('ptr'),true)}
  document.querySelectorAll('.cyr').forEach(e=>e.textContent=new Date().getFullYear()); // Elexon's licence asks for the year in its credit
  $('scenBtn').onclick=()=>scenOpen($('scen').hidden);$('hudLive').onclick=()=>{$('scen').querySelector('[data-s=live]').click();$('hudMin').focus()};
  $('scen').innerHTML=Object.entries(SCEN).map(([k,s])=>`<button data-s="${k}">${s.label}</button>`).join('');
- $('scen').onclick=e=>{const k=e.target.dataset.s;if(!k)return;state.scen=k;state.wind=SCEN[k].wind;state.demand=SCEN[k].demand;syncUI();update();setMood(SCEN[k].mood);skyChip()};
+ $('scen').onclick=e=>{const k=e.target.closest('button')?.dataset.s;if(!k)return;state.scen=k;state.wind=SCEN[k].wind;state.demand=SCEN[k].demand;syncUI();update();setMood(SCEN[k].mood);skyChip()};
  $('types').innerHTML=Object.entries(TYPES).map(([k,t])=>{const S=SITES.filter(s=>s.t===k),cap=S.reduce((a,s)=>a+s.mw,0),nm=SHORT[k]||t.name;
-  return`<button class="chip" data-t="${k}" aria-pressed="true" style="--c:${t.c}" title="${t.name}: ${S.length} ${S.length===1?'site':'sites'}"><i></i><span>${nm}<small>${gw(cap)} GW</small></span></button>`}).join('');
+  return`<button class="chip" data-t="${k}" aria-pressed="true" style="--c:${t.c}" title="${t.name}: ${S.length} ${S.length===1?'site':'sites'}">${fuelBadge(k)}<span>${nm}<small>${gw(cap)} GW</small></span></button>`}).join('');
  $('types').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.t;state.f[k]=state.f[k]?0:1;applyFilters();syncUI();snap()};
  document.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{for(const k in TYPES)state.f[k]=+b.dataset.all;applyFilters();syncUI();snap()});
  $('ltypes').innerHTML=[['oh','Overhead lines','On pylons'],['ug','Underground cables','Cities, wind, solar, batteries'],['ss','Subsea cables','HVDC, wind farms, Europe']].map(([k,n,d])=>`<button class="chip" data-l="${k}" aria-pressed="true"><span class="sw ${k}"></span><span>${n}<small>${d}</small></span></button>`).join('');
@@ -6211,7 +6387,7 @@ function buildUI(){cardUI();buildExplorer();
  $('layersBtn').onclick=()=>toggle('layers');hamUI();{const v=`Version ${APPVER}`,cl='https://github.com/adnanr34/gb-power-map/blob/main/CHANGELOG.md';$('wlVer').textContent=v+'.';$('aboutVer').innerHTML=`${v}. <a href="${cl}" target="_blank" rel="noopener">What’s changed</a>`}$('skyBtn').onclick=()=>toggle('sky');windUI();imexUI();tourUI();
  document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>toggle(b.dataset.close,false));
  $('scrim').onclick=()=>PANELS.forEach(p=>toggle(p,false));
- PANELS.forEach(p=>sheetDrag($(p)));
+ PANELS.forEach(p=>{sheetDrag($(p));bindSheetSwipe($(p),()=>toggle(p,false))});
  addEventListener('resize',()=>{syncSheet();for(const p of PANELS)if(!$(p).hidden)p==='icpanel'?placeIC():placePanel(p)});
  // search
  buildSearch();const q=$('q');
@@ -6332,10 +6508,10 @@ function closeEnergy(focus=false){
 function showScenarios(){
  closeEnergy();
  const dialog=$('experiments');
- dialog.append($('hudBody'));
+ dialog.insertBefore($('hudBody'),$('expDone'));
  $('hudBody').hidden=false;
  scenOpen(true);
- dialog.showModal();
+ dialog.showModal();dialog.scrollTop=0;
 }
 function setReading(open){
  const card=$('card');
@@ -6422,7 +6598,7 @@ function stepZoom(factor){
  controls.update();
 }
 // Keep native scrolling until a vertical drag starts at the top of a sheet.
-function bindSheetSwipe(el){
+function bindSheetSwipe(el,dismiss){
  const mix=el.id==='bar',reduce=matchMedia('(prefers-reduced-motion: reduce)');
  let drag=null,settle=null;
  function reset(){
@@ -6431,11 +6607,12 @@ function bindSheetSwipe(el){
  }
  el.addEventListener('touchstart',e=>{
   reset();
+  if(dismiss&&(!mob()||e.target.closest('.grab')))return;
   if(e.touches.length!==1||tourOpen()||el.scrollTop>0||
      e.target.closest('input,select,textarea,#rp')||
      (mix&&$('energy').hidden&&!$('rp').hidden))return;
   const {clientX:x,clientY:y}=e.touches[0];
-  const expanded=mix?!$('energy').hidden:el.classList.contains('reading');
+  const expanded=!!dismiss||(mix?!$('energy').hidden:el.classList.contains('reading'));
   drag={x,y,expanded,dy:0};
  },{passive:true});
  el.addEventListener('touchmove',e=>{
@@ -6467,7 +6644,8 @@ function bindSheetSwipe(el){
    if(swipe.dy<0){
     if(mix)$('openEnergy').click();
     else setReading(true);
-   }else if(mix)closeEnergy(true);
+   }else if(dismiss)dismiss();
+   else if(mix)closeEnergy(true);
    else $('close').click();
   }
   if(!reduce.matches&&el.offsetHeight){
@@ -6483,6 +6661,8 @@ function buildExplorer(){
  $('brand').innerHTML=fuelBadge('off')+'What Powers the UK?';
 
  $('replayMix').onclick=openEnergy;
+ $('expDone').onclick=()=>dialog.close();
+ bindSheetSwipe(dialog,()=>dialog.close());
  $('hud').insertBefore($('qbox'),$('hud').querySelector('.row'));
  $('menuBtn').setAttribute('aria-label','Menu');
 
@@ -6505,7 +6685,7 @@ function buildExplorer(){
  $('findNode').onclick=()=>{rememberMap();const node=NI[selected.n];select({node});cardFly();$('siteDetails').focus()};
  $('close').onclick=()=>{select(null);$(LITE.on?'lite':'c').focus({preventScroll:true})};
  dialog.onclose=()=>{$('hud').append($('hudBody'));scenOpen(false);syncUI();$('menuBtn').focus()};
- $('scen').addEventListener('click',e=>{if(!dialog.open)return;$('hudBody').hidden=false;if(e.target.dataset.s==='live')dialog.close()});
+ $('scen').addEventListener('click',e=>{if(!dialog.open)return;$('hudBody').hidden=false;if(e.target.closest('button')?.dataset.s==='live')dialog.close()});
  const backLive=()=>{rpOpen(false);$('scen').querySelector('[data-s=live]').click()};
  $('quickReplay').onclick=()=>state.scen==='live'?rpOpen():backLive();
  $('energyReplay').onclick=()=>{
@@ -6537,6 +6717,30 @@ function buildExplorer(){
    else setReading(dy<0);
   });
  }
+}
+
+// Use the same symbols for menu entries and their destination headings.
+function buildControlIcons(){
+ const art={
+  Tour:'M6 19h10a4 4 0 0 0 0-8H9a3 3 0 0 1 0-6h8m-3-3 3 3-3 3M6 17a2 2 0 1 0 .01 4A2 2 0 0 0 6 17',
+  Wind:'M3 8h9a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-2-5M5 16h10a3 3 0 1 1-3 3',
+  Scen:'M10 3h4m-4 0v6l-6 10q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8',
+  Text:'M3 5h18v14H3zM3 10h18M3 15h18M10 10v9',
+  Share:'M12 15V3m-4 4 4-4 4 4M5 11H3v10h18V11h-2',
+  Set:'M3 7h5m4 0h9M8 5h4v4H8zM3 17h10m4 0h4m-8-2h4v4h-4z',
+  Help:'M12 21a9 9 0 1 0 0-18 9 9 0 1 0 0 18M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3v-.2',
+  About:'M4 4v16h17M9 16v-5m5 5V6m5 10V9',
+  Main:'M2 11 12 3l10 8M5 9v12h5v-7h4v7h5V9',
+  Sky:'M2 18h20M5 21h14M6 15a6 6 0 0 1 12 0M12 3v3m-8 1 2 2m14-2-2 2M2 14h1m18 0h1',
+  Layers:'M2 7 12 2l10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
+  Link:'M3 8h17l-4-4m5 12H4l4 4'
+ };
+ const headings={windH:'Wind',expTitle:'Scen',setH:'Set',helpH:'Help',aboutH:'About',skyH:'Sky',layersH:'Layers',icH:'Link'};
+ function mark(el,k){
+  el.insertAdjacentHTML('afterbegin',`<svg class="mapSymbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="${art[k]}"/></svg>`);
+ }
+ for(const [id,k] of Object.entries(headings))mark($(id),k);
+ for(const el of $('hamMenu').querySelectorAll('button'))mark(el,el.id.slice(2));
 }
 const allParts=()=>[...lines.flatMap(l=>l.parts),...cables.flatMap(c=>c.site.parts)];
 function applyFilters(){for(const s of SITES)s.group.visible=!!state.f[s.t];for(const k in TG)TG[k].visible=!!state.f[k];

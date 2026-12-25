@@ -489,15 +489,15 @@ document.body.classList.toggle('afterDark',startSky==='night'||startSky==='dusk'
   <button id="qBtn" class="icon" aria-expanded="false" aria-controls="qbox" aria-label="Search" title="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
   <button id="hudMin" class="chev" aria-expanded="true" aria-controls="hudBody" aria-label="Collapse panel">▴</button></div>
  <div id="hamMenu" role="menu" aria-labelledby="menuBtn" hidden>
- <strong class="bNew">Explore</strong>
+ <strong class="bNew" role="presentation">Explore the map</strong>
  <button role="menuitem" id="hmTour">Your power’s journey</button>
- <button role="menuitem" class="bNew" id="hmWind">Wind speed and direction</button>
- <button role="menuitem" class="bNew" id="hmScen">What if…</button>
- <button role="menuitem" class="bNew" id="hmText">Text view and tables</button>
- <button role="menuitem" class="bNew" id="hmShare">Share this view</button>
- <button role="menuitem" id="hmSet">Settings and 2D map</button>
+ <button role="menuitem" class="bNew" id="hmWind">Wind conditions</button>
+ <button role="menuitem" class="bNew" id="hmScen">What if?</button>
+ <button role="menuitem" class="bNew" id="hmText">Data tables</button>
+ <button role="menuitem" class="bNew" id="hmShare">Share view</button>
+ <button role="menuitem" id="hmSet">Settings</button>
  <button role="menuitem" id="hmHelp">Help</button>
- <button role="menuitem" id="hmAbout">About and data sources</button>
+ <button role="menuitem" id="hmAbout">About the data</button>
  <button role="menuitem" id="hmMain">Main menu</button>
 </div>
  <div class="sbox" id="qbox" role="search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
@@ -520,7 +520,8 @@ document.body.classList.toggle('afterDark',startSky==='night'||startSky==='dusk'
 
 <dialog id="experiments" aria-labelledby="expTitle" class="panel">
  <form method="dialog"><button aria-label="Close scenarios">×</button></form><h2 id="expTitle">What if?</h2>
- <p>Change the wind and demand in a simulated grid. Select Live now to return.</p>
+ <p>Choose a scenario, then adjust wind and electricity demand. Choose <b>Live now</b> to leave the simulation.</p>
+ <button id="expDone" type="button">View the map</button>
 </dialog>
 <div id="scrim" hidden></div>
 <section id="tv" role="dialog" aria-modal="true" aria-labelledby="tvH" hidden>
@@ -529,7 +530,7 @@ document.body.classList.toggle('afterDark',startSky==='night'||startSky==='dusk'
 
 <section id="sky" class="panel" role="dialog" aria-labelledby="skyH" hidden>
  <button class="grab" aria-label="Close sky panel" tabindex="-1"></button>
- <div class="head row"><h2 id="skyH" style="font:600 var(--t-head) var(--round);margin:0;flex:1">Sky</h2><button class="icon" data-close="sky" aria-label="Close">×</button></div>
+ <div class="head row"><h2 id="skyH" style="font:600 var(--t-head) var(--round);margin:0;flex:1">Time &amp; weather</h2><button class="icon" data-close="sky" aria-label="Close">×</button></div>
  <div class="lab" id="todL">Time of day</div>
  <div class="seg" id="todSeg" role="radiogroup" aria-labelledby="todL"></div>
  <div class="lab" id="wxL">Weather</div>
@@ -539,7 +540,7 @@ document.body.classList.toggle('afterDark',startSky==='night'||startSky==='dusk'
 
 <section id="wpanel" class="panel" role="dialog" aria-labelledby="windH" hidden>
  <button class="grab" aria-label="Close wind panel" tabindex="-1"></button>
- <div class="head row"><h2 id="windH" style="font:600 var(--t-head) var(--round);margin:0;flex:1">Wind</h2><button class="icon" data-close="wpanel" aria-label="Close">×</button></div>
+ <div class="head row"><h2 id="windH" style="font:600 var(--t-head) var(--round);margin:0;flex:1">Wind conditions</h2><button class="icon" data-close="wpanel" aria-label="Close">×</button></div>
  <div id="windBody" aria-live="polite"></div>
  <label class="wchk"><input type="checkbox" id="wArrows"> Show wind arrows on the map</label>
 </section>
@@ -572,7 +573,7 @@ document.body.classList.toggle('afterDark',startSky==='night'||startSky==='dusk'
   <button role="tab" id="tab-lines" aria-controls="pane-lines" aria-selected="false" tabindex="-1">Lines</button>
   <button role="tab" id="tab-disp" aria-controls="pane-disp" aria-selected="false" tabindex="-1">Carbon map</button></div>
  <div class="pane" id="pane-src" role="tabpanel" aria-labelledby="tab-src">
-  <div class="mini"><span class="note" style="margin:0;flex:1">Bigger models, more capacity</span><button data-all="1">All</button><button data-all="0">None</button></div>
+  <div class="mini"><span class="note" style="margin:0;flex:1">Model size shows capacity</span><button data-all="1">All</button><button data-all="0">None</button></div>
   <div class="chips" id="types" role="group" aria-label="Power sources"></div></div>
  <div class="pane" id="pane-lines" role="tabpanel" aria-labelledby="tab-lines" hidden>
   <div class="chips one" id="ltypes" role="group" aria-label="Cable and line types"></div>
@@ -589,15 +590,17 @@ document.body.classList.toggle('afterDark',startSky==='night'||startSky==='dusk'
  <button class="grab" aria-label="Close settings" tabindex="-1"></button>
  <div class="head"><h2 id="setH">Settings</h2><button class="icon" data-close="settings" aria-label="Close">×</button></div>
  <div id="setBody">
-  <label class="tg"><span class="nm">2D map (lite)<small style="display:block">Flat and much lighter, for slower devices</small></span><input type="checkbox" class="switch" id="liteT"></label>
+  <h4>Map and accessibility</h4>
+  <label class="tg"><span class="nm">2D map (lite)<small style="display:block">A flat view for slower devices</small></span><input type="checkbox" class="switch" id="liteT"></label>
   <p class="note" id="liteWhy" hidden>This browser can’t show the 3D map (WebGL is unavailable or turned off), so the 2D map is always on.</p>
-  <button id="tvBtn" class="tvopen">Show the figures as tables</button>
+  <button id="tvBtn" class="tvopen">Open data tables</button>
   <label class="tg"><span class="nm">Colour-blind-friendly colours<small style="display:block">Power sources, carbon map and line loads</small></span><input type="checkbox" class="switch" id="cbT"></label>
-  <label class="tg">Labels <select id="lblMode" aria-label="Labels" style="margin-left:auto"><option value="key">Key places</option><option value="all">More places</option><option value="off">None</option></select></label>
+  <h4>Appearance</h4>
+  <label class="tg"><span>Map labels</span> <select id="lblMode" aria-label="Labels" style="margin-left:auto"><option value="key">Key places</option><option value="all">More places</option><option value="off">None</option></select></label>
   <label class="tg"><span class="nm">Animate power flow</span><input type="checkbox" class="switch" id="flowT" checked></label>
-  <label class="tg"><span class="nm">Art style<small style="display:block">Illustrated: soft, simple shading. Low poly: faceted land, sea and trees</small></span><select id="styleMode" aria-label="Art style" style="margin-left:auto"><option value="mini">Miniature</option><option value="cel">Illustrated</option><option value="low">Low poly (new)</option></select></label>
+  <label class="tg"><span class="nm">Art style<small style="display:block">Illustrated uses soft shading. Low poly gives the landscape angular shapes.</small></span><select id="styleMode" aria-label="Art style" style="margin-left:auto"><option value="mini">Miniature</option><option value="cel">Illustrated</option><option value="low">Low poly (new)</option></select></label>
   <label class="tg"><span class="nm">Miniature focus (soft edges)</span><input type="checkbox" class="switch" id="tilt" checked></label>
-  <label class="tg"><span class="nm">Quality<small id="qNow"></small></span><select id="qMode" aria-label="Graphics quality" style="margin-left:auto"><option value="auto">Auto</option><option value="high">High</option><option value="low">Low (faster)</option></select></label>
+  <label class="tg"><span class="nm">Graphics quality<small id="qNow"></small></span><select id="qMode" aria-label="Graphics quality" style="margin-left:auto"><option value="auto">Auto</option><option value="high">High</option><option value="low">Low (faster)</option></select></label>
  </div>
 </section>
 
@@ -684,6 +687,7 @@ document.body.classList.toggle('afterDark',startSky==='night'||startSky==='dusk'
  <details><summary>Not an official product</summary>
   <p>This is an independent, non-commercial project. It isn’t made by or endorsed by National Grid, NESO, Elexon or the Carbon Intensity API.</p>
   <p>Figures can be delayed, estimated or simply wrong. Don’t rely on them for safety, trading or money decisions.</p></details>
+ <p class="note">Northern Ireland is planned for a future update.</p>
  <p class="ver" id="aboutVer"></p>
  <details><summary>Credits and licences</summary>
   <ul>
@@ -711,10 +715,14 @@ document.body.classList.toggle('afterDark',startSky==='night'||startSky==='dusk'
  <button id="tourBtn" class="aboutopen">Your power’s journey: how electricity gets from power stations to your home</button>
  <details open><summary>Getting around</summary>
   <p>Search for a station, town or substation to fly straight to it.</p>
+  <p>Tap <b>GB mix</b> to see where Britain’s electricity comes from. On a phone, swipe up on the energy bar or a station card to open it. Swipe down from the top to close it.</p>
   <p>Drag to pan. Right-drag or two fingers to rotate. Scroll or pinch to zoom. <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or the arrow keys also pan, <kbd>+</kbd> and <kbd>−</kbd> zoom, <kbd>/</kbd> jumps to search and <kbd>Esc</kbd> closes panels.</p>
   <p>Click a station, line, cable, substation or city for details. Double-click to fly to it.</p>
   <p>Prefer numbers to a 3D map, or using a screen reader? <button id="tvHelp" class="tvopen inl">Open the text view</button> lists every figure as tables. On a slower device, turn on <b>2D map (lite)</b> in Menu → Settings for a flat map with the same live data.</p></details>
- <details><summary>What you're seeing</summary>
+ <details><summary>Trying a different day</summary>
+  <p>Open <b>GB mix</b> and choose <b>24h replay</b>. Drag along the graph to see an earlier time. Saved history shows when the recording ends.</p>
+  <p>Choose <b>What if?</b> in the map menu to change wind and demand in a simulation. The weather controls only change how the map looks.</p></details>
+ <details><summary>What you’re seeing</summary>
   <p>Live now uses Elexon's national totals by fuel (every 5 minutes) and each interconnector's flow. Station outputs share those totals by capacity, and line flows come from a simplified power-flow model.</p>
   <p>In Live now the light follows your clock: the sun's height for Britain today at your local time, so evenings bring town lights, lit stations and blinking aviation lights on chimneys and turbines. Change it, or try demo weather, with the sky button at the top.</p>
   <p>The other scenarios use approximate capacities and locations (c. 2025) and let you set wind and demand.</p>
@@ -746,10 +754,11 @@ document.body.classList.toggle('afterDark',startSky==='night'||startSky==='dusk'
  <div class="bNew" id="moreTools" hidden><button id="flows">Imports and exports</button><button id="mixShare">Share view</button><div id="extraStats"></div><p id="moreNote"></p></div>
  <section id="mixMore" hidden aria-labelledby="mixH"></section>
  <section id="rp" hidden aria-label="Replay the last 24 hours">
+  <strong class="bNew" id="replayTitle">24-hour replay</strong>
   <button id="rpPlay" class="rpc" aria-label="Play the last 24 hours" disabled></button>
   <div id="rpTrack"><canvas id="rpSpark" aria-hidden="true"></canvas><input id="rpRange" type="range" min="0" max="287" step="1" value="287" disabled aria-label="Replay time"></div>
   <span id="rpTime" aria-live="off">Live</span>
-  <button id="rpLive" class="rpl" disabled>Live</button>
+  <button id="rpLive" class="rpl" disabled>Latest</button>
   <button id="rpClose" class="rpc" aria-label="Close replay" title="Close replay">×</button>
   <p id="rpNote" aria-live="polite"></p><button id="replayMix" class="bNew">GB mix</button>
  </section>

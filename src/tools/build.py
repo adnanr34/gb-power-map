@@ -21,7 +21,7 @@ import re
 for pat in [r"const pip=\(x,z,poly\).*\n", r"const onLand=.*\n", r"const elev=.*\n"]:
     t, n = re.subn(pat, '', t, count=1)
 t = t.replace('/*DATA*/', part('hmap.js') + part('data.js') + part('placenames.js')).replace('/*LIVE*/', part('bmu.js') + part('live.js') + part('replay.js') + part('carbon.js') + part('share.js') + part('textview.js') + part('lite.js'))
-t = part('head.html').replace('</style>', part('explore.css') + part('opening.css') + '</style>') + t[t.index('<script src="https://cdnjs'):]
+t = part('head.html').replace('</style>', part('explore.css') + part('opening.css') + part('controls.css') + '</style>') + t[t.index('<script src="https://cdnjs'):]
 swap('/* ---------- renderer', '/* ---------- hex terrain', part('render.js') + part('cel.js') + part('lowpoly.js') + part('sky.js'))
 swap('/* ---------- hex terrain', '/* ---------- station models', part('terrain.js'))
 

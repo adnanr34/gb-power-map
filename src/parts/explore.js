@@ -73,10 +73,10 @@ function closeEnergy(focus=false){
 function showScenarios(){
  closeEnergy();
  const dialog=$('experiments');
- dialog.append($('hudBody'));
+ dialog.insertBefore($('hudBody'),$('expDone'));
  $('hudBody').hidden=false;
  scenOpen(true);
- dialog.showModal();
+ dialog.showModal();dialog.scrollTop=0;
 }
 function setReading(open){
  const card=$('card');
@@ -163,7 +163,7 @@ function stepZoom(factor){
  controls.update();
 }
 // Keep native scrolling until a vertical drag starts at the top of a sheet.
-function bindSheetSwipe(el){
+function bindSheetSwipe(el,dismiss){
  const mix=el.id==='bar',reduce=matchMedia('(prefers-reduced-motion: reduce)');
  let drag=null,settle=null;
  function reset(){
@@ -172,11 +172,12 @@ function bindSheetSwipe(el){
  }
  el.addEventListener('touchstart',e=>{
   reset();
+  if(dismiss&&(!mob()||e.target.closest('.grab')))return;
   if(e.touches.length!==1||tourOpen()||el.scrollTop>0||
      e.target.closest('input,select,textarea,#rp')||
      (mix&&$('energy').hidden&&!$('rp').hidden))return;
   const {clientX:x,clientY:y}=e.touches[0];
-  const expanded=mix?!$('energy').hidden:el.classList.contains('reading');
+  const expanded=!!dismiss||(mix?!$('energy').hidden:el.classList.contains('reading'));
   drag={x,y,expanded,dy:0};
  },{passive:true});
  el.addEventListener('touchmove',e=>{
@@ -208,7 +209,8 @@ function bindSheetSwipe(el){
    if(swipe.dy<0){
     if(mix)$('openEnergy').click();
     else setReading(true);
-   }else if(mix)closeEnergy(true);
+   }else if(dismiss)dismiss();
+   else if(mix)closeEnergy(true);
    else $('close').click();
   }
   if(!reduce.matches&&el.offsetHeight){
@@ -224,6 +226,8 @@ function buildExplorer(){
  $('brand').innerHTML=fuelBadge('off')+'What Powers the UK?';
 
  $('replayMix').onclick=openEnergy;
+ $('expDone').onclick=()=>dialog.close();
+ bindSheetSwipe(dialog,()=>dialog.close());
  $('hud').insertBefore($('qbox'),$('hud').querySelector('.row'));
  $('menuBtn').setAttribute('aria-label','Menu');
 
@@ -246,7 +250,7 @@ function buildExplorer(){
  $('findNode').onclick=()=>{rememberMap();const node=NI[selected.n];select({node});cardFly();$('siteDetails').focus()};
  $('close').onclick=()=>{select(null);$(LITE.on?'lite':'c').focus({preventScroll:true})};
  dialog.onclose=()=>{$('hud').append($('hudBody'));scenOpen(false);syncUI();$('menuBtn').focus()};
- $('scen').addEventListener('click',e=>{if(!dialog.open)return;$('hudBody').hidden=false;if(e.target.dataset.s==='live')dialog.close()});
+ $('scen').addEventListener('click',e=>{if(!dialog.open)return;$('hudBody').hidden=false;if(e.target.closest('button')?.dataset.s==='live')dialog.close()});
  const backLive=()=>{rpOpen(false);$('scen').querySelector('[data-s=live]').click()};
  $('quickReplay').onclick=()=>state.scen==='live'?rpOpen():backLive();
  $('energyReplay').onclick=()=>{
@@ -278,4 +282,28 @@ function buildExplorer(){
    else setReading(dy<0);
   });
  }
+}
+
+// Use the same symbols for menu entries and their destination headings.
+function buildControlIcons(){
+ const art={
+  Tour:'M6 19h10a4 4 0 0 0 0-8H9a3 3 0 0 1 0-6h8m-3-3 3 3-3 3M6 17a2 2 0 1 0 .01 4A2 2 0 0 0 6 17',
+  Wind:'M3 8h9a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-2-5M5 16h10a3 3 0 1 1-3 3',
+  Scen:'M10 3h4m-4 0v6l-6 10q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8',
+  Text:'M3 5h18v14H3zM3 10h18M3 15h18M10 10v9',
+  Share:'M12 15V3m-4 4 4-4 4 4M5 11H3v10h18V11h-2',
+  Set:'M3 7h5m4 0h9M8 5h4v4H8zM3 17h10m4 0h4m-8-2h4v4h-4z',
+  Help:'M12 21a9 9 0 1 0 0-18 9 9 0 1 0 0 18M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3v-.2',
+  About:'M4 4v16h17M9 16v-5m5 5V6m5 10V9',
+  Main:'M2 11 12 3l10 8M5 9v12h5v-7h4v7h5V9',
+  Sky:'M2 18h20M5 21h14M6 15a6 6 0 0 1 12 0M12 3v3m-8 1 2 2m14-2-2 2M2 14h1m18 0h1',
+  Layers:'M2 7 12 2l10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
+  Link:'M3 8h17l-4-4m5 12H4l4 4'
+ };
+ const headings={windH:'Wind',expTitle:'Scen',setH:'Set',helpH:'Help',aboutH:'About',skyH:'Sky',layersH:'Layers',icH:'Link'};
+ function mark(el,k){
+  el.insertAdjacentHTML('afterbegin',`<svg class="mapSymbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="${art[k]}"/></svg>`);
+ }
+ for(const [id,k] of Object.entries(headings))mark($(id),k);
+ for(const el of $('hamMenu').querySelectorAll('button'))mark(el,el.id.slice(2));
 }
