@@ -371,12 +371,12 @@ const lines=[],cables=[],pylons=[],lineHits=[];
 const resample=(poly,step)=>{const o=[];for(let i=0;i<poly.length-1;i++){const[x1,z1]=poly[i],[x2,z2]=poly[i+1],n=Math.max(1,Math.ceil(Math.hypot(x2-x1,z2-z1)/step));for(let k=0;k<n;k++)o.push([x1+(x2-x1)*k/n,z1+(z2-z1)*k/n])}o.push(poly[poly.length-1]);return o};
 function tubePart(pts,style,r,minPx,owner){
  const curve=new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p)));const len=curve.getLength();
- const g=new THREE.TubeGeometry(curve,Math.max(6,Math.ceil(len*3)),1,4,false);
+ const g=new THREE.TubeGeometry(curve,Math.max(6,Math.ceil(len*(style==='ug'?7:3))),1,4,false);
  const pos=g.attributes.position.array,nor=g.attributes.normal.array,ctr=new Float32Array(pos.length);for(let i=0;i<pos.length;i++)ctr[i]=pos[i]-nor[i];
  g.setAttribute('ctr',new THREE.BufferAttribute(ctr,3));
  const m=lineMat.clone();m.uniforms.uPix=U_PIX;Object.assign(m.uniforms.uR,{value:r});m.uniforms.uMin.value=minPx;m.uniforms.uCol.value=new THREE.Color(STYLE[style].c);m.uniforms.uDash.value=STYLE[style].dash;m.uniforms.uRep.value=len/1.6;
  const me=new THREE.Mesh(g,m);me.frustumCulled=false;scene.add(me);
- const h=new THREE.Mesh(new THREE.TubeGeometry(curve,Math.max(4,Math.ceil(len)),.45,4,false),hitMat);scene.add(h);h.userData=owner;lineHits.push(h);
+ const h=new THREE.Mesh(new THREE.TubeGeometry(curve,Math.max(4,Math.ceil(len)),owner.join?.2:.45,4,false),hitMat);scene.add(h);h.userData=owner;lineHits.push(h);
  return{m:me,h,style,len}}
 // split a route into runs over land (underground) and sea (subsea); overhead lines stay overhead
 function route(poly,mode,r,minPx,owner){
@@ -386,22 +386,23 @@ function route(poly,mode,r,minPx,owner){
   const P3=[];pts.forEach(([x,z],i)=>{P3.push([x,ys[i],z]);if(isLand(x,z))pylons.push([x,groundY(x,z),z,ys[i]-groundY(x,z),r>.09]);
    if(i<pts.length-1){const[x2,z2]=pts[i+1];P3.push([(x+x2)/2,(ys[i]+ys[i+1])/2-.16,(z+z2)/2])}});
   return[tubePart(P3,'oh',r,minPx,owner)]}
- const pts=resample(poly,.6),parts=[];let run=[],cur=null;
+ const pts=resample(poly,mode==='ug'?.15:.6),parts=[];let run=[],cur=null;
  const y=(x,z,land)=>land?groundY(x,z)+.06:-.14;
  pts.forEach(([x,z],i)=>{const land=mode==='ug'||isLand(x,z),st=land?'ug':'ss';
   if(cur&&st!==cur){run.push([x,y(x,z,cur==='ug'),z]);if(run.length>1)parts.push(tubePart(run,cur,r,minPx,owner));run=[]}
   cur=st;run.push([x,y(x,z,land),z])});
  if(run.length>1)parts.push(tubePart(run,cur,r,minPx,owner));return parts}
 function buildLines(){
- for(const[a,b,kv]of LINES){const A=NI[a],B=NI[b],len=Math.hypot(A.x-B.x,A.z-B.z),ug=UG.has(a+'-'+b)||UG.has(b+'-'+a);
+ for(const[a,b,kv]of LINES){const A=NI[a],B=NI[b],len=nodeLen(A,B),ug=UG.has(a+'-'+b)||UG.has(b+'-'+a);
   const L={a:A,b:B,kv,rating:kv===400?3500:1200,b_:(kv/275)**2*10/len,len,flow:0,mode:ug?'ug':'oh'};
   L.parts=route([[A.x,A.z],[B.x,B.z]],L.mode,kv===400?.11:.065,kv===400?2.2:1.2,{line:L});lines.push(L)}
- for(const d of HVDC){const A=NI[d.a],B=NI[d.b];const poly=[[A.x,A.z],...d.via.map(v=>P(...v)),[B.x,B.z]];let len=0;for(let i=1;i<poly.length;i++)len+=Math.hypot(poly[i][0]-poly[i-1][0],poly[i][1]-poly[i-1][1]);
+ for(const d of HVDC){const A=NI[d.a],B=NI[d.b];const poly=[[A.x,A.z],...d.via.map(v=>P(...v)),[B.x,B.z]];const q0=[[A.hx,A.hz],...poly.slice(1,-1),[B.hx,B.hz]];let len=0;for(let i=1;i<q0.length;i++)len+=Math.hypot(q0[i][0]-q0[i-1][0],q0[i][1]-q0[i-1][1]);
   const L={a:A,b:B,kv:'HVDC',rating:d.cap,b_:6*10/len,len,name:d.name,planned:d.planned,flow:0,mode:'dc'};
   L.poly=poly;L.parts=route(poly,'dc',.1,1.8,{line:L});if(d.planned)L.parts.forEach(p=>{p.m.material.uniforms.uCol.value.setHex(0x7d8a90);p.m.material.uniforms.uFlow.value=0});lines.push(L)}
  // offshore wind export cables and interconnector cables
  for(const s of SITES.filter(s=>s.t==='off')){const n=NI[s.n];s.parts=route([[s.x,s.z],[n.x,n.z]],'dc',.06,1,{site:s});cables.push({site:s,dir:1})}
  for(const s of SITES.filter(s=>s.t==='ic')){const n=NI[s.n];s.parts=[...route([[s.cx,s.cz],[s.x,s.z]],'dc',.08,1.5,{site:s}),...route([[s.x,s.z],[n.x,n.z]],'ug',.06,1,{site:s})];cables.push({site:s,dir:1})}
+ joinSites();
  // pylons: lattice towers, hidden when zoomed out
  const pg=merge([new THREE.CylinderGeometry(.02,.08,1,4).translate(0,.5,0),new THREE.BoxGeometry(.5,.04,.04).translate(0,.95,0),new THREE.BoxGeometry(.34,.035,.035).translate(0,.78,0)]);
  const pm=std(0x7c838b,{metalness:.3}),m=new THREE.Matrix4();
@@ -460,7 +461,7 @@ const loadColor=(f,out)=>f<.6?out.copy(cLo).lerp(cMid,f/.6):out.copy(cMid).lerp(
 
 /* ---------- labels: few, zoom-aware, never overlapping ---------- */
 const labelsEl=$('labels'),labels=[];
-const APPVER='0.19.3';   // the release number, shown in the menu and About; matches CHANGELOG.md
+const APPVER='0.19.4';   // the release number, shown in the menu and About; matches CHANGELOG.md
 let LBLF=null,FOGX=0;   // when set (by the journey), decides which labels show
 function addLabel(text,cls,pos,prio,show){const el=document.createElement('div');el.className='lb '+cls;el.textContent=text;labelsEl.appendChild(el);const L={el,pos,prio,show,vis:false,w:0,h:0,text,cls};labels.push(L);return L}
 const v3=new THREE.Vector3(),placed=[];
@@ -519,7 +520,7 @@ function renderCard(){const c=$('card'),b=$('cardBody');if(!selected){c.hidden=t
   ${S_.status?`<div class="kv"><span>Status</span><b>${stName[S_.status]}</b></div>`:''}
   ${HOWL[S_.t]&&S_.status!=='closed'?`<p><b>How it works:</b> ${S_.sub==='ps'?HOWL.ps:HOWL[S_.t]}</p>`:''}${S_.note?`<p>${esc(S_.note)}</p>`:''}${S_.cl?'<p class="mute">A regional cluster of many sites, shown as one.</p>':''}
   ${state.scen==='live'&&S_.t!=='coal'?(S_.t==='ic'?'<p class="mute">Live flow on this link from Elexon.</p>':`<p class="mute">Live national ${esc(T.name.toLowerCase())} output, shared across sites by capacity.</p>`):''}
-  <p class="mute">${S_.t==='off'?'Export cable runs under the sea to ':S_.t==='ic'?'Subsea cable lands and runs underground to ':'Connects to '}${esc(NI[S_.n].name)} substation.</p>`}
+  <p class="mute">${S_.t==='off'?'Export cable runs under the sea to ':S_.t==='ic'?'Subsea cable lands and runs underground to ':'Connects to '}${esc(NI[S_.n].name)} substation${S_.t==='off'||S_.t==='ic'||S_.status==='closed'?'':`${JOIN_OH.has(S_.t)?' by overhead line':' by underground cable'}. The route drawn is an example`}.</p>`}
  else if(S_.kv!==undefined){const f=Math.abs(S_.flow),from=S_.flow>=0?S_.a:S_.b,to=S_.flow>=0?S_.b:S_.a,ld=f/S_.rating*100;
   h=`<div class="ct" style="--c:#${new THREE.Color(STYLE[S_.mode==='dc'?'ss':S_.mode].c).getHexString()}"><i></i>${S_.kv==='HVDC'?gw_('hvdc','High-voltage DC link')+', subsea':`${gw_('voltage',S_.kv+' kV')} ${S_.mode==='ug'?'underground cable':'overhead line'}`}</div><h2>${esc(S_.name||S_.a.name+' – '+S_.b.name)}</h2>
   ${S_.planned?'<p>Under construction: a subsea cable to carry Scottish power to the north of England.</p>':`
@@ -600,7 +601,7 @@ function start(data){
  if(data&&data.scen&&SCEN[data.scen]){Object.assign(state,data);if(typeof state.labels!=='string')state.labels='key';if(!state.lf||!('oh'in state.lf))state.lf={oh:1,ug:1,ss:1}}
  const terr=buildTerrain();
  SITES=RAW.map(([t,name,lon,lat,mw,o])=>({t,name,lon,lat,mw,...o}));
- const nearestNode=(x,z)=>nodeList.reduce((b,n)=>(n.x-x)**2+(n.z-z)**2<(b.x-x)**2+(b.z-z)**2?n:b);
+ const nearestNode=(x,z)=>nodeList.reduce((b,n)=>((n.hx??n.x)-x)**2+((n.hz??n.z)-z)**2<((b.hx??b.x)-x)**2+((b.hz??b.z)-z)**2?n:b);
  for(const c of CITIES){const[x,z]=P(c[1],c[2]);c.node=nearestNode(x,z).id}
  buildCities();
  SITES.sort((a,b)=>(a.t==='on'||a.t==='sol')-(b.t==='on'||b.t==='sol'));
@@ -644,7 +645,7 @@ function start(data){
   const zoom=camera.position.distanceTo(controls.target);pylons.mesh.visible=!!state.lf.oh&&zoom<75;
   const anim=state.flow&&!reduce;
   if(anim){for(const l of lines){if(l.planned)continue;const f=l.flow/l.rating,v=Math.abs(l.flow)>5?Math.sign(f)*(.15+1.4*Math.min(Math.abs(f),1.3))*dt:0;for(const p of l.parts)p.m.material.uniforms.uOff.value+=v}
-   for(const c of cables){const s=c.site,f=s.mw?s.out/s.mw:0,v=(s.t==='off'?1:-1)*Math.sign(f)*(.15+1.2*Math.abs(f))*dt*(Math.abs(s.out)>5?1:0);for(const p of s.parts)p.m.material.uniforms.uOff.value+=s.t==='ic'?-v:v}
+   for(const c of cables){const s=c.site,f=s.mw?s.out/s.mw:0,v=(s.t==='ic'?-1:1)*Math.sign(f)*(.15+1.2*Math.abs(f))*dt*(Math.abs(s.out)>5?1:0);for(const p of s.parts)p.m.material.uniforms.uOff.value+=s.t==='ic'?-v:v}
    spinTurbines(time,(state.wind/100)*4.5)}else if(frame===1)spinTurbines(0,0);
   for(const e of emitters){const a=state.f[e.site.t]?clamp(e.site.out/e.site.mw,0,1):0;for(const sp of e.parts){let t=anim?(sp.userData.ph+time*.25)%1:sp.userData.ph;sp.position.set(e.pos.x+t*.8*e.sz,e.pos.y+t*2.2*e.sz,e.pos.z-t*.4);const s=(.3+t*1.1)*e.sz;sp.scale.set(s,s,s);sp.material.opacity=a*(1-t)*.75;sp.visible=a>.02}}
   if(selected&&selected.kv!==undefined){const L=selected;lineLbl.el.textContent=`${fmt(Math.abs(L.flow))} MW`;lineLbl.w=0;lineLbl.pos.set((L.a.x+L.b.x)/2,2,(L.a.z+L.b.z)/2)}

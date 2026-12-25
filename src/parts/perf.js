@@ -32,7 +32,7 @@ function buildLineBatches(){const P=allParts(),W=Math.max(2,P.length*2),flt=rend
     void main(){float d=distance(cameraPosition,ctr);float r=max(aI.y,d*uPix*aI.z*.5);vec3 c=ctr+arm*(1.-smoothstep(16.,38.,d));vUv=uv;vN=normal;vId=aI.x;vRep=aI.w;gl_Position=projectionMatrix*viewMatrix*vec4(c+normal*r,1.);}`,
    fragmentShader:`uniform sampler2D uT;uniform float uW,uDash,uAmb;uniform vec3 uGlow;varying vec2 vUv;varying vec3 vN;varying float vId,vRep;
     void main(){float id=floor(vId+.5);vec4 A=texture2D(uT,vec2((id*2.+.5)/uW,.5)),B=texture2D(uT,vec2((id*2.+1.5)/uW,.5));if(B.g<.5)discard;
-     float x=vUv.x*vRep;if(uDash>0.&&fract(x*1.5)>.62)discard;float s=fract(x*.5-B.r);float p=step(.78,s)*A.a;float l=.62+.38*max(dot(normalize(vN),normalize(vec3(-.4,.85,.5))),0.);float nt=1.-uAmb;
+     float x=vUv.x*vRep;if(uDash>0.&&fract(x*3.)>.62){gl_FragColor=vec4(vec3(.2,.13,.08)*(.35+.65*uAmb),1.);return;}float s=fract(x*.5-B.r);float p=step(.78,s)*A.a;float l=.62+.38*max(dot(normalize(vN),normalize(vec3(-.4,.85,.5))),0.);float nt=1.-uAmb;
      float hi=B.b;gl_FragColor=vec4(A.rgb*l*uAmb*(.85+.15*p)*(1.+.12*hi)+p*uGlow*(.55+nt)+uGlow*nt*.16+pow(max(vN.y,0.),8.)*.18*A.rgb*uAmb+hi*vec3(1.,.93,.75)*(.06+.12*nt),1.);}`});
   const me=new THREE.Mesh(geo,m);me.frustumCulled=false;scene.add(me);mesh[st]=me}
  LB={P,data,tex,flt,mesh};syncLines()}

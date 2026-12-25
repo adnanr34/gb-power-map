@@ -74,7 +74,7 @@ rep("uniform vec3 uCol;uniform float uRep,uOff,uDash,uFlow,uDim;varying vec2 vUv
 rep("gl_FragColor=vec4(uCol*(uDim+(1.-uDim)*p)+p*.12,1.);",
     "float l=.62+.38*max(dot(normalize(vN),normalize(vec3(-.4,.85,.5))),0.);gl_FragColor=vec4((uCol*(uDim+(1.-uDim)*p)+p*.18)*l+pow(max(vN.y,0.),8.)*.25,1.);")
 rep("const STYLE={oh:{c:0xf4e7c1,dash:0},ug:{c:0xe08a4b,dash:1},ss:{c:0x4fd6e8,dash:1}};", "const STYLE={oh:{c:0xfff6dc,dash:0},ug:{c:0xf0843f,dash:1},ss:{c:0x18bcd6,dash:1}};")
-rep("new THREE.TubeGeometry(curve,Math.max(6,Math.ceil(len*3)),1,4,false)", "new THREE.TubeGeometry(curve,Math.max(6,Math.ceil(len*3)),1,8,false)")
+rep("new THREE.TubeGeometry(curve,Math.max(6,Math.ceil(len*(style==='ug'?7:3))),1,4,false)", "new THREE.TubeGeometry(curve,Math.max(6,Math.ceil(len*(style==='ug'?7:3))),1,style==='ug'?5:8,false)")
 rep("const pm=std(0x7c838b,{metalness:.3}),m=new THREE.Matrix4();", "const pm=toy(0x9aa3ab,{roughness:.5}),m=new THREE.Matrix4();")
 rep("const sg=new THREE.CylinderGeometry(.3,.3,.14,6).translate(0,.07,0),sm=std(0xa7acb0),tg=new THREE.BoxGeometry(.2,.2,.2).translate(0,.24,0);",
     "const sg=hexCap(.3,.05,.04,24).translate(0,.13,0),sm=toy(0xd9dde0),tg=rbox(.22,.22,.22,.05).translate(0,.13,0);")
@@ -115,11 +115,11 @@ rep(" buildCities();\n", " buildCities();plazaNodes();\n")
 rep("uniform vec3 uCol;uniform float uRep,uOff,uDash,uFlow,uDim;varying vec2 vUv;varying vec3 vN;", "uniform vec3 uCol,uGlow;uniform float uRep,uOff,uDash,uFlow,uDim;varying vec2 vUv;varying vec3 vN;")
 rep("gl_FragColor=vec4((uCol*(uDim+(1.-uDim)*p)+p*.18)*l+pow(max(vN.y,0.),8.)*.25,1.);", "gl_FragColor=vec4(uCol*l*(uDim+(1.-uDim)*p)+p*uGlow*.55+pow(max(vN.y,0.),8.)*.18*uCol,1.);")
 rep("uFlow:{value:1},uDim:{value:.78}}", "uFlow:{value:1},uDim:{value:.85},uGlow:{value:new THREE.Color()}}")
-rep("const STYLE={oh:{c:0xfff6dc,dash:0},ug:{c:0xf0843f,dash:1},ss:{c:0x18bcd6,dash:1}};", "const STYLE={oh:{c:0xd3d6d1,g:0xffffff,dash:0},ug:{c:0x8a6a48,g:0xffc27a,dash:1},ss:{c:0x7fb2c9,g:0xb8f3ff,dash:0}};")
+rep("const STYLE={oh:{c:0xfff6dc,dash:0},ug:{c:0xf0843f,dash:1},ss:{c:0x18bcd6,dash:1}};", "const STYLE={oh:{c:0xd3d6d1,g:0xffffff,dash:0},ug:{c:0xffe9c4,g:0xffc27a,dash:1},ss:{c:0xc9f7ff,g:0xb8f3ff,dash:0}};")
 # v0.13: sea cables thinner than land lines
-rep("function tubePart(pts,style,r,minPx,owner){", "function tubePart(pts,style,r,minPx,owner){if(style==='ss'){r*=.6;minPx*=.65}")
+rep("function tubePart(pts,style,r,minPx,owner){", "function tubePart(pts,style,r,minPx,owner){if(style==='ss'){r*=.6;minPx*=1.6}if(style==='ug')minPx*=1.5;")
 rep("m.uniforms.uDash.value=STYLE[style].dash;", "m.uniforms.uDash.value=STYLE[style].dash;m.uniforms.uGlow.value=new THREE.Color(STYLE[style].g);")
-rep("const y=(x,z,land)=>land?groundY(x,z)+.06:-.14;", "const y=(x,z,land)=>land?groundY(x,z)+.035:Math.min(groundY(x,z)+.03,-.06);")
+rep("const y=(x,z,land)=>land?groundY(x,z)+.06:-.14;", "const y=(x,z,land)=>land?Math.max(groundY(x,z),groundY(x+.07,z),groundY(x-.07,z),groundY(x,z+.07),groundY(x,z-.07))+.04:Math.min(groundY(x,z)+.03,-.06);")
 rep("L.parts=route([[A.x,A.z],[B.x,B.z]],L.mode,kv===400?.11:.065,kv===400?2.2:1.2,{line:L});", "L.parts=route([[A.x,A.z],[B.x,B.z]],L.mode,kv===400?.062:.03,kv===400?2.4:1.1,{line:L});")
 rep("L.parts=route(poly,'dc',.1,1.8,{line:L});", "L.parts=route(poly,'dc',.06,1.5,{line:L});")
 rep("s.parts=route([[s.x,s.z],[n.x,n.z]],'dc',.06,1,{site:s})", "s.parts=route([[s.x,s.z],[n.x,n.z]],'dc',.04,.9,{site:s})")
@@ -133,11 +133,11 @@ t = t[:a] + """ const SG=subGeos(),grav=toy(0xb7b1a3,{roughness:1,envMapIntensit
  const SMAT={slab:SM.conc2,lawn:SM.lawn,grav,fence:st,dark:dk,white:SM.white,steel:st,hut,win:SM.win,roof:SM.roof};
  const subs=SG.map(([k,g])=>[g,SMAT[k]]).map(([g,mt])=>{const im=new THREE.InstancedMesh(g,mt,nodeList.length);im.castShadow=im.receiveShadow=true;scene.add(im);return im});
  const sm4=new THREE.Matrix4(),sq=new THREE.Quaternion(),se=new THREE.Euler(),sv=new THREE.Vector3(1,1,1).multiplyScalar(SIZE.sub);
- for(const n of nodeList){let y=groundY(n.x,n.z);for(const[a,b]of[[.3,0],[-.3,0],[0,.25],[0,-.25]])y=Math.max(y,groundY(n.x+a,n.z+b));y=Math.max(y,.1);
-  sm4.compose(new THREE.Vector3(n.x,y,n.z),sq.setFromEuler(se.set(0,hash(n.x,n.z)*Math.PI,0)),sv);subs.forEach(im=>im.setMatrixAt(n.i,sm4));
+ for(const n of nodeList){const y=subY(n);
+  sm4.compose(new THREE.Vector3(n.x,y,n.z),sq.setFromEuler(se.set(0,subRot(n),0)),sv);subs.forEach(im=>im.setMatrixAt(n.i,sm4));
   const h=new THREE.Mesh(new THREE.CylinderGeometry(.42,.42,1.1,6).translate(0,.35,0),hitMat);h.position.set(n.x,y,n.z);h.userData.node=n;scene.add(h);hits.push(h);""" + t[b:]
 a = t.index('/* ---------- cables and lines ---------- */')
-t = t[:a] + part('grid.js') + t[a:]
+t = t[:a] + part('grid.js') + part('joins.js') + t[a:]
 # night lighting: continuous time of day from the viewer's clock, night lights, dimmer lines at night
 a = t.index('const MOODS='); b = t.index('\n', t.index('function setMood(', a))
 t = t[:a] + part('night.js') + part('weather.js') + t[b:]
@@ -205,7 +205,7 @@ rep("heat:true,ci:false,tilt:true,", "heat:true,ci:false,style:'mini',tilt:true,
 rep("if(state.tilt===undefined)state.tilt=true;", "if(state.tilt===undefined)state.tilt=true;if(state.style==='flat')state.style='cel';if(state.style!=='cel')state.style='mini';")
 rep("buildTV();buildLite();", "buildTV();buildLite();setStyle(state.style,true);")
 rep(" $('tilt').onchange=e=>{state.tilt=e.target.checked;snap()};", " $('tilt').onchange=e=>{state.tilt=e.target.checked;snap()};$('styleMode').onchange=e=>setStyle(e.target.value);")
-rep(" SITES.forEach(s=>{buildSite(s);"," declump();flattenSites();clearYards();SITES.forEach(s=>{buildSite(s);")
+rep(" SITES.forEach(s=>{buildSite(s);"," declump();nodesOut();flattenSites();clearYards();SITES.forEach(s=>{buildSite(s);")
 assert 'tiles.' not in t, 'hex tiles left'
 assert 'postScene' in t and 'PX=' not in t, 'leftover pixel code'
 rep("buildLineBatches();mergeByType();", "buildLineBatches();mergeByType();buildBatteries();buildHome();")
