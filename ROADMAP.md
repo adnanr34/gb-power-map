@@ -1,13 +1,13 @@
 # Roadmap
 
-## Proposed priorities · 24 December 2026
+## Current priorities after v0.19.1
 
-Use [TEAM](TEAM.md) for approvals and [HANDOVER](HANDOVER.md) for current work. This proposal keeps the release commitments below. Historical sections include “Done”, “Design review prompt”, “Also done 2026-12-21” and “Why this order”. Completed release narratives and the original trial brief document earlier decisions. Carry forward outstanding items. The v0.20.0 plan, checks A–C, real visitor testing and v1.0 commitments remain active. No new development is authorised here.
+Use [TEAM](TEAM.md) for approvals and [HANDOVER](HANDOVER.md) for current work. The release commitments below still apply. Historical sections include “Done”, “Design review prompt”, “Also done 2026-12-21” and “Why this order”. Completed release narratives and the original trial brief document earlier decisions. Carry forward outstanding items. The v0.20.0 plan, checks A–C, real visitor testing and v1.0 commitments remain active. No new development is authorised here.
 
-1. **Pembroke only, proposed v0.19.1 improvement.** [Review the published site](https://github.com/adnanr34/gb-power-map/issues/3) and [the rebuilt winner](https://github.com/adnanr34/gb-power-map/issues/6) separately. Claude integrates and optimises after approval. ChatGPT independently reviews the actual candidate. Preserve the five-unit silhouette, terrain, coast, night lighting, selection and gas filter at far, middle and close zoom. Show matched phone and desktop views in all three styles by day and night. Measure load size, drawing cost and frame times against PR 1, including a real older phone where available. Report missing evidence. Avoid new downloads. Run item 112 checks for Pembroke, A in full and B as specified below. Leave shared gas work open. If performance or integration falls short, keep PR 1 live and proceed to visitor testing.
-2. **Interface and exploration.** After the trial, watch 3–5 real visitors using [PANEL](PANEL.md). Feed difficulties into v0.20.0. [Compare three layouts](https://github.com/adnanr34/gb-power-map/issues/2) before committing to a redesign. Measure the [80% exploration target](DESIGN_SYSTEM.md) and subject visibility separately. Keep live controls, search, energy mix and return paths. Protect the 90% tap and click goal, connected visible lines, slow loading test and C audit. Split broad redesign work if needed. Keep v1.0 focused on its existing gates.
+1. **Pembroke v0.19.1 shipped.** [PR 8](https://github.com/adnanr34/gb-power-map/pull/8) integrated and optimised Model B at Pembroke only. The owner verified the live result. Shared gas work, physical-device speed and wider rollout remain separate. See [current responsibilities](HANDOVER.md#current-responsibilities).
+2. **Interface and exploration.** After the trial, watch 3–5 real visitors using [PANEL](PANEL.md). Feed difficulties into v0.20.0. [Compare three layouts](https://github.com/adnanr34/gb-power-map/issues/2) before committing to a redesign. Measure the [80% exploration aim](DESIGN_SYSTEM.md) and subject visibility separately. Keep live controls, search, energy mix and return paths. Protect the 90% tap and click goal, connected visible lines, slow loading test and C audit. Split broad redesign work if needed. Keep v1.0 focused on its existing gates.
 3. **Journey.** Fix observed barriers before v1.0. For later changes test one action with a visible consequence, replacing words and taps. Preserve the kitchen opening and ending, optional explanations, camera continuity, keyboard, reduced motion, 2D and settings restoration.
-4. **Wider models and landscape.** After v1.0, revisit the shared gas trial including Staythorpe, then nuclear. Approve one family at a time against [Model B](DECISIONS.md). Check terrain, roads, planting, lighting and line ends with each site. Stage wider vegetation, weather and seasonal detail within the speed budget. Use live behaviour only where supported.
+4. **Wider models and landscape.** Claude Code leads phases 5 and 6 together. Plan Staythorpe as the first combined pilot alongside interface planning. Keep broader gas and nuclear rollout after v1.0 unless the owner changes priorities. Approve one family at a time against [Model B](DECISIONS.md). Check terrain, roads, planting, lighting and line ends with each site. Stage wider vegetation, weather and seasonal detail within the speed budget. Use live behaviour only where supported.
 5. **Future Network.** [Research two projects](https://github.com/adnanr34/gb-power-map/issues/4) in parallel when authorised. Follow [the source register](DATA_SOURCES.md). After v1.0, use item 14 for a fixed-camera comparison from today through 2050, with status, dates, uncertainty and a return to the prior live view. Reuse the timeline for history (15). Later compare published scenarios, constraints and delays without inferring local routes. Keep Build your own mix separate, clearly simulated and resettable.
 
 Revisit visitor feedback, accessibility and speed at every planning meeting. Preserve all named backlog items and dependencies below. The owner chooses the order after v1.0.
@@ -46,14 +46,14 @@ Typical tasks: "Where does my power come from right now?", "Is now a good time t
 ### C. Every five items
 Done 2026-12-20 with the v0.10.0 release (see item 9) and 2026-12-21 with v0.15.0 (speed the same as v0.14.0: about 2.0 million triangles and 360–410 draw calls in the normal view; zero accessibility issues on 14 screens at desktop and phone sizes), and 2026-12-22 with v0.16.0 (about 2.1 million triangles and 370–420 draw calls in the normal view; 10 screens audited at desktop and phone sizes, one button label fixed, now zero issues), and 2026-12-22 with v0.17.0 (speed the same as v0.16.0, about 2.0–2.1 million triangles and 370–420 draw calls in the normal view; 15 screens audited at desktop and phone sizes, one faint table fixed, now zero issues). Next due with v0.20.0 (later dates are in the release plan). A full check-up like item 1: speed on desktop and phone against the baseline, a full accessibility audit, and a review of the whole site as a first-time visitor.
 
-## Release plan (updated 2026-12-23)
+## Release plan
 
 The team in `TEAM.md` looks after this plan: it says what counts as a release, holds the v1.0 goal, and reviews the direction at the start and end of every release. If a release proves too big for one development session, split it rather than dropping checks.
 
 ### The way to v1.0
 | Next | Goal | Covers |
 |---|---|---|
-| **Proposed v0.19.1, awaiting approval** | Review the published Pembroke change and remaining work on item 112 | PR 1 was unnumbered. Shared gas changes and full release checks remain outstanding. |
+| **v0.19.1 published** | Pembroke Model B | Shared gas changes excluded. See [release evidence](HANDOVER.md#verified-starting-point). |
 | **Real people try it** | See what trips up three to five real people | The six questions at the end of `PANEL.md`. The owner runs this; nothing is built |
 | **v0.20.0 Easy to explore** | Select what you meant to, and see every line | 41, 64, 66, 42, a loading test on a slow connection, and what tripped up real people |
 | **v1.0.0** | The v1.0 goal in `TEAM.md` is met | Nothing new: checks A, B and C all pass on one version |
@@ -438,7 +438,7 @@ Check C is next due with v0.20.0, then with v1.0.0.
 
    **Keep up to date:** the cost in the last scene comes from `CAPS` in `ride.js`. Ofgem's price for April to June 2027 should be out in late February 2027; add it before 31 March, or the words will name an old price's months.
 
-   **Original v0.19.1 model trial brief** (see proposed narrower scope above) (improvement; agreed with the owner, 2026-12-23). Testing: A in full with extra focus on speed; B in full for the older-phone, curious-adult and colour-blind visitors. **Suggested model: Opus** (model work).
+   **Original v0.19.1 model trial brief** (see published scope above) (improvement; agreed with the owner, 2026-12-23). Testing: A in full with extra focus on speed; B in full for the older-phone, curious-adult and colour-blind visitors. **Suggested model: Opus** (model work).
    Progress on 24 December: Pembroke only was published in [PR 1](https://github.com/adnanr34/gb-power-map/pull/1). The earlier comparison included Staythorpe. No wider rollout has been authorised.
 
    - [ ] 112. **More solid, less like plastic**, on Pembroke and the shared gas station only (Staythorpe is a good one to look at): soft shading in corners, under roofs and where walls meet the ground, worked out in Blender or by script and stored in the model; and slight colour variation and weathering

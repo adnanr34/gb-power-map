@@ -86,4 +86,4 @@ The site is built from the files in `src/` (`python3 src/tools/build.py` writes 
 
 ## For the owner
 
-Each release starts with a fresh ChatGPT planning session. You choose the scope and design. The builder explains the work and waits for your separate go-ahead. The other assistant reviews the work and rechecks corrections. You decide whether to publish. Reuse the [short planning prompt](HANDOVER.md#reusable-planning-prompt) each time. We maintain the [Next Session Brief](HANDOVER.md#next-session-brief) and supply short, task-specific prompts for each handover. See [the release workflow](TEAM.md).
+Choose the scope and design, then give the builder the go-ahead. The same assistant handles routine checks and fixes and brings you a preview. You decide whether to accept it and separately whether to publish. Independent review is reserved for high-risk changes or your request. Continue in the same chat or use the [short planning prompt](HANDOVER.md#reusable-planning-prompt) when starting elsewhere. See the [release workflow](TEAM.md#release-workflow).

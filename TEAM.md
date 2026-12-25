@@ -4,35 +4,33 @@ Set up on 2026-12-23 at the owner's request. The team checks the direction at th
 
 ## Release workflow
 
-At every transition provide a [short, ready-to-paste prompt](HANDOVER.md#ready-to-paste-prompts) pointing to the complete brief and relevant task record. Include any missing context directly. A review prompt always names the exact candidate.
+**One builder owns the work from proposal to verification.** Keep routine work in the same session. Use a new session when context is lost, the owner asks or someone else actually needs to take over. The owner should never have to relay technical discussions, compose prompts or approve the same decision twice.
 
-The Product Owner has final say on design, scope, spending, merge and publication. ChatGPT/Codex leads product planning, creative direction, interface and user experience, interactive storytelling and Future Network design and research. Claude Code leads 3D modelling, landscape integration, architecture, data integration and performance. Either implements within its brief. The other assistant reviews independently. Split mixed work into separately owned changes so nobody reviews their own work.
+ChatGPT/Codex leads product planning, creative direction, interface design, storytelling and Future Network research. Claude Code leads infrastructure models, landscape, architecture, data integration and performance. Either can build within the agreed scope. The Product Owner decides scope, design, spending, rollout, merge and publication.
 
-Apply this sequence to every release, including improvements and urgent repairs. The sole exception is the exact emergency restoration below. Scale the paperwork to the change. Keep approvals, independent review and checks intact.
+### From idea to release
 
-1. Open a fresh ChatGPT planning session. Read [the Next Session Brief](HANDOVER.md) and verify GitHub and the live version.
-2. Review the roadmap, open issues, pull requests, prior lessons and real feedback. Run the start meeting below.
-3. Propose one visitor outcome, version, scope, exclusions, responsibilities, risks, measurable acceptance criteria and tests. Include the case against.
-4. Stop for the owner's scope approval. Return for approval if scope changes.
-5. For visual changes show comparable concepts, recommend one and record the owner's design choice. Use existing renders or mock-ups before coding. A coded trial needs its own approved scope.
-6. Give the owner a short [development prompt](HANDOVER.md#ready-to-paste-prompts) for a fresh session with the chosen builder. The builder must explain the changes, files affected, checks and uncertainties in plain English and wait for a separate owner go-ahead before editing. Planning approval alone is insufficient.
-7. Start a dedicated branch from current main. Record its base, owner and files on the issue. Keep prototypes intact. Coordinate parallel tasks and serialize shared edits. Never push directly to main or use the snapshot data branch.
-8. Update the version and draft changelog, build from source, test and open a pull request with the preview evidence required for that change and any gaps. Share private links with the owner directly. Follow [design checks](DESIGN_SYSTEM.md) and [roadmap A–C](ROADMAP.md). Keep audit builds out of the release.
-9. Supply a fresh, read-only review prompt for the other assistant. Compare the exact candidate with its base, reproduce tests and inspect rendered views where applicable. Report defects by impact with file, reproduction steps and evidence. Separate preferences and unknowns. Automated reviews and simulations supplement this review.
-10. Give the owner a return prompt for the original development session. There the builder resolves agreed findings, records dispositions, retests and refreshes the preview. The builder supplies a second short review prompt with the new commit and previous findings. The other assistant rechecks the fixes and final diff in a fresh read-only session and returns findings with a prompt for the original builder. Repeat after further edits. If main moves, reconcile it, rebuild combined source and repeat affected checks and review.
-11. Present the final commit, preview, acceptance results, unresolved risks and rollback plan to the owner. Stop for acceptance. Failed or missing required checks stay open.
-12. Obtain explicit permission to merge and publish that revision. Acceptance alone is insufficient. A changed candidate needs renewed approval. Merge only the approved PR. Treat a main merge as a Pages deployment. Public mirrors and tags require explicit coverage too.
-13. Verify Pages against the merged revision as described in [CLAUDE.md](CLAUDE.md). If it fails, report the difference, keep the release open and propose a fix or revert through an approved PR.
-14. Hold the end meeting. Record the merged commit, deployment evidence and remaining work. Put deployment URL, time, checks, results, lessons and follow-ups on the release issue promptly. Include planned documentation, roadmap, changelog and handover changes in the release PR at step 8. Batch routine post-release records, including the final commit link, into the next reviewed PR. Correct material inaccuracies promptly through an owner-approved PR. Request the owner's verification.
-15. Once verified, provide the reusable planning prompt for the next fresh ChatGPT planning session. Stop here.
+1. **Agree the outcome.** Check main, the live app, open issues and PRs, prior decisions and real feedback. Run the start panel below internally. Recommend one outcome, exclusions, risks and measurable checks. Show comparable concepts where helpful. Record the owner's scope and design choices. Before building, explain the changes and uncertainties in plain English and wait for the owner's explicit go-ahead. Planning alone does not authorise development. Carry forward decisions already made.
+2. **Build and check.** Use a dedicated branch from current main. Record the base, builder and files in scope. Preserve prototypes and the data branch. Never push directly to main. For parallel work, isolate changes, coordinate shared files and rebuild generated output from combined source. If main changes, check for conflicts and repeat affected tests. Keep audit builds private.
+3. **Finish the work.** Update the version and draft changelog for app releases. Build from source, verify clean regeneration, run [roadmap checks](ROADMAP.md) A in full, B at the specified depth and C when due, plus item checks. Fix in-scope defects and retest without waiting for another planning round. Apply the review rule below. Bundle remaining choices in one plain-English recommendation. Ask again only for a meaningful change to scope, cost, design or risk, a genuine blocker or an outstanding approval.
+4. **Show the result.** Provide the [required preview](DESIGN_SYSTEM.md), exact candidate, results, gaps and rollback plan. Separate measured results from simulations. Failed or missing checks stay visible. Record acceptance. If the owner requests changes, update the same branch and preview and highlight what changed. Preserve all unaffected decisions.
+5. **Publish only with permission.** Obtain permission before posting on GitHub. Use a pull request. Keep AI model names and IDs out of commit messages. Acceptance or positive feedback alone never authorises merging or publishing. Require explicit owner permission for the exact candidate and intended destination. Recheck base and head immediately before merging. Stop on drift. Reconcile the changes, rerun affected checks and renew approval for a changed candidate. A main merge deploys Pages. Tags and public mirrors need separate authority.
+6. **Verify and finish.** Follow [CLAUDE.md](CLAUDE.md) to check Pages and the live feature. Report discrepancies and propose a repair or restoration if needed. Record the URL, time, merged commit, evidence, gaps and lessons in the authorised task record or chat. Run the end panel internally. Include planned documentation in the release PR and batch final links and routine updates into the next suitable change. After owner verification, stop. No automatic next task or handover.
 
-For documentation alone, check links, consistency and changed paths. No app version bump or application release. Keep independent review and owner merge approval. Verify that the served application stays unchanged after merge.
+**Documentation only.** A direct request to update documents authorises drafting those changes. Check links, consistency and changed paths. Skip the application build, version bump, simulated release meetings and routine second review. Keep GitHub and merge permissions. After a documentation merge verify that the served application is unchanged.
+
+### When to seek a second opinion
+
+- **Default:** the builder checks routine work, including documentation, layout, individual model or landscape changes and local fixes. A large diff alone does not trigger review.
+- **Exception:** use an independent read-only review for high-risk changes such as electricity calculations, live data integrity, major shared architecture, or when the owner requests it. Identify the specific risk early. If the other assistant is unavailable, explain the remaining risk once and recommend a way forward. Only the owner can waive that review. Record the waiver for that change only. Never present an automated check as independent review.
+- **One pass:** the other assistant reviews the exact base and candidate, tests the relevant behaviour and returns one ranked report with evidence, reproduction steps and unknowns. The builder owns fixes, records outcomes and reruns affected checks. Defer preferences and unrelated ideas. A further review is limited to a material unresolved or newly introduced high risk, or an explicit owner request. Never restart the full cycle for routine corrections. Escalate an unresolved decision once with a recommendation.
+- **Only hand over when needed.** Use [one short prompt](HANDOVER.md#ready-to-paste-prompts) if work actually changes hands. Read shared records directly. Never require a return prompt just to continue.
 
 ## Emergency restoration only
 
 If the live app breaks, identify the failure, last verified commit and impact of reverting. Obtain one explicit owner instruction to restore and publish that exact version. On a dedicated branch from current main restore only the application and its matching assets and source. Verify the rebuilt output against that version, preserve unrelated work and merge only the dedicated restoration PR. Stop if the target, scope or base changes or an exact match fails. Never bypass repository protections.
 
-Verify Pages immediately, record the incident and evidence on the issue and supply the other assistant a short prompt for a fresh read-only review straight away. Review the restoration immediately after deployment. No new fixes, design changes or features qualify. Permanent repairs follow all 15 steps.
+Verify Pages immediately, record the incident and evidence, and arrange one immediate independent read-only review of the restoration. No new fixes, design changes or features qualify. Permanent repairs follow the normal workflow.
 
 ## Planning panel
 
@@ -102,6 +100,11 @@ The owner gets the result in the plain-English summary, with any changes to the 
 - Add each meeting to the log below in ten lines or fewer, newest first.
 
 ## Meeting log
+
+### After v0.19.1 — Simplify collaboration
+
+- The owner confirmed the published Pembroke map works. Physical-device benchmarking remains outstanding.
+- Keep routine testing and fixes with one builder. Reserve independent review for the risks above. The meetings below record earlier practice.
 
 ### 24 December 2026 — Owner decisions and Phase 0 record
 

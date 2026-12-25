@@ -1,6 +1,6 @@
 # Working on GB Power Map
 
-Follow the release sequence in [TEAM.md](TEAM.md) and supply [short prompts linked to the full brief](HANDOVER.md#ready-to-paste-prompts) at every transition. Planning and independent review are separate from development. Start with [README](README.md), [Claude's technical notes](CLAUDE.md), [roadmap](ROADMAP.md), [team process](TEAM.md) and [handover](HANDOVER.md). Check the latest main branch, open issues and pull requests before editing. Use the issue to identify the builder, reviewer and files in scope.
+Follow [TEAM.md](TEAM.md#release-workflow). Keep planning, implementation, checks and fixes with one builder where possible. Use [handover prompts](HANDOVER.md#ready-to-paste-prompts) only for a real transfer. Start with [README](README.md), [technical notes](CLAUDE.md), [roadmap](ROADMAP.md) and [handover](HANDOVER.md). Check current main, open issues and pull requests. Identify the builder, files in scope and any specific risk requiring independent review.
 
 Explain decisions in plain English. The owner chooses the design and authorises a release. A proposal, a prototype and permission to publish are separate decisions. For a review request, report findings without editing. Keep private conversations, keys and account information out of this public repository.
 

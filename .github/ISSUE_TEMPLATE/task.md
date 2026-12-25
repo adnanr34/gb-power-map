@@ -8,15 +8,13 @@ title: ''
 
 ## Scope and exclusions
 
-## Builder, independent reviewer and files in scope
+## Builder, files in scope and any high-risk change requiring review
 
 ## How we will check it
 
 - [ ] Describe an observable result
 - [ ] Record evidence, limitations and owner decisions
 
-## Handover
+## Current status
 
-Branch, latest commit, preview, pull request and next action:
-
-Record planning, development or read-only review mode, version, base commit, risks, owner approvals and pending decisions. Link the reviewed revision and test evidence. Supply the owner with a short prompt pointing to this record under the HANDOVER.md rules at each transition.
+Record the branch, base, latest commit, scope, risks, owner decisions, evidence, gaps and next action. Link the PR when available. Keep private preview URLs in chat. Use the prompt in HANDOVER.md only when transferring work.
