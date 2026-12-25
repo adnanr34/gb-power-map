@@ -112,10 +112,10 @@ function placeGo(p,fly=true){const o=placeObj(p);if(fly)flyTo(o.x,o.z,p[3]?30:22
 let SX=[],hits_=[],act=-1;
 function buildSearch(){SX=[];const add=(name,kind,c,go,extra='',w=0)=>SX.push({name,kind,c,go,w,l:plain(name+' '+extra)});
  REGIONS.forEach(r=>add(r[0],'Region','#2f8f6b',()=>{select(null);flyTo(r[1],r[2],r[3],r[0]==='All GB'?.62:.9)},'',1e6));
- SITES.forEach(s=>add(s.name,s.sub==='ps'?'Pumped storage':s.t==='ic'?`Interconnector to ${s.country}`:KIND[s.t],TYPES[s.t].c,()=>{if(!state.f[s.t]){state.f[s.t]=1;applyFilters();syncUI();snap()}flyTo(s.x,s.z,s.t==='off'||s.t==='ic'?30:20);select({site:s})},s.country||'',s.mw));
- CITIES.forEach(c=>add(c[0],'Town or city','#f2b33d',()=>{flyTo(c.x,c.z,26);select({city:Object.assign(c,{foot:1.1,y:groundY(c.x,c.z)})})},CITY_ALT[c[0]]||'',c[3]*1e3));
+ SITES.forEach(s=>add(s.name,s.sub==='ps'?'Pumped storage':s.t==='ic'?`Interconnector to ${s.country}`:KIND[s.t],TYPES[s.t].c,()=>{if(!state.f[s.t]){state.f[s.t]=1;applyFilters();syncUI();snap()}flyTo(s.x,s.z,s.t==='off'?26:14);select({site:s})},s.country||'',s.mw));
+ CITIES.forEach(c=>add(c[0],'Town or city','#f2b33d',()=>{flyTo(c.x,c.z,18);select({city:Object.assign(c,{foot:1.1,y:groundY(c.x,c.z)})})},CITY_ALT[c[0]]||'',c[3]*1e3));
  PLACES.forEach((p,i)=>add(placeName(p),p[3]?'City in Northern Ireland':'Town or city','#f2b33d',()=>placeGo(p),p[5]||'',p[3]?900:Math.max(1,200-i*.14)));add('Dublin','City in Ireland','#f2b33d',()=>placeGo(DUBLIN),'',900);
- nodeList.forEach(n=>add(n.name,'Substation','#a7acb0',()=>{flyTo(n.x,n.z,18);select({node:n})},'',0));
+ nodeList.forEach(n=>add(n.name,'Substation','#a7acb0',()=>{flyTo(n.x,n.z,14);select({node:n})},'',0));
  lines.filter(l=>l.name).forEach(l=>add(l.name,l.planned?'HVDC link (being built)':'HVDC link','#163a4e',()=>{flyTo((l.a.x+l.b.x)/2,(l.a.z+l.b.z)/2,Math.max(30,(l.len||30)*1.1),.75);select({line:l})},'',0))}
 const escR=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 function runSearch(){const q=plain($('q').value.trim());$('qClear').hidden=!q;
@@ -141,7 +141,7 @@ function cardUI(){let q=0;const go=()=>{cancelAnimationFrame(q);q=requestAnimati
 function cardDeco(){placeCard();const c=$('card'),ct=c.querySelector('.ct');c.style.setProperty('--c',ct?ct.style.getPropertyValue('--c'):'');
  const S_=selected;const T=S_&&S_.t&&S_.mw!==undefined&&TYPES[S_.t],i=T&&ct&&ct.querySelector('i');if(i){const b=document.createElement('span');b.className='badge';b.style.color=mixInk(T.c);b.innerHTML=MIXI(S_.t);i.replaceWith(b)}
  $('cardFly').hidden=!S_||(S_.x===undefined&&!(S_.a&&S_.b))}
-function cardFly(){const S_=selected;if(!S_)return;if(S_.x!==undefined)flyTo(S_.x,S_.z,S_.t==='off'||S_.t==='ic'?30:20);else if(S_.a)flyTo((S_.a.x+S_.b.x)/2,(S_.a.z+S_.b.z)/2,Math.max(26,(S_.len||20)*1.1),.75)}
+function cardFly(){const S_=selected;if(!S_)return;if(S_.x!==undefined)flyTo(S_.x,S_.z,S_.t==='off'?26:14);else if(S_.a)flyTo((S_.a.x+S_.b.x)/2,(S_.a.z+S_.b.z)/2,Math.max(26,(S_.len||20)*1.1),.75)}
 
 let hintT=0,hintUp=null;
 function hint(){clearTimeout(hintT);let seen=null;try{seen=localStorage.getItem('gbmap.hint')}catch(e){}if(seen)return;

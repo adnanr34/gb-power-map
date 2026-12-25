@@ -140,11 +140,11 @@ function siteLayout(s,sc){const t=s.t;
  if(t==='bio'||t==='coal'){const coal=t==='coal',n=coal?clamp(Math.round(s.mw/600),2,4):clamp(Math.round(s.mw/600),2,6),cols=Math.min(n,3),rows=Math.ceil(n/cols);
   return{n,cols,rows,w:Math.max(2*sc,cols*.62*sc+(coal?.5:1.0)*sc),d:rows*.62*sc+1.0*sc}}
  if(t==='hyd')return{w:1.9*sc,d:1.8*sc};
- if(t==='ic')return{w:1.7,d:1.4};
+ if(t==='ic')return{w:1.7*SIZE.site,d:1.4*SIZE.site};
  if(t==='bat'){const n=batN(s),cols=Math.ceil(Math.sqrt(n+1)),rows=Math.ceil((n+1)/cols);return{n:cols*rows-1,cols,rows,w:(cols*.46+.08)*sc,d:rows*.31*sc+.22*sc}}
  return null}
 // Hinkley Point C isn't making power yet, so its plot is a little smaller than its size on paper
-const siteScale=s=>Math.min(.4+Math.sqrt(s.mw)/34,1.6)*(s.name==='Hinkley Point C'?.86:1);
+const siteScale=s=>Math.min(.4+Math.sqrt(s.mw)/34,1.6)*SIZE.site*(s.status==='closed'?SIZE.closed:1)*(s.name==='Hinkley Point C'?.86:1);
 // starting point of each site: on the right kind of tile, and coastal plants slid inland
 function siteSpot(s){let[x,z]=P(s.lon,s.lat);const wantSea=s.t==='off',t=tileAt(x,z);
  if(!t||t.land===wantSea){const n=nearestTile(x,z,!wantSea);if(n){x=n.x;z=n.z}}
@@ -166,10 +166,12 @@ function onPlot(x,z){for(const p of PLAZAS)if(Math.hypot(x-p.x,z-p.z)<p.R+.05)re
   if(L.round?Math.hypot(u,v)<L.round+.05:Math.abs(u)<L.w/2+.05&&Math.abs(v)<L.d/2+.05)return true}return false}
 function polyHit(A,B){for(const P of[A,B])for(let i=0;i<4;i++){const[x1,z1]=P[i],[x2,z2]=P[(i+1)%4],nx=z2-z1,nz=x1-x2;let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;
   for(const[x,z]of A){const v=x*nx+z*nz;a0=Math.min(a0,v);a1=Math.max(a1,v)}for(const[x,z]of B){const v=x*nx+z*nz;b0=Math.min(b0,v);b1=Math.max(b1,v)}if(a1<b0||b1<a0)return false}return true}
+// corners of a plot that hang over the sea; a nudge avoids adding to them
+const wetN=(s,x,z)=>sitePoly(s,x,z,s.sc0).filter(([a,b])=>groundY(a,b)<.08).length;
 function declump(){const S=SITES.filter(s=>siteLayout(s,1));
- for(const s of S){const[x,z,sc]=siteSpot(s);s.x0=x;s.z0=z;s.ox=x;s.oz=z;s.sc0=sc}
- const dry=(x,z)=>groundY(x,z)>.1,cities=occupied.slice(),ok=(s,x,z)=>dry(x,z)&&Math.hypot(x-s.ox,z-s.oz)<2.5,R=s=>{const L=siteLayout(s,s.sc0);return L.round||Math.min(L.w,L.d)/2};
- for(let it=0;it<240;it++){let any=false;
+ for(const s of S){const[x,z,sc]=siteSpot(s);s.x0=x;s.z0=z;s.ox=x;s.oz=z;s.sc0=sc;s.wet0=wetN(s,x,z)}
+ let slack=0;const dry=(x,z)=>groundY(x,z)>.1,cities=occupied.slice(),ok=(s,x,z)=>dry(x,z)&&wetN(s,x,z)<=s.wet0+slack&&Math.hypot(x-s.ox,z-s.oz)<2.5,R=s=>{const L=siteLayout(s,s.sc0);return L.round||Math.min(L.w,L.d)/2};
+ for(let it=0;it<240;it++){let any=false;slack=it>140?1:0;// staying apart comes first: allow one more wet corner if they're still stuck
   for(let i=0;i<S.length;i++)for(let j=i+1;j<S.length;j++){const a=S[i],b=S[j];
    if(Math.hypot(b.x0-a.x0,b.z0-a.z0)>8||!polyHit(sitePoly(a,a.x0,a.z0,a.sc0,.05),sitePoly(b,b.x0,b.z0,b.sc0,.05)))continue;any=true;
    const dx=b.x0-a.x0,dz=b.z0-a.z0,d=Math.hypot(dx,dz)||1e-3,ux=dx/d,uz=dz/d,st=.06,wa=b.mw/(a.mw+b.mw),wb=1-wa;
@@ -189,15 +191,15 @@ function buildSite(s){
  s.x=x;s.z=z;
  const g=new THREE.Group();s.group=g;g.position.set(x,0,z);g.rotation.y=siteRot(s);scene.add(g);
  let foot=sc*.85,top=sc;
- const ghost=s.status==='build',em=(lx,ly,lz,sz)=>emitters.push({site:s,local:new THREE.Vector3(lx,ly,lz),sz});
+ const ghost=s.status==='build',em=(lx,ly,lz,sz)=>emitters.push({site:s,local:new THREE.Vector3(lx,ly,lz),sz:sz*SIZE.site});
  const L=siteLayout(s,sc);if(L)foot=Math.hypot(L.w,L.d)/2;
  if(s.t==='off'||s.t==='on'){
-  const off=s.t==='off',n=off?clamp(Math.round(s.mw/100),4,26):clamp(Math.round(s.mw/70),3,14),sp=off?1.0:.9,k=off?.9:.5; // onshore tips about 1.25 times a pylon's height; offshore machines are bigger, as in life
+  const off=s.t==='off',n=off?clamp(Math.round(s.mw/100),4,26):clamp(Math.round(s.mw/70),3,14),sp=(off?1.0:.9)*SIZE.turb,k=(off?.9:.5)*SIZE.turb; // onshore tips about 1.25 times a pylon's height; offshore machines are bigger, as in life
   let rmax=0;g.rotation.y=0;
   for(let i=0,placed=0;placed<n&&i<n*4;i++){const r=.55*Math.sqrt(i+.5)*sp*1.25,a=i*2.39996,px=x+Math.cos(a)*r,pz=z+Math.sin(a)*r,tt=tileAt(px,pz);
    if(!tt||tt.land===off)continue;if(!off&&(isOcc(px,pz)||onPlot0(px,pz)))continue;
    turb[s.t].push({x:px,y:off?0:tt.top,z:pz,k:k*(.92+rnd()*.16),ph:rnd()*6.3,yaw:-Math.PI/2,site:s});placed++;rmax=Math.max(rmax,r)}
-  foot=rmax+.6;top=1.8;
+  foot=rmax+.6*SIZE.turb;top=1.8*SIZE.turb;
   if(off){// offshore substation: yellow jacket legs, grey topside with windows, helideck
    for(const[a,b]of[[-1,-1],[1,-1],[-1,1],[1,1]])g.add(mesh(cyl(.025,.035,.42,8),SM.yellow,a*.13,-.1,b*.11));
    g.add(mesh(box(.42,.2,.34),SM.clad,0,.32,0),mesh(box(.425,.035,.345),SM.win,0,.42,0),mesh(box(.426,.025,.346),SACC.off,0,.49,0),mesh(box(.44,.03,.36),SM.white,0,.52,0),mesh(cyl(.12,.12,.02,24),SM.dark,.08,.55,.04),mesh(new THREE.RingGeometry(.07,.085,24).rotateX(-Math.PI/2),SM.yellow,.08,.572,.04,false));top=.7}
@@ -325,21 +327,27 @@ function buildSite(s){
    trees(g,[[hw-.14*sc,-hd+.16*sc],[hw-.15*sc,-.2*sc],[hw-.36*sc,-hd+.14*sc],[-hw+.13*sc,.3*sc],[hw-.13*sc,hd-.13*sc]],sc);
    top=.65*sc}
  }else if(s.t==='sol'){
-  const n=clamp(Math.round(s.mw/220),6,16),cols=Math.ceil(Math.sqrt(n*1.6));g.rotation.y=0;
-  g.position.y=groundY(x,z);const row=rbox(.7,.018,.09,.004),rail=new THREE.BoxGeometry(.7,.012,.012),leg=new THREE.BoxGeometry(.01,.05,.01);
-  let i=0;for(let r=0;i<n;r++)for(let c=0;c<cols&&i<n;c++,i++){const bx=(c-(cols-1)/2)*.8,bz=(r-n/cols/2)*.6;
-   for(let k=0;k<3;k++){const px=bx,pz=bz-.18+k*.15,ty=tileAt(x+px,z+pz);if(!ty||!ty.land||isOcc(x+px,z+pz))continue;const y0=ty.top-g.position.y;
+  const n=clamp(Math.round(s.mw/220),6,16),cols=Math.ceil(Math.sqrt(n*1.6)),k0=SIZE.sol;g.rotation.y=0;
+  // the same rows of panels, small: find the nearest ground with room for all of them, clear of towns, stations and Staythorpe's fields
+  const rows=[];for(let r=0,i=0;i<n;r++)for(let c=0;c<cols&&i<n;c++,i++)for(let k=0;k<3;k++)rows.push([(c-(cols-1)/2)*.8*k0,((r-n/cols/2)*.6-.18+k*.15)*k0]);
+  const free=(px,pz)=>{const t=tileAt(px,pz);return t&&t.land&&!isOcc(px,pz)&&!siteKeep(px,pz)&&!onPlot0(px,pz)},fits=(X,Z)=>rows.filter(([u,v])=>[-.35,0,.35].every(e=>free(X+u+e*k0,Z+v))).length;
+  let most=fits(x,z),bx=x,bz=z;for(let i=1;i<260&&most<rows.length;i++){const q=.2*Math.sqrt(i),X=x+q*Math.cos(i*2.39996),Z=z+q*Math.sin(i*2.39996),m=fits(X,Z);if(m>most){most=m;bx=X;bz=Z}}
+  x=s.x=bx;z=s.z=bz;s.rows=rows;s.drawn=most;g.position.set(x,0,z);
+  g.position.y=groundY(x,z);const row=rbox(.7*k0,.018,.09*k0,.004),rail=new THREE.BoxGeometry(.7*k0,.012,.012),leg=new THREE.BoxGeometry(.01,.05,.01);
+  {
+   for(const[px,pz]of rows){const ty=tileAt(x+px,z+pz);if(!free(x+px,z+pz))continue;const y0=ty.top-g.position.y;
     const p=mesh(row,SM.panel,px,y0+.042,pz,false);p.rotation.order='YXZ';p.rotation.set(.5,-.2,0);g.add(p);const rl=mesh(rail,SACC.sol,px,y0+.03,pz-.01,false);rl.rotation.y=-.2;g.add(rl);   // panels tilt to face south, turned slightly west
-    for(const lx of[-.3,0,.3])g.add(mesh(leg,SM.steel,px+lx,y0+.01,pz-.01+lx*.2,false))}}
-  foot=cols*.45+.3;top=.5;
+    for(const lx of[-.3*k0,0,.3*k0])g.add(mesh(leg,SM.steel,px+lx,y0+.01,pz-.01+lx*.2,false))}}
+  foot=(cols*.45+.3)*k0;top=.4;
  }else if(s.t==='ic'){
-  const{w,d}=L,hw=w/2,hd=d/2;plot(g,x,z,w,d,'ic');const[cx,cz]=P(...s.to);s.cx=cx;s.cz=cz;
+  const k=SIZE.site,w=L.w/k,d=L.d/k,hw=w/2,hd=d/2;plot(g,x,z,L.w,L.d,'ic');const n0=g.children.length;const[cx,cz]=P(...s.to);s.cx=cx;s.cz=cz;
   // converter station: two tall windowless valve halls, a control building, transformers and a switchyard
   pad(g,-.18,-.2,1.05,.55);hall(g,.48,.32,.36,SM.white,-.42,-.2,SM.steel,'flat',false);hall(g,.48,.32,.36,SM.white,.08,-.2,SM.steel,'flat',false);for(const hx of[-.42,.08])g.add(mesh(box(.486,.03,.366),SACC.ic,hx,.03+.27,-.2));
   office(g,.3,.14,.18,-.5,.36,SM.clad,2);yard(g,1,.32,.3,.42,.26,6);
   for(let i=0;i<4;i++)g.add(mesh(cyl(.008,.01,.16,8),SM.steel,.5,.03,-.42+i*.12),mesh(cyl(.02,.02,.008,10),SM.white,.5,.03+.12,-.42+i*.12));
   trees(g,[[-hw+.13,hd-.13],[-.1,hd-.13],[hw-.13,-hd+.13],[-hw+.13,-hd+.13]],1);
-  top=.55;
+  for(const o of g.children.slice(n0)){o.position.set(o.position.x*k,.03+(o.position.y-.03)*k,o.position.z*k);o.scale.multiplyScalar(k)}// drawn full size above, then made smaller with its plot
+  top=.55*k;
  }
  g.traverse(o=>{if(o.isMesh&&o.material!==hitMat)o.castShadow=o.receiveShadow=true});
  const hit=new THREE.Mesh(new THREE.CylinderGeometry(foot,foot,top+.6,6).translate(0,(top+.6)/2-.3,0),hitMat);hit.userData.site=s;g.add(hit);hits.push(hit);if(HERO[s.name])heroPrep(s);

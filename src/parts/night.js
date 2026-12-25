@@ -61,7 +61,7 @@ function glowPools(){const c=document.createElement('canvas');c.width=c.height=1
 let poolMat=null;
 function buildNight(){const rnd=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647})(),gauss=()=>(rnd()+rnd()+rnd()-1.5)/1.5;
  const town=[];
- for(const c of CITIES.concat(XTOWNS)){if(c.x===undefined)continue;const w=c[3]||.5,n=Math.round(40+w*62),sp=.9+Math.sqrt(w)*1.25;
+ for(const c of CITIES.concat(XTOWNS)){if(c.x===undefined)continue;const w=c[3]||.5,n=Math.round(40+w*62),sp=(.9+Math.sqrt(w)*1.25)*(.35+.65*SIZE.town);
   town.push([c.x,c.top+.25,c.z,0xffc47c,.5+Math.min(w,4)*.08,-1]);
   for(let i=0;i<n;i++){const a=rnd()*6.283,r=Math.abs(gauss())*sp,x=c.x+Math.cos(a)*r,z=c.z+Math.sin(a)*r;if(!isLand(x,z))continue;
    const l=[x,groundY(x,z)+.08,z,rnd()<.82?0xffa64a:0xffe2b0,.06+rnd()*.06,-1];if(!siteKeep(x,z))town.push(l)}// none in a station's yard, river or fields

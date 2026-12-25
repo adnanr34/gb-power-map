@@ -249,6 +249,9 @@ function buildTerrain(){
 }
 
 /* ---------- station models: one hex base per site, rim in the source's colour ---------- */
+// How big the models are drawn, against the first version of the map (v0.19.2 and before). Smaller models leave more of the
+// country showing and need less moving apart. 'closed' is on top of 'site', so a closed station never outshines a working one.
+const SIZE={site:.65,closed:.65,town:.65,pylon:.65,sub:.8,turb:.75,sol:.75};
 const occupied=[];const occ=(x,z,r)=>occupied.push([x,z,r]);const isOcc=(x,z)=>occupied.some(([a,b,r])=>(a-x)**2+(b-z)**2<r*r);
 const hitMat=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false});
 const hits=[],emitters=[],turb={off:[],on:[]};
@@ -377,7 +380,7 @@ function tubePart(pts,style,r,minPx,owner){
  return{m:me,h,style,len}}
 // split a route into runs over land (underground) and sea (subsea); overhead lines stay overhead
 function route(poly,mode,r,minPx,owner){
- if(mode==='oh'){const pts=resample(poly,2.4),H=r>.09?1.0:.75;let ys=pts.map(([x,z])=>groundY(x,z)+H);
+ if(mode==='oh'){const pts=resample(poly,2.4),H=(r>.09?1.0:.75)*SIZE.pylon;let ys=pts.map(([x,z])=>groundY(x,z)+H);
   for(let it=0;it<2;it++)ys=ys.map((y,i)=>i===0||i===ys.length-1?y:(ys[i-1]+y*2+ys[i+1])/4);
   ys=ys.map((y,i)=>Math.max(y,groundY(...pts[i])+H*.7));
   const P3=[];pts.forEach(([x,z],i)=>{P3.push([x,ys[i],z]);if(isLand(x,z))pylons.push([x,groundY(x,z),z,ys[i]-groundY(x,z),r>.09]);
@@ -457,7 +460,7 @@ const loadColor=(f,out)=>f<.6?out.copy(cLo).lerp(cMid,f/.6):out.copy(cMid).lerp(
 
 /* ---------- labels: few, zoom-aware, never overlapping ---------- */
 const labelsEl=$('labels'),labels=[];
-const APPVER='0.19.2';   // the release number, shown in the menu and About; matches CHANGELOG.md
+const APPVER='0.19.3';   // the release number, shown in the menu and About; matches CHANGELOG.md
 let LBLF=null,FOGX=0;   // when set (by the journey), decides which labels show
 function addLabel(text,cls,pos,prio,show){const el=document.createElement('div');el.className='lb '+cls;el.textContent=text;labelsEl.appendChild(el);const L={el,pos,prio,show,vis:false,w:0,h:0,text,cls};labels.push(L);return L}
 const v3=new THREE.Vector3(),placed=[];
@@ -479,15 +482,23 @@ const hide=L=>{if(LBLF&&!wxReduce){if(L.vis){L.vis=false;L.el.classList.add('bye
 /* ---------- interaction ---------- */
 let selected=null,hovered=null;
 const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();
-function pick(cx,cy){const r=canvas.getBoundingClientRect();mouse.set((cx-r.left)/r.width*2-1,-(cy-r.top)/r.height*2+1);ray.setFromCamera(mouse,camera);
+// a finger is wider than a small model: a tap that just misses picks the nearest station or substation within 'near' pixels
+const _pn=new THREE.Vector3();
+function pickNear(cx,cy,r,near,plots){let best=null,bd=near;
+ for(const h of hits){const s=h.userData.site;if(s?!state.f[s.t]||plots&&s.x0===undefined:plots)continue;h.getWorldPosition(_pn);_pn.y+=s?.2:.1;_pn.project(camera);if(_pn.z>1)continue;
+  const d=Math.hypot((_pn.x+1)/2*r.width+r.left-cx,(1-_pn.y)/2*r.height+r.top-cy);if(d<bd){bd=d;best=h.userData}}
+ return best}
+function pick(cx,cy,near=8){const r=canvas.getBoundingClientRect();mouse.set((cx-r.left)/r.width*2-1,-(cy-r.top)/r.height*2+1);ray.setFromCamera(mouse,camera);
  const hs=ray.intersectObjects(hits.filter(h=>{const s=h.userData.site;return s?!!state.f[s.t]:true}),false);
- if(hs.length)return hs[0].object.userData;
+ // wind and solar farms cover a wide area: a station standing in one comes first when the tap is close to it
+ if(hs.length){const u=hs[0].object.userData;return u.site&&u.site.x0===undefined&&pickNear(cx,cy,r,near,true)||u}
+ const nr=pickNear(cx,cy,r,near);if(nr)return nr;
  const ls=ray.intersectObjects(lineHits.filter(h=>h.visible),false);return ls.length?ls[0].object.userData:null}
 const selRing=new THREE.Mesh(new THREE.RingGeometry(.92,1,6),new THREE.MeshBasicMaterial({color:0xf2c14e,side:THREE.DoubleSide,depthTest:false}));selRing.rotation.x=-Math.PI/2;selRing.rotation.z=Math.PI/2;selRing.visible=false;selRing.renderOrder=5;scene.add(selRing);
 let down=null;
 canvas.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];if(!rideSkip())tween=null});
-canvas.addEventListener('pointerup',e=>{if(!down)return;const moved=Math.hypot(e.clientX-down[0],e.clientY-down[1]);down=null;if(moved>6||tourTap(e.clientX,e.clientY))return;select(pick(e.clientX,e.clientY))});
-canvas.addEventListener('dblclick',e=>{const p=pick(e.clientX,e.clientY);const o=p&&(p.site||p.node);if(o)flyTo(o.x,o.z,22)});
+canvas.addEventListener('pointerup',e=>{if(!down)return;const moved=Math.hypot(e.clientX-down[0],e.clientY-down[1]);down=null;if(moved>6||tourTap(e.clientX,e.clientY))return;select(pick(e.clientX,e.clientY,e.pointerType==='mouse'?8:24))});
+canvas.addEventListener('dblclick',e=>{const p=pick(e.clientX,e.clientY);const o=p&&(p.site||p.node);if(o)flyTo(o.x,o.z,15)});
 let lastMove=0;canvas.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons)return;const now=performance.now();if(now-lastMove<60)return;lastMove=now;const p=pick(e.clientX,e.clientY);hovered=p?(p.site||p.node||p.line):null;canvas.style.cursor=p?'pointer':''});
 function select(p){if(TOUR.i>=0&&(mob()||innerHeight<=500)){tourFact(p);p=null}selected=p?(p.site||p.node||p.line||p.city):null;
  if(selected&&selected.x!==undefined){selRing.visible=true;const r=(selected.foot||.8)+.25;selRing.scale.set(r,r,r);selRing.position.set(selected.x,(selected.group?selected.group.position.y:(selected.y??groundY(selected.x,selected.z)))+.14,selected.z)}else selRing.visible=false;

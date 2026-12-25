@@ -60,12 +60,12 @@ function pylonThin(){const n0=pylons.length,keep=[],G=new Map(),D=.42,key=(x,z)=
 
 // overhead conductors: two cables (one per side of the tower), clipped to the arms at each pylon and sagging in between.
 // 'ys' is the tower-top height at each pylon; 'arm' is the sideways offset the line shader opens up as you zoom in
-function ohTube(pts,ys,big){const S=[],n=pts.length,w=.22*(big?1.25:1);let len=0;
+function ohTube(pts,ys,big){const S=[],n=pts.length,w=.22*(big?1.25:1)*SIZE.pylon;let len=0;
  const dir=i=>{const a=pts[Math.max(i-1,0)],b=pts[Math.min(i+1,n-1)],L=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return[(b[1]-a[1])/L,-(b[0]-a[0])/L]};
  const hang=i=>{const g=groundY(...pts[i]);return g+(ys[i]-g)*.915};
- for(let i=0;i<n-1;i++){const[x0,z0]=pts[i],[x1,z1]=pts[i+1],L=Math.hypot(x1-x0,z1-z0),m=Math.max(2,Math.min(8,Math.ceil(L/.3))),[a0,b0]=dir(i),[a1,b1]=dir(i+1),h0=hang(i),h1=hang(i+1),sag=Math.min(.26,.045*L*L);
+ for(let i=0;i<n-1;i++){const[x0,z0]=pts[i],[x1,z1]=pts[i+1],L=Math.hypot(x1-x0,z1-z0),m=Math.max(2,Math.min(8,Math.ceil(L/.3))),[a0,b0]=dir(i),[a1,b1]=dir(i+1),h0=hang(i),h1=hang(i+1),sag=Math.min(.26,.045*L*L)*SIZE.pylon;
   for(let k=i?1:0;k<=m;k++){const f=k/m,x=x0+(x1-x0)*f,z=z0+(z1-z0)*f,e=(n===2?Math.min(1,4*Math.min(f,1-f)):i===0?f:i===n-2?1-f:1)*w;
-   S.push([x,Math.max(h0+(h1-h0)*f-4*sag*f*(1-f),groundY(x,z)+.14),z,(a0+(a1-a0)*f)*e,(b0+(b1-b0)*f)*e])}}
+   S.push([x,Math.max(h0+(h1-h0)*f-4*sag*f*(1-f),groundY(x,z)+.14*SIZE.pylon),z,(a0+(a1-a0)*f)*e,(b0+(b1-b0)*f)*e])}}
  const N=S.length,Rn=5,at=[0];for(let i=1;i<N;i++)at.push(len+=Math.hypot(S[i][0]-S[i-1][0],S[i][1]-S[i-1][1],S[i][2]-S[i-1][2]));
  const pos=[],nor=[],uv=[],ctr=[],arm=[],ix=[],t=new THREE.Vector3(),u=new THREE.Vector3(),v=new THREE.Vector3();
  for(const sd of[-1,1]){const o=ctr.length/3;
