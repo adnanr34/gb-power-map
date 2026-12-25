@@ -4,7 +4,7 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the main menu and About panel follows the latest numbered release.
 
-## v0.19.5 · Marchwood on the water · draft, not published
+## v0.19.5 · Marchwood on the water · 25 December 2026
 Stage 2 of [the infrastructure plan](PHASE5.md): the pilot for the other gas stations.
 
 - Marchwood, near Southampton, is redrawn from the site plan in its environmental permit (EPR/BL6217IM/V011) and photographs: two tall boiler houses with chimneys through their roofs, blue stepped air intakes, the big turbine hall and the brick building by the water.
