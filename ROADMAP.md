@@ -2,10 +2,10 @@
 
 ## Current priorities after v0.19.1
 
-Use [TEAM](TEAM.md) for approvals and [HANDOVER](HANDOVER.md) for current work. The release commitments below still apply. Historical sections include “Done”, “Design review prompt”, “Also done 2026-12-21” and “Why this order”. Completed release narratives and the original trial brief document earlier decisions. Carry forward outstanding items. The v0.20.0 plan, checks A–C, real visitor testing and v1.0 commitments remain active. No new development is authorised here.
+Use [TEAM](TEAM.md) for approvals and [HANDOVER](HANDOVER.md) for current work. The release commitments below still apply. Historical sections include “Done”, “Design review prompt”, “Also done 2026-12-21” and “Why this order”. Completed release narratives and the original trial brief document earlier decisions. Carry forward outstanding items. The v0.20.0 plan, checks A–C and v1.0 commitments remain active. External feedback is optional under the [owner’s decision](TEAM.md#release-workflow). No new development is authorised here.
 
 1. **Pembroke v0.19.1 shipped.** [PR 8](https://github.com/adnanr34/gb-power-map/pull/8) integrated and optimised Model B at Pembroke only. The owner verified the live result. Shared gas work, physical-device speed and wider rollout remain separate. See [current responsibilities](HANDOVER.md#current-responsibilities).
-2. **Interface and exploration.** After the trial, watch 3–5 real visitors using [PANEL](PANEL.md). Feed difficulties into v0.20.0. [Compare three layouts](https://github.com/adnanr34/gb-power-map/issues/2) before committing to a redesign. Measure the [80% exploration aim](DESIGN_SYSTEM.md) and subject visibility separately. Keep live controls, search, energy mix and return paths. Protect the 90% tap and click goal, connected visible lines, slow loading test and C audit. Split broad redesign work if needed. Keep v1.0 focused on its existing gates.
+2. **Interface and exploration.** Use the owner’s experience and any voluntary feedback. [PANEL](PANEL.md) has optional prompts. [Compare three layouts](https://github.com/adnanr34/gb-power-map/issues/2) before committing to a redesign. Measure the [80% exploration aim](DESIGN_SYSTEM.md) and subject visibility separately. Keep live controls, search, energy mix and return paths. Protect the 90% tap and click goal, connected visible lines, slow loading test and C audit. Split broad redesign work if needed. Keep v1.0 focused on its existing gates.
 3. **Journey.** Fix observed barriers before v1.0. For later changes test one action with a visible consequence, replacing words and taps. Preserve the kitchen opening and ending, optional explanations, camera continuity, keyboard, reduced motion, 2D and settings restoration.
 4. **Wider models and landscape.** The proposed order for infrastructure is in [PHASE5.md](PHASE5.md), approved on 25 December 2026, with stage 1 (connections and cables) before v1.0. Claude Code leads phases 5 and 6 together. Plan Staythorpe as the first combined pilot alongside interface planning. Keep broader gas and nuclear rollout after v1.0 unless the owner changes priorities. Approve one family at a time against [Model B](DECISIONS.md). Check terrain, roads, planting, lighting and line ends with each site. Stage wider vegetation, weather and seasonal detail within the speed budget. Use live behaviour only where supported.
 5. **Future Network.** [Research two projects](https://github.com/adnanr34/gb-power-map/issues/4) in parallel when authorised. Follow [the source register](DATA_SOURCES.md). After v1.0, use item 14 for a fixed-camera comparison from today through 2050, with status, dates, uncertainty and a return to the prior live view. Reuse the timeline for history (15). Later compare published scenarios, constraints and delays without inferring local routes. Keep Build your own mix separate, clearly simulated and resettable.
@@ -54,8 +54,7 @@ The team in `TEAM.md` looks after this plan: it says what counts as a release, h
 | Next | Goal | Covers |
 |---|---|---|
 | **v0.19.1 published** | Pembroke Model B | Shared gas changes excluded. See [release evidence](HANDOVER.md#verified-starting-point). |
-| **Real people try it** | See what trips up three to five real people | The six questions at the end of `PANEL.md`. The owner runs this; nothing is built |
-| **v0.20.0 Easy to explore** | Select what you meant to, and see every line | 41, 64, 66, 42, a loading test on a slow connection, and what tripped up real people |
+| **v0.20.0 Easy to explore** | Select what you meant to, and see every line | 41, 64, 66, 42, a loading test on a slow connection, and any reported obstacles |
 | **v1.0.0** | The v1.0 goal in `TEAM.md` is met | Nothing new: checks A, B and C all pass on one version |
 
 ### After v1.0
@@ -278,7 +277,7 @@ Check C is next due with v0.20.0, then with v1.0.0.
    - Tapping each of the 59 working sites in the opening phone view selected the right one 37 times (63%)
    - Directions not chosen: A, a shorter tour with the same Next button (about 14 presses, still a slideshow); C, one slider from kettle to power station (hardest to keep smooth on older phones)
    - Scrolling and swiping were ruled out because they clash with moving the map. Dragging happens only on a strip at thumb height; the map keeps its own gestures
-   - Not judged here, to be tested with real people: do they notice they can drag and hold, where do they give up, what do they remember a day later, is it smooth on an older phone, and does it work with a real screen reader
+   - Open questions for any voluntary feedback: do they notice they can drag and hold, where do they give up, what do they remember a day later, is it smooth on an older phone, and does it work with a real screen reader
 
    **v0.17.2: First impressions.** Small fixes from the design review. Testing: A in full; B in full for the curious adult, the older phone and the keyboard and screen-reader visitors, a quick look for the others. **Suggested model: Sonnet** (clearly specified fixes).
    - [x] 67. Phones, first view: show all of Britain (today London and the south-east are off screen) and the "gas is supplying 44%" sentence, and put words under Imports, 24h and Share. The "drag, pinch, tap" hint never appears, because closing the menu marks it as seen (`ui.js`); show it on the first visit to the map
@@ -320,7 +319,7 @@ Check C is next due with v0.20.0, then with v1.0.0.
    **Panel study, before v0.18.1 (owner's request, 2026-12-22).** Results in `PANEL.md`. Read it before v0.18.1.
    - [x] Twelve simulated consumers from across the UK answered the kettle question, explored v0.18.0 and said what form the journey should take. They're made up, so treat their wishes as ideas to test; the faults listed there are real
    - [x] The owner chose to add all the suggestions to v0.18.1 (2026-12-22). They're in items 78 to 87 and 89
-   - [ ] Required before v1.0 under the later team agreement. Try the six questions in `PANEL.md` with three to five real people and address the obstacles they encounter.
+   - The owner has made external testing optional. Keep the six questions for anyone who volunteers.
    - The owner's full question is now "Where does the electricity that powers my kettle come from **and how does it get to my home?**", so the trip home has two scenes (items 85 and 86)
 
    **v0.18.1: The map is the journey (owner's direction, 2026-12-22, after trying v0.18.0).** Testing: A in full with extra focus on speed; B in full for all six visitors. **Suggested model: Opus** (a new way of moving through the journey, on phone, desktop, keyboard and 2D map).
@@ -454,7 +453,7 @@ Check C is next due with v0.20.0, then with v1.0.0.
       - To check these, the session's network settings need: www.smartgriddashboard.com, www.soni.ltd.uk, www.gov.uk, assets.publishing.service.gov.uk. For the facts in items 84 and 87, www.ofgem.gov.uk
       - They must not crowd the map or clash with the country labels at sea
 
-   **v0.20.0: Easy to explore** (was "Pick anything on the map"). Also takes in 42, the slow-connection loading test, and what tripped up real people; C is due. Testing: A in full with extra focus on speed; B in full for all six visitors (selecting changes, and a new setting). **Suggested model: Opus** (clickable icons across every view).
+   **v0.20.0: Easy to explore** (was "Pick anything on the map"). Also takes in 42, the slow-connection loading test, and any reported obstacles; C is due. Testing: A in full with extra focus on speed; B in full for all six visitors (selecting changes, and a new setting). **Suggested model: Opus** (clickable icons across every view).
    Do 41 and 64 first, as one design. Repeat the review's tap test (63% right on v0.17.1) and beat it clearly. Closed stations are faded and never win a tap over a working one.
    Desktop check: run the same test with mouse clicks at 1280 x 800, once before the change (the review didn't measure it) and once after, and check that hovering shows what a click will select.
    - [ ] 41. Source icons on the main map: a setting that shows the journey's fuel pins, sized by live output with a minimum size, so stations at low or zero output still show (today the journey hides anything under 20 MW). Zero output looks quieter, such as a paler pin. Pins open the station card, follow the layer chips, replay and scenarios, include batteries, and thin out or group where they would overlap. They start on (design review, 2026-12-22), with a setting to turn them off

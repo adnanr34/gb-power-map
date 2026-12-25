@@ -35,7 +35,7 @@ The owner chose Claude’s **Model B** blind as the visual benchmark only. Prese
 
 - **Claude Code leads phases 5 and 6**, infrastructure and landscape together. The proposed first pilot is Staythorpe on `claude/infrastructure-landscape-staythorpe`. Check whether work has started before creating a branch. Present a site-specific plan and wait for the owner's go-ahead. Compare terrain, roads, planting, lighting, selection and performance against the existing site. Preserve Pembroke. A pilot does not authorise rollout across the gas fleet.
 - **ChatGPT leads the interface and journey.** For issue 2, compare three layouts using matched views before implementation. Treat 80% map visibility as an aim. Preserve accessibility, search, selection, live controls and 2D. Keep changes separate from Claude’s model work.
-- Protect the existing v1.0 commitments. Observe three to five real visitors, address obstacles, aim for at least 90% correct taps and clicks and verify connected, visible lines. Run the scheduled v0.20.0 audit. Preserve the six simulated perspectives, the backlog and checks A–C.
+- Protect the existing v1.0 commitments. Outside feedback is optional for all releases. Prioritise the owner’s experience, address observed obstacles, aim for at least 90% correct taps and clicks and verify connected, visible lines. Run the scheduled v0.20.0 audit. Preserve the six simulated perspectives, the backlog and checks A–C.
 
 ### Planning deliverable and stopping point
 

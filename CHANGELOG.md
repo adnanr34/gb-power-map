@@ -4,6 +4,15 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the main menu and About panel follows the latest numbered release.
 
+## v0.20.0-rc.1 · What Powers the UK? · Phase 1 candidate
+
+Private candidate for review. Pull request and publication pending.
+
+- Explore a larger map with compact search and controls. Open the electricity mix or a station card for more detail. Swipe cards on mobile or use the buttons and keyboard.
+- Follow the existing ten Journey chapters using an illustrated guide and fold the story away to see the map.
+- Updated the opening screen, settings, weather, layers, scenarios and replay. The electricity figures cover Great Britain. Northern Ireland is planned.
+- The wider Journey redesign, selection targets and cable improvements remain separate work.
+
 ## v0.19.4 · Everything joins up · 25 December 2026
 Stage 1 of [the infrastructure plan](PHASE5.md).
 
