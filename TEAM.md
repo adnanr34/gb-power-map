@@ -93,7 +93,7 @@ It's ready when:
 - [ ] checks A, B and C all pass on the same version
 
 ## The start meeting (before any building)
-Read this file, ROADMAP.md, the lessons in CLAUDE.md and anything the owner or real visitors have said since. Then:
+Read this file, ROADMAP.md, the lessons CLAUDE.md points to for this work, and anything the owner or real visitors have said since. Then:
 1. **Goal:** say the release's goal in one sentence. If that's impossible, it's too big or unclear.
 2. **Direction:** is this still the right next step towards v1.0? What has changed?
 3. **Each role speaks**, from evidence (a test result, the code, the owner's words, a real visitor), not taste.
@@ -105,7 +105,7 @@ The owner gets the result in the plain-English summary, with any changes to the 
 ## The end meeting (after publishing)
 1. Did it meet its goal? Say what shows it.
 2. What went well, what went wrong, and what surprised us?
-3. **Lessons:** add them to "Lessons learned" in CLAUDE.md, and remove any that are no longer true.
+3. **Lessons:** add them to the file for their subject ("Lessons learned" in CLAUDE.md lists them), and remove any that are no longer true.
 4. **New ideas** go on the "After v1.0" list, unless something is broken or confusing.
 5. **Suggest changes to the roadmap** and give reasons. The owner sees them in the release report.
 6. Tick off anything done under v1.0 above.

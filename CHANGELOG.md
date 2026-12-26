@@ -13,7 +13,7 @@ Candidate for [PR #15](https://github.com/adnanr34/gb-power-map/pull/15). Includ
 - Updated the opening screen, settings, weather, layers, scenarios and replay. The electricity figures cover Great Britain. Northern Ireland is planned.
 - The wider Journey redesign, selection targets and cable improvements remain separate work.
 
-## v0.19.5 · Marchwood on the water · 25 December 2026
+## v0.19.5 · Marchwood on the water · 25 December 2026 · [PR 14](https://github.com/adnanr34/gb-power-map/pull/14), [b918317](https://github.com/adnanr34/gb-power-map/commit/b9183177ad2d306d4a0e1b9dcc29d55f4135575e)
 Stage 2 of [the infrastructure plan](PHASE5.md): the pilot for the other gas stations.
 
 - Marchwood, near Southampton, is redrawn from the site plan in its environmental permit (EPR/BL6217IM/V011) and photographs: two tall boiler houses with chimneys through their roofs, blue stepped air intakes, the big turbine hall and the brick building by the water.

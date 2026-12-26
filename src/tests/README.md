@@ -1,0 +1,82 @@
+# The test kit
+
+Run every release check with one command. It builds the map, serves it on port 8765, runs the tests three at a time, prints only what went wrong, and stops its own server.
+```
+node src/tests/run_all.js                 # everything: about 15 minutes, so run it in the background
+node src/tests/run_all.js joins camera    # only the checks whose names contain these words
+node src/tests/run_all.js --list          # the names
+```
+- Full output is in `src/tests/out/log/`. Open a log only for a check that failed.
+- "Passed" means the script finished, printed its closing words and reported no fault. It doesn't judge looks or words: still look at pictures, and read what the six visitors read (`visitor_*.log`).
+- Don't rebuild while it runs, because the tests load `audit.html`.
+- When you add a test script, add it to `JOBS` in `run_all.js` and to the table below.
+
+## Running one script by hand
+
+Use a home directory outside the checkout. Check port 8765 is free before starting. Keep the server running across commands and skip the stop command if the process has changed or exited.
+```
+(cd src/tests && npm install)       # once per session, check Playwright availability
+src/tests/build_audit.sh            # from the repo root: builds index.html and audit.html (adds the __W() test hook)
+python3 -m http.server 8765 --bind 127.0.0.1 >"$HOME/.gb-map-8765.log" 2>&1 &
+echo "$!" > "$HOME/.gb-map-8765.pid"
+(cd src/tests && node smoke.js 1280 800 d)
+# In a later command, confirm the saved process is still this test server.
+ps -p "$(cat "$HOME/.gb-map-8765.pid")" -o pid,args
+# Only after confirming the command and working directory belong to this run
+kill "$(cat "$HOME/.gb-map-8765.pid")"
+```
+
+Each script takes `width height tag`. It writes screenshots to `src/tests/out/` (git-ignored) and prints `errors []` when clean.
+
+| Script | What it checks |
+|---|---|
+| `smoke.js` | Main features: replay, scenarios, text view, share |
+| `journey.js` | Every moment of the journey at one size: the pop-out fits without scrolling, stays off the panels and the glowing spot, its question opens and closes, labels stay clear (`node journey.js 390 844 m 0-9 live.json [lite]`; about 25 seconds, skips 3D drawing) |
+| `beats.js` | How the journey behaves: buttons, glowing spots, Back, Skip, dots, the machines, lines and countries on both maps, the day, the 50 Hz pulse, keyboard, glossary, town search and cards (`node beats.js 1280 800 d live.json`; add `a`, `b`, `c`, `d` (the day, the ride, the street and the ending) or `e` (the hold and the ride with movement on) to run one part) |
+| `longest.js` | The last scenes with their longest words (a forecast for tomorrow, Stornoway, Northern Ireland) on the two smallest screens (`node longest.js live.json`; quick) |
+| `motion.js` | Moves between scenes, frame by frame on its own clock: nothing changes while visible, labels close before the camera moves, stations never pop in or out (skips 3D drawing). `node motion.js 390 780 m pics 0-3` saves real frames of those moves to look at |
+| `pace.js` | Time to read: the glowing spot waits for the words, the old words stay as they were while the map sets off, and nothing changes by itself (`node pace.js 390 844 m live.json 0-3`, then `4-6` and `7-9`; under two minutes each) |
+| `closer.js` | The things in the kitchen, the kettle's wobble, the closer views from eleven towns, every source in view when chosen, and the hint (`node closer.js 390 844 m live.json [lite]`; quick) |
+| `colours.js` | The colour-blind colours reach every coloured thing, stay easy to tell apart and show up on the map; no scene repeats a question; estimates are labelled (`node colours.js 390 844 m live.json [lite]`; quick) |
+| `cases.js` | What every pop-out and answer says live, in each what-if and in a replay; flags long ones (over 55 words) and bad figures (quick) |
+| `visitors.js` | Not a test: the six visitors of check B go through the whole journey their own way (`node visitors.js live.json [adult|student|savvy|keyboard|oldphone|colour]`); prints everything each one reads and counts touches and words, for judging the goal |
+| `perf_moves.js` | The heaviest frame in each move, and the page's own time per frame while the day plays |
+| `scenes.js` | Not a test: a contact sheet of every moment with its caption and word count (`node scenes.js 1280 800 d live.json - 0-3`; scenes run from 0 to 9; put `lite` in place of `-` for the 2D map) |
+| `camera.js` | The camera never jumps (every Next, Back, after moving the map, and closing), what each closer view talks about is on the screen, shade follows the source buttons, and the details window is clear of the panels (skips 3D drawing). Add `a`, `b` or `c` at the end to run one part |
+| `journey_a11y.js` | Restoring settings after the journey, and an axe accessibility audit |
+| `menu_return.js` | ☰ → Main menu mid-journey, restoring settings, and axe |
+| `widths.js` | Eight screen widths, every journey moment: nothing runs off the side (`node widths.js live.json`; about two minutes) |
+| `settings_a11y.js` | Settings in the menu and panel, axe, Tab trap, Esc |
+| `pembroke.js` | The stations drawn by script: detail levels, steam, chimney lights and the gas filter (`node pembroke.js`, then `node pembroke.js Staythorpe`, which also checks the river runs downhill and no house stands in the yard, and `node pembroke.js Marchwood`, which checks the yard is level, there's water at the quay and the plain copy takes over at a distance) |
+| `sizes.js` | Sites don't overlap, stand on land and stay near their real places; solar farms keep all their panels; near-miss taps; how close the camera goes (quick) |
+| `joins.js` | Every line, cable and working site reaches its substation, lines end on the equipment, and no substation is hidden inside a station (`node joins.js`; add `v` to list the substations that were moved; quick) |
+| `perf.js` | Triangles and draw calls against the speed budget in ROADMAP.md |
+| `replay_text.js` | Replay text and the no-data note |
+| `lite_map.js` | The 2D lite map |
+| `layout.js` | Seven screen sizes: panels under their buttons, the bar's groups, the folding top card, the hint (skips 3D drawing, so it's quick) |
+| `screens_a11y.js` | Axe on 17 main screens with the carbon service down (`node screens_a11y.js 1280 800 d [live.json]`); takes about a minute |
+| `shots.js` | Not a test: close-up pictures by name (`node shots.js drax,street,cel`; the names are in the file) for judging looks |
+| `visit.js` | A visitor walk-through with the carbon service down (`node visit.js 390 844 adult [live.json]`): prints what each panel says and takes pictures |
+
+## Tips
+- The suite is quicker run three scripts at a time in the background (each on its own size). Don't rebuild while it runs, because the scripts load `audit.html`.
+- Use `reducedMotion:'reduce'` in screenshot scripts: the software GPU is slow, so camera flights are caught mid-move otherwise.
+- All the accessibility scripts skip 3D drawing now, so each takes about a minute or less. Only `smoke.js`, `lite_map.js`, `perf.js` and `perf_moves.js` still draw (two to four minutes each).
+- Wait for a pop-out to finish fading in before an axe audit, or it reports false contrast faults.
+
+## Lessons
+Add to these at the end of a release: short, specific, one line each.
+- `src/tests/page.js` opens the page for a test and skips 3D drawing from the very start, which cuts loading at desktop size from about 45 seconds to a few. Use it in new test scripts, and draw only in the ones that take pictures.
+- A test that finishes in a second or prints nothing hasn't tested anything: read its log, not just its exit code. `perf.js` takes scenes and one width (`node perf.js 0,2 1280`), not `width height tag`.
+- `beats.js`, `camera.js`, `journey_a11y.js`, `menu_return.js`, `screens_a11y.js` and `journey.js` need `width height tag`; a runner that leaves them out fails with `NaN`.
+- Stopping a test run leaves its browsers going and slows everything after: close the ones you started before running again.
+- Run at most three test scripts at once. More than that causes time-outs that look like faults; a crash saying "browser has been closed" usually means the runner's own time limit was too short.
+- `journey_a11y.js` and `menu_return.js` compare settings before and after. Haze keeps easing for a few seconds, so wait before comparing.
+- Test what a visitor does out of order: press the same scene button twice, choose a what-if or 24h mid-scene, switch 2D/3D mid-journey. The v0.18.0 code review found faults in all of these that the ordinary walk-throughs missed.
+- A screenshot taken too soon can show stripes across the 3D map: it's a half-drawn frame. Wait about 10 seconds.
+- In screenshot scripts, set `localStorage['gbmap.liteAsked']='1'`, or the "Switch to 2D map" offer covers the page.
+- In the test page, `p.ready()` skips the reading time and `p.ready(ms,true)` keeps it. A script that presses the next thing must wait for the glowing spot or a button first, or it fails now and then.
+- `innerText` is empty while a pop-out is fading in; use `textContent` to compare words.
+- If every script times out while loading, the page has a typing mistake in its code: pull the script out of `index.html` and run `node --check` on it.
+- Test each new button from a fresh page: "Replay 24h" worked only if the visitor had opened the replay before. And test with the outside service down, counting requests.
+- To test large browser text, use the DevTools call `Page.setFontSizes` (standard 32) before the page loads.
