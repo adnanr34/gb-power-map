@@ -10,12 +10,20 @@ ChatGPT/Codex leads product planning, creative direction, interface design, stor
 
 **Owner decision on testing.** This is a personal learning project that the owner may share later. The owner is the primary user. Outside feedback is welcome whenever available, with no minimum number of participants. No release, including v1.0, depends on recruiting visitors. This supersedes older testing plans. Keep technical checks, simulated walkthroughs and publication approvals in place. Report simulated findings separately from observations of people using the map.
 
+### Efficient working defaults
+
+- Start creative discussions in plain English. Agree on a shortlist before rendering and refine one preferred prototype unless the owner asks for comparisons.
+- Use tools to resolve a specific question or check a result. Reuse verified work while its inputs are unchanged. Check affected features during development, run the required release checks together on the candidate and retest what fixes could affect. Keep all accessibility, safety and approval requirements.
+- Group related changes and routine documentation with the next suitable release. Resolve routine issues independently. Avoid duplicate investigations, repeated handovers and reviews beyond the rules below.
+- Keep updates short. Explain the recommendation and end with the decision needed to proceed or conclude. If nothing remains, say so without proposing another task.
+- For a fresh chat, carry forward the last accepted result, any relevant open question and the immediate task. Use the [short starting prompts](HANDOVER.md#ready-to-paste-prompts) when helpful.
+
 ### Parallel work on Phases 1, 5 and 6
 
-- **Phase 1 · ChatGPT/Codex** owns the interface, navigation and opening experience. The approved prototype name is **What Powers the UK?** Its electricity figures currently cover Great Britain. Keep that coverage clear until Northern Ireland is included.
+- **Phase 1 · ChatGPT/Codex** owns the interface, navigation and opening experience. The published name is **What Powers the UK?** Its electricity figures currently cover Great Britain. Keep that coverage clear until Northern Ireland is included.
 - **Phases 5 and 6 · Claude Code** owns infrastructure, landscape and environment. Keep interface edits limited to what the phase needs. Each builder starts from current main on a separate branch and can continue while the other phase is in progress.
 - **Shared changes.** Read the latest merged work before building. In the existing change description, flag any changes to camera behaviour, model scale, selection, shared controls or the build process. Name the affected files and behaviour. Use the repository record so the owner need not relay messages.
-- **Integration.** ChatGPT/Codex brings subsequent published changes into the private Phase 1 prototype, preserves the previous preview and rebuilds from the combined source. Check the opening views, station selection, mobile gestures and affected infrastructure before presenting the combined preview. The release workflow below still applies, including separate permissions for posting and publishing.
+- **Integration.** ChatGPT/Codex incorporates published changes into active private interface previews, preserves the previous preview and rebuilds from the combined source. Check the opening views, station selection, mobile gestures and affected infrastructure before presenting the combined preview. The release workflow below still applies, including separate permissions for posting and publishing.
 
 ### From idea to release
 

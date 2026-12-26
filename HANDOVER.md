@@ -4,7 +4,7 @@ Follow the owner’s current task and [TEAM workflow](TEAM.md#release-workflow).
 
 ## Next Session Brief
 
-**Planning checkpoint · v0.19.1 published and verified**
+**Phase 1 accepted · What Powers the UK? · v0.20.0-rc.2**
 
 Act as Product Development Lead and Creative Director. Use plain English with the Product Owner. Challenge assumptions and explain your recommendation. The goal is an explorable miniature electricity system where the map remains central.
 
@@ -13,6 +13,11 @@ Act as Product Development Lead and Creative Director. Use plain English with th
 Read [TEAM](TEAM.md), [ROADMAP](ROADMAP.md), [AGENTS](AGENTS.md), [CLAUDE](CLAUDE.md), [README](README.md), [PRODUCT_VISION](PRODUCT_VISION.md), [DESIGN_SYSTEM](DESIGN_SYSTEM.md), [DECISIONS](DECISIONS.md), [DATA_SOURCES](DATA_SOURCES.md), [CHANGELOG](CHANGELOG.md), [PANEL](PANEL.md) and both [issue](.github/ISSUE_TEMPLATE/task.md) and [PR](.github/pull_request_template.md) templates.
 
 ### Verified starting point
+
+- [PR 15](https://github.com/adnanr34/gb-power-map/pull/15) published Phase 1 with Marchwood at `2d23776`. The owner accepted the interface. The wider Journey story is a separate creative task. Station timestamps remain a separate question.
+- Use the [efficient working defaults](TEAM.md#efficient-working-defaults). For an ideas-only request, keep the release planning checklist for when the owner requests a development plan.
+
+#### Earlier Pembroke trial
 
 - [PR 8](https://github.com/adnanr34/gb-power-map/pull/8) published the integrated Pembroke model from `feature/pembroke-v0.19.1` at `1bb3708174012f658b6671be9622cf541469af3b`. [Merge 1597f27](https://github.com/adnanr34/gb-power-map/commit/1597f2720fe977f8fab3fe7f8a84f00dcbaf3e52) passed [Pages deployment](https://github.com/adnanr34/gb-power-map/actions/runs/51698700565). The homepage and cache-busted page matched the candidate byte for byte, SHA-256 `71330c5a7844932d01402e1a61a0b6506efd62762970279da8804de3196aded2`. The station asset matched too. The owner confirmed it works.
 - The owner waived independent review for this release. Older-phone speed remains unmeasured. Use the published model as the benchmark. Do not repeat the comparison or integration as a prerequisite to new work.
@@ -25,7 +30,7 @@ Check the current status before acting. Keep these tasks separate. An open issue
 | Next task | Suggested lead | Return to the owner |
 | --- | --- | --- |
 | [6 · Model B comparison](https://github.com/adnanr34/gb-power-map/issues/6) | ChatGPT | Selection complete. Preserve the result and any remaining evidence gaps. |
-| [2 · Interface](https://github.com/adnanr34/gb-power-map/issues/2) | ChatGPT | Three comparable layouts and a recommendation before implementation |
+| [2 · Interface](https://github.com/adnanr34/gb-power-map/issues/2) | ChatGPT | Phase 1 accepted. Retain the agreed design. |
 | [3 · Pembroke](https://github.com/adnanr34/gb-power-map/issues/3) | Claude Code | Independent read-only review of PR 1, risks and missing evidence |
 | [4 · Future Network](https://github.com/adnanr34/gb-power-map/issues/4) | ChatGPT | Two sourced project examples for Claude to check |
 
@@ -34,8 +39,7 @@ The owner chose Claude’s **Model B** blind as the visual benchmark only. Prese
 ### Current responsibilities
 
 - **Claude Code leads phases 5 and 6**, infrastructure, landscape and environment, from the latest main. Staythorpe (v0.19.2), smaller models (v0.19.3), grid connections (v0.19.4) and Marchwood on its waterfront (v0.19.5) are published. [PHASE5](PHASE5.md) gives the order. Avoid unrelated interface changes, tell the owner about any change that affects the shared interface or camera, and get approval before publishing.
-- **The rebrand** to “What Powers the UK?” and its interface redesign are a private prototype led by ChatGPT, built on v0.19.4 (owner update after v0.19.4). ChatGPT brings later published releases into it. Leave names, titles and interface to that work. No extra review or handover is needed.
-- **ChatGPT leads the interface and journey.** For issue 2, compare three layouts using matched views before implementation. Treat 80% map visibility as an aim. Preserve accessibility, search, selection, live controls and 2D. Keep changes separate from Claude’s model work.
+- **ChatGPT leads the interface and journey.** Treat 80% map visibility as an aim. Preserve accessibility, search, selection, live controls and 2D. Keep changes separate from Claude’s model work.
 - Protect the existing v1.0 commitments. Outside feedback is optional for all releases. Prioritise the owner’s experience, address observed obstacles, aim for at least 90% correct taps and clicks and verify connected, visible lines. Run the scheduled v0.20.0 audit. Preserve the six simulated perspectives, the backlog and checks A–C.
 
 ### Planning deliverable and stopping point
@@ -47,6 +51,14 @@ Use the simulated start panel internally. Recommend one visitor outcome, scope, 
 Check the Ofgem update due by 31 March 2027 and pending battery and station sources. Preserve the [Intertek R66141](https://www.gov.uk/government/publications/household-electricity-survey) follow-up for wash cycles (page 271) and LCD televisions (page 363). For restoration use the last verified release applicable to the incident and the [emergency procedure](TEAM.md#emergency-restoration-only). The earlier v0.19.0 baseline predates both Pembroke releases.
 
 ## Ready-to-paste prompts
+
+### Journey creative discussion
+
+```text
+Act as my Product Development Lead and Creative Director for What Powers the UK? (https://github.com/adnanr34/gb-power-map). Phase 1 was published in PR #15 and I accepted it. Claude leads infrastructure and landscape.
+
+Start with a short creative discussion about Your Power’s Journey. How could switching on a kettle lead to one delightful discovery about Britain’s shared grid? Keep the kitchen opening and ending. Give me two brief ideas in plain English, recommend one and end with one decision. Use tools only where needed. No renders, code, GitHub posts or publication yet.
+```
 
 ### Reusable planning prompt
 
