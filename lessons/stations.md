@@ -27,3 +27,4 @@ Read this before changing a station, its ground, the size of things, or the line
 - `nearestNode` runs before the substations are moved as well as after, so `hx` may not exist yet.
 - On the 2D map a site is one dot at its centre, so anything that starts at a plot's edge needs its own start there (`jc`).
 - Blender isn't preinstalled: `pip install bpy` in a virtual environment outside the repo works (5.3.1 needs Python 3.13), and each model script takes seconds.
+- Towns are built before the ground is levelled for stations, so raised ground can bury a town: Langage hid half of Plymouth, unnoticed, until the owner saw it. Anything that raises land goes through `belowTowns` (`terrain.js`), and `joins.js` checks every town.

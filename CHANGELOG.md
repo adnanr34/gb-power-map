@@ -13,6 +13,7 @@ Stage 2 of [the infrastructure plan](PHASE5.md): the first group after Marchwood
 - Chimneys are to scale with each other: 100 m, 70 m, 55 m and 65 m. Great Yarmouth's height comes from a summary of an operator's note, not the note itself.
 - Colours, roofs, building heights, neighbours, boats and small details are illustrative. We haven't been able to compare them with photographs. Distances are squeezed.
 - The ground at the two coastal stations is lower, so that they meet the water. Power flows, wind turbines and the other stations haven't moved.
+- Plymouth's round base shows in full. The ground raised for Langage covered about half of it, on the live map too. A test now checks every town's base.
 - A buried cable that crosses one of these yards is hidden there. The About panel says which gas stations show their real chimneys.
 
 ## v0.20.0-rc.2 · What Powers the UK? · Phase 1 candidate

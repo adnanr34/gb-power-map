@@ -463,6 +463,7 @@ Check C is next due with v0.20.0, then with v1.0.0.
 
    **Models finished, lines connected** (split on 2026-12-23: 42 is in v0.20.0, the models are after v1.0). Testing: A in full with extra focus on speed; B in full for the energy-savvy, older-phone and curious-adult visitors; C is due. **Suggested model: Opus** (new models and geometry checks).
    Item 42's check stays in the test kit, so later model changes can't break the lines again.
+   - [ ] One review of every model's size, once all the families are redrawn (stage 7 in [PHASE5.md](PHASE5.md); agreed 2026-12-26)
    - [ ] A typical gas plant and a typical nuclear station in Blender, used across many sites (from item 5)
    - [ ] 42. Lines that don't connect to anything. Write a check that lists every line and cable end (overhead, underground, undersea, wind farm and interconnector) and its distance and height gap from the substation, station or landing point it should meet, then fix the gaps and look at each one close up in all three art styles. Keep the check in the test kit so later model changes can't break it
 

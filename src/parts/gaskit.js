@@ -143,7 +143,7 @@ function gkLand(g,x,z,sc,{Y,sea,out,fade,clear,keep,facets,apron}){
  for(let j=Math.max(0,cj-R);j<=Math.min(HH-1,cj+R);j++)for(let i=Math.max(0,ci-R);i<=Math.min(HW-1,ci+R);i++){
   const n=j*HW+i,px=P.getX(n),pz=P.getZ(n),[u,v]=local(px,pz);let y=HY[n];const w=sea&&sea(u,v);
   if(w)y=Math.min(y,w===true?-.32:w);
-  else if(HB[n]>=80){const o=out(u,v),k=town(px,pz,clamp((o-60)/400,0,1))*(1-gkEase(clamp((o-60)/fade,0,1)));y+=(Y-y)*k}
+  else if(HB[n]>=80){const o=out(u,v),k=town(px,pz,clamp((o-60)/400,0,1))*(1-gkEase(clamp((o-60)/fade,0,1)));y=belowTowns(n,y+(Y-y)*k,HY[n])}
   if(y!==HY[n]){old.set(n,HY[n]);HY[n]=y;P.setY(n,y)}
  }
  P.needsUpdate=true;TERG.computeVertexNormals();

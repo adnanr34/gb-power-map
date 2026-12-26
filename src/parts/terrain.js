@@ -29,15 +29,19 @@ function flattenHydro(){for(const[t,,lon,lat,mw]of RAW){if(t!=='hyd')continue;co
 // every station plot is set into its slope: after the sites are placed, the ground under each plot is levelled (blending out into the hillside)
 // so the plot stands only a hand's breadth above the land instead of on a tall stilt of wall
 let TERG=null;
-function flattenSites(){if(!TERG)return;const P3=TERG.attributes.position,touched=new Set();
+// the towns are built before any ground is levelled: ground raised for a station (from `was` to y) stays below a town's lawn, and climbs from beyond its edge
+function belowTowns(k,y,was){const x=HM.x0+k%HW*HST,z=HM.z0+Math.floor(k/HW)*HST;
+ for(const q of PLAZAS){const d=Math.hypot(x-q.x,z-q.z)-q.R-HST;if(d<HST*2)y=Math.min(y,Math.max(was,q.y+.06*q.R-.01+Math.max(0,d)*.8))}return y}
+function flattenSites(){if(!TERG)return;const P3=TERG.attributes.position,touched=new Map();
  for(const s of SITES){if(s.x0===undefined)continue;const L=siteLayout(s,s.sc0);if(!L)continue;
   const a=siteRot(s),ca=Math.cos(a),sa=Math.sin(a),x=s.x0,z=s.z0;let sum=0,n=0,hi=-9;
   for(let i=0;i<=6;i++)for(let j=0;j<=6;j++){const u=(i/6-.5)*L.w,v=(j/6-.5)*L.d,y=groundY(x+u*ca+v*sa,z-u*sa+v*ca);if(y>.05){sum+=y;n++;hi=Math.max(hi,y)}}
   if(!n)continue;const y=Math.max(sum/n,.1),R0=Math.hypot(L.w,L.d)/2*.82,R1=R0+Math.min(1.1,.35+R0*.5),ci=(x-HM.x0)/HST,cj=(z-HM.z0)/HST,m=Math.ceil(R1/HST)+1;
   for(let j=Math.floor(cj-m);j<=cj+m;j++)for(let i=Math.floor(ci-m);i<=ci+m;i++){if(i<0||j<0||i>=HW||j>=HH)continue;const k=j*HW+i;if(HB[k]<96)continue;
    const d=Math.hypot(HM.x0+i*HST-x,HM.z0+j*HST-z);if(d>=R1)continue;const f=d<=R0?1:(e=>1-e*e*(3-2*e))((d-R0)/(R1-R0));
-   HY[k]+=(y-HY[k])*f;touched.add(k)}}
- for(const k of touched)P3.setY(k,HY[k]);P3.needsUpdate=true;TERG.computeVertexNormals()}
+   if(!touched.has(k))touched.set(k,HY[k]);HY[k]+=(y-HY[k])*f}}
+ for(const[k,was]of touched)HY[k]=belowTowns(k,HY[k],was);
+ for(const k of touched.keys())P3.setY(k,HY[k]);P3.needsUpdate=true;TERG.computeVertexNormals()}
 function buildTerrain(){
  for(let k=0;k<HW*HH;k++)HY[k]=rawY(HB[k]);
  // sea floor falls away to deep water at the grid edges

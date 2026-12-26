@@ -68,6 +68,15 @@ Roadmap items 42 and 66. The v1.0 goal needs both.
 - Mostly small improvements to repeated models: offshore platforms, turbine bases, panel rows, battery blocks and converter halls.
 - **Why last:** they already read clearly, and there are hundreds of turbines, so extra detail costs the most speed here.
 
+### Stage 7. One review of every model's size (last, once stages 2 to 6 are done)
+Agreed with the owner on 26 December 2026, after Langage's ground covered part of Plymouth.
+- Compare every kind of model side by side: stations with each other, and with cities, houses, pylons, substations and turbines.
+- Look hard at the crowded places: Langage and Plymouth, Shoreham and Brighton, and the Thames Estuary.
+- Check it on a phone as well as a large screen.
+- Show the owner pictures of any proposed size changes first. Then change them together, because each one shifts the spacing around it.
+
+**Why last:** until every family is redrawn, new models would be judged against old ones, and the work would be done twice.
+
 ## How every stage runs
 1. **Look:** gather site plans, photographs and current facts from official sources.
 2. **Agree:** show the owner the plan and a picture of the idea. Wait for a yes.
