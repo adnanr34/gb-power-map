@@ -1,6 +1,6 @@
 # Gas stations, second group: designs and measurements
 
-Seabank, Didcot B, Saltend and Little Barford. **Status: the owner approved the pictures on 26 December 2026,** including Didcot B's round chimneys and Little Barford's estimated 64 m height. Next: a private version. Nothing here is loaded by the map yet.
+Seabank, Didcot B, Saltend and Little Barford. **Status: the owner approved the pictures on 26 December 2026,** including Didcot B's round chimneys and Little Barford's estimated 64 m height. They are built into the map in v0.20.0-rc.5 (private until the owner agrees to publish): the parts are in `src/parts/gaskit.js` and the layouts in `src/parts/gassites.js`.
 
 ![The four designs](sheet.jpg)
 
@@ -8,13 +8,9 @@ Seabank, Didcot B, Saltend and Little Barford. **Status: the owner approved the 
 | File | What it is |
 |---|---|
 | `sheet.jpg` | The approved pictures |
-| `parts.js` | New shared parts, to join `src/parts/gaskit.js` |
-| `sites.js` | The four layouts, to join `src/parts/gassites.js` |
-| `trial.py` | Makes `trial.html` (git-ignored), a private copy of the map with the four stations |
-| `shoot.js` | Takes pictures of the trial |
-| `check.js` | Checks roads, fences, clashes, neighbours and triangles |
+| `shoot.js` | Takes pictures of the stations from `audit.html` |
 
-To run it: `npm install` in `src/tests`, `bash src/tests/build_audit.sh`, `python3 design/gas-group-2/trial.py`, `python3 -m http.server 8765 --bind 127.0.0.1` from the repo root, `export NODE_PATH=$(npm root -g)`, then `node check.js`, `node check.js triangles` or `node shoot.js`.
+To take pictures: `npm install` in `src/tests`, `bash src/tests/build_audit.sh`, `python3 -m http.server 8765 --bind 127.0.0.1` from the repo root, `export NODE_PATH=$(npm root -g)`, then `node design/gas-group-2/shoot.js <folder> <name:x:y:z...>`. `node src/tests/run_all.js seabank didcot saltend barford` checks the layouts.
 
 Layouts use thousandths of a station's scale: 1000 = 70 m of height, x runs east, z runs south. Heights are to scale (65 m = 929, 85 m = 1214, 101 m = 1443). Horizontal distances are squeezed.
 
@@ -59,7 +55,9 @@ Sources: Environment Agency permits (site plan in Schedule 7), OS OpenMap Local 
 ### Illustrative on all four
 Squeezed distances, building heights unless given above, small sheds, transformers and pipes, trees, cars, the boat, the shape of the river and creek, and the orange band, which is the map's colour for gas.
 
-## Checks on this version (26 December 2026)
+## Checks on the trial (26 December 2026)
+The results for the built version are in its changelog entry and hand-over report.
+
 | Check | Result |
 |---|---|
 | Added to the page, compressed | 6.8 KB, against a limit of about 7 KB |
@@ -71,7 +69,8 @@ Squeezed distances, building heights unless given above, small sheds, transforme
 
 The usual view measures above the 2.0 million in PHASE5.md even on the live map, with this method (1280 × 760). Compare like with like.
 
-## For whoever builds these
-- Saltend's north-east yard lies over the map's sea and is held up by the sea wall. The levelness test in `pembroke.js` (limit −0.03) would fail there, at −0.287. Fix the layout or its `yard` outline; don't loosen the test.
-- Not yet run: `run_all.js`, `joins.js`, `sizes.js`, and the night, cartoon and low-poly looks. No phone has been tried.
-- The owner tries private versions on a Google Pixel 8 Pro and a Samsung Galaxy S23 Ultra.
+## Changed when they were built in
+- **Saltend's north-east corner** lay over the map's sea (0.287 below level, against a limit of 0.03) and its road ran outside the sea wall. The wall, fence, road and beach now step in to follow the coast, and the lowest point of the yard is 0.024 below level.
+- **Saltend:** the north road goes round the transformers. The small boilers and their two thin chimneys moved about 165 lengths east, out of the end of a cooling row. Two tanks and some parked cars moved slightly.
+- **Seabank:** parked cars moved off a road and a basin.
+- **All four:** the steps on the cooling rows run along the end wall, not out across the road.

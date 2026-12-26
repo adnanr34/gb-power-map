@@ -4,6 +4,16 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the main menu and About panel follows the latest numbered release.
 
+## v0.20.0-rc.5 · Four more gas stations · 26 December 2026 · private version, not published
+Stage 2 of [the infrastructure plan](PHASE5.md): the second group, from the pictures the owner approved on 26 December 2026.
+
+- Seabank, Didcot B, Saltend and Little Barford are redrawn from the site plans in their environmental permits (EPR/BV3006IN/V005, EPR/YP3930LZ/V011, EPR/QP3539LE/V012 and EPR/AP3630LG/V006), Ordnance Survey building outlines and photographs. Contains OS data © Crown copyright and database right 2026.
+- **Seabank** has three polished chimneys on funnel-shaped boiler houses. **Didcot B** has two round concrete chimneys (85 m) and a thin one with a blue top (101 m). **Saltend** has three blue boiler houses between a creek and the sea. **Little Barford** stands between the river and the railway.
+- Each station's details say what is estimated or illustrative. Little Barford's chimney height (about 64 m) is worked out from a photograph, because its permit doesn't give one, and the About panel says so.
+- **Corrected since the approved pictures:** Saltend's north-east corner now follows the coast. Its road ran outside the sea wall and the end of the wall hung in the air. Its north road now passes behind the transformers, its two thin chimneys no longer stand inside a cooling row, and Seabank's parked cars are off the road.
+- Capacities and power flows are unchanged and no other site has moved.
+- **Tests:** `pembroke.js` covers all four, and now fails if one building stands inside another or a road leaves a walled yard.
+
 ## v0.20.0-rc.4 · Small screens and first steps · 26 December 2026 · [PR 19](https://github.com/adnanr34/gb-power-map/pull/19)
 Fixes for faults the test kit found after the Phase 1 redesign.
 

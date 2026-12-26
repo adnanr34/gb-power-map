@@ -1,4 +1,4 @@
-// Pictures of the trial stations: node shoot.js <output folder> <name:x:height:z[:look x:look y:look z][:style][:night]> ...  (needs a server on port 8765 and trial.html)
+// Pictures of the stations: node shoot.js <output folder> <name:x:height:z[:look x:look y:look z][:style][:night]> ...  (needs a server on port 8765 and audit.html)
 // Camera and target are in the station's own lengths (1000 = one scale), from its middle. CLEAR=1 hides the map's long-distance power lines and pylons. Prints page errors.
 const fs=require('fs'),T=__dirname+'/../../src/tests/',{chromium}=require('playwright');
 const KEY={sea:'Seabank',did:'Didcot B',sal:'Saltend',bar:'Little Barford',mar:'Marchwood',hum:'Saltend'};
@@ -8,7 +8,7 @@ const KEY={sea:'Seabank',did:'Didcot B',sal:'Saltend',bar:'Little Barford',mar:'
  await p.addInitScript(()=>{localStorage.setItem('gbmap.liteAsked','1');localStorage.setItem('gbmap.hint','1')});
  for(const[g,f]of[['three.min.js','build/three.min.js'],['OrbitControls.js','examples/js/controls/OrbitControls.js']])await p.route('**/'+g,r=>r.fulfill({body:fs.readFileSync(T+'node_modules/three/'+f),contentType:'text/javascript'}));
  for(const h of['data.elexon.co.uk','api.open-meteo.com','api.carbonintensity.org.uk','raw.githubusercontent.com'])await p.route('**/'+h+'/**',r=>r.abort());
- await p.goto('http://127.0.0.1:8765/'+(process.env.PAGE||'trial.html'));await p.waitForFunction(()=>!document.getElementById('loading'),null,{timeout:90000});
+ await p.goto('http://127.0.0.1:8765/'+(process.env.PAGE||'audit.html'));await p.waitForFunction(()=>!document.getElementById('loading'),null,{timeout:90000});
  await p.evaluate(async CLEAR=>{document.getElementById('wlGo').click();const w=__W();window.__r=w.renderer.render.bind(w.renderer);w.renderer.render=()=>{};for(const n of['Seabank','Didcot B','Saltend','Little Barford','Marchwood']){const s=w.SITES.find(s=>s.name===n);Object.defineProperty(s,'out',{get:()=>s.mw*.7,set(){}})}await w.heroLoad();w.state.tilt=false;window.__draw=(sc,cam)=>{if(CLEAR)sc.traverse(o=>{const u=o.material&&o.material.uniforms;if(o===w.pylons.mesh||(u&&u.uDash))o.visible=false});__r(sc,cam)};w.controls.minDistance=.2;w.controls.maxPolarAngle=1.56},!!process.env.CLEAR);
  await p.addStyleTag({content:'body *:not(#c):not(:has(#c)){visibility:hidden!important}#c{visibility:visible!important}'});
  for(const a of process.argv.slice(3)){const[k,x,y,z,lx=0,ly=150,lz=0,st='',tod='']=a.split(':'),n=k.split('-')[0];

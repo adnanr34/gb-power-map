@@ -31,3 +31,8 @@ Read this before changing a station, its ground, the size of things, or the line
 - Check a chimney's shape against OS outlines and the permit plan, not only photographs: Didcot B's look square from far off and are round.
 - True building sizes come from the OS OpenMap Local download. Geograph's pages refuse automated reading, but its API (`api.geograph.org.uk`) gives photo details.
 - To hide the map's power lines in a design picture, hide the meshes whose material has `uDash`, at every draw: `shoot.js` in `design/gas-group-2` does it.
+- Look at a new station from straight above and from all four sides before showing pictures: Saltend's approved view hid a road outside the sea wall, a road under the transformers and a shed inside a cooling row.
+- The layout tests only see what is in `solids`. Put sheds there too, and check transformers, tanks, steps and parked cars by eye.
+- The map's coast may cut across a waterside plot. Print the ground's height over the plot first, then step the wall, fence, road and beach (`shore`'s fourth value) in to follow it.
+- Land points are about 270 of a station's lengths apart, so lowering one outside a yard also lowers the yard's edge. Reshape the painted beach above the land instead.
+- Red chimney lights blink, so one night picture can show a station without them.
