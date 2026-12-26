@@ -9,7 +9,7 @@ Fixes for faults the test kit found after the Phase 1 redesign. Not published.
 
 - **Journey on small phones and phones held sideways:** every card fits without scrolling, with the same words. On "Your street" the last voltage step and the question were hidden. "Your answer" is no longer cut short.
 - **A tip on moving the map** (drag, zoom, rotate) shows once again after the opening menu. The redesign had switched it off.
-- **Panels:** Settings and the others no longer cover the bottom bar, a station card is put away while Imports and exports is open, and Wind opens beneath the menu on mid-size screens.
+- **Panels:** Settings and the others no longer cover the bottom bar (on a phone held sideways, the bar waits until the panel closes), a station card is put away while Imports and exports is open, and Wind opens beneath the menu on mid-size screens.
 - **Screen readers and voice control:** the chapter button's name matches its words, and the Settings headings are in order.
 - **Tests:** four were waiting for a Next button that is now greyed out instead of hidden, so three never finished. They and the panel tests now follow the redesign. The checks for overlaps, cut-off text and accessibility are as strict as before.
 

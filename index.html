@@ -566,7 +566,7 @@ body:not(.touring) #card.reading #siteSummary .bActions{margin:32px 0 0}
 body:not(.touring) #card .gw{color:var(--leaf)}
 body:not(.touring) #icpanel:not(.sheet){bottom:115px!important;left:max(12px,50% - 180px)!important}
 body:not(.touring):is(.paned,.sheet,:has(#icpanel:not([hidden]))) #card{visibility:hidden}
-body.touring #hint{display:none}
+body.touring #hint,body:is(.paned,.sheet,:has(#icpanel:not([hidden]),#hamMenu:not([hidden]),#results:not([hidden]),#energy:not([hidden]),#rp:not([hidden]),#experiments[open])) #hint{display:none}
 #hint{bottom:calc(var(--barH,64px) + 34px);background:var(--paper);color:var(--forest);border-radius:20px;box-shadow:var(--lift)}#hint button{background:var(--fern);color:var(--forest);border:0;box-shadow:none;border-radius:16px;min-height:44px;padding:0 14px}
 @media(max-width:700px){#hint{right:76px}}/* clear of the zoom buttons */
 body:not(.touring) #experiments h2{margin:0;font:600 1.5rem var(--round)}
@@ -940,6 +940,11 @@ body:not(.touring) :is(#settings,#about,#help,#sky,#layers,#wpanel,#experiments,
 @media(min-width:1000px) and (max-height:620px){
  body:not(.touring) :is(.drawer,#sky,#wpanel):not(.sheet){max-height:calc(100dvh - var(--pt,84px) - 20px)}
  body.paned #bar{visibility:hidden}
+}
+/* a phone held sideways: a panel gets the full height, and the bottom bar waits until it closes */
+@media(min-width:701px) and (max-height:500px){
+ body:not(.touring) :is(.drawer,#sky,#wpanel):not(.sheet){max-height:calc(100dvh - var(--pt,68px) - 12px)}
+ body.paned:not(.touring) :is(#bar,#magnify){visibility:hidden}
 }
 /* Journey uses the exploration colours. Keep the scene and its controls separate. */
 body.touring :is(#hud,#tsay,#tour,#chapters,#tourFact,#gpop,.tpop){
@@ -6917,7 +6922,7 @@ function toggle(id,open){const el=$(id),btn=$(id+'Btn'),o=open??el.hidden;
 function syncSheet(){const any=PANELS.some(p=>!$(p).hidden);$('scrim').hidden=!(any&&mob());$('scrim').classList.toggle('clear',!$('layers').hidden);document.body.classList.toggle('sheet',any&&mob());document.body.classList.toggle('paned',!mob()&&PANELS.some(p=>p!=='icpanel'&&!$(p).hidden));PANELS.forEach(p=>$(p).classList.toggle('sheet',mob()))}
 // each panel opens directly beneath the button that opens it (Settings, Help and About beneath Menu), kept within the top card's width where it fits
 function placePanel(id){const p=$(id);if(mob()){p.style.removeProperty('--pt');p.style.removeProperty('--pl');return}
- const h=$('hud').getBoundingClientRect(),b=[$(id+'Btn'),$('menuBtn')].find(e=>e&&e.offsetParent).getBoundingClientRect(),w=p.offsetWidth;
+ const h=$('hud').getBoundingClientRect(),o=$(id+'Btn'),b=(o&&o.offsetParent?o:$('menuBtn')).getBoundingClientRect(),w=p.offsetWidth;
  p.style.setProperty('--pt',Math.round(h.bottom+8)+'px');p.style.setProperty('--pl',Math.round(Math.max(12,Math.min(b.left-8,h.right-w)))+'px')}
 function escUI(){if($('experiments').open)return;if(!$('energy').hidden){closeEnergy(true);return}if(!tourOpen()&&!$('rp').hidden){$('rpClose').click();return}if(!tourOpen()&&$('card').classList.contains('reading')){setReading(false);$('siteDetails').focus();return}const open=PANELS.find(p=>!$(p).hidden);if(open){toggle(open,false);return}if(!$('scen').hidden&&$('hudBody').contains(document.activeElement)){scenOpen(false);$('scenBtn').focus();return}if(!$('results').hidden){closeResults();return}if(!$('mixMore').hidden){mixOpen(false);$('mixTap').focus();return}if(selected&&!tourOpen())$('close').click();else select(null)}
 // full generation mix, opened from the stats bar

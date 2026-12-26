@@ -124,7 +124,7 @@ body:not(.touring) #card.reading #siteSummary .bActions{margin:32px 0 0}
 body:not(.touring) #card .gw{color:var(--leaf)}
 body:not(.touring) #icpanel:not(.sheet){bottom:115px!important;left:max(12px,50% - 180px)!important}
 body:not(.touring):is(.paned,.sheet,:has(#icpanel:not([hidden]))) #card{visibility:hidden}
-body.touring #hint{display:none}
+body.touring #hint,body:is(.paned,.sheet,:has(#icpanel:not([hidden]),#hamMenu:not([hidden]),#results:not([hidden]),#energy:not([hidden]),#rp:not([hidden]),#experiments[open])) #hint{display:none}
 #hint{bottom:calc(var(--barH,64px) + 34px);background:var(--paper);color:var(--forest);border-radius:20px;box-shadow:var(--lift)}#hint button{background:var(--fern);color:var(--forest);border:0;box-shadow:none;border-radius:16px;min-height:44px;padding:0 14px}
 @media(max-width:700px){#hint{right:76px}}/* clear of the zoom buttons */
 body:not(.touring) #experiments h2{margin:0;font:600 1.5rem var(--round)}

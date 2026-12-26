@@ -156,3 +156,8 @@ body:not(.touring) :is(#settings,#about,#help,#sky,#layers,#wpanel,#experiments,
  body:not(.touring) :is(.drawer,#sky,#wpanel):not(.sheet){max-height:calc(100dvh - var(--pt,84px) - 20px)}
  body.paned #bar{visibility:hidden}
 }
+/* a phone held sideways: a panel gets the full height, and the bottom bar waits until it closes */
+@media(min-width:701px) and (max-height:500px){
+ body:not(.touring) :is(.drawer,#sky,#wpanel):not(.sheet){max-height:calc(100dvh - var(--pt,68px) - 12px)}
+ body.paned:not(.touring) :is(#bar,#magnify){visibility:hidden}
+}
