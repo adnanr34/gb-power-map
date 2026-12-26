@@ -28,3 +28,6 @@ Read this before changing a station, its ground, the size of things, or the line
 - On the 2D map a site is one dot at its centre, so anything that starts at a plot's edge needs its own start there (`jc`).
 - Blender isn't preinstalled: `pip install bpy` in a virtual environment outside the repo works (5.3.1 needs Python 3.13), and each model script takes seconds.
 - Towns are built before the ground is levelled for stations, so raised ground can bury a town: Langage hid half of Plymouth, unnoticed, until the owner saw it. Anything that raises land goes through `belowTowns` (`terrain.js`), and `joins.js` checks every town.
+- Check a chimney's shape against OS outlines and the permit plan, not only photographs: Didcot B's look square from far off and are round.
+- True building sizes come from the OS OpenMap Local download. Geograph's pages refuse automated reading, but its API (`api.geograph.org.uk`) gives photo details.
+- To hide the map's power lines in a design picture, hide the meshes whose material has `uDash`, at every draw: `shoot.js` in `design/gas-group-2` does it.
