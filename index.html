@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GB power map</title>
+<title>What Powers the UK?</title>
 <link rel="artifact-thumbnail" href="thumb.jpg">
 <meta name="claude:search" content="An explorable 3D map of Great Britain's electricity system styled as a hyper-realistic miniature relief model photographed with a tilt-shift lens: exaggerated real terrain of Great Britain and Ireland in low warm sunlight, with a turquoise sea over real sea-floor depth. Live mode shows real-time GB generation by fuel and interconnector flows from Elexon. Power stations, wind farms, hydro, solar and interconnectors are sized by capacity; overhead lines, underground cables and subsea cables carry animated power flows. Pan, rotate, zoom, switch scenarios, collapse panels and click anything for details.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -405,86 +405,24 @@ body.ptr :is(#c,#lite):focus-visible,body.ptr #welcome #wlMenu #wlGo:focus-visib
 .tvopen.inl{width:auto;margin:0;min-height:30px;padding:2px 10px;font-size:var(--t-body)}
 @media (max-width:700px){.tvin{padding:0 12px 30px}#tvH{font-size:var(--t-head)}#tv th,#tv td{padding:6px 8px}}
 
-/* loading screen: the turbine and bar animate with transforms so they keep moving while the map is built */
-#loading{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;background:radial-gradient(ellipse at 50% 38%,#d9f1f7 0,#bfe6f2 55%,#a9dbe9 100%)}
-#loading .ldart{position:relative;width:120px;height:150px;margin-bottom:6px}
-#loading .ldtower{position:absolute;left:0;top:0;width:120px;height:150px}
-#loading .ldrotor{position:absolute;left:30px;top:16px;width:60px;height:60px;animation:ldspin 2.4s linear infinite;will-change:transform}
-#loading .ldrotor svg{width:100%;height:100%;display:block}
-#loading .ldt{font:600 1.875rem/1.1 var(--round);color:#24553f;margin:0}
-#loading .lds{font:600 var(--t-head) var(--round);color:#3c6b58;margin:4px 0 18px}
-#loading .ldbar{width:min(260px,70vw);height:8px;border-radius:999px;background:rgba(36,85,63,.15);overflow:hidden}
-#loading .ldbar i{display:block;width:40%;height:100%;border-radius:999px;background:#277b5b;animation:ldbar 1.5s ease-in-out infinite;will-change:transform}
-#loading .ldtip{font:500 var(--t-body)/1.4 "Nunito",system-ui,sans-serif;color:#35514a;margin:16px 20px 0;max-width:420px;text-align:center;min-height:2.8em}
-/* the loading screen wears the main menu's look: sky over sea, clouds, white rounded lettering */
-#loading{background:linear-gradient(#2369b8,#5fa3dc 52%,#9ccbe6 70%,#4a8fc8 70%,#2d6ea8);color:#fff;overflow:hidden}
-#loading::before,#loading::after{content:"";position:absolute;background:#fff;border-radius:999px;opacity:.92;box-shadow:40px -18px 0 6px #fff,86px 2px 0 -2px #fff}
-#loading::before{width:120px;height:38px;left:8%;top:16%}#loading::after{width:96px;height:30px;right:14%;top:27%;opacity:.8}
-#loading .ldtower *{fill:#fff;stroke:rgba(20,60,110,.3)}#loading .ldtower ellipse{fill:rgba(10,40,80,.25);stroke:none}
-#loading .ldrotor svg *{fill:#fff;stroke:rgba(20,60,110,.3)}
-#loading .ldt{font:600 2.5rem/1 var(--round);color:#fff;text-shadow:0 2px 12px rgba(10,40,80,.45);text-align:center}
-#loading .lds{font:600 var(--t-head)/1.3 var(--round);color:#e7f2fb;text-shadow:0 1px 6px rgba(10,40,80,.5);margin:8px 0 22px}
-#loading .ldbar{background:rgba(255,255,255,.28)}#loading .ldbar i{background:#fff}
-#loading .ldtip{color:#fff;font-weight:600;text-shadow:0 1px 6px rgba(10,40,80,.6)}
-#loading .ldart,#loading p,#loading .ldbar{position:relative;z-index:1}
-@media (max-width:700px){#loading .ldt{font-size:1.875rem}#loading .lds{font-size:var(--t-body)}}
 #loading .lderr{color:#fff!important;background:rgba(138,42,28,.85);padding:8px 14px;border-radius:12px;font:600 var(--t-head) var(--round);color:#8a2a1c;max-width:440px;text-align:center;margin:14px 20px 0}
 @keyframes ldspin{to{transform:rotate(360deg)}}
 @keyframes ldbar{0%{transform:translateX(-110%)}100%{transform:translateX(260%)}}
-@media (prefers-reduced-motion:reduce){#loading .ldrotor,#loading .ldbar i{animation:none}#loading .ldbar i{width:100%;opacity:.5}}
-/* main menu: a full-screen title screen, like a video game */
-#welcome{position:fixed;inset:0;z-index:8;overflow:hidden;background:linear-gradient(#2369b8,#5fa3dc 55%,#9ccbe6 75%,#6f9a45 75%);color:#fff}
-#welcome[hidden]{display:none}
-#wlTurb{position:absolute;inset:0;width:100%;height:100%;display:block}
-#welcome::after{content:"";position:absolute;top:0;bottom:0;right:0;width:60%;background:radial-gradient(closest-side at 62% 50%,rgba(8,30,60,.45),rgba(8,30,60,0));pointer-events:none}
-#welcome .wlin,.wlwind,.wlfine{z-index:1}
 /* small buttons get a bigger tap area (towards 44px) without looking bigger */
 #hud .row button,#scenBtn,#card .tools button,#hint button,#hudLive,.ciShow,.tmore{position:relative}
 :is(#hud .row button,#scenBtn,#card .tools button,#hint button,#hudLive,.ciShow)::after{content:"";position:absolute;inset:-4px -2px}
 .tmore::after{content:"";position:absolute;inset:-20px -4px 0}
 button.gw{position:relative;padding:2px 0}button.gw::after{content:"";position:absolute;inset:-4px -2px}
 .tans p:has(>.tmore.gw){margin:0}.tans .tmore.gw{min-height:44px}.tans .tmore.gw::after{content:none}
-#welcome .wlin{position:absolute;right:max(5vw,24px);top:24px;bottom:64px;width:min(380px,44vw);overflow:auto;text-align:center;padding:8px;display:flex;flex-direction:column}
-#welcome .wlin::before,#welcome .wlin::after{content:"";margin:auto}#welcome .wlin>*{flex:none}#welcome .wlin>.wlpage{flex:0 1 auto}
-.wllogo{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0 0 18px}
-.wllogo svg{width:58px;height:58px;filter:drop-shadow(0 2px 6px rgba(10,40,80,.35))}
-#wlH{font:600 2.625rem/1 var(--round);margin:0;color:#fff;text-shadow:0 2px 12px rgba(10,40,80,.45)}
-#wlH:focus{outline:none}
-.wllead{margin:4px 0 0;font:600 var(--t-head)/1.3 var(--round);color:#e7f2fb;text-shadow:0 1px 6px rgba(10,40,80,.5)}
-.wlmenu{display:grid;grid-template-columns:1fr 1fr;gap:7px;width:min(290px,100%);margin:0 auto;padding:4px;list-style:none}
-.wlmenu button{width:100%;min-height:44px;padding:9px 14px;border-radius:14px;font:600 var(--t-head)/1.1 var(--round);color:#fff;background:rgba(14,46,84,.62);box-shadow:none;transition:background .15s}
-.wlmenu button:hover{background:rgba(14,46,84,.85)}
-#wlMenu li:nth-child(-n+2){grid-column:1/-1}#wlMenu li:nth-child(n+3) button{font-size:var(--t-body);height:100%}
-#wlTour{min-height:50px}#welcome #wlTour{background:rgba(14,46,84,.85);box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
-#wlGo{background:var(--acc);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),0 4px 14px rgba(10,40,80,.35);min-height:50px}#wlGo:hover{background:#1f6a4d}
-#welcome .wlmenu button:focus-visible{outline:3px solid #ffb547;outline-offset:2px}
 .wlpage{text-align:left;background:rgba(255,253,246,.96);color:var(--ink);border-radius:16px;box-shadow:0 18px 48px rgba(10,30,60,.35);padding:16px 18px 14px;display:flex;flex-direction:column;min-height:0;max-height:100%}
 .wlpage h3{font:600 var(--t-head) var(--round);color:#24553f;margin:0 0 10px}.wlpage h3:focus{outline:none}
 .wlpbody{overflow:auto;font-size:var(--t-body);line-height:1.45;min-height:0;flex:1 1 auto;padding-right:4px}
 .wlpbtns{display:flex;gap:8px;margin-top:12px}.wlpbtns button{flex:1;font:600 var(--t-body) var(--round);min-height:42px;border-radius:12px}
 .wlpage[hidden],.wlmenu[hidden]{display:none}
-#welcome.paged .wlin{width:min(560px,60vw);right:max(4vw,20px)}#welcome.paged .wllogo{margin-bottom:10px}#welcome.paged .wllogo svg{width:40px;height:40px}#welcome.paged #wlH{font-size:1.875rem}
 .wllist{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:9px}
 .wllist li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}
 .wllist svg{width:30px;height:30px;display:block}
 .wlnote{font-size:var(--t-body);color:var(--mute);background:#f4efe1;border-radius:12px;padding:8px 11px;margin:0}
-.wlwind{position:absolute;left:max(3vw,16px);bottom:18px;margin:0;max-width:calc(100% - 480px);font:600 var(--t-body)/1.3 var(--round);color:#fff;background:rgba(14,46,84,.62);border-radius:12px;padding:5px 11px}.wlwind:empty{display:none}
-.wlwind b{font-size:var(--t-head)}
-@media(max-width:19em){.wlwind{display:none}}
-.wlfine{position:fixed;right:max(3vw,16px);bottom:18px;margin:0;background:rgba(14,46,84,.7);border-radius:10px;padding:4px 10px;max-width:420px;text-align:right;font-size:var(--t-cap);color:#eef5fb;text-shadow:0 1px 5px rgba(10,40,80,.8)}
-@media (max-width:700px){
- #welcome::after{display:none}
- #welcome .wlin{left:0;right:0;top:auto;bottom:0;width:auto;max-height:78%;padding:20px 16px 12px;background:linear-gradient(rgba(12,34,60,0),rgba(12,34,60,.55) 22%,rgba(12,34,60,.78))}
- .wllogo{margin-bottom:10px}.wllogo svg{width:40px;height:40px}#wlH{font-size:1.875rem}.wllead{font-size:var(--t-body)}
- #welcome.paged .wlin{width:auto;right:0;max-height:88%;display:flex;flex-direction:column}#welcome.paged .wllogo{display:none}
- .wlwind{left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);box-sizing:border-box;top:12px;bottom:auto;text-align:center}
- .wlfine{position:static;margin:12px auto 0;text-align:center}#welcome.paged .wlfine{display:none}}
-@media (max-width:700px) and (max-height:640px){#welcome .wlin{max-height:calc(100% - 50px);padding-top:8px}.wlmenu{gap:5px}#welcome .wllogo svg{display:none}}
-/* short screens, such as a phone on its side: two columns of buttons, and the small print keeps its own strip */
-@media (max-height:560px){#welcome .wlin{top:8px;padding-top:4px}#welcome .wllogo{margin-bottom:8px;gap:0}#welcome .wllogo svg{display:none}#wlH{font-size:1.75rem}.wllead{margin:0;font-size:var(--t-body)}
- .wlmenu{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:min(400px,100%)}.wlmenu button,#wlGo{min-height:44px;font-size:var(--t-body);padding:6px 8px}}
-@media (max-height:560px) and (max-width:700px){#welcome .wlin,#welcome.paged .wlin{max-height:none;top:34px}}
-@media (max-height:560px) and (min-width:701px){#welcome .wlin{width:min(400px,46vw);right:max(3vw,16px)}.wlfine{bottom:10px}.wlwind{bottom:10px}#welcome.paged .wllogo{display:none}}
 /* about panel */
 #about.drawer{width:380px}
 #settings.drawer{width:340px}@media(max-width:700px){#about.drawer,#settings.drawer{width:auto}}.tg select{flex:none}#setBody .tg,#wlSetBody .tg{min-height:40px}#wlSetBody .tvopen{max-width:340px}
@@ -502,6 +440,600 @@ button.gw{position:relative;padding:2px 0}button.gw::after{content:"";position:a
 :is(#about,#wlAboutBody) .tag{display:inline-block;font:600 var(--t-cap)/1 var(--round);padding:3px 7px;border-radius:999px;margin-right:4px;vertical-align:1px;color:#fff}
 :is(#about,#wlAboutBody) .t-m{background:#277b5b}:is(#about,#wlAboutBody) .t-d{background:#2f6f9a}:is(#about,#wlAboutBody) .t-e{background:#8a5a12}:is(#about,#wlAboutBody) .t-x{background:#6b4f8f}:is(#about,#wlAboutBody) .t-i{background:#5f6d69}
 .aboutopen{width:100%;margin:2px 0 10px;font:600 var(--t-body) var(--round);min-height:38px;border-radius:12px}
+/* Concept B. Keep journey positioning independent of exploration. */
+body.touring .bNew,.bNew[hidden],#experiments:not([open]){display:none!important}
+body{
+ --paper:#fffcf1;--forest:#153936;--leaf:#096657;--fern:#e6efdf;--slate:#49615b;
+ --rule:#d7dfd2;--lift:0 3px 0 #092b2830,0 6px 22px #102f3033;
+ --gap:max(12px,env(safe-area-inset-bottom));
+}
+body.afterDark{
+ --paper:#102d37;--forest:#fff9e7;--leaf:#9de4d0;--fern:#214551;--slate:#bfd4d7;--rule:#345563;
+}
+body:not(.touring) :is(#hud,#bar,#card){
+ --card:var(--paper);--ink:var(--forest);--mute:var(--slate);--line:var(--rule);
+ color:var(--forest);background:var(--paper);box-shadow:var(--lift);border-radius:24px;
+}
+body:not(.touring) #hud{
+ display:flex;align-items:center;left:0;right:0;top:max(12px,env(safe-area-inset-top));
+ margin:auto;width:min(552px,100% - 24px);padding:3px 5px!important;z-index:4;border-radius:30px
+}
+body:not(.touring) #hud :is(h1,#hudMin,#wpanelBtn,#qBtn,#hudBody,#headline,#wash,#hudWhat,#menuBtn span,#skyBtn .si~span),
+body:not(.touring) :is(#barBody,#barMin,#cardMin){display:none!important}
+body:not(.touring) #hud .row{gap:0;flex:none;flex-direction:row}
+body:not(.touring) #hud .row button{
+ display:grid;place-items:center;background:transparent;color:var(--forest);box-shadow:none;padding:0;min-width:44px;height:44px;border-radius:50%
+}
+body:not(.touring) #hud .row button::after{display:none}
+body:not(.touring) #hud .row button:is(:hover,[aria-expanded=true]){background:var(--fern)}
+body:not(.touring) #hud .row #menuBtn{order:3}
+body:not(.touring) #hud #qbox{display:block;flex:1;margin:0}
+body:not(.touring) #qbox .ic{top:12px;left:10px;width:20px;height:20px}
+body:not(.touring) #q{min-height:44px;border:none;background:transparent;font:800 1rem Nunito,system-ui;padding:4px 4px 4px 37px}
+body:not(.touring) #qbox:focus-within #q{padding-right:32px}
+body:not(.touring) #qClear{top:5px}
+body:not(.touring) #results{width:min(470px,100vw - 24px);left:-5px;background:var(--paper)}
+body:not(.touring) #results li{min-height:44px}
+body:not(.touring) #results li[aria-selected=true],body:not(.touring) #hamMenu button:is(:hover,:focus-visible){background:var(--fern);color:var(--leaf)}
+body:not(.touring) #results mark{color:var(--leaf)}
+body:not(.touring) #hamMenu{background:var(--paper);width:min(306px,100vw - 16px);max-height:calc(100dvh - 98px);overflow:auto;padding:14px;border-radius:22px}
+#hamMenu strong{font:600 1.5rem var(--round);padding:5px 12px 10px}
+body:not(.touring) #hamMenu button{font:800 1rem Nunito,system-ui;box-shadow:none;border-bottom:1px solid var(--rule)}
+body:not(.touring) #hamMenu button:focus-visible{outline:3px solid #efaa20}
+#hamMenu button::after{content:'›';float:right}
+#experiments{width:min(420px,100% - 24px);border:0;padding:20px;color:#153936}
+#experiments form{float:right}#experiments::backdrop{background:#0e232950}
+#experiments #hudBody{display:block;max-height:60dvh}
+#experiments #scenBtn{display:none}
+#brand,#magnify{position:fixed;background:var(--paper);border-radius:26px;box-shadow:var(--lift)}
+#brand{left:24px;top:22px;display:flex;align-items:center;gap:10px;padding:7px 18px 7px 8px;font:600 1.125rem var(--round)}
+#magnify{right:24px;bottom:30px;display:grid;padding:2px}
+#magnify button{width:44px;height:44px;font:500 1.6rem var(--round);color:var(--forest);box-shadow:none;border-radius:50%;padding:0;background:transparent}
+#magnify button:hover{background:var(--fern)}
+.fuel{flex:none;display:inline-grid;place-items:center;width:36px;aspect-ratio:1;border-radius:50%;background:var(--fuel);color:var(--pen)}
+.fuel svg{width:74%;height:auto}
+body:not(.touring) #bar{
+ display:block;left:0;right:0;bottom:var(--gap);margin:auto;width:min(756px,100% - 24px);padding:0;z-index:3;
+ max-height:calc(100dvh - 100px);overflow:auto;background:#103b3c;color:#fffcf1
+}
+body:not(.touring) #bar:has(#energy[hidden]):has(#rp[hidden]){overflow:visible}
+body:not(.touring):has(#card:not([hidden])) #bar:has(#energy[hidden]):has(#rp[hidden]),
+body:not(.touring):has(#energy:not([hidden]),#rp:not([hidden])) #card,
+body:not(.touring):has(#rp:not([hidden]),#energy:not([hidden])) #dock,
+body:not(.touring):has(#results:not([hidden]),#hamMenu:not([hidden])) :is(#card,#magnify),
+body:not(.touring) #bar:not(.allData) #mixMore{display:none}
+body:not(.touring) #bar:has(#rp:not([hidden])){background:#fffcf1;color:#153936;--mute:#49615b;--ink:#153936;padding:12px}
+#dock,#glance,.leaders,.bActions,#siteLabel>div{display:flex;align-items:center;gap:10px}
+#dock{min-height:70px;padding:10px 14px}
+#dock::before,#energy::before,#siteSummary::before{content:"";position:absolute;top:6px;left:calc(50% - 18px);width:36px;height:3px;border-radius:3px;background:currentColor;opacity:.3}
+.bNew button,#findNode{min-height:44px;padding:8px 18px;border-radius:24px;box-shadow:none;background:var(--fern);color:var(--leaf);font:800 .95rem Nunito,system-ui}
+.bNew button:hover,#findNode:hover{filter:brightness(.94)}
+.bNew .honey{color:#153936;background:#ffcb61}
+#glance{flex:1;text-align:left;padding:0;background:transparent;color:#fff9e7;line-height:1.15;gap:14px}
+#glance>span:first-child{width:45px}
+#glance b{display:block;font:600 1.25rem var(--round)}
+#glance small{display:block;color:#d3ece5;font-size:.84rem}
+#glance .load{padding-left:20px;border-left:1px solid #ffffff40;margin:auto}
+.leaders{gap:5px;margin-right:8px}
+.leaders .fuel{width:30px}
+#quickReplay{background:#285554;color:#fff9e7}
+#openEnergy{min-width:110px}
+#openEnergy span{margin-left:5px}
+body:not(.touring) #bar:has(#energy:not([hidden])){width:min(1050px,100% - 20px);background:var(--paper);color:var(--forest);overscroll-behavior:contain}
+#energy{display:grid;grid-template-columns:285px 1fr;grid-template-areas:'intro sources' 'buttons more';gap:12px 26px;padding:24px 44px 16px 20px}
+#fold{position:absolute;top:4px;right:3px;padding:0;width:44px;font:500 1.6rem var(--round);background:transparent;color:var(--forest)}
+#overview{grid-area:intro}
+#energyTitle{font:600 1.55rem var(--round);margin:0}
+#sourceTime{font-size:.9rem;color:var(--slate);font-weight:800}
+#energySum{display:grid;gap:4px;margin-top:30px;color:var(--leaf);font-weight:800}
+#energySum b{font:600 1.5rem var(--round);color:var(--forest)}
+#energyBtns{grid-area:buttons}
+#energyBtns button,.bActions button{flex:auto;padding:7px 11px}
+#allFigures{grid-area:more;justify-self:start;padding:0 5px;background:transparent}
+#sources{grid-area:sources;display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(5,auto);align-content:center;gap:0 24px;margin:0;padding:0;list-style:none}
+#sources:has(li:nth-child(8):last-child){grid-template-rows:repeat(4,auto)}
+#sources li{display:grid;grid-template-columns:36px 1fr auto 48px;align-items:center;gap:0 8px;font-size:.95rem;min-height:49px;padding:5px 0}
+#sources .fuel{grid-row:span 2;width:32px}
+#sources li>span:not(.fuel){color:var(--slate);font-size:.89rem;white-space:nowrap}
+#sources li>b{text-align:right}
+#sources li>div{grid-column:2/-1;height:5px;border-radius:4px;background:var(--rule)}
+#sources li i{display:block;height:100%;border-radius:inherit}
+#moreTools,body:not(.touring) #bar.allData #mixMore{padding:12px 20px;background:#fffcf1;color:#153936;--ink:#153936;--mute:#49615b;--line:#ded8cc;max-height:none;overflow:visible}
+#moreTools button{background:#e1eddd;color:#153936;margin:3px}
+#extraStats{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:.88rem}
+#extraStats b{display:block}#moreNote{font-size:.9rem}
+#bar.allData #sources,#bar.allData #energySum{display:none}
+body:not(.touring) #bar.allData #mixMore{display:block}
+body:not(.touring) #card{
+ width:min(702px,100% - 24px);left:0;right:0;margin:auto;bottom:var(--gap);padding:18px;max-height:calc(100dvh - 100px);overflow:auto;overscroll-behavior:contain
+}
+#siteSummary{display:flex;gap:16px;align-items:center;min-height:78px}
+#siteLabel{flex:1;overflow-wrap:anywhere}
+#siteLabel .fuel{width:42px}
+#siteLabel small{font-size:.76rem;line-height:1.2;color:var(--leaf);font-weight:800;text-transform:uppercase;letter-spacing:.035em}
+#card #siteLabel h2{padding:0;margin:0;font-size:1.55rem}
+#siteLabel strong{display:block;font-size:.94rem;margin-top:7px}
+#siteSummary .bActions{margin:22px 16px 0 0;min-width:240px}
+body:not(.touring) #card:not(.reading) :is(#cardBody,#cardShare,#cardFly,#findNode){display:none}
+body:not(.touring) #card .tools{top:2px;right:3px}
+body:not(.touring) #card .tools button{background:transparent;color:var(--forest);box-shadow:none;width:44px;height:44px}
+body:not(.touring) #card .tools button::after{display:none}
+body:not(.touring) #close{font-size:1.6rem}
+body:not(.touring) #card.reading #siteLabel strong,body:not(.touring) #card.reading #cardBody>:is(.ct,h2){display:none}
+body:not(.touring) #card.reading #cardBody{margin-top:12px}
+#card.reading #findNode{margin-top:12px}
+body:not(.touring) #card.reading #siteSummary .bActions{margin:32px 0 0}
+body:not(.touring) #card .gw{color:var(--leaf)}
+body:not(.touring) #icpanel:not(.sheet){bottom:115px!important;left:max(12px,50% - 180px)!important}
+body:not(.touring):is(.paned,.sheet) #card{visibility:hidden}
+body:not(.touring) #experiments h2{margin:0;font:600 1.5rem var(--round)}
+@media(min-width:980px){
+ body:not(.touring){--gap:24px}
+ body:not(.touring) #hud{top:22px}
+}
+@media(max-width:979px){
+ #brand,.leaders{display:none}
+ #magnify{bottom:calc(var(--barH,70px) + 26px);right:12px}
+ body:not(.touring):has(#energy:not([hidden]),#card:not([hidden]),#rp:not([hidden])) #magnify{display:none}
+ body:not(.touring) #bar{width:min(570px,100% - 24px)}
+ #energy{grid-template-columns:1fr;grid-template-areas:'intro' 'sources' 'more' 'buttons';gap:4px;padding:18px 16px 14px}
+ #energyTitle{margin-right:32px}
+ #energySum{display:flex;align-items:center;justify-content:space-between;margin-top:10px;gap:5px;font-size:.96rem}
+ #energySum b{font-size:1.06rem}
+ #energySum span:last-child{display:none}
+ #sources{display:block}
+ #sources li{min-height:44px;grid-template-columns:32px 1fr auto 44px}
+ #sources .fuel{width:30px}
+ body:not(.touring) #bar:has(#energy:not([hidden])){width:min(470px,100% - 20px)}
+}
+@media(max-width:700px){
+ #quickReplay,#glance .load{display:none}
+ #glance{gap:9px}#glance b{font-size:1.12rem}
+ #glance small{font-size:.8rem}
+ #glance>span:first-child{width:40px}
+ #openEnergy{padding:6px 10px;min-width:98px}
+ #siteSummary{display:block}
+ #siteLabel>div{padding-right:28px}
+ #siteSummary .bActions,body:not(.touring) #card.reading #siteSummary .bActions{margin:10px 0 0;min-width:0}
+ #card.reading #siteLabel>div{padding-right:0;margin-top:26px}
+ body:not(.touring) #hud:focus-within:has(#q:focus) .row{display:none}
+ body:not(.touring) #hud:has(#q:focus) #qbox{display:block}
+ #dock{padding:10px 12px}
+}
+@media(max-width:355px){
+ #sources li{font-size:.85rem;gap:0 5px}
+ #sources li>span:not(.fuel){font-size:.82rem}
+ #energySum{font-size:.84rem}#energySum b{font-size:.92rem}
+ #glance>span:first-child{width:32px}
+ #dock{gap:5px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #energy,#siteSummary,#card.reading #cardBody,#dock{animation:pin .17s ease-out}
+}
+#cardBody details{margin-top:10px}
+#cardBody summary{color:var(--leaf);font-weight:800;cursor:pointer;font-size:.94rem;padding:8px 0}
+body:not(.touring) #bar:has(#energy:not([hidden])) #rp{display:none}
+#rp #replayMix{grid-column:1/-1;font-size:.9rem;min-height:36px}
+#rp button[hidden],#card .tools button[hidden]{display:none!important}
+body:not(.touring) #card.reading #siteLabel>div{padding-right:0}
+body:not(.touring) #card.reading #findNode{margin-top:6px}
+body:not(.touring) #card.reading #cardBody{margin-top:6px}
+body:not(.touring) #card.reading .tools{z-index:1}
+body.afterDark:not(.touring) .lb.city{color:#fff9e7;background:#102d37}
+#dock .fuel-off:first-child,#brand .fuel-off{background:#80d6d0;color:#153936}
+#glance>.fuel-off:first-child,#brand .fuel-off{position:relative}
+#glance>.fuel-off:first-child::before,#brand .fuel-off::before{content:'';position:absolute;right:13%;top:16%;width:26%;height:26%;border-radius:100%;background:#ffcb61}
+#glance>.fuel-off:first-child svg,#brand svg{position:relative;right:5%}
+body:not(.touring) #hud #brand{pointer-events:none}
+body:not(.touring):has(#energy:not([hidden])) #magnify{display:none}
+@media(max-width:700px){
+ body:not(.touring) #card.reading{padding:12px 16px}
+ #card.reading #siteSummary .bActions{margin-top:6px}
+ #card.reading #siteLabel>div{margin-top:23px}
+}
+body:not(.touring) #rp #rpClose{display:inline-flex!important;align-items:center;justify-content:center;min-width:40px;min-height:40px}
+body:not(.touring) #rp:not([hidden]){grid-template-columns:auto minmax(0,1fr) auto auto auto}
+@media(max-width:700px){
+ body:not(.touring) #rp:not([hidden]){grid-template-columns:auto minmax(0,1fr) auto auto}
+}
+body:not(.touring) #rp #replayMix{background:#e6efdf;color:#153936}
+body:not(.touring) #hud .row button:focus-visible,#bar button:focus-visible,#card button:focus-visible{outline:3px solid #eb9e19;outline-offset:-3px}
+body:not(.touring) #hud button#qClear{color:#153936}
+body:not(.touring) #card .tools #cardFly[hidden]{display:none}
+/* Text size can change independently of the screen width. */
+#energy{container:mixsheet / inline-size}
+#sources li{overflow-wrap:anywhere}
+@container mixsheet (width < 18rem){
+ #sources li{grid-template-columns:36px 1fr auto;row-gap:2px;padding:8px 0}
+ #sources strong{grid-column:2/-1}
+ #sources li>span:not(.fuel){grid-column:2}
+ #sources li>div{grid-column:1/-1}
+ #energySum,#energyBtns{align-items:stretch;flex-direction:column}
+ #energyTitle,#sourceTime,#allFigures{overflow-wrap:anywhere}
+}
+#bar:has(#energy:not([hidden])){container:expanded / inline-size}
+@container expanded (width < 17rem){
+ #energyTitle{font-size:1.25rem}
+ #moreTools button{max-width:100%;overflow-wrap:anywhere}
+}
+body:not(.touring) #bar:has(#rp:not([hidden])):has(#energy:not([hidden])){padding:0;--ink:var(--forest);--mute:var(--slate)}
+@media(max-height:500px) and (min-width:701px){
+ body:not(.touring) #hud{width:430px}
+ body:not(.touring) #bar:has(#energy[hidden]):has(#rp[hidden]){width:472px}
+ #dock .leaders,#dock .load,#brand{display:none}
+ #magnify{bottom:12px}
+}
+/* Keep normal exploration clear on short landscape screens. */
+@media (orientation:landscape) and (max-height:500px) and (max-width:820px){
+ body:not(.touring) #hud{width:min(100% - 24px,clamp(296px,50vw,370px))}
+ body:not(.touring) #bar:has(#energy[hidden]):has(#rp[hidden]){width:min(100% - 24px,clamp(296px,52vw,384px))}
+ #dock{min-height:56px;padding:7px 10px 5px;gap:6px}
+ #dock::before{top:4px}
+ #quickReplay,#glance .load{display:none}
+ #glance{gap:8px}
+ #glance>span:first-child{width:32px}
+ #glance b{font-size:1.1rem}
+ #glance small{font-size:.8rem}
+ #openEnergy{padding:6px 10px;min-width:98px}
+ #magnify{bottom:12px}
+}
+@media (min-width:540px) and (max-height:500px){
+ body:not(.touring) #card:not(.reading){padding:12px 14px 9px}
+ #card:not(.reading) #siteSummary{display:flex;min-height:68px;gap:10px;flex-wrap:wrap}
+ #card:not(.reading) #siteLabel{flex:1 1 235px}
+ #card:not(.reading) #siteLabel>div{padding-right:0}
+ #card:not(.reading) #siteLabel h2{font-size:1.28rem}
+ #card:not(.reading) #siteLabel strong{margin:4px 0 0;font-size:.85rem}
+ #card:not(.reading) #siteSummary .bActions{margin:0 32px 0 0;min-width:0;gap:6px;flex-wrap:wrap}
+ #card:not(.reading) .bActions button{padding:6px 10px;font-size:.87rem}
+}
+/* The same sun position drives the illustration, welcome menu and map. */
+#loading{
+ display:flex;flex-direction:column;align-items:center;justify-content:safe center;overflow:auto;
+ text-align:center;color:#153936;background:#fffcf1;padding:16px;z-index:50
+}
+#loading>*{flex:none}
+#loading .ldart{width:min(430px,100%,65vh);margin-bottom:14px}
+.ldart svg{width:100%;display:block}
+.ldart .rotor{transform-origin:0 0;animation:ldspin 9s linear infinite}
+body:not(.afterDark) .ldart svg:last-child,.afterDark .ldart svg:first-child{display:none}
+.afterDark #loading{background:radial-gradient(ellipse at 50% 65%,#165059,#0b2030 75%);color:#fffcf1}
+.ldt,#wlH{font:600 clamp(1.55rem,7vw,3.5rem)/1.08 var(--round);margin:0;letter-spacing:-.025em}
+.lds,.wllead{font:700 clamp(.94rem,2.7vw,1.25rem)/1.35 Nunito,system-ui,sans-serif;margin:8px 0 0;text-wrap:balance}
+#loading .ldbar{width:min(180px,65vw);height:6px;border-radius:8px;background:#146c5a30;overflow:hidden;margin-top:32px}
+.ldbar i{display:block;width:40%;height:100%;border-radius:8px;background:#096657;animation:ldbar 1.8s ease-in-out infinite}
+.afterDark .ldbar i{background:#ffca51}
+.afterDark #loading .ldbar{background:#ffffff30}
+.ldtip{font:700 1rem/1.4 Nunito,system-ui,sans-serif;max-width:26rem;min-height:3em;margin:14px 0 0}
+#loading[style*="opacity: 0"]{pointer-events:none}
+@media(prefers-reduced-motion:reduce){
+ #loading{transition:none}
+ .ldart .rotor,.ldbar i{animation:none}
+}
+/* Keep the current map camera, with no second WebGL scene behind the menu. */
+body:has(#welcome:not([hidden])) :is(#labels,#hud,#bar,#card,#noGL,#hint,#liteAsk){visibility:hidden}
+#welcome{position:fixed;inset:0;z-index:40;overflow:auto;overscroll-behavior:contain;
+ background:linear-gradient(#092833dd,transparent 34%,transparent 60%,#082b34bf 90%,#08232df7);color:#fffdf1}
+#welcome[hidden],#welcome.paged :is(.wllogo,.wlfine),.wlmenu[hidden]{display:none}
+.wlin{min-height:100%;display:flex;flex-direction:column;align-items:center;
+ padding:max(5vh,env(safe-area-inset-top)) 14px max(20px,env(safe-area-inset-bottom));gap:16px}
+.wlin>*{flex:none}
+.wllogo{align-self:flex-start;margin:0 0 auto 4vw;display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:16px;text-shadow:0 2px 9px #061b27}
+.wllogo svg{width:clamp(46px,6vw,84px);grid-row:span 2}
+#wlH{font-size:clamp(2rem,4.6vw,4.25rem)}
+.wllead{margin:3px 0 0}
+.wlmenu{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;
+ width:min(750px,100%);padding:16px 16px 9px;border-radius:40px;margin:0;
+ background:#fffcf1;color:#103b3c;box-shadow:0 4px 0 #0e333338,0 12px 38px #09292955}
+.afterDark .wlmenu{background:#103b3c;color:#fffcf1;box-shadow:0 0 0 1px #a3e7db66,0 8px 24px #06162455}
+.wlmenu li:nth-child(-n+2){grid-column:span 2}
+.wlmenu button{display:flex;align-items:center;justify-content:center;gap:.5em;
+ width:100%;height:100%;min-height:46px;padding:7px 3px;font:800 1rem/1.25 Nunito,system-ui,sans-serif;
+ border-radius:28px;background:transparent;box-shadow:none;color:inherit;white-space:normal;overflow-wrap:anywhere}
+.wlmenu svg{width:1.24em;height:1.24em;flex:none}
+#welcome :is(#wlGo,#wlTour){min-height:56px;font-size:1.175rem}
+#welcome #wlGo{flex-direction:row-reverse;background:#ffca51;color:#153936;box-shadow:inset 0 -3px #8c540925}
+#welcome #wlTour{background:#103b3c;color:#fffcf1}
+.afterDark #welcome #wlTour{background:#fffcf1;color:#103b3c}
+.wlmenu button:hover{background:#83cbb436;filter:brightness(.95)}
+#welcome .wlmenu button:focus-visible{outline:3px solid #097363;outline-offset:1px}
+.afterDark #welcome .wlmenu button:focus-visible{outline-color:#a5f7e4}
+.wlfine{margin:0;padding:6px 13px;font-size:.875rem;font-weight:700;line-height:1.4;text-align:center;
+ background:#092932eb;border-radius:16px;text-wrap:balance}
+#welcome.paged{background:#08243166}
+#welcome.paged .wlin{padding:12px;justify-content:center}
+#welcome.paged .wlpage{width:min(570px,100%);max-height:calc(100dvh - 24px);background:#fffcf1;border-radius:24px}
+#wlWind{font-weight:800;color:#096657;margin:0 0 14px}
+.wlpbtns button{min-height:44px}
+@media(max-width:1100px){body:not(.touring) #brand{display:none}}
+@media(max-width:720px){
+ .wlin{padding: max(28px,env(safe-area-inset-top)) 10px max(12px,env(safe-area-inset-bottom));gap:10px}
+ .wllogo{display:flex;align-self:center;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 0 auto;text-align:center}
+ .wllogo svg{width:11vw;max-width:50px}
+ #wlH{font-size:clamp(1.45rem,7.7vw,2.4rem)}
+ .wllead{width:100%;margin:0}
+ .wlmenu{width:min(440px,100%);grid-template-columns:repeat(2,minmax(0,1fr));padding:13px 12px 7px;border-radius:32px;gap:5px}
+ .wlmenu button{font-size:.9rem;min-height:44px;gap:5px}
+ #welcome :is(#wlGo,#wlTour){font-size:1.05rem;min-height:50px}
+ #welcome #wlGo{margin-bottom:4px}
+ .wlfine{font-size:.8rem;padding:5px 8px}
+}
+@media(max-height:520px){
+ .wlin{padding:10px;gap:8px}
+ .wllogo{display:block;margin:0 auto auto;text-align:center}
+ .wllogo svg{display:none}
+ #wlH{font-size:1.65rem}
+ .wllead,.wlfine{font-size:.875rem}
+ .wlmenu{padding:10px 12px 5px;gap:4px}
+ #welcome :is(#wlGo,#wlTour){min-height:44px;font-size:1rem}
+ #loading .ldart{width:36vh;margin:0}
+ #loading .ldbar{margin-top:12px}
+ .ldt{font-size:1.65rem}
+}
+@media(min-width:560px) and (max-width:720px) and (max-height:520px){
+ .wlmenu{width:100%;grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+/* Use full rows when text is enlarged beyond the available column width. */
+.wlin{container-type:inline-size}
+@container (max-width:19rem){
+ .wlmenu li{grid-column:1/-1}
+ .wlmenu li:nth-child(n+3) button{justify-content:flex-start;padding-inline:12px}
+ .wlmenu button{font-size:.875rem}
+}
+/* Map tools share the exploration palette and keep the current map visible. */
+body:not(.touring) :is(.drawer,#sky,#wpanel,#icpanel,#experiments,#hamMenu){
+ --ink:var(--forest);--mute:var(--slate);--line:var(--rule);--card:var(--paper);
+ color:var(--forest);background:var(--paper);box-shadow:var(--lift);border-radius:24px;
+ padding:15px 18px 18px;overscroll-behavior:contain;overflow-wrap:anywhere
+}
+body:not(.touring) :is(.drawer,#sky,#wpanel,#icpanel):not(.sheet){
+ width:min(400px,100vw - 24px);max-height:calc(100dvh - var(--pt,86px) - 26px);z-index:6
+}
+body:not(.touring) #icpanel:not(.sheet){width:min(360px,100vw - 24px);max-height:calc(100dvh - 200px)}
+body:not(.touring) :is(.drawer,#sky,#wpanel,#icpanel) .head{display:flex;gap:6px;margin:0 0 10px;align-items:center}
+body:not(.touring) :is(.drawer,#sky,#wpanel,#icpanel) h2,#experiments #expTitle{
+ font:600 1.43rem/1.12 var(--round)!important;display:flex;align-items:center;gap:10px;letter-spacing:-.015em
+}
+.mapSymbol{width:32px;height:32px;padding:6px;background:var(--fern);color:var(--leaf);border-radius:50%;flex:none;pointer-events:none}
+body:not(.touring) :is(.drawer,#sky,#wpanel,#icpanel) [data-close],#experiments form button{
+ flex:none;width:44px;height:44px;padding:0;border-radius:50%;background:transparent;color:var(--ink);font:700 1.45rem Nunito,system-ui;box-shadow:none
+}
+body:not(.touring) :is(.drawer,#sky,#wpanel,#icpanel) .grab{touch-action:none;background:var(--paper);z-index:2}
+body:not(.touring) :is(.drawer,#sky,#wpanel,#icpanel) .grab:before{background:var(--slate);opacity:.5;height:4px;width:36px}
+body:not(.touring) :is(.drawer,#sky,#wpanel,#icpanel,#experiments,#hamMenu) :focus-visible{
+ outline:3px solid #d48814;outline-offset:-2px
+}
+body:not(.touring) :is(.drawer,#sky,#wpanel,#icpanel) a{color:var(--leaf);text-decoration:underline}
+body:not(.touring) #hamMenu{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(368px,100vw - 20px);gap:6px;padding:16px
+}
+body:not(.touring) #hamMenu strong{grid-column:1/-1;padding:0 4px 5px}
+body:not(.touring) #hamMenu button{
+ display:flex;align-items:center;gap:7px;padding:7px 5px;border:0;border-radius:16px;line-height:1.15;
+ color:var(--forest);font-size:.93rem;white-space:normal;min-height:52px
+}
+body:not(.touring) #hamMenu button::after{display:none}
+body:not(.touring) #hamMenu #hmTour{
+ grid-column:1/-1;background:#ffca51;color:#153936;padding:10px;font:600 1.15rem var(--round);margin-bottom:4px
+}
+#hmTour .mapSymbol{background:#fff1b2;color:#103b3c}
+body:not(.touring) #hamMenu #hmTour::after{display:block;content:'→';margin-left:auto;padding-right:6px}
+#hamMenu :is(#hmWind,#hmText) .mapSymbol{background:#cce9fa;color:#19536a}
+#hamMenu :is(#hmScen,#hmAbout) .mapSymbol{background:#efdffd;color:#643983}
+#hamMenu :is(#hmShare,#hmHelp) .mapSymbol{background:#ffe1c4;color:#884120}
+body:not(.touring):has(#hamMenu:not([hidden])) #bar{visibility:hidden}
+body:not(.touring) :is(#sky .lab,#setBody h4,#wlSetBody h4){font:800 .86rem Nunito,system-ui;color:var(--leaf);margin:12px 0 6px}
+body:not(.touring) :is(#todSeg,#wxGrid,#layers .ltabs,#scen){
+ background:transparent;padding:0;gap:6px;grid-template-columns:repeat(4,minmax(0,1fr))
+}
+body:not(.touring) :is(#todSeg,#wxGrid,#layers .ltabs,#scen,.mini) button{
+ background:var(--fern);color:var(--forest);border-radius:14px;box-shadow:none;
+ font:800 .86rem/1.2 Nunito,system-ui;white-space:normal;min-height:44px;border:0
+}
+body:not(.touring) :is(#todSeg,#wxGrid) button{gap:6px;min-height:65px;padding:8px 2px}
+body:not(.touring) :is(#todSeg,#wxGrid) svg{width:27px;height:27px}
+body:not(.touring) :is(#todSeg,#wxGrid,#scen,#layers .ltabs) button:is([aria-checked=true],[aria-pressed=true],[aria-selected=true]){
+ background:#ffce62;color:#153936;box-shadow:inset 0 -3px #90541726
+}
+body:not(.touring) :is(#todSeg,#wxGrid,#scen,#layers .ltabs,.mini) button:hover{box-shadow:inset 0 0 0 2px var(--slate)}
+body:not(.touring) :is(#wxNote,#liteWhy,#help p.note){font-size:.875rem;color:var(--slate);margin:14px 0 0;line-height:1.45}
+body:not(.touring) #layers .ltabs{grid-template-columns:1fr 1fr 1.35fr}
+#layers .mini button{min-width:44px;padding:6px 10px}
+#layers .mini{margin-bottom:8px}
+body:not(.touring) #layers .chips{gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
+body:not(.touring) #layers .chips.one{grid-template-columns:1fr}
+body:not(.touring) #layers .chip{
+ border-radius:15px;box-shadow:inset 0 0 0 1px var(--rule);padding:7px;min-height:54px;
+ background:transparent;color:var(--slate);white-space:normal
+}
+body:not(.touring) #layers .chip[aria-pressed=true]{background:var(--fern);color:var(--forest);box-shadow:none}
+#layers .chip .fuel{display:grid;width:31px;overflow:visible}
+#layers .chip small{color:var(--slate);font-size:.78rem;margin-top:2px}
+#layers .chip[aria-pressed=false] .fuel{filter:grayscale(1);opacity:.55}
+#layers .chip[aria-pressed=false]>span:last-child{text-decoration:line-through}
+body:not(.touring) :is(#setBody,#wlSetBody,#layers) .tg{
+ font:800 .96rem/1.24 Nunito,system-ui;min-height:50px;padding:10px 0;gap:8px;border-bottom:1px solid var(--line)
+}
+:is(#setBody,#wlSetBody) .tg:has(select){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,43%)}
+:is(#setBody,#wlSetBody) .tg small{font:600 .84rem/1.3 Nunito,system-ui;color:var(--mute);margin-top:3px}
+:is(#setBody,#wlSetBody) select{width:100%;min-height:44px;font:800 .9rem Nunito,system-ui;background:var(--fern);color:var(--forest);padding:6px;border:0;border-radius:12px}
+#welcome .wlpage{--fern:#e6efdf;--leaf:#096657;--forest:#153936}
+body:not(.touring) :is(#setBody,#wlSetBody,#layers) .switch{background:#74847f;flex:none}
+body:not(.touring) :is(#setBody,#wlSetBody,#layers) .switch:checked{background:#087359;box-shadow:0 0 0 2px var(--fern)}
+body:not(.touring) :is(#setBody,#wlSetBody) #tvBtn,#help #tourBtn,#experiments #expDone{
+ width:100%;max-width:none;border-radius:22px;background:#ffca51;color:#153936;font:800 .95rem Nunito,system-ui;
+ min-height:46px;padding:10px 14px;box-shadow:none;margin:10px 0 0;white-space:normal
+}
+body:not(.touring) :is(#about,#help,#wlAboutBody) details{border:0;border-bottom:1px solid var(--line);padding:0}
+body:not(.touring) :is(#about,#help,#wlAboutBody) summary{font:600 1.04rem/1.28 var(--round);padding:14px 2px;color:var(--ink)}
+body:not(.touring) :is(#about,#help,#wlAboutBody) :is(p,li){font-size:.91rem;line-height:1.48}
+body:not(.touring) #help kbd,body:not(.touring) #help .tvopen{background:var(--fern);color:var(--forest)}
+body:not(.touring) #experiments{max-height:88dvh;width:min(436px,100vw - 20px);padding:20px;overflow:auto}
+#experiments #expTitle{min-height:44px}
+#experiments #hudBody{overflow:visible;max-height:none;padding:0;margin:0}
+#experiments p{font-size:.93rem;line-height:1.45}
+#experiments #scen{grid-template-columns:repeat(2,minmax(0,1fr))}
+#experiments #scen button{padding:10px 7px;min-height:58px;font-size:.98rem}
+#experiments #whatif{grid-template-columns:1fr;gap:8px;padding:8px 0}
+#experiments .sl span{font:800 .95rem Nunito,system-ui;color:var(--ink)}
+#experiments .sl input{width:100%;height:32px;accent-color:var(--leaf)}
+#experiments #expDone{background:#103b3c;color:#fffcf1}
+.afterDark #experiments #expDone{background:#c1f5dd;color:#153936}
+body:not(.touring) #bar:has(#rp:not([hidden])):has(#energy[hidden]){padding:14px 18px;background:var(--paper);color:var(--forest);--ink:var(--forest);--mute:var(--slate)}
+body:not(.touring) #rp:not([hidden]){
+ grid-template-columns:auto minmax(0,1fr) auto auto;
+ grid-template-areas:"title title time close" "play track track latest" "note note note mix";
+ border:none;gap:6px 10px;padding:0;margin:0
+}
+#replayTitle{grid-area:title;font:600 1.3rem/1.1 var(--round)}
+body:not(.touring) #rp #rpTime{grid-area:time;color:var(--leaf);font-size:1rem;min-width:0}
+body:not(.touring) #rp #rpClose{grid-area:close;color:inherit;background:transparent;box-shadow:none}
+body:not(.touring) #rp #rpPlay{grid-area:play;width:44px;height:44px;color:#153936;background:#ffca51;box-shadow:none}
+body:not(.touring) #rpTrack{grid-area:track}
+body:not(.touring) #rp #rpLive{grid-area:latest;min-height:44px;border-radius:20px;background:var(--fern);color:var(--forest);box-shadow:none}
+body:not(.touring) #rp #rpNote{grid-area:note;font-size:.85rem}
+body:not(.touring) #rp #replayMix{grid-area:mix;min-height:44px;background:var(--fern);color:var(--leaf);border-radius:22px;box-shadow:none}
+@media(max-width:700px){
+ body:not(.touring) :is(.drawer,#sky,#wpanel,#icpanel).sheet,body:not(.touring) #hamMenu,body:not(.touring) #experiments{
+  position:fixed;left:10px!important;right:10px;top:auto!important;bottom:max(10px,env(safe-area-inset-bottom))!important;
+  max-height:calc(100dvh - 104px)!important;width:auto;margin:auto;padding:0 14px 14px;z-index:8;overflow:auto
+ }
+ body:not(.touring) #hamMenu,body:not(.touring) #experiments{padding-top:20px}
+ body:not(.touring) :is(#hamMenu,#experiments)::before{content:"";position:absolute;top:8px;left:calc(50% - 18px);width:36px;height:4px;border-radius:4px;background:var(--slate);opacity:.55}
+ body:not(.touring) #bar:has(#rp:not([hidden])):has(#energy[hidden]){padding:10px 12px}
+ body:not(.touring) #rp:not([hidden]){grid-template-areas:"title title title close" "time time time time" "play track track latest" "note note note mix";gap:3px 7px}
+ body:not(.touring) #rp #rpTime{text-align:left}
+}
+#experiments .sl output{color:var(--leaf)}
+body:not(.touring) :is(#settings,#about,#help,#sky,#layers,#wpanel,#experiments,#hamMenu,#wlSetBox,#rp){
+ container:tools / inline-size
+}
+@container tools (width < 19rem){
+ body:not(.touring) #sky :is(#todSeg,#wxGrid){grid-template-columns:repeat(2,minmax(0,1fr))}
+ body:not(.touring) #layers .chips{grid-template-columns:1fr}
+ body:not(.touring) #layers .ltabs{grid-template-columns:1fr 1fr}
+ #layers .ltabs button:last-child{grid-column:1/-1}
+}
+@container tools (width < 16rem){
+ body:not(.touring) #hamMenu button{grid-column:1/-1}
+ :is(#setBody,#wlSetBody) .tg:has(select){grid-template-columns:1fr}
+ body:not(.touring) #experiments #scen,body:not(.touring) #layers .ltabs{grid-template-columns:1fr}
+ #layers .mini{flex-wrap:wrap}
+ #layers .mini span.note{flex-basis:100%!important}
+ #wpanel .wtop{flex-wrap:wrap}
+ body:not(.touring) #rp #rpNote,body:not(.touring) #rp #replayMix{grid-column:1/-1;grid-row:auto}
+ body:not(.touring) #rp #rpLive{grid-column:1/-1;grid-row:auto}
+ body:not(.touring) #rpTrack{grid-column:2/-1}
+ body:not(.touring) #rp #rpTime{grid-column:1/-1;grid-row:2}
+ #replayTitle{font-size:1.02rem}
+}
+@media(min-width:1000px){
+ /* Keep the centre clear while trying weather and layer changes. */
+ body:not(.touring) :is(.drawer,#sky,#wpanel):not(.sheet){
+  right:20px;left:auto;max-height:calc(100dvh - var(--pt,84px) - 120px)
+ }
+ body.paned #magnify{visibility:hidden}
+}
+@media(min-width:1000px) and (max-height:620px){
+ body:not(.touring) :is(.drawer,#sky,#wpanel):not(.sheet){max-height:calc(100dvh - var(--pt,84px) - 20px)}
+ body.paned #bar{visibility:hidden}
+}
+/* Journey uses the exploration colours. Keep the scene and its controls separate. */
+body.touring :is(#hud,#tsay,#tour,#chapters,#tourFact,#gpop,.tpop){
+ --ink:var(--forest);--mute:var(--slate);--line:var(--rule);
+ color:var(--forest);background:var(--paper);border:0;border-radius:23px;box-shadow:var(--lift)
+}
+body.touring #hud{width:max-content;max-width:calc(100% - 20px);padding:5px 7px;left:auto;right:12px}
+body.touring #hud h1{display:none}
+body.touring #hud .row button,body.touring #tour .tq,#jClose{
+ background:var(--fern);color:var(--forest);box-shadow:none;border:0;border-radius:50%;padding:0;width:44px;min-width:44px;height:44px
+}
+body.touring #hud .row button{width:auto;border-radius:24px;padding:0 9px}
+body.touring #tour{gap:5px;flex-wrap:nowrap;padding:5px 7px;width:min(410px,100% - 20px)}
+body.touring #tourBack{justify-content:center;margin:0}
+body.touring #tour #tourNext{background:#ffcd59;color:#153936}
+body.touring #tour button:hover,#jClose:hover,#tourNav button:hover{filter:brightness(.94)}
+#jGuide,#jGrip{border:none;background:none;box-shadow:none;color:var(--forest);cursor:pointer;font:600 .94rem/1.15 var(--round);min-height:44px}
+#jGuide{flex:1;min-width:0;padding:0 6px}
+#jName{display:flex;align-items:center;gap:6px;justify-content:center}
+#jName span:first-of-type{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(#jName,#tourNav) svg{width:21px;height:21px;flex:none;fill:none;stroke:var(--leaf);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#jTrack{display:flex;gap:3px;margin:5px 0 0}
+#jTrack i{height:5px;flex:1;border-radius:9px;background:var(--rule)}
+#jTrack .past{background:var(--leaf)}
+#jTrack .here{background:#ffbf39;box-shadow:0 0 0 1px #a26a00;flex:1.8}
+#chapters{width:min(410px,100% - 20px);max-height:calc(100dvh - 34px);padding:0 13px 14px;overscroll-behavior:contain}
+#chapters::backdrop{background:#05262a73}
+#chapters header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;background:var(--paper);padding:12px 4px;z-index:1}
+#jTitle{margin:0;font:600 1.4rem/1.1 var(--round)}
+#jClose{font:500 1.7rem var(--round);cursor:pointer}
+#tourNav{display:grid;gap:3px}
+#tourNav button{display:flex;gap:12px;text-align:left;padding:7px 12px;width:100%;height:auto;min-height:48px;background:var(--paper);color:var(--forest);font:600 1rem/1.2 var(--round);border-radius:15px;overflow-wrap:anywhere}
+#tourNav button::before{display:none}
+#tourNav button b{color:var(--slate);font-size:.84rem;width:20px;flex:none;text-align:center}
+#tourNav button.on{background:var(--fern);box-shadow:inset 4px 0 #ffc648}
+#tourNav button:is(:focus-visible,:hover){background:var(--fern)}
+#tsay,#tsay.wide{width:min(390px,100% - 20px);padding:0 17px 13px;overflow-wrap:anywhere}
+#jGrip{display:grid;place-items:center;width:100%;min-height:28px;padding:0;touch-action:none}
+#jGrip span:empty{background:var(--slate);opacity:.52;border-radius:8px;width:38px;height:4px}
+#tsay.folded{padding:0;width:min(180px,100% - 20px)}
+#tsay.folded #tourBody{display:none}
+#tsay.folded #jGrip{min-height:44px}
+#tsay.folded #jGrip span::before{content:"⌃  "}
+#tourBody h3{font-size:1.38rem;letter-spacing:-.015em}
+#tourBody>p{margin:5px 0 10px;line-height:1.36}
+#tsay .ttown input{background:var(--fern);border:1px solid var(--slate);width:100%;color:var(--forest)}
+#townQ::placeholder{color:var(--slate)}
+#tsay :is(.tsrc,.ttown,.tseg,.tcs,.tln) button{background:var(--fern);color:var(--forest);box-shadow:none}
+#tsay :is(.tsrc,.ttown,.tseg,.tcs,.tln) button[aria-pressed=true]{background:var(--paper);border:2px solid var(--leaf);color:var(--forest)}
+#tsay :is(.tsrc,.ttown,.tseg,.tcs,.tln) button:hover{box-shadow:inset 0 0 0 2px var(--leaf)}
+#tsay .tgo,#tsay #townEx{background:#ffcd59;color:#153936;border:0;box-shadow:0 3px 0 #d99e30;border-radius:16px;margin:4px 0 7px}
+#tsay .tgo:hover,#tsay #townEx:hover{background:#ffda80}
+#tsay :is(.task,.gw){background:none;color:var(--leaf);text-decoration-color:currentColor;box-shadow:none}
+#tsay .task{margin:0;font-size:.92rem}
+#tsay .task span{text-decoration:none}
+#tsay .task::before{background:var(--fern);color:var(--leaf)}
+#tsay .apps svg{stroke:var(--leaf)}
+body.touring :is(#tour,#tsay,#chapters) button:focus-visible{outline:3px solid var(--leaf);outline-offset:-3px}
+@media(max-width:700px){
+ body.touring #tour{left:10px;right:10px;bottom:var(--gap)}
+ body.touring #bar{left:10px;right:10px;bottom:calc(var(--gap) + 62px);border-radius:17px}
+ body.touring #hud{left:50%;right:auto;translate:-50% 0;top:var(--gap)}
+ #tsay,#tsay.wide{width:calc(100% - 20px)}
+}
+@media(max-width:370px){
+ #jName svg{display:none}
+ #jName{gap:2px;font-size:.85rem}
+ #tsay{padding-inline:12px}
+}
+@media(min-width:701px) and (max-height:500px){
+ body.touring #tour{bottom:6px;right:8px}
+ #tsay,#tsay.wide{width:min(370px,44vw)}
+}
+#tsay .tsrc.mini button{padding-inline:0;font-size:.78rem;overflow-wrap:normal}
+#tsay .tsrc.mini button span:last-child{white-space:nowrap}
+#tsay .tsrc.mini:not(.six){grid-template-columns:repeat(8,minmax(0,1fr))}
+@media(max-width:365px){#tsay .tsrc.mini:not(.six){grid-template-columns:repeat(4,1fr)}}
+#tsay .tvolt li{background:var(--fern);color:var(--forest)}
+#tsay .tvolt li.on{background:#ffcd59;color:#153936}
+#tsay .tvolt{flex-wrap:wrap}
+#tsay .tvolt li{white-space:nowrap}
+#tsay{container:story / inline-size}
+@container story (width < 18rem){
+ #tsay .tsrc.mini.six{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #tsay .tsrc:not(.mini),#tsay .tcs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #tsay :is(.tseg,.tdayr,.tfq,.tln){flex-wrap:wrap}
+ #tsay .tseg button{flex-basis:6rem}
+}
+@container story (width < 19rem){
+ #tsay .tvolt{display:grid;grid-template-columns:1fr;gap:4px}
+ #tsay .tvolt li::after{display:none}
+}
+#tsay #tourBody .tsrc.mini{display:grid;grid-auto-flow:row}
+#tsay #tourBody .tsrc.mini button{width:100%}
+@container story (width < 19rem){
+ #tsay #tourBody .tsrc.mini:not(.six){grid-template-columns:repeat(4,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
@@ -511,13 +1043,30 @@ button.gw{position:relative;padding:2px 0}button.gw::after{content:"";position:a
 <div id="labels" aria-hidden="true" tabindex="-1"></div></main>
 <div id="noGL" class="panel" role="region" aria-label="About this map" hidden><p><b>Showing the 2D map.</b> This browser can’t draw the 3D map, because WebGL is unavailable or turned off. Everything else works: the live figures, cards, replay and carbon layer.</p><div class="row"><button id="noGLok" class="tvx">OK</button><button id="noGLtv">Open the text view</button></div></div>
 <div id="liteAsk" class="panel" role="region" aria-label="Lighter map suggestion" hidden><p>The 3D map is running slowly on this device. A flat 2D map shows the same live data and is much lighter.</p><div class="row"><button id="liteYes" class="tvx">Switch to 2D map</button><button id="liteNo">Keep 3D</button></div><p class="note">You can switch any time in Menu → Settings.</p></div>
+<script>
+const DEG2=Math.PI/180;
+// sun elevation/azimuth for GB (54.5N) on today's date at the viewer's local clock time
+function clockSun(d=new Date()){
+ const doy=(d-new Date(d.getFullYear(),0,0))/864e5,jan=new Date(d.getFullYear(),0,1).getTimezoneOffset(),dst=d.getTimezoneOffset()<jan?1:0;
+ const h=d.getHours()+d.getMinutes()/60-dst,decl=23.44*DEG2*Math.sin(2*Math.PI*(284+doy)/365),lat=54.5*DEG2;
+ const eq=9.87*Math.sin(2*(2*Math.PI*(doy-81)/364))-7.53*Math.cos(2*Math.PI*(doy-81)/364)-1.5*Math.sin(2*Math.PI*(doy-81)/364);
+ const H=(h+eq/60-2.5/15-12)*15*DEG2; // solar time at 2.5W: the middle of GB
+ const el=Math.asin(Math.sin(lat)*Math.sin(decl)+Math.cos(lat)*Math.cos(decl)*Math.cos(H));
+ const az=Math.atan2(Math.sin(H),Math.cos(H)*Math.sin(lat)-Math.tan(decl)*Math.cos(lat))/DEG2+180;
+ return{el:el/DEG2,az}}
+// Match the map before the terrain and renderer load. A shared view takes priority.
+const openingSky=new URLSearchParams(location.search).get('opening');
+const startSky=new URLSearchParams(location.hash.slice(1)).get('tod')||openingSky;
+document.body.classList.toggle('afterDark',startSky==='night'||startSky==='dusk'||
+ (startSky!=='day'&&clockSun().el<0));
+</script>
 <div id="loading" role="status" aria-label="Loading the map">
  <div class="ldart" aria-hidden="true">
-  <svg class="ldtower" viewBox="0 0 120 150"><ellipse cx="60" cy="142" rx="34" ry="6" fill="#9cc9a2"/><path d="M57 46h6l3 96h-12z" fill="#fffdf6" stroke="#7d9a91" stroke-width="2" stroke-linejoin="round"/><rect x="53" y="40" width="14" height="9" rx="3" fill="#fffdf6" stroke="#7d9a91" stroke-width="2"/></svg>
-  <div class="ldrotor"><svg viewBox="0 0 60 60"><g fill="#fffdf6" stroke="#7d9a91" stroke-width="1.8" stroke-linejoin="round"><path d="M30 30 27.5 4Q30 1 32.5 4z"/><path d="M30 30 27.5 4Q30 1 32.5 4z" transform="rotate(120 30 30)"/><path d="M30 30 27.5 4Q30 1 32.5 4z" transform="rotate(240 30 30)"/></g><circle cx="30" cy="30" r="4" fill="#277b5b"/></svg></div>
+  <svg class="island" viewBox="0 0 430 280"><circle cx="215" cy="143" r="127" fill="#bce9e3"/><circle cx="286" cy="84" r="29" fill="#ffcf5c"/><path fill="#fffdf3" d="M83 122q0-17 20-17 14-34 42-5 30-4 31 22zm157-15q4-15 21-14 19-25 37 2 19-3 20 12z"/><ellipse cx="215" cy="228" rx="182" ry="37" fill="#52bbc0"/><ellipse cx="215" cy="225" rx="155" ry="28" fill="none" stroke="#b7eee4" stroke-width="3"/><path d="M69 211l16 21 63 8 23 10 81-4 50-17 36 2 23-22" fill="#866f56"/><path d="M69 211Q130 125 207 178Q284 130 361 209L329 223 292 221 245 238 171 241 133 230 86 224Z" fill="#8dc361"/><path d="M70 211Q175 169 294 222L245 238 171 241 133 230 86 224Z" fill="#a8d478"/><path d="M275 206Q212 211 227 239" stroke="#f9db98" stroke-width="8" fill="none"/><g transform="translate(238 137) scale(0.49)"><path fill="#c7e0dc" d="M-3 0h6l3 98H-6z"/><path fill="#fffdf3" d="M-3 0h3v98h-6z"/><g class="rotor"><path transform="rotate(20)" fill="#fffdf3" d="M0 1Q-9 -4 -2 -64Q0 -71 2 -64L5 -14Q6 -4 0 1"/><path transform="rotate(140)" fill="#fffdf3" d="M0 1Q-9 -4 -2 -64Q0 -71 2 -64L5 -14Q6 -4 0 1"/><path transform="rotate(260)" fill="#fffdf3" d="M0 1Q-9 -4 -2 -64Q0 -71 2 -64L5 -14Q6 -4 0 1"/></g><circle r="6" fill="#164749"/><circle r="3.3" fill="#ffce57"/></g><g transform="translate(115 199) scale(1.15)"><ellipse cx="6" rx="13" ry="4" fill="#16484a55"/><path d="M0 0v-14" stroke="#684a38" stroke-width="4"/><path d="M-10 -6L0 -37 10 -6Z" fill="#116154"/><path d="M-10 -6L0 -37V-6" fill="#309472"/></g><g transform="translate(132 207) scale(0.85)"><ellipse cx="6" rx="13" ry="4" fill="#16484a55"/><path d="M0 0v-14" stroke="#684a38" stroke-width="4"/><path d="M-10 -6L0 -37 10 -6Z" fill="#116154"/><path d="M-10 -6L0 -37V-6" fill="#309472"/></g><g transform="translate(315 201) scale(1.3)"><ellipse cx="6" rx="13" ry="4" fill="#16484a55"/><path d="M0 0v-14" stroke="#684a38" stroke-width="4"/><path d="M-10 -6L0 -37 10 -6Z" fill="#116154"/><path d="M-10 -6L0 -37V-6" fill="#309472"/></g><g transform="translate(332 211) scale(0.78)"><ellipse cx="6" rx="13" ry="4" fill="#16484a55"/><path d="M0 0v-14" stroke="#684a38" stroke-width="4"/><path d="M-10 -6L0 -37 10 -6Z" fill="#116154"/><path d="M-10 -6L0 -37V-6" fill="#309472"/></g><g transform="translate(277 194) scale(0.6)"><path d="M0 0v-20l13-15 13 15V0Z" fill="#fff4d1"/><path d="M26 0v-20h29V0" fill="#d8c292"/><path d="M-3 -19l16-19h28l17 19H25L13 -32 2 -19" fill="#cd6244"/><path d="M9 0v-13h8V0" fill="#165453"/><path d="M32 -13h7v8h-7zm12 0h7v-8h-7z" fill="#266061"/></g><g transform="translate(249 211) scale(0.91)"><path d="M0 0v-20l13-15 13 15V0Z" fill="#fff4d1"/><path d="M26 0v-20h29V0" fill="#d8c292"/><path d="M-3 -19l16-19h28l17 19H25L13 -32 2 -19" fill="#cd6244"/><path d="M9 0v-13h8V0" fill="#165453"/><path d="M32 -13h7v8h-7zm12 0h7v-8h-7z" fill="#266061"/></g><g transform="translate(202 220) scale(0.82)"><ellipse cx="6" rx="13" ry="4" fill="#16484a55"/><path d="M0 0v-14" stroke="#684a38" stroke-width="4"/><path d="M-10 -6L0 -37 10 -6Z" fill="#116154"/><path d="M-10 -6L0 -37V-6" fill="#309472"/></g><g transform="translate(170 108) scale(1.1)"><path fill="#c7e0dc" d="M-3 0h6l3 98H-6z"/><path fill="#fffdf3" d="M-3 0h3v98h-6z"/><g class="rotor"><path transform="rotate(20)" fill="#fffdf3" d="M0 1Q-9 -4 -2 -64Q0 -71 2 -64L5 -14Q6 -4 0 1"/><path transform="rotate(140)" fill="#fffdf3" d="M0 1Q-9 -4 -2 -64Q0 -71 2 -64L5 -14Q6 -4 0 1"/><path transform="rotate(260)" fill="#fffdf3" d="M0 1Q-9 -4 -2 -64Q0 -71 2 -64L5 -14Q6 -4 0 1"/></g><circle r="6" fill="#164749"/><circle r="3.3" fill="#ffce57"/></g><g transform="translate(145 223) scale(0.68)"><ellipse cx="6" rx="13" ry="4" fill="#16484a55"/><path d="M0 0v-14" stroke="#684a38" stroke-width="4"/><path d="M-10 -6L0 -37 10 -6Z" fill="#116154"/><path d="M-10 -6L0 -37V-6" fill="#309472"/></g></svg>
+  <svg class="island" viewBox="0 0 430 280"><circle cx="215" cy="143" r="127" fill="#164955"/><circle cx="286" cy="84" r="29" fill="#ffcf5c"/><circle cx="276" cy="75" r="26" fill="#164955"/><path stroke="#fff7d6" stroke-width="3" d="M131 81h10m-5-5v10m87-49h8m-4-4v8m87 80h10m-5-5v10M108 146h6m-3-3v6"/><ellipse cx="215" cy="228" rx="182" ry="37" fill="#52bbc0"/><ellipse cx="215" cy="225" rx="155" ry="28" fill="none" stroke="#b7eee4" stroke-width="3"/><path d="M69 211l16 21 63 8 23 10 81-4 50-17 36 2 23-22" fill="#866f56"/><path d="M69 211Q130 125 207 178Q284 130 361 209L329 223 292 221 245 238 171 241 133 230 86 224Z" fill="#488064"/><path d="M70 211Q175 169 294 222L245 238 171 241 133 230 86 224Z" fill="#5c9569"/><path d="M275 206Q212 211 227 239" stroke="#f9db98" stroke-width="8" fill="none"/><g transform="translate(238 137) scale(0.49)"><path fill="#c7e0dc" d="M-3 0h6l3 98H-6z"/><path fill="#fffdf3" d="M-3 0h3v98h-6z"/><g class="rotor"><path transform="rotate(20)" fill="#fffdf3" d="M0 1Q-9 -4 -2 -64Q0 -71 2 -64L5 -14Q6 -4 0 1"/><path transform="rotate(140)" fill="#fffdf3" d="M0 1Q-9 -4 -2 -64Q0 -71 2 -64L5 -14Q6 -4 0 1"/><path transform="rotate(260)" fill="#fffdf3" d="M0 1Q-9 -4 -2 -64Q0 -71 2 -64L5 -14Q6 -4 0 1"/></g><circle r="6" fill="#164749"/><circle r="3.3" fill="#ffce57"/></g><g transform="translate(115 199) scale(1.15)"><ellipse cx="6" rx="13" ry="4" fill="#16484a55"/><path d="M0 0v-14" stroke="#684a38" stroke-width="4"/><path d="M-10 -6L0 -37 10 -6Z" fill="#116154"/><path d="M-10 -6L0 -37V-6" fill="#309472"/></g><g transform="translate(132 207) scale(0.85)"><ellipse cx="6" rx="13" ry="4" fill="#16484a55"/><path d="M0 0v-14" stroke="#684a38" stroke-width="4"/><path d="M-10 -6L0 -37 10 -6Z" fill="#116154"/><path d="M-10 -6L0 -37V-6" fill="#309472"/></g><g transform="translate(315 201) scale(1.3)"><ellipse cx="6" rx="13" ry="4" fill="#16484a55"/><path d="M0 0v-14" stroke="#684a38" stroke-width="4"/><path d="M-10 -6L0 -37 10 -6Z" fill="#116154"/><path d="M-10 -6L0 -37V-6" fill="#309472"/></g><g transform="translate(332 211) scale(0.78)"><ellipse cx="6" rx="13" ry="4" fill="#16484a55"/><path d="M0 0v-14" stroke="#684a38" stroke-width="4"/><path d="M-10 -6L0 -37 10 -6Z" fill="#116154"/><path d="M-10 -6L0 -37V-6" fill="#309472"/></g><g transform="translate(277 194) scale(0.6)"><path d="M0 0v-20l13-15 13 15V0Z" fill="#fff4d1"/><path d="M26 0v-20h29V0" fill="#d8c292"/><path d="M-3 -19l16-19h28l17 19H25L13 -32 2 -19" fill="#cd6244"/><path d="M9 0v-13h8V0" fill="#165453"/><path d="M32 -13h7v8h-7zm12 0h7v-8h-7z" fill="#ffda67"/></g><g transform="translate(249 211) scale(0.91)"><path d="M0 0v-20l13-15 13 15V0Z" fill="#fff4d1"/><path d="M26 0v-20h29V0" fill="#d8c292"/><path d="M-3 -19l16-19h28l17 19H25L13 -32 2 -19" fill="#cd6244"/><path d="M9 0v-13h8V0" fill="#165453"/><path d="M32 -13h7v8h-7zm12 0h7v-8h-7z" fill="#ffda67"/></g><g transform="translate(202 220) scale(0.82)"><ellipse cx="6" rx="13" ry="4" fill="#16484a55"/><path d="M0 0v-14" stroke="#684a38" stroke-width="4"/><path d="M-10 -6L0 -37 10 -6Z" fill="#116154"/><path d="M-10 -6L0 -37V-6" fill="#309472"/></g><g transform="translate(170 108) scale(1.1)"><path fill="#c7e0dc" d="M-3 0h6l3 98H-6z"/><path fill="#fffdf3" d="M-3 0h3v98h-6z"/><g class="rotor"><path transform="rotate(20)" fill="#fffdf3" d="M0 1Q-9 -4 -2 -64Q0 -71 2 -64L5 -14Q6 -4 0 1"/><path transform="rotate(140)" fill="#fffdf3" d="M0 1Q-9 -4 -2 -64Q0 -71 2 -64L5 -14Q6 -4 0 1"/><path transform="rotate(260)" fill="#fffdf3" d="M0 1Q-9 -4 -2 -64Q0 -71 2 -64L5 -14Q6 -4 0 1"/></g><circle r="6" fill="#164749"/><circle r="3.3" fill="#ffce57"/></g><g transform="translate(145 223) scale(0.68)"><ellipse cx="6" rx="13" ry="4" fill="#16484a55"/><path d="M0 0v-14" stroke="#684a38" stroke-width="4"/><path d="M-10 -6L0 -37 10 -6Z" fill="#116154"/><path d="M-10 -6L0 -37V-6" fill="#309472"/></g></svg>
  </div>
- <p class="ldt">GB power grid</p>
- <p class="lds">Britain’s electricity, live</p>
+ <p class="ldt">What Powers the UK?</p>
+ <p class="lds">Discover where your electricity comes from.</p>
  <div class="ldbar" aria-hidden="true"><i></i></div>
  <p class="ldtip" id="ldTip">Building the island…</p>
  <noscript><p class="lderr">This map needs JavaScript turned on.</p></noscript>
@@ -525,6 +1074,8 @@ button.gw{position:relative;padding:2px 0}button.gw::after{content:"";position:a
 <script>(function(){var T=["Building the island…","Interconnectors are cables that link Britain’s grid to other countries. Power can flow either way.","The grid runs at 50 hertz: supply and demand are balanced second by second.","Wind farms in Scotland often send power south to England.","Kettles going on at half-time can make demand jump: the “TV pickup”."],i=0,el=document.getElementById('ldTip');var t=setInterval(function(){if(!document.getElementById('loading')){clearInterval(t);return}i=(i+1)%T.length;el.textContent=T[i]},3200)})();</script>
 
 <header id="hud" class="panel">
+ <div class="bNew" id="brand" aria-hidden="true"></div>
+ <div class="bNew" id="magnify"><button id="nearer" aria-label="Zoom in">+</button><button id="further" aria-label="Zoom out">−</button></div>
  <div class="row"><button id="menuBtn" title="Menu" aria-haspopup="menu" aria-expanded="false" aria-controls="hamMenu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>Menu</span></button><h1><span id="liveDot" aria-hidden="true"></span><span class="tt">GB <span class="hp">power </span>grid</span></h1>
   <button id="skyBtn" aria-expanded="false" aria-controls="sky" aria-label="Sky: time of day and weather"></button>
   <button id="wpanelBtn" aria-expanded="false" aria-controls="wpanel" aria-label="Wind"></button>
@@ -532,11 +1083,16 @@ button.gw{position:relative;padding:2px 0}button.gw::after{content:"";position:a
   <button id="qBtn" class="icon" aria-expanded="false" aria-controls="qbox" aria-label="Search" title="Search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
   <button id="hudMin" class="chev" aria-expanded="true" aria-controls="hudBody" aria-label="Collapse panel">▴</button></div>
  <div id="hamMenu" role="menu" aria-labelledby="menuBtn" hidden>
- <button role="menuitem" id="hmMain">Main menu</button>
+ <strong class="bNew" role="presentation">Explore the map</strong>
  <button role="menuitem" id="hmTour">Your power’s journey</button>
+ <button role="menuitem" class="bNew" id="hmWind">Wind conditions</button>
+ <button role="menuitem" class="bNew" id="hmScen">What if?</button>
+ <button role="menuitem" class="bNew" id="hmText">Data tables</button>
+ <button role="menuitem" class="bNew" id="hmShare">Share view</button>
  <button role="menuitem" id="hmSet">Settings</button>
  <button role="menuitem" id="hmHelp">Help</button>
- <button role="menuitem" id="hmAbout">About</button>
+ <button role="menuitem" id="hmAbout">About the data</button>
+ <button role="menuitem" id="hmMain">Main menu</button>
 </div>
  <div class="sbox" id="qbox" role="search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
   <input id="q" type="text" autocomplete="off" spellcheck="false" placeholder="Search stations, places, substations" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" aria-label="Search the map (press / to focus)">
@@ -556,14 +1112,19 @@ button.gw{position:relative;padding:2px 0}button.gw::after{content:"";position:a
  </div>
 </header>
 
+<dialog id="experiments" aria-labelledby="expTitle" class="panel">
+ <form method="dialog"><button aria-label="Close scenarios">×</button></form><h2 id="expTitle">What if?</h2>
+ <p>Choose a scenario, then adjust wind and electricity demand. Choose <b>Live now</b> to leave the simulation.</p>
+ <button id="expDone" type="button">View the map</button>
+</dialog>
 <div id="scrim" hidden></div>
 <section id="tv" role="dialog" aria-modal="true" aria-labelledby="tvH" hidden>
- <div class="tvin"><div class="tvhead"><h2 id="tvH" tabindex="-1">GB power grid: the figures</h2><div class="tvbtns"><button id="tvMenu">◂ Back to menu</button><button id="tvClose" class="tvx">Go to the map</button></div></div>
+ <div class="tvin"><div class="tvhead"><h2 id="tvH" tabindex="-1">What Powers the UK? — GB figures</h2><div class="tvbtns"><button id="tvMenu">◂ Back to menu</button><button id="tvClose" class="tvx">Go to the map</button></div></div>
  <div id="tvBody"></div></div></section>
 
 <section id="sky" class="panel" role="dialog" aria-labelledby="skyH" hidden>
  <button class="grab" aria-label="Close sky panel" tabindex="-1"></button>
- <div class="head row"><h2 id="skyH" style="font:600 var(--t-head) var(--round);margin:0;flex:1">Sky</h2><button class="icon" data-close="sky" aria-label="Close">×</button></div>
+ <div class="head row"><h2 id="skyH" style="font:600 var(--t-head) var(--round);margin:0;flex:1">Time &amp; weather</h2><button class="icon" data-close="sky" aria-label="Close">×</button></div>
  <div class="lab" id="todL">Time of day</div>
  <div class="seg" id="todSeg" role="radiogroup" aria-labelledby="todL"></div>
  <div class="lab" id="wxL">Weather</div>
@@ -573,7 +1134,7 @@ button.gw{position:relative;padding:2px 0}button.gw::after{content:"";position:a
 
 <section id="wpanel" class="panel" role="dialog" aria-labelledby="windH" hidden>
  <button class="grab" aria-label="Close wind panel" tabindex="-1"></button>
- <div class="head row"><h2 id="windH" style="font:600 var(--t-head) var(--round);margin:0;flex:1">Wind</h2><button class="icon" data-close="wpanel" aria-label="Close">×</button></div>
+ <div class="head row"><h2 id="windH" style="font:600 var(--t-head) var(--round);margin:0;flex:1">Wind conditions</h2><button class="icon" data-close="wpanel" aria-label="Close">×</button></div>
  <div id="windBody" aria-live="polite"></div>
  <label class="wchk"><input type="checkbox" id="wArrows"> Show wind arrows on the map</label>
 </section>
@@ -587,15 +1148,19 @@ button.gw{position:relative;padding:2px 0}button.gw::after{content:"";position:a
 <div id="tpops" aria-hidden="true"><svg id="tpopS"></svg></div>
 <section id="gpop" class="panel" role="dialog" aria-labelledby="gpopH" hidden><div class="head"><h2 id="gpopH"></h2><button id="gpopX" class="icon" aria-label="Close glossary">×</button></div><div id="gpopB" tabindex="0" role="region" aria-label="Definitions"></div></section>
 <div id="tstory">
-<section id="tsay" class="panel" role="region" aria-labelledby="tourH" tabindex="-1"><h2 id="tourH" class="vh"></h2><div id="tourBody" aria-live="polite"></div></section>
+<section id="tsay" class="panel" role="region" aria-labelledby="tourH" tabindex="-1"><h2 id="tourH" class="vh"></h2><button id="jGrip" type="button" aria-expanded="true" aria-controls="tourBody" aria-label="Fold story card"><span></span></button><div id="tourBody" aria-live="polite"></div></section>
 <button id="thot" type="button" hidden><span id="thotI" aria-hidden="true"></span><span id="thotT" class="vh"></span></button>
 <span id="tnud" aria-hidden="true"></span>
 <p id="tourFact" class="panel" role="status"></p>
 </div>
+<dialog id="chapters" aria-labelledby="jTitle">
+ <header><h2 id="jTitle">Your power’s journey</h2><button type="button" id="jClose" aria-label="Close chapters">×</button></header>
+ <div id="tourNav" role="group" aria-label="Jump to a chapter"></div>
+ </dialog>
 <section id="tour" class="panel" role="navigation" aria-label="Your power’s journey: move between scenes" hidden>
- <span id="tourN" class="vh" aria-live="polite"></span><button id="tourBack" class="tq" type="button" title="Go back and read it again"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg>Back</button>
- <div id="tourNav" role="group" aria-label="Jump to a scene"></div>
- <button id="tourNext" class="tq" type="button">Skip</button><button id="tourX" class="tq" type="button" aria-label="Close Your power’s journey" title="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+ <span id="tourN" class="vh" aria-live="polite"></span><button id="tourBack" class="tq" type="button" aria-label="Back" title="Go back and read it again"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg></button>
+ <button id="jGuide" type="button" aria-haspopup="dialog" aria-controls="chapters"><span id="jName"></span><span id="jTrack" aria-hidden="true"></span></button>
+ <button id="tourNext" class="tq" type="button" title="Next" aria-label="Next"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 4l6 6-6 6"/></svg></button><button id="tourX" class="tq" type="button" aria-label="Close Your power’s journey" title="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
 </section>
 
 <section id="layers" class="panel drawer" role="dialog" aria-labelledby="layersH" hidden>
@@ -606,7 +1171,7 @@ button.gw{position:relative;padding:2px 0}button.gw::after{content:"";position:a
   <button role="tab" id="tab-lines" aria-controls="pane-lines" aria-selected="false" tabindex="-1">Lines</button>
   <button role="tab" id="tab-disp" aria-controls="pane-disp" aria-selected="false" tabindex="-1">Carbon map</button></div>
  <div class="pane" id="pane-src" role="tabpanel" aria-labelledby="tab-src">
-  <div class="mini"><span class="note" style="margin:0;flex:1">Bigger models, more capacity</span><button data-all="1">All</button><button data-all="0">None</button></div>
+  <div class="mini"><span class="note" style="margin:0;flex:1">Model size shows capacity</span><button data-all="1">All</button><button data-all="0">None</button></div>
   <div class="chips" id="types" role="group" aria-label="Power sources"></div></div>
  <div class="pane" id="pane-lines" role="tabpanel" aria-labelledby="tab-lines" hidden>
   <div class="chips one" id="ltypes" role="group" aria-label="Cable and line types"></div>
@@ -623,34 +1188,39 @@ button.gw{position:relative;padding:2px 0}button.gw::after{content:"";position:a
  <button class="grab" aria-label="Close settings" tabindex="-1"></button>
  <div class="head"><h2 id="setH">Settings</h2><button class="icon" data-close="settings" aria-label="Close">×</button></div>
  <div id="setBody">
-  <label class="tg"><span class="nm">2D map (lite)<small style="display:block">Flat and much lighter, for slower devices</small></span><input type="checkbox" class="switch" id="liteT"></label>
+  <h4>Map and accessibility</h4>
+  <label class="tg"><span class="nm">2D map (lite)<small style="display:block">A flat view for slower devices</small></span><input type="checkbox" class="switch" id="liteT"></label>
   <p class="note" id="liteWhy" hidden>This browser can’t show the 3D map (WebGL is unavailable or turned off), so the 2D map is always on.</p>
-  <button id="tvBtn" class="tvopen">Show the figures as tables</button>
+  <button id="tvBtn" class="tvopen">Open data tables</button>
   <label class="tg"><span class="nm">Colour-blind-friendly colours<small style="display:block">Power sources, carbon map and line loads</small></span><input type="checkbox" class="switch" id="cbT"></label>
-  <label class="tg">Labels <select id="lblMode" aria-label="Labels" style="margin-left:auto"><option value="key">Key places</option><option value="all">More places</option><option value="off">None</option></select></label>
+  <h4>Appearance</h4>
+  <label class="tg"><span>Map labels</span> <select id="lblMode" aria-label="Labels" style="margin-left:auto"><option value="key">Key places</option><option value="all">More places</option><option value="off">None</option></select></label>
   <label class="tg"><span class="nm">Animate power flow</span><input type="checkbox" class="switch" id="flowT" checked></label>
-  <label class="tg"><span class="nm">Art style<small style="display:block">Illustrated: soft, simple shading. Low poly: faceted land, sea and trees</small></span><select id="styleMode" aria-label="Art style" style="margin-left:auto"><option value="mini">Miniature</option><option value="cel">Illustrated</option><option value="low">Low poly (new)</option></select></label>
+  <label class="tg"><span class="nm">Art style<small style="display:block">Illustrated uses soft shading. Low poly gives the landscape angular shapes.</small></span><select id="styleMode" aria-label="Art style" style="margin-left:auto"><option value="mini">Miniature</option><option value="cel">Illustrated</option><option value="low">Low poly (new)</option></select></label>
   <label class="tg"><span class="nm">Miniature focus (soft edges)</span><input type="checkbox" class="switch" id="tilt" checked></label>
-  <label class="tg"><span class="nm">Quality<small id="qNow"></small></span><select id="qMode" aria-label="Graphics quality" style="margin-left:auto"><option value="auto">Auto</option><option value="high">High</option><option value="low">Low (faster)</option></select></label>
+  <label class="tg"><span class="nm">Graphics quality<small id="qNow"></small></span><select id="qMode" aria-label="Graphics quality" style="margin-left:auto"><option value="auto">Auto</option><option value="high">High</option><option value="low">Low (faster)</option></select></label>
  </div>
 </section>
 
-<section id="welcome" role="dialog" aria-modal="true" aria-labelledby="wlH" aria-describedby="wlLead" hidden>
- <canvas id="wlTurb" aria-hidden="true"></canvas>
+<section id="welcome" role="dialog" aria-modal="true" aria-labelledby="wlH" aria-describedby="wlLead wlCoverage" hidden>
  <div class="wlin">
-  <div class="wllogo"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="none" stroke="#fff" stroke-width="3.5"/><path d="M30 31V52" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><g fill="#fff"><path d="M30 29c-1.5-6-1.2-13 .3-19 1.6 5.5 1.7 12.5-.3 19z"/><path d="M30 29c-1.5-6-1.2-13 .3-19 1.6 5.5 1.7 12.5-.3 19z" transform="rotate(120 30 29)"/><path d="M30 29c-1.5-6-1.2-13 .3-19 1.6 5.5 1.7 12.5-.3 19z" transform="rotate(240 30 29)"/></g><circle cx="30" cy="29" r="3" fill="#277b5b"/></svg>
-   <h2 id="wlH" tabindex="-1">GB power grid</h2><p class="wllead" id="wlLead">Britain’s electricity, live</p></div>
+  <div class="wllogo">
+   <svg aria-hidden="true" viewBox="0 0 180 180"><circle cx="90" cy="90" r="89" fill="#86dcd1"/><g transform="translate(90 78) scale(0.84)"><path fill="#163d3d" d="M-3 0h6l3 98H-6z"/><path fill="#163d3d" d="M-3 0h3v98h-6z"/><g class=""><path transform="rotate(20)" fill="#163d3d" d="M0 1Q-9 -4 -2 -64Q0 -71 2 -64L5 -14Q6 -4 0 1"/><path transform="rotate(140)" fill="#163d3d" d="M0 1Q-9 -4 -2 -64Q0 -71 2 -64L5 -14Q6 -4 0 1"/><path transform="rotate(260)" fill="#163d3d" d="M0 1Q-9 -4 -2 -64Q0 -71 2 -64L5 -14Q6 -4 0 1"/></g><circle r="6" fill="#164749"/><circle r="3.3" fill="#ffce57"/></g><path d="M40 150q25 -10 50 0t50 0" fill="none" stroke="#163d3d" stroke-width="8" stroke-linecap="round"/></svg>
+   <h2 id="wlH" tabindex="-1">What Powers the UK?</h2>
+   <p class="wllead" id="wlLead">Discover where your electricity comes from.</p>
+  </div>
   <ul class="wlmenu" id="wlMenu">
-   <li><button id="wlGo">Start exploring</button></li>
-   <li><button id="wlTour">Your power’s journey</button></li>
-   <li><button id="wlHow">How it works</button></li>
-   <li><button id="wlSet">Settings</button></li>
-   <li><button id="wlAbout">About the data</button></li>
-   <li><button id="wlTv">Text view</button></li>
+   <li><button id="wlGo"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg>Start exploring</button></li>
+   <li><button id="wlTour"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19h10a4 4 0 0 0 0-8H9a3 3 0 0 1 0-6h8 M14 2l3 3-3 3 M5 17a2 2 0 1 0 .01 4A2 2 0 0 0 5 17"/></svg>Your power’s journey</button></li>
+   <li><button id="wlHow"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 1 0 0 18 M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3v-.2"/></svg>How it works</button></li>
+   <li><button id="wlSet"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h5m4 0h9M8 5h4v4H8zM3 17h10m4 0h4m-8-2h4v4h-4z"/></svg>Settings</button></li>
+   <li><button id="wlAbout"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h17M9 16v-5m5 5V6m5 10V9"/></svg>About the data</button></li>
+   <li><button id="wlTv"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7V4h16v3M12 4v16m-4 0h8"/></svg>Text view</button></li>
   </ul>
   <div id="wlHowBox" class="wlpage" role="region" aria-labelledby="wlHowH" hidden>
    <h3 id="wlHowH" tabindex="-1">How it works</h3>
    <div class="wlpbody">
+   <p id="wlWind"></p>
    <ul class="wllist">
     <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#e8f3ec"/><circle cx="11" cy="13" r="4" fill="#3aa0c8"/><circle cx="22" cy="12" r="4" fill="#f2b33d"/><circle cx="12" cy="23" r="4" fill="#9b6fd0"/><circle cx="23" cy="23" r="4" fill="#e9503f"/></svg><span>A miniature model of Great Britain’s power system with live output from Elexon, updated every five minutes. <b>Colours show the source:</b> wind, solar, nuclear, gas and more. Lines animate to show power flowing.</span></li>
     <li><svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#e8f3ec"/><path d="M13 25v-9.5a2 2 0 0 1 4 0V19m0-1.5a2 2 0 0 1 4 0V19m0-.5a2 2 0 0 1 4 0V23c0 2.5-2 4.5-4.5 4.5H17c-1.5 0-2.7-.7-3.5-1.9L10 20.5a1.8 1.8 0 0 1 3-2" fill="#fffdf6" stroke="#277b5b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="wlMove"><b>Drag to move, scroll to zoom</b> and right-drag to rotate. Click anything for details.</span></li>
@@ -667,12 +1237,11 @@ button.gw{position:relative;padding:2px 0}button.gw::after{content:"";position:a
   </div>
   <div id="wlAboutBox" class="wlpage" role="region" aria-labelledby="wlAboutH" hidden>
    <h3 id="wlAboutH" tabindex="-1">About the data</h3>
-   <div class="wlpbody" id="wlAboutBody"></div>
+   <div class="wlpbody"><p class="wlnote"><span id="wlVer"></span> An independent project with no affiliation to National Grid, NESO or Elexon.</p><div id="wlAboutBody"></div></div>
    <div class="wlpbtns"><button class="wlBack">◂ Back to menu</button><button class="wlMap tvx">Go to the map</button></div>
   </div>
-  <p class="wlfine"><span id="wlVer"></span> Use the <b>Menu</b> button on the map to come back here. An independent project, not an official National Grid, NESO or Elexon product.</p>
+  <p class="wlfine" id="wlCoverage">Currently covering Great Britain. Northern Ireland is planned for a future update.</p>
  </div>
- <p id="wlWind" class="wlwind"></p>
 </section>
 
 <section id="about" class="panel drawer" role="dialog" aria-labelledby="aboutH" hidden>
@@ -716,6 +1285,7 @@ button.gw{position:relative;padding:2px 0}button.gw::after{content:"";position:a
  <details><summary>Not an official product</summary>
   <p>This is an independent, non-commercial project. It isn’t made by or endorsed by National Grid, NESO, Elexon or the Carbon Intensity API.</p>
   <p>Figures can be delayed, estimated or simply wrong. Don’t rely on them for safety, trading or money decisions.</p></details>
+ <p class="note">Northern Ireland is planned for a future update.</p>
  <p class="ver" id="aboutVer"></p>
  <details><summary>Credits and licences</summary>
   <ul>
@@ -743,10 +1313,14 @@ button.gw{position:relative;padding:2px 0}button.gw::after{content:"";position:a
  <button id="tourBtn" class="aboutopen">Your power’s journey: how electricity gets from power stations to your home</button>
  <details open><summary>Getting around</summary>
   <p>Search for a station, town or substation to fly straight to it.</p>
+  <p>Tap <b>GB mix</b> to see where Britain’s electricity comes from. On a phone, swipe up on the energy bar or a station card to open it. Swipe down from the top to close it.</p>
   <p>Drag to pan. Right-drag or two fingers to rotate. Scroll or pinch to zoom. <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> or the arrow keys also pan, <kbd>+</kbd> and <kbd>−</kbd> zoom, <kbd>/</kbd> jumps to search and <kbd>Esc</kbd> closes panels.</p>
   <p>Click a station, line, cable, substation or city for details. Double-click to fly to it.</p>
   <p>Prefer numbers to a 3D map, or using a screen reader? <button id="tvHelp" class="tvopen inl">Open the text view</button> lists every figure as tables. On a slower device, turn on <b>2D map (lite)</b> in Menu → Settings for a flat map with the same live data.</p></details>
- <details><summary>What you're seeing</summary>
+ <details><summary>Trying a different day</summary>
+  <p>Open <b>GB mix</b> and choose <b>24h replay</b>. Drag along the graph to see an earlier time. Saved history shows when the recording ends.</p>
+  <p>Choose <b>What if?</b> in the map menu to change wind and demand in a simulation. The weather controls only change how the map looks.</p></details>
+ <details><summary>What you’re seeing</summary>
   <p>Live now uses Elexon's national totals by fuel (every 5 minutes) and each interconnector's flow. Station outputs share those totals by capacity, and line flows come from a simplified power-flow model.</p>
   <p>In Live now the light follows your clock: the sun's height for Britain today at your local time, so evenings bring town lights, lit stations and blinking aviation lights on chimneys and turbines. Change it, or try demo weather, with the sky button at the top.</p>
   <p>The other scenarios use approximate capacities and locations (c. 2025) and let you set wind and demand.</p>
@@ -754,20 +1328,37 @@ button.gw{position:relative;padding:2px 0}button.gw::after{content:"";position:a
   <p class="note">Contains BMRS data © Elexon Limited copyright and database right <span class="cyr">2026</span> (<a href="https://www.elexon.co.uk/bsc/data/balancing-mechanism-reporting-agent/copyright-licence-bmrs-data/" target="_blank" rel="noopener">licence</a>). Other sources and licences are listed under About.</p></details>
 </section>
 
-<section id="card" class="panel" hidden aria-live="polite"><div class="tools"><button id="cardShare" aria-label="Share a link to this" title="Share a link to this"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button><button id="cardFly" aria-label="Fly to this" title="Fly to this"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button><button id="cardMin" aria-expanded="true" aria-label="Collapse details">▴</button><button id="close" aria-label="Close">×</button></div><div id="cardBody"></div></section>
+<section id="card" class="panel" hidden aria-live="polite"><div class="tools"><button id="cardShare" aria-label="Share a link to this" title="Share a link to this"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="m8.2 10.8 7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button><button id="cardFly" aria-label="Fly to this" title="Fly to this"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button><button id="cardMin" aria-expanded="true" aria-label="Collapse details">▴</button><button id="close" aria-label="Close">×</button></div><div class="bNew" id="siteSummary">
+  <div id="siteLabel"></div>
+  <div class="bActions"><button id="siteMix">GB mix</button><button class="honey" id="siteDetails" aria-expanded="false" aria-controls="cardBody">Site details</button></div>
+ </div><div id="cardBody"></div><button class="bNew" id="findNode" hidden>Find substation</button></section>
 
 <div id="toast" class="panel" role="status" hidden></div>
 <div id="hint" class="panel" role="status" hidden><span id="hintTx"></span><button id="hintOk">Got it</button></div>
 
 <footer id="bar" class="panel">
+ <div class="bNew" id="dock">
+  <button id="glance" aria-controls="energy" aria-expanded="false"></button>
+  <button id="quickReplay">24h replay</button>
+  <button id="openEnergy" class="honey" aria-controls="energy" aria-expanded="false">GB mix <span aria-hidden="true">⌃</span></button>
+ </div>
+ <section class="bNew" id="energy" hidden aria-labelledby="energyTitle">
+  <button id="fold" aria-label="Close electricity mix">×</button>
+  <div id="overview"><h2 id="energyTitle">GB electricity mix</h2><div id="sourceTime"></div><div id="energySum"></div></div>
+  <ul id="sources"></ul>
+  <button id="allFigures" aria-expanded="false" aria-controls="mixMore">All sources, flows and notes <span aria-hidden="true">›</span></button>
+  <div id="energyBtns" class="bActions"><button id="energyReplay">24h replay</button><button class="honey" id="goLive">Try live data</button></div>
+ </section>
+ <div class="bNew" id="moreTools" hidden><button id="flows">Imports and exports</button><button id="mixShare">Share view</button><div id="extraStats"></div><p id="moreNote"></p></div>
  <section id="mixMore" hidden aria-labelledby="mixH"></section>
  <section id="rp" hidden aria-label="Replay the last 24 hours">
+  <strong class="bNew" id="replayTitle">24-hour replay</strong>
   <button id="rpPlay" class="rpc" aria-label="Play the last 24 hours" disabled></button>
   <div id="rpTrack"><canvas id="rpSpark" aria-hidden="true"></canvas><input id="rpRange" type="range" min="0" max="287" step="1" value="287" disabled aria-label="Replay time"></div>
   <span id="rpTime" aria-live="off">Live</span>
-  <button id="rpLive" class="rpl" disabled>Live</button>
+  <button id="rpLive" class="rpl" disabled>Latest</button>
   <button id="rpClose" class="rpc" aria-label="Close replay" title="Close replay">×</button>
-  <p id="rpNote" aria-live="polite"></p>
+  <p id="rpNote" aria-live="polite"></p><button id="replayMix" class="bNew">GB mix</button>
  </section>
  <div id="barBody">
   <div id="stats" role="group" aria-label="Key figures"></div>
@@ -3000,13 +3591,13 @@ function windChip(){const b=$('wpanelBtn');if(!b)return;const w=windNational();
 function windCard(s){const w=windAt(s.x,s.z);if(!w)return'';const mph=Math.round(w.ws*MPH),f=clamp((s.out||0)/(s.mw||1),0,1);
  return`<div class="kv"><span>Local wind${w.live?'':' (preset)'}</span><b>${mph} mph from the ${COMPASS_AB[dirIdx(w.from)]}</b></div><p class="mute">${s.status==='build'&&!s.out?'Not yet generating.':f<.01?'Turbines parked: not generating right now.':`Turbines face into the wind and turn at a speed set by this farm’s output (${gw_('loadfactor',(f*100).toFixed(0)+'% of capacity')}).`}</p>`}
 function windPanel(){const w=windNational(),F=windFarms(),el=$('windBody');
- const farms=`<div class="kv"><span>Wind farms ${VIEW?'at '+ukTime(VIEW.at):'now'}</span><b>${gw(F.o)} GW</b></div><div class="kv"><span>Share of their capacity</span><b>${F.c?(F.o/F.c*100).toFixed(0):0}%</b></div>`;
- if(!w){el.innerHTML=`<p class="note">Waiting for live wind readings from Open-Meteo. If they can’t be reached, choose a weather preset in the Sky panel.</p>${farms}`;return}
+ const farms=`<div class="kv"><span>Wind farms · ${readingTime()}</span><b>${gw(F.o)} GW</b></div><div class="kv"><span>Share of their capacity</span><b>${F.c?(F.o/F.c*100).toFixed(0):0}%</b></div>`;
+ if(!w){el.innerHTML=`<p class="note">Waiting for live wind readings from Open-Meteo. If they can’t be reached, choose a weather preset in Time &amp; weather.</p>${farms}`;return}
  const mph=Math.round(w.ws*MPH),d=COMPASS16[dirIdx(w.from)];let ex='';
  if(w.live&&WXL.pts.length){const ps=WXL.pts.map((p,i)=>({p,n:WXL_NAMES[i]})).filter(o=>o.n);ps.sort((a,b)=>b.p.ws-a.p.ws);const hi=ps[0],lo=ps[ps.length-1];
   if(hi&&lo)ex=`<div class="kv"><span>Windiest</span><b>${esc(hi.n)}, ${Math.round(hi.p.ws*MPH)} mph</b></div><div class="kv"><span>Calmest</span><b>${esc(lo.n)}, ${Math.round(lo.p.ws*MPH)} mph</b></div>`}
  el.innerHTML=`<div class="wtop">${compassSVG(w.from,112,true)}<div><p class="wbig">${mph} <small>mph</small></p><p class="wsub">${beaufort(mph)}</p><p class="wsub">from the <b>${d}</b></p></div></div>
- <p class="note">${w.live?`Average of live readings at ${WXL.pts.length} places${WXL.at?', '+esc(String(WXL.at).slice(11,16))+' UTC':''}, 10 m above the ground (Open-Meteo). Turbine hubs are much higher, where the wind is usually stronger.`:'From the weather preset you chose in the Sky panel, not the real weather.'}</p>${ex}${farms}
+ <p class="note">${w.live?`Average of live readings at ${WXL.pts.length} places${WXL.at?', '+esc(String(WXL.at).slice(11,16))+' UTC':''}, 10 m above the ground (Open-Meteo). Turbine hubs are much higher, where the wind is usually stronger.`:'From the weather preset you chose in Time &amp; weather, not the real weather.'}</p>${ex}${farms}
  <p class="note">The arrow shows where the wind is blowing <i>to</i>. On the map, each turbine turns to face into its local wind and spins at a speed set by its farm’s output from the grid data. Turbines stop in very light wind, or in storms (often above about 55 mph).</p>`}
 // short place names for the readings, in the same order as WXL_PTS
 const WXL_NAMES=['Shetland','Caithness','Lewis','Inverness','Aberdeen','Fort William','Edinburgh','Glasgow','Belfast','Derry','Newcastle','Carlisle','Leeds','Manchester','Anglesey','Lincoln','Norwich','Birmingham','Aberystwyth','Cardiff','Bristol','London','Kent','Southampton','Plymouth'];
@@ -3490,8 +4081,8 @@ const BOLT='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M13 2 5 14h6l-
 const TOUR_STEPS=[
  {h:'Your kettle, your guess',camK:'kettle',kit:true,nofig:true,g:['power','grid','energy'],
   B:[{at:()=>null,go:null,nud:()=>TOUR.town?'Pick one to carry on':'Type your town, or use the example street',hd:()=>TOUR.town&&!TOUR.ask?`Is your kettle still in ${esc(tTown())}?`:'Where’s your kettle?',
-    t:()=>TOUR.town&&!TOUR.ask?`That’s the town you chose last time.`:`Let’s follow electricity all the way to it. Tell us your town, or use our example street.`,v:vTown,
-    ask:['Does my town change the answer?',()=>`<p>Only a little. Everyone in Great Britain shares one electricity grid, so the mix of sources is the same wherever you live. Your town shows where the power is heading on the map.</p><p>Northern Ireland is different: it shares a separate grid with Ireland.</p><p>Your choice is kept in this browser only.</p>`]},
+    t:()=>TOUR.town&&!TOUR.ask?`That’s the town you chose last time.`:`Choose a town and follow the power that boils your kettle.`,v:vTown,
+    ask:['Does my town change the answer?',()=>`<p>Only a little. This journey uses the mix for Great Britain as a whole. The mix near you can be different. Your town shows where the power is heading on the map.</p><p>Northern Ireland is different: it shares a separate grid with Ireland.</p><p>Your choice is kept in this browser only.</p>`]},
    {apps:true,hd:()=>TOUR.app?APPL[TOUR.app].n:'',t:()=>TOUR.app?`${APPL[TOUR.app].t}</p><p class="tsrcn">${TOUR.app==='phone'?'It depends on the phone.':APPL_SRC}`:TOUR.town?`Let’s say this kitchen is in <b>${esc(tTown())}</b>. Tap the kettle to switch it on.`:LITE.on?`Say your kitchen is here. Tap the kettle to switch it on.`:`This is your kitchen. Tap the kettle to switch it on.`,at:()=>TOUR.app&&!LITE.on?atHome(...APPL[TOUR.app].at)():null,v:vApps,
     act:{label:'Switch the kettle on',at:ketAt,ic2:()=>`<svg viewBox="0 0 26 26"><g fill="currentColor" stroke="currentColor">${KETTLE}</g></svg>`},
     ask:['How much power does a kettle need?',()=>`<p>About 3,000 watts while it boils. That’s around ten times what a typical home uses on average.</p><p>It needs all of it the moment you press the switch. So somewhere, right then, something has to be making that much more electricity.</p>`]},
@@ -3896,7 +4487,7 @@ function townLoad(){try{const n=localStorage.getItem('gbmap.town');TOUR.town=n&&
 function townSet(p){TOUR.town=p;TOUR.ask=0;try{p?localStorage.setItem('gbmap.town',p[0]):localStorage.removeItem('gbmap.town')}catch(e){}SAY.focus=true;tourNext()}
 function vTown(){const ex='<button type="button" id="townEx" data-town="">Use the example street</button>';
  if(TOUR.town&&!TOUR.ask)return`<button type="button" class="tgo" id="townYes" data-town="${esc(tTown())}">Yes, start in ${esc(tTown())}</button><div class="ttown"><button type="button" id="townBtn">Change town</button>${ex}</div>`;
- return`<div class="ttown"><label for="townQ">Your town or city</label><input id="townQ" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done">${ex}<div id="townL" role="group" aria-label="Matching places"></div><small>Kept in this browser only.</small></div>`}
+ return`<div class="ttown"><label for="townQ">Your town or city</label><input id="townQ" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Try Cardiff or Leeds"><div id="townL" role="group" aria-label="Matching places"></div><small>Saved only in this browser.</small>${ex}</div>`}
 function townFind(q){q=plain(q.trim());const L=$('townL');if(!q){L.innerHTML='';return}const sc=n=>{n=plain(n);return n===q||n.startsWith(q+' (')?-1: n.startsWith(q)?0:n.includes(' '+q)||n.includes('/'+q)?1:9},H=TPLACES().map(p=>[Math.min(sc(p[0]),p[4]?sc(p[4]):9),p]).filter(a=>a[0]<9).sort((a,b)=>a[0]-b[0]).slice(0,4);
  L.innerHTML=H.length?H.map(([,p])=>`<button type="button" data-town="${esc(p[0])}">${esc(p[0])}</button>`).join(''):'<span>Not on the list. Try the nearest larger town.</span>'}
 
@@ -3965,7 +4556,7 @@ function tourView(dt){const w=innerWidth,h=innerHeight;
   if(TVO.p){const f=Math.exp(-3*TVO.p.distanceTo(camera.position)/camera.position.distanceTo(controls.target));TVO.x*=f;TVO.y*=f;TVO.p.copy(camera.position)}else TVO.p=camera.position.clone();
   if(Math.abs(TVO.x)<.5&&Math.abs(TVO.y)<.5){camera.clearViewOffset();TVO.on=false;return}}
  camera.setViewOffset(w,h,TVO.x,TVO.y,w,h)}
-function tourEnd(){const wasLast=TOUR.i===TOUR_STEPS.length-1;$('tour').hidden=true;gClose(false);tourPops([]);dayStop();ketGlow(false);TVO.vx=TVO.vy=0;TVO.p=null;tween=null;rideTick();document.body.classList.remove('touring');TOUR.i=-1;TOUR.rw=0;TOUR.hold=true;sayEnd();sayShow(false);tagTick();$('tourFact').textContent='';BEA.sel=null;TOUR.fill=1;document.body.classList.remove('tquiet','tfill','tidle','tcalm');
+function tourEnd(){$('chapters').close();const wasLast=TOUR.i===TOUR_STEPS.length-1;$('tour').hidden=true;gClose(false);tourPops([]);dayStop();ketGlow(false);TVO.vx=TVO.vy=0;TVO.p=null;tween=null;rideTick();document.body.classList.remove('touring');TOUR.i=-1;TOUR.rw=0;TOUR.hold=true;sayEnd();sayShow(false);tagTick();$('tourFact').textContent='';BEA.sel=null;TOUR.fill=1;document.body.classList.remove('tquiet','tfill','tidle','tcalm');
  // whatever the scene had lit up fades away
  FX.q=null;FX.V=null;for(const k of FXK){FX.to[k]=0;if(RM()||LITE.on)FX.a[k]=0}VEIL.t=0;if(RM()){VEIL.a=0;if(VEIL.m)VEIL.m.visible=false}LBLF=null;if(LITE.on)fxTick(0);if(wasLast)tourLive();else tourPres(false);LITE.dirty=true;
  const b=TOUR.ret||$('tourBtn');(b&&b.offsetParent?b:LITE.on?$('lite'):$('c')).focus({preventScroll:true});hint()}
@@ -3975,12 +4566,12 @@ function tourGo(i,k=0){const S=TOUR_STEPS;i=clamp(i,0,S.length-1);const st=S[i];
  if(st.site){machPick(MKEYS.includes(TOUR.src)?TOUR.src:MKEYS.includes(tTopK())?tTopK():'gas');if(k!==0)MACH.lv=2;if(!HEROS.state&&!LITE.on)heroLoad()}
  TOUR.pin=null;TOUR.l0=null;if(i!==0)TOUR.app=null;if(i===2){if(!TOUR.src)TOUR.src=tTopK();TOUR.srcC=TOUR.src==='oth'?srcFar(tTopK()):TOUR.srcS||srcFar(TOUR.src)}
  TOUR.sim=null;if(st.freq)TOUR.fqAt=0;if(!st.kit)ketGlow(false);if(st.ride)ridePlan();if(st.day)dayStart();
- $('tourN').textContent=`Scene ${i+1} of ${S.length}: ${st.h}`;$('tourH').textContent=st.h;
+ journeyChapter(i);$('tourN').textContent=`Scene ${i+1} of ${S.length}: ${st.h}`;$('tourH').textContent=st.h;
  [...$('tourNav').children].forEach((b,j)=>{b.className=j<i?'done':j===i?'on':'';j===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});
  tourBeat(k<0?st.B.length-1:clamp(k,0,st.B.length-1),true)}
 // one moment: its words, what to touch, and what the map shows
 const tBeat=()=>TOUR.i<0?null:TOUR_STEPS[TOUR.i].B[TOUR.k];
-function tourBeat(k,fresh){const st=TOUR_STEPS[TOUR.i],B=st.B[k],last=TOUR.i===TOUR_STEPS.length-1&&k===st.B.length-1,a=document.activeElement;SAY.fid=!fresh&&k===TOUR.k&&SAY.e.contains(a)?a.id:'';TOUR.k=k;TOUR.html='';TOUR.more=false;TOUR.ask=0;gClose(false);$('tourFact').textContent='';
+function tourBeat(k,fresh){journeyFold(false);const st=TOUR_STEPS[TOUR.i],B=st.B[k],last=TOUR.i===TOUR_STEPS.length-1&&k===st.B.length-1,a=document.activeElement;SAY.fid=!fresh&&k===TOUR.k&&SAY.e.contains(a)?a.id:'';TOUR.k=k;TOUR.html='';TOUR.more=false;TOUR.ask=0;gClose(false);$('tourFact').textContent='';
  // someone working through the pop-outs by keyboard is taken to each new one
  SAY.focus=SAY.focus||!a||a===document.body||SAY.e.contains(a)||a===$('thot');SAY.new=true;SAY.t=0;
  const keep=sayHold();if(!keep){sayEnd();sayShow(false)}
@@ -3991,7 +4582,7 @@ function tourBeat(k,fresh){const st=TOUR_STEPS[TOUR.i],B=st.B[k],last=TOUR.i===T
  BEA.sel=null;if(B.pick){if(!TOUR.src)TOUR.src=tTopK();BEA.sel=TOUR.src}
  const V={...st,...B};if(V.camK==='line'&&TOUR.lnFar)V.camK='gb';
  tourText(true);tourScene(V,fresh);if(st.day)dayCard();
- $('tourBack').disabled=TOUR.i===0&&k===0;$('tourNext').style.visibility=last?'hidden':''}
+ $('tourBack').disabled=TOUR.i===0&&k===0;$('tourNext').disabled=last}
 // the mix bar fills, and the streams start, one source at a time
 function fillTick(dt){if(TOUR.fill>=1||FX.q||FX.to.streams<1)return;TOUR.fill=Math.min(1,TOUR.fill+dt/3);$('bar').style.setProperty('--fill',TOUR.fill.toFixed(3))}
 function tourNext(){if(rideSkip())return;const n=TOUR_STEPS[TOUR.i].B.length;if(TOUR.k<n-1)tourBeat(TOUR.k+1);else if(TOUR.i<TOUR_STEPS.length-1)tourGo(TOUR.i+1);else tourEnd()}
@@ -4051,13 +4642,17 @@ function sayTick(dt){const B=tBeat();if(!B)return;
  if(SAY.bye){SAY.bt+=dt;const q=FX.q;if(SAY.bye===1){if(!q||!q.move||(q.ph!=='out'&&(!tween||tween.t*(tween.dur||1.4)>=.9))||SAY.bt>5){SAY.bye=2;SAY.bt=0;sayShow(false)}}else if(SAY.bt>=.36){sayEnd();tourText(true)}return}
  const V=FX.V,ready=!FX.q&&!tween&&!!V&&FXK.every(k=>FX.a[k]>=FX.to[k])&&TOUR.fill>=1&&(!tKit()||LITE.on||!HOME.front||HOME.open>.98);
  if(!ready){sayShow(false);return}
- const hud=$('hud').getBoundingClientRect(),low=Math.min($('tour').getBoundingClientRect().top,tourLow()||document.body.classList.contains('tquiet')?1e9:$('bar').getBoundingClientRect().top);SAY.e.style.maxHeight=Math.max(120,low-(tourLow()?0:hud.bottom)-14)+'px';
+ const hud=$('hud').getBoundingClientRect(),low=Math.min($('tour').getBoundingClientRect().top,tourLow()||document.body.classList.contains('tquiet')?1e9:$('bar').getBoundingClientRect().top);const dock=innerWidth<=700;
+ const room=Math.max(110,low-(tourLow()?0:hud.bottom)-18);
+ const limit=dock&&B.act?Math.min(room,Math.max(110,low-tourSpace()[3]-8)):room;
+ SAY.e.style.maxHeight=limit+'px';
  const w=SAY.e.offsetWidth,h=SAY.e.offsetHeight,at=!TOUR.more&&B.at&&B.at(),a=at&&tXY(at),ac=B.act&&!TOUR.more&&B.act.at(),hot=ac&&tXY(ac);if(a&&at[3])a[3]=at[3];
  // wait for the view to stop easing before the words appear
  const z=a||hot||(!LITE.on&&(tKit()||FX.V&&FX.V.camK==='gb')?tXY(atHome(...KETP)()):null);if(!SAY.on&&z){const d=SAY.z?Math.hypot(z[0]-SAY.z[0],z[1]-SAY.z[1]):9;SAY.z=[z[0],z[1]];if(d>.4)return}
  // work out the place again only if something changed or something now sits on it
- const r=SAY.p&&[SAY.p[0],SAY.p[1],SAY.p[0]+w,SAY.p[1]+h],K=[w,h,innerWidth,innerHeight,BEA.sel].join();
- if(!SAY.p||SAY.K!==K||sayRects().some(b=>rHit(r,b,2))){SAY.w=w;SAY.h=h;SAY.K=K;SAY.p=sayPlace(a&&a[2]?a:null,hot&&hot[2]?hot:null);SAY.e.style.transform=`translate(${SAY.p[0]}px,${SAY.p[1]}px)`}
+ const r=SAY.p&&[SAY.p[0],SAY.p[1],SAY.p[0]+w,SAY.p[1]+h],K=[w,h,innerWidth,innerHeight,low,BEA.sel].join();
+ if(!SAY.p||SAY.K!==K||sayRects().some(b=>rHit(r,b,2))){SAY.w=w;SAY.h=h;SAY.K=K;const model=FX.V.mach&&innerWidth>=900&&!tourLow();
+  SAY.p=dock?[(innerWidth-w)/2,low-h-8]:model?[16,Math.max(12,(low-h)/2)]:sayPlace(a&&a[2]?a:null,hot&&hot[2]?hot:null);SAY.e.style.transform=`translate(${SAY.p[0]}px,${SAY.p[1]}px)`}
  if(!SAY.on){sayShow(true);if(TOUR.i&&tKit())ketGlow(false);if(SAY.new&&!RM()){SAY.new=false}SAY.new=false;if(SAY.focus){SAY.focus=false;const f=SAY.fid&&(/^c-/.test(SAY.fid)?SAY.e.querySelector('[data-cty][aria-pressed=true]'):$(SAY.fid));(f||SAY.e).focus({preventScroll:true});SAY.fid=''}}
  // the line to what it's about
  if(!SAY.g){$('tpopS').insertAdjacentHTML('beforeend','<g><path pathLength="1"/><circle r="5"/></g>');SAY.g=$('tpopS').lastChild}
@@ -4066,7 +4661,7 @@ function sayTick(dt){const B=tBeat();if(!B)return;
  // the thing to touch, once there's been a moment to see the words; it asks again after a few idle seconds
  const H=$('thot'),sh=!!(hot&&hot[2]&&hot[0]>0&&hot[1]>0&&hot[0]<innerWidth&&hot[1]<innerHeight);if(H.hidden===sh)H.hidden=!sh;if(sh)H.style.translate=`${hot[0].toFixed(1)}px ${hot[1].toFixed(1)}px`;
  SAY.t+=dt;if(!TOUR.more)SAY.r+=dt;const calm=SAY.r<SAY.rd,C=document.body.classList;C.toggle('tcalm',calm);C.toggle('tidle',!calm&&SAY.t>7&&SAY.r>SAY.rd+7&&!TOUR.more);
- SAY.hot=sh?hot:null;const late=TOUR.late&&!TOUR.taught;nudShow(!calm&&!TOUR.more&&!TOUR.ask&&SAY.t>(late?1.5:12)&&SAY.r>SAY.rd+(late?1.5:12)&&!DAY.run,sh?hot:null)}
+ SAY.hot=sh?hot:null;const late=TOUR.late&&!TOUR.taught;nudShow(!SAY.e.classList.contains("folded")&&!calm&&!TOUR.more&&!TOUR.ask&&SAY.t>(late?1.5:12)&&SAY.r>SAY.rd+(late?1.5:12)&&!DAY.run,sh?hot:null)}
 /* a short hint for someone who has stopped, or who joined part-way and never saw scene 1 explain tapping. It sits beside the thing to touch, clear of the words.
    It's for the eye only: the button already has its own spoken name */
 const NUD={e:$('tnud'),on:false};
@@ -4089,7 +4684,7 @@ function tourOn(k){if(k==='again'){tourEnd();tourStart(0);return}tourEnd();if(k=
  // the last 24 hours may still have to load
  if(state.scen!=='live')document.querySelector('#scen [data-s="live"]').click();rpOpen(true);let n=0;const w=setInterval(()=>{if(TOUR.i>=0||$('rp').hidden||RP.play||++n>200){clearInterval(w);return}if(HIST.H){clearInterval(w);rpToggle()}},200)}
 function tourUI(){const last=()=>TOUR.i===TOUR_STEPS.length-1&&TOUR.k===TOUR_STEPS[TOUR.i].B.length-1;gUI();townLoad();$('tourBack').onclick=tourBack;$('tourNext').onclick=()=>{if(!last())tourNext()};$('tourX').onclick=tourEnd;$('thot').onclick=tourAct;
- $('tourNav').innerHTML=TOUR_STEPS.map((s,i)=>`<button type="button" title="${esc(s.h)}" aria-label="Scene ${i+1}: ${esc(s.h)}"></button>`).join('');[...$('tourNav').children].forEach((b,i)=>b.onclick=()=>{if(i&&!TOUR.taught)TOUR.late=1;tourGo(i)});
+ journeyUI();$('tourNav').innerHTML=TOUR_STEPS.map((s,i)=>`<button type="button" title="${esc(s.h)}" aria-label="Chapter ${i+1}: ${esc(s.h)}"><b>${i+1}</b>${journeyIcon(i)}<span>${esc(s.h)}</span></button>`).join('');[...$('tourNav').children].forEach((b,i)=>b.onclick=()=>{$('chapters').close();SAY.focus=true;if(i&&!TOUR.taught)TOUR.late=1;tourGo(i)});
  $('tourBtn').onclick=()=>tourStart(0);
  $('tourBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.classList.contains('gw'))return;
   if(b.id==='tourMore'){TOUR.more=!TOUR.more;tourText(true);{const r=SAY.r,d=SAY.rd;sayNew();SAY.r=r;SAY.rd=d}SAY.e.scrollTop=0}else if(b.id==='tourGo')tourAct();else if(b.id==='dayBtn')dayToggle();else if(b.dataset.stop)dayDrag(+b.dataset.stop,1);else if(b.id==='fqHold')HOLD.go=true;else if(b.dataset.nx)tourOn(b.dataset.nx);
@@ -4106,6 +4701,53 @@ function tourUI(){const last=()=>TOUR.i===TOUR_STEPS.length-1&&TOUR.k===TOUR_STE
   else if(e.key==='Enter'&&e.target.id==='townQ'){const b=$('townL').querySelector('button');if(b)b.click()}
   else if(typing(e))e.stopPropagation();else if(e.key==='ArrowRight'){if(!last())tourNext()}else if(e.key==='ArrowLeft')tourBack()});
  addEventListener('keydown',e=>{if(!tourOpen()||e.target.closest&&e.target.closest('#tour,#tsay,#thot')||typing(e))return;if(e.key==='ArrowRight'&&e.shiftKey){if(!last())tourNext()}else if(e.key==='ArrowLeft'&&e.shiftKey)tourBack()})}
+
+// Ten illustrated stops, using the same scene order as the map.
+const journeyStops=[
+ ['Your kettle','M5 8h12l2 10q0 3-3 3H6q-3 0-3-3L5 8l-3-3 6 3m8 2q9-2 4 7M8 4h6m-3-2v2'],
+ ['The mix','M12 2v10h10A10 10 0 1 1 12 2M16 2v6h6q-1-5-6-6'],
+ ['Sources','M12 10v12m0-12L3 15q0-4 9-5l9 5q-4 2-9-5V1q4 3 0 9'],
+ ['Generation','M14 2 4 14h7l-1 8 10-13h-7z'],
+ ['The grid','M5 22 12 2l7 20M5 9h14M3 14h18M7 15l11 7M17 15 6 22'],
+ ['A day','M2 18h20M5 15a7 7 0 0 1 14 0M12 2v3M3 6l2 2m16-2-2 2M8 22h8'],
+ ['Balance','M2 12h5l3-9 4 18 3-9h5'],
+ ['The route','M5 19h11a4 4 0 0 0 0-8H9a3 3 0 0 1 0-6h8m-3-3 3 3-3 3M5 17a2 2 0 1 0 .01 4A2 2 0 0 0 5 17'],
+ ['Your street','M2 11 12 3l10 8M5 9v12h14V9m-9 12v-7h4v7'],
+ ['Your answer','M3 12a9 9 0 1 1 18 0 9 9 0 1 1-18 0m5 0 3 3 5-6']
+];
+function journeyIcon(i){return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${journeyStops[i][1]}"/></svg>`}
+function journeyChapter(i){
+ $('jName').innerHTML=journeyIcon(i)+`<span>${i+1}/${TOUR_STEPS.length} · ${journeyStops[i][0]}</span><span aria-hidden="true">⌃</span>`;
+ $('jGuide').setAttribute('aria-label',`Chapters, ${i+1} of ${TOUR_STEPS.length}, ${TOUR_STEPS[i].h}`);
+ $('jTrack').innerHTML=TOUR_STEPS.map((_,n)=>`<i class="${n<i?'past':n===i?'here':''}"></i>`).join('');
+}
+function journeyFold(fold){
+ const card=$('tsay'),btn=$('jGrip');
+ card.classList.toggle('folded',fold);card.scrollTop=0;
+ btn.setAttribute('aria-expanded',String(!fold));
+ btn.setAttribute('aria-label',fold?'Show story card':'Fold story card');
+ btn.firstChild.textContent=fold?'Show story':'';
+ if(fold&&card.contains(document.activeElement))btn.focus({preventScroll:true});
+}
+function journeyUI(){
+ const d=$('chapters'),card=$('tsay'),btn=$('jGrip');
+ $('jGuide').onclick=()=>{d.showModal();$('tourNav').querySelector('.on').focus()};
+ $('jClose').onclick=()=>d.close();
+ d.addEventListener('keydown',e=>e.stopPropagation());
+ d.onclick=e=>{const r=d.getBoundingClientRect();if(e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))d.close()};
+ btn.onclick=()=>journeyFold(!card.classList.contains('folded'));
+ let start=null;
+ card.addEventListener('touchstart',e=>{
+  start=e.touches.length===1&&!card.scrollTop&&!e.target.closest('#tourBody :is(button,input,a)')?e.touches[0]:null;
+ },{passive:true});
+ card.addEventListener('touchcancel',()=>start=null);
+ card.addEventListener('touchend',e=>{
+  if(!start)return;
+  const t=e.changedTouches[0],dy=t.clientY-start.clientY,dx=t.clientX-start.clientX;start=null;
+  if(Math.abs(dy)<36||Math.abs(dy)<Math.abs(dx)*1.4)return;
+  if(dy>0||card.classList.contains('folded')){e.preventDefault();journeyFold(dy>0)}
+ },{passive:false});
+}
 /* ---------- the way home (scenes 8 to 10 of the journey): the ride along the big lines, what a boil costs, and when power should be cleaner ----------
    The ride leaves from the biggest running station of whichever source is making the most, joins the grid at that station's substation, and follows the shortest way
    along the map's own high-voltage lines to the big substation nearest the visitor's town (or the example street). It's a picture, not a trace of anyone's own power. */
@@ -4163,53 +4805,6 @@ function fcSay(){if(VIEW||state.scen!=='live')return'';const now=Date.now(),L=FC
  let b=null;for(let i=0;i<L.length-1;i++){const v=(L[i][1]+L[i+1][1])/2;if(!b||v<b[1])b=[L[i][0],v]}
  if(L[0][1]-b[1]<Math.max(10,L[0][1]*.12))return'NESO forecasts little better over the next day.';
  const day=t=>new Date(t).toLocaleDateString('en-GB',{timeZone:'Europe/London'});return`NESO forecasts the cleanest power around <b>${ukTime(b[0])}${day(b[0])===day(now)?' today':' tomorrow'}</b>.`}
-/* ---------- main menu: an offshore wind farm made from the map's Blender turbines, spinning at Britain's live wind output ---------- */
-const MENU3D={r:null,raf:0,on:false};
-async function menuTurbineStart(){let cv=$('wlTurb');if(!cv||MENU3D.on)return;MENU3D.on=true;
- // a fresh canvas each time: the last one's WebGL context was released when the menu closed
- {const n=cv.cloneNode(false);cv.replaceWith(n);cv=n}
- let r;try{r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'low-power'})}catch(e){MENU3D.on=false;cv.hidden=true;return}
- r.setPixelRatio(Math.min(2,devicePixelRatio||1));r.shadowMap.enabled=true;MENU3D.r=r;
- const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,2,.05,90);
- sc.add(new THREE.HemisphereLight(0xdff2ff,0x2d5f7a,.8));const sun=new THREE.DirectionalLight(0xfff3dc,1.0);sun.position.set(-2,4,3);sun.castShadow=true;
- sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-2,right:2,top:2,bottom:-2,near:.5,far:12});sc.add(sun);
- sc.fog=new THREE.Fog(0xa9d4ee,10,46);
- const white=toy(0xf1f1ee,{roughness:.45}),mats={white,dark:toy(0x3c4247,{roughness:.8}),yellow:toy(0xe2b021,{roughness:.55}),base:toy(0xa9a396,{roughness:.95})};
- // the sea: a faceted low-poly surface with slow swell
- const SG=new THREE.PlaneGeometry(110,110,72,72).rotateX(-Math.PI/2),SP=SG.attributes.position,S0=Float32Array.from(SP.array);
- const sea=new THREE.Mesh(SG,toy(0x2f7d9e,{roughness:.32,metalness:.05,flatShading:true}));sea.position.set(0,-.05,-30);sea.receiveShadow=true;sc.add(sea);
- const swell=t=>{for(let i=0;i<SP.count;i++){const x=S0[i*3],z=S0[i*3+2];SP.array[i*3+1]=.045*Math.sin(x*1.7+t*.9)+.035*Math.sin(z*2.3-t*1.2+x*.6)+.02*Math.sin((x+z)*4.1+t*1.7)}SP.needsUpdate=true;SG.computeVertexNormals()};swell(0);
- let tower=[[tG,white]],rot=rG,hub=new THREE.Vector3(0,1.25,.08);
- try{const raw=Uint8Array.from(atob(TURB_GZ),c=>c.charCodeAt(0)),{G}=await lmGet(null,raw);tower=(G.off||G.on).map(([mk,g])=>[g,mats[mk]||white]);rot=G.rot[0][1];hub.set(0,1.24,.075)}catch(e){}
- if(!MENU3D.on){r.dispose();return}
- const T=[],mk=(x,z)=>{const g=new THREE.Group(),near=!T.length;for(const[geo,m]of tower){const me=new THREE.Mesh(geo,m);me.castShadow=me.receiveShadow=near;g.add(me)}
-  const ro=new THREE.Mesh(rot,white);ro.castShadow=near;ro.position.copy(hub);g.add(ro);g.position.set(x,0,z);g.rotation.y=-.35;sc.add(g);T.push({ro,ph:x*3.1+z*1.7})};
- // one turbine up close, then the rest of the farm in staggered rows out to the horizon
- // (a smaller farm on tall phone screens)
- const tall=cv.clientHeight>cv.clientWidth;
- mk(0,0);for(let row=1;row<(tall?5:8);row++)for(let c=(tall?-2:-4);c<=(tall?2:4);c++){const x=c*2.8+(row%2)*1.4-1.2,z=-row*3.4;if(Math.abs(x)<1.4&&row<2||!tall&&x>.5&&row<4)continue;mk(x,z)}
- const sky=new THREE.Mesh(new THREE.SphereGeometry(60,24,12),new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,fog:false,
-  vertexShader:'varying float h;void main(){h=normalize(position).y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader:'varying float h;void main(){vec3 a=vec3(.66,.84,.94),b=vec3(.14,.42,.76);gl_FragColor=vec4(mix(a,b,pow(clamp(h*1.8+.05,0.,1.),.7)),1.);}'}));sc.add(sky);
- const cm=toy(0xffffff,{roughness:1,flatShading:true,emissive:0xd6e3f0,emissiveIntensity:.7,fog:false}),CL=[];
- for(const[x,y,z,s]of[[-6,11,-40,1.8],[3,8.5,-44,1.5],[22,9,-42,2],[-16,8,-40,1.6],[6,15,-44,1.4]]){const g=new THREE.Group();
-  for(let i=0;i<7;i++){const m=new THREE.Mesh(new THREE.IcosahedronGeometry(1,1),cm);const u=i/6-.5;m.position.set(u*3.2,Math.cos(u*2.6)*.7-.2,Math.sin(i*1.7)*.4);m.scale.setScalar(.9+Math.cos(u*3)*.6);g.add(m)}
-  g.position.set(x,y,z);g.scale.set(s,s*.8,s);sc.add(g);CL.push(g)}
- const size=()=>{const w=cv.clientWidth||400,h=cv.clientHeight||200;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
-  // a fixed camera: low over the water, looking up at the nearest turbine (left of centre on wide screens, centred on phones)
-  const ph=cam.aspect<1,R0=3.0,an=.2;cam.fov=ph?52:38;cam.updateProjectionMatrix();cam.position.set(Math.sin(an)*R0,ph?.35:.5,Math.cos(an)*R0);
-  const fx=ph?0:Math.min(1.7,.62*cam.aspect);cam.lookAt(Math.cos(an)*fx,ph?.5:1.32,-Math.sin(an)*fx)};size();
- const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;let a=0,last=performance.now(),t0=last;
- const loop=now=>{if(!MENU3D.on)return;MENU3D.raf=requestAnimationFrame(loop);const dt=Math.min(.1,(now-last)/1e3);last=now;
-  const F=typeof windFarms==='function'&&R.byType?windFarms():{o:0,c:1},f=clamp(F.o/(F.c||1),0,1),w=rm?.25:(f<.01?.2:.45+3.1*f);a+=dt*w;
-  for(const t of T)t.ro.rotation.z=-(a+t.ph);
-  if(!rm){swell((now-t0)/1e3);for(const g of CL){g.position.x+=dt*.05;if(g.position.x>40)g.position.x=-40}}
-  if(cv.clientWidth&&Math.abs(cv.clientWidth-r.domElement.width/r.getPixelRatio())>2)size();r.render(sc,cam)};
- MENU3D.raf=requestAnimationFrame(loop);menuWind()}
-function menuTurbineStop(){MENU3D.on=false;cancelAnimationFrame(MENU3D.raf);if(MENU3D.r){MENU3D.r.dispose();try{MENU3D.r.forceContextLoss()}catch(e){}MENU3D.r=null}}
-// the caption on the picture: what Britain's wind farms are doing now
-function menuWind(){const el=$('wlWind');if(!el)return;if(!R.byType){el.textContent='';return}const w=Math.max(0,R.byType.off||0)+Math.max(0,R.byType.on||0),gen=order.reduce((a,k)=>a+Math.max(0,R.byType[k]||0),0)||1;
- el.innerHTML=`<b>${gw(w)} GW</b> from wind${state.scen==='live'?' right now':''} · ${Math.round(w/gen*100)}% of Britain’s power`}
 const _m=new THREE.Matrix4(),_q=new THREE.Quaternion(),_e=new THREE.Euler(0,0,0,'YXZ'),_p=new THREE.Vector3(),_s=new THREE.Vector3();
 
 /* ---------- cities: little toy houses with pitched roofs ---------- */
@@ -4896,7 +5491,10 @@ function zoomTick(){if(!PLAZAS.length)return;carTick(performance.now());lmNear()
  if(typeof HOME!=='undefined'&&HOME.g)e=Math.min(e,Math.hypot(t.x-HOME.x,t.z-HOME.z)-1.3);
  // the limit never moves the camera during the journey, and closing it leaves the view alone: the limit waits until the visitor zooms out
  const r=camera.position.distanceTo(t),u=clamp((e-.3)/1.5,0,1);let want=tKit()||(MACH.g&&FX.V&&FX.V.mach)||(TOUR.i>=0&&FX.V&&FX.V.near)?.2:1.4+3.1*u*u*(3-2*u);const md=controls.minDistance;if(TOUR.i>=0)want=Math.min(want,r);else if(TOUR.hold){if(r>=want)TOUR.hold=false;else want=r}controls.minDistance=want<md?want:md+(want-md)*.06;
- const nr=clamp(camera.position.distanceTo(t)*.08,.06,.5);if(Math.abs(nr-camera.near)>.01){camera.near=nr;camera.updateProjectionMatrix()}}
+ // Keep close views unchanged. At regional distances increase depth precision
+ // so the sea surface does not show through low ground in horizontal stripes.
+ const nr=clamp(r*.08,.06,.5+9.5*clamp((r-75)/65,0,1));
+ if(Math.abs(nr-camera.near)>.01){camera.near=nr;camera.updateProjectionMatrix()}}
 // substations that sit in a town centre move to the plaza's edge, so their lines and yards stay off it
 function plazaNodes(){for(const n of nodeList)for(const p of PLAZAS){const dx=n.x-p.x,dz=n.z-p.z,d=Math.hypot(dx,dz);if(d<p.R+.35){const a=d>1e-3?Math.atan2(dz,dx):hash(n.x,n.z)*6.283;n.x=p.x+Math.cos(a)*(p.R+.4);n.z=p.z+Math.sin(a)*(p.R+.4)}}}
 function finishPlazas(){for(const mk in LM.bins){const m=new THREE.Mesh(merge(LM.bins[mk]),LMM[mk]);m.castShadow=m.receiveShadow=true;scene.add(m);lmMesh.push(m)}LM.bins={};
@@ -5236,20 +5834,22 @@ function frameAt(H,i){i=clamp(i,0,H.n-1);const t=H.t0+i*H.step,fuel={};for(const
 
 /* replay bar */
 const RP={i:0,play:null,raf:0};
-function rpLabel(i){const H=HIST.H,t=new Date(H.t0+i*H.step),today=t.toDateString()===new Date().toDateString();
- return(today?'Today ':'Yesterday ')+t.toLocaleTimeString('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit'})}
-function rpSet(i,live){const H=HIST.H;if(!H)return;RP.i=clamp(i,0,H.n-1);const r=$('rpRange');r.value=RP.i;r.setAttribute('aria-valuetext',rpLabel(RP.i)+' UK time');
- VIEW=live?null:frameAt(H,RP.i);$('rpTime').textContent=live?'Live':rpLabel(RP.i);$('rp').classList.toggle('past',!live);$('rpLive').disabled=!!live;
+function rpLabel(i){
+ const H=HIST.H,t=new Date(H.t0+i*H.step);
+ return t.toLocaleString('en-GB',{timeZone:'Europe/London',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' UK';
+}
+function rpSet(i,live){const H=HIST.H;if(!H)return;RP.i=clamp(i,0,H.n-1);const r=$('rpRange');r.value=RP.i;r.setAttribute('aria-valuetext',rpLabel(RP.i)+' time');
+ VIEW=live?null:frameAt(H,RP.i);$('rpTime').textContent=live?readingTime():rpLabel(RP.i);$('rp').classList.toggle('past',!live);$('rpLive').disabled=!!live;
  if(!RP.raf)RP.raf=requestAnimationFrame(()=>{RP.raf=0;update();setMood();liveStatus();skyChip()})}
 function rpStop(){if(RP.play){clearInterval(RP.play);RP.play=null}$('rpPlay').innerHTML=ICO_PLAY;$('rpPlay').setAttribute('aria-label','Play the last 24 hours')}
 function rpToggle(){if(RP.play){rpStop();return}const H=HIST.H;if(!H)return;if(RP.i>=H.n-1||!VIEW)rpSet(0);
  $('rpPlay').innerHTML=ICO_PAUSE;$('rpPlay').setAttribute('aria-label','Pause');
  RP.play=setInterval(()=>{if(RP.i>=HIST.H.n-1){rpStop();rpSet(HIST.H.n-1,true);return}rpSet(RP.i+1)},matchMedia('(prefers-reduced-motion:reduce)').matches?400:160)}
 function rpReady(H,src){HIST.H=H;HIST.src=src;HIST.st=H.u?'full':'nat';const r=$('rpRange');r.max=H.n-1;r.disabled=false;$('rpPlay').disabled=false;
- drawSpark();if(VIEW)rpSet(Math.min(RP.i,H.n-1));else{RP.i=H.n-1;r.value=RP.i;$('rpTime').textContent='Live'}rpNote()}
+ drawSpark();if(VIEW)rpSet(Math.min(RP.i,H.n-1));else{RP.i=H.n-1;r.value=RP.i;$('rpTime').textContent=readingTime()}rpNote()}
 function rpNote(){const H=HIST.H,el=$('rpNote');if(!H){el.textContent=HIST.st==='loading'?'Loading the last 24 hours from Elexon…':'History isn\u2019t available right now.';return}
- const end=new Date(H.t0+(H.n-1)*H.step).toLocaleTimeString('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit'});
- el.textContent=(HIST.src==='direct'?'Last 24 hours':'Saved history: the 24 hours up to '+end)+(H.u?'':HIST.st==='nat'?' \u00b7 loading station detail\u2026':' \u00b7 national totals only')}
+ const end=rpLabel(H.n-1);
+ el.textContent=(HIST.src==='direct'?'Last 24 hours':'Saved history ending '+end)+(H.u?'':HIST.st==='nat'?' \u00b7 loading station detail\u2026':' \u00b7 national totals only')}
 async function rpOpen(o){o=o??$('rp').hidden;$('rp').hidden=!o;$('rpBtn').setAttribute('aria-expanded',o);$('rpBtn').classList.toggle('on',o);
  if(!o){rpStop();if(VIEW)rpSet(RP.i,true);return}
  if(!state.ui.bar){state.ui.bar=true;syncUI()}
@@ -5430,7 +6030,7 @@ function linkSync(){const h=linkState();if(h===linkLast)return;linkLast=h;try{hi
 function toast(msg,link){const t=$('toast');t.innerHTML='';const s=document.createElement('span');s.textContent=msg;t.append(s);
  if(link){const i=document.createElement('input');i.value=link;i.readOnly=true;i.setAttribute('aria-label','Link to this view');t.append(i);setTimeout(()=>{i.focus();i.select()},50)}
  t.hidden=false;clearTimeout(toast.k);toast.k=setTimeout(()=>t.hidden=true,link?9000:2600)}
-async function share(){const url=shareBase()+'#'+linkState(),title='GB power map',text=selected&&selected.name?`${selected.name} on the GB power map`:'The GB electricity grid, live';
+async function share(){const url=shareBase()+'#'+linkState(),title='What Powers the UK?',text=selected&&selected.name?`${selected.name} · What Powers the UK?`:'Explore Great Britain’s electricity system';
  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title,text,url});return}catch(e){if(e&&e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(url);toast('Link copied: it opens this exact view.')}catch(e){toast('Copy this link to share the view:',url)}}
 function buildShare(){const bar=$('bar'),bh=()=>document.body.style.setProperty('--barH',(bar.hidden?0:bar.offsetHeight)+'px');if(window.ResizeObserver)new ResizeObserver(bh).observe(bar);bh();
@@ -5625,7 +6225,7 @@ function buildLite(){const cv=LITE.cv=$('lite');LITE.cx=cv.getContext('2d');
 
 /* ---------- labels: few, zoom-aware, never overlapping ---------- */
 const labelsEl=$('labels'),labels=[];
-const APPVER='0.19.5';   // the release number, shown in the menu and About; matches CHANGELOG.md
+const APPVER='0.20.0-rc.2';   // the release number, shown in the menu and About; matches CHANGELOG.md
 let LBLF=null,FOGX=0;   // when set (by the journey), decides which labels show
 function addLabel(text,cls,pos,prio,show){const el=document.createElement('div');el.className='lb '+cls;el.textContent=text;labelsEl.appendChild(el);const L={el,pos,prio,show,vis:false,w:0,h:0,text,cls};labels.push(L);return L}
 const v3=new THREE.Vector3(),placed=[];
@@ -5638,6 +6238,7 @@ function updateLabels(){const W=innerWidth,H=innerHeight,zoom=camera.position.di
   if(LBLF&&SAY.on&&SAY.hot){const h=SAY.hot,w=L.w/2;if(L.sx+w>h[0]-42&&L.sx-w<h[0]+42&&L.sy-4>h[1]-42&&L.sy-L.h-8<h[1]+42)L.sx=Math.round(L.sx<h[0]?h[0]-44-w:h[0]+44+w)}   // nor under the glowing spot: a name slides out beside it
   if(tc&&tc.height&&L.sx+L.w/2>tc.left&&L.sx-L.w/2<tc.right&&L.sy-4>tc.top&&L.sy-L.h-8<tc.bottom){if(L.sy-L.h-8>tc.top+8){hide(L);continue}L.sy=Math.floor(tc.top)+2}   // just above the journey's pop-out, never half under it
   const x0=L.sx-L.w/2-3,x1=L.sx+L.w/2+3,y0=L.sy-L.h-10,y1=L.sy-6;
+  if(!LBLF&&(x0<0||x1>W||y0<0||y1>H)){hide(L);continue}
   if(!L.force&&placed.some(r=>x0<r[2]&&x1>r[0]&&y0<r[3]&&y1>r[1])){hide(L);continue}
   placed.push([x0,y0,x1,y1]);if(!L.vis){L.el.style.display='block';L.vis=true}L.el.style.transform=`translate(${L.sx-Math.round(L.w/2)}px,${L.sy-L.h-8}px)`}}
 // during the journey a label fades away where it stood
@@ -5665,9 +6266,9 @@ canvas.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];if(!rideSki
 canvas.addEventListener('pointerup',e=>{if(!down)return;const moved=Math.hypot(e.clientX-down[0],e.clientY-down[1]);down=null;if(moved>6||tourTap(e.clientX,e.clientY))return;select(pick(e.clientX,e.clientY,e.pointerType==='mouse'?8:24))});
 canvas.addEventListener('dblclick',e=>{const p=pick(e.clientX,e.clientY);const o=p&&(p.site||p.node);if(o)flyTo(o.x,o.z,15)});
 let lastMove=0;canvas.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons)return;const now=performance.now();if(now-lastMove<60)return;lastMove=now;const p=pick(e.clientX,e.clientY);hovered=p?(p.site||p.node||p.line):null;canvas.style.cursor=p?'pointer':''});
-function select(p){if(TOUR.i>=0&&(mob()||innerHeight<=500)){tourFact(p);p=null}selected=p?(p.site||p.node||p.line||p.city||p.region):null;
+function select(p){if(!tourOpen()){closeEnergy();setReading(false);if(!p)leaveSite()}if(TOUR.i>=0&&(mob()||innerHeight<=500)){tourFact(p);p=null}selected=p?(p.site||p.node||p.line||p.city||p.region):null;
  if(selected&&selected.x!==undefined){selRing.visible=true;const r=(selected.foot||.8)+.25;selRing.scale.set(r,r,r);selRing.position.set(selected.x,(selected.group?selected.group.position.y:(selected.y??groundY(selected.x,selected.z)))+.14,selected.z)}else selRing.visible=false;
- renderCard()}
+ renderCard();if(p)fitSelection()}
 $('close').onclick=()=>select(null);
 const stName={build:'Under construction',part:'Partly operating, still commissioning',closed:'Closed'};
 const modeName={oh:'Overhead line',ug:'Underground cable',dc:'Subsea HVDC link'};
@@ -5707,8 +6308,8 @@ function renderCard(){const c=$('card'),b=$('cardBody');if(!selected){c.hidden=t
 let tween=null;
 const _sph=new THREE.Spherical();
 function flyTo(tx,tz,dist,polar=.9){if(typeof LITE!=='undefined'&&LITE.on){liteFly(tx,tz,dist);return}const off=camera.position.clone().sub(controls.target),az=Math.atan2(off.x,off.z);
- tween={t:0,ft:controls.target.clone(),fp:camera.position.clone(),tt:new THREE.Vector3(tx,0,tz),tp:new THREE.Vector3(tx+dist*Math.sin(polar)*Math.sin(az),dist*Math.cos(polar),tz+dist*Math.sin(polar)*Math.cos(az))}}
-const keys={};addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;keys[e.key.toLowerCase()]=1;if(e.key==='Escape')escUI()});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);
+ tween={t:matchMedia('(prefers-reduced-motion: reduce)').matches?1:0,ft:controls.target.clone(),fp:camera.position.clone(),tt:new THREE.Vector3(tx,0,tz),tp:new THREE.Vector3(tx+dist*Math.sin(polar)*Math.sin(az),dist*Math.cos(polar),tz+dist*Math.sin(polar)*Math.cos(az))}}
+const keys={};addEventListener('keydown',e=>{if(e.defaultPrevented||$('experiments').open||/INPUT|SELECT/.test(e.target.tagName))return;keys[e.key.toLowerCase()]=1;if(e.key==='Escape')escUI()});addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);
 
 /* ---------- moods ---------- */
 /* ---------- time of day: sun from the viewer's clock, night lights ---------- */
@@ -5720,16 +6321,6 @@ const TOD_KEYS=[
  {el:4,sky:0xf2c9a6,hemi:.31,hc:0xf4e4d4,hg:0x66804a,sun:.85,sc:0xffbe84,sea:0x38a0cf,em:.2,n:.08},
  {el:14,sky:0xcfe3ea,hemi:.34,hc:0xe9f6ff,hg:0x6f8a4a,sun:1.25,sc:0xffe0b0,sea:0x3fb7dd,em:0,n:0}];
 const TOD_FIXED={day:{el:24,az:245},dusk:{el:-.5,az:262},night:{el:-18,az:262}};
-const DEG2=Math.PI/180;
-// sun elevation/azimuth for GB (54.5N) on today's date at the viewer's local clock time
-function clockSun(d=new Date()){
- const doy=(d-new Date(d.getFullYear(),0,0))/864e5,jan=new Date(d.getFullYear(),0,1).getTimezoneOffset(),dst=d.getTimezoneOffset()<jan?1:0;
- const h=d.getHours()+d.getMinutes()/60-dst,decl=23.44*DEG2*Math.sin(2*Math.PI*(284+doy)/365),lat=54.5*DEG2;
- const eq=9.87*Math.sin(2*(2*Math.PI*(doy-81)/364))-7.53*Math.cos(2*Math.PI*(doy-81)/364)-1.5*Math.sin(2*Math.PI*(doy-81)/364);
- const H=(h+eq/60-2.5/15-12)*15*DEG2; // solar time at 2.5W: the middle of GB
- const el=Math.asin(Math.sin(lat)*Math.sin(decl)+Math.cos(lat)*Math.cos(decl)*Math.cos(H));
- const az=Math.atan2(Math.sin(H),Math.cos(H)*Math.sin(lat)-Math.tan(decl)*Math.cos(lat))/DEG2+180;
- return{el:el/DEG2,az}}
 function todTarget(){const s=state.tod||'auto';if(s!=='auto')return{...TOD_FIXED[s],k:s};
  const m=SCEN[state.scen].mood;if(m!=='live')return{...TOD_FIXED[m],k:m};const c=clockSun(VIEW?new Date(VIEW.at):undefined);return{el:c.el,az:c.az+30,k:'clock'}}
 const todCur={el:24,az:245,set:false},todTgt={el:24,az:245};
@@ -6063,10 +6654,11 @@ function hudStart(){let c=null,seen=null;try{c=localStorage.getItem('gbmap.hud')
  if(innerWidth<=700||innerHeight<=500)return false;return c?c==='1':!seen}
 const tight=()=>mob()||!state.ui.hud; // search is behind its icon
 function toggle(id,open){const el=$(id),btn=$(id+'Btn'),o=open??el.hidden;
+ if(o&&!tourOpen())closeEnergy();
  if(o)for(const p of PANELS)if(p!==id&&!$(p).hidden)toggle(p,false);
  if(o!==el.hidden){syncSheet();return}
  el.hidden=!o;if(btn)btn.setAttribute('aria-expanded',o);el.style.transform='';
- if(o){if(!el.contains(document.activeElement))lastFocus=document.activeElement;if(id==='wpanel')windPanel();if(id==='icpanel'){placeIC();icPanel()}
+ if(o){el.scrollTop=0;if(!el.contains(document.activeElement))lastFocus=document.activeElement;if(id==='wpanel')windPanel();if(id==='icpanel'){placeIC();icPanel()}
   requestAnimationFrame(()=>{const f=el.querySelector('[role=tab][aria-selected=true],[role=radio][aria-checked=true],input:not([type=checkbox]),.switch,button:not(.grab):not([data-close]),summary');f&&f.focus({preventScroll:true})})}
  else if(el.contains(document.activeElement)||document.activeElement===document.body){const vis=e=>e&&document.contains(e)&&e.offsetParent!==null;syncSheet();([lastFocus,btn,$('menuBtn'),$('helpBtn')].find(vis)||$('c')).focus({preventScroll:true})}
  syncSheet();if(o&&id!=='icpanel')placePanel(id)}
@@ -6075,9 +6667,9 @@ function syncSheet(){const any=PANELS.some(p=>!$(p).hidden);$('scrim').hidden=!(
 function placePanel(id){const p=$(id);if(mob()){p.style.removeProperty('--pt');p.style.removeProperty('--pl');return}
  const h=$('hud').getBoundingClientRect(),b=($(id+'Btn')||$('menuBtn')).getBoundingClientRect(),w=p.offsetWidth;
  p.style.setProperty('--pt',Math.round(h.bottom+8)+'px');p.style.setProperty('--pl',Math.round(Math.max(12,Math.min(b.left-8,h.right-w)))+'px')}
-function escUI(){const open=PANELS.find(p=>!$(p).hidden);if(open){toggle(open,false);return}if(!$('scen').hidden&&$('hudBody').contains(document.activeElement)){scenOpen(false);$('scenBtn').focus();return}if(!$('results').hidden){closeResults();return}if(!$('mixMore').hidden){mixOpen(false);$('mixTap').focus();return}select(null)}
+function escUI(){if($('experiments').open)return;if(!$('energy').hidden){closeEnergy(true);return}if(!tourOpen()&&!$('rp').hidden){$('rpClose').click();return}if(!tourOpen()&&$('card').classList.contains('reading')){setReading(false);$('siteDetails').focus();return}const open=PANELS.find(p=>!$(p).hidden);if(open){toggle(open,false);return}if(!$('scen').hidden&&$('hudBody').contains(document.activeElement)){scenOpen(false);$('scenBtn').focus();return}if(!$('results').hidden){closeResults();return}if(!$('mixMore').hidden){mixOpen(false);$('mixTap').focus();return}if(selected&&!tourOpen())$('close').click();else select(null)}
 // full generation mix, opened from the stats bar
-function mixOpen(o){o=o??$('mixMore').hidden;$('mixMore').hidden=!o;$('mixTap').setAttribute('aria-expanded',o);$('mixTap').title=o?'Hide the full generation mix':'Show the full generation mix';if(o){if(!state.ui.bar){state.ui.bar=true;syncUI()}renderMix()}}
+function mixOpen(o){if(!tourOpen()&&!$('energy').hidden){closeEnergy();return}o=o??$('mixMore').hidden;$('mixMore').hidden=!o;$('mixTap').setAttribute('aria-expanded',o);$('mixTap').title=o?'Hide the full generation mix':'Show the full generation mix';if(o){if(!state.ui.bar){state.ui.bar=true;syncUI()}renderMix()}}
 // mix bar icons: a tiny pictogram per source, in dark or white ink depending on the slice's colour
 const MIXP={w:'<path d="M12 12v9M12 12 9 3.5M12 12l7.5 3.5M12 12 4.5 15.5" fill="none" stroke-width="2.6"/>',sol:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" fill="none" stroke-width="2.2"/>',
  nuc:'<g fill="none" stroke-width="1.9"><ellipse cx="12" cy="12" rx="9.5" ry="3.6"/><ellipse cx="12" cy="12" rx="9.5" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.6" transform="rotate(-60 12 12)"/></g><circle cx="12" cy="12" r="2"/>',
@@ -6095,6 +6687,7 @@ function renderMix(){const el=$('mixMore');if(el.hidden||!R.byType)return;
  const gen=keys.reduce((a,k)=>a+v(k),0)||1,pc=x=>x/gen*100,f1=x=>x<.05?'0':x<10?x.toFixed(1):x.toFixed(0);
  const ren=['off','on','sol','hyd','bio'].reduce((a,k)=>a+v(k),0),low=ren+v('nuc'),rows=keys.slice().sort((a,b)=>v(b)-v(a));
  const nm=k=>k==='ic'?'Imports':k==='coal'?'Coal':k==='hyd'?'Hydro':META[k].name;
+ if(!$('energy').hidden)energyRows(rows,v,gen,pc,low,ren,nm,f1);
  const when=state.scen==='live'&&VIEW?`Replay: Elexon data for ${ukTime(VIEW.at,new Date(VIEW.at).toDateString()!==new Date().toDateString())} UK time`:state.scen==='live'&&LIVE?`${liveSrc==='direct'?'Live':'Latest'} Elexon data for ${ukTime(LIVE.at,new Date(LIVE.at).toDateString()!==new Date().toDateString())} UK time`:`Scenario: ${esc(SCEN[state.scen].label)} (modelled)`;
  const ic=R.ic||0;
  el.innerHTML=`<h2 id="mixH">Generation mix</h2><p class="sub">${when}</p>
@@ -6119,7 +6712,7 @@ function wxNote(){const el=$('wxNote');if(!el)return;const cred='Weather data by
  if(state.wx!=='live'){el.innerHTML=`${wxName(state.wx)==='Off'?'Weather is off.':'This is a preset, not the real weather.'} Choose <b>Live</b> for current conditions. Wind turbines always follow the grid data.`;return}
  if(WXL.ok){const t=WXL.at?ukTime(WXL.at+'Z'):'';el.innerHTML=`Current conditions at ${WXL.pts.length} places across GB and Northern Ireland${t?`, as of ${t} UK time`:''}: <b>${wxName(WXL.kind).toLowerCase()}</b> overall. Clouds, rain and storms sit where they're reported. ${cred}`}
  else el.innerHTML=WXL.busy||!WXL.tried?`Loading live weather… ${cred}`:`Live weather couldn't load in this view, so it shows fair weather instead. ${cred}`}
-function skyChip(){const g=todTarget(),k=g.el>4?'day':g.el>-6?'dusk':'night',clock=g.k==='clock';
+function skyChip(){const g=todTarget();document.body.classList.toggle('afterDark',g.el<0);const k=g.el>4?'day':g.el>-6?'dusk':'night',clock=g.k==='clock';
  const txt=clock?(VIEW?new Date(VIEW.at):new Date()).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):{day:'Day',dusk:'Dusk',night:'Night'}[g.k]||'';
  const live=state.wx==='live',wk=live?(WXL.ok?WXL.kind:'fair'):state.wx,w=state.wx!=='off'?wxName(wk)+(live?(WXL.ok?' (live)':' (live weather unavailable)'):' (preset)'):'';
  $('skyBtn').innerHTML=`<span class="si">${ICO[k]}</span>${w?`<span class="si">${ICO[wk]}</span>`:''}<span class="st">${txt}</span>`;
@@ -6143,7 +6736,7 @@ function placeGo(p,fly=true){const o=placeObj(p);if(fly)flyTo(o.x,o.z,p[3]?30:22
 let SX=[],hits_=[],act=-1;
 function buildSearch(){SX=[];const add=(name,kind,c,go,extra='',w=0)=>SX.push({name,kind,c,go,w,l:plain(name+' '+extra)});
  REGIONS.forEach(r=>add(r[0],'Region','#2f8f6b',()=>{select(null);flyTo(r[1],r[2],r[3],r[0]==='All GB'?.62:.9)},'',1e6));
- SITES.forEach(s=>add(s.name,s.sub==='ps'?'Pumped storage':s.t==='ic'?`Interconnector to ${s.country}`:KIND[s.t],TYPES[s.t].c,()=>{if(!state.f[s.t]){state.f[s.t]=1;applyFilters();syncUI();snap()}flyTo(s.x,s.z,s.t==='off'?26:14);select({site:s})},s.country||'',s.mw));
+ SITES.forEach(s=>add(s.name,s.sub==='ps'?'Pumped storage':s.t==='ic'?`Interconnector to ${s.country}`:KIND[s.t],TYPES[s.t].c,()=>{if(!state.f[s.t]){state.f[s.t]=1;applyFilters();syncUI();snap()}focusStation(s);select({site:s})},s.country||'',s.mw));
  CITIES.forEach(c=>add(c[0],'Town or city','#f2b33d',()=>{flyTo(c.x,c.z,18);select({city:Object.assign(c,{foot:1.1,y:groundY(c.x,c.z)})})},CITY_ALT[c[0]]||'',c[3]*1e3));
  PLACES.forEach((p,i)=>add(placeName(p),p[3]?'City in Northern Ireland':'Town or city','#f2b33d',()=>placeGo(p),p[5]||'',p[3]?900:Math.max(1,200-i*.14)));add('Dublin','City in Ireland','#f2b33d',()=>placeGo(DUBLIN),'',900);
  nodeList.forEach(n=>add(n.name,'Substation','#a7acb0',()=>{flyTo(n.x,n.z,14);select({node:n})},'',0));
@@ -6158,24 +6751,24 @@ function renderResults(head){const ul=$('results'),q=$('q').value.trim();
  ul.innerHTML=(head?`<li class="rh" role="presentation">${head}</li>`:'')+(hits_.length?hits_.map((x,i)=>`<li role="option" id="sr${i}" data-i="${i}" aria-selected="${i===act}" style="--c:${x.c}"><i></i><span>${hl(x.name)}</span><small>${esc(x.kind)}</small></li>`).join(''):`<li class="none" role="presentation">Nothing called “${esc(q)}” on the map</li>`);
  ul.hidden=false;$('q').setAttribute('aria-expanded','true');$('q').setAttribute('aria-activedescendant',act>=0?'sr'+act:'')}
 function closeResults(){$('results').hidden=true;$('q').setAttribute('aria-expanded','false');$('q').removeAttribute('aria-activedescendant')}
-function choose(i){const x=hits_[i];if(!x)return;closeResults();$('q').value='';$('qClear').hidden=true;if(mob()||matchMedia('(pointer:coarse)').matches)$('q').blur();else if(tight())searchToggle(false);PANELS.forEach(p=>toggle(p,false));x.go()}
+function choose(i){const x=hits_[i];if(!x)return;closeResults();$('q').value='';$('qClear').hidden=true;if(mob()||matchMedia('(pointer:coarse)').matches)$('q').blur();else if(tight())searchToggle(false);PANELS.forEach(p=>toggle(p,false));rememberMap();x.go();if(selected&&!tourOpen())$('siteDetails').focus({preventScroll:true})}
 function moveAct(d){if(!hits_.length)return;act=(act+d+hits_.length)%hits_.length;for(const li of $('results').querySelectorAll('[role=option]'))li.setAttribute('aria-selected',+li.dataset.i===act);$('q').setAttribute('aria-activedescendant','sr'+act);$('sr'+act)?.scrollIntoView({block:'nearest'})}
 
 // larger screens: the details window sits at the right, under the top card; when it would meet an open panel (or there's no room) it moves to the left of it
-function placeCard(){const c=$('card'),S=c.style;for(const k of['--cr','--ch','--cb'])S.removeProperty(k);if(c.hidden||mob()||innerHeight<=500)return;
+function placeCard(){if(!tourOpen())return;const c=$('card'),S=c.style;for(const k of['--cr','--ch','--cb'])S.removeProperty(k);if(c.hidden||mob()||innerHeight<=500)return;
  const sc=c.scrollTop,W=c.offsetWidth,need=c.offsetHeight,R=id=>$(id).getBoundingClientRect(),hud=R('hud'),pan=PANELS.filter(p=>!$(p).hidden).map(R),tr=$('tour').hidden?null:R('tour'),bar=$('bar').getBoundingClientRect();
  let best=null;for(const r of[innerWidth-12,...pan.map(p=>p.left-8),hud.left-8]){const x=r-W;if(x<12)continue;const hit=o=>o.left<r&&o.right>x;
   let bot=bar.top-10;if(tr&&hit(tr))bot=Math.min(bot,tr.top-8);const top=Math.max(12,...[hud,...pan].filter(hit).map(o=>o.bottom+8)),h=bot-top;
   if(!best||h>best.h)best={r,bot,h};if(h>=Math.min(need,260))break}
  if(!best)return;S.setProperty('--cr',Math.round(innerWidth-best.r)+'px');S.setProperty('--cb',Math.round(innerHeight-best.bot)+'px');S.setProperty('--ch',Math.round(Math.max(140,best.h))+'px');c.scrollTop=sc}
 function cardUI(){let q=0;const go=()=>{cancelAnimationFrame(q);q=requestAnimationFrame(placeCard)};addEventListener('resize',go);if(window.ResizeObserver){const o=new ResizeObserver(go);for(const id of['hud','bar','tour',...PANELS])o.observe($(id))}}
-function cardDeco(){placeCard();const c=$('card'),ct=c.querySelector('.ct');c.style.setProperty('--c',ct?ct.style.getPropertyValue('--c'):'');
+function cardDeco(){siteSummary();placeCard();const c=$('card'),ct=c.querySelector('.ct');c.style.setProperty('--c',ct?ct.style.getPropertyValue('--c'):'');
  const S_=selected;const T=S_&&S_.t&&S_.mw!==undefined&&TYPES[S_.t],i=T&&ct&&ct.querySelector('i');if(i){const b=document.createElement('span');b.className='badge';b.style.color=mixInk(T.c);b.innerHTML=MIXI(S_.t);i.replaceWith(b)}
  $('cardFly').hidden=!S_||(S_.x===undefined&&!(S_.a&&S_.b))}
-function cardFly(){const S_=selected;if(!S_)return;if(S_.x!==undefined)flyTo(S_.x,S_.z,S_.t==='off'?26:14);else if(S_.a)flyTo((S_.a.x+S_.b.x)/2,(S_.a.z+S_.b.z)/2,Math.max(26,(S_.len||20)*1.1),.75)}
+function cardFly(){const S_=selected;if(!S_)return;if(S_.mw!==undefined&&S_.t)focusStation(S_);else if(S_.x!==undefined)flyTo(S_.x,S_.z,14);else if(S_.a)flyTo((S_.a.x+S_.b.x)/2,(S_.a.z+S_.b.z)/2,Math.max(26,(S_.len||20)*1.1),.75)}
 
 let hintT=0,hintUp=null;
-function hint(){clearTimeout(hintT);let seen=null;try{seen=localStorage.getItem('gbmap.hint')}catch(e){}if(seen)return;
+function hint(){if(!tourOpen())return;clearTimeout(hintT);let seen=null;try{seen=localStorage.getItem('gbmap.hint')}catch(e){}if(seen)return;
  const touch=matchMedia('(pointer:coarse)').matches;
  $('hintTx').innerHTML=touch?'<b>Drag</b> to move, <b>pinch</b> to zoom, <b>two fingers</b> to rotate. Tap anything for details.':'<b>Drag</b> to move, <b>scroll</b> to zoom, <b>right-drag</b> to rotate. Click anything for details.';
  const h=$('hint'),done=()=>{if(h.hidden)return;h.hidden=true;try{localStorage.setItem('gbmap.hint','1')}catch(e){}};h.hidden=false;$('hintOk').onclick=done;
@@ -6183,10 +6776,10 @@ function hint(){clearTimeout(hintT);let seen=null;try{seen=localStorage.getItem(
 
 // the main menu: shown each time the map opens (not for shared links to a view, the text view or the no-WebGL path);
 // welcome(true) reopens it any time, from the Menu button or from Help
-function welcome(force){let seen=null;try{seen=localStorage.getItem('gbmap.welcome')}catch(e){}
+function welcome(force){
  if(force){for(const p of PANELS)if(!$(p).hidden)toggle(p,false);if(typeof tourOpen==='function'&&tourOpen())tourEnd();clearTimeout(hintT);$('hint').hidden=true}
  else if(parseLink()||location.hash==='#tv'||(typeof NOGL!=='undefined'&&NOGL)||/[?&]nowelcome\b/.test(location.search))return false;
- const w=$('welcome'),bg=['map','hud','bar'].map($).filter(Boolean);
+ const w=$('welcome'),bg=[...document.body.children].filter(el=>el!==w&&!el.inert&&!el.matches('script,style,#loading'));
  if(matchMedia('(pointer:coarse)').matches)$('wlMove').innerHTML='<b>Drag to move, pinch to zoom</b> and use two fingers to rotate. Tap anything for details.';
  // How it works and About the data open as screens inside the menu, each with Back to menu and Go to the map
  const ab=$('about'),abB=$('wlAboutBody'),sb=$('setBody'),sbB=$('wlSetBody'),PG={wlHow:'wlHowBox',wlAbout:'wlAboutBox',wlSet:'wlSetBox'};let from=null;
@@ -6195,30 +6788,44 @@ function welcome(force){let seen=null;try{seen=localStorage.getItem('gbmap.welco
   if(box!=='wlAboutBox')[...abB.children].forEach(e=>ab.appendChild(e));
   // Settings uses the same controls as the Settings panel on the map: they move into the menu page and back
   if(box==='wlSetBox'&&!sbB.firstChild)[...sb.children].forEach(e=>sbB.appendChild(e));if(box!=='wlSetBox')[...sbB.children].forEach(e=>sb.appendChild(e));
-  if(box){from=id;requestAnimationFrame(()=>$(box).querySelector('h3').focus({preventScroll:true}))}else if(from){const f=$(from);from=null;requestAnimationFrame(()=>f.focus({preventScroll:true}))}};
- const close=then=>{if(w.hidden)return;page(null);w.hidden=true;menuTurbineStop();bg.forEach(e=>e.inert=false);try{localStorage.setItem('gbmap.welcome','1');}catch(e){}
+  w.scrollTop=0;if(box){from=id;requestAnimationFrame(()=>$(box).querySelector('h3').focus({preventScroll:true}))}else if(from){const f=$(from);from=null;requestAnimationFrame(()=>f.focus())}};
+ const close=then=>{if(w.hidden)return;stopOpeningFrame();page(null);w.hidden=true;bg.forEach(e=>e.inert=false);try{localStorage.setItem('gbmap.welcome','1');}catch(e){}
   if(then)then();else{hint();const m=typeof LITE!=='undefined'&&LITE.on?$('lite'):$('c');m.focus({preventScroll:true})}};
  $('wlGo').onclick=()=>close();$('wlTv').onclick=()=>close(()=>tvOpen(true));$('wlTour').onclick=()=>close(()=>tourStart(0));
  $('wlHow').onclick=()=>page('wlHow');$('wlAbout').onclick=()=>page('wlAbout');$('wlSet').onclick=()=>page('wlSet');w.querySelectorAll('.wlBack').forEach(b=>b.onclick=()=>page(null));w.querySelectorAll('.wlMap').forEach(b=>b.onclick=()=>close());page(null);
- w.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();if(w.classList.contains('paged'))page(null);else close();return}
+ w.onkeydown=e=>{
+  // Menu navigation must not pan the map or start a search behind it.
+  e.stopPropagation();
+  if(e.key==='Escape'){e.preventDefault();if(w.classList.contains('paged'))page(null);else close();return}
   if(e.key==='ArrowDown'||e.key==='ArrowUp'){const m=[...w.querySelectorAll('.wlmenu button')],i=m.indexOf(document.activeElement);if(i>=0){e.preventDefault();m[(i+(e.key==='ArrowDown'?1:m.length-1))%m.length].focus()}return}
   if(e.key==='Tab'){const f=[...w.querySelectorAll('button,summary,a[href],input,select')].filter(e=>e.offsetParent!==null),i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}};
  // the lighter-map suggestion waits until the menu closes, so it never covers the menu
  {const la=$('liteAsk');if(la&&!la.hidden&&typeof LITE!=='undefined'){la.hidden=true;LITE.asked=false;setTimeout(liteOffer,4e3)}}
- bg.forEach(e=>e.inert=true);w.hidden=false;menuTurbineStart();requestAnimationFrame(()=>$('wlGo').focus({preventScroll:true}));return true}
+ bg.forEach(e=>e.inert=true);w.hidden=false;w.scrollTop=0;requestAnimationFrame(()=>$('wlGo').focus());return true}
 
 // the ☰ button on the map opens a small menu: back to the main menu, Settings, About
-function hamUI(){const b=$('menuBtn'),m=$('hamMenu'),items=()=>[...m.querySelectorAll('[role=menuitem]')];
- const place=()=>{const r=b.getBoundingClientRect();m.style.left=Math.max(8,r.left)+'px';m.style.top=(r.bottom+6)+'px'};
- const show=(o,focus=true)=>{if(o===!m.hidden)return;m.hidden=!o;b.setAttribute('aria-expanded',o);if(o){place();if(focus)items()[0].focus()}else if(m.contains(document.activeElement))b.focus({preventScroll:true})};
- b.onclick=()=>{for(const p of PANELS)if(!$(p).hidden)toggle(p,false);show(m.hidden)};
+function hamUI(){const b=$('menuBtn'),m=$('hamMenu'),items=()=>[...m.querySelectorAll('[role=menuitem]')].filter(el=>el.offsetWidth);
+ const place=()=>{const r=b.getBoundingClientRect();m.style.left=Math.max(8,r.right-m.offsetWidth)+'px';m.style.top=(r.bottom+6)+'px'};
+ const show=(o,focus=true)=>{if(o===!m.hidden)return;m.hidden=!o;b.setAttribute('aria-expanded',o);if(o){m.scrollTop=0;place();if(focus)items()[0].focus()}else if(m.contains(document.activeElement))b.focus({preventScroll:true})};
+ bindSheetSwipe(m,()=>show(false));
+ b.onclick=()=>{if(!tourOpen())closeEnergy();for(const p of PANELS)if(!$(p).hidden)toggle(p,false);show(m.hidden)};
  b.onkeydown=e=>{if(e.key==='ArrowDown'){e.preventDefault();show(true)}};
  m.onkeydown=e=>{const it=items(),i=it.indexOf(document.activeElement);
   if(e.key==='Escape'){e.preventDefault();e.stopPropagation();show(false)}
-  else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();it[(i+(e.key==='ArrowDown'?1:it.length-1))%it.length].focus()}
+  else if(['ArrowDown','ArrowUp','ArrowRight','ArrowLeft'].includes(e.key)){
+   e.preventDefault();
+   const two=it.length>2&&it[1].offsetTop===it[2].offsetTop;
+   const step=two&&(e.key==='ArrowDown'||e.key==='ArrowUp')?2:1;
+   const next=e.key==='ArrowDown'||e.key==='ArrowRight'?(i===0?1:i+step):(i===0?it.length-1:Math.max(0,i-step));
+   it[next>=it.length?0:next].focus();
+  }
   else if(e.key==='Home'||e.key==='End'){e.preventDefault();it[e.key==='Home'?0:it.length-1].focus()}
   else if(e.key==='Tab')show(false,false)};
  const pick=f=>()=>{m.hidden=true;b.setAttribute('aria-expanded',false);f()};
+ $('hmWind').onclick=pick(()=>toggle('wpanel',true));
+ $('hmText').onclick=pick(()=>tvOpen(true,b));
+ $('hmScen').onclick=pick(showScenarios);
+ $('hmShare').onclick=pick(()=>{b.focus();share()});
  $('hmMain').onclick=pick(()=>welcome(true));$('hmTour').onclick=pick(()=>{tourStart(0);TOUR.ret=b});$('hmHelp').onclick=pick(()=>{lastFocus=b;toggle('help',true)});$('hmSet').onclick=pick(()=>{lastFocus=b;toggle('settings',true)});$('hmAbout').onclick=pick(()=>{lastFocus=b;toggle('about',true)});
  document.addEventListener('pointerdown',e=>{if(!m.hidden&&!m.contains(e.target)&&!b.contains(e.target))show(false,false)},true);
  addEventListener('resize',()=>{if(!m.hidden)place()})
@@ -6229,15 +6836,15 @@ function hamUI(){const b=$('menuBtn'),m=$('hamMenu'),items=()=>[...m.querySelect
 function searchClear(){$('hud').classList.remove('srch');$('qBtn').setAttribute('aria-expanded',false)}
 function searchToggle(o){const h=$('hud'),b=$('qBtn');o=o??!h.classList.contains('srch');h.classList.toggle('srch',o);b.setAttribute('aria-expanded',o);if(o)$('q').focus();else if(document.activeElement===$('q'))b.focus()}
 function scenOpen(o){$('scen').hidden=!o;$('scenBtn').setAttribute('aria-expanded',o)}
-function buildUI(){cardUI();
+function buildUI(){cardUI();buildExplorer();buildControlIcons();
  // the big focus frame round the map (and the ring on the menu's first button) is for keyboard users: hidden while someone is using touch or a mouse
  {const b=document.body.classList;b.toggle('ptr',matchMedia('(pointer:coarse)').matches);addEventListener('pointerdown',()=>b.add('ptr'),true);addEventListener('keydown',()=>b.remove('ptr'),true)}
  document.querySelectorAll('.cyr').forEach(e=>e.textContent=new Date().getFullYear()); // Elexon's licence asks for the year in its credit
  $('scenBtn').onclick=()=>scenOpen($('scen').hidden);$('hudLive').onclick=()=>{$('scen').querySelector('[data-s=live]').click();$('hudMin').focus()};
  $('scen').innerHTML=Object.entries(SCEN).map(([k,s])=>`<button data-s="${k}">${s.label}</button>`).join('');
- $('scen').onclick=e=>{const k=e.target.dataset.s;if(!k)return;state.scen=k;state.wind=SCEN[k].wind;state.demand=SCEN[k].demand;syncUI();update();setMood(SCEN[k].mood);skyChip()};
+ $('scen').onclick=e=>{const k=e.target.closest('button')?.dataset.s;if(!k)return;state.scen=k;state.wind=SCEN[k].wind;state.demand=SCEN[k].demand;syncUI();update();setMood(SCEN[k].mood);skyChip()};
  $('types').innerHTML=Object.entries(TYPES).map(([k,t])=>{const S=SITES.filter(s=>s.t===k),cap=S.reduce((a,s)=>a+s.mw,0),nm=SHORT[k]||t.name;
-  return`<button class="chip" data-t="${k}" aria-pressed="true" style="--c:${t.c}" title="${t.name}: ${S.length} ${S.length===1?'site':'sites'}"><i></i><span>${nm}<small>${gw(cap)} GW</small></span></button>`}).join('');
+  return`<button class="chip" data-t="${k}" aria-pressed="true" style="--c:${t.c}" title="${t.name}: ${S.length} ${S.length===1?'site':'sites'}">${fuelBadge(k)}<span>${nm}<small>${gw(cap)} GW</small></span></button>`}).join('');
  $('types').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const k=b.dataset.t;state.f[k]=state.f[k]?0:1;applyFilters();syncUI();snap()};
  document.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{for(const k in TYPES)state.f[k]=+b.dataset.all;applyFilters();syncUI();snap()});
  $('ltypes').innerHTML=[['oh','Overhead lines','On pylons'],['ug','Underground cables','Cities, wind, solar, batteries'],['ss','Subsea cables','HVDC, wind farms, Europe']].map(([k,n,d])=>`<button class="chip" data-l="${k}" aria-pressed="true"><span class="sw ${k}"></span><span>${n}<small>${d}</small></span></button>`).join('');
@@ -6259,7 +6866,7 @@ function buildUI(){cardUI();
  $('layersBtn').onclick=()=>toggle('layers');hamUI();{const v=`Version ${APPVER}`,cl='https://github.com/adnanr34/gb-power-map/blob/main/CHANGELOG.md';$('wlVer').textContent=v+'.';$('aboutVer').innerHTML=`${v}. <a href="${cl}" target="_blank" rel="noopener">What’s changed</a>`}$('skyBtn').onclick=()=>toggle('sky');windUI();imexUI();tourUI();
  document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>toggle(b.dataset.close,false));
  $('scrim').onclick=()=>PANELS.forEach(p=>toggle(p,false));
- PANELS.forEach(p=>sheetDrag($(p)));
+ PANELS.forEach(p=>{sheetDrag($(p));bindSheetSwipe($(p),()=>toggle(p,false))});
  addEventListener('resize',()=>{syncSheet();for(const p of PANELS)if(!$(p).hidden)p==='icpanel'?placeIC():placePanel(p)});
  // search
  buildSearch();const q=$('q');
@@ -6278,11 +6885,342 @@ function syncUI(){if(typeof rpSync==='function')rpSync();document.querySelectorA
  $('hudWhat').hidden=state.ui.hud||state.scen==='live';$('hudWhat').firstChild.textContent='Scenario: '+SCEN[state.scen].label;
  $('wind').value=state.wind;$('windv').textContent=state.wind+'%';$('dem').value=state.demand;$('demv').textContent=state.demand.toFixed(1)+' GW';
  document.querySelectorAll('#types .chip').forEach(b=>b.setAttribute('aria-pressed',!!state.f[b.dataset.t]));document.querySelectorAll('#ltypes .chip').forEach(b=>b.setAttribute('aria-pressed',!!state.lf[b.dataset.l]));
- $('hudBody').hidden=!state.ui.hud;$('hudMin').textContent=state.ui.hud?'▴':'▾';$('hudMin').setAttribute('aria-expanded',state.ui.hud);$('hudMin').setAttribute('aria-label',state.ui.hud?'Collapse panel':'Expand panel');
+ $('hudBody').hidden=!state.ui.hud&&!$('experiments').open;$('hudMin').textContent=state.ui.hud?'▴':'▾';$('hudMin').setAttribute('aria-expanded',state.ui.hud);$('hudMin').setAttribute('aria-label',state.ui.hud?'Collapse panel':'Expand panel');
  $('bar').classList.toggle('min',!state.ui.bar);$('barMin').textContent=state.ui.bar?'▾':'▴ Stats';$('barMin').setAttribute('aria-expanded',state.ui.bar);$('barMin').setAttribute('aria-label',state.ui.bar?'Collapse stats':'Show stats');
  $('tilt').checked=state.tilt;$('qMode').value=state.quality||'auto';$('lblMode').value=state.labels;$('flowT').checked=state.flow;$('heat').checked=state.heat;$('heatKey').hidden=!state.heat;
  markRadios($('todSeg'),state.tod);markRadios($('wxGrid'),state.wx);skyChip();
  $('liveDot').className=state.scen==='live'&&$('live').className==='on'?'on':'';$('liveDot').title=state.scen==='live'?'Live data':''}
+
+// The menu now looks directly onto the map. Keep wind figures in How it works.
+function menuWind(){const el=$('wlWind');if(!el)return;if(!R.byType){el.textContent='';return}const w=Math.max(0,R.byType.off||0)+Math.max(0,R.byType.on||0),gen=order.reduce((a,k)=>a+Math.max(0,R.byType[k]||0),0)||1;
+ el.textContent=gw(w)+' GW from wind · '+Math.round(w/gen*100)+'% of GB supply · '+readingTime()}
+
+// Match the opening composition to the shape of the screen. Once the visitor
+// leaves the title, resizing or returning to the menu must preserve their camera.
+const portraitOpening=matchMedia('(orientation: portrait)');
+function frameOpening(){
+ if(!$('welcome').hidden&&!LITE.on){
+  linkView({v:portraitOpening.matches?'15,26,147,43,55':'-7,23,140,-26,58'});
+ }
+}
+function stopOpeningFrame(){
+ portraitOpening.removeEventListener('change',frameOpening);
+}
+function openingView(){
+ if($('welcome').hidden||LITE.on)return homeView();
+ frameOpening();
+ portraitOpening.addEventListener('change',frameOpening);
+}
+
+// Exploration uses the existing map, fuel symbols, data and sheet controls.
+// The journey retains its own controls and camera choreography.
+function fuelBadge(k){
+ const base=k==='off'?'M3 20q2 2 4 0t4 0t4 0t4 0':k==='on'?'M3 21l9-3 9 3':'';
+ const art=base?MIXI(k).replace('</svg>',`<path d="${base}" fill="none" stroke-width="1.7"/></svg>`):MIXI(k);
+ return `<span aria-hidden="true" class="fuel fuel-${k}" style="--fuel:${META[k].c};--pen:${mixInk(META[k].c)}">${art}</span>`;
+}
+function readingTime(){
+ if(state.scen!=='live')return 'Simulation';
+ const d=VIEW||LIVE;
+ if(!d)return 'Loading';
+ const date=t=>new Date(t).toLocaleDateString('en-GB',{timeZone:'Europe/London'});
+ const status=VIEW?'Replay':liveSrc!=='direct'?'Saved':Date.now()-Date.parse(d.at)>1200000?'Latest':'Live';
+ return status+' '+ukTime(d.at,date(d.at)!==date(Date.now()));
+}
+function renderDock(){
+ if(!R.byType)return;
+ const bt=R.byType,positive=k=>Math.max(0,bt[k]||0);
+ const sorted=order.filter(k=>positive(k)>0).sort((a,b)=>positive(b)-positive(a));
+ const total=sorted.reduce((n,k)=>n+positive(k),0);
+ const wind=positive('on')+positive('off'),lead=sorted[0]||'oth',isWind=wind>=positive(lead);
+ const name=isWind?'wind':lead==='ic'?'imports':lead==='hyd'?'hydro':META[lead].name.toLowerCase();
+ const title=total?Math.round((isWind?wind:positive(lead))*100/total)+'% '+name:'GB supply';
+ const symbol=isWind?fuelBadge('off'):fuelBadge(lead);
+
+ $('glance').innerHTML=symbol+`<span><b>${title}</b><small>${readingTime()}</small></span>
+  <span class="load"><b>${gw(R.demand)} GW</b><small>Demand</small></span>
+  <span class="leaders">${sorted.slice(0,4).map(fuelBadge).join('')}</span>`;
+ const sim=state.scen!=='live';
+ $('quickReplay').textContent=sim?'Return to live':'24h replay';
+ $('energyReplay').textContent=sim?'What if…':!$('rp').hidden?'Back to replay':'24h replay';
+ $('goLive').textContent=sim||VIEW?'Return to live':liveSrc==='direct'?'Refresh data':'Try live data';
+ $('extraStats').innerHTML=$('stats').innerHTML;
+ $('moreNote').textContent=[$('headline').textContent,$('wash').hidden?'':$('wash').textContent,$('live').hidden?'':$('live').textContent].filter(Boolean).join(' ');
+}
+function energyRows(rows,v,gen,pc,low,ren,nm,f1){
+ $('sourceTime').textContent=state.scen==='live'?readingTime()+' UK · Elexon':SCEN[state.scen].label+' · Simulation';
+ $('energySum').innerHTML=`<b>${gw(gen)} GW supply</b><span>${f1(pc(low))}% low-carbon</span><span>${f1(pc(ren))}% renewable</span>`;
+ $('sources').innerHTML=rows.filter(k=>v(k)>0).map(k=>{
+  const p=pc(v(k));
+  return `<li>${fuelBadge(k)}<strong>${nm(k)}</strong><span>${gw(v(k))} GW</span><b>${f1(p)}%</b>
+   <div aria-hidden="true"><i style="width:${p}%;background:${META[k].c}"></i></div></li>`;
+ }).join('');
+}
+let energyReturn=null;
+function moreFigures(open){
+ $('bar').classList.toggle('allData',open);
+ $('moreTools').hidden=!open;
+ $('allFigures').setAttribute('aria-expanded',open);
+ $('allFigures').textContent=open?'‹ Back to summary':'All sources, flows and notes  ›';
+ $('bar').scrollTop=0;
+}
+function openEnergy(e){
+ for(const id of PANELS)if(!$(id).hidden)toggle(id,false);
+ renderDock();energyReturn=e.currentTarget;
+ $('energy').hidden=false;
+ $('mixMore').hidden=false;
+ $('glance').setAttribute('aria-expanded','true');
+ $('openEnergy').setAttribute('aria-expanded','true');
+ moreFigures(false);
+ renderMix();
+ $('fold').focus({preventScroll:true});
+}
+function closeEnergy(focus=false){
+ if($('energy').hidden)return;
+ $('energy').hidden=true;
+ $('mixMore').hidden=true;
+ moreFigures(false);
+ $('glance').setAttribute('aria-expanded','false');
+ $('openEnergy').setAttribute('aria-expanded','false');
+ if(focus)energyReturn?.focus({preventScroll:true});
+}
+function showScenarios(){
+ closeEnergy();
+ const dialog=$('experiments');
+ dialog.insertBefore($('hudBody'),$('expDone'));
+ $('hudBody').hidden=false;
+ scenOpen(true);
+ dialog.showModal();dialog.scrollTop=0;
+}
+function setReading(open){
+ const card=$('card');
+ if(!open){card.classList.remove('notesOpen');const notes=$('cardBody').querySelector('details');if(notes)notes.open=false}
+ card.classList.toggle('reading',open);
+ card.scrollTop=0;
+ $('siteDetails').setAttribute('aria-expanded',open);
+ $('siteDetails').textContent=open?'Back':'Site details';
+}
+function siteSummary(){
+ const s=selected,body=$('cardBody'),site=s?.t&&s.mw!==undefined;
+ const name=body.querySelector('h2')?.textContent||s.name||'Selection';
+ const type=body.querySelector('.ct')?.textContent||'Region';
+ const values=body.querySelectorAll('.kv b');
+ let info='';
+ if(site){
+  const label=state.scen!=='live'?'simulated':s.t==='ic'?'':s.units?'declared':'estimated';
+  info=s.status&&['closed','build'].includes(s.status)?stName[s.status]:
+   [values[1]?.textContent,label].filter(Boolean).join(' ');
+  info+=' · '+fmt(s.mw)+' MW capacity';
+ }
+ $('siteLabel').innerHTML=`<div>${site?fuelBadge(s.t):''}<div><small>${esc(type)} · ${readingTime()}</small><h2>${esc(name)}</h2></div></div>${info?'<strong>'+esc(info)+'</strong>':''}`;
+ $('siteDetails').textContent=$('card').classList.contains('reading')?'Back':site?'Site details':'Details';
+ $('findNode').hidden=!(site&&NI[s.n]);
+ if(site&&!tourOpen()){
+  // Preserve the actual glossary, unit definitions and link metadata.
+  const rows=body.querySelectorAll('.kv'),output=rows[1];
+  const notes=document.createElement('details');
+  notes.innerHTML='<summary>How it works and data sources</summary>';
+  notes.open=$('card').classList.contains('notesOpen');
+  notes.ontoggle=()=>{if(notes.isConnected)$('card').classList.toggle('notesOpen',notes.open)};
+  if(output)output.firstElementChild.textContent=state.scen!=='live'?'Simulated output':s.t==='ic'?'Flow':s.units?'Declared output':'Estimated output';
+  for(const p of body.querySelectorAll('p.mute')){
+   if(p.textContent.startsWith('Live from Elexon'))p.textContent=p.textContent.replace('Live from','From');
+   if(p.textContent.startsWith('Live flow'))p.textContent='Flow on this link from Elexon.';
+  }
+  for(const child of [...body.children])if(child!==rows[0]&&child!==output&&!child.matches('h2,.ct'))notes.append(child);
+  body.append(notes);
+ }
+}
+// Retain the camera only for automatic framing. A visitor's own move wins.
+let beforeFocus=null;
+function rememberMap(){
+ if(tourOpen()||beforeFocus)return;
+ beforeFocus=LITE.on?{lite:{...LITE.V}}:{pos:camera.position.clone(),target:controls.target.clone()};
+}
+function leaveSite(){
+ const saved=beforeFocus;
+ beforeFocus=null;
+ if(!saved||tourOpen())return;
+ if(LITE.on&&saved.lite){Object.assign(LITE.V,saved.lite);LITE.dirty=true}
+ if(!LITE.on&&saved.pos){
+  tween={t:RM()?1:0,ft:controls.target.clone(),fp:camera.position.clone(),tt:saved.target,tp:saved.pos};
+ }
+}
+function fitSelection(){
+ if(!selected||tourOpen()||selected.x===undefined)return;
+ if(LITE.on){
+  const [,y]=liteS(selected.x,selected.z);
+  if(y>$('card').getBoundingClientRect().top-24){
+   rememberMap();LITE.V.x=selected.x;LITE.V.z=selected.z;liteClamp();LITE.dirty=true;
+  }
+  return;
+ }
+ if(tween)return;
+ const p=new THREE.Vector3(selected.x,selected.y||0,selected.z).project(camera);
+ const top=$('card').getBoundingClientRect().top;
+ if((1-p.y)*innerHeight/2>top-24){
+  rememberMap();
+  flyTo(selected.x,selected.z,camera.position.distanceTo(controls.target),controls.getPolarAngle());
+ }
+}
+function focusStation(s){
+ rememberMap();
+ const close=s.hero&&s.t!=='off';
+ flyTo(s.x,s.z,close?(mob()?9:7):s.t==='off'?26:14,close ? .94 : .9);
+}
+function stepZoom(factor){
+ beforeFocus=null;
+ if(LITE.on){liteZoom(1/factor,innerWidth/2,innerHeight/2);return}
+ tween=null;
+ const off=camera.position.clone().sub(controls.target);
+ camera.position.copy(controls.target).add(off.setLength(clamp(off.length()*factor,controls.minDistance,controls.maxDistance)));
+ controls.update();
+}
+// Keep native scrolling until a vertical drag starts at the top of a sheet.
+function bindSheetSwipe(el,dismiss){
+ const mix=el.id==='bar',reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ let drag=null,settle=null;
+ function reset(){
+  drag=null;
+  el.style.removeProperty('translate');
+ }
+ el.addEventListener('touchstart',e=>{
+  reset();
+  if(dismiss&&(!mob()||e.target.closest('.grab')))return;
+  if(e.touches.length!==1||tourOpen()||el.scrollTop>0||
+     e.target.closest('input,select,textarea,#rp')||
+     (mix&&$('energy').hidden&&!$('rp').hidden))return;
+  const {clientX:x,clientY:y}=e.touches[0];
+  const expanded=!!dismiss||(mix?!$('energy').hidden:el.classList.contains('reading'));
+  drag={x,y,expanded,dy:0};
+ },{passive:true});
+ el.addEventListener('touchmove',e=>{
+  if(!drag)return;
+  if(!e.cancelable||e.touches.length!==1)return reset();
+  const dx=e.touches[0].clientX-drag.x,dy=e.touches[0].clientY-drag.y;
+  if(!drag.active){
+   if(Math.max(Math.abs(dx),Math.abs(dy))<5)return;
+   if(Math.abs(dx)>=Math.abs(dy)||el.scrollTop>0||
+      (dy<0&&drag.expanded)||(dy>0&&mix&&!drag.expanded))return reset();
+   settle?.cancel();
+   drag.active=true;
+   drag.sign=Math.sign(dy);
+  }
+  e.preventDefault();
+  drag.dy=drag.sign* Math.max(0,dy*drag.sign);
+  // Resist lifting the compact card away from the bottom edge.
+  drag.offset=drag.dy<0?Math.max(-48,drag.dy*.45):drag.dy;
+  el.style.translate='0 '+drag.offset+'px';
+ },{passive:false});
+ el.addEventListener('touchcancel',reset);
+ el.addEventListener('touchend',e=>{
+  const swipe=drag;
+  reset();
+  if(!swipe?.active||tourOpen())return;
+  if(e.cancelable)e.preventDefault(); // Don't also tap a button under the finger.
+  const previous=el.getBoundingClientRect().top+swipe.offset;
+  if(Math.abs(swipe.dy)>=32){
+   if(swipe.dy<0){
+    if(mix)$('openEnergy').click();
+    else setReading(true);
+   }else if(dismiss)dismiss();
+   else if(mix)closeEnergy(true);
+   else $('close').click();
+  }
+  if(!reduce.matches&&el.offsetHeight){
+   const delta=previous-el.getBoundingClientRect().top;
+   settle=el.animate([{translate:'0 '+delta+'px'},{translate:'0 0'}],
+    {duration:190,easing:'ease-out'});
+  }
+ },{passive:false});
+}
+
+function buildExplorer(){
+ const q=$('q'),dialog=$('experiments');
+ $('brand').innerHTML=fuelBadge('off')+'What Powers the UK?';
+
+ $('replayMix').onclick=openEnergy;
+ $('expDone').onclick=()=>dialog.close();
+ bindSheetSwipe(dialog,()=>dialog.close());
+ $('hud').insertBefore($('qbox'),$('hud').querySelector('.row'));
+ $('menuBtn').setAttribute('aria-label','Menu');
+
+
+ const placeholder=()=>q.placeholder=innerWidth<355||matchMedia('(orientation: landscape) and (max-height: 500px)').matches||parseFloat(getComputedStyle(document.documentElement).fontSize)>20?'Search':mob()?'Town or station':'Find a town, station or substation';
+ placeholder();addEventListener('resize',placeholder);
+ q.addEventListener('focus',()=>{closeEnergy();for(const id of PANELS)if(!$(id).hidden)toggle(id,false)});
+ const moved=()=>{beforeFocus=null};
+ controls.addEventListener('start',moved);
+ for(const event of ['pointerdown','wheel'])$('lite').addEventListener(event,moved);
+ addEventListener('keydown',e=>{if(!e.target.matches('input,select')&&/^(Arrow.+|[wasd+_=\-])$/i.test(e.key))moved()});
+ $('nearer').onclick=()=>stepZoom(.75);
+ $('further').onclick=()=>stepZoom(1/.75);
+ for(const id of ['glance','openEnergy','siteMix'])$(id).onclick=openEnergy;
+ $('fold').onclick=()=>closeEnergy(true);
+ $('allFigures').onclick=()=>moreFigures($('moreTools').hidden);
+ $('flows').onclick=()=>{closeEnergy(true);toggle('icpanel',true)};
+ $('mixShare').onclick=share;
+ $('siteDetails').onclick=()=>setReading(!$('card').classList.contains('reading'));
+ $('findNode').onclick=()=>{rememberMap();const node=NI[selected.n];select({node});cardFly();$('siteDetails').focus()};
+ $('close').onclick=()=>{select(null);$(LITE.on?'lite':'c').focus({preventScroll:true})};
+ dialog.onclose=()=>{$('hud').append($('hudBody'));scenOpen(false);syncUI();$('menuBtn').focus()};
+ $('scen').addEventListener('click',e=>{if(!dialog.open)return;$('hudBody').hidden=false;if(e.target.closest('button')?.dataset.s==='live')dialog.close()});
+ const backLive=()=>{rpOpen(false);$('scen').querySelector('[data-s=live]').click()};
+ $('quickReplay').onclick=()=>state.scen==='live'?rpOpen():backLive();
+ $('energyReplay').onclick=()=>{
+  if(state.scen!=='live'){showScenarios();return}
+  closeEnergy();rpOpen(true);$('rpClose').focus();
+ };
+ $('goLive').onclick=async()=>{
+  if(VIEW||state.scen!=='live'){backLive();closeEnergy(true);return}
+  const b=$('goLive');b.disabled=true;b.textContent='Checking…';
+  try{await refreshLive()}finally{b.disabled=false;renderDock();toast(liveSrc==='direct'?readingTime():'Live unavailable · '+readingTime())}
+ };
+ $('rpClose').addEventListener('click',()=>{if(!tourOpen())requestAnimationFrame(()=>$(selected?'siteMix':'openEnergy').focus())});
+ // The handle is optional. All sheet states have visible keyboard controls too.
+ for(const id of ['bar','card']){
+  const el=$(id);let startY=null;
+  bindSheetSwipe(el);
+  el.addEventListener('pointerdown',e=>{
+   if(e.pointerType==='touch')return;
+   if(tourOpen()||e.target.closest('button,input,a')||e.clientY-el.getBoundingClientRect().top>28)return;
+   startY=e.clientY;el.setPointerCapture(e.pointerId);
+  });
+  el.addEventListener('pointercancel',()=>startY=null);
+  el.addEventListener('pointerup',e=>{
+   if(startY===null)return;
+   const dy=e.clientY-startY;startY=null;
+   if(Math.abs(dy)<35)return;
+   if(id==='bar'){if(dy>0)closeEnergy(true);else if($('energy').hidden)$('openEnergy').click()}
+   else if(dy>0&&!el.classList.contains('reading'))$('close').click();
+   else setReading(dy<0);
+  });
+ }
+}
+
+// Use the same symbols for menu entries and their destination headings.
+function buildControlIcons(){
+ const art={
+  Tour:'M6 19h10a4 4 0 0 0 0-8H9a3 3 0 0 1 0-6h8m-3-3 3 3-3 3M6 17a2 2 0 1 0 .01 4A2 2 0 0 0 6 17',
+  Wind:'M3 8h9a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-2-5M5 16h10a3 3 0 1 1-3 3',
+  Scen:'M10 3h4m-4 0v6l-6 10q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8',
+  Text:'M3 5h18v14H3zM3 10h18M3 15h18M10 10v9',
+  Share:'M12 15V3m-4 4 4-4 4 4M5 11H3v10h18V11h-2',
+  Set:'M3 7h5m4 0h9M8 5h4v4H8zM3 17h10m4 0h4m-8-2h4v4h-4z',
+  Help:'M12 21a9 9 0 1 0 0-18 9 9 0 1 0 0 18M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3v-.2',
+  About:'M4 4v16h17M9 16v-5m5 5V6m5 10V9',
+  Main:'M2 11 12 3l10 8M5 9v12h5v-7h4v7h5V9',
+  Sky:'M2 18h20M5 21h14M6 15a6 6 0 0 1 12 0M12 3v3m-8 1 2 2m14-2-2 2M2 14h1m18 0h1',
+  Layers:'M2 7 12 2l10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
+  Link:'M3 8h17l-4-4m5 12H4l4 4'
+ };
+ const headings={windH:'Wind',expTitle:'Scen',setH:'Set',helpH:'Help',aboutH:'About',skyH:'Sky',layersH:'Layers',icH:'Link'};
+ function mark(el,k){
+  el.insertAdjacentHTML('afterbegin',`<svg class="mapSymbol" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="${art[k]}"/></svg>`);
+ }
+ for(const [id,k] of Object.entries(headings))mark($(id),k);
+ for(const el of $('hamMenu').querySelectorAll('button'))mark(el,el.id.slice(2));
+}
 const allParts=()=>[...lines.flatMap(l=>l.parts),...cables.flatMap(c=>c.site.parts)];
 function applyFilters(){for(const s of SITES)s.group.visible=!!state.f[s.t];for(const k in TG)TG[k].visible=!!state.f[k];
  turbVis();batVis();
@@ -6300,14 +7238,14 @@ function update(){dispatch();paintLines();
  $('stats').innerHTML=`<div title="Power taken from the grid. Rooftop solar isn’t counted: homes using their own panels simply take less."><b>${gw(R.demand)} GW</b>demand</div><div><b>${windP.toFixed(0)}%</b>wind share</div>${batStat()}<div><b>${gw(Math.abs(ic))} GW</b>${ic>=0?'imported':'exported'}</div><div title="Estimated by a simplified model of the network, not measured"><b>${gw(Math.abs(R.b6))} GW</b>${R.b6>=0?'Scotland → England':'England → Scotland'}</div>${ciStat()}`;
  windChip();const cand={...bt,wind:bt.off+bt.on};delete cand.off;delete cand.on;delete cand.ic;const top=Object.keys(cand).sort((a,b)=>cand[b]-cand[a])[0],topName=top==='wind'?'wind':META[top].name.replace(' & pumped storage','').toLowerCase();
  $('headline').innerHTML=headline(topName,(cand[top]/gen*100).toFixed(0));
- icLabels();icPanel();tourText();menuWind();liveStatus();renderCard();if(typeof tvSoon==='function')tvSoon();if(typeof LITE!=='undefined')LITE.dirty=true;snap()}
+ icLabels();icPanel();tourText();menuWind();liveStatus();renderCard();renderDock();if(typeof tvSoon==='function')tvSoon();if(typeof LITE!=='undefined')LITE.dirty=true;snap()}
 
 const snap=()=>window.claude?.hot?.snapshot?.(()=>({...state}));
 
 /* ---------- boot ---------- */
 function start(data){
  if(data&&data.scen&&SCEN[data.scen]){Object.assign(state,data);if(typeof state.labels!=='string')state.labels='key';if(!state.ui)state.ui={hud:hudStart(),bar:true};if(state.tilt===undefined)state.tilt=true;if(state.style==='flat')state.style='cel';if(state.style!=='cel')state.style='mini';if(!TOD_FIXED[state.tod])state.tod='auto';if(!WX_PRESETS[state.wx])state.wx='off';if(!state.lf||!('oh'in state.lf))state.lf={oh:1,ug:1,ss:1}}
- const LINK=parseLink();linkSettings(LINK);
+ const LINK=parseLink();linkSettings(LINK);if(!LINK&&['day','night'].includes(openingSky))state.tod=openingSky;
  const terr=buildTerrain();
  SITES=RAW.map(([t,name,lon,lat,mw,o])=>({t,name,lon,lat,mw,...o}));
  const nearestNode=(x,z)=>nodeList.reduce((b,n)=>((n.hx??n.x)-x)**2+((n.hz??n.z)-z)**2<((b.hx??b.x)-x)**2+((b.hz??b.z)-z)**2?n:b);
@@ -6333,7 +7271,7 @@ function start(data){
  buildNight();buildSky();buildWeather();buildUI();buildReplay();buildCI();buildShare();buildTV();buildLite();setStyle(state.style,true);syncUI();applyFilters();setMood();setWeather();setQuality(state.quality);update();setInterval(setMood,60e3);
  refreshLive();setInterval(refreshLive,5*60e3);setInterval(liveStatus,60e3);watchDb();
  camera.position.set(-1,95,62);controls.target.set(-1,0,-6);controls.update();
- if(!linkView(LINK))homeView();
+ if(!linkView(LINK))openingView();
  const resize=()=>{const w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);rtA.setSize(w*DPR,h*DPR);rtB.setSize(w*DPR,h*DPR);if(CEL.on)celSize();tilt.uniforms.res.value.set(w*DPR,h*DPR);camera.aspect=w/h;camera.updateProjectionMatrix();U_PIX.value=2*Math.tan(camera.fov*DEG/2)/h};
  addEventListener('resize',resize);resize();renderer.shadowMap.autoUpdate=false;
  $('loading').style.opacity=0;setTimeout(()=>$('loading').remove(),700);
@@ -6352,6 +7290,12 @@ function start(data){
   const kzm=(keys['+']||keys['=']?1:0)-(keys['-']||keys['_']?1:0);if(kzm){const off=camera.position.clone().sub(controls.target),d=clamp(off.length()*(1-kzm*1.3*dt),controls.minDistance,controls.maxDistance);camera.position.copy(controls.target).add(off.setLength(d))}
   const before=controls.target.clone();controls.target.x=clamp(controls.target.x,-40,40);controls.target.z=clamp(controls.target.z,-75,65);camera.position.add(controls.target.clone().sub(before));
   camLimits(dt);controls.update();
+  // A selection ring drawn through a close model can obscure the entire site.
+  if(selected&&selected.x!==undefined){
+   const maxRadius=Math.min(innerWidth,innerHeight)*.22;
+   const unitsPerPixel=camera.position.distanceTo(selRing.position)*2*Math.tan(camera.fov*Math.PI/360)/innerHeight;
+   selRing.visible=TOUR.i>=0||selRing.scale.x<maxRadius*unitsPerPixel;
+  }
   const zoom=camera.position.distanceTo(controls.target);pylons.mesh.visible=!!state.lf.oh&&zoom<90;
   const anim=state.flow&&!reduce;
   if(anim){for(const l of lines){if(l.planned)continue;const f=l.flow/l.rating,v=Math.abs(l.flow)>5?Math.sign(f)*(.15+1.4*Math.min(Math.abs(f),1.3))*dt:0;for(const p of l.parts)p.off+=v}

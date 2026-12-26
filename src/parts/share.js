@@ -35,7 +35,7 @@ function linkSync(){const h=linkState();if(h===linkLast)return;linkLast=h;try{hi
 function toast(msg,link){const t=$('toast');t.innerHTML='';const s=document.createElement('span');s.textContent=msg;t.append(s);
  if(link){const i=document.createElement('input');i.value=link;i.readOnly=true;i.setAttribute('aria-label','Link to this view');t.append(i);setTimeout(()=>{i.focus();i.select()},50)}
  t.hidden=false;clearTimeout(toast.k);toast.k=setTimeout(()=>t.hidden=true,link?9000:2600)}
-async function share(){const url=shareBase()+'#'+linkState(),title='GB power map',text=selected&&selected.name?`${selected.name} on the GB power map`:'The GB electricity grid, live';
+async function share(){const url=shareBase()+'#'+linkState(),title='What Powers the UK?',text=selected&&selected.name?`${selected.name} · What Powers the UK?`:'Explore Great Britain’s electricity system';
  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title,text,url});return}catch(e){if(e&&e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(url);toast('Link copied: it opens this exact view.')}catch(e){toast('Copy this link to share the view:',url)}}
 function buildShare(){const bar=$('bar'),bh=()=>document.body.style.setProperty('--barH',(bar.hidden?0:bar.offsetHeight)+'px');if(window.ResizeObserver)new ResizeObserver(bh).observe(bar);bh();

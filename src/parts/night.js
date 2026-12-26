@@ -7,16 +7,6 @@ const TOD_KEYS=[
  {el:4,sky:0xf2c9a6,hemi:.31,hc:0xf4e4d4,hg:0x66804a,sun:.85,sc:0xffbe84,sea:0x38a0cf,em:.2,n:.08},
  {el:14,sky:0xcfe3ea,hemi:.34,hc:0xe9f6ff,hg:0x6f8a4a,sun:1.25,sc:0xffe0b0,sea:0x3fb7dd,em:0,n:0}];
 const TOD_FIXED={day:{el:24,az:245},dusk:{el:-.5,az:262},night:{el:-18,az:262}};
-const DEG2=Math.PI/180;
-// sun elevation/azimuth for GB (54.5N) on today's date at the viewer's local clock time
-function clockSun(d=new Date()){
- const doy=(d-new Date(d.getFullYear(),0,0))/864e5,jan=new Date(d.getFullYear(),0,1).getTimezoneOffset(),dst=d.getTimezoneOffset()<jan?1:0;
- const h=d.getHours()+d.getMinutes()/60-dst,decl=23.44*DEG2*Math.sin(2*Math.PI*(284+doy)/365),lat=54.5*DEG2;
- const eq=9.87*Math.sin(2*(2*Math.PI*(doy-81)/364))-7.53*Math.cos(2*Math.PI*(doy-81)/364)-1.5*Math.sin(2*Math.PI*(doy-81)/364);
- const H=(h+eq/60-2.5/15-12)*15*DEG2; // solar time at 2.5W: the middle of GB
- const el=Math.asin(Math.sin(lat)*Math.sin(decl)+Math.cos(lat)*Math.cos(decl)*Math.cos(H));
- const az=Math.atan2(Math.sin(H),Math.cos(H)*Math.sin(lat)-Math.tan(decl)*Math.cos(lat))/DEG2+180;
- return{el:el/DEG2,az}}
 function todTarget(){const s=state.tod||'auto';if(s!=='auto')return{...TOD_FIXED[s],k:s};
  const m=SCEN[state.scen].mood;if(m!=='live')return{...TOD_FIXED[m],k:m};const c=clockSun(VIEW?new Date(VIEW.at):undefined);return{el:c.el,az:c.az+30,k:'clock'}}
 const todCur={el:24,az:245,set:false},todTgt={el:24,az:245};

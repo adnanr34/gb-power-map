@@ -58,7 +58,7 @@ Each was asked, before seeing the map: *"Where does the electricity that powers 
 - Northern Ireland: say plainly that it runs on a different grid, and answer the question as far as the data allows
 
 ## Checking with real people
-Five people is plenty. Don't explain the map first, and don't help. Watch more than you ask.
+Optional for every release. If someone wants to try the map, the prompts below can help. Let them explore without coaching and note where they get stuck.
 1. Before they see it: "Where does the electricity for your kettle come from, and how does it get to your home?" Write down their words.
 2. Hand them the map: "Have a look around." What do they touch first? Where do they stop?
 3. Let them try the journey. Note where they skip, sigh or smile.
