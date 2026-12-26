@@ -49,7 +49,7 @@ for x, y in [
     sm = sm.replace(x, y)
 t = t[:a] + sm + t[b:]
 a = t.index('const towerGeo='); b = t.index('const _m=new THREE.Matrix4()')
-t = t[:a] + part('stations.js') + part('sitekit.js') + part('pembroke.js') + part('staythorpe.js') + part('gaskit.js') + part('marchwood.js') + part('turbines.js') + part('wind.js') + part('batteries.js') + part('battery.js') + part('imex.js') + part('street.js') + part('home.js') + part('machine.js') + part('tour.js') + part('ride.js') + t[b:]
+t = t[:a] + part('stations.js') + part('sitekit.js') + part('pembroke.js') + part('staythorpe.js') + part('gaskit.js') + part('marchwood.js') + part('gassites.js') + part('turbines.js') + part('wind.js') + part('batteries.js') + part('battery.js') + part('imex.js') + part('street.js') + part('home.js') + part('machine.js') + part('tour.js') + part('ride.js') + t[b:]
 rep("else if(s.t==='ic')s.out=s.mw*ic/icCap;", "else if(s.t==='ic')s.out=s.mw*ic/icCap;else if(s.t==='bat')s.out=s.mw*(sc.bat||0);")
 rep("if(S_.sub==='ps'&&out<0)outTxt=`${fmt(-out)} MW pumping uphill`;", "if(S_.sub==='ps'&&out<0)outTxt=`${fmt(-out)} MW pumping uphill`;if(S_.t==='bat')outTxt=Math.abs(out)<1?'Idle':out>0?`${fmt(out)} MW discharging`:`${fmt(-out)} MW charging`;")
 t, n = re.subn(r"function spinTurbines\(time,speed\)\{.*\n.*\n", '', t, count=1); assert n == 1
@@ -119,7 +119,8 @@ rep("const STYLE={oh:{c:0xfff6dc,dash:0},ug:{c:0xf0843f,dash:1},ss:{c:0x18bcd6,d
 # v0.13: sea cables thinner than land lines
 rep("function tubePart(pts,style,r,minPx,owner){", "function tubePart(pts,style,r,minPx,owner){if(style==='ss'){r*=.6;minPx*=1.6}if(style==='ug')minPx*=1.5;")
 rep("m.uniforms.uDash.value=STYLE[style].dash;", "m.uniforms.uDash.value=STYLE[style].dash;m.uniforms.uGlow.value=new THREE.Color(STYLE[style].g);")
-rep("const y=(x,z,land)=>land?groundY(x,z)+.06:-.14;", "const y=(x,z,land)=>land?Math.max(groundY(x,z),groundY(x+.07,z),groundY(x-.07,z),groundY(x,z+.07),groundY(x,z-.07))+.04:Math.min(groundY(x,z)+.03,-.06);")
+rep("const pts=resample(poly,mode==='ug'?.15:.6),", "const near=gkUnder.length&&resample(poly,.15).some(([x,z])=>gkUnder.some(f=>f(x,z))),pts=resample(poly,mode==='ug'||near?.15:.6),")
+rep("const y=(x,z,land)=>land?groundY(x,z)+.06:-.14;", "const y=(x,z,land)=>land?Math.max(groundY(x,z),groundY(x+.07,z),groundY(x-.07,z),groundY(x,z+.07),groundY(x,z-.07))+(gkUnder.some(f=>f(x,z))?-.08:.04):Math.min(groundY(x,z)+.03,-.06);")
 rep("L.parts=route([[A.x,A.z],[B.x,B.z]],L.mode,kv===400?.11:.065,kv===400?2.2:1.2,{line:L});", "L.parts=route([[A.x,A.z],[B.x,B.z]],L.mode,kv===400?.062:.03,kv===400?2.4:1.1,{line:L});")
 rep("L.parts=route(poly,'dc',.1,1.8,{line:L});", "L.parts=route(poly,'dc',.06,1.5,{line:L});")
 rep("s.parts=route([[s.x,s.z],[n.x,n.z]],'dc',.06,1,{site:s})", "s.parts=route([[s.x,s.z],[n.x,n.z]],'dc',.04,.9,{site:s})")

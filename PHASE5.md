@@ -1,6 +1,6 @@
 # Phase 5 plan: infrastructure
 
-Status: **approved by the owner on 25 December 2026, starting with stage 1.** Stage 1 was published as v0.19.4. The owner brought stage 2 forward, ahead of v1.0, and chose the Marchwood design from pictures. The owner was sent a private version of the pilot, then approved it for publication as v0.19.5. The other gas stations still need their own go-ahead. Each later stage still needs the owner's go-ahead, and each release needs explicit permission to publish, as [TEAM.md](TEAM.md) says.
+Status: **approved by the owner on 25 December 2026, starting with stage 1.** Stage 1 was published as v0.19.4. The owner brought stage 2 forward, ahead of v1.0, and chose the Marchwood design from pictures. The owner was sent a private version of the pilot, then approved it for publication as v0.19.5. The other gas stations still need their own go-ahead. The first group of four (Shoreham, Great Yarmouth, Coryton and Langage) was approved from pictures and built as a private version (v0.20.0-rc.3); it isn't published. Each later stage still needs the owner's go-ahead, and each release needs explicit permission to publish, as [TEAM.md](TEAM.md) says.
 
 ## The goal
 Every piece of Britain's electricity system on the map looks like what it is, sits in its landscape and visibly joins the grid.
@@ -44,6 +44,7 @@ Roadmap items 42 and 66. The v1.0 goal needs both.
 **Done when:** the test finds no gaps, and the owner can follow a line from any working station to the grid. The map must not feel crowded again: compare it with v0.19.3 from the same camera positions.
 
 ### Stage 2. The gas family (after v1.0)
+- **Done so far:** Marchwood, then a first group of four, built from layouts in `gassites.js`. The other 15 ordinary stations remain.
 - Build a kit from what Pembroke and Staythorpe taught us, with about three layouts for large, medium and small stations.
 - Pilot one ordinary station, then apply the kit to the remaining 20.
 - Include the "more solid, less like plastic" trial (item 112) in the pilot, shown as before-and-after pictures.
@@ -66,6 +67,15 @@ Roadmap items 42 and 66. The v1.0 goal needs both.
 ### Stage 6. Wind, solar, batteries and undersea links (after v1.0)
 - Mostly small improvements to repeated models: offshore platforms, turbine bases, panel rows, battery blocks and converter halls.
 - **Why last:** they already read clearly, and there are hundreds of turbines, so extra detail costs the most speed here.
+
+### Stage 7. One review of every model's size (last, once stages 2 to 6 are done)
+Agreed with the owner on 26 December 2026, after Langage's ground covered part of Plymouth.
+- Compare every kind of model side by side: stations with each other, and with cities, houses, pylons, substations and turbines.
+- Look hard at the crowded places: Langage and Plymouth, Shoreham and Brighton, and the Thames Estuary.
+- Check it on a phone as well as a large screen.
+- Show the owner pictures of any proposed size changes first. Then change them together, because each one shifts the spacing around it.
+
+**Why last:** until every family is redrawn, new models would be judged against old ones, and the work would be done twice.
 
 ## How every stage runs
 1. **Look:** gather site plans, photographs and current facts from official sources.

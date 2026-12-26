@@ -225,6 +225,7 @@ function buildSite(s){
   top=pwr?.85*sc:.7*sc;
  }else if(s.name==='Staythorpe'){top=staythorpeSimple(g,x,z,sc,L.w,L.d,em);
  }else if(s.name==='Marchwood'){top=marchwoodSimple(g,x,z,sc,L.w,L.d,em);
+ }else if(GK[s.name]){top=gkSimple(GK[s.name],g,x,z,sc,em);
  }else if(s.t==='gas'){
   // variety: four layouts (mirrored and/or turned round), one boiler and chimney per ~420 MW unit, the turbine hall as long as its units,
   // and either an air-cooled condenser on stilts or a row of fan-assisted cooling cells; hero sites keep the plain layout for their Blender model

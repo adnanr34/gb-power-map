@@ -1,13 +1,17 @@
 // Run against the audit build on localhost, like the other page.js tests.
-// node pembroke.js [Staythorpe|Marchwood]   the stations drawn by script; Pembroke if none is named
+// node pembroke.js [Staythorpe|Marchwood|Shoreham|Yarmouth|Coryton|Langage]   the stations drawn by script; Pembroke if none is named
 const assert = require('node:assert/strict');
 const page = require('./page');
-const NAME = process.argv[2] || 'Pembroke';
-// stacks as x and z, the width of the ground picture on low quality
+const NAME = (process.argv[2] || 'Pembroke').replace(/^Yarmouth$/, 'Great Yarmouth');
+// stacks as x, height and z (1000 high is 70 m), the width of the ground picture on low quality
 const WANT = {
  Pembroke: {stacks: [-660,-330,0,330,660].map(x => [x,1000,-610]), ground: 512},
  Staythorpe: {stacks: [-504,-416,6,94].map(z => [530,1000,z]), ground: 832},
- Marchwood: {stacks: [130,450].map(x => [x,1000,-399]), ground: 704}
+ Marchwood: {stacks: [130,450].map(x => [x,1000,-399]), ground: 704},
+ Shoreham: {stacks: [[-600,1430,-190]], ground: 640, water: [[-600,-1030],[600,-1030]], sea: [[-600,1300],[0,1300],[600,1300]]},
+ 'Great Yarmouth': {stacks: [[422,1000,427]], ground: 640, water: [[-1220,-600],[-1220,600]], sea: [[1560,-500],[1560,0],[1560,500]]},
+ Coryton: {stacks: [[590,786,74],[483,786,224]], ground: 640},
+ Langage: {stacks: [[800,930,371],[800,930,439]], ground: 640}
 }[NAME];
 
 (async () => {
@@ -23,6 +27,9 @@ const WANT = {
    }]);
   }, NAME);
   assert.equal((await plumes()).length, WANT.stacks.length);
+  // a station that isn't running makes no steam (the saved figures decide which those are); then run it, to check the rest
+  if (await p.evaluate(NAME => !__W().SITES.find(s => s.name === NAME).out, NAME)) assert.ok((await plumes()).every(e => !e.active), 'no steam when it makes no power');
+  await p.evaluate(NAME => {const s = __W().SITES.find(s => s.name === NAME); Object.defineProperty(s, 'out', {get: () => s.mw * .8, set() {}})}, NAME);
   await p.evaluate(() => __W().heroLoad());
   await p.waitForFunction(() => __W().HEROS.state === 'detailed');
   const zoom = async (distance, expected) => {
@@ -44,6 +51,7 @@ const WANT = {
   await zoom(7, 2);
   assert.equal(await p.evaluate(NAME => __W().TG.gas.children.filter(o =>
    o.name.startsWith(NAME+':')).length, NAME), 2);
+  await p.waitForFunction(NAME => {const w = __W(), i = w.emitters.findIndex(e => e.site.name === NAME); return [0,1,2,3].some(k => w.STEAM.geometry.attributes.aSA.getY(4*i+k) > 0)}, NAME);
   const stacks = await plumes();
   assert.deepEqual(stacks.map(e => e.source), WANT.stacks);
   assert.ok(stacks.every(e => e.active));
@@ -74,7 +82,7 @@ const WANT = {
     const yard = [], sea = [], wet = [], homes = [];
     for (let x = -900; x <= 900; x += 150) {for (let z = -650; z <= 600; z += 125) yard.push(h(x, z)); if (Math.abs(x) < 700) sea.push(h(x, -1360))}
     for (const im of [w.HOUSES[0], w.TOWERS[0]]) for (let i = 0; i < im.count; i++) {im.getMatrixAt(i, m); if (!m.elements[0] && !m.elements[2]) continue; v.setFromMatrixPosition(m); const q = s.group.worldToLocal(v.clone()).multiplyScalar(1000/s.sc); if (Math.abs(q.x) < 960 && q.z > -1300 && q.z < 640) homes.push([q.x|0, q.z|0])}
-    const n = o => {let k = 0; o.traverse(c => {if (c.geometry) k += c.geometry.index.count/3}); return k};
+    const n = o => {let k = 0; o.traverse(c => {if (c.geometry) k += (c.geometry.index || c.geometry.attributes.position).count/3}); return k};
     return {bump: Math.max(...yard) - Math.min(...yard), sea: Math.max(...sea), homes, near: near.visible, far: far.visible, tri: [n(near), n(far)]};
    });
    assert.ok(site.bump < .02, 'the yard is level ' + JSON.stringify(site));
@@ -87,9 +95,43 @@ const WANT = {
    assert.deepEqual(await p.evaluate(() => __W().TG.gas.children.find(g => g.name === 'Marchwood site').children.filter(c => c.isGroup).map(c => c.visible)), [true, false]);
    console.log('Marchwood ' + JSON.stringify(site));
   }
+  if (NAME !== 'Pembroke' && NAME !== 'Staythorpe' && NAME !== 'Marchwood') {
+   const site = await p.evaluate(([NAME, WANT]) => {
+    const w = __W(), s = w.SITES.find(s => s.name === NAME), D = w.GK[NAME], f = s.sc/1000, g = w.TG.gas.children.find(g => g.name === NAME+' site'), [near, far] = g.children.filter(c => c.isGroup), v = s.group.position.clone(), m = s.group.matrix.clone();
+    const h = ([x, z]) => {v.set(x*f, 0, z*f).applyMatrix4(s.group.matrixWorld); return w.siteLand(v.x, v.z)};
+    const inside = (x, z, P = D.edge) => {let c = false; P.forEach(([ax, az], i) => {const [bx, bz] = P.at(i-1); if ((az > z) !== (bz > z) && x < (bx-ax)*(z-az)/(bz-az)+ax) c = !c}); return c};
+    // roads go round the buildings and chimneys, and no building's corner is buried in a bank
+    const edge = (x, z) => Math.min(...D.edge.map(([ax, az], i) => {const [bx, bz] = D.edge.at(i-1), u = bx-ax, w = bz-az, t = Math.max(0, Math.min(1, ((x-ax)*u+(z-az)*w)/(u*u+w*w))); return Math.hypot(ax+u*t-x, az+w*t-z)}));
+    const crossed = [], buried = [];
+    for (const [w, ...P] of D.roads) for (let i = 1; i < P.length; i++) for (let t = 0; t <= 1; t += .02) {
+     const x = P[i-1][0]+(P[i][0]-P[i-1][0])*t, z = P[i-1][1]+(P[i][1]-P[i-1][1])*t;
+     for (const [a, b, c, d,,, r = 0] of D.solids.concat(D.stacks.map(q => [q[0], q[1], q[3]*2, q[3]*2]))) {const u = x-a, k = z-b, C = Math.cos(r), S = Math.sin(r); if (Math.abs(u*C-k*S) < c/2+w*.4 && Math.abs(u*S+k*C) < d/2+w*.4) crossed.push([x|0, z|0])}
+    }
+    for (const [a, b, c, d,,, r = 0] of D.solids) for (const q of [-1, 1]) for (const e of [-1, 1]) {const u = q*c/2, k = e*d/2, x = a+u*Math.cos(r)+k*Math.sin(r), z = b-u*Math.sin(r)+k*Math.cos(r); if (!inside(x, z) || D.rise && D.rise(x, z, true, edge(x, z)) > 12) buried.push([x|0, z|0])}
+    const yard = [], homes = [];
+    for (let x = -900; x <= 900; x += 150) for (let z = -700; z <= 700; z += 140) if (inside(x, z, D.yard)) yard.push(h([x, z]));
+    for (const im of [w.HOUSES[0], w.TOWERS[0]]) for (let i = 0; i < im.count; i++) {im.getMatrixAt(i, m); if (!m.elements[0] && !m.elements[2]) continue; v.setFromMatrixPosition(m); const q = s.group.worldToLocal(v.clone()).multiplyScalar(1/f); if (inside(q.x, q.z)) homes.push([q.x|0, q.z|0])}
+    const n = o => {let k = 0; o.traverse(c => {if (c.geometry) k += (c.geometry.index || c.geometry.attributes.position).count/3}); return k};
+    // the dock or river lies on its bed; `solids` are the shapes that shade the ground and make the far copy
+    return {bump: [Math.min(...yard)-D.Y, Math.max(...yard)-D.Y], bed: (WANT.water||[]).map(q => h(q)-D.Y), sea: (WANT.sea||[]).map(h), homes, crossed, buried, near: near.visible, far: far.visible, tri: [n(near), n(far)], all: w.TG.gas.children.filter(o => o.name.startsWith(NAME+':')).map(n)};
+   }, [NAME, WANT]);
+   console.log(NAME + ' ' + JSON.stringify(site));
+   assert.ok(site.bump[0] > -.03 && site.bump[1] < .01, 'the paved yard is level');
+   assert.ok(site.bed.every(y => y < 0), 'the dock or river lies above its bed');
+   assert.ok(site.sea.every(y => y < 0), 'the beach runs down into the sea');
+   assert.deepEqual(site.homes, [], 'no houses inside the station');
+   assert.deepEqual(site.crossed, [], 'no road runs through a building');
+   assert.deepEqual(site.buried, [], 'every building stands inside the fence, clear of any bank');
+   assert.ok(site.near && !site.far && site.tri[1] < site.tri[0] / 6, 'the plain copy is much lighter');
+   const shown = () => p.evaluate(NAME => __W().TG.gas.children.find(g => g.name === NAME+' site').children.filter(c => c.isGroup).map(c => c.visible), NAME);
+   await zoom(45, 0);
+   assert.deepEqual(await shown(), [false, true], 'the plain copy takes over at a distance');
+   await zoom(7, 2);
+   assert.deepEqual(await shown(), [true, false]);
+  }
   await p.evaluate(() => __W().setTod('night'));
   await p.waitForFunction(() => __W().nightGrp.gas_hero.visible);
-  assert.equal(await p.evaluate(() => __W().nightGrp.gas_hero.geometry.attributes.position.count), 11); // the red lights of all three: Pembroke has five chimneys, Staythorpe four, Marchwood two
+  assert.equal(await p.evaluate(() => __W().nightGrp.gas_hero.geometry.attributes.position.count), 17); // the red lights of every one: Pembroke has five chimneys, Staythorpe four, Marchwood and Coryton two, Langage one with two flues, Shoreham and Great Yarmouth one
   await p.click$('[data-t="gas"]');
   await p.waitForFunction(() => !__W().nightGrp.gas_hero.visible);
   assert.ok((await plumes()).every(e => !e.active));
