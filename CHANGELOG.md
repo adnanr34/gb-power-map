@@ -4,8 +4,8 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the main menu and About panel follows the latest numbered release.
 
-## v0.20.0-rc.4 · Small screens and first steps · candidate
-Fixes for faults the test kit found after the Phase 1 redesign. Not published.
+## v0.20.0-rc.4 · Small screens and first steps · 26 December 2026 · [PR 19](https://github.com/adnanr34/gb-power-map/pull/19)
+Fixes for faults the test kit found after the Phase 1 redesign.
 
 - **Journey on small phones and phones held sideways:** every card fits without scrolling, with the same words. On "Your street" the last voltage step and the question were hidden. "Your answer" is no longer cut short.
 - **A tip on moving the map** (drag, zoom, rotate) shows once again after the opening menu. The redesign had switched it off.
