@@ -40,3 +40,4 @@ Read this before changing the journey: its scenes, words, camera, town box or th
 - Labels on the map (`TAGS`) only name places that can be seen, so check each screen size for missing ones as well as colliding ones.
 - If a pop-out gets taller than its scene's `low` allows, it covers the glowing spot, and scene 2 has no other way on. Try the small phones on the 2D map too (`closer.js 320 640 s live.json lite`).
 - Journey pop-outs must fit 320x640 and a phone held sideways (844x390) without scrolling; those two sizes fail first.
+- Small-screen rules must come last in `journey.css`: it is loaded after `head.html`, so a new general style there undoes the compact layout. Run `journey.js` at 320x640 and 844x390 after any style change, and `longest.js` for the longest live wording.

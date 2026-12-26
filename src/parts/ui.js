@@ -43,7 +43,7 @@ function toggle(id,open){const el=$(id),btn=$(id+'Btn'),o=open??el.hidden;
 function syncSheet(){const any=PANELS.some(p=>!$(p).hidden);$('scrim').hidden=!(any&&mob());$('scrim').classList.toggle('clear',!$('layers').hidden);document.body.classList.toggle('sheet',any&&mob());document.body.classList.toggle('paned',!mob()&&PANELS.some(p=>p!=='icpanel'&&!$(p).hidden));PANELS.forEach(p=>$(p).classList.toggle('sheet',mob()))}
 // each panel opens directly beneath the button that opens it (Settings, Help and About beneath Menu), kept within the top card's width where it fits
 function placePanel(id){const p=$(id);if(mob()){p.style.removeProperty('--pt');p.style.removeProperty('--pl');return}
- const h=$('hud').getBoundingClientRect(),b=($(id+'Btn')||$('menuBtn')).getBoundingClientRect(),w=p.offsetWidth;
+ const h=$('hud').getBoundingClientRect(),o=$(id+'Btn'),b=(o&&o.offsetParent?o:$('menuBtn')).getBoundingClientRect(),w=p.offsetWidth;
  p.style.setProperty('--pt',Math.round(h.bottom+8)+'px');p.style.setProperty('--pl',Math.round(Math.max(12,Math.min(b.left-8,h.right-w)))+'px')}
 function escUI(){if($('experiments').open)return;if(!$('energy').hidden){closeEnergy(true);return}if(!tourOpen()&&!$('rp').hidden){$('rpClose').click();return}if(!tourOpen()&&$('card').classList.contains('reading')){setReading(false);$('siteDetails').focus();return}const open=PANELS.find(p=>!$(p).hidden);if(open){toggle(open,false);return}if(!$('scen').hidden&&$('hudBody').contains(document.activeElement)){scenOpen(false);$('scenBtn').focus();return}if(!$('results').hidden){closeResults();return}if(!$('mixMore').hidden){mixOpen(false);$('mixTap').focus();return}if(selected&&!tourOpen())$('close').click();else select(null)}
 // full generation mix, opened from the stats bar
@@ -146,7 +146,7 @@ function cardDeco(){siteSummary();placeCard();const c=$('card'),ct=c.querySelect
 function cardFly(){const S_=selected;if(!S_)return;if(S_.mw!==undefined&&S_.t)focusStation(S_);else if(S_.x!==undefined)flyTo(S_.x,S_.z,14);else if(S_.a)flyTo((S_.a.x+S_.b.x)/2,(S_.a.z+S_.b.z)/2,Math.max(26,(S_.len||20)*1.1),.75)}
 
 let hintT=0,hintUp=null;
-function hint(){if(!tourOpen())return;clearTimeout(hintT);let seen=null;try{seen=localStorage.getItem('gbmap.hint')}catch(e){}if(seen)return;
+function hint(){if(tourOpen())return;clearTimeout(hintT);let seen=null;try{seen=localStorage.getItem('gbmap.hint')}catch(e){}if(seen)return;
  const touch=matchMedia('(pointer:coarse)').matches;
  $('hintTx').innerHTML=touch?'<b>Drag</b> to move, <b>pinch</b> to zoom, <b>two fingers</b> to rotate. Tap anything for details.':'<b>Drag</b> to move, <b>scroll</b> to zoom, <b>right-drag</b> to rotate. Click anything for details.';
  const h=$('hint'),done=()=>{if(h.hidden)return;h.hidden=true;try{localStorage.setItem('gbmap.hint','1')}catch(e){}};h.hidden=false;$('hintOk').onclick=done;

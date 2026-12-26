@@ -748,7 +748,7 @@ function sayTick(dt){const B=tBeat();if(!B)return;
  const V=FX.V,ready=!FX.q&&!tween&&!!V&&FXK.every(k=>FX.a[k]>=FX.to[k])&&TOUR.fill>=1&&(!tKit()||LITE.on||!HOME.front||HOME.open>.98);
  if(!ready){sayShow(false);return}
  const hud=$('hud').getBoundingClientRect(),low=Math.min($('tour').getBoundingClientRect().top,tourLow()||document.body.classList.contains('tquiet')?1e9:$('bar').getBoundingClientRect().top);const dock=innerWidth<=700;
- const room=Math.max(110,low-(tourLow()?0:hud.bottom)-18);
+ const room=Math.max(110,low-(tourLow()?0:hud.bottom)-(tourLow()?14:18));
  const limit=dock&&B.act?Math.min(room,Math.max(110,low-tourSpace()[3]-8)):room;
  SAY.e.style.maxHeight=limit+'px';
  const w=SAY.e.offsetWidth,h=SAY.e.offsetHeight,at=!TOUR.more&&B.at&&B.at(),a=at&&tXY(at),ac=B.act&&!TOUR.more&&B.act.at(),hot=ac&&tXY(ac);if(a&&at[3])a[3]=at[3];
@@ -823,7 +823,7 @@ const journeyStops=[
 function journeyIcon(i){return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${journeyStops[i][1]}"/></svg>`}
 function journeyChapter(i){
  $('jName').innerHTML=journeyIcon(i)+`<span>${i+1}/${TOUR_STEPS.length} · ${journeyStops[i][0]}</span><span aria-hidden="true">⌃</span>`;
- $('jGuide').setAttribute('aria-label',`Chapters, ${i+1} of ${TOUR_STEPS.length}, ${TOUR_STEPS[i].h}`);
+ $('jGuide').setAttribute('aria-label',`${i+1}/${TOUR_STEPS.length} · ${journeyStops[i][0]}: choose a chapter`);
  $('jTrack').innerHTML=TOUR_STEPS.map((_,n)=>`<i class="${n<i?'past':n===i?'here':''}"></i>`).join('');
 }
 function journeyFold(fold){
