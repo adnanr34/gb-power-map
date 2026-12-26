@@ -31,7 +31,7 @@ function flattenHydro(){for(const[t,,lon,lat,mw]of RAW){if(t!=='hyd')continue;co
 let TERG=null;
 // the towns are built before any ground is levelled: ground raised for a station (from `was` to y) stays below a town's lawn, and climbs from beyond its edge
 function belowTowns(k,y,was){const x=HM.x0+k%HW*HST,z=HM.z0+Math.floor(k/HW)*HST;
- for(const q of PLAZAS){const d=Math.hypot(x-q.x,z-q.z)-q.R-HST;if(d<HST*2)y=Math.min(y,Math.max(was,q.y+.06*q.R-.01+Math.max(0,d)*.8))}return y}
+ for(const q of PLAZAS){const d=Math.hypot(x-q.x,z-q.z)-q.R-HST;if(d<HST*2)y=Math.min(y,Math.max(was,q.y+.06*q.R-.01+Math.max(0,d)*2))}return y}
 function flattenSites(){if(!TERG)return;const P3=TERG.attributes.position,touched=new Map();
  for(const s of SITES){if(s.x0===undefined)continue;const L=siteLayout(s,s.sc0);if(!L)continue;
   const a=siteRot(s),ca=Math.cos(a),sa=Math.sin(a),x=s.x0,z=s.z0;let sum=0,n=0,hi=-9;
