@@ -5,7 +5,7 @@ body:not(.touring) :is(.drawer,#sky,#wpanel,#icpanel,#experiments,#hamMenu){
  padding:15px 18px 18px;overscroll-behavior:contain;overflow-wrap:anywhere
 }
 body:not(.touring) :is(.drawer,#sky,#wpanel,#icpanel):not(.sheet){
- width:min(400px,100vw - 24px);max-height:calc(100dvh - var(--pt,86px) - 26px);z-index:6
+ width:min(400px,100vw - 24px);max-height:calc(100dvh - var(--pt,86px) - var(--barH,70px) - 32px);z-index:6
 }
 body:not(.touring) #icpanel:not(.sheet){width:min(360px,100vw - 24px);max-height:calc(100dvh - 200px)}
 body:not(.touring) :is(.drawer,#sky,#wpanel,#icpanel) .head{display:flex;gap:6px;margin:0 0 10px;align-items:center}
@@ -40,7 +40,7 @@ body:not(.touring) #hamMenu #hmTour::after{display:block;content:'→';margin-le
 #hamMenu :is(#hmScen,#hmAbout) .mapSymbol{background:#efdffd;color:#643983}
 #hamMenu :is(#hmShare,#hmHelp) .mapSymbol{background:#ffe1c4;color:#884120}
 body:not(.touring):has(#hamMenu:not([hidden])) #bar{visibility:hidden}
-body:not(.touring) :is(#sky .lab,#setBody h4,#wlSetBody h4){font:800 .86rem Nunito,system-ui;color:var(--leaf);margin:12px 0 6px}
+body:not(.touring) :is(#sky .lab,#setBody h3,#wlSetBody h3){font:800 .86rem Nunito,system-ui;color:var(--leaf);margin:12px 0 6px}
 body:not(.touring) :is(#todSeg,#wxGrid,#layers .ltabs,#scen){
  background:transparent;padding:0;gap:6px;grid-template-columns:repeat(4,minmax(0,1fr))
 }

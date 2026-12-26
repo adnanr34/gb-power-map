@@ -80,3 +80,4 @@ Add to these at the end of a release: short, specific, one line each.
 - If every script times out while loading, the page has a typing mistake in its code: pull the script out of `index.html` and run `node --check` on it.
 - Test each new button from a fresh page: "Replay 24h" worked only if the visitor had opened the replay before. And test with the outside service down, counting requests.
 - To test large browser text, use the DevTools call `Page.setFontSizes` (standard 32) before the page loads.
+- When a control changes how it shows something (the last Next button went from hidden to greyed out), search the tests for the old sign. Three tests waited for it for ever and looked merely slow.
