@@ -4,8 +4,8 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the main menu and About panel follows the latest numbered release.
 
-## v0.20.0-rc.3 · Four gas stations by water and field · candidate
-Stage 2 of [the infrastructure plan](PHASE5.md): the first group after Marchwood. Not published.
+## v0.20.0-rc.3 · Four gas stations by water and field · 26 December 2026 · [PR 18](https://github.com/adnanr34/gb-power-map/pull/18)
+Stage 2 of [the infrastructure plan](PHASE5.md): the first group after Marchwood.
 
 - Shoreham, Great Yarmouth, Coryton and Langage are redrawn in Marchwood's style, arranged as on the site plans in their environmental permits (EPR/DP3433DM/V003, EPR/KP3531US/V008, EPR/EP3833LY/V003 and EPR/AP3633BL/V006).
 - **Shoreham** stands between a dock and the beach, with the tallest chimney of the four (100 m). **Great Yarmouth** has the river on one side and the beach on the other. Both are cooled by water, so their cooling fans have gone.
