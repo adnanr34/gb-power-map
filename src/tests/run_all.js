@@ -20,7 +20,8 @@ const JOBS={
  journey_d:[300,`journey.js ${D} 0-9 LIVE`],journey_m:[300,`journey.js ${M} 0-9 LIVE`],journey_s:[300,`journey.js ${S} 0-9 LIVE`],journey_l:[300,`journey.js ${L} 0-9 LIVE`],journey_lite:[300,`journey.js ${M} 0-9 LIVE lite`],
  closer:[300,`closer.js ${M} LIVE`],closer_s:[300,`closer.js ${S} LIVE lite`],colours:[300,`colours.js ${M} LIVE`],colours_lite:[300,`colours.js ${M} LIVE lite`],cases:[300,`cases.js ${D} LIVE`],
  ...Object.fromEntries(['adult','student','savvy','keyboard','oldphone','colour'].map(x=>['visitor_'+x,[200,`visitors.js LIVE ${x}`]])),
- joins:[120,'joins.js'],sizes_d:[120,`sizes.js ${D}`],sizes_m:[120,`sizes.js ${M}`],pembroke:[120,'pembroke.js'],staythorpe:[120,'pembroke.js Staythorpe'],marchwood:[120,'pembroke.js Marchwood']};
+ joins:[120,'joins.js'],sizes_d:[120,`sizes.js ${D}`],sizes_m:[120,`sizes.js ${M}`],pembroke:[120,'pembroke.js'],staythorpe:[120,'pembroke.js Staythorpe'],marchwood:[120,'pembroke.js Marchwood'],
+ shoreham:[120,'pembroke.js Shoreham'],yarmouth:[120,'pembroke.js Yarmouth'],coryton:[120,'pembroke.js Coryton'],langage:[120,'pembroke.js Langage']};
 
 // What went wrong in one test's output. Several scripts finish with exit code 0 after finding a fault, so the words are read too.
 function judge(name,code,text){

@@ -4,6 +4,17 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the main menu and About panel follows the latest numbered release.
 
+## v0.20.0-rc.3 · Four gas stations by water and field · candidate
+Stage 2 of [the infrastructure plan](PHASE5.md): the first group after Marchwood. Not published.
+
+- Shoreham, Great Yarmouth, Coryton and Langage are redrawn in Marchwood's style, arranged as on the site plans in their environmental permits (EPR/DP3433DM/V003, EPR/KP3531US/V008, EPR/EP3833LY/V003 and EPR/AP3633BL/V006).
+- **Shoreham** stands between a dock and the beach, with the tallest chimney of the four (100 m). **Great Yarmouth** has the river on one side and the beach on the other. Both are cooled by water, so their cooling fans have gone.
+- **Coryton** has two chimneys side by side and a large air cooler on legs. **Langage** has two boiler houses with one shared chimney, and an air cooler, inside a planted bank.
+- Chimneys are to scale with each other: 100 m, 70 m, 55 m and 65 m. Great Yarmouth's height comes from a summary of an operator's note, not the note itself.
+- Colours, roofs, building heights, neighbours, boats and small details are illustrative. We haven't been able to compare them with photographs. Distances are squeezed.
+- The ground at the two coastal stations is lower, so that they meet the water. Power flows, wind turbines and the other stations haven't moved.
+- A buried cable that crosses one of these yards is hidden there. The About panel says which gas stations show their real chimneys.
+
 ## v0.20.0-rc.2 · What Powers the UK? · Phase 1 candidate
 
 Candidate for [PR #15](https://github.com/adnanr34/gb-power-map/pull/15). Includes the Marchwood release from v0.19.5. Publication pending.

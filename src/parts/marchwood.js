@@ -20,22 +20,12 @@ function marInYard(x,z,m=0){const P=MARW.edge;let c=false,b=1e9;for(let i=0,j=P.
 
 function marchwoodSimple(g,x,z,sc,w,d,em){
  g.rotation.y+=Math.PI;// so that the chimneys face the sea
- const a=g.rotation.y,C=Math.cos(a),S=Math.sin(a),f=sc/1000,Y=.125,P=TERG.attributes.position,old=new Map(),ease=t=>t*t*(3-2*t);
- const local=(px,pz)=>{const dx=px-x,dz=pz-z;return[(dx*C-dz*S)/f,(dz*C+dx*S)/f]},town=(px,pz)=>Math.min(1,...PLAZAS.map(q=>clamp((Math.hypot(px-q.x,pz-q.z)-q.R-.02)/.11,0,1)));
+ const f=sc/1000,Y=.125;
  // the real station stands just above the tide: bring its ground down to a level shelf, and let the water in as far as the quay
- const ci=Math.round((x-HM.x0)/HST),cj=Math.round((z-HM.z0)/HST),R=Math.ceil(2.6/HST);
- for(let j=Math.max(0,cj-R);j<=Math.min(HH-1,cj+R);j++)for(let i=Math.max(0,ci-R);i<=Math.min(HW-1,ci+R);i++){
-  const n=j*HW+i,px=P.getX(n),pz=P.getZ(n),[u,v]=local(px,pz);let y=HY[n];
-  const shore=-1200-Math.max(0,u-820)*1.05;// the shore slants away beyond the end of the quay
-  if(v<shore&&v>-2100&&u>-900&&u<1500)y=Math.min(y,-.32);
-  else if(HB[n]>=80){const e=Math.hypot(Math.max(0,-1080-u,u-1060)*(u<0?1.25:.62),Math.max(0,v-800,-1250-v)*(v<0?.6:1)),k=town(px,pz)*(1-ease(clamp((e-60)/470,0,1)));y+=(Y-y)*k}
-  if(y!==HY[n]){old.set(n,HY[n]);HY[n]=y;P.setY(n,y)}
- }
- P.needsUpdate=true;TERG.computeVertexNormals();g.position.y=Y-.0305;
- const was=(px,pz)=>{const i=Math.floor((px-HM.x0)/HST),j=Math.floor((pz-HM.z0)/HST),u=(px-HM.x0)/HST-i,v=(pz-HM.z0)/HST-j,h=(a,b)=>{const n=hIdx(a,b);return old.has(n)?old.get(n):HY[n]};return h(i,j)*(1-u)*(1-v)+h(i+1,j)*u*(1-v)+h(i,j+1)*(1-u)*v+h(i+1,j+1)*u*v};
- siteHouses((px,pz)=>{const[u,v]=local(px,pz);return marInYard(u,v,60)||(v<-700&&v>-2000&&u>-950&&u<1100)},(px,pz)=>{const e=groundY(px,pz)-was(px,pz);return Math.abs(e)>1e-4?e:0});
- SITE_KEEP.push((px,pz)=>{const[u,v]=local(px,pz);return u>-1150&&u<1300&&v>-1200&&v<950});
- SITE_FACETS.push({box:[-930,1060,-1080,800],at:(u,v)=>[x+(u*C+v*S)*f,z+(-u*S+v*C)*f]});
+ gkLand(g,x,z,sc,{Y,sea:(u,v)=>v<-1200-Math.max(0,u-820)*1.05&&v>-2100&&u>-900&&u<1500,// the shore slants away beyond the end of the quay
+  out:(u,v)=>Math.hypot(Math.max(0,-1080-u,u-1060)*(u<0?1.25:.62),Math.max(0,v-800,-1250-v)*(v<0?.6:1)),fade:470,
+  clear:(u,v)=>marInYard(u,v,60)||(v<-700&&v>-2000&&u>-950&&u<1100),keep:[-1150,1300,-1200,950],facets:[-930,1060,-1080,800]});
+ g.position.y=Y-.0305;
  g.userData.n0=g.children.length;const U=v=>v*f,B=(mt,bx,bz,bw,bd,bh,by=0)=>g.add(mesh(rbox(U(bw),U(bh),U(bd),U(8)),mt,U(bx),.03+U(by),U(bz)));
  g.add(mesh(box(U(1560),.003,U(1180)),SM.conc2,U(-60),.0306,U(-90),false));{const[a,b,c,e]=MARW.quay;B(SM.conc,(a+b)/2,(c+e)/2,b-a,e-c,200,-196)}
  for(const u of MARW.bx)B(SM.clad,u,MARW.bz,MARW.bw,MARW.bd,MARW.bh);{const[u,v,p,q,h]=MARW.gt;B(SM.white,u,v,p,q,h)}{const[u,v,p,q,h]=MARW.st;B(SM.clad,u,v,p,q,h)}

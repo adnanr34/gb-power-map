@@ -3,8 +3,11 @@
  file only holds its layout. `lv` is how close the camera is: 0 the shapes, 1 doors, glazing and pipes, 2 rails, ladders and stairs.
    gkBoiler   heat-recovery boiler in its tall casing, chimney end towards -z       gkStack   steel chimney
    gkIntake   stepped air-intake hoods over the turbine hall                        gkHall    clad hall with parapet
-   gkTrafo    transformer between blast walls, bushings towards -z                  gkTank    storage tank */
-const GKC={foot:0x5b666b,low:0x9aa5a8,mid:0xc3c8c5,pale:0xdcddd6,trim:0xecebe2,roof:0xc4c8c4,cream:0xe2e0d4,ink:0x39444a,steel:0x9aa5a8,shade:0x8d989d,metal:0xd2d7d6,conc:0xbab6a9,yellow:0xd9ab3a,galv:0xb9c0be,pipe:0xc8ccc8,green:0x64876f,brick:0xa5553f,blue:0x3d8dbb,blueD:0x2c6b94,blueL:0x6db3d4};
+   gkTrafo    transformer between blast walls, bushings towards -z                  gkTank    storage tank
+   gkCooler   air-cooled condenser on legs, its fans under a raised deck            gkTwin    one chimney shared by two boilers
+   gkShed, gkOffice, gkYard, gkCars, gkRow, gkWood, gkLamps   the smaller buildings and what stands round them
+ Below those: gkLand levels the ground when the map is built; gkStation turns a layout (gassites.js) into a station. */
+const GKC={hood:0x4797c4,foot:0x5b666b,low:0x9aa5a8,mid:0xc3c8c5,pale:0xdcddd6,trim:0xecebe2,roof:0xc4c8c4,cream:0xe2e0d4,ink:0x39444a,steel:0x9aa5a8,shade:0x8d989d,metal:0xd2d7d6,conc:0xbab6a9,yellow:0xd9ab3a,galv:0xb9c0be,pipe:0xc8ccc8,green:0x64876f,brick:0xa5553f,blue:0x3d8dbb,blueD:0x2c6b94,blueL:0x6db3d4};
 function gkHall(K,lv,{w,d,h,foot=26,rows=[],lit=.65,seed=0,rail=1}){
  const C=GKC;
  if(!lv){K.wall(0,0,w,d,8,0,[[foot,C.foot],[h*.34,C.mid],[h-6,C.pale]]);K.add(K.skin([[h-8,0,0,w/2+3,d/2+3,9],[h+5,0,0,w/2+3,d/2+3,9],[h+5,0,0,w/2-4,d/2-4,7],[h-3,0,0,w/2-5,d/2-5,6]]),C.trim);
@@ -65,7 +68,7 @@ function gkIntake(K,lv,{w,d,y,h,n=4,seed=0}){
    K.bar(0,b+st*.36,d*.2,w-20,st*.72,d*.4,C.ink);
    // hood: a wedge that throws the rain off, its folded ends in a paler blue
    const g=new THREE.BufferGeometry(),X=w/2,A=[b+st*.98,d*.2],B=[b+st*.6,d*.62],D=[b+st*.5,d*.62],E=[b+st*.62,d*.2],q=(a,c,e,f)=>[...a,...c,...e,...a,...e,...f],P=(s,k)=>[s*X,k[0],k[1]];
-   g.setAttribute('position',new THREE.Float32BufferAttribute([...q(P(-1,A),P(-1,B),P(1,B),P(1,A)),...q(P(-1,B),P(-1,D),P(1,D),P(1,B)),...q(P(-1,D),P(-1,E),P(1,E),P(1,D))],3));g.computeVertexNormals();K.add(g,j%2?C.blue:0x4797c4);
+   g.setAttribute('position',new THREE.Float32BufferAttribute([...q(P(-1,A),P(-1,B),P(1,B),P(1,A)),...q(P(-1,B),P(-1,D),P(1,D),P(1,B)),...q(P(-1,D),P(-1,E),P(1,E),P(1,D))],3));g.computeVertexNormals();K.add(g,j%2?C.blue:C.hood);
    const e=new THREE.BufferGeometry();e.setAttribute('position',new THREE.Float32BufferAttribute([...q(P(1,A),P(1,B),P(1,D),P(1,E)),...q(P(-1,E),P(-1,D),P(-1,B),P(-1,A))],3));e.computeVertexNormals();K.add(e,C.blueL)}
   for(const s of[-1,1])K.block(s*(w/2-6),y-24,-d*.1,10,h+20,d*.5,C.blueL,0,3,2)}
  if(lv===1)for(let j=0;j<n;j++){const b=y+j*st;for(let i=0;i<9;i++)K.bar((i-4)*(w-30)/9,b+st*.3,d*.405,2.4,st*.56,3,C.blueL)}
@@ -85,3 +88,125 @@ function gkTank(K,lv,{r,h,col=0xe6e6df}){
  if(!lv){K.tube(0,0,0,r+5,r+5,8,C.conc,28);K.tube(0,8,0,r,r,h-8,col,30,0,true);for(const y of[h*.36,h*.68,h-2])K.tube(0,y,0,r+1.3,r+1.3,3,C.roof,30,0,true);K.add(new THREE.ConeGeometry(r+2,r*.2,30).translate(0,h+r*.1,0),C.cream)}
  if(lv===2){K.ring(0,h+13,0,r-2,1.3,C.yellow,26);for(let j=0;j<12;j++)K.bar((r-2)*Math.cos(j*.5236),h+6,(r-2)*Math.sin(j*.5236),1.8,15,1.8,C.yellow);const m=Math.round(h/5);for(let j=0;j<m;j++){const a=.4+j*(9/r);K.bar((r+5)*Math.cos(a),6+j*5,(r+5)*Math.sin(a),11,2,7,C.steel,0,-a)}}
 }
+function gkCooler(K,lv,{w,d,h,nx,nz}){
+ const C=GKC,T=h+92,X=i=>(i/nx-.5)*(w-16),Z=j=>(j/nz-.5)*(d-16);
+ if(!lv){for(let i=0;i<=nx;i++)for(let j=0;j<=nz;j++)K.bar(X(i),h/2,Z(j),9,h,9,C.galv);K.bar(0,h-4,0,w,10,d,C.steel);
+  // wind walls, then the slanting coolers with a steam pipe along each ridge
+  for(const s of[-1,1]){K.bar(s*(w/2-3),h+46,0,6,92,d,C.pale,1);K.bar(0,h+46,s*(d/2-3),w,92,6,C.pale,1);K.bar(s*(w/2-3),T,0,10,6,d+6,C.trim);K.bar(0,T,s*(d/2-3),w+6,6,10,C.trim)}
+  for(let i=0;i<nx;i++){const x=(i+.5)/nx*w-w/2,q=w/nx/2-3;for(const s of[-1,1])K.add(new THREE.BoxGeometry(5,96,d-18).rotateZ(s*Math.atan2(q,84)).translate(x+s*q/2,h+44,0),0x8e999d,2);K.add(new THREE.CylinderGeometry(9,9,d-14,10).rotateX(Math.PI/2).translate(x,h+92,0),C.metal)}}
+ if(lv===1){for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){const x=(i+.5)/nx*w-w/2,z=(j+.5)/nz*d-d/2,r=Math.min(w/nx,d/nz)*.4;K.tube(x,h-26,z,r,r*.92,18,C.pale,14,0,true);K.add(new THREE.CircleGeometry(r*.9,14).rotateX(Math.PI/2).translate(x,h-24,z),0x2c3438)}
+  const cross=(a,b)=>{K.rod([a[0],10,a[1]],[b[0],h-8,b[1]],2.6,C.steel,3);K.rod([b[0],10,b[1]],[a[0],h-8,a[1]],2.6,C.steel,3)};
+  for(const e of[0,1]){for(let i=0;i<nx;i++)cross([X(i),Z(e*nz)],[X(i+1),Z(e*nz)]);for(let j=0;j<nz;j++)cross([X(e*nx),Z(j)],[X(e*nx),Z(j+1)])}}
+ if(lv===2){const a=w/2+10,b=d/2+10;K.rail([[-a,h,-b],[a,h,-b],[a,h,b],[-a,h,b],[-a,h,-b]],16,C.yellow,52);for(let j=0;j<12;j++)K.bar(w/2+24,j*h/12+6,d*.3-j*9,22,3,12,C.steel)}
+}
+function gkTwin(K,lv,r,H){
+ const C=GKC,P=[H-60,H*.5];
+ if(!lv){K.tube(0,0,0,r*1.15,r*1.06,40,C.conc,26);K.tube(0,36,0,r,r,H-70,C.metal,28,0,true);for(let y=130;y<H-80;y+=100)K.tube(0,y,0,r+1.8,r+1.8,4,C.shade,28,0,true);K.tube(0,H-36,0,r+2,r+2,8,C.shade,28);
+  for(const s of[-1,1]){K.tube(0,H-30,s*r*.46,r*.4,r*.4,30,0x7f8b8f,16,0,true);K.add(new THREE.CircleGeometry(r*.38,16).rotateX(-Math.PI/2).translate(0,H-6,s*r*.46),0x171b1e)}for(const y of P)K.tube(0,y-5,0,r+20,r+20,5,C.shade,24)}
+ if(lv===2){for(const y of P){const L=[];for(let j=0;j<=14;j++)L.push([(r+18)*Math.cos(j*.4488),y,(r+18)*Math.sin(j*.4488)]);K.rail(L,15,C.yellow,44)}for(const q of[-6,6])K.bar(r+6,H/2,q,2,H-60,2,C.steel);for(let j=0;j<H/20-3;j++)K.bar(r+6,30+j*20,0,2,2,11,C.steel)}
+}
+// plain building with roller doors, then windows, along its `face` side (1 front, -1 back)
+function gkShed(K,lv,x,z,w,d,h,col=GKC.pale,roof=GKC.roof,doors=2,face=1){
+ const C=GKC,n=Math.max(1,Math.round(w/60)),q=z+face*d/2;
+ if(!lv){K.wall(x,z,w,d,6,0,[[Math.min(20,h*.25),C.foot],[h-4,col]]);K.block(x,h-6,z,w+9,8,d+9,roof,2,6,3)}
+ if(lv===1)for(let i=0;i<n;i++){const u=x+(i+.5)/n*w-w/2;if(i<doors){K.bar(u,h*.34,q+face,w/n*.62,h*.62,3,0xced1ca);for(let j=0;j<4;j++)K.bar(u,h*(.1+j*.15),q+face*2.6,w/n*.6,2,1.5,C.shade)}else K.panes(u,h*.6,q+face*.6,w/n*.66,h*.26,2,1,'z',x+i,face*.75)}
+}
+function gkOffice(K,lv,x,z,w,d,fl,col){
+ const h=fl*34+10;if(!lv){K.block(x,0,z,w,h,d,col,0,5,3);K.block(x,h-2,z,w+8,7,d+8,GKC.trim,0,5,3);K.block(x-w*.2,h+4,z,w*.25,12,d*.35,GKC.low,1,3,2)}
+ if(lv===1)for(let f=0;f<fl;f++)for(const s of[-1,1]){K.panes(x,24+f*34,z+s*(d/2+.6),w-20,17,Math.round(w/24),1,'z',x+f*9,s*.75);K.panes(x+s*(w/2+.6),24+f*34,z,d-20,17,Math.round(d/24),1,'x',z+f*7,s*.75)}
+}
+// open-air switchgear: gantries with rows of brown insulators under the wires
+function gkYard(K,lv,x,z,w,d,nx,nz){
+ const C=GKC;if(!lv)K.bar(x,1.5,z,w,3,d,0xa7a294);
+ for(let i=0;i<nx;i++){const u=x+(i+.5)/nx*w-w/2,e=w/nx;if(!lv)for(const s of[-1,1]){for(const q of[-1,1])K.bar(u+q*e*.42,62,z+s*d*.42,5,124,5,C.galv);K.bar(u,122,z+s*d*.42,e*.86,6,8,C.galv)}
+  if(lv===1)for(let k=-1;k<2;k++){const v=u+k*e*.26;K.rod([v,116,z-d*.42],[v,116,z+d*.42],1.3,C.steel,3);for(let j=0;j<nz;j++){const c=z+((j+.5)/nz-.5)*d*.76;K.bar(v,18,c,5,36,5,C.galv);K.tube(v,36,c,4.4,3,34,0x7c3f2e,6);K.rod([v,70,c],[v,116,c],1,C.steel,3);for(let m=0;m<2;m++)K.tube(v,44+m*12,c,6.6,6.6,2.4,0x7c3f2e,6)}}}
+ if(lv===1)for(const s of[-1,1])K.rod([x-w*.45,70,z+s*d*.1],[x+w*.45,70,z+s*d*.1],2.2,C.metal,5);
+}
+function gkCars(K,lv,x,z,n,rows=1,gap=54){const c=[0xd8dad6,0xa4473b,0x3f6d91,0x2f3a42,0xe5e2d6,0x7f8f86];if(lv===2)for(let r=0;r<rows;r++)for(let i=0;i<n;i++)if(siteRnd(i*3+r*17+x)>.25)K.car(x+(i-(n-1)/2)*30,z+(r-(rows-1)/2)*gap,c[(i*5+r)%6],Math.PI/2)}
+// trees: scattered over an oval, or along a line of corners (`per` for each 100 of its length)
+const gkTree=(K,x,z,s,t)=>K.tree(x,z,s*(.6+.5*siteRnd(t+.8)),t);
+function gkWood(K,lv,cx,cz,rx,rz,n,seed,s=1){const R=siteRnd;if(!lv)for(let t=seed;t<seed+n;t++){const a=R(t)*6.283,r=Math.sqrt(R(t+.4)),x=cx+rx*r*Math.cos(a),z=cz+rz*r*Math.sin(a);gkTree(K,x,z,s,t);if(t%2)K.bush(x+32*Math.cos(a*3),z+28*Math.sin(a*3),12+8*R(t),t)}}
+function gkRow(K,lv,P,per,wide,seed,s=1){if(!lv)for(let i=1;i<P.length;i++){const[a,b]=[P[i-1],P[i]],L=Math.hypot(b[0]-a[0],b[1]-a[1]),m=Math.round(L*per/100);for(let j=0;j<m;j++){const t=seed+i*97+j,f=(j+siteRnd(t))/m,o=(siteRnd(t+.3)-.5)*wide/L;gkTree(K,a[0]+(b[0]-a[0])*f-(b[1]-a[1])*o,a[1]+(b[1]-a[1])*f+(b[0]-a[0])*o,s,t)}}}
+
+// ---------- ground ----------
+const gkEase=t=>t*t*(3-2*t);
+// inside a polygon grown by m? and how far a point is from its edge
+function gkEdge(P,x,z){let c=false,b=1e9;for(let i=0,j=P.length-1;i<P.length;j=i++){const[ax,az]=P[i],[bx,bz]=P[j];if((az>z)!==(bz>z)&&x<(bx-ax)*(z-az)/(bz-az)+ax)c=!c;const u=bx-ax,v=bz-az,t=clamp(((x-ax)*u+(z-az)*v)/(u*u+v*v),0,1);b=Math.min(b,(ax+u*t-x)**2+(az+v*t-z)**2)}return[c,Math.sqrt(b)]}
+// Bring the land under a station to a level shelf at height Y, and let the sea in where `sea` says (true, or the height of a sloping shore).
+// `apron` keeps the slopes gentle beside a town or a substation. In the station's lengths:
+// `out` how far a point is outside the shelf, `fade` how gently it joins the land round it, `clear` where no house may stand,
+// `keep` and `facets` the boxes [x0, x1, z0, z1] kept free of woods and given small facets in the low-poly style
+function gkLand(g,x,z,sc,{Y,sea,out,fade,clear,keep,facets,apron}){
+ const a=g.rotation.y,C=Math.cos(a),S=Math.sin(a),f=sc/1000,P=TERG.attributes.position,old=new Map();
+ const local=(px,pz)=>{const dx=px-x,dz=pz-z;return[(dx*C-dz*S)/f,(dz*C+dx*S)/f]},spots=apron?PLAZAS.concat(nodeList.map(n=>({x:n.x,z:n.z,R:.17})),SITES.flatMap(q=>{const L=q.x0!==undefined&&(q.x0!==x||q.z0!==z)&&siteLayout(q,q.sc0);return L?[{x:q.x0,z:q.z0,R:L.round||Math.hypot(L.w,L.d)/2}]:[]})):PLAZAS,town=(px,pz,o)=>Math.min(1,...spots.map(q=>clamp((Math.hypot(px-q.x,pz-q.z)-q.R-.02)/(.11+(apron||0)*o),0,1)));
+ const ci=Math.round((x-HM.x0)/HST),cj=Math.round((z-HM.z0)/HST),R=Math.ceil(2.6/HST);
+ for(let j=Math.max(0,cj-R);j<=Math.min(HH-1,cj+R);j++)for(let i=Math.max(0,ci-R);i<=Math.min(HW-1,ci+R);i++){
+  const n=j*HW+i,px=P.getX(n),pz=P.getZ(n),[u,v]=local(px,pz);let y=HY[n];const w=sea&&sea(u,v);
+  if(w)y=Math.min(y,w===true?-.32:w);
+  else if(HB[n]>=80){const o=out(u,v),k=town(px,pz,clamp((o-60)/400,0,1))*(1-gkEase(clamp((o-60)/fade,0,1)));y+=(Y-y)*k}
+  if(y!==HY[n]){old.set(n,HY[n]);HY[n]=y;P.setY(n,y)}
+ }
+ P.needsUpdate=true;TERG.computeVertexNormals();
+ const was=(px,pz)=>{const i=Math.floor((px-HM.x0)/HST),j=Math.floor((pz-HM.z0)/HST),u=(px-HM.x0)/HST-i,v=(pz-HM.z0)/HST-j,h=(a,b)=>{const n=hIdx(a,b);return old.has(n)?old.get(n):HY[n]};return h(i,j)*(1-u)*(1-v)+h(i+1,j)*u*(1-v)+h(i,j+1)*(1-u)*v+h(i+1,j+1)*u*v};
+ siteHouses((px,pz)=>clear(...local(px,pz)),(px,pz)=>{const e=groundY(px,pz)-was(px,pz);return Math.abs(e)>1e-4?e:0});
+ SITE_KEEP.push((px,pz)=>{const[u,v]=local(px,pz);return u>keep[0]&&u<keep[1]&&v>keep[2]&&v<keep[3]});
+ SITE_FACETS.push({box:facets,at:(u,v)=>[x+(u*C+v*S)*f,z+(-u*S+v*C)*f]});
+}
+
+// ---------- a station from its layout ----------
+// D (see gassites.js): col colours; Y height of the ground; pad how far the yard stands above it, inside `edge`; rise extra ground
+// such as a bank; shore [first, last, axis] where the beach runs down into the sea; water; box the painted sheet; yard, roads, paint; solids [x, z, w, d, h, colour, angle]; stacks [x, z, height, radius];
+// lights; and draw(K, lv), called once for each level of detail
+const GK={},gkUnder=[];// gkUnder: is a place inside one of these yards, or under its beach or water? Cables are out of sight there
+const gkTint=(D,f)=>{const was={...GKC};Object.assign(GKC,D.col);try{return f()}finally{Object.assign(GKC,was)}};
+// height of the beach above the sea at a place, or nothing where there is no beach
+const gkBeach=(D,f)=>(x,z)=>{if(!D.shore)return;const[a,b,k]=D.shore,t=k?x:z,o=k?z:x;if(t>a&&Math.abs(o)<1130)return D.Y/f+D.pad-(D.Y/f+D.pad+70)*Math.min(1,(t-a)/(b-a))**1.15};
+// shapes standing at an angle, cut into upright pieces for the shading
+const gkSolid=D=>D.solids.flatMap(([x,z,w,d,h,c,a])=>{if(!a)return[[x,z,w,d,h]];const q=Math.min(w,d),L=Math.max(w,d)-q,n=1+Math.ceil(L/q),[u,v]=w>d?[Math.cos(a),-Math.sin(a)]:[Math.sin(a),Math.cos(a)];return Array.from({length:n},(_,i)=>{const t=n>1?(i/(n-1)-.5)*L:0;return[x+u*t,z+v*t,q*.8,q*.8,h]})});
+const gkRise=D=>(x,z)=>{const[i,d]=gkEdge(D.edge,x,z);return(D.pad&&i?D.pad*Math.min(1,d/14):0)+(D.rise?D.rise(x,z,i,d):0)};
+function gkSimple(D,g,x,z,sc,em){return gkTint(D,()=>{
+ const f=sc/1000,U=v=>v*f,p=D.pad||0,B=gkBeach(D,f),m=c=>gkMat[c]=gkMat[c]||toy(c);
+ gkLand(g,x,z,sc,{Y:D.Y,apron:.3,sea:(u,v)=>{if(D.water&&D.water.some(([a,b,c,e])=>u>a-200&&u<b+200&&v>c-200&&v<e+60))return D.Y-.02;const b=B(u,v);if(b!==undefined&&(D.shore[2]?u:v)<1900)return Math.min(D.Y,b*f-p*f)-.05*clamp(((D.shore[2]?u:v)-D.shore[0])/250,0,1)},out:(u,v)=>Math.hypot(Math.max(0,Math.abs(u)-1080),Math.max(0,Math.abs(v)-980)),fade:D.fade||420,clear:(u,v)=>{const[i,d]=gkEdge(D.edge,u,v);return i||d<60||(B(u,v)!==undefined&&(D.shore[2]?u:v)<1700)||(D.water&&D.water.some(([a,b,c,e])=>u>a-50&&u<b+50&&v>c-50&&v<e+50))},keep:[-1200,1200,-1150,1100],facets:[-1000,1000,-900,900]});
+ const ca=Math.cos(g.rotation.y),sa=Math.sin(g.rotation.y);gkUnder.push((px,pz)=>{const a=(px-x)/f,b=(pz-z)/f,u=a*ca-b*sa,v=b*ca+a*sa;return gkEdge(D.edge,u,v)[0]||B(u,v)!==undefined&&(D.shore[2]?u:v)<D.shore[1]||!!D.water&&D.water.some(([a,b,c,e])=>u>a&&u<b&&v>c-40&&v<e+1)});
+ g.position.y=D.Y+U(p)-.0305;g.userData.n0=g.children.length;
+ const s=new THREE.Shape(D.edge.map(([a,b])=>new THREE.Vector2(U(a),-U(b))));g.add(mesh(new THREE.ExtrudeGeometry(s,{depth:U(p+12),bevelEnabled:false}).rotateX(-Math.PI/2),SM.conc2,0,.0306-U(p+12),0,false));
+ for(const[a,b,w,d,h,c,t]of D.solids){const o=mesh(rbox(U(w),U(h),U(d),U(8)),c?m(c):SM.clad,U(a),.03,U(b));o.rotation.y=t||0;g.add(o)}
+ for(const[a,b,H,r,n]of D.stacks){stack(g,SM.white,U(a),.03,U(b),U(r),U(H),1,SACC.gas);for(let i=0;i<(n||1);i++)em(U(a),U(H)+.03,U(b),.35)}
+ trees(g,D.trees.map(([a,b])=>[U(a),U(b)]),sc);return U(Math.max(...D.stacks.map(q=>q[2])))})}
+const gkMat={};
+function gkPaint(D){
+ const[x0,x1,z0,z1]=D.box,W=x1-x0,H=z1-z0,N=Q.lvl>=2?640:1280,q=N/W,cv=document.createElement('canvas'),R=siteRnd;cv.width=N;cv.height=Math.round(H*q);
+ const c=cv.getContext('2d');c.setTransform(q,0,0,q,-x0*q,-z0*q);c.lineCap=c.lineJoin='round';const b=siteBrush(c,q),Y=D.yard||D.edge,line=(P,w,col)=>{b.line(P,50);b.stroke(col,w)};
+ b.soft('rgba(138,160,84,.92)',70,()=>c.fillRect(x0+130,z0+130,W-260,H-260));
+ for(let i=0;i<500;i++){c.fillStyle=['rgba(96,128,58,.24)','rgba(176,184,104,.26)','rgba(120,150,70,.26)'][i%3];c.beginPath();c.ellipse(x0+W*R(i+.1),z0+H*R(i+.6),16+40*R(i),8+20*R(i+.3),R(i)*3,0,6.283);c.fill()}
+ if(D.paint)D.paint(c,b);
+ b.soft('rgba(160,152,112,.8)',30,()=>{b.blobby(Y);c.fill()});b.blobby(Y);c.fillStyle='#b9b4a5';c.fill();c.save();b.blobby(Y);c.clip();for(let i=0;i<4500;i++){c.fillStyle=['rgba(222,217,200,.34)','rgba(96,92,82,.2)','rgba(146,150,110,.16)'][i%3];const s=3+R(i)*6;c.fillRect(x0+W*R(i+.3),z0+H*R(i+.7),s,s*.8)}c.restore();
+ if(D.lawn)for(const[x,z,w,d]of D.lawn)b.soft('rgba(143,166,88,1)',14,()=>c.fillRect(x-w/2,z-d/2,w,d));
+ for(const[w,...P]of D.roads)line(P,w+11,'#cbc6b6');for(const[w,...P]of D.roads)line(P,w,'#73767a');c.setLineDash([22,28]);c.lineCap='butt';for(const[,...P]of D.roads)line(P,3.2,'#e6e2d2');c.setLineDash([]);
+ for(const[u,al]of[[80,.32],[26,.4]])for(const[x,z,w,d,h,,a]of D.solids)b.soft(`rgba(30,34,38,${al})`,u*Math.min(1,.35+h/300),()=>{c.save();c.translate(x,z);c.rotate(-(a||0));c.fillRect(-w/2,-d/2,w,d);c.restore()});
+ // dissolve into the land at the edges
+ c.globalCompositeOperation='destination-out';for(const[a,e,o,s,k,t]of[[x0,x0+190,x0,z0,190,H],[x1,x1-190,x1-190,z0,190,H]]){const G=c.createLinearGradient(a,0,e,0);G.addColorStop(0,'#000');G.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=G;c.fillRect(o,s,k,t)}
+ for(const[a,e,s]of[[z0,z0+170,z0],[z1,z1-170,z1-170]]){const G=c.createLinearGradient(0,a,0,e);G.addColorStop(0,'#000');G.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=G;c.fillRect(x0,s,W,170)}
+ if(D.shore&&!D.shore[2])for(const k of[-1,1]){const G=c.createLinearGradient(k*850,0,k*1010,0);G.addColorStop(0,'rgba(0,0,0,0)');G.addColorStop(1,'#000');c.fillStyle=G;c.fillRect(k>0?850:x0,D.shore[0]+40,k>0?x1-850:-850-x0,z1)}
+ const t=new THREE.CanvasTexture(cv);t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+ return new THREE.MeshStandardMaterial({map:t,transparent:true,depthWrite:false,roughness:.95,envMapIntensity:.05,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
+}
+// from far away: the same outlines, without the parts nobody could see
+function gkFar(K,D){
+ const C=GKC;for(const[x,z,w,d,h,c,a]of D.solids)K.turn(x,z,a||0,()=>K.bar(0,h/2,0,w,h,d,c||C.pale));
+ for(const[x,z,H,r]of D.stacks){K.tube(x,0,z,r,r,H,C.metal,10,0,true);for(const y of[H-92,H-34])K.tube(x,y-6,z,r+17,r+17,8,C.shade,10)}
+ for(const[x,z,q]of D.wood)K.add(new THREE.IcosahedronGeometry(33*q,0).translate(x,K.land(x,z)+44*q,z),0x5d8a3c,-1);
+}
+function gkPrepare(s,parts,D){
+ const bands=merge(D.stacks.map(([x,z,H,r])=>new THREE.CylinderGeometry(r+1.6,r+1.6,46,28).translate(x,H-119,z)));bands.scale(.001,.001,.001);parts.push(['fuel',bands]);
+ // trees keep clear of the line that leaves for the grid
+ D.wood=[];const n=NI[s.n],f=s.sc/1000,loc=(x,z)=>{const v=s.group.worldToLocal(new THREE.Vector3(x,s.group.position.y,z));return[v.x/f,v.z/f]},[ax,az]=loc(...joinStart(s,n)),[bx,bz]=loc(n.x,n.z),L=Math.hypot(bx-ax,bz-az)||1;
+ const clear=(x,z)=>{const t=clamp(((x-ax)*(bx-ax)+(z-az)*(bz-az))/L/L,0,1);return Math.hypot(ax+(bx-ax)*t-x,az+(bz-az)*t-z)<75};
+ const layer=lv=>K=>gkTint(D,()=>{const T=K.tree;K.tree=(x,z,q,t)=>{if(clear(x,z))return;D.wood.push([x,z,q]);T(x,z,q,t)};D.draw(K,lv);if(lv===1)for(const[x,z,a]of D.lamps)K.lamp(x,z,a)});
+ const p=sitePlace(s,gkSolid(D),[['buildings',24,layer(1),true],['equipment',14,layer(2),false]]),low=p.land,rise=gkRise(D),beach=gkBeach(D,f);p.land=(x,z)=>{const b=beach(x,z);return b===undefined?low(x,z)+rise(x,z):Math.max(low(x,z),p.sea+b)};
+ const g=siteGroup(p,s.name+' site'),[x0,x1,z0,z1]=D.box,ground=new THREE.Mesh(siteSheet(p.land,x0,z0,x1-x0,z1-z0,D.fine||54,D.fine||50,3,y=>y<p.sea-30),gkPaint(D));ground.receiveShadow=true;ground.renderOrder=-2;g.add(ground);
+ for(const[a,b,c,e]of D.water||[]){const G=siteSheet(()=>p.sea+D.Y/f,a,c,b-a,e-c,24,24,4),P=G.attributes.position,A=[],L=Math.max(b-a,e-c);for(let i=0;i<P.count;i++){const t=b-a>e-c?(P.getX(i)-a)/L:(P.getZ(i)-c)/L;A.push(1,1,1,gkEase(clamp(Math.min(t,1-t)*7,0,1)))}G.setAttribute('color',new THREE.Float32BufferAttribute(A,4));const w=new THREE.Mesh(G,gkWater());w.receiveShadow=true;w.renderOrder=-1;w.name='water';g.add(w)}
+ const near=new THREE.Group(),far=new THREE.Group();far.visible=false;g.add(near,far);siteLayer(p,near,layer(0),true);siteLayer(p,far,K=>gkTint(D,()=>gkFar(K,D)),true);p.swap=[near,far,34];if(D.water)p.tick=()=>gkWater().color.setHex(0x2f86ad).multiplyScalar(1-.72*U_NIGHT.value);HEROS.meshes.push(...g.children.filter(o=>o.isMesh),...near.children,...far.children);
+}
+let gkW=null;const gkWater=()=>gkW=gkW||new THREE.MeshStandardMaterial({color:0x2f86ad,roughness:.22,envMapIntensity:.5,vertexColors:true,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
+function gkStation(key,name,D){GK[name]=D;D.lights=D.lamps.slice(0,7);DRAWN[key]={em:D.stacks.flatMap(([x,z,H,r,n])=>n?[-1,1].map(i=>[x,z+i*r*.46,H]):[[x,z,H]]),lights:D.lights,prepare:(s,parts)=>gkPrepare(s,parts,D)}}

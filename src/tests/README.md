@@ -47,7 +47,7 @@ Each script takes `width height tag`. It writes screenshots to `src/tests/out/` 
 | `menu_return.js` | ☰ → Main menu mid-journey, restoring settings, and axe |
 | `widths.js` | Eight screen widths, every journey moment: nothing runs off the side (`node widths.js live.json`; about two minutes) |
 | `settings_a11y.js` | Settings in the menu and panel, axe, Tab trap, Esc |
-| `pembroke.js` | The stations drawn by script: detail levels, steam, chimney lights and the gas filter (`node pembroke.js`, then `node pembroke.js Staythorpe`, which also checks the river runs downhill and no house stands in the yard, and `node pembroke.js Marchwood`, which checks the yard is level, there's water at the quay and the plain copy takes over at a distance) |
+| `pembroke.js` | The stations drawn by script: detail levels, steam, chimney lights and the gas filter (`node pembroke.js`, then `node pembroke.js Staythorpe`, which also checks the river runs downhill and no house stands in the yard, and `node pembroke.js Marchwood`, which checks the yard is level, there's water at the quay and the plain copy takes over at a distance; `Shoreham`, `Yarmouth`, `Coryton` and `Langage` check the same things for the stations built from a layout in `gassites.js`) |
 | `sizes.js` | Sites don't overlap, stand on land and stay near their real places; solar farms keep all their panels; near-miss taps; how close the camera goes (quick) |
 | `joins.js` | Every line, cable and working site reaches its substation, lines end on the equipment, and no substation is hidden inside a station (`node joins.js`; add `v` to list the substations that were moved; quick) |
 | `perf.js` | Triangles and draw calls against the speed budget in ROADMAP.md |

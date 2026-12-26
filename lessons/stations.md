@@ -8,6 +8,15 @@ Read this before changing a station, its ground, the size of things, or the line
 - Shared parts for gas stations are in `gaskit.js`; `marchwood.js` shows how to use them. Register a scripted station in `DRAWN` (`sitekit.js`) with its chimneys, lights and draw function, and in `HERO`.
 - A new scripted station needs a plain copy for a distance (`p.swap` in `sitekit.js`): about 32,000 triangles each would add up over 20 stations.
 - The ordinary gas stations turn themselves by a chance number. A script that replaces one must set its own direction, or it faces the wrong way: Marchwood's harbour was first dug into a hillside.
+- An ordinary gas station is now a layout in `gassites.js`, turned into a station by `gkStation` (`gaskit.js`): fence line, roads, solid shapes, chimneys, water, beach and small parts. Copy one of those, not `marchwood.js`. Four of them cost about 10 KB compressed.
+- Chimney places in a layout must match where `gkBoiler` puts them (its chimney is off centre, and turning moves it), or the steam and orange band float beside the chimney. Look at each one closely.
+- Lowering a station's ground can lift or drop its neighbours. Compare the height of every site and substation with the old build: Coryton's shelf first raised Thurrock battery.
+- While sites are being built, later ones have only their planned place and size (`x0`, `z0`, `sc0`). Using `x` or `sc` gave an empty number, and the whole map failed to start.
+- A beach needs its own smooth slope (`shore`), with the ground below it cut a little deeper. Draped straight over the land it comes out ragged.
+- Turned buildings and straight roads don't mix by eye: painted roads ran through the halls at Coryton and Langage and looked fine from above. `pembroke.js <station>` now checks every road and corner in a layout.
+- Cables from the sea are drawn with points 0.6 apart, wider than a dock, so one hung in the air across Shoreham's. Near these yards they get closer points and stay below the yard, beach and dock (`gkUnder`).
+- When a station gets its real chimneys, check the About panel's words about chimneys and size.
+- The saved figures can say a station is off, so a test for steam must set its output first.
 - Look at a new station in all three map styles. The low-poly style's facets are 0.75 across, and flooded Marchwood's yard; `SITE_FACETS` gives a waterside site its own small ones.
 - Before drawing a real station, look at the site plan in its environmental permit (often on the last pages) and at real photographs. Staythorpe was built once from the permit's words alone, with the wrong layout, and had to be rebuilt.
 - To draw something at an angle, use `K.turn(x,z,angle,draw)` in `sitekit.js`: draw it round 0, 0 as if it faced the front. Add a row of small `solids` for its shading, because those can't be turned.
