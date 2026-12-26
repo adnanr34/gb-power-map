@@ -1,6 +1,6 @@
 # Phase 5 plan: infrastructure
 
-Status: **approved by the owner on 25 December 2026, starting with stage 1.** Stage 1 was published as v0.19.4. The owner brought stage 2 forward, ahead of v1.0, and chose the Marchwood design from pictures. The owner was sent a private version of the pilot, then approved it for publication as v0.19.5. The other gas stations still need their own go-ahead. The first group of four (Shoreham, Great Yarmouth, Coryton and Langage) was approved from pictures and is published: it's live in v0.20.0-rc.4. Designs for a second group (Seabank, Didcot B, Saltend and Little Barford) are drawn and await the owner's sign-off: see [design/gas-group-2](design/gas-group-2/README.md). Each later stage still needs the owner's go-ahead, and each release needs explicit permission to publish, as [TEAM.md](TEAM.md) says.
+Status: **approved by the owner on 25 December 2026, starting with stage 1.** Stage 1 was published as v0.19.4. The owner brought stage 2 forward, ahead of v1.0, and chose the Marchwood design from pictures. The owner was sent a private version of the pilot, then approved it for publication as v0.19.5. The other gas stations still need their own go-ahead. The first group of four (Shoreham, Great Yarmouth, Coryton and Langage) was approved from pictures and is published: it's live in v0.20.0-rc.4. Designs for a second group (Seabank, Didcot B, Saltend and Little Barford) were approved from pictures on 26 December 2026 and aren't built yet: see [design/gas-group-2](design/gas-group-2/README.md). Each later stage still needs the owner's go-ahead, and each release needs explicit permission to publish, as [TEAM.md](TEAM.md) says.
 
 ## The goal
 Every piece of Britain's electricity system on the map looks like what it is, sits in its landscape and visibly joins the grid.
@@ -44,7 +44,7 @@ Roadmap items 42 and 66. The v1.0 goal needs both.
 **Done when:** the test finds no gaps, and the owner can follow a line from any working station to the grid. The map must not feel crowded again: compare it with v0.19.3 from the same camera positions.
 
 ### Stage 2. The gas family (after v1.0)
-- **Done so far:** Marchwood, then a first group of four, built from layouts in `gassites.js`. The other 15 ordinary stations remain, four of which have [designs awaiting sign-off](design/gas-group-2/README.md).
+- **Done so far:** Marchwood, then a first group of four, built from layouts in `gassites.js`. The other 15 ordinary stations remain, four of which have [approved designs](design/gas-group-2/README.md).
 - Build a kit from what Pembroke and Staythorpe taught us, with about three layouts for large, medium and small stations.
 - Pilot one ordinary station, then apply the kit to the remaining 20.
 - Include the "more solid, less like plastic" trial (item 112) in the pilot, shown as before-and-after pictures.

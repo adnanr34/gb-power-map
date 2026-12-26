@@ -1,13 +1,13 @@
 # Gas stations, second group: designs and measurements
 
-Seabank, Didcot B, Saltend and Little Barford. **Status: pictures awaiting the owner's sign-off.** Nothing here is loaded by the map.
+Seabank, Didcot B, Saltend and Little Barford. **Status: the owner approved the pictures on 26 December 2026,** including Didcot B's round chimneys and Little Barford's estimated 64 m height. Next: a private version. Nothing here is loaded by the map yet.
 
 ![The four designs](sheet.jpg)
 
 ## What's in this folder
 | File | What it is |
 |---|---|
-| `sheet.jpg` | The pictures to approve |
+| `sheet.jpg` | The approved pictures |
 | `parts.js` | New shared parts, to join `src/parts/gaskit.js` |
 | `sites.js` | The four layouts, to join `src/parts/gassites.js` |
 | `trial.py` | Makes `trial.html` (git-ignored), a private copy of the map with the four stations |
