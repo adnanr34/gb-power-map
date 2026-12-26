@@ -8,6 +8,8 @@ Set up on 2026-12-23 at the owner's request. The team checks the direction at th
 
 ChatGPT/Codex leads product planning, creative direction, interface design, storytelling and Future Network research. Claude Code leads infrastructure models, landscape, architecture, data integration and performance. Either can build within the agreed scope. The Product Owner decides scope, design, spending, rollout, merge and publication.
 
+**Owner decision on testing.** This is a personal learning project that the owner may share later. The owner is the primary user. Outside feedback is welcome whenever available, with no minimum number of participants. No release, including v1.0, depends on recruiting visitors. This supersedes older testing plans. Keep technical checks, simulated walkthroughs and publication approvals in place. Report simulated findings separately from observations of people using the map.
+
 ### Parallel work on Phases 1, 5 and 6
 
 - **Phase 1 · ChatGPT/Codex** owns the interface, navigation and opening experience. The approved prototype name is **What Powers the UK?** Its electricity figures currently cover Great Britain. Keep that coverage clear until Northern Ireland is included.
@@ -80,7 +82,6 @@ It's ready when:
 - [x] the journey is finished, from the kitchen and back to it (v0.19.0)
 - [ ] people can select what they meant to: at least 90% of taps and clicks right (it was 63% of taps on v0.17.1) (v0.20.0)
 - [ ] lines and cables join up and can be seen (v0.20.0)
-- [ ] three to five real people have tried it, and what tripped them up is fixed
 - [ ] checks A, B and C all pass on the same version
 
 ## The start meeting (before any building)

@@ -1,0 +1,158 @@
+/* Map tools share the exploration palette and keep the current map visible. */
+body:not(.touring) :is(.drawer,#sky,#wpanel,#icpanel,#experiments,#hamMenu){
+ --ink:var(--forest);--mute:var(--slate);--line:var(--rule);--card:var(--paper);
+ color:var(--forest);background:var(--paper);box-shadow:var(--lift);border-radius:24px;
+ padding:15px 18px 18px;overscroll-behavior:contain;overflow-wrap:anywhere
+}
+body:not(.touring) :is(.drawer,#sky,#wpanel,#icpanel):not(.sheet){
+ width:min(400px,100vw - 24px);max-height:calc(100dvh - var(--pt,86px) - 26px);z-index:6
+}
+body:not(.touring) #icpanel:not(.sheet){width:min(360px,100vw - 24px);max-height:calc(100dvh - 200px)}
+body:not(.touring) :is(.drawer,#sky,#wpanel,#icpanel) .head{display:flex;gap:6px;margin:0 0 10px;align-items:center}
+body:not(.touring) :is(.drawer,#sky,#wpanel,#icpanel) h2,#experiments #expTitle{
+ font:600 1.43rem/1.12 var(--round)!important;display:flex;align-items:center;gap:10px;letter-spacing:-.015em
+}
+.mapSymbol{width:32px;height:32px;padding:6px;background:var(--fern);color:var(--leaf);border-radius:50%;flex:none;pointer-events:none}
+body:not(.touring) :is(.drawer,#sky,#wpanel,#icpanel) [data-close],#experiments form button{
+ flex:none;width:44px;height:44px;padding:0;border-radius:50%;background:transparent;color:var(--ink);font:700 1.45rem Nunito,system-ui;box-shadow:none
+}
+body:not(.touring) :is(.drawer,#sky,#wpanel,#icpanel) .grab{touch-action:none;background:var(--paper);z-index:2}
+body:not(.touring) :is(.drawer,#sky,#wpanel,#icpanel) .grab:before{background:var(--slate);opacity:.5;height:4px;width:36px}
+body:not(.touring) :is(.drawer,#sky,#wpanel,#icpanel,#experiments,#hamMenu) :focus-visible{
+ outline:3px solid #d48814;outline-offset:-2px
+}
+body:not(.touring) :is(.drawer,#sky,#wpanel,#icpanel) a{color:var(--leaf);text-decoration:underline}
+body:not(.touring) #hamMenu{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:min(368px,100vw - 20px);gap:6px;padding:16px
+}
+body:not(.touring) #hamMenu strong{grid-column:1/-1;padding:0 4px 5px}
+body:not(.touring) #hamMenu button{
+ display:flex;align-items:center;gap:7px;padding:7px 5px;border:0;border-radius:16px;line-height:1.15;
+ color:var(--forest);font-size:.93rem;white-space:normal;min-height:52px
+}
+body:not(.touring) #hamMenu button::after{display:none}
+body:not(.touring) #hamMenu #hmTour{
+ grid-column:1/-1;background:#ffca51;color:#153936;padding:10px;font:600 1.15rem var(--round);margin-bottom:4px
+}
+#hmTour .mapSymbol{background:#fff1b2;color:#103b3c}
+body:not(.touring) #hamMenu #hmTour::after{display:block;content:'→';margin-left:auto;padding-right:6px}
+#hamMenu :is(#hmWind,#hmText) .mapSymbol{background:#cce9fa;color:#19536a}
+#hamMenu :is(#hmScen,#hmAbout) .mapSymbol{background:#efdffd;color:#643983}
+#hamMenu :is(#hmShare,#hmHelp) .mapSymbol{background:#ffe1c4;color:#884120}
+body:not(.touring):has(#hamMenu:not([hidden])) #bar{visibility:hidden}
+body:not(.touring) :is(#sky .lab,#setBody h4,#wlSetBody h4){font:800 .86rem Nunito,system-ui;color:var(--leaf);margin:12px 0 6px}
+body:not(.touring) :is(#todSeg,#wxGrid,#layers .ltabs,#scen){
+ background:transparent;padding:0;gap:6px;grid-template-columns:repeat(4,minmax(0,1fr))
+}
+body:not(.touring) :is(#todSeg,#wxGrid,#layers .ltabs,#scen,.mini) button{
+ background:var(--fern);color:var(--forest);border-radius:14px;box-shadow:none;
+ font:800 .86rem/1.2 Nunito,system-ui;white-space:normal;min-height:44px;border:0
+}
+body:not(.touring) :is(#todSeg,#wxGrid) button{gap:6px;min-height:65px;padding:8px 2px}
+body:not(.touring) :is(#todSeg,#wxGrid) svg{width:27px;height:27px}
+body:not(.touring) :is(#todSeg,#wxGrid,#scen,#layers .ltabs) button:is([aria-checked=true],[aria-pressed=true],[aria-selected=true]){
+ background:#ffce62;color:#153936;box-shadow:inset 0 -3px #90541726
+}
+body:not(.touring) :is(#todSeg,#wxGrid,#scen,#layers .ltabs,.mini) button:hover{box-shadow:inset 0 0 0 2px var(--slate)}
+body:not(.touring) :is(#wxNote,#liteWhy,#help p.note){font-size:.875rem;color:var(--slate);margin:14px 0 0;line-height:1.45}
+body:not(.touring) #layers .ltabs{grid-template-columns:1fr 1fr 1.35fr}
+#layers .mini button{min-width:44px;padding:6px 10px}
+#layers .mini{margin-bottom:8px}
+body:not(.touring) #layers .chips{gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
+body:not(.touring) #layers .chips.one{grid-template-columns:1fr}
+body:not(.touring) #layers .chip{
+ border-radius:15px;box-shadow:inset 0 0 0 1px var(--rule);padding:7px;min-height:54px;
+ background:transparent;color:var(--slate);white-space:normal
+}
+body:not(.touring) #layers .chip[aria-pressed=true]{background:var(--fern);color:var(--forest);box-shadow:none}
+#layers .chip .fuel{display:grid;width:31px;overflow:visible}
+#layers .chip small{color:var(--slate);font-size:.78rem;margin-top:2px}
+#layers .chip[aria-pressed=false] .fuel{filter:grayscale(1);opacity:.55}
+#layers .chip[aria-pressed=false]>span:last-child{text-decoration:line-through}
+body:not(.touring) :is(#setBody,#wlSetBody,#layers) .tg{
+ font:800 .96rem/1.24 Nunito,system-ui;min-height:50px;padding:10px 0;gap:8px;border-bottom:1px solid var(--line)
+}
+:is(#setBody,#wlSetBody) .tg:has(select){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,43%)}
+:is(#setBody,#wlSetBody) .tg small{font:600 .84rem/1.3 Nunito,system-ui;color:var(--mute);margin-top:3px}
+:is(#setBody,#wlSetBody) select{width:100%;min-height:44px;font:800 .9rem Nunito,system-ui;background:var(--fern);color:var(--forest);padding:6px;border:0;border-radius:12px}
+#welcome .wlpage{--fern:#e6efdf;--leaf:#096657;--forest:#153936}
+body:not(.touring) :is(#setBody,#wlSetBody,#layers) .switch{background:#74847f;flex:none}
+body:not(.touring) :is(#setBody,#wlSetBody,#layers) .switch:checked{background:#087359;box-shadow:0 0 0 2px var(--fern)}
+body:not(.touring) :is(#setBody,#wlSetBody) #tvBtn,#help #tourBtn,#experiments #expDone{
+ width:100%;max-width:none;border-radius:22px;background:#ffca51;color:#153936;font:800 .95rem Nunito,system-ui;
+ min-height:46px;padding:10px 14px;box-shadow:none;margin:10px 0 0;white-space:normal
+}
+body:not(.touring) :is(#about,#help,#wlAboutBody) details{border:0;border-bottom:1px solid var(--line);padding:0}
+body:not(.touring) :is(#about,#help,#wlAboutBody) summary{font:600 1.04rem/1.28 var(--round);padding:14px 2px;color:var(--ink)}
+body:not(.touring) :is(#about,#help,#wlAboutBody) :is(p,li){font-size:.91rem;line-height:1.48}
+body:not(.touring) #help kbd,body:not(.touring) #help .tvopen{background:var(--fern);color:var(--forest)}
+body:not(.touring) #experiments{max-height:88dvh;width:min(436px,100vw - 20px);padding:20px;overflow:auto}
+#experiments #expTitle{min-height:44px}
+#experiments #hudBody{overflow:visible;max-height:none;padding:0;margin:0}
+#experiments p{font-size:.93rem;line-height:1.45}
+#experiments #scen{grid-template-columns:repeat(2,minmax(0,1fr))}
+#experiments #scen button{padding:10px 7px;min-height:58px;font-size:.98rem}
+#experiments #whatif{grid-template-columns:1fr;gap:8px;padding:8px 0}
+#experiments .sl span{font:800 .95rem Nunito,system-ui;color:var(--ink)}
+#experiments .sl input{width:100%;height:32px;accent-color:var(--leaf)}
+#experiments #expDone{background:#103b3c;color:#fffcf1}
+.afterDark #experiments #expDone{background:#c1f5dd;color:#153936}
+body:not(.touring) #bar:has(#rp:not([hidden])):has(#energy[hidden]){padding:14px 18px;background:var(--paper);color:var(--forest);--ink:var(--forest);--mute:var(--slate)}
+body:not(.touring) #rp:not([hidden]){
+ grid-template-columns:auto minmax(0,1fr) auto auto;
+ grid-template-areas:"title title time close" "play track track latest" "note note note mix";
+ border:none;gap:6px 10px;padding:0;margin:0
+}
+#replayTitle{grid-area:title;font:600 1.3rem/1.1 var(--round)}
+body:not(.touring) #rp #rpTime{grid-area:time;color:var(--leaf);font-size:1rem;min-width:0}
+body:not(.touring) #rp #rpClose{grid-area:close;color:inherit;background:transparent;box-shadow:none}
+body:not(.touring) #rp #rpPlay{grid-area:play;width:44px;height:44px;color:#153936;background:#ffca51;box-shadow:none}
+body:not(.touring) #rpTrack{grid-area:track}
+body:not(.touring) #rp #rpLive{grid-area:latest;min-height:44px;border-radius:20px;background:var(--fern);color:var(--forest);box-shadow:none}
+body:not(.touring) #rp #rpNote{grid-area:note;font-size:.85rem}
+body:not(.touring) #rp #replayMix{grid-area:mix;min-height:44px;background:var(--fern);color:var(--leaf);border-radius:22px;box-shadow:none}
+@media(max-width:700px){
+ body:not(.touring) :is(.drawer,#sky,#wpanel,#icpanel).sheet,body:not(.touring) #hamMenu,body:not(.touring) #experiments{
+  position:fixed;left:10px!important;right:10px;top:auto!important;bottom:max(10px,env(safe-area-inset-bottom))!important;
+  max-height:calc(100dvh - 104px)!important;width:auto;margin:auto;padding:0 14px 14px;z-index:8;overflow:auto
+ }
+ body:not(.touring) #hamMenu,body:not(.touring) #experiments{padding-top:20px}
+ body:not(.touring) :is(#hamMenu,#experiments)::before{content:"";position:absolute;top:8px;left:calc(50% - 18px);width:36px;height:4px;border-radius:4px;background:var(--slate);opacity:.55}
+ body:not(.touring) #bar:has(#rp:not([hidden])):has(#energy[hidden]){padding:10px 12px}
+ body:not(.touring) #rp:not([hidden]){grid-template-areas:"title title title close" "time time time time" "play track track latest" "note note note mix";gap:3px 7px}
+ body:not(.touring) #rp #rpTime{text-align:left}
+}
+#experiments .sl output{color:var(--leaf)}
+body:not(.touring) :is(#settings,#about,#help,#sky,#layers,#wpanel,#experiments,#hamMenu,#wlSetBox,#rp){
+ container:tools / inline-size
+}
+@container tools (width < 19rem){
+ body:not(.touring) #sky :is(#todSeg,#wxGrid){grid-template-columns:repeat(2,minmax(0,1fr))}
+ body:not(.touring) #layers .chips{grid-template-columns:1fr}
+ body:not(.touring) #layers .ltabs{grid-template-columns:1fr 1fr}
+ #layers .ltabs button:last-child{grid-column:1/-1}
+}
+@container tools (width < 16rem){
+ body:not(.touring) #hamMenu button{grid-column:1/-1}
+ :is(#setBody,#wlSetBody) .tg:has(select){grid-template-columns:1fr}
+ body:not(.touring) #experiments #scen,body:not(.touring) #layers .ltabs{grid-template-columns:1fr}
+ #layers .mini{flex-wrap:wrap}
+ #layers .mini span.note{flex-basis:100%!important}
+ #wpanel .wtop{flex-wrap:wrap}
+ body:not(.touring) #rp #rpNote,body:not(.touring) #rp #replayMix{grid-column:1/-1;grid-row:auto}
+ body:not(.touring) #rp #rpLive{grid-column:1/-1;grid-row:auto}
+ body:not(.touring) #rpTrack{grid-column:2/-1}
+ body:not(.touring) #rp #rpTime{grid-column:1/-1;grid-row:2}
+ #replayTitle{font-size:1.02rem}
+}
+@media(min-width:1000px){
+ /* Keep the centre clear while trying weather and layer changes. */
+ body:not(.touring) :is(.drawer,#sky,#wpanel):not(.sheet){
+  right:20px;left:auto;max-height:calc(100dvh - var(--pt,84px) - 120px)
+ }
+ body.paned #magnify{visibility:hidden}
+}
+@media(min-width:1000px) and (max-height:620px){
+ body:not(.touring) :is(.drawer,#sky,#wpanel):not(.sheet){max-height:calc(100dvh - var(--pt,84px) - 20px)}
+ body.paned #bar{visibility:hidden}
+}

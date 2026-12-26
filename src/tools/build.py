@@ -21,7 +21,7 @@ import re
 for pat in [r"const pip=\(x,z,poly\).*\n", r"const onLand=.*\n", r"const elev=.*\n"]:
     t, n = re.subn(pat, '', t, count=1)
 t = t.replace('/*DATA*/', part('hmap.js') + part('data.js') + part('placenames.js')).replace('/*LIVE*/', part('bmu.js') + part('live.js') + part('replay.js') + part('carbon.js') + part('share.js') + part('textview.js') + part('lite.js'))
-t = part('head.html') + t[t.index('<script src="https://cdnjs'):]
+t = part('head.html').replace('</style>', part('explore.css') + part('opening.css') + part('controls.css') + part('journey.css') + '</style>') + t[t.index('<script src="https://cdnjs'):]
 swap('/* ---------- renderer', '/* ---------- hex terrain', part('render.js') + part('cel.js') + part('lowpoly.js') + part('sky.js'))
 swap('/* ---------- hex terrain', '/* ---------- station models', part('terrain.js'))
 
@@ -49,7 +49,7 @@ for x, y in [
     sm = sm.replace(x, y)
 t = t[:a] + sm + t[b:]
 a = t.index('const towerGeo='); b = t.index('const _m=new THREE.Matrix4()')
-t = t[:a] + part('stations.js') + part('sitekit.js') + part('pembroke.js') + part('staythorpe.js') + part('gaskit.js') + part('marchwood.js') + part('turbines.js') + part('wind.js') + part('batteries.js') + part('battery.js') + part('imex.js') + part('street.js') + part('home.js') + part('machine.js') + part('tour.js') + part('ride.js') + part('menu3d.js') + t[b:]
+t = t[:a] + part('stations.js') + part('sitekit.js') + part('pembroke.js') + part('staythorpe.js') + part('gaskit.js') + part('marchwood.js') + part('turbines.js') + part('wind.js') + part('batteries.js') + part('battery.js') + part('imex.js') + part('street.js') + part('home.js') + part('machine.js') + part('tour.js') + part('ride.js') + t[b:]
 rep("else if(s.t==='ic')s.out=s.mw*ic/icCap;", "else if(s.t==='ic')s.out=s.mw*ic/icCap;else if(s.t==='bat')s.out=s.mw*(sc.bat||0);")
 rep("if(S_.sub==='ps'&&out<0)outTxt=`${fmt(-out)} MW pumping uphill`;", "if(S_.sub==='ps'&&out<0)outTxt=`${fmt(-out)} MW pumping uphill`;if(S_.t==='bat')outTxt=Math.abs(out)<1?'Idle':out>0?`${fmt(out)} MW discharging`:`${fmt(-out)} MW charging`;")
 t, n = re.subn(r"function spinTurbines\(time,speed\)\{.*\n.*\n", '', t, count=1); assert n == 1
@@ -178,7 +178,7 @@ rep("for(const s of SITES)s.group.visible=!!state.f[s.t];", "for(const s of SITE
 rep("heat:false,tilt:true,tod:'auto',wx:'off',", "heat:false,tilt:true,tod:'auto',wx:'off',quality:'auto',")
 rep("setMood();setWeather();update();", "setMood();setWeather();setQuality(state.quality);update();")
 # interface: lean top panel, search, sky chip, layers with key, bottom sheets, first-visit hint
-swap('/* ---------- UI ---------- */', 'const allParts=', part('ui.js'))
+swap('/* ---------- UI ---------- */', 'const allParts=', part('ui.js') + '\n' + part('explore.js'))
 rep("b.innerHTML=h}", "b.innerHTML=h;cardDeco()}")
 rep("if(e.key==='Escape'){select(null);toggle('layers',false);toggle('help',false)}", "if(e.key==='Escape')escUI()")
 rep("el.className=fresh?'on':'';", "el.className=fresh?'on':'';$('liveDot').className=el.className;")
@@ -197,8 +197,8 @@ rep("selected=p?(p.site||p.node||p.line||p.city):null","selected=p?(p.site||p.no
 rep("let h='';const S_=selected;\n if(S_.mw!==undefined&&S_.t){","let h='';const S_=selected;\n if(S_.ci)h=ciCard(S_);else if(S_.mw!==undefined&&S_.t){")
 rep("${R.b6>=0?'Scotland → England':'England → Scotland'}</div>`;","${R.b6>=0?'Scotland → England':'England → Scotland'}</div>${ciStat()}`;")
 rep("heat:false,tilt:true,tod:'auto',wx:'live',","heat:true,ci:false,tilt:true,tod:'auto',wx:'live',")
-rep(" const terr=buildTerrain();"," const LINK=parseLink();linkSettings(LINK);\n const terr=buildTerrain();")
-rep("controls.target.set(-1,0,-6);controls.update();\n homeView();","controls.target.set(-1,0,-6);controls.update();\n if(!linkView(LINK))homeView();")
+rep(" const terr=buildTerrain();"," const LINK=parseLink();linkSettings(LINK);if(!LINK&&['day','night'].includes(openingSky))state.tod=openingSky;\n const terr=buildTerrain();")
+rep("controls.target.set(-1,0,-6);controls.update();\n homeView();","controls.target.set(-1,0,-6);controls.update();\n if(!linkView(LINK))openingView();")
 # illustrated style: its own render path (no tilt blur), a setting, and a link parameter
 rep("  if(state.tilt&&!Q.noTilt){renderer.setRenderTarget(rtA)", "  skyTick();zoomTick();if(CEL.on&&performance.now()-CEL.t>1e3){CEL.t=performance.now();celFlag()}\n  if(LP.on&&performance.now()-LP.t>1e3){LP.t=performance.now();lpFlat(true)}\n  if(CEL.on){celRender()}else if(state.tilt&&!Q.noTilt&&!LP.on){renderer.setRenderTarget(rtA)")
 rep("heat:true,ci:false,tilt:true,", "heat:true,ci:false,style:'mini',tilt:true,")

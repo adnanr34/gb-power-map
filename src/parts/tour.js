@@ -186,8 +186,8 @@ const BOLT='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M13 2 5 14h6l-
 const TOUR_STEPS=[
  {h:'Your kettle, your guess',camK:'kettle',kit:true,nofig:true,g:['power','grid','energy'],
   B:[{at:()=>null,go:null,nud:()=>TOUR.town?'Pick one to carry on':'Type your town, or use the example street',hd:()=>TOUR.town&&!TOUR.ask?`Is your kettle still in ${esc(tTown())}?`:'Where’s your kettle?',
-    t:()=>TOUR.town&&!TOUR.ask?`That’s the town you chose last time.`:`Let’s follow electricity all the way to it. Tell us your town, or use our example street.`,v:vTown,
-    ask:['Does my town change the answer?',()=>`<p>Only a little. Everyone in Great Britain shares one electricity grid, so the mix of sources is the same wherever you live. Your town shows where the power is heading on the map.</p><p>Northern Ireland is different: it shares a separate grid with Ireland.</p><p>Your choice is kept in this browser only.</p>`]},
+    t:()=>TOUR.town&&!TOUR.ask?`That’s the town you chose last time.`:`Choose a town and follow the power that boils your kettle.`,v:vTown,
+    ask:['Does my town change the answer?',()=>`<p>Only a little. This journey uses the mix for Great Britain as a whole. The mix near you can be different. Your town shows where the power is heading on the map.</p><p>Northern Ireland is different: it shares a separate grid with Ireland.</p><p>Your choice is kept in this browser only.</p>`]},
    {apps:true,hd:()=>TOUR.app?APPL[TOUR.app].n:'',t:()=>TOUR.app?`${APPL[TOUR.app].t}</p><p class="tsrcn">${TOUR.app==='phone'?'It depends on the phone.':APPL_SRC}`:TOUR.town?`Let’s say this kitchen is in <b>${esc(tTown())}</b>. Tap the kettle to switch it on.`:LITE.on?`Say your kitchen is here. Tap the kettle to switch it on.`:`This is your kitchen. Tap the kettle to switch it on.`,at:()=>TOUR.app&&!LITE.on?atHome(...APPL[TOUR.app].at)():null,v:vApps,
     act:{label:'Switch the kettle on',at:ketAt,ic2:()=>`<svg viewBox="0 0 26 26"><g fill="currentColor" stroke="currentColor">${KETTLE}</g></svg>`},
     ask:['How much power does a kettle need?',()=>`<p>About 3,000 watts while it boils. That’s around ten times what a typical home uses on average.</p><p>It needs all of it the moment you press the switch. So somewhere, right then, something has to be making that much more electricity.</p>`]},
@@ -592,7 +592,7 @@ function townLoad(){try{const n=localStorage.getItem('gbmap.town');TOUR.town=n&&
 function townSet(p){TOUR.town=p;TOUR.ask=0;try{p?localStorage.setItem('gbmap.town',p[0]):localStorage.removeItem('gbmap.town')}catch(e){}SAY.focus=true;tourNext()}
 function vTown(){const ex='<button type="button" id="townEx" data-town="">Use the example street</button>';
  if(TOUR.town&&!TOUR.ask)return`<button type="button" class="tgo" id="townYes" data-town="${esc(tTown())}">Yes, start in ${esc(tTown())}</button><div class="ttown"><button type="button" id="townBtn">Change town</button>${ex}</div>`;
- return`<div class="ttown"><label for="townQ">Your town or city</label><input id="townQ" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done">${ex}<div id="townL" role="group" aria-label="Matching places"></div><small>Kept in this browser only.</small></div>`}
+ return`<div class="ttown"><label for="townQ">Your town or city</label><input id="townQ" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Try Cardiff or Leeds"><div id="townL" role="group" aria-label="Matching places"></div><small>Saved only in this browser.</small>${ex}</div>`}
 function townFind(q){q=plain(q.trim());const L=$('townL');if(!q){L.innerHTML='';return}const sc=n=>{n=plain(n);return n===q||n.startsWith(q+' (')?-1: n.startsWith(q)?0:n.includes(' '+q)||n.includes('/'+q)?1:9},H=TPLACES().map(p=>[Math.min(sc(p[0]),p[4]?sc(p[4]):9),p]).filter(a=>a[0]<9).sort((a,b)=>a[0]-b[0]).slice(0,4);
  L.innerHTML=H.length?H.map(([,p])=>`<button type="button" data-town="${esc(p[0])}">${esc(p[0])}</button>`).join(''):'<span>Not on the list. Try the nearest larger town.</span>'}
 
@@ -661,7 +661,7 @@ function tourView(dt){const w=innerWidth,h=innerHeight;
   if(TVO.p){const f=Math.exp(-3*TVO.p.distanceTo(camera.position)/camera.position.distanceTo(controls.target));TVO.x*=f;TVO.y*=f;TVO.p.copy(camera.position)}else TVO.p=camera.position.clone();
   if(Math.abs(TVO.x)<.5&&Math.abs(TVO.y)<.5){camera.clearViewOffset();TVO.on=false;return}}
  camera.setViewOffset(w,h,TVO.x,TVO.y,w,h)}
-function tourEnd(){const wasLast=TOUR.i===TOUR_STEPS.length-1;$('tour').hidden=true;gClose(false);tourPops([]);dayStop();ketGlow(false);TVO.vx=TVO.vy=0;TVO.p=null;tween=null;rideTick();document.body.classList.remove('touring');TOUR.i=-1;TOUR.rw=0;TOUR.hold=true;sayEnd();sayShow(false);tagTick();$('tourFact').textContent='';BEA.sel=null;TOUR.fill=1;document.body.classList.remove('tquiet','tfill','tidle','tcalm');
+function tourEnd(){$('chapters').close();const wasLast=TOUR.i===TOUR_STEPS.length-1;$('tour').hidden=true;gClose(false);tourPops([]);dayStop();ketGlow(false);TVO.vx=TVO.vy=0;TVO.p=null;tween=null;rideTick();document.body.classList.remove('touring');TOUR.i=-1;TOUR.rw=0;TOUR.hold=true;sayEnd();sayShow(false);tagTick();$('tourFact').textContent='';BEA.sel=null;TOUR.fill=1;document.body.classList.remove('tquiet','tfill','tidle','tcalm');
  // whatever the scene had lit up fades away
  FX.q=null;FX.V=null;for(const k of FXK){FX.to[k]=0;if(RM()||LITE.on)FX.a[k]=0}VEIL.t=0;if(RM()){VEIL.a=0;if(VEIL.m)VEIL.m.visible=false}LBLF=null;if(LITE.on)fxTick(0);if(wasLast)tourLive();else tourPres(false);LITE.dirty=true;
  const b=TOUR.ret||$('tourBtn');(b&&b.offsetParent?b:LITE.on?$('lite'):$('c')).focus({preventScroll:true});hint()}
@@ -671,12 +671,12 @@ function tourGo(i,k=0){const S=TOUR_STEPS;i=clamp(i,0,S.length-1);const st=S[i];
  if(st.site){machPick(MKEYS.includes(TOUR.src)?TOUR.src:MKEYS.includes(tTopK())?tTopK():'gas');if(k!==0)MACH.lv=2;if(!HEROS.state&&!LITE.on)heroLoad()}
  TOUR.pin=null;TOUR.l0=null;if(i!==0)TOUR.app=null;if(i===2){if(!TOUR.src)TOUR.src=tTopK();TOUR.srcC=TOUR.src==='oth'?srcFar(tTopK()):TOUR.srcS||srcFar(TOUR.src)}
  TOUR.sim=null;if(st.freq)TOUR.fqAt=0;if(!st.kit)ketGlow(false);if(st.ride)ridePlan();if(st.day)dayStart();
- $('tourN').textContent=`Scene ${i+1} of ${S.length}: ${st.h}`;$('tourH').textContent=st.h;
+ journeyChapter(i);$('tourN').textContent=`Scene ${i+1} of ${S.length}: ${st.h}`;$('tourH').textContent=st.h;
  [...$('tourNav').children].forEach((b,j)=>{b.className=j<i?'done':j===i?'on':'';j===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current')});
  tourBeat(k<0?st.B.length-1:clamp(k,0,st.B.length-1),true)}
 // one moment: its words, what to touch, and what the map shows
 const tBeat=()=>TOUR.i<0?null:TOUR_STEPS[TOUR.i].B[TOUR.k];
-function tourBeat(k,fresh){const st=TOUR_STEPS[TOUR.i],B=st.B[k],last=TOUR.i===TOUR_STEPS.length-1&&k===st.B.length-1,a=document.activeElement;SAY.fid=!fresh&&k===TOUR.k&&SAY.e.contains(a)?a.id:'';TOUR.k=k;TOUR.html='';TOUR.more=false;TOUR.ask=0;gClose(false);$('tourFact').textContent='';
+function tourBeat(k,fresh){journeyFold(false);const st=TOUR_STEPS[TOUR.i],B=st.B[k],last=TOUR.i===TOUR_STEPS.length-1&&k===st.B.length-1,a=document.activeElement;SAY.fid=!fresh&&k===TOUR.k&&SAY.e.contains(a)?a.id:'';TOUR.k=k;TOUR.html='';TOUR.more=false;TOUR.ask=0;gClose(false);$('tourFact').textContent='';
  // someone working through the pop-outs by keyboard is taken to each new one
  SAY.focus=SAY.focus||!a||a===document.body||SAY.e.contains(a)||a===$('thot');SAY.new=true;SAY.t=0;
  const keep=sayHold();if(!keep){sayEnd();sayShow(false)}
@@ -687,7 +687,7 @@ function tourBeat(k,fresh){const st=TOUR_STEPS[TOUR.i],B=st.B[k],last=TOUR.i===T
  BEA.sel=null;if(B.pick){if(!TOUR.src)TOUR.src=tTopK();BEA.sel=TOUR.src}
  const V={...st,...B};if(V.camK==='line'&&TOUR.lnFar)V.camK='gb';
  tourText(true);tourScene(V,fresh);if(st.day)dayCard();
- $('tourBack').disabled=TOUR.i===0&&k===0;$('tourNext').style.visibility=last?'hidden':''}
+ $('tourBack').disabled=TOUR.i===0&&k===0;$('tourNext').disabled=last}
 // the mix bar fills, and the streams start, one source at a time
 function fillTick(dt){if(TOUR.fill>=1||FX.q||FX.to.streams<1)return;TOUR.fill=Math.min(1,TOUR.fill+dt/3);$('bar').style.setProperty('--fill',TOUR.fill.toFixed(3))}
 function tourNext(){if(rideSkip())return;const n=TOUR_STEPS[TOUR.i].B.length;if(TOUR.k<n-1)tourBeat(TOUR.k+1);else if(TOUR.i<TOUR_STEPS.length-1)tourGo(TOUR.i+1);else tourEnd()}
@@ -747,13 +747,17 @@ function sayTick(dt){const B=tBeat();if(!B)return;
  if(SAY.bye){SAY.bt+=dt;const q=FX.q;if(SAY.bye===1){if(!q||!q.move||(q.ph!=='out'&&(!tween||tween.t*(tween.dur||1.4)>=.9))||SAY.bt>5){SAY.bye=2;SAY.bt=0;sayShow(false)}}else if(SAY.bt>=.36){sayEnd();tourText(true)}return}
  const V=FX.V,ready=!FX.q&&!tween&&!!V&&FXK.every(k=>FX.a[k]>=FX.to[k])&&TOUR.fill>=1&&(!tKit()||LITE.on||!HOME.front||HOME.open>.98);
  if(!ready){sayShow(false);return}
- const hud=$('hud').getBoundingClientRect(),low=Math.min($('tour').getBoundingClientRect().top,tourLow()||document.body.classList.contains('tquiet')?1e9:$('bar').getBoundingClientRect().top);SAY.e.style.maxHeight=Math.max(120,low-(tourLow()?0:hud.bottom)-14)+'px';
+ const hud=$('hud').getBoundingClientRect(),low=Math.min($('tour').getBoundingClientRect().top,tourLow()||document.body.classList.contains('tquiet')?1e9:$('bar').getBoundingClientRect().top);const dock=innerWidth<=700;
+ const room=Math.max(110,low-(tourLow()?0:hud.bottom)-18);
+ const limit=dock&&B.act?Math.min(room,Math.max(110,low-tourSpace()[3]-8)):room;
+ SAY.e.style.maxHeight=limit+'px';
  const w=SAY.e.offsetWidth,h=SAY.e.offsetHeight,at=!TOUR.more&&B.at&&B.at(),a=at&&tXY(at),ac=B.act&&!TOUR.more&&B.act.at(),hot=ac&&tXY(ac);if(a&&at[3])a[3]=at[3];
  // wait for the view to stop easing before the words appear
  const z=a||hot||(!LITE.on&&(tKit()||FX.V&&FX.V.camK==='gb')?tXY(atHome(...KETP)()):null);if(!SAY.on&&z){const d=SAY.z?Math.hypot(z[0]-SAY.z[0],z[1]-SAY.z[1]):9;SAY.z=[z[0],z[1]];if(d>.4)return}
  // work out the place again only if something changed or something now sits on it
- const r=SAY.p&&[SAY.p[0],SAY.p[1],SAY.p[0]+w,SAY.p[1]+h],K=[w,h,innerWidth,innerHeight,BEA.sel].join();
- if(!SAY.p||SAY.K!==K||sayRects().some(b=>rHit(r,b,2))){SAY.w=w;SAY.h=h;SAY.K=K;SAY.p=sayPlace(a&&a[2]?a:null,hot&&hot[2]?hot:null);SAY.e.style.transform=`translate(${SAY.p[0]}px,${SAY.p[1]}px)`}
+ const r=SAY.p&&[SAY.p[0],SAY.p[1],SAY.p[0]+w,SAY.p[1]+h],K=[w,h,innerWidth,innerHeight,low,BEA.sel].join();
+ if(!SAY.p||SAY.K!==K||sayRects().some(b=>rHit(r,b,2))){SAY.w=w;SAY.h=h;SAY.K=K;const model=FX.V.mach&&innerWidth>=900&&!tourLow();
+  SAY.p=dock?[(innerWidth-w)/2,low-h-8]:model?[16,Math.max(12,(low-h)/2)]:sayPlace(a&&a[2]?a:null,hot&&hot[2]?hot:null);SAY.e.style.transform=`translate(${SAY.p[0]}px,${SAY.p[1]}px)`}
  if(!SAY.on){sayShow(true);if(TOUR.i&&tKit())ketGlow(false);if(SAY.new&&!RM()){SAY.new=false}SAY.new=false;if(SAY.focus){SAY.focus=false;const f=SAY.fid&&(/^c-/.test(SAY.fid)?SAY.e.querySelector('[data-cty][aria-pressed=true]'):$(SAY.fid));(f||SAY.e).focus({preventScroll:true});SAY.fid=''}}
  // the line to what it's about
  if(!SAY.g){$('tpopS').insertAdjacentHTML('beforeend','<g><path pathLength="1"/><circle r="5"/></g>');SAY.g=$('tpopS').lastChild}
@@ -762,7 +766,7 @@ function sayTick(dt){const B=tBeat();if(!B)return;
  // the thing to touch, once there's been a moment to see the words; it asks again after a few idle seconds
  const H=$('thot'),sh=!!(hot&&hot[2]&&hot[0]>0&&hot[1]>0&&hot[0]<innerWidth&&hot[1]<innerHeight);if(H.hidden===sh)H.hidden=!sh;if(sh)H.style.translate=`${hot[0].toFixed(1)}px ${hot[1].toFixed(1)}px`;
  SAY.t+=dt;if(!TOUR.more)SAY.r+=dt;const calm=SAY.r<SAY.rd,C=document.body.classList;C.toggle('tcalm',calm);C.toggle('tidle',!calm&&SAY.t>7&&SAY.r>SAY.rd+7&&!TOUR.more);
- SAY.hot=sh?hot:null;const late=TOUR.late&&!TOUR.taught;nudShow(!calm&&!TOUR.more&&!TOUR.ask&&SAY.t>(late?1.5:12)&&SAY.r>SAY.rd+(late?1.5:12)&&!DAY.run,sh?hot:null)}
+ SAY.hot=sh?hot:null;const late=TOUR.late&&!TOUR.taught;nudShow(!SAY.e.classList.contains("folded")&&!calm&&!TOUR.more&&!TOUR.ask&&SAY.t>(late?1.5:12)&&SAY.r>SAY.rd+(late?1.5:12)&&!DAY.run,sh?hot:null)}
 /* a short hint for someone who has stopped, or who joined part-way and never saw scene 1 explain tapping. It sits beside the thing to touch, clear of the words.
    It's for the eye only: the button already has its own spoken name */
 const NUD={e:$('tnud'),on:false};
@@ -785,7 +789,7 @@ function tourOn(k){if(k==='again'){tourEnd();tourStart(0);return}tourEnd();if(k=
  // the last 24 hours may still have to load
  if(state.scen!=='live')document.querySelector('#scen [data-s="live"]').click();rpOpen(true);let n=0;const w=setInterval(()=>{if(TOUR.i>=0||$('rp').hidden||RP.play||++n>200){clearInterval(w);return}if(HIST.H){clearInterval(w);rpToggle()}},200)}
 function tourUI(){const last=()=>TOUR.i===TOUR_STEPS.length-1&&TOUR.k===TOUR_STEPS[TOUR.i].B.length-1;gUI();townLoad();$('tourBack').onclick=tourBack;$('tourNext').onclick=()=>{if(!last())tourNext()};$('tourX').onclick=tourEnd;$('thot').onclick=tourAct;
- $('tourNav').innerHTML=TOUR_STEPS.map((s,i)=>`<button type="button" title="${esc(s.h)}" aria-label="Scene ${i+1}: ${esc(s.h)}"></button>`).join('');[...$('tourNav').children].forEach((b,i)=>b.onclick=()=>{if(i&&!TOUR.taught)TOUR.late=1;tourGo(i)});
+ journeyUI();$('tourNav').innerHTML=TOUR_STEPS.map((s,i)=>`<button type="button" title="${esc(s.h)}" aria-label="Chapter ${i+1}: ${esc(s.h)}"><b>${i+1}</b>${journeyIcon(i)}<span>${esc(s.h)}</span></button>`).join('');[...$('tourNav').children].forEach((b,i)=>b.onclick=()=>{$('chapters').close();SAY.focus=true;if(i&&!TOUR.taught)TOUR.late=1;tourGo(i)});
  $('tourBtn').onclick=()=>tourStart(0);
  $('tourBody').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.classList.contains('gw'))return;
   if(b.id==='tourMore'){TOUR.more=!TOUR.more;tourText(true);{const r=SAY.r,d=SAY.rd;sayNew();SAY.r=r;SAY.rd=d}SAY.e.scrollTop=0}else if(b.id==='tourGo')tourAct();else if(b.id==='dayBtn')dayToggle();else if(b.dataset.stop)dayDrag(+b.dataset.stop,1);else if(b.id==='fqHold')HOLD.go=true;else if(b.dataset.nx)tourOn(b.dataset.nx);
@@ -802,3 +806,50 @@ function tourUI(){const last=()=>TOUR.i===TOUR_STEPS.length-1&&TOUR.k===TOUR_STE
   else if(e.key==='Enter'&&e.target.id==='townQ'){const b=$('townL').querySelector('button');if(b)b.click()}
   else if(typing(e))e.stopPropagation();else if(e.key==='ArrowRight'){if(!last())tourNext()}else if(e.key==='ArrowLeft')tourBack()});
  addEventListener('keydown',e=>{if(!tourOpen()||e.target.closest&&e.target.closest('#tour,#tsay,#thot')||typing(e))return;if(e.key==='ArrowRight'&&e.shiftKey){if(!last())tourNext()}else if(e.key==='ArrowLeft'&&e.shiftKey)tourBack()})}
+
+// Ten illustrated stops, using the same scene order as the map.
+const journeyStops=[
+ ['Your kettle','M5 8h12l2 10q0 3-3 3H6q-3 0-3-3L5 8l-3-3 6 3m8 2q9-2 4 7M8 4h6m-3-2v2'],
+ ['The mix','M12 2v10h10A10 10 0 1 1 12 2M16 2v6h6q-1-5-6-6'],
+ ['Sources','M12 10v12m0-12L3 15q0-4 9-5l9 5q-4 2-9-5V1q4 3 0 9'],
+ ['Generation','M14 2 4 14h7l-1 8 10-13h-7z'],
+ ['The grid','M5 22 12 2l7 20M5 9h14M3 14h18M7 15l11 7M17 15 6 22'],
+ ['A day','M2 18h20M5 15a7 7 0 0 1 14 0M12 2v3M3 6l2 2m16-2-2 2M8 22h8'],
+ ['Balance','M2 12h5l3-9 4 18 3-9h5'],
+ ['The route','M5 19h11a4 4 0 0 0 0-8H9a3 3 0 0 1 0-6h8m-3-3 3 3-3 3M5 17a2 2 0 1 0 .01 4A2 2 0 0 0 5 17'],
+ ['Your street','M2 11 12 3l10 8M5 9v12h14V9m-9 12v-7h4v7'],
+ ['Your answer','M3 12a9 9 0 1 1 18 0 9 9 0 1 1-18 0m5 0 3 3 5-6']
+];
+function journeyIcon(i){return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${journeyStops[i][1]}"/></svg>`}
+function journeyChapter(i){
+ $('jName').innerHTML=journeyIcon(i)+`<span>${i+1}/${TOUR_STEPS.length} · ${journeyStops[i][0]}</span><span aria-hidden="true">⌃</span>`;
+ $('jGuide').setAttribute('aria-label',`Chapters, ${i+1} of ${TOUR_STEPS.length}, ${TOUR_STEPS[i].h}`);
+ $('jTrack').innerHTML=TOUR_STEPS.map((_,n)=>`<i class="${n<i?'past':n===i?'here':''}"></i>`).join('');
+}
+function journeyFold(fold){
+ const card=$('tsay'),btn=$('jGrip');
+ card.classList.toggle('folded',fold);card.scrollTop=0;
+ btn.setAttribute('aria-expanded',String(!fold));
+ btn.setAttribute('aria-label',fold?'Show story card':'Fold story card');
+ btn.firstChild.textContent=fold?'Show story':'';
+ if(fold&&card.contains(document.activeElement))btn.focus({preventScroll:true});
+}
+function journeyUI(){
+ const d=$('chapters'),card=$('tsay'),btn=$('jGrip');
+ $('jGuide').onclick=()=>{d.showModal();$('tourNav').querySelector('.on').focus()};
+ $('jClose').onclick=()=>d.close();
+ d.addEventListener('keydown',e=>e.stopPropagation());
+ d.onclick=e=>{const r=d.getBoundingClientRect();if(e.target===d&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))d.close()};
+ btn.onclick=()=>journeyFold(!card.classList.contains('folded'));
+ let start=null;
+ card.addEventListener('touchstart',e=>{
+  start=e.touches.length===1&&!card.scrollTop&&!e.target.closest('#tourBody :is(button,input,a)')?e.touches[0]:null;
+ },{passive:true});
+ card.addEventListener('touchcancel',()=>start=null);
+ card.addEventListener('touchend',e=>{
+  if(!start)return;
+  const t=e.changedTouches[0],dy=t.clientY-start.clientY,dx=t.clientX-start.clientX;start=null;
+  if(Math.abs(dy)<36||Math.abs(dy)<Math.abs(dx)*1.4)return;
+  if(dy>0||card.classList.contains('folded')){e.preventDefault();journeyFold(dy>0)}
+ },{passive:false});
+}
