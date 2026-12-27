@@ -42,3 +42,4 @@ Read this before changing a station, its ground, the size of things, or the line
 - Finished meshes hold their surface directions as 16-bit numbers (`packNormals`). Never merge or read such a mesh again.
 - To prove a speed change left the map alone, compare a hash of every shape, colour, position and flow with the old build. Only moving things (blades, clouds, cars) may differ, and they differ between two runs of the old build too.
 - A phone's real speed can only be read on the phone: `phone_preview.py` makes a private copy with a readout.
+- `requestAnimationFrame` work spread over frames must start its download before joining the queue, or one slow file holds up every other model. `zoom.js swap` stalls the downloads to check.

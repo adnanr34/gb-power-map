@@ -14,6 +14,8 @@ def rep(a, b):
     assert t.count(a) == 1, (a, t.count(a))
     t = t.replace(a, b)
 rep('if(shadowDue())renderer.shadowMap.needsUpdate=true;', 'if(window.__byFrame?frame%(WX.mesh&&WX.mesh.visible?2:10)===0:shadowDue())renderer.shadowMap.needsUpdate=true;')
+i = t.index('</title>') + 8
+t = t[:i] + '<meta name="claude:search" content="A private test copy of a 3D map of Great Britain\'s electricity system, with a small readout of frames a second and the longest pause, for trying on a phone.">' + t[i:]
 i = t.rindex('</body>')
 t = t[:i] + '''<div id="speedo" role="group" aria-label="Speed readout"><b id="spF">–</b> frames a second<br>Longest pause <b id="spP">–</b><br><button id="spR">Start again</button><button id="spS">Shadows: new</button></div>
 <style>#speedo{position:fixed;left:8px;top:42%;z-index:99999;background:rgba(12,22,30,.86);color:#fff;font:500 13px/1.5 system-ui,sans-serif;padding:8px 10px;border-radius:10px;font-variant-numeric:tabular-nums}
