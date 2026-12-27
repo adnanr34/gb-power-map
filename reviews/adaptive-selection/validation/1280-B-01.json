@@ -1,0 +1,48 @@
+{
+  "x": 449.94849953848023,
+  "y": 132.50601300482134,
+  "under": "<canvas id=\"c\" tabindex=\"0\" role=\"img\" aria-label=\"3D map of the GB electricity system. Use the",
+  "camera": [
+    [
+      -34.46680567185913,
+      81.94915331386794,
+      82.61712023440056
+    ],
+    [
+      -1,
+      0,
+      14
+    ]
+  ],
+  "layers": {
+    "off": 1,
+    "on": 1,
+    "nuc": 1,
+    "gas": 1,
+    "bio": 1,
+    "hyd": 1,
+    "sol": 1,
+    "bat": 1,
+    "ic": 1,
+    "coal": 1
+  },
+  "scenario": "live",
+  "replay": null,
+  "pins": true,
+  "hover": [
+    "Blackhillock battery",
+    null
+  ],
+  "build": "B",
+  "width": 1280,
+  "task": 1,
+  "intended": "Blackhillock battery",
+  "cards": [
+    "Blackhillock battery"
+  ],
+  "extra": 0,
+  "seconds": 0.7792508439997619,
+  "abandoned": false,
+  "timeout": false,
+  "correct": true
+}

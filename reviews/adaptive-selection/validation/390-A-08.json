@@ -1,0 +1,44 @@
+{
+  "x": 199.00000000000014,
+  "y": 408.9191741897253,
+  "under": "<canvas id=\"c\" tabindex=\"0\" role=\"img\" aria-label=\"3D map of the GB electricity system. Use the",
+  "camera": [
+    [
+      13.727855661064392,
+      41.706265525807794,
+      21.736384727679496
+    ],
+    [
+      -12.770105778919692,
+      0,
+      -6.679200000000019
+    ]
+  ],
+  "layers": {
+    "off": 1,
+    "on": 1,
+    "nuc": 1,
+    "gas": 1,
+    "bio": 1,
+    "hyd": 1,
+    "sol": 1,
+    "bat": 1,
+    "ic": 1,
+    "coal": 1
+  },
+  "scenario": "live",
+  "replay": null,
+  "pins": null,
+  "build": "A",
+  "width": 390,
+  "task": 8,
+  "intended": "Kilmarnock South battery",
+  "cards": [
+    "Kilmarnock South battery"
+  ],
+  "extra": 0,
+  "seconds": 0.6803920289999041,
+  "abandoned": false,
+  "timeout": false,
+  "correct": true
+}

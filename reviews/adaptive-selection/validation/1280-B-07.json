@@ -1,0 +1,48 @@
+{
+  "x": 642,
+  "y": 388.87491225691764,
+  "under": "<canvas id=\"c\" tabindex=\"0\" role=\"img\" aria-label=\"3D map of the GB electricity system. Use the",
+  "camera": [
+    [
+      3.719208289887618,
+      41.706265525807794,
+      64.42101297643599
+    ],
+    [
+      20.751421890744496,
+      0,
+      29.499799999999983
+    ]
+  ],
+  "layers": {
+    "off": 1,
+    "on": 1,
+    "nuc": 1,
+    "gas": 1,
+    "bio": 1,
+    "hyd": 1,
+    "sol": 1,
+    "bat": 1,
+    "ic": 1,
+    "coal": 1
+  },
+  "scenario": "live",
+  "replay": "2026-12-19T12:00:00Z",
+  "pins": true,
+  "hover": [
+    "East Anglia solar",
+    "East Anglia solar. Arrow keys browse pins"
+  ],
+  "build": "B",
+  "width": 1280,
+  "task": 7,
+  "intended": "East Anglia solar",
+  "cards": [
+    "East Anglia solar"
+  ],
+  "extra": 0,
+  "seconds": 0.7184059470000648,
+  "abandoned": false,
+  "timeout": false,
+  "correct": true
+}

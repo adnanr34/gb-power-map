@@ -1,0 +1,48 @@
+{
+  "x": 642,
+  "y": 387.9575308170785,
+  "under": "<canvas id=\"c\" tabindex=\"0\" role=\"img\" aria-label=\"3D map of the GB electricity system. Use the",
+  "camera": [
+    [
+      -1.4470564334223495,
+      17.5605328529717,
+      60.76016709750904
+    ],
+    [
+      5.724401924833176,
+      0,
+      46.05649847585178
+    ]
+  ],
+  "layers": {
+    "off": 1,
+    "on": 1,
+    "nuc": 1,
+    "gas": 1,
+    "bio": 1,
+    "hyd": 1,
+    "sol": 1,
+    "bat": 1,
+    "ic": 1,
+    "coal": 1
+  },
+  "scenario": "live",
+  "replay": null,
+  "pins": false,
+  "hover": [
+    "Marchwood",
+    null
+  ],
+  "build": "B",
+  "width": 1280,
+  "task": 10,
+  "intended": "Marchwood",
+  "cards": [
+    "Marchwood"
+  ],
+  "extra": 0,
+  "seconds": 0.6675501300001088,
+  "abandoned": false,
+  "timeout": false,
+  "correct": true
+}

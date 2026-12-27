@@ -1,0 +1,12 @@
+320 A {'camera': [51.066169846986256, 81.94915331386794, 69.83413139473868], 'groups': None, 'overControls': None, 'labels': None}
+settings {'x': 10, 'y': 94, 'width': 300, 'height': 464}
+exit True menuBtn
+844 A {'camera': [51.066169846986256, 81.94915331386794, 69.83413139473868], 'groups': None, 'overControls': None, 'labels': None}
+settings {'x': 237, 'y': 70, 'width': 400, 'height': 308}
+exit True menuBtn
+320 B {'camera': [51.066169846986256, 81.94915331386794, 69.83413139473868], 'groups': 20, 'overControls': ['West Burton & Cottam', 'Spalding & Sutton Bridge', 'Sizewell B', 'BritNed', 'Didcot B', 'Seabank', 'Sheringham Shoal & Dudgeon', 'Leicester', 'Grendon to Sundon', 'Lovedean to Bolney', 'Bramford to Pelham'], 'labels': 0}
+settings {'x': 10, 'y': 94, 'width': 300, 'height': 464}
+exit True menuBtn
+844 B {'camera': [51.066169846986256, 81.94915331386794, 69.83413139473868], 'groups': 14, 'overControls': ['Drax', 'Pembroke', 'Spalding & Sutton Bridge', 'Sizewell B', 'BritNed', 'IFA2', 'Conon scheme', 'Midlands solar'], 'labels': 0}
+settings {'x': 237, 'y': 70, 'width': 400, 'height': 308}
+exit False pinToggle

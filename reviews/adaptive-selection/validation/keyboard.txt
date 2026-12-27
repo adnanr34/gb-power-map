@@ -1,0 +1,32 @@
+320
+tab 1 <button class="ap" tabindex="0" style="left: 250.964px; top: 282.369px; --size: 24px; --to
+largest 0 ['Drax', 'Drax to Creyke Beck', 'Killingholme to Keadby', 'Drax to Keadby', 'Norton to Ferrybridge', 'Ferrybridge to Drax', 'Monk Fryston & Ferrybridge batteries', 'Keadby 1 & 2', 'Ferrybridge C', 'Keadby to West Burton', 'Yorkshire & Humber wind', 'Creyke Beck to Killingholme', 'Ferrybridge to Thurcroft', 'Hull', 'Leeds', 'Kirkstall to Ferrybridge', 'West Burton & Cottam', 'South Humber, Immingham & Killingholme', 'Saltend', 'Stalybridge to Thurcroft']
+cancel, focus [False, True]
+row 0 Drax Drax 0
+card ['Drax', False]
+exit [True, '<canvas id="lite" tabindex="0" role="img" aria-label="2D map of the GB electricity sy']
+row 10 Yorkshire & Humber wind Yorkshire & Humber wind 350
+card ['Yorkshire & Humber wind', False]
+exit [True, '<canvas id="lite" tabindex="0" role="img" aria-label="2D map of the GB electricity sy']
+row 19 Stalybridge to Thurcroft Stalybridge to Thurcroft 852
+card ['Stalybridge to Thurcroft', False]
+exit [True, '<canvas id="lite" tabindex="0" role="img" aria-label="2D map of the GB electricity sy']
+Cottam [268.85797084116786, 327.845723249213, 'lite', ['West Burton & Cottam', 'Staythorpe']] [None, ['Cottam', 'West Burton to Cottam', 'West Burton to Bicker Fen']]
+Fiddlers Ferry [154.99713749216644, 316.16453942990825, 'lite', ['Rocksavage & Carrington']] [None, ['Fiddlers Ferry', 'Penwortham to Deeside', 'Stalybridge to Deeside']]
+Ferrybridge C [229.27941573896226, 288.87217548103365, 'lite', ['Drax']] [None, ['Ferrybridge C', 'Kirkstall to Ferrybridge', 'Monk Fryston & Ferrybridge batteries']]
+1280
+tab 1 <button class="ap" tabindex="0" style="left: 768.119px; top: 397.703px; --size: 24px; --to
+largest 10 ['BritNed', 'Canterbury to Kemsley', 'Kemsley to Grain', 'Cleve Hill solar & battery', 'Grain', 'Sellindge to Canterbury', 'Kemsley to Rowdown', 'Thurrock battery', 'Grain to Barking', 'Damhead Creek & Medway']
+cancel, focus [False, True]
+row 0 BritNed BritNed 0
+card ['BritNed', False]
+exit [True, '<canvas id="lite" tabindex="0" role="img" aria-label="2D map of the GB electricity sy']
+row 5 Sellindge to Canterbury Sellindge to Canterbury 0
+card ['Sellindge to Canterbury', False]
+exit [True, '<canvas id="lite" tabindex="0" role="img" aria-label="2D map of the GB electricity sy']
+row 9 Damhead Creek & Medway Damhead Creek & Medway 158
+card ['Damhead Creek & Medway', False]
+exit [True, '<canvas id="lite" tabindex="0" role="img" aria-label="2D map of the GB electricity sy']
+Cottam [793.3210856917857, 461.75453978762397, 'lite', []] ['Cottam', []]
+Fiddlers Ferry [632.9537147776992, 445.30216821113834, 'lite', []] ['Fiddlers Ferry', []]
+Ferrybridge C [737.5766418858624, 406.86221898737136, 'lite', []] ['Ferrybridge C', []]

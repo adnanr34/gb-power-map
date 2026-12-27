@@ -1,0 +1,48 @@
+{
+  "x": 642,
+  "y": 371.06723604212823,
+  "under": "<div class=\"lb city\" style=\"display: block; transform: translate(627px, 352px);\">Manchester</di",
+  "camera": [
+    [
+      -5.8522380734202315,
+      17.5605328529717,
+      30.58617008697614
+    ],
+    [
+      1.3192202848352954,
+      0,
+      15.882501465318871
+    ]
+  ],
+  "layers": {
+    "off": 1,
+    "on": 1,
+    "nuc": 1,
+    "gas": 1,
+    "bio": 1,
+    "hyd": 1,
+    "sol": 1,
+    "bat": 1,
+    "ic": 1,
+    "coal": 1
+  },
+  "scenario": "live",
+  "replay": null,
+  "pins": true,
+  "hover": [
+    "Marchwood",
+    null
+  ],
+  "build": "B",
+  "width": 1280,
+  "task": 11,
+  "intended": "Penwortham to Stalybridge",
+  "cards": [
+    "Manchester"
+  ],
+  "extra": 0,
+  "seconds": 0.7221110820000831,
+  "abandoned": false,
+  "timeout": false,
+  "correct": false
+}

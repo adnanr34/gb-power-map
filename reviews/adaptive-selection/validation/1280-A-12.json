@@ -1,0 +1,39 @@
+{
+  "x": 602.5065813223888,
+  "y": 692.8930259763083,
+  "under": "<div id=\"hint\" class=\"panel\" role=\"status\"><span id=\"hintTx\"><b>Drag</b> to move, <b>scroll</b>",
+  "camera": {
+    "x": -1,
+    "z": 14,
+    "s": 11.681616494586216
+  },
+  "layers": {
+    "off": 1,
+    "on": 1,
+    "nuc": 1,
+    "gas": 1,
+    "bio": 1,
+    "hyd": 1,
+    "sol": 1,
+    "bat": 1,
+    "ic": 1,
+    "coal": 1
+  },
+  "scenario": "live",
+  "replay": null,
+  "pins": null,
+  "hover": [
+    null,
+    null
+  ],
+  "build": "A",
+  "width": 1280,
+  "task": 12,
+  "intended": "Cardiff",
+  "cards": [],
+  "extra": 0,
+  "seconds": 2.7002828700001373,
+  "abandoned": true,
+  "timeout": false,
+  "correct": false
+}

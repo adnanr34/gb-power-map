@@ -1,0 +1,86 @@
+320 A 24 {'labels': 9, 'overlap': [], 'controls': ['Liverpool', 'Fiddlers Ferry', "Connah's Quay", 'East–West', 'Capenhurst batteries'], 'pinOverlap': [], 'zero': 0, 'low': [], 'closedNearActive': [], 'largest': 0}
+320 A 57 {'labels': 21, 'overlap': ['Manchester', 'Sheffield', 'Liverpool', 'Middlesbrough', 'Heysham 1 & 2', 'Fiddlers Ferry'], 'controls': ['Birmingham', 'Liverpool', 'Stoke', 'Fiddlers Ferry', 'Dinorwig', "Connah's Quay", 'Gwynt y Môr & Burbo Bank'], 'pinOverlap': [], 'zero': 0, 'low': [], 'closedNearActive': [], 'largest': 0}
+320 A 112 {'labels': 11, 'overlap': ['Manchester'], 'controls': ['Birmingham', 'Dundee'], 'pinOverlap': [], 'zero': 0, 'low': [], 'closedNearActive': [], 'largest': 0}
+zoom then pan {'x': -1, 'z': 14, 's': 8.293947711156212} {'x': -1, 'z': 11.375041389102186, 's': 11.195658367479046} {'x': 4.715930041764021, 'z': 11.375041389102186, 's': 11.195658367479046}
+settings True
+settings exit True menuBtn
+320 B 24 {'labels': 9, 'overlap': [], 'controls': ['Liverpool', 'Fiddlers Ferry', "Connah's Quay", 'East–West', 'Capenhurst batteries'], 'pinOverlap': ['Manchester', 'Liverpool', 'Fiddlers Ferry', 'Capenhurst batteries'], 'zero': 2, 'low': [["Connah's Quay", 4, 15.5]], 'closedNearActive': [], 'largest': 3}
+320 B 57 {'labels': 21, 'overlap': ['Manchester', 'Sheffield', 'Liverpool', 'Middlesbrough', 'Heysham 1 & 2', 'Fiddlers Ferry'], 'controls': ['Birmingham', 'Liverpool', 'Stoke', 'Fiddlers Ferry', 'Dinorwig', "Connah's Quay", 'Gwynt y Môr & Burbo Bank'], 'pinOverlap': ['Birmingham', 'Leeds', 'Sheffield', 'Liverpool', 'Stoke', 'Carlisle', 'Fiddlers Ferry', 'Rocksavage & Carrington', 'Walney & Morecambe Bay', 'North Sea Link', 'Hartlepool'], 'zero': 9, 'low': [["Connah's Quay", 4, 15.5], ['Robin Rigg', 2, 15.353553390593273]], 'closedNearActive': [], 'largest': 7}
+320 B 112 {'labels': 11, 'overlap': ['Manchester'], 'controls': ['Birmingham', 'Dundee'], 'pinOverlap': ['London', 'Birmingham', 'Leeds', 'Liverpool', 'Newcastle', 'Glasgow', 'Edinburgh', 'Dundee'], 'zero': 28, 'low': [['Neart na Gaoithe', 7, 15.661437827766148], ["Connah's Quay", 4, 15.5]], 'closedNearActive': ['Cottam', 'Fiddlers Ferry', 'Ferrybridge C'], 'largest': 20}
+tab 1 <button class="ap" tabindex="0" style="left: 250.964px; top: 282.369px; --size: 24px; --to
+largest 0 ['Drax', 'Drax to Creyke Beck', 'Killingholme to Keadby', 'Drax to Keadby', 'Norton to Ferrybridge', 'Ferrybridge to Drax', 'Monk Fryston & Ferrybridge batteries', 'Keadby 1 & 2', 'Ferrybridge C', 'Keadby to West Burton', 'Yorkshire & Humber wind', 'Creyke Beck to Killingholme', 'Ferrybridge to Thurcroft', 'Hull', 'Leeds', 'Kirkstall to Ferrybridge', 'West Burton & Cottam', 'South Humber, Immingham & Killingholme', 'Saltend', 'Stalybridge to Thurcroft']
+cancel, focus [False, True]
+row 0 Drax Skip to a text view of the data
+ 852
+card [None, True]
+exit [True, 'ap']
+row 10 Yorkshire & Humber wind Choose a place
+×
+Drax
+Biomass
+Dr 852
+card [None, True]
+exit [True, 'ap']
+row 19 Stalybridge to Thurcroft Stalybridge to Thurcroft 852
+card ['Stalybridge to Thurcroft', False]
+exit [True, '']
+zoom then pan {'x': -1, 'z': 14, 's': 8.293947711156212} {'x': -1, 'z': 11.375041389102186, 's': 11.195658367479046} {'x': 3.8584547879740105, 'z': 11.375041389102186, 's': 11.195658367479046}
+settings True
+pins storage/count ['0', 0]
+pins storage/count ['1', 25]
+settings exit True menuBtn
+844 A 24 {'labels': 22, 'overlap': ['Liverpool', 'South Humber, Immingham & Killingholme', 'Drax', 'Fiddlers Ferry'], 'controls': ['Manchester', 'Cottam', 'Rocksavage & Carrington', "Connah's Quay", 'Gwynt y Môr & Burbo Bank', 'East–West'], 'pinOverlap': [], 'zero': 0, 'low': [], 'closedNearActive': [], 'largest': 0}
+844 A 57 {'labels': 7, 'overlap': ['Manchester'], 'controls': ['Birmingham', 'Manchester', 'Sheffield', 'Liverpool', 'Newcastle'], 'pinOverlap': [], 'zero': 0, 'low': [], 'closedNearActive': [], 'largest': 0}
+844 A 112 {'labels': 6, 'overlap': ['Manchester', 'Sheffield'], 'controls': ['London', 'Birmingham'], 'pinOverlap': [], 'zero': 0, 'low': [], 'closedNearActive': [], 'largest': 0}
+zoom then pan {'x': -1, 'z': 14, 's': 5.69478804111078} {'x': -1, 'z': 14.227560514497856, 's': 7.68715979457188} {'x': 19.856368839010095, 'z': 14.227560514497856, 's': 7.68715979457188}
+settings True
+settings exit True menuBtn
+844 B 24 {'labels': 22, 'overlap': ['Liverpool', 'South Humber, Immingham & Killingholme', 'Drax', 'Fiddlers Ferry'], 'controls': ['Manchester', 'Cottam', 'Rocksavage & Carrington', "Connah's Quay", 'Gwynt y Môr & Burbo Bank', 'East–West'], 'pinOverlap': ['Manchester', 'Leeds', 'Sheffield', 'Liverpool', 'Fiddlers Ferry', 'Keadby 1 & 2', 'East–West', 'Monk Fryston & Ferrybridge batteries'], 'zero': 6, 'low': [["Connah's Quay", 4, 15.5]], 'closedNearActive': [], 'largest': 5}
+844 B 57 {'labels': 7, 'overlap': ['Manchester'], 'controls': ['Birmingham', 'Manchester', 'Sheffield', 'Liverpool', 'Newcastle'], 'pinOverlap': ['Birmingham', 'Manchester', 'Leeds', 'Sheffield', 'Liverpool', 'Newcastle'], 'zero': 16, 'low': [["Connah's Quay", 4, 15.5], ['Robin Rigg', 2, 15.353553390593273]], 'closedNearActive': ['Fiddlers Ferry'], 'largest': 12}
+844 B 112 {'labels': 6, 'overlap': ['Manchester', 'Sheffield'], 'controls': ['London', 'Birmingham'], 'pinOverlap': ['London', 'Birmingham', 'Manchester', 'Leeds'], 'zero': 33, 'low': [['Neart na Gaoithe', 7, 15.661437827766148], ["Connah's Quay", 4, 15.5]], 'closedNearActive': ['Ratcliffe-on-Soar', 'Cottam', 'Fiddlers Ferry', 'Ferrybridge C', 'Aberthaw B'], 'largest': 25}
+zoom then pan {'x': -1, 'z': 14, 's': 5.69478804111078} {'x': -1, 'z': 14.227560514497856, 's': 7.68715979457188} {'x': 17.662695174010032, 'z': 14.227560514497856, 's': 7.68715979457188}
+settings True
+pins storage/count ['0', 0]
+pins storage/count ['1', 22]
+settings exit True menuBtn
+390 A 24 {'labels': 8, 'overlap': [], 'controls': ["Connah's Quay", 'Capenhurst batteries'], 'pinOverlap': [], 'zero': 0, 'low': [], 'closedNearActive': [], 'largest': 0}
+390 A 57 {'labels': 18, 'overlap': ['Sheffield', 'Liverpool', 'Fiddlers Ferry'], 'controls': [], 'pinOverlap': [], 'zero': 0, 'low': [], 'closedNearActive': [], 'largest': 0}
+390 A 112 {'labels': 24, 'overlap': ['Manchester'], 'controls': ['Dundee', 'Bristol', 'Cardiff', 'Swansea', 'Southampton', 'Oxford', 'Reading'], 'pinOverlap': [], 'zero': 0, 'low': [], 'closedNearActive': [], 'largest': 0}
+zoom then pan {'x': -1, 'z': 14, 's': 12.324105401788456} {'x': -1, 'z': 9.331234752316485, 's': 16.635802222099144} {'x': 3.2198145339060185, 'z': 9.331234752316485, 's': 16.635802222099144}
+settings True
+settings exit True menuBtn
+390 B 24 {'labels': 8, 'overlap': [], 'controls': ["Connah's Quay", 'Capenhurst batteries'], 'pinOverlap': ['Manchester', 'Liverpool'], 'zero': 2, 'low': [["Connah's Quay", 4, 15.5]], 'closedNearActive': [], 'largest': 2}
+390 B 57 {'labels': 18, 'overlap': ['Sheffield', 'Liverpool', 'Fiddlers Ferry'], 'controls': [], 'pinOverlap': ['Birmingham', 'Manchester', 'Leeds', 'Liverpool', 'Newcastle', 'Stoke', 'Carlisle', 'Fiddlers Ferry', 'North Sea Link', 'East–West'], 'zero': 6, 'low': [["Connah's Quay", 4, 15.5], ['Robin Rigg', 2, 15.353553390593273]], 'closedNearActive': [], 'largest': 3}
+390 B 112 {'labels': 24, 'overlap': ['Manchester'], 'controls': ['Dundee', 'Bristol', 'Cardiff', 'Swansea', 'Southampton', 'Oxford', 'Reading'], 'pinOverlap': ['Birmingham', 'Manchester', 'Leeds', 'Sheffield', 'Liverpool', 'Glasgow', 'Edinburgh', 'Bristol', 'Cardiff', 'Southampton', 'Nottingham', 'Oxford', 'Reading', 'Milton Keynes', 'Carlisle'], 'zero': 27, 'low': [['Neart na Gaoithe', 7, 15.661437827766148], ["Connah's Quay", 4, 15.5]], 'closedNearActive': [], 'largest': 10}
+zoom then pan {'x': -1, 'z': 14, 's': 12.324105401788456} {'x': -1, 'z': 9.331234752316485, 's': 16.635802222099144} {'x': 2.984911524851932, 'z': 9.331234752316485, 's': 16.635802222099144}
+settings True
+pins storage/count ['0', 0]
+pins storage/count ['1', 40]
+settings exit True menuBtn
+1280 A 24 {'labels': 18, 'overlap': [], 'controls': ["Connah's Quay", 'East–West', 'Capenhurst batteries'], 'pinOverlap': [], 'zero': 0, 'low': [], 'closedNearActive': [], 'largest': 0}
+1280 A 57 {'labels': 45, 'overlap': ['Sheffield', 'Liverpool', 'Middlesbrough', 'Norwich', 'Cambridge', 'South Humber, Immingham & Killingholme', 'Drax', 'Fiddlers Ferry'], 'controls': ['Birmingham', 'North Sea Link'], 'pinOverlap': [], 'zero': 0, 'low': [], 'closedNearActive': [], 'largest': 0}
+1280 A 112 {'labels': 11, 'overlap': ['Manchester'], 'controls': ['Dundee'], 'pinOverlap': [], 'zero': 0, 'low': [], 'closedNearActive': [], 'largest': 0}
+zoom then pan {'x': -1, 'z': 14, 's': 11.681616494586216} {'x': -1, 'z': 9.562569967291793, 's': 15.76853291194232} {'x': 13.611378324581246, 'z': 9.562569967291793, 's': 15.76853291194232}
+settings True
+settings exit True menuBtn
+1280 B 24 {'labels': 18, 'overlap': [], 'controls': ["Connah's Quay", 'East–West', 'Capenhurst batteries'], 'pinOverlap': ['Manchester', 'Leeds', 'Sheffield', 'Liverpool', 'Preston'], 'zero': 5, 'low': [["Connah's Quay", 4, 15.5]], 'closedNearActive': [], 'largest': 2}
+1280 B 57 {'labels': 45, 'overlap': ['Sheffield', 'Liverpool', 'Middlesbrough', 'Norwich', 'Cambridge', 'South Humber, Immingham & Killingholme', 'Drax', 'Fiddlers Ferry'], 'controls': ['Birmingham', 'North Sea Link'], 'pinOverlap': ['Birmingham', 'Manchester', 'Leeds', 'Sheffield', 'Liverpool', 'Newcastle', 'Nottingham', 'Leicester', 'Norwich', 'Stoke', 'Carlisle', 'South Humber, Immingham & Killingholme', 'Ratcliffe-on-Soar', 'Fiddlers Ferry', 'Ferrybridge C', 'West Burton & Cottam', 'Spalding & Sutton Bridge', 'Rocksavage & Carrington', 'Keadby 1 & 2', 'Viking Link', 'North Sea Link', 'Hartlepool', 'Sheringham Shoal & Dudgeon', 'East–West', 'Moyle', 'Monk Fryston & Ferrybridge batteries'], 'zero': 15, 'low': [["Connah's Quay", 4, 15.5], ['Robin Rigg', 2, 15.353553390593273]], 'closedNearActive': [], 'largest': 5}
+1280 B 112 {'labels': 11, 'overlap': ['Manchester'], 'controls': ['Dundee'], 'pinOverlap': ['London', 'Birmingham', 'Leeds', 'Sheffield', 'Liverpool', 'Glasgow', 'Edinburgh'], 'zero': 33, 'low': [['Neart na Gaoithe', 7, 15.661437827766148], ["Connah's Quay", 4, 15.5]], 'closedNearActive': ['Fiddlers Ferry'], 'largest': 10}
+tab 1 <button class="ap" tabindex="0" style="left: 768.119px; top: 397.703px; --size: 24px; --to
+largest 10 ['BritNed', 'Canterbury to Kemsley', 'Kemsley to Grain', 'Cleve Hill solar & battery', 'Grain', 'Sellindge to Canterbury', 'Kemsley to Rowdown', 'Thurrock battery', 'Grain to Barking', 'Damhead Creek & Medway']
+cancel, focus [False, True]
+row 0 BritNed Grain
+Gas 0
+card ['Grain', False]
+exit [True, '']
+row 5 Sellindge to Canterbury Sellindge to Canterbury 0
+card ['Sellindge to Canterbury', False]
+exit [True, '']
+row 9 Damhead Creek & Medway Sellindge to Canterbury 0
+card ['Sellindge to Canterbury', False]
+exit [True, '']
+zoom then pan {'x': -1, 'z': 14, 's': 11.681616494586216} {'x': -1, 'z': 9.562569967291793, 's': 15.76853291194232} {'x': 14.424745051316126, 'z': 9.562569967291793, 's': 15.76853291194232}
+settings True
+pins storage/count ['0', 0]
+pins storage/count ['1', 74]
+settings exit True menuBtn

@@ -1,0 +1,44 @@
+{
+  "x": 198.99999999999994,
+  "y": 411.09467981737384,
+  "under": "<canvas id=\"c\" tabindex=\"0\" role=\"img\" aria-label=\"3D map of the GB electricity system. Use the",
+  "camera": [
+    [
+      45.347473858456084,
+      41.706265525807794,
+      67.38347679408244
+    ],
+    [
+      18.849512418471996,
+      0,
+      38.967892066402925
+    ]
+  ],
+  "layers": {
+    "off": 1,
+    "on": 1,
+    "nuc": 1,
+    "gas": 1,
+    "bio": 1,
+    "hyd": 1,
+    "sol": 1,
+    "bat": 1,
+    "ic": 1,
+    "coal": 1
+  },
+  "scenario": "live",
+  "replay": null,
+  "pins": true,
+  "build": "B",
+  "width": 390,
+  "task": 5,
+  "intended": "Thurrock battery",
+  "cards": [
+    "Thurrock battery"
+  ],
+  "extra": 0,
+  "seconds": 0.9486485789998369,
+  "abandoned": false,
+  "timeout": false,
+  "correct": true
+}

@@ -1,0 +1,42 @@
+{
+  "x": -29.978292873182532,
+  "y": 677.9496463178868,
+  "under": null,
+  "camera": [
+    [
+      51.066169846986256,
+      81.94915331386794,
+      69.83413139473868
+    ],
+    [
+      -1,
+      0,
+      14
+    ]
+  ],
+  "layers": {
+    "off": 1,
+    "on": 1,
+    "nuc": 1,
+    "gas": 1,
+    "bio": 1,
+    "hyd": 1,
+    "sol": 1,
+    "bat": 1,
+    "ic": 1,
+    "coal": 1
+  },
+  "scenario": "live",
+  "replay": null,
+  "pins": true,
+  "build": "B",
+  "width": 390,
+  "task": 2,
+  "intended": "Wessex solar",
+  "cards": [],
+  "extra": 0,
+  "seconds": 2.7805888330003654,
+  "abandoned": true,
+  "timeout": false,
+  "correct": false
+}

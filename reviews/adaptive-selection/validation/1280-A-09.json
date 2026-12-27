@@ -1,0 +1,48 @@
+{
+  "x": 642.0000000000001,
+  "y": 364.8179230363261,
+  "under": "<canvas id=\"c\" tabindex=\"0\" role=\"img\" aria-label=\"3D map of the GB electricity system. Use the",
+  "camera": [
+    [
+      -10.564201592184698,
+      17.5605328529717,
+      52.765084415657896
+    ],
+    [
+      -3.392743233929176,
+      0,
+      38.06141579400064
+    ]
+  ],
+  "layers": {
+    "off": 1,
+    "on": 1,
+    "nuc": 1,
+    "gas": 1,
+    "bio": 1,
+    "hyd": 1,
+    "sol": 1,
+    "bat": 1,
+    "ic": 1,
+    "coal": 1
+  },
+  "scenario": "windy",
+  "replay": null,
+  "pins": null,
+  "hover": [
+    "Uskmouth battery",
+    null
+  ],
+  "build": "A",
+  "width": 1280,
+  "task": 9,
+  "intended": "Uskmouth battery",
+  "cards": [
+    "Uskmouth battery"
+  ],
+  "extra": 0,
+  "seconds": 0.6978132720000758,
+  "abandoned": false,
+  "timeout": false,
+  "correct": true
+}

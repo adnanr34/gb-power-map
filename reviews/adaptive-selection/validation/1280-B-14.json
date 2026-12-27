@@ -1,0 +1,41 @@
+{
+  "x": 642,
+  "y": 399,
+  "under": "<canvas id=\"lite\" tabindex=\"0\" role=\"img\" aria-label=\"2D map of the GB electricity system. Drag",
+  "camera": {
+    "x": -5.873718048954402,
+    "z": 45.55770429827196,
+    "s": 54.51421030806901
+  },
+  "layers": {
+    "off": 1,
+    "on": 1,
+    "nuc": 1,
+    "gas": 1,
+    "bio": 1,
+    "hyd": 1,
+    "sol": 1,
+    "bat": 1,
+    "ic": 1,
+    "coal": 1
+  },
+  "scenario": "live",
+  "replay": null,
+  "pins": true,
+  "hover": [
+    null,
+    "South West solar. Arrow keys browse pins"
+  ],
+  "build": "B",
+  "width": 1280,
+  "task": 14,
+  "intended": "South West solar",
+  "cards": [
+    "South West solar"
+  ],
+  "extra": 0,
+  "seconds": 0.7667489489999753,
+  "abandoned": false,
+  "timeout": false,
+  "correct": true
+}

@@ -1,0 +1,41 @@
+{
+  "x": 642,
+  "y": 399,
+  "under": "<canvas id=\"lite\" tabindex=\"0\" role=\"img\" aria-label=\"2D map of the GB electricity system. Drag",
+  "camera": {
+    "x": 5.419696804210756,
+    "z": 27.469534099675904,
+    "s": 22.953351708660634
+  },
+  "layers": {
+    "off": 1,
+    "on": 1,
+    "nuc": 1,
+    "gas": 1,
+    "bio": 1,
+    "hyd": 1,
+    "sol": 1,
+    "bat": 1,
+    "ic": 1,
+    "coal": 1
+  },
+  "scenario": "live",
+  "replay": null,
+  "pins": null,
+  "hover": [
+    null,
+    null
+  ],
+  "build": "A",
+  "width": 1280,
+  "task": 13,
+  "intended": "Hams Hall battery (Welbar)",
+  "cards": [
+    "Hams Hall battery (Welbar)"
+  ],
+  "extra": 0,
+  "seconds": 0.682422521999797,
+  "abandoned": false,
+  "timeout": false,
+  "correct": true
+}

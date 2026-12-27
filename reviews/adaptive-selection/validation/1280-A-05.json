@@ -1,0 +1,48 @@
+{
+  "x": 641.9999999999999,
+  "y": 390.55893821552064,
+  "under": "<canvas id=\"c\" tabindex=\"0\" role=\"img\" aria-label=\"3D map of the GB electricity system. Use the",
+  "camera": [
+    [
+      1.817298817615118,
+      41.706265525807794,
+      73.88910504283893
+    ],
+    [
+      18.849512418471996,
+      0,
+      38.967892066402925
+    ]
+  ],
+  "layers": {
+    "off": 1,
+    "on": 1,
+    "nuc": 1,
+    "gas": 1,
+    "bio": 1,
+    "hyd": 1,
+    "sol": 1,
+    "bat": 1,
+    "ic": 1,
+    "coal": 1
+  },
+  "scenario": "live",
+  "replay": null,
+  "pins": null,
+  "hover": [
+    "Damhead Creek & Medway",
+    null
+  ],
+  "build": "A",
+  "width": 1280,
+  "task": 5,
+  "intended": "Thurrock battery",
+  "cards": [
+    "Damhead Creek & Medway"
+  ],
+  "extra": 0,
+  "seconds": 0.6774241770003755,
+  "abandoned": false,
+  "timeout": false,
+  "correct": false
+}

@@ -1,5 +1,7 @@
 # Review evidence
 
+[Validation 01 and pending decision](adaptive-selection/validation/README.md) · [Current handover](adaptive-selection/validation/HANDOVER.md)
+
 [Adaptive Selection · Concept C](adaptive-selection/pass-2/README.md) · [Pass one](adaptive-selection/pass-2/pass-1/original/README.md) · [Pass two](adaptive-selection/pass-2/pass-2/original/README.md) · [Inventory](adaptive-selection/pass-2/FILES.md) · [Handover](adaptive-selection/pass-2/HANDOVER.md)
 
 Both prototype archives recovered. Accepted for device validation only. The historical 75.6% and 86.5% study and exact covered panel state remain missing.

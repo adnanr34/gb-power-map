@@ -1,0 +1,44 @@
+{
+  "x": 153.05095098970986,
+  "y": 431.5879034502657,
+  "under": "<div class=\"lb city\" style=\"display: block; transform: translate(137px, 418px);\">Manchester</di",
+  "camera": [
+    [
+      51.066169846986256,
+      81.94915331386794,
+      69.83413139473868
+    ],
+    [
+      -1,
+      0,
+      14
+    ]
+  ],
+  "layers": {
+    "off": 1,
+    "on": 1,
+    "nuc": 1,
+    "gas": 1,
+    "bio": 1,
+    "hyd": 1,
+    "sol": 1,
+    "bat": 1,
+    "ic": 1,
+    "coal": 1
+  },
+  "scenario": "live",
+  "replay": null,
+  "pins": true,
+  "build": "B",
+  "width": 390,
+  "task": 4,
+  "intended": "Penwortham to Deeside",
+  "cards": [
+    "Manchester"
+  ],
+  "extra": 0,
+  "seconds": 2.0592667269997946,
+  "abandoned": false,
+  "timeout": false,
+  "correct": false
+}
