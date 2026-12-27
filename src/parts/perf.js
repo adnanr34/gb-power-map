@@ -5,13 +5,16 @@ function mergeList(list){const parts=list.map(o=>{const ge=o.geometry.index?o.ge
  for(const q of parts){const P=q.attributes.position,N=q.attributes.normal,c=P.count;for(let i=0;i<c;i++){const j=(off+i)*3;pos[j]=P.getX(i);pos[j+1]=P.getY(i);pos[j+2]=P.getZ(i);nor[j]=N.getX(i);nor[j+1]=N.getY(i);nor[j+2]=N.getZ(i)}off+=c;q.dispose()}
  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('normal',new THREE.BufferAttribute(nor,3));geo.computeBoundingSphere();
  const f=list[0],mm=new THREE.Mesh(geo,f.material);mm.castShadow=f.castShadow;mm.receiveShadow=f.receiveShadow;mm.renderOrder=f.renderOrder;return mm}
+// surface directions were half of all the models' memory: 16-bit numbers hold them finely enough, in 8 bytes a point (phones like multiples of 4), not 12.
+// Only for finished meshes: anything that reads or merges the shape afterwards would see whole numbers
+function packNormals(g){const a=g.attributes.normal.array,o=new Int16Array(a.length/3*4);for(let i=0,j=0;i<a.length;i+=3,j+=4){o[j]=Math.round(a[i]*32767);o[j+1]=Math.round(a[i+1]*32767);o[j+2]=Math.round(a[i+2]*32767)}g.setAttribute('normal',new THREE.BufferAttribute(o,4,true));return g}
 // every station of one type shares one mesh per material; the type toggles show or hide the whole group
 const TG={};
 function mergeByType(){const B={};
  for(const s of SITES){s.group.updateMatrixWorld(true);s.group.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||Array.isArray(o.material)||o.material===hitMat||o.material.map||o.material.vertexColors||!o.visible||o.children.length||Object.keys(o.userData).length)return;
   const k=s.t+'|'+o.material.uuid+'|'+o.castShadow+'|'+o.receiveShadow+'|'+o.renderOrder;(B[k]=B[k]||[]).push(o)})}
- for(const k in B){const t=k.split('|')[0],list=B[k];if(!TG[t]){TG[t]=new THREE.Group();scene.add(TG[t])}const R=[];let off=0;for(const o of list){const c=o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count;if(typeof HEROSET!=='undefined'&&HEROSET.has(o))R.push([off,c]);off+=c}
-  const mm=mergeList(list);for(const[a,c]of R)HERORANGES.push([mm,a,c]);for(const o of list)o.parent.remove(o);TG[t].add(mm)}}
+ for(const k in B){const t=k.split('|')[0],list=B[k];if(!TG[t]){TG[t]=new THREE.Group();scene.add(TG[t])}const R=[];let off=0;for(const o of list){const c=o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count;if(typeof HEROSET!=='undefined'&&HEROSET.has(o))R.push([off,c,HEROSET.get(o)]);off+=c}
+  const mm=mergeList(list);packNormals(mm.geometry);for(const[a,c,s]of R)HERORANGES.push([mm,a,c,s]);for(const o of list)o.parent.remove(o);TG[t].add(mm)}}
 
 // lines: one mesh per cable style; each part's colour, flow pulse offset and visibility live in a small data texture
 let LB=null;
@@ -41,6 +44,10 @@ const LHL={f:null,a:1,still:false};   // still: no dots along the lines (the 50 
 function syncLines(){if(!LB)return;const d=LB.data,k=LB.flt?1:255,H=LHL.f,e=LHL.a;
  for(const p of LB.P){const j=p.id*8;p.off-=Math.floor(p.off);const C=H?H(p):p.col,o=p.col;if(H&&e<1){d[j]=(o.r+(C.r-o.r)*e)*k;d[j+1]=(o.g+(C.g-o.g)*e)*k;d[j+2]=(o.b+(C.b-o.b)*e)*k}else{d[j]=C.r*k;d[j+1]=C.g*k;d[j+2]=C.b*k}d[j+3]=LHL.still?0:p.flow*k;d[j+4]=p.off*k;d[j+5]=p.vis?k:0;d[j+6]=p.hi*k}
  LB.tex.needsUpdate=true}
+
+// shadows are redrawn by the clock, not by counting frames, or a 120 Hz phone would do the work twice as often as a 60 Hz one:
+// at most 30 times a second while clouds drift, otherwise 6. A slow phone still skips frames in between (1 in 2, or 9 in 10), so it never does more than before
+let shadowAt=0,shadowGap=0;function shadowDue(){const n=performance.now(),cloud=WX.mesh&&WX.mesh.visible;if(++shadowGap<(cloud?2:10)||n-shadowAt<(cloud?1000/30:1000/6)-4)return false;shadowAt=n;shadowGap=0;return true}
 
 // steam: all puffs in one particle system
 let STEAM=null;const _v2=new THREE.Vector2();

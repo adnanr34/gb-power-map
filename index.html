@@ -1851,7 +1851,7 @@ function flattenSites(){if(!TERG)return;const P3=TERG.attributes.position,touche
    const d=Math.hypot(HM.x0+i*HST-x,HM.z0+j*HST-z);if(d>=R1)continue;const f=d<=R0?1:(e=>1-e*e*(3-2*e))((d-R0)/(R1-R0));
    if(!touched.has(k))touched.set(k,HY[k]);HY[k]+=(y-HY[k])*f}}
  for(const[k,was]of touched)HY[k]=belowTowns(k,HY[k],was);
- for(const k of touched.keys())P3.setY(k,HY[k]);P3.needsUpdate=true;TERG.computeVertexNormals()}
+ for(const k of touched.keys())P3.setY(k,HY[k]);P3.needsUpdate=true}
 function buildTerrain(){
  for(let k=0;k<HW*HH;k++)HY[k]=rawY(HB[k]);
  // sea floor falls away to deep water at the grid edges
@@ -1877,7 +1877,7 @@ function buildTerrain(){
   const turn=v=>{idx[p++]=v;idx[p++]=o1;idx[p++]=o0;turned=true};
   while(a<inn.length&&inn[a][0]<n1){const v=inn[a][1],w=inn[(a+1)%inn.length][1];if(!turned&&inn[a][0]>=mid)turn(v);idx[p++]=v;idx[p++]=w;idx[p++]=turned?o1:o0;a++}
   if(!turned)turn(inn[a%inn.length][1])});inn=R}
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2));g.setAttribute('color',new THREE.BufferAttribute(colA,3));g.setIndex(new THREE.BufferAttribute(idx,1));g.computeVertexNormals();TERG=g;
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2));g.setAttribute('color',new THREE.BufferAttribute(colA,3));g.setIndex(new THREE.BufferAttribute(idx,1));TERG=g;// its shading waits until the stations have shaped their ground (start)
  // shown until the relief textures arrive
  const ter=new THREE.Mesh(g,toy(0xffffff,{vertexColors:true,roughness:.9,envMapIntensity:.1}));ter.receiveShadow=ter.castShadow=true;scene.add(ter);
  const ld=new THREE.TextureLoader(),aniso=renderer.capabilities.getMaxAnisotropy();let got=0;
@@ -2015,26 +2015,27 @@ function buildBlobs(terr){
  const tex=new THREE.CanvasTexture(cv);tex.minFilter=THREE.LinearFilter;tex.generateMipmaps=false;
  const by={},v=new THREE.Vector3(),q=new THREE.Quaternion(),yA=new THREE.Vector3(0,1,0),sc=new THREE.Vector3(),m=new THREE.Matrix4();
  const put=(t,a)=>(by[t]=by[t]||[]).push(a),own=new Map(SITES.map(s=>[s.group,s]));
- for(const b of BLOBQ){const s=own.get(b.g);b.g.updateMatrixWorld(true);v.set(b.x,.036,b.z);b.g.localToWorld(v);put(s.t,[v.x,v.y,v.z,b.g.rotation.y,b.w*1.7,b.d*1.7,s.hero])}
+ for(const b of BLOBQ){const s=own.get(b.g);b.g.updateMatrixWorld(true);v.set(b.x,.036,b.z);b.g.localToWorld(v);put(s.t,[v.x,v.y,v.z,b.g.rotation.y,b.w*1.7,b.d*1.7,s.hero&&s])}
  for(const t of turb.on)put('on',[t.x,t.y+.02,t.z,0,.55*t.k,.55*t.k]);
  for(const t of terr.trees){if(isOcc(t.x,t.z))continue;put('land',[t.x,t.top+.02,t.z,0,.34,.34])}
  const mat=new THREE.MeshBasicMaterial({map:tex,color:0x101a0a,transparent:true,opacity:.5,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
  for(const t in by){const L=by[t],im=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),mat,L.length);im.renderOrder=1;im.frustumCulled=false;
-  L.forEach(([x,y,z,r,w,d,hero],i)=>{q.setFromAxisAngle(yA,r);sc.set(w,1,d);m.compose(v.set(x,y,z),q,sc);im.setMatrixAt(i,m);if(hero)BLOB.hero.push([im,i])});
+  L.forEach(([x,y,z,r,w,d,hero],i)=>{q.setFromAxisAngle(yA,r);sc.set(w,1,d);m.compose(v.set(x,y,z),q,sc);im.setMatrixAt(i,m);if(hero)BLOB.hero.push([im,i,hero])});
   if(t==='land')scene.add(im);else{if(!TG[t]){TG[t]=new THREE.Group();scene.add(TG[t])}TG[t].add(im)}BLOB.by[t]=im}
  BLOB.mat=mat}
 const BLOB={by:{},hero:[],soft:{},mat:null};
-// when the detailed stations load, the patches of the buildings they replace go, and each gets one soft patch traced from its new model's footprint
-function heroBlobs(S,G){const m=new THREE.Matrix4().makeScale(0,0,0);for(const[im,i]of BLOB.hero){im.setMatrixAt(i,m);im.instanceMatrix.needsUpdate=true}
- const N=128;for(const s of S){if(DRAWN[s.hero.key])continue;/* its shade is painted on its own ground */const{w,d}=siteLayout(s,s.sc),cv=document.createElement('canvas');cv.width=cv.height=N;const c=cv.getContext('2d',{willReadFrequently:true}),k=s.sc;c.beginPath();
-  for(const[,g]of G[s.hero.key]){const p=g.attributes.position.array;for(let i=0;i<p.length;i+=9){if((p[i+1]+p[i+4]+p[i+7])*k/3<.03)continue;
-   for(let j=0;j<9;j+=3){const x=(p[i+j]*k/w+.5)*N,y=(p[i+j+2]*k/d+.5)*N;j?c.lineTo(x,y):c.moveTo(x,y)}c.closePath()}}
-  c.fill();c.lineWidth=1;c.stroke();const im=c.getImageData(0,0,N,N),D=im.data;let a=new Float32Array(N*N);for(let i=0;i<a.length;i++)a[i]=D[i*4+3];
-  // blur it (three passes each way)
-  for(let n=0;n<6;n++){const o=new Float32Array(N*N),st=n%2?N:1,R=4;for(let y=0;y<N;y++)for(let x=0;x<N;x++){let t=0;const q=n%2?y:x;for(let r=-R;r<=R;r++)if(q+r>=0&&q+r<N)t+=a[y*N+x+r*st];o[y*N+x]=t/(2*R+1)}a=o}
-  for(let i=0;i<a.length;i++){D[i*4]=D[i*4+1]=D[i*4+2]=0;D[i*4+3]=Math.min(255,a[i]*1.6)}c.putImageData(im,0,0);
-  const mt=BLOB.mat.clone();mt.map=new THREE.CanvasTexture(cv);const o=new THREE.Mesh(new THREE.PlaneGeometry(w,d).rotateX(-Math.PI/2).translate(0,.036,0),mt);
-  o.matrixAutoUpdate=false;o.matrix.copy(s.group.matrixWorld);o.renderOrder=1;TG[s.t].add(o);BLOB.soft[s.name]=o}}
+// the soft patch of a detailed station, traced from its new model's footprint (heroShow then takes away the patches of the buildings it replaces)
+async function heroBlob(s,parts){const N=128,{w,d}=siteLayout(s,s.sc),cv=document.createElement('canvas');cv.width=cv.height=N;const c=cv.getContext('2d',{willReadFrequently:true}),k=s.sc;c.lineWidth=1;
+ // filled a few triangles at a time: as one outline, Drax's 20,000 took more than half a second
+ let n=0;const ink=()=>{c.fill();c.stroke();c.beginPath()};c.beginPath();
+ for(const[,g]of parts){const p=g.attributes.position.array;for(let i=0;i<p.length;i+=9){if((p[i+1]+p[i+4]+p[i+7])*k/3<.03)continue;
+   for(let j=0;j<9;j+=3){const x=(p[i+j]*k/w+.5)*N,y=(p[i+j+2]*k/d+.5)*N;j?c.lineTo(x,y):c.moveTo(x,y)}c.closePath();if(!(++n%40)){ink();if(!(n%800))await stepRest()}}}
+ ink();await stepRest();const im=c.getImageData(0,0,N,N),D=im.data;let a=new Float32Array(N*N);for(let i=0;i<a.length;i++)a[i]=D[i*4+3];
+ // blur it (three passes each way)
+ for(let n=0;n<6;n++){await stepRest();const o=new Float32Array(N*N),st=n%2?N:1,R=4;for(let y=0;y<N;y++)for(let x=0;x<N;x++){let t=0;const q=n%2?y:x;for(let r=-R;r<=R;r++)if(q+r>=0&&q+r<N)t+=a[y*N+x+r*st];o[y*N+x]=t/(2*R+1)}a=o}
+ for(let i=0;i<a.length;i++){D[i*4]=D[i*4+1]=D[i*4+2]=0;D[i*4+3]=Math.min(255,a[i]*1.6)}c.putImageData(im,0,0);
+ const mt=BLOB.mat.clone();mt.map=new THREE.CanvasTexture(cv);const o=new THREE.Mesh(new THREE.PlaneGeometry(w,d).rotateX(-Math.PI/2).translate(0,.036,0),mt);
+ o.matrixAutoUpdate=false;o.matrix.copy(s.group.matrixWorld);o.renderOrder=1;return o}
 // rounded-rectangle outline
 function rrect(w,d,r){const s=new THREE.Shape(),x=w/2,z=d/2;r=Math.min(r,x*.9,z*.9);
  s.moveTo(-x+r,-z);s.lineTo(x-r,-z);s.quadraticCurveTo(x,-z,x,-z+r);s.lineTo(x,z-r);s.quadraticCurveTo(x,z,x-r,z);s.lineTo(-x+r,z);s.quadraticCurveTo(-x,z,-x,z-r);s.lineTo(-x,-z+r);s.quadraticCurveTo(-x,-z,-x+r,-z);return s}
@@ -2121,12 +2122,13 @@ function polyHit(A,B){for(const P of[A,B])for(let i=0;i<4;i++){const[x1,z1]=P[i]
   for(const[x,z]of A){const v=x*nx+z*nz;a0=Math.min(a0,v);a1=Math.max(a1,v)}for(const[x,z]of B){const v=x*nx+z*nz;b0=Math.min(b0,v);b1=Math.max(b1,v)}if(a1<b0||b1<a0)return false}return true}
 // corners of a plot that hang over the sea; a nudge avoids adding to them
 const wetN=(s,x,z)=>sitePoly(s,x,z,s.sc0).filter(([a,b])=>groundY(a,b)<.08).length;
-function declump(){const S=SITES.filter(s=>siteLayout(s,1));
+function declump(){const S=SITES.filter(s=>siteLayout(s,1)),reach=(s,m)=>{const L=siteLayout(s,s.sc0);return(L.round?L.round*Math.SQRT2:Math.hypot(L.w,L.d)/2)+m*Math.SQRT2+1e-6};// how far a plot's corners stand from its middle
  for(const s of S){const[x,z,sc]=siteSpot(s);s.x0=x;s.z0=z;s.ox=x;s.oz=z;s.sc0=sc;s.wet0=wetN(s,x,z)}
  let slack=0;const dry=(x,z)=>groundY(x,z)>.1,cities=occupied.slice(),ok=(s,x,z)=>dry(x,z)&&wetN(s,x,z)<=s.wet0+slack&&Math.hypot(x-s.ox,z-s.oz)<2.5,R=s=>{const L=siteLayout(s,s.sc0);return L.round||Math.min(L.w,L.d)/2};
  for(let it=0;it<240;it++){let any=false;slack=it>140?1:0;// staying apart comes first: allow one more wet corner if they're still stuck
-  for(let i=0;i<S.length;i++)for(let j=i+1;j<S.length;j++){const a=S[i],b=S[j];
-   if(Math.hypot(b.x0-a.x0,b.z0-a.z0)>8||!polyHit(sitePoly(a,a.x0,a.z0,a.sc0,.05),sitePoly(b,b.x0,b.z0,b.sc0,.05)))continue;any=true;
+  const far=S.map(s=>reach(s,.05));// plots only shrink during a pass
+  for(let i=0;i<S.length;i++)for(let j=i+1;j<S.length;j++){const a=S[i],b=S[j],apart=Math.hypot(b.x0-a.x0,b.z0-a.z0);
+   if(apart>8||apart>far[i]+far[j]||!polyHit(sitePoly(a,a.x0,a.z0,a.sc0,.05),sitePoly(b,b.x0,b.z0,b.sc0,.05)))continue;any=true;
    const dx=b.x0-a.x0,dz=b.z0-a.z0,d=Math.hypot(dx,dz)||1e-3,ux=dx/d,uz=dz/d,st=.06,wa=b.mw/(a.mw+b.mw),wb=1-wa;
    const ax=a.x0-ux*st*wa*2,az=a.z0-uz*st*wa*2,bx=b.x0+ux*st*wb*2,bz=b.z0+uz*st*wb*2,ma=ok(a,ax,az),mb=ok(b,bx,bz);
    if(ma){a.x0=ax;a.z0=az}if(mb){b.x0=bx;b.z0=bz}
@@ -2134,7 +2136,7 @@ function declump(){const S=SITES.filter(s=>siteLayout(s,1));
   for(const s of S)for(const[cx,cz,cr]of cities){const dx=s.x0-cx,dz=s.z0-cz,d=Math.hypot(dx,dz)||1e-3,need=R(s)+cr*(s.t==='bat'?1:.5);if(d>=need)continue;
    const nx=s.x0+dx/d*.05,nz=s.z0+dz/d*.05;if(ok(s,nx,nz)){s.x0=nx;s.z0=nz;any=true}}
   // town plazas: push a plot out of any plaza it touches (or shrink it a little when it can't move)
-  for(const s of S)for(const P of PLAZAS){const L=siteLayout(s,s.sc0),a=siteRot(s),c=Math.cos(a),n=Math.sin(a);let hit=false;
+  for(const s of S)for(const P of PLAZAS){if(Math.hypot(s.x0-P.x,s.z0-P.z)>P.R+.08+reach(s,0))continue;const L=siteLayout(s,s.sc0),a=siteRot(s),c=Math.cos(a),n=Math.sin(a);let hit=false;
    for(let i=0;i<=6&&!hit;i++)for(let j=0;j<=6;j++){const u=(i/6-.5)*L.w,v=(j/6-.5)*L.d;if(Math.hypot(s.x0+u*c+v*n-P.x,s.z0-u*n+v*c-P.z)<P.R+.08){hit=true;break}}
    if(!hit)continue;any=true;const dx=s.x0-P.x,dz=s.z0-P.z,d=Math.hypot(dx,dz)||1e-3,nx=s.x0+dx/d*.05,nz=s.z0+dz/d*.05;
    if(ok(s,nx,nz)){s.x0=nx;s.z0=nz}else if(s.sc0>siteScale(s)*.45)s.sc0*=.97}
@@ -2146,13 +2148,16 @@ function mergeList(list){const parts=list.map(o=>{const ge=o.geometry.index?o.ge
  for(const q of parts){const P=q.attributes.position,N=q.attributes.normal,c=P.count;for(let i=0;i<c;i++){const j=(off+i)*3;pos[j]=P.getX(i);pos[j+1]=P.getY(i);pos[j+2]=P.getZ(i);nor[j]=N.getX(i);nor[j+1]=N.getY(i);nor[j+2]=N.getZ(i)}off+=c;q.dispose()}
  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('normal',new THREE.BufferAttribute(nor,3));geo.computeBoundingSphere();
  const f=list[0],mm=new THREE.Mesh(geo,f.material);mm.castShadow=f.castShadow;mm.receiveShadow=f.receiveShadow;mm.renderOrder=f.renderOrder;return mm}
+// surface directions were half of all the models' memory: 16-bit numbers hold them finely enough, in 8 bytes a point (phones like multiples of 4), not 12.
+// Only for finished meshes: anything that reads or merges the shape afterwards would see whole numbers
+function packNormals(g){const a=g.attributes.normal.array,o=new Int16Array(a.length/3*4);for(let i=0,j=0;i<a.length;i+=3,j+=4){o[j]=Math.round(a[i]*32767);o[j+1]=Math.round(a[i+1]*32767);o[j+2]=Math.round(a[i+2]*32767)}g.setAttribute('normal',new THREE.BufferAttribute(o,4,true));return g}
 // every station of one type shares one mesh per material; the type toggles show or hide the whole group
 const TG={};
 function mergeByType(){const B={};
  for(const s of SITES){s.group.updateMatrixWorld(true);s.group.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||Array.isArray(o.material)||o.material===hitMat||o.material.map||o.material.vertexColors||!o.visible||o.children.length||Object.keys(o.userData).length)return;
   const k=s.t+'|'+o.material.uuid+'|'+o.castShadow+'|'+o.receiveShadow+'|'+o.renderOrder;(B[k]=B[k]||[]).push(o)})}
- for(const k in B){const t=k.split('|')[0],list=B[k];if(!TG[t]){TG[t]=new THREE.Group();scene.add(TG[t])}const R=[];let off=0;for(const o of list){const c=o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count;if(typeof HEROSET!=='undefined'&&HEROSET.has(o))R.push([off,c]);off+=c}
-  const mm=mergeList(list);for(const[a,c]of R)HERORANGES.push([mm,a,c]);for(const o of list)o.parent.remove(o);TG[t].add(mm)}}
+ for(const k in B){const t=k.split('|')[0],list=B[k];if(!TG[t]){TG[t]=new THREE.Group();scene.add(TG[t])}const R=[];let off=0;for(const o of list){const c=o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count;if(typeof HEROSET!=='undefined'&&HEROSET.has(o))R.push([off,c,HEROSET.get(o)]);off+=c}
+  const mm=mergeList(list);packNormals(mm.geometry);for(const[a,c,s]of R)HERORANGES.push([mm,a,c,s]);for(const o of list)o.parent.remove(o);TG[t].add(mm)}}
 
 // lines: one mesh per cable style; each part's colour, flow pulse offset and visibility live in a small data texture
 let LB=null;
@@ -2182,6 +2187,10 @@ const LHL={f:null,a:1,still:false};   // still: no dots along the lines (the 50 
 function syncLines(){if(!LB)return;const d=LB.data,k=LB.flt?1:255,H=LHL.f,e=LHL.a;
  for(const p of LB.P){const j=p.id*8;p.off-=Math.floor(p.off);const C=H?H(p):p.col,o=p.col;if(H&&e<1){d[j]=(o.r+(C.r-o.r)*e)*k;d[j+1]=(o.g+(C.g-o.g)*e)*k;d[j+2]=(o.b+(C.b-o.b)*e)*k}else{d[j]=C.r*k;d[j+1]=C.g*k;d[j+2]=C.b*k}d[j+3]=LHL.still?0:p.flow*k;d[j+4]=p.off*k;d[j+5]=p.vis?k:0;d[j+6]=p.hi*k}
  LB.tex.needsUpdate=true}
+
+// shadows are redrawn by the clock, not by counting frames, or a 120 Hz phone would do the work twice as often as a 60 Hz one:
+// at most 30 times a second while clouds drift, otherwise 6. A slow phone still skips frames in between (1 in 2, or 9 in 10), so it never does more than before
+let shadowAt=0,shadowGap=0;function shadowDue(){const n=performance.now(),cloud=WX.mesh&&WX.mesh.visible;if(++shadowGap<(cloud?2:10)||n-shadowAt<(cloud?1000/30:1000/6)-4)return false;shadowAt=n;shadowGap=0;return true}
 
 // steam: all puffs in one particle system
 let STEAM=null;const _v2=new THREE.Vector2();
@@ -2390,6 +2399,48 @@ function buildSite(s){
    siteMaterial  the one finish they share
    siteKit       shape makers; each layer ends up as one mesh, plus one for its pools of light
    sitePlace     a station's record: where it stands, its layers and how near they show */
+// ---------- building in small steps ----------
+// Detailed models are built a few milliseconds at a time, so that the page never stops while someone is zooming in. One job runs at a time,
+// the one nearest to where the map is looking (or flying to) first, and the plain model stays on show until its replacement is complete.
+const STEP={id:0,end:0,last:0,x:0,z:0,moved:0,jobs:[],on:false};
+// a slow phone's frames are longer, so each takes a bigger share of the work: about a quarter of the frame, or the model would arrive late
+const stepFrame=()=>new Promise(ok=>requestAnimationFrame(t=>{const n=performance.now();if(t!==STEP.last){STEP.end=n+clamp((t-STEP.last)*.3,4,16);STEP.last=t}ok()}));
+// `await stepRest()` between pieces of work: carries straight on if there's time left in this frame, or waits for the next one
+const stepRest=()=>performance.now()<STEP.end?null:stepFrame();
+const stepAim=()=>tween&&tween.tt?tween.tt:controls.target;
+function stepJob(at,run){return new Promise(done=>{STEP.jobs.push({at,run,done});stepRun()})}
+async function stepRun(){if(STEP.on)return;STEP.on=true;
+ // the nearest first, or on the journey its own station
+ while(STEP.jobs.length){await stepFrame();const a=stepAim(),d=j=>TOUR.i>=0&&j.at===MACH.site?-1:Math.hypot(j.at.x-a.x,j.at.z-a.z);let b=0;STEP.jobs.forEach((j,i)=>{if(d(j)<d(STEP.jobs[b]))b=i});
+  // while the map is moving, leave the ones it isn't heading for: each would hold up the one that is wanted
+  const n=performance.now();if(Math.hypot(a.x-STEP.x,a.z-STEP.z)>.02){STEP.x=a.x;STEP.z=a.z;STEP.moved=n}
+  if(HEROS.state!=='loading'&&n-STEP.moved<400&&d(STEP.jobs[b])>Math.max(4,.12*camera.position.distanceTo(controls.target)))continue;
+  const[j]=STEP.jobs.splice(b,1);try{await j.run();j.done(true)}catch(e){HEROS.err=String(e&&e.message||e);j.done(false)}}
+ STEP.on=false}
+// ground pictures: thousands of strokes at once would hold up the graphics chip, so they're noted down as the script asks for them, then painted
+// over several frames by paintAll(). Everything a script asks for returns nothing, except the gradients
+const PAINT=[];
+function paintLater(cv){const c=cv.getContext('2d');return new Proxy({},{set:(_,k,v)=>{PAINT.push([c,k,v]);return true},
+ get:(_,k)=>/^create/.test(k)?(...a)=>c[k](...a):(...a)=>{PAINT.push([c,k,a,1])}})}
+async function paintAll(){const L=PAINT.splice(0);let n=0,blur=false;for(const[c,k,a,call]of L){if(call){c[k](...a);if(k==='restore')blur=false}else{c[k]=a;if(k==='shadowBlur')blur=a>0}
+  // soft edges cost the chip far more than plain shapes
+  n+=blur&&/^fill/.test(k)?PAINT.soft:1;if(n>PAINT.most){n=0;await stepFrame()}}await stepFrame()}
+PAINT.most=2400;PAINT.soft=300;
+
+// hand new models to the graphics chip one a frame while they're still out of sight: a stand-in that draws none of its triangles sends the
+// shapes, pictures and shaders over, so that nothing is left to do when the real one is shown
+async function stepWarm(roots){if(CEL.on)celFlag();if(LP.on)lpFlat(true);const out=[],L=[];for(const r of roots)r.traverse(o=>{if(o.isMesh)L.push(o)});
+ for(const o of L){const w=new THREE.Mesh(o.geometry,o.material);w.frustumCulled=false;w.castShadow=o.castShadow;w.receiveShadow=o.receiveShadow;w.renderOrder=o.renderOrder;w.userData.warm=1;o.geometry.setDrawRange(0,0);scene.add(w);out.push(w);await stepFrame()}
+ await stepFrame();for(const w of out){scene.remove(w);w.geometry.setDrawRange(0,Infinity)}}
+
+// new models fade in over what they replace. Stand-in materials share the originals' ready-made shaders, so nothing is built again
+async function stepFade(roots){if(RM())return;const L=[],of=new Map();for(const r of roots)r.traverse(o=>{if(o.isMesh&&o.material.blending!==THREE.AdditiveBlending)L.push([o,o.material])});
+ for(const[o,m]of L){let c=of.get(m);if(!c){c=Object.assign(Object.create(Object.getPrototypeOf(m)),m,{uuid:THREE.MathUtils.generateUUID(),transparent:true,opacity:0});delete c._listeners;Object.defineProperty(c,'id',{value:1e6+STEP.id++});of.set(m,c)}o.material=c}
+ const t0=performance.now();for(let k=0;k<1;){await stepFrame();k=Math.min(1,(performance.now()-t0)/350);for(const[m,c]of of)c.opacity=m.opacity*k}
+ for(const[o,m]of L)o.material=m;
+ // if the drawing style was switched meanwhile, pass the change on
+ for(const[m,c]of of){if(c.version!==m.version){m.flatShading=c.flatShading;m.needsUpdate=true}if(LP.flat.has(c)){if(!LP.flat.has(m))LP.flat.set(m,LP.flat.get(c));LP.flat.delete(c)}c.dispose()}}
+
 const siteRnd=i=>{const s=Math.sin(i*127.1+11.7)*43758.5453;return s-Math.floor(s)};
 // height of the drawn land, following the same triangles as the terrain mesh, so that things laid on it neither sink nor float
 function siteLand(x,z){
@@ -2463,7 +2514,7 @@ function siteKit(land,solids){
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setIndex(ix);g.computeVertexNormals();return g};
  const K={list,glow,V,add,skin,land,
   // draw a group of parts round 0, 0, then turn it and stand it at x, z
-  turn(x,z,ry,draw){const a=list.length,b=glow.length,m=new T.Matrix4().makeRotationY(ry).setPosition(x,0,z),v=V(0,0,0);draw();for(let i=a;i<list.length;i++)list[i][0].applyMatrix4(m);
+  turn(x,z,ry,draw){const a=list.length,b=glow.length,m=new T.Matrix4().makeRotationY(ry).setPosition(x,0,z),v=V(0,0,0);draw();for(let i=a;i<list.length;i++)list[i][0]?list[i][0].applyMatrix4(m):list[i].turns.push(m);
    for(let i=b;i<glow.length;i++){const p=glow[i][0];for(let j=0;j<p.length;j+=3){v.set(p[j],p[j+1],p[j+2]).applyMatrix4(m);p[j]=v.x;p[j+1]=v.y;p[j+2]=v.z}}},
   // rounded block standing on y
   block(x,y,z,w,h,d,col,kind=0,r=8,b=Math.min(5,h/3)){return add(skin([[y,x,z,w/2,d/2,r],[y+Math.min(40,h*.4),x,z,w/2,d/2,r],[y+h-b,x,z,w/2,d/2,r],[y+h-b*.3,x,z,w/2-b*.3,d/2-b*.3,r],[y+h,x,z,w/2-b,d/2-b,Math.max(1,r-b)]]),col,kind)},
@@ -2530,7 +2581,10 @@ function siteKit(land,solids){
   wash(x,y,z,w,h,ry=0,col=[.5,.36,.18]){const p=[],k=[],C=Math.cos(ry),S=Math.sin(ry),P=[[-1,1,0],[-.35,1,0],[.35,1,0],[1,1,0],[-.7,.45,0],[-.2,.45,.5],[.2,.45,.5],[.7,.45,0],[-.3,0,0],[-.12,0,1],[.12,0,1],[.3,0,0]];
    for(let r=0;r<2;r++)for(let i=0;i<3;i++){const a=r*4+i;for(const j of[a+4,a+5,a,a,a+5,a+1]){const[u,v,f]=P[j];p.push(x+u*w/2*C,y+v*h,z-u*w/2*S);k.push(col[0]*f,col[1]*f,col[2]*f)}}glow.push([p,k])},
   // join everything, darkening corners, undersides of neighbours and the foot of each wall
-  bake(){
+  async bake(){
+   // make the shapes that were only noted down (see `later`), in their order
+   later=false;const asked=list.splice(0);
+   for(const e of asked){if(e[0]){list.push(e);continue}const a=list.length;e[1]();for(const m of e.turns)for(let i=a;i<list.length;i++)list[i][0].applyMatrix4(m);if(performance.now()>=STEP.end)await stepRest()}
    // Keep shared vertices within each part. Separate parts retain their own
    // normals, colours and paint finishes even where their edges coincide.
    let n=0,indices=0;
@@ -2540,17 +2594,22 @@ function siteKit(land,solids){
    }
    const Index=n<65536?Uint16Array:Uint32Array,ix=new Index(indices);
    const pos=new Float32Array(n*3),nor=new Float32Array(n*3),col=new Uint8Array(n*3),kind=new Float32Array(n);
-   let o=0,next=0;
+   let o=0,next=0,part=0;
    for(const[g,c,k]of list){
+    if(!(++part&7))await stepRest();
     const p=g.attributes.position.array,m=g.attributes.normal.array,cnt=p.length/3;
     const tint=.985+.03*siteRnd(next*.01);
+    // only the shapes within reach of this part (190) can shade it
+    let by=solids;
+    if(k>=0&&k<4){let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9,y0=1e9;for(let i=0;i<p.length;i+=3){if(p[i]<x0)x0=p[i];if(p[i]>x1)x1=p[i];if(p[i+1]<y0)y0=p[i+1];if(p[i+2]<z0)z0=p[i+2];if(p[i+2]>z1)z1=p[i+2]}
+     by=solids.filter(([bx,bz,w,d,h])=>{const dx=Math.max(bx-w/2-x1,x0-bx-w/2,0),dz=Math.max(bz-d/2-z1,z0-bz-d/2,0),dy=Math.max(y0-h,0);return dx*dx+dy*dy+dz*dz<=190.01**2})}
     if(g.index){for(const index of g.index.array)ix[next++]=o+index}
     else{for(let i=0;i<cnt;i++)ix[next++]=o+i}
     pos.set(p,o*3);nor.set(m,o*3);kind.fill(Math.max(0,k),o,o+cnt);
     for(let i=0;i<cnt;i++){const j=i*3,x=p[j],y=p[j+1],z=p[j+2],nx=m[j],ny=m[j+1],nz=m[j+2];let a=1;
      if(k===-1)a=.76+.3*Math.max(-.6,ny);
      else if(k<4){a-=.26*(1-Math.max(0,ny))*Math.exp(-Math.max(0,y)/38);
-      for(const[bx,bz,w,d,h]of solids){const dx=Math.max(Math.abs(x-bx)-w/2,0)*Math.sign(bx-x),dz=Math.max(Math.abs(z-bz)-d/2,0)*Math.sign(bz-z),dy=Math.min(h-y,0),q=Math.hypot(dx,dy,dz);if(q<4||q>190)continue;const f=(dx*nx+dy*ny+dz*nz)/q;if(f>-.2)a-=.3*(f*.8+.2)*(1-q/190)**2}}
+      for(const[bx,bz,w,d,h]of by){const dx=Math.max(Math.abs(x-bx)-w/2,0)*Math.sign(bx-x),dz=Math.max(Math.abs(z-bz)-d/2,0)*Math.sign(bz-z),dy=Math.min(h-y,0),q=Math.hypot(dx,dy,dz);if(q<4||q>190)continue;const f=(dx*nx+dy*ny+dz*nz)/q;if(f>-.2)a-=.3*(f*.8+.2)*(1-q/190)**2}}
      const shade=255*Math.max(.42,a)*tint,base=(o+i)*3;
      col[base]=Math.min(255,shade*c.r);
      col[base+1]=Math.min(255,shade*c.g);
@@ -2559,6 +2618,8 @@ function siteKit(land,solids){
    const G=new T.BufferGeometry();G.setIndex(new T.BufferAttribute(ix,1));G.setAttribute('position',new T.BufferAttribute(pos,3));G.setAttribute('normal',new T.BufferAttribute(nor,3));G.setAttribute('color',new T.BufferAttribute(col,3,true));G.setAttribute('kind',new T.BufferAttribute(kind,1));return G},
   bakeGlow(){const p=[],k=[];for(const[a,b]of glow){for(const v of a)p.push(v);for(const v of b)k.push(v)}const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(p,3));G.setAttribute('color',new T.Float32BufferAttribute(k,3));return G}
  };
+ // a station has thousands of shapes, so asking for one only notes it down; bake() makes them a few at a time. These therefore return nothing
+ let later=true;for(const n of['block','wall','bar','duct','tube','rod','pipe','ring','rail','barrel','panes','person','car','fence','lorry','willow','hedge','tree','bush']){const f=K[n];K[n]=(...a)=>{if(!later)return f(...a);const e=[null,()=>f(...a)];e.turns=[];list.push(e)}}
  return K;
 }
 
@@ -2571,14 +2632,15 @@ function sitePlace(s,solids,layers){
  const f=s.sc/1000,base=s.group.position.y+.031,at=new THREE.Vector3(),m=s.group.matrixWorld;
  const land=(x,z)=>{at.set(x*f,0,z*f).applyMatrix4(m);return(siteLand(at.x,at.z)-base)/f};
  const light=new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,vertexColors:true,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3});
- const p={s,land,sea:-base/f,solids,material:siteMaterial(),light,layers,drawn:{}};sitePlaces.push(p);return p;
+ const p={s,land,sea:-base/f,solids,material:siteMaterial(),light,layers,drawn:{},asked:{},groups:[],ready:false};sitePlaces.push(p);return p;
 }
+// a new group stays hidden until its station is complete (heroShow), or for a closer layer until the camera is near enough (updateSites)
 function siteGroup(p,name){
- const s=p.s,g=new THREE.Group();g.name=name;g.position.copy(s.group.position);g.position.y+=.031;g.rotation.y=s.group.rotation.y;g.scale.setScalar(s.sc/1000);TG[s.t].add(g);return g;
+ const s=p.s,g=new THREE.Group();g.visible=false;p.groups.push(g);g.name=name;g.position.copy(s.group.position);g.position.y+=.031;g.rotation.y=s.group.rotation.y;g.scale.setScalar(s.sc/1000);TG[s.t].add(g);return g;
 }
-function siteLayer(p,g,build,shadow){
- const K=siteKit(p.land,p.solids);K.sea=p.sea;build(K);
- const m=new THREE.Mesh(K.bake(),p.material);m.receiveShadow=true;m.castShadow=shadow;g.add(m);
+async function siteLayer(p,g,build,shadow){
+ const K=siteKit(p.land,p.solids);K.sea=p.sea;await stepRest();build(K);await stepRest();
+ const m=new THREE.Mesh(packNormals(await K.bake()),p.material);m.receiveShadow=true;m.castShadow=shadow;g.add(m);
  if(K.glow.length){const l=new THREE.Mesh(K.bakeGlow(),p.light);l.renderOrder=2;g.add(l)}
  return g;
 }
@@ -2591,19 +2653,18 @@ function siteSheet(land,x0,z0,w,d,nx,nz,lift,skip){
 }
 // Distances are in map units. A small gap between showing and hiding stops flicker while orbiting.
 function updateSites(){
- if(HEROS.state!=='detailed')return;
  for(const p of sitePlaces){
-  if(!TG[p.s.t].visible)continue;
+  if(!p.ready||!TG[p.s.t].visible)continue;
   const d=camera.position.distanceTo(p.s.group.position),night=U_NIGHT.value;
   p.light.opacity=night;p.light.visible=night>.01;if(p.tick)p.tick();
   // from far away the shapes give way to a plain copy, so that many detailed stations don't add up
   if(p.swap){const[near,plain,far]=p.swap,show=d<far*SIZE.site+(near.visible?1:0);if(show!==near.visible){near.visible=show;plain.visible=!show;renderer.shadowMap.needsUpdate=true}}
   for(const[key,far,build,shadow]of p.layers){const limit=far*SIZE.site;// smaller models show their detail from closer, at the same size on the screen
-   let g=p.drawn[key];
+   const g=p.drawn[key];
    if(!g){
-    if(d>=limit)continue;
-    g=p.drawn[key]=siteLayer(p,siteGroup(p,p.s.name+': '+key),build,shadow&&innerWidth>=700);
-    if(CEL.on)celFlag();if(LP.on)lpFlat(true);renderer.shadowMap.needsUpdate=true;
+    // begin before it's needed, so that it's ready by the time it should show
+    if(d<limit*1.3&&!p.asked[key]){p.asked[key]=true;stepJob(p.s,async()=>{const n=siteGroup(p,p.s.name+': '+key);await siteLayer(p,n,build,shadow&&innerWidth>=700);await stepWarm([n]);p.drawn[key]=n;if(camera.position.distanceTo(p.s.group.position)<limit){n.visible=true;renderer.shadowMap.needsUpdate=true;stepFade([n])}})}
+    continue;
    }
    const show=d<limit+(g.visible?1:0);if(show!==g.visible){g.visible=show;renderer.shadowMap.needsUpdate=true}
   }
@@ -2640,7 +2701,7 @@ function pembrokeGround(g,x,z,w,d){
   let f=clamp((r-.32)/.7,0,1);f=f*f*(3-2*f);
   HY[n]=Y+(HY[n]-Y)*f;P.setY(n,HY[n]);
  }
- P.needsUpdate=true;TERG.computeVertexNormals();g.position.y=Y-.0305;
+ P.needsUpdate=true;g.position.y=Y-.0305;
  // everything added from here on belongs to the simple model, and goes when the detailed one arrives
  g.userData.n0=g.children.length;
  const slab=(u,v,l,b)=>g.add(mesh(box(l*k,.003,b*k),SM.conc2,u*k,.0306,v*k,false));
@@ -2653,7 +2714,7 @@ function pembrokePaint(){
  // Size the yard once when the station loads. Keep the prototype's phone
  // resolution for high quality, and use a smaller surface on lower settings.
  const N=Q.lvl>=2?512:1024,cv=document.createElement('canvas');cv.width=cv.height=N;
- const c=cv.getContext('2d'),q=N/2600,rnd=PEMB.rnd,TAU=Math.PI*2;c.setTransform(q,0,0,q,1300*q,1150*q);c.lineCap=c.lineJoin='round';
+ const c=paintLater(cv),q=N/2600,rnd=PEMB.rnd,TAU=Math.PI*2;c.setTransform(q,0,0,q,1300*q,1150*q);c.lineCap=c.lineJoin='round';
  const{rect,blobby,line,stroke,soft}=siteBrush(c,q);
  // worn grass, thinning out into the hillside
  for(const[col,b]of[['rgba(136,142,88,.6)',150],['rgba(158,150,108,.75)',46]])soft(col,b,()=>{blobby(PEMB.yard);c.fill()});
@@ -2860,15 +2921,16 @@ function pembrokeEquipment(K){
 }
 
 // ---------- fitting it into the map ----------
-function preparePembroke(s,parts){
+async function preparePembroke(s,parts){
  // every part of the downloaded model is replaced here. Only the coloured chimney bands go through the shared mesh, so they keep the colour the visitor sees for gas.
  const bands=merge(PEMB.units.flatMap(x=>[new THREE.CylinderGeometry(36.5,37,84,24).translate(x,855,-610)]));bands.scale(.001,.001,.001);
  parts.splice(0,parts.length,['fuel',bands]);
  const p=sitePlace(s,PEMB.solids,[['buildings',24,pembrokeBuildings,true],['equipment',14,pembrokeEquipment,false]]);
  // the painted yard, laid over the land in small squares and left out over the sea
  const geo=siteSheet(p.land,-1300,-1150,2600,2600,52,52,3,low=>low<=-120);
- const g=siteGroup(p,'Pembroke site');const yard=new THREE.Mesh(geo,pembrokePaint());yard.receiveShadow=true;yard.renderOrder=-1;g.add(yard);
- siteLayer(p,g,pembrokeShell,true);HEROS.meshes.push(...g.children);
+ await stepRest();const paint=pembrokePaint(),painted=paintAll();await stepRest();
+ const g=siteGroup(p,'Pembroke site');const yard=new THREE.Mesh(geo,paint);yard.receiveShadow=true;yard.renderOrder=-1;g.add(yard);
+ await siteLayer(p,g,pembrokeShell,true);await painted;HEROS.meshes.push(...g.children);
 }
 /* ---------- Staythorpe: four gas units beside the River Trent in Nottinghamshire ----------
  Drawn by script with the shared tools in sitekit.js. Lengths are in thousandths of the station's scale (the 1000-high
@@ -2936,7 +2998,7 @@ function staythorpeSimple(g,x,z,sc,w,d,em){
   const ry=Math.hypot(Math.max(0,-960-u,u-1000),Math.max(0,-900-v,v-640)),ky=town(px,pz)*(1-ease(clamp((ry-150)/480,0,1)));y+=(Y-y)*ky;
   if(y!==HY[n]){old.set(n,HY[n]);HY[n]=y;P.setY(n,y)}
  }
- P.needsUpdate=true;TERG.computeVertexNormals();g.position.y=Y-.0305;
+ P.needsUpdate=true;g.position.y=Y-.0305;
  const was=(px,pz)=>{const i=Math.floor((px-HM.x0)/HST),j=Math.floor((pz-HM.z0)/HST),u=(px-HM.x0)/HST-i,v=(pz-HM.z0)/HST-j,h=(a,b)=>{const n=hIdx(a,b);return old.has(n)?old.get(n):HY[n]};return h(i,j)*(1-u)*(1-v)+h(i+1,j)*u*(1-v)+h(i,j+1)*(1-u)*v+h(i+1,j+1)*u*v};
  siteHouses((px,pz)=>{const[u,v]=local(px,pz);return stayInYard(u,v,40)},(px,pz)=>{const e=groundY(px,pz)-was(px,pz);return Math.abs(e)>1e-4?e:0});
  SITE_KEEP.push((px,pz)=>{const[u,v]=local(px,pz);if(u<-1300||u>2600||v<-1050||v>2350)return false;return stayInYard(u,v,200)||stayNear(u,v)[0]<330||STAY.fields.some(F=>{let c=false;const Q=F.slice(2);for(let i=0,j=Q.length-1;i<Q.length;j=i++)if((Q[i][1]>v)!==(Q[j][1]>v)&&u<(Q[j][0]-Q[i][0])*(v-Q[i][1])/(Q[j][1]-Q[i][1])+Q[i][0])c=!c;return c})});
@@ -2961,7 +3023,7 @@ const STAYG={x:-1430,z:-1010,w:3900,d:3150};
 function staythorpePaint(){
  // one picture for the yard and the land round it, a little finer than Pembroke's yard at full quality and smaller on lower settings
  const N=Q.lvl>=2?832:1664,cv=document.createElement('canvas'),q=N/STAYG.w;cv.width=N;cv.height=Math.round(STAYG.d*q);
- const c=cv.getContext('2d'),rnd=siteRnd,TAU=Math.PI*2;c.setTransform(q,0,0,q,-STAYG.x*q,-STAYG.z*q);c.lineCap=c.lineJoin='round';
+ const c=paintLater(cv),rnd=siteRnd,TAU=Math.PI*2;c.setTransform(q,0,0,q,-STAYG.x*q,-STAYG.z*q);c.lineCap=c.lineJoin='round';
  const{rect,blobby,line,stroke,soft}=siteBrush(c,q),river=()=>{c.beginPath();stayRiver().forEach(([x,z],i)=>i?c.lineTo(x,z):c.moveTo(x,z))};
  const poly=P=>{c.beginPath();P.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath()},turned=(x,z,a,draw)=>{c.save();c.translate(x,z);c.rotate(-a);draw();c.restore()},disc=(x,z,r)=>{c.beginPath();c.arc(x,z,r,0,TAU)};
  // the flood plain: lusher grass along the water
@@ -3227,13 +3289,14 @@ function staythorpeEquipment(K){
  for(let i=0;i<40;i++){const x=-650+180*rnd(i),z=-478+26*rnd(i+.5);K.add(new THREE.IcosahedronGeometry(1.8+1.8*rnd(i+.2),0).translate(x,4.5,z),[0xe3c75c,0xe9e4d2,0xc77f8e,0x7f9f4e][i%4])}
 }
 
-function prepareStaythorpe(s,parts){
+async function prepareStaythorpe(s,parts){
  // only the coloured chimney bands go through the shared mesh, so they keep the colour the visitor sees for gas
  const bands=merge(STAY.stacks.map(([x,z])=>new THREE.CylinderGeometry(35.6,35.6,78,24).translate(x,948,z)));bands.scale(.001,.001,.001);parts.push(['fuel',bands]);
  const p=sitePlace(s,STAY.solids,[['buildings',24,staythorpeBuildings,true],['equipment',14,staythorpeEquipment,false]]);
  p.tick=()=>{STAYT.value=RM()?0:performance.now()/1e3%3600};
- const g=siteGroup(p,'Staythorpe site'),G=STAYG,ground=new THREE.Mesh(siteSheet(p.land,G.x,G.z,G.w,G.d,66,53,3),staythorpePaint());ground.receiveShadow=true;ground.renderOrder=-2;
- const water=staythorpeRiver(p.land);water.renderOrder=-1;g.add(ground,water);siteLayer(p,g,staythorpeShell,true);HEROS.meshes.push(...g.children);
+ await stepRest();const paint=staythorpePaint(),painted=paintAll();await stepRest();
+ const g=siteGroup(p,'Staythorpe site'),G=STAYG,ground=new THREE.Mesh(siteSheet(p.land,G.x,G.z,G.w,G.d,66,53,3),paint);ground.receiveShadow=true;ground.renderOrder=-2;
+ await stepRest();const water=staythorpeRiver(p.land);water.renderOrder=-1;g.add(ground,water);await siteLayer(p,g,staythorpeShell,true);await painted;HEROS.meshes.push(...g.children);
 }
 DRAWN.staythorpe={stacks:STAY.stacks,lights:STAY.lights,prepare:prepareStaythorpe};
 /* ---------- the gas family: parts shared by gas stations that are drawn by script ----------
@@ -3433,7 +3496,7 @@ function gkLand(g,x,z,sc,{Y,sea,out,fade,clear,keep,facets,apron}){
   else if(HB[n]>=80){const o=out(u,v),k=town(px,pz,clamp((o-60)/400,0,1))*(1-gkEase(clamp((o-60)/fade,0,1)));y=belowTowns(n,y+(Y-y)*k,HY[n])}
   if(y!==HY[n]){old.set(n,HY[n]);HY[n]=y;P.setY(n,y)}
  }
- P.needsUpdate=true;TERG.computeVertexNormals();
+ P.needsUpdate=true;
  const was=(px,pz)=>{const i=Math.floor((px-HM.x0)/HST),j=Math.floor((pz-HM.z0)/HST),u=(px-HM.x0)/HST-i,v=(pz-HM.z0)/HST-j,h=(a,b)=>{const n=hIdx(a,b);return old.has(n)?old.get(n):HY[n]};return h(i,j)*(1-u)*(1-v)+h(i+1,j)*u*(1-v)+h(i,j+1)*(1-u)*v+h(i+1,j+1)*u*v};
  siteHouses((px,pz)=>clear(...local(px,pz)),(px,pz)=>{const e=groundY(px,pz)-was(px,pz);return Math.abs(e)>1e-4?e:0});
  SITE_KEEP.push((px,pz)=>{const[u,v]=local(px,pz);return u>keep[0]&&u<keep[1]&&v>keep[2]&&v<keep[3]});
@@ -3464,7 +3527,7 @@ function gkSimple(D,g,x,z,sc,em){return gkTint(D,()=>{
 const gkMat={};
 function gkPaint(D){
  const[x0,x1,z0,z1]=D.box,W=x1-x0,H=z1-z0,N=Q.lvl>=2?640:1280,q=N/W,cv=document.createElement('canvas'),R=siteRnd;cv.width=N;cv.height=Math.round(H*q);
- const c=cv.getContext('2d');c.setTransform(q,0,0,q,-x0*q,-z0*q);c.lineCap=c.lineJoin='round';const b=siteBrush(c,q),Y=D.yard||D.edge,line=(P,w,col)=>{b.line(P,50);b.stroke(col,w)};
+ const c=paintLater(cv);c.setTransform(q,0,0,q,-x0*q,-z0*q);c.lineCap=c.lineJoin='round';const b=siteBrush(c,q),Y=D.yard||D.edge,line=(P,w,col)=>{b.line(P,50);b.stroke(col,w)};
  b.soft('rgba(138,160,84,.92)',70,()=>c.fillRect(x0+130,z0+130,W-260,H-260));
  for(let i=0;i<500;i++){c.fillStyle=['rgba(96,128,58,.24)','rgba(176,184,104,.26)','rgba(120,150,70,.26)'][i%3];c.beginPath();c.ellipse(x0+W*R(i+.1),z0+H*R(i+.6),16+40*R(i),8+20*R(i+.3),R(i)*3,0,6.283);c.fill()}
  if(D.paint)D.paint(c,b);
@@ -3485,16 +3548,17 @@ function gkFar(K,D){
  for(const[x,z,H,r]of D.stacks){K.tube(x,0,z,r,r,H,C.metal,10,0,true);for(const y of[H-92,H-34])K.tube(x,y-6,z,r+17,r+17,8,C.shade,10)}
  for(const[x,z,q]of D.wood)K.add(new THREE.IcosahedronGeometry(33*q,0).translate(x,K.land(x,z)+44*q,z),0x5d8a3c,-1);
 }
-function gkPrepare(s,parts,D){
+async function gkPrepare(s,parts,D){
  const bands=merge(D.stacks.map(([x,z,H,r])=>new THREE.CylinderGeometry(r+1.6,r+1.6,46,28).translate(x,H-119,z)));bands.scale(.001,.001,.001);parts.push(['fuel',bands]);
  // trees keep clear of the line that leaves for the grid
  D.wood=[];const n=NI[s.n],f=s.sc/1000,loc=(x,z)=>{const v=s.group.worldToLocal(new THREE.Vector3(x,s.group.position.y,z));return[v.x/f,v.z/f]},[ax,az]=loc(...joinStart(s,n)),[bx,bz]=loc(n.x,n.z),L=Math.hypot(bx-ax,bz-az)||1;
  const clear=(x,z)=>{const t=clamp(((x-ax)*(bx-ax)+(z-az)*(bz-az))/L/L,0,1);return Math.hypot(ax+(bx-ax)*t-x,az+(bz-az)*t-z)<75};
  const layer=lv=>K=>gkTint(D,()=>{const T=K.tree;K.tree=(x,z,q,t)=>{if(clear(x,z))return;D.wood.push([x,z,q]);T(x,z,q,t)};D.draw(K,lv);if(lv===1)for(const[x,z,a]of D.lamps)K.lamp(x,z,a)});
  const p=sitePlace(s,gkSolid(D),[['buildings',24,layer(1),true],['equipment',14,layer(2),false]]),low=p.land,rise=gkRise(D),beach=gkBeach(D,f);p.land=(x,z)=>{const b=beach(x,z);return b===undefined?low(x,z)+rise(x,z):Math.max(low(x,z)+(D.shore[3]?26:0),p.sea+b)};
- const g=siteGroup(p,s.name+' site'),[x0,x1,z0,z1]=D.box,ground=new THREE.Mesh(siteSheet(p.land,x0,z0,x1-x0,z1-z0,D.fine||54,D.fine||50,3,y=>y<p.sea-(D.shore&&D.shore[3]?66:30)),gkPaint(D));ground.receiveShadow=true;ground.renderOrder=-2;g.add(ground);
+ await stepRest();const paint=gkPaint(D),painted=paintAll();await stepRest();
+ const g=siteGroup(p,s.name+' site'),[x0,x1,z0,z1]=D.box,ground=new THREE.Mesh(siteSheet(p.land,x0,z0,x1-x0,z1-z0,D.fine||54,D.fine||50,3,y=>y<p.sea-(D.shore&&D.shore[3]?66:30)),paint);ground.receiveShadow=true;ground.renderOrder=-2;g.add(ground);
  for(const[a,b,c,e]of D.water||[]){const G=siteSheet(()=>p.sea+D.Y/f,a,c,b-a,e-c,24,24,4),P=G.attributes.position,A=[],L=Math.max(b-a,e-c);for(let i=0;i<P.count;i++){const t=b-a>e-c?(P.getX(i)-a)/L:(P.getZ(i)-c)/L;A.push(1,1,1,gkEase(clamp(Math.min(t,1-t)*7,0,1)))}G.setAttribute('color',new THREE.Float32BufferAttribute(A,4));const w=new THREE.Mesh(G,gkWater());w.receiveShadow=true;w.renderOrder=-1;w.name='water';g.add(w)}
- const near=new THREE.Group(),far=new THREE.Group();far.visible=false;g.add(near,far);siteLayer(p,near,layer(0),true);siteLayer(p,far,K=>gkTint(D,()=>gkFar(K,D)),true);p.swap=[near,far,34];if(D.water)p.tick=()=>gkWater().color.setHex(0x2f86ad).multiplyScalar(1-.72*U_NIGHT.value);HEROS.meshes.push(...g.children.filter(o=>o.isMesh),...near.children,...far.children);
+ const near=new THREE.Group(),far=new THREE.Group();far.visible=false;g.add(near,far);await siteLayer(p,near,layer(0),true);await siteLayer(p,far,K=>gkTint(D,()=>gkFar(K,D)),true);await painted;p.swap=[near,far,34];if(D.water)p.tick=()=>gkWater().color.setHex(0x2f86ad).multiplyScalar(1-.72*U_NIGHT.value);HEROS.meshes.push(...g.children.filter(o=>o.isMesh),...near.children,...far.children);
 }
 let gkW=null;const gkWater=()=>gkW=gkW||new THREE.MeshStandardMaterial({color:0x2f86ad,roughness:.22,envMapIntensity:.5,vertexColors:true,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
 function gkStation(key,name,D){GK[name]=D;D.lights=D.lamps.slice(0,7);DRAWN[key]={em:D.stacks.flatMap(([x,z,H,r,n])=>n?[-1,1].map(i=>[x,z+i*r*.46,H]):[[x,z,H]]),lights:D.lights,prepare:(s,parts)=>gkPrepare(s,parts,D)}}
@@ -3540,7 +3604,7 @@ function marchwoodSimple(g,x,z,sc,w,d,em){
 const MARG={x:-1130,z:-1320,w:2530,d:2420};
 function marchwoodPaint(){
  const N=Q.lvl>=2?704:1408,cv=document.createElement('canvas'),q=N/MARG.w;cv.width=N;cv.height=Math.round(MARG.d*q);
- const c=cv.getContext('2d'),rnd=siteRnd,TAU=Math.PI*2;c.setTransform(q,0,0,q,-MARG.x*q,-MARG.z*q);c.lineCap=c.lineJoin='round';
+ const c=paintLater(cv),rnd=siteRnd,TAU=Math.PI*2;c.setTransform(q,0,0,q,-MARG.x*q,-MARG.z*q);c.lineCap=c.lineJoin='round';
  const{rect,blobby,line,stroke,soft}=siteBrush(c,q),poly=P=>{c.beginPath();P.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath()},disc=(x,z,r)=>{c.beginPath();c.arc(x,z,r,0,TAU)};
  // damp shore, then salt marsh with its creeks, on both sides of the quay
  soft('rgba(150,150,92,.85)',70,()=>{c.fillRect(-1300,-1330,2700,330)});soft('rgba(118,106,84,.95)',34,()=>{c.fillRect(-1300,-1400,2700,260)});
@@ -3684,12 +3748,13 @@ function marchwoodFar(K){
  for(const[x,z,q]of M.trees)K.add(new THREE.IcosahedronGeometry(33*q,0).translate(x,K.land(x,z)+44*q,z),0x5d8a3c,-1);
 }
 
-function prepareMarchwood(s,parts){
+async function prepareMarchwood(s,parts){
  const M=MARW,bands=merge(M.stacks.map(([x,z])=>new THREE.CylinderGeometry(M.r+1.4,M.r+1.4,46,28).translate(x,881,z)));bands.scale(.001,.001,.001);parts.push(['fuel',bands]);
  const p=sitePlace(s,M.solids,[['buildings',24,marchwoodBuildings,true],['equipment',14,marchwoodEquipment,false]]);
- const g=siteGroup(p,'Marchwood site'),G=MARG,ground=new THREE.Mesh(siteSheet(p.land,G.x,G.z,G.w,G.d,51,48,3,y=>y<p.sea-30),marchwoodPaint());ground.receiveShadow=true;ground.renderOrder=-2;
+ await stepRest();const paint=marchwoodPaint(),painted=paintAll();await stepRest();
+ const g=siteGroup(p,'Marchwood site'),G=MARG,ground=new THREE.Mesh(siteSheet(p.land,G.x,G.z,G.w,G.d,51,48,3,y=>y<p.sea-30),paint);ground.receiveShadow=true;ground.renderOrder=-2;
  g.add(ground);
- const near=new THREE.Group(),far=new THREE.Group();far.visible=false;g.add(near,far);siteLayer(p,near,marchwoodShell,true);siteLayer(p,far,marchwoodFar,true);p.swap=[near,far,34];HEROS.meshes.push(ground,...near.children,...far.children);
+ const near=new THREE.Group(),far=new THREE.Group();far.visible=false;g.add(near,far);await siteLayer(p,near,marchwoodShell,true);await siteLayer(p,far,marchwoodFar,true);await painted;p.swap=[near,far,34];HEROS.meshes.push(ground,...near.children,...far.children);
 }
 DRAWN.marchwood={stacks:MARW.stacks,lights:MARW.lights,prepare:prepareMarchwood};
 /* ---------- ordinary gas stations, each a layout for gkStation (gaskit.js) ----------
@@ -4836,7 +4901,7 @@ function fxTick(dt){const q=FX.q;let live=false;
  LHL.a=FX.a.glow;if(GLOW.a)GLOW.a.value=FX.a.glow;
  if(TOUR.i<0){if(!live&&FXK.some(k=>FX.cur[k])){for(const k of FXK){fxSet(k,null);FX.cur[k]=''}FX.cur.cam=''}return}
  if(!q)return;q.t+=dt;
- if(q.ph==='out'){if(q.t<q.pop||q.ch.some(k=>FX.a[k]>0)||(q.V.hero&&HEROS.state==='loading'&&q.t<4))return;
+ if(q.ph==='out'){if(q.t<q.pop||q.ch.some(k=>FX.a[k]>0)||(q.V.hero&&HEROS.state==='loading'&&MACH.site&&MACH.site.hero&&!MACH.site.hero.state&&q.t<4))return;
   for(const k of q.ch)fxSet(k,q.V);FX.cur=q.want;tourVeil(q.V.veil||0);q.ph='move';
   if(q.move){TOUR.moved=false;q.move=q.V.camK==='rideEnd'&&!q.fresh?rideGo():tourFly(CAMS[q.V.camK]())}}
  if(q.ph==='move'&&(!tween||tween.t>.94)){for(const k of FXK)FX.to[k]=1;q.ph='in'}
@@ -5284,7 +5349,10 @@ function lmA(mk,geo,x=0,y=0,z=0,ry=0){const g=(geo.index?geo.toNonIndexed():geo.
 const lmAt=(x,z,ry=0)=>LM.L.makeRotationY(ry).multiply(LM.S.makeScale(LM.s,LM.s,LM.s)).setPosition(x,LM.y0,z);
 // primitives, standing on y=0
 // blocks bigger than a window get chamfered edges, so they catch the light like real masonry instead of reading as plain boxes
-const lB=(w,h,d)=>{const m=Math.min(w,h,d);if(m<.014)return new THREE.BoxGeometry(w,h,d).translate(0,h/2,0);
+// thin boxes (thousands of window panes and sills) are stretched copies of one box, which is much quicker than making each afresh
+const LBOX=new THREE.BoxGeometry(2,2,2).toNonIndexed();
+const lB=(w,h,d)=>{const m=Math.min(w,h,d);if(m<.014){const g=new THREE.BufferGeometry(),A=LBOX.attributes,p=new Float32Array(A.position.array);for(let i=0;i<p.length;i+=3){p[i]*=w/2;p[i+1]*=h/2;p[i+2]*=d/2}
+ g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('normal',A.normal.clone());g.setAttribute('uv',A.uv.clone());return g.translate(0,h/2,0)}
   const c=Math.min(.0045,m*.14),x=w/2-c,z=d/2-c,sh=new THREE.Shape([new THREE.Vector2(-x,-z),new THREE.Vector2(x,-z),new THREE.Vector2(x,z),new THREE.Vector2(-x,z)]);
   return new THREE.ExtrudeGeometry(sh,{depth:h-2*c,bevelEnabled:true,bevelThickness:c,bevelSize:c,bevelSegments:1,curveSegments:1}).rotateX(-Math.PI/2).translate(0,c,0)},
  lC=(r1,r2,h,n=20)=>new THREE.CylinderGeometry(r1,r2,h,n).translate(0,h/2,0);
@@ -5782,57 +5850,70 @@ LMM.dial=toy(0xf4f0e2,{roughness:.35,emissive:0xffe7a6,emissiveIntensity:0});
 function lmPut(key,remap){if(LM.city)LM.city.q.push({key,remap:remap||{},M:LM.F.clone().multiply(LM.L)})}
 const CARCOL={BODY:1,glass:.22,dark:.12,white:1,lamp:1,red:.75,steel:.6};
 // fetch one packed model file (gzip, header JSON, then high and low bytes of 16-bit words) and rebuild its geometry
-async function lmGet(url,raw){if(typeof DecompressionStream==='undefined')throw new Error('no gzip');
+async function lmGet(url,raw,later){if(typeof DecompressionStream==='undefined')throw new Error('no gzip');
  let body;if(raw)body=new Blob([raw]).stream();else{const r=await fetch(url);if(!r.ok)throw new Error('HTTP '+r.status);body=r.body}
  const u=new Uint8Array(await new Response(body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
  const hl=u[0]|u[1]<<8|u[2]<<16|u[3]<<24,H=JSON.parse(new TextDecoder().decode(u.subarray(4,4+hl))),base=4+hl,N=(u.length-base)/2,w=k=>u[base+k]<<8|u[base+N+k];
- const G={};for(const key in H){const o=H[key];let k=o.o;G[key]=o.p.map(([mk,nv,ni])=>{const pos=new Float32Array(nv*3);
+ const part=key=>{const o=H[key];let k=o.o;return o.p.map(([mk,nv,ni])=>{const pos=new Float32Array(nv*3);
    for(let ax=0;ax<3;ax++){const mn=o.bb[ax],sp=o.bb[ax+3]-mn;for(let i=0;i<nv;i++)pos[i*3+ax]=mn+w(k++)/16383*sp}
    const idx=new Uint16Array(ni);let q=0;for(let i=0;i<ni;i++){q=(q+w(k++))&65535;idx[i]=q}
-   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setIndex(new THREE.BufferAttribute(idx,1));g.computeVertexNormals();return[mk,g.toNonIndexed()]})}
- return{H,G}}
+   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setIndex(new THREE.BufferAttribute(idx,1));g.computeVertexNormals();return[mk,g.toNonIndexed()]})};
+ // `later`: the caller unpacks the models it wants, one at a time, with part()
+ const G={};if(!later)for(const key in H)G[key]=part(key);return{H,G,part}}
 async function lmCity(name){const C=LMC[name];if(!C||C.state)return;C.state='loading';
- try{const{G}=await lmGet('lm/'+name.toLowerCase()+'.bin');
-  const miss=C.q.filter(q=>!G[q.key]).map(q=>q.key);if(miss.length)throw new Error('missing '+[...new Set(miss)]);
-  const bins={};for(const q of C.q)for(const[mk,g]of G[q.key]){const k=q.remap[mk]||mk;(bins[LMM[k]?k:'stone']||(bins[LMM[k]?k:'stone']=[])).push(g.clone().applyMatrix4(q.M))}
-  for(const m of C.meshes){scene.remove(m);m.geometry.dispose();const i=lmMesh.indexOf(m);if(i>=0)lmMesh.splice(i,1)}C.meshes=[];
-  for(const mk in bins){const m=new THREE.Mesh(merge(bins[mk]),LMM[mk]);m.castShadow=m.receiveShadow=true;scene.add(m);lmMesh.push(m);C.meshes.push(m)}
-  if(G.car&&C.cars){const pos=[],nor=[],col=[];for(const[mk,g]of G.car){const c=CARCOL[mk]??.5;pos.push(...g.attributes.position.array);nor.push(...g.attributes.normal.array);for(let i=0;i<g.attributes.position.count;i++)col.push(c,c,c)}
-   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));C.cars.geometry=g}
-  C.state='detailed';if(typeof celFlag==='function')celFlag()}
- catch(e){C.state='simple';C.err=String(e&&e.message||e)}}
+ // download first, then queue: a slow connection mustn't hold up the models that are ready to build
+ let fresh=[],car=null,file;try{file=await lmGet('lm/'+name.toLowerCase()+'.bin',null,true)}catch(e){C.state='simple';C.err=String(e&&e.message||e);return}
+ const ok=await stepJob(C,async()=>{const{H,part}=file,G={};
+  const miss=C.q.filter(q=>!H[q.key]).map(q=>q.key);if(miss.length)throw new Error('missing '+[...new Set(miss)]);
+  const bins={};for(const q of C.q){if(!G[q.key]){await stepRest();G[q.key]=part(q.key)}for(const[mk,g]of G[q.key]){const k=q.remap[mk]||mk;(bins[LMM[k]?k:'stone']||(bins[LMM[k]?k:'stone']=[])).push(g.clone().applyMatrix4(q.M));await stepRest()}}
+  for(const mk in bins){const m=new THREE.Mesh(packNormals(merge(bins[mk])),LMM[mk]);m.castShadow=m.receiveShadow=true;m.geometry.computeBoundingSphere();fresh.push(m);await stepRest()}
+  if(H.car&&C.cars){const pos=[],nor=[],col=[];for(const[mk,g]of part('car')){const c=CARCOL[mk]??.5;pos.push(...g.attributes.position.array);nor.push(...g.attributes.normal.array);for(let i=0;i<g.attributes.position.count;i++)col.push(c,c,c)}
+   car=new THREE.BufferGeometry();car.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));car.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));car.setAttribute('color',new THREE.Float32BufferAttribute(col,3))}
+  await stepWarm(fresh)});
+ if(!ok){C.state='simple';C.err=HEROS.err;return}
+ // everything is ready: fade it in over the simple city, which then goes
+ for(const m of fresh){scene.add(m);lmMesh.push(m)}renderer.shadowMap.needsUpdate=true;await stepFade(fresh);
+ for(const m of C.meshes){scene.remove(m);m.geometry.dispose();const i=lmMesh.indexOf(m);if(i>=0)lmMesh.splice(i,1)}C.meshes=fresh;
+ if(car)C.cars.geometry=car;renderer.shadowMap.needsUpdate=true;C.state='detailed'}
 // fetch a detailed city once the camera comes within reach of it
 function lmNear(){for(const n in LMC){const C=LMC[n];if(!C.state&&camera.position.distanceTo(new THREE.Vector3(C.x,C.y,C.z))<C.R+24)lmCity(n)}}
 // hero power stations: their own buildings stay in one small group per site, swapped for a detailed Blender model when the camera comes close
-const HERO={'Drax':'drax','Sizewell B':'sizewell','Hinkley Point C':'hinkley','Pembroke':'pembroke','Dinorwig':'dinorwig','Staythorpe':'staythorpe','Marchwood':'marchwood','Shoreham':'shoreham','Great Yarmouth':'yarmouth','Coryton':'coryton','Langage':'langage','Seabank':'seabank','Didcot B':'didcot','Saltend':'saltend','Little Barford':'barford'},HEROS={state:null,err:null,meshes:[]};
+const HERO={'Drax':'drax','Sizewell B':'sizewell','Hinkley Point C':'hinkley','Pembroke':'pembroke','Dinorwig':'dinorwig','Staythorpe':'staythorpe','Marchwood':'marchwood','Shoreham':'shoreham','Great Yarmouth':'yarmouth','Coryton':'coryton','Langage':'langage','Seabank':'seabank','Didcot B':'didcot','Saltend':'saltend','Little Barford':'barford'},HEROS={state:null,err:null,meshes:[],avi:{}};
 // the hero sites' own buildings join the normal per-type merge; we only note where they sit in it, so they can be flattened away later
-const HEROSET=new Set(),HERORANGES=[];
-function heroPrep(s){s.hero={key:HERO[s.name]};for(const c of s.group.children.slice(s.group.userData.n0||0))c.traverse(o=>{if(o.isMesh&&o.material!==hitMat)HEROSET.add(o)})}
-async function heroLoad(){if(HEROS.state)return;HEROS.state='loading';
- try{const{H,G}=await lmGet('lm/stations.bin');const S=SITES.filter(s=>s.hero);
-  for(const k in DRAWN){G[k]=[];H[k]={em:(DRAWN[k].em||DRAWN[k].stacks).map(([x,z,h=1000])=>[x/1000,h/1000,z/1000])}}// drawn by script, so they aren't in the file
-  const miss=S.filter(s=>!G[s.hero.key]).map(s=>s.hero.key);if(miss.length)throw new Error('missing '+miss);
-  const B={},avi={},M4=new THREE.Matrix4(),L4=new THREE.Matrix4();
-  for(const s of S){const k=s.hero.key;s.group.updateMatrixWorld(true);/* 'fuel' parts take the station's colour from the key */M4.copy(s.group.matrixWorld).multiply(L4.makeTranslation(0,.031,0)).multiply(new THREE.Matrix4().makeScale(s.sc,s.sc,s.sc));
-   if(k==='pembroke')preparePembroke(s,G[k]);if(DRAWN[k])DRAWN[k].prepare(s,G[k]);
-   for(const[mk,geo]of G[k]){
-    if(k==='pembroke'&&['clad','cladB','roof'].includes(mk))continue;
-    const kk=s.t+'|'+(SM[mk]||mk==='fuel'?mk:'clad');(B[kk]=B[kk]||[]).push(geo.clone().applyMatrix4(M4))}
-   const E=H[k].em||[];let i=0;
-   for(const e of emitters){if(e.site!==s||!E.length)continue;const p=E[i++%E.length];e.local.set(p[0]*s.sc,p[1]*s.sc+.031,p[2]*s.sc);e.pos=s.group.localToWorld(e.local.clone());
-    (avi[s.t]=avi[s.t]||[]).push([e.pos.x,e.pos.y+.08,e.pos.z,0xff2a1a,.2,(e.pos.x*.37)%1])}}
-  // flatten the old hero buildings inside the merged meshes
-  for(const[m,st,n]of HERORANGES){m.geometry.attributes.position.array.fill(0,st*3,(st+n)*3);m.geometry.attributes.position.needsUpdate=true}
-  // add the new models to the merged mesh of the same type and colour (no extra draw calls), or make one
-  for(const kk in B){const[t,mk]=kk.split('|'),mt=mk==='fuel'?SACC[t]:SM[mk];if(!TG[t]){TG[t]=new THREE.Group();scene.add(TG[t])}
-   const host=TG[t].children.find(m=>m.isMesh&&m.material===mt&&m.castShadow&&m.receiveShadow&&m.renderOrder===0);
-   if(host){const old=host.geometry;host.geometry=merge([old,...B[kk]]);host.geometry.computeBoundingSphere();old.dispose();HEROS.meshes.push(host)}
-   else{const m=new THREE.Mesh(merge(B[kk]),mt);m.castShadow=m.receiveShadow=true;m.userData.hero=1;TG[t].add(m);HEROS.meshes.push(m)}}
-  heroBlobs(S,G);
-  if(typeof nightPoints==='function')for(const t in avi)nightPoints(t+'_hero',avi[t]);
-  HEROS.state='detailed';if(typeof celFlag==='function')celFlag();renderer.shadowMap.needsUpdate=true}
- catch(e){HEROS.state='simple';HEROS.err=String(e&&e.message||e)}}
-function heroNear(){if(HEROS.state)return;const c=camera.position;for(const s of SITES)if(s.hero&&Math.hypot(c.x-s.x,c.z-s.z)<34&&c.y<40){heroLoad();return}}
+const HEROSET=new Map(),HERORANGES=[];
+function heroPrep(s){s.hero={key:HERO[s.name]};for(const c of s.group.children.slice(s.group.userData.n0||0))c.traverse(o=>{if(o.isMesh&&o.material!==hitMat)HEROSET.set(o,s)})}
+// the downloaded models, fetched once, when the first station that needs them is built
+let heroBin=null;const heroFile=()=>heroBin=heroBin||lmGet('lm/stations.bin',null,true);
+// one station, built out of sight in small steps while its plain model stays on show
+async function heroBuild(s){const k=s.hero.key,D=DRAWN[k],M4=new THREE.Matrix4(),em=[];let parts=[];
+ if(D)em.push(...(D.em||D.stacks).map(([x,z,h=1000])=>[x/1000,h/1000,z/1000]));// drawn by script, so it isn't in the file
+ else{const f=await heroFile();if(!f.H[k])throw new Error('missing '+k);await stepRest();em.push(...(f.H[k].em||[]));parts=f.part(k)}
+ s.group.updateMatrixWorld(true);M4.copy(s.group.matrixWorld).multiply(new THREE.Matrix4().makeTranslation(0,.031,0)).multiply(new THREE.Matrix4().makeScale(s.sc,s.sc,s.sc));
+ if(k==='pembroke')await preparePembroke(s,parts);if(D)await D.prepare(s,parts);
+ const B={},made=[];/* 'fuel' parts take the station's colour from the key */
+ for(const[mk,geo]of parts){await stepRest();const kk=SM[mk]||mk==='fuel'?mk:'clad';(B[kk]=B[kk]||[]).push(geo.clone().applyMatrix4(M4))}
+ for(const mk in B){await stepRest();const m=new THREE.Mesh(packNormals(merge(B[mk])),mk==='fuel'?SACC[s.t]:SM[mk]);m.geometry.computeBoundingSphere();m.castShadow=m.receiveShadow=true;m.userData.of=s.name;m.visible=false;TG[s.t].add(m);made.push(m)}
+ HEROS.meshes.push(...made);
+ const p=sitePlaces.find(p=>p.s===s);if(!D){const o=await heroBlob(s,parts);o.visible=false;TG[s.t].add(o);BLOB.soft[s.name]=o;made.push(o)}
+ await stepWarm(p?[...p.groups,...made]:made);return()=>heroShow(s,em,p,made)}
+// the changeover: the detailed model fades in over the plain one, which then goes, and its steam and warning lights move to its own chimneys
+async function heroShow(s,em,p,made){
+ for(const m of made)m.visible=true;if(p){for(const g of p.groups)g.visible=true;p.ready=true;updateSites()}renderer.shadowMap.needsUpdate=true;
+ await stepFade(p?[...p.groups,...made]:made);
+ // the plain buildings share a mesh with others of their kind: flatten this station's away, and send only that stretch to the graphics chip again
+ for(const[m,st,n,o]of HERORANGES)if(o===s){const a=m.geometry.attributes.position,u=a.updateRange,x0=st*3,x1=(st+n)*3;a.array.fill(0,x0,x1);if(u.count<0){u.offset=x0;u.count=n*3}else{const e=Math.max(u.offset+u.count,x1);u.offset=Math.min(u.offset,x0);u.count=e-u.offset}a.needsUpdate=true}
+ const none=new THREE.Matrix4().makeScale(0,0,0);for(const[im,i,o]of BLOB.hero)if(o===s){im.setMatrixAt(i,none);im.instanceMatrix.needsUpdate=true}
+ let i=0;const A=HEROS.avi[s.t]=HEROS.avi[s.t]||[];
+ for(const e of emitters){if(e.site!==s||!em.length)continue;const q=em[i++%em.length];e.local.set(q[0]*s.sc,q[1]*s.sc+.031,q[2]*s.sc);e.pos=s.group.localToWorld(e.local.clone());A.push([e.pos.x,e.pos.y+.08,e.pos.z,0xff2a1a,.2,(e.pos.x*.37)%1])}
+ nightPoints(s.t+'_hero',A);
+ s.hero.state='detailed';renderer.shadowMap.needsUpdate=true}
+function heroWant(s){return s.hero.done=s.hero.done||(async()=>{let show;
+ if(!DRAWN[s.hero.key])try{await heroFile()}catch(e){HEROS.err=String(e&&e.message||e);s.hero.state='simple';return}
+ if(await stepJob(s,async()=>{show=await heroBuild(s)}))await show();else s.hero.state='simple'})()}
+// every station, for the journey, which visits them; HEROS.state says when they are all there
+async function heroLoad(){if(HEROS.state)return;HEROS.state='loading';await Promise.all(SITES.filter(s=>s.hero).map(heroWant));HEROS.state='detailed'}
+// otherwise a station is built as the camera comes towards it, or as soon as the map sets off for it
+function heroNear(){const c=camera.position,f=tween&&!tween.path&&tween.tp;for(const s of HEROS.all=HEROS.all||SITES.filter(s=>s.hero))if(!s.hero.done&&(Math.hypot(c.x-s.x,c.z-s.z)<46&&c.y<52||f&&Math.hypot(f.x-s.x,f.z-s.z)<34&&f.y<40))heroWant(s)}
 Object.assign(K,{
  bigBen(x,z,r,mat='stone'){K.clockTower(x,z,r,.42,mat)},
  tbridge(x,z,r){K.towerBridge(x,z,r)},
@@ -5918,8 +5999,8 @@ function zoomTick(){if(!PLAZAS.length)return;carTick(performance.now());lmNear()
  if(Math.abs(nr-camera.near)>.01){camera.near=nr;camera.updateProjectionMatrix()}}
 // substations that sit in a town centre move to the plaza's edge, so their lines and yards stay off it
 function plazaNodes(){for(const n of nodeList)for(const p of PLAZAS){const dx=n.x-p.x,dz=n.z-p.z,d=Math.hypot(dx,dz);if(d<p.R+.35){const a=d>1e-3?Math.atan2(dz,dx):hash(n.x,n.z)*6.283;n.x=p.x+Math.cos(a)*(p.R+.4);n.z=p.z+Math.sin(a)*(p.R+.4)}}}
-function finishPlazas(){for(const mk in LM.bins){const m=new THREE.Mesh(merge(LM.bins[mk]),LMM[mk]);m.castShadow=m.receiveShadow=true;scene.add(m);lmMesh.push(m)}LM.bins={};
- for(const n in LMC){const C=LMC[n];for(const mk in C.bins){const m=new THREE.Mesh(merge(C.bins[mk]),LMM[mk]);m.castShadow=m.receiveShadow=true;scene.add(m);lmMesh.push(m);C.meshes.push(m)}C.bins=null}}
+function finishPlazas(){for(const mk in LM.bins){const m=new THREE.Mesh(packNormals(merge(LM.bins[mk])),LMM[mk]);m.castShadow=m.receiveShadow=true;scene.add(m);lmMesh.push(m)}LM.bins={};
+ for(const n in LMC){const C=LMC[n];for(const mk in C.bins){const m=new THREE.Mesh(packNormals(merge(C.bins[mk])),LMM[mk]);m.castShadow=m.receiveShadow=true;scene.add(m);lmMesh.push(m);C.meshes.push(m)}C.bins=null}}
 // pylons: galvanised lattice towers (four tapered legs, cross bracing, three pairs of arms)
 function seg(a,b,t){const[ax,ay,az]=a,[bx,by,bz]=b,dx=bx-ax,dy=by-ay,dz=bz-az,L=Math.hypot(dx,dy,dz),g=new THREE.BoxGeometry(t,L,t);
  const q=new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(dx/L,dy/L,dz/L));g.applyMatrix4(new THREE.Matrix4().makeRotationFromQuaternion(q));g.translate((ax+bx)/2,(ay+by)/2,(az+bz)/2);return g}
@@ -6646,7 +6727,7 @@ function buildLite(){const cv=LITE.cv=$('lite');LITE.cx=cv.getContext('2d');
 
 /* ---------- labels: few, zoom-aware, never overlapping ---------- */
 const labelsEl=$('labels'),labels=[];
-const APPVER='0.20.0-rc.5';   // the release number, shown in the menu and About; matches CHANGELOG.md
+const APPVER='0.20.0-rc.6';   // the release number, shown in the menu and About; matches CHANGELOG.md
 let LBLF=null,FOGX=0;   // when set (by the journey), decides which labels show
 function addLabel(text,cls,pos,prio,show){const el=document.createElement('div');el.className='lb '+cls;el.textContent=text;labelsEl.appendChild(el);const L={el,pos,prio,show,vis:false,w:0,h:0,text,cls};labels.push(L);return L}
 const v3=new THREE.Vector3(),placed=[];
@@ -6770,7 +6851,7 @@ const nightMat=new THREE.ShaderMaterial({uniforms:{uN:U_NIGHT,uT:{value:0},uS:{v
    vA=uN*b*tw;vC=color;gl_PointSize=vA<.01?0.:clamp(size*uS/-mv.z,1.,64.);}`,
  fragmentShader:`varying vec3 vC;varying float vA;void main(){vec2 q=gl_PointCoord-.5;float r=dot(q,q)*4.;float a=exp(-r*3.5)+.6*exp(-r*18.);if(a<.02)discard;gl_FragColor=vec4(vC*a*vA,1.);}`});
 const nightGrp={};
-function nightPoints(key,P){if(!P.length)return;const g=new THREE.BufferGeometry(),n=P.length,pos=new Float32Array(n*3),col=new Float32Array(n*3),sz=new Float32Array(n),ph=new Float32Array(n);
+function nightPoints(key,P){if(!P.length)return;if(nightGrp[key]){scene.remove(nightGrp[key]);nightGrp[key].geometry.dispose()}const g=new THREE.BufferGeometry(),n=P.length,pos=new Float32Array(n*3),col=new Float32Array(n*3),sz=new Float32Array(n),ph=new Float32Array(n);
  P.forEach((p,i)=>{pos.set([p[0],p[1],p[2]],i*3);_ca.setHex(p[3]);col.set([_ca.r,_ca.g,_ca.b],i*3);sz[i]=p[4];ph[i]=p[5]});
  g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));g.setAttribute('size',new THREE.BufferAttribute(sz,1));g.setAttribute('ph',new THREE.BufferAttribute(ph,1));
  g.computeBoundingSphere();const m=new THREE.Points(g,nightMat);m.frustumCulled=false;m.renderOrder=5;scene.add(m);nightGrp[key]=m}
@@ -7673,7 +7754,7 @@ function start(data){
  for(const c of CITIES){const[x,z]=P(c[1],c[2]);c.node=nearestNode(x,z).id}
  buildCities();plazaNodes();
  SITES.sort((a,b)=>(a.t==='on'||a.t==='sol')-(b.t==='on'||b.t==='sol'));
- declump();nodesOut();flattenSites();clearYards();SITES.forEach(s=>{buildSite(s);if(!s.n)s.n=nearestNode(s.x,s.z).id});
+ declump();nodesOut();flattenSites();clearYards();SITES.forEach(s=>{buildSite(s);if(!s.n)s.n=nearestNode(s.x,s.z).id});TERG.computeVertexNormals();
  buildTurbines();buildLines();buildNature(terr);buildBlobs(terr);buildLineBatches();mergeByType();buildBatteries();buildHome();
  for(const e of emitters){e.site.group.updateMatrixWorld(true);e.pos=e.site.group.localToWorld(e.local.clone());e.parts=[]}
  // labels
@@ -7698,7 +7779,7 @@ function start(data){
  $('loading').style.opacity=0;setTimeout(()=>$('loading').remove(),700);
  const clock=new THREE.Clock(),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let time=0,frame=0;
  const fwd=new THREE.Vector3(),right=new THREE.Vector3(),hot=new THREE.Color();
- renderer.setAnimationLoop(()=>{const dt=Math.min(.05,clock.getDelta());if(TV.open||LITE.on)return;time+=dt;frame++;renderer.shadowMap.needsUpdate=frame%(WX.mesh&&WX.mesh.visible?2:10)===0;
+ renderer.setAnimationLoop(()=>{const dt=Math.min(.05,clock.getDelta());if(TV.open||LITE.on)return;time+=dt;frame++;if(shadowDue())renderer.shadowMap.needsUpdate=true;
   if(tween&&tween.path){tween.t=Math.min(1,tween.t+dt/tween.dur);tween.path(tween.t);if(tween.t>=1)tween=null}
   else if(tween){tween.t+=dt/(tween.dur||1.4);const k=tween.t>=1?1:tween.sph?(tween.t<.5?4*tween.t**3:1-(-2*tween.t+2)**3/2):1-(1-tween.t)**3;
    // while zooming a long way, slide sideways in step with the zoom, so the picture never swoops at the close end

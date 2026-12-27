@@ -4,6 +4,15 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the main menu and About panel follows the latest numbered release.
 
+## v0.20.0-rc.6 · Smooth zooming on phones · private, awaiting the owner's phone check
+Speed only. The look at High quality, figures, power flows, station positions and the journey's words and order are unchanged. Times are from a test computer, with a phone-sized screen and the drawing itself left out.
+
+- **The first zoom no longer stops the map.** It used to build all 15 detailed stations at once, a pause of about 1.8 seconds. Now only stations near where you're heading are built, a few thousandths of a second in each frame, and the longest pause is about 0.05 seconds. The plain model stays until its replacement is ready, which then fades in over a third of a second. London and Glasgow do the same.
+- **The map opens sooner:** about 2.2 seconds of work instead of 3.1, with every position and flow the same.
+- **Shadows** are redrawn by the clock, not by counting frames, so a 120 Hz phone no longer redraws them twice as often as a 60 Hz one.
+- **Models take less memory:** about 105 MB at most, from 115.
+- **Tests:** `zoom.js` fails if a first zoom pauses the map, if a station flashes or vanishes while it changes, or if the new phone speed budget in ROADMAP.md is passed.
+
 ## v0.20.0-rc.5 · Four more gas stations · 27 December 2026 · [PR 20](https://github.com/adnanr34/gb-power-map/pull/20)
 Stage 2 of [the infrastructure plan](PHASE5.md): the second group, from the pictures the owner approved on 26 December 2026.
 

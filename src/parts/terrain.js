@@ -41,7 +41,7 @@ function flattenSites(){if(!TERG)return;const P3=TERG.attributes.position,touche
    const d=Math.hypot(HM.x0+i*HST-x,HM.z0+j*HST-z);if(d>=R1)continue;const f=d<=R0?1:(e=>1-e*e*(3-2*e))((d-R0)/(R1-R0));
    if(!touched.has(k))touched.set(k,HY[k]);HY[k]+=(y-HY[k])*f}}
  for(const[k,was]of touched)HY[k]=belowTowns(k,HY[k],was);
- for(const k of touched.keys())P3.setY(k,HY[k]);P3.needsUpdate=true;TERG.computeVertexNormals()}
+ for(const k of touched.keys())P3.setY(k,HY[k]);P3.needsUpdate=true}
 function buildTerrain(){
  for(let k=0;k<HW*HH;k++)HY[k]=rawY(HB[k]);
  // sea floor falls away to deep water at the grid edges
@@ -67,7 +67,7 @@ function buildTerrain(){
   const turn=v=>{idx[p++]=v;idx[p++]=o1;idx[p++]=o0;turned=true};
   while(a<inn.length&&inn[a][0]<n1){const v=inn[a][1],w=inn[(a+1)%inn.length][1];if(!turned&&inn[a][0]>=mid)turn(v);idx[p++]=v;idx[p++]=w;idx[p++]=turned?o1:o0;a++}
   if(!turned)turn(inn[a%inn.length][1])});inn=R}
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2));g.setAttribute('color',new THREE.BufferAttribute(colA,3));g.setIndex(new THREE.BufferAttribute(idx,1));g.computeVertexNormals();TERG=g;
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2));g.setAttribute('color',new THREE.BufferAttribute(colA,3));g.setIndex(new THREE.BufferAttribute(idx,1));TERG=g;// its shading waits until the stations have shaped their ground (start)
  // shown until the relief textures arrive
  const ter=new THREE.Mesh(g,toy(0xffffff,{vertexColors:true,roughness:.9,envMapIntensity:.1}));ter.receiveShadow=ter.castShadow=true;scene.add(ter);
  const ld=new THREE.TextureLoader(),aniso=renderer.capabilities.getMaxAnisotropy();let got=0;

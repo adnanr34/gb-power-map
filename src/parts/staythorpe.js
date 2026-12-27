@@ -64,7 +64,7 @@ function staythorpeSimple(g,x,z,sc,w,d,em){
   const ry=Math.hypot(Math.max(0,-960-u,u-1000),Math.max(0,-900-v,v-640)),ky=town(px,pz)*(1-ease(clamp((ry-150)/480,0,1)));y+=(Y-y)*ky;
   if(y!==HY[n]){old.set(n,HY[n]);HY[n]=y;P.setY(n,y)}
  }
- P.needsUpdate=true;TERG.computeVertexNormals();g.position.y=Y-.0305;
+ P.needsUpdate=true;g.position.y=Y-.0305;
  const was=(px,pz)=>{const i=Math.floor((px-HM.x0)/HST),j=Math.floor((pz-HM.z0)/HST),u=(px-HM.x0)/HST-i,v=(pz-HM.z0)/HST-j,h=(a,b)=>{const n=hIdx(a,b);return old.has(n)?old.get(n):HY[n]};return h(i,j)*(1-u)*(1-v)+h(i+1,j)*u*(1-v)+h(i,j+1)*(1-u)*v+h(i+1,j+1)*u*v};
  siteHouses((px,pz)=>{const[u,v]=local(px,pz);return stayInYard(u,v,40)},(px,pz)=>{const e=groundY(px,pz)-was(px,pz);return Math.abs(e)>1e-4?e:0});
  SITE_KEEP.push((px,pz)=>{const[u,v]=local(px,pz);if(u<-1300||u>2600||v<-1050||v>2350)return false;return stayInYard(u,v,200)||stayNear(u,v)[0]<330||STAY.fields.some(F=>{let c=false;const Q=F.slice(2);for(let i=0,j=Q.length-1;i<Q.length;j=i++)if((Q[i][1]>v)!==(Q[j][1]>v)&&u<(Q[j][0]-Q[i][0])*(v-Q[i][1])/(Q[j][1]-Q[i][1])+Q[i][0])c=!c;return c})});
@@ -89,7 +89,7 @@ const STAYG={x:-1430,z:-1010,w:3900,d:3150};
 function staythorpePaint(){
  // one picture for the yard and the land round it, a little finer than Pembroke's yard at full quality and smaller on lower settings
  const N=Q.lvl>=2?832:1664,cv=document.createElement('canvas'),q=N/STAYG.w;cv.width=N;cv.height=Math.round(STAYG.d*q);
- const c=cv.getContext('2d'),rnd=siteRnd,TAU=Math.PI*2;c.setTransform(q,0,0,q,-STAYG.x*q,-STAYG.z*q);c.lineCap=c.lineJoin='round';
+ const c=paintLater(cv),rnd=siteRnd,TAU=Math.PI*2;c.setTransform(q,0,0,q,-STAYG.x*q,-STAYG.z*q);c.lineCap=c.lineJoin='round';
  const{rect,blobby,line,stroke,soft}=siteBrush(c,q),river=()=>{c.beginPath();stayRiver().forEach(([x,z],i)=>i?c.lineTo(x,z):c.moveTo(x,z))};
  const poly=P=>{c.beginPath();P.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath()},turned=(x,z,a,draw)=>{c.save();c.translate(x,z);c.rotate(-a);draw();c.restore()},disc=(x,z,r)=>{c.beginPath();c.arc(x,z,r,0,TAU)};
  // the flood plain: lusher grass along the water
@@ -355,12 +355,13 @@ function staythorpeEquipment(K){
  for(let i=0;i<40;i++){const x=-650+180*rnd(i),z=-478+26*rnd(i+.5);K.add(new THREE.IcosahedronGeometry(1.8+1.8*rnd(i+.2),0).translate(x,4.5,z),[0xe3c75c,0xe9e4d2,0xc77f8e,0x7f9f4e][i%4])}
 }
 
-function prepareStaythorpe(s,parts){
+async function prepareStaythorpe(s,parts){
  // only the coloured chimney bands go through the shared mesh, so they keep the colour the visitor sees for gas
  const bands=merge(STAY.stacks.map(([x,z])=>new THREE.CylinderGeometry(35.6,35.6,78,24).translate(x,948,z)));bands.scale(.001,.001,.001);parts.push(['fuel',bands]);
  const p=sitePlace(s,STAY.solids,[['buildings',24,staythorpeBuildings,true],['equipment',14,staythorpeEquipment,false]]);
  p.tick=()=>{STAYT.value=RM()?0:performance.now()/1e3%3600};
- const g=siteGroup(p,'Staythorpe site'),G=STAYG,ground=new THREE.Mesh(siteSheet(p.land,G.x,G.z,G.w,G.d,66,53,3),staythorpePaint());ground.receiveShadow=true;ground.renderOrder=-2;
- const water=staythorpeRiver(p.land);water.renderOrder=-1;g.add(ground,water);siteLayer(p,g,staythorpeShell,true);HEROS.meshes.push(...g.children);
+ await stepRest();const paint=staythorpePaint(),painted=paintAll();await stepRest();
+ const g=siteGroup(p,'Staythorpe site'),G=STAYG,ground=new THREE.Mesh(siteSheet(p.land,G.x,G.z,G.w,G.d,66,53,3),paint);ground.receiveShadow=true;ground.renderOrder=-2;
+ await stepRest();const water=staythorpeRiver(p.land);water.renderOrder=-1;g.add(ground,water);await siteLayer(p,g,staythorpeShell,true);await painted;HEROS.meshes.push(...g.children);
 }
 DRAWN.staythorpe={stacks:STAY.stacks,lights:STAY.lights,prepare:prepareStaythorpe};

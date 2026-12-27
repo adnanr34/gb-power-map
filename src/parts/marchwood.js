@@ -40,7 +40,7 @@ function marchwoodSimple(g,x,z,sc,w,d,em){
 const MARG={x:-1130,z:-1320,w:2530,d:2420};
 function marchwoodPaint(){
  const N=Q.lvl>=2?704:1408,cv=document.createElement('canvas'),q=N/MARG.w;cv.width=N;cv.height=Math.round(MARG.d*q);
- const c=cv.getContext('2d'),rnd=siteRnd,TAU=Math.PI*2;c.setTransform(q,0,0,q,-MARG.x*q,-MARG.z*q);c.lineCap=c.lineJoin='round';
+ const c=paintLater(cv),rnd=siteRnd,TAU=Math.PI*2;c.setTransform(q,0,0,q,-MARG.x*q,-MARG.z*q);c.lineCap=c.lineJoin='round';
  const{rect,blobby,line,stroke,soft}=siteBrush(c,q),poly=P=>{c.beginPath();P.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath()},disc=(x,z,r)=>{c.beginPath();c.arc(x,z,r,0,TAU)};
  // damp shore, then salt marsh with its creeks, on both sides of the quay
  soft('rgba(150,150,92,.85)',70,()=>{c.fillRect(-1300,-1330,2700,330)});soft('rgba(118,106,84,.95)',34,()=>{c.fillRect(-1300,-1400,2700,260)});
@@ -184,11 +184,12 @@ function marchwoodFar(K){
  for(const[x,z,q]of M.trees)K.add(new THREE.IcosahedronGeometry(33*q,0).translate(x,K.land(x,z)+44*q,z),0x5d8a3c,-1);
 }
 
-function prepareMarchwood(s,parts){
+async function prepareMarchwood(s,parts){
  const M=MARW,bands=merge(M.stacks.map(([x,z])=>new THREE.CylinderGeometry(M.r+1.4,M.r+1.4,46,28).translate(x,881,z)));bands.scale(.001,.001,.001);parts.push(['fuel',bands]);
  const p=sitePlace(s,M.solids,[['buildings',24,marchwoodBuildings,true],['equipment',14,marchwoodEquipment,false]]);
- const g=siteGroup(p,'Marchwood site'),G=MARG,ground=new THREE.Mesh(siteSheet(p.land,G.x,G.z,G.w,G.d,51,48,3,y=>y<p.sea-30),marchwoodPaint());ground.receiveShadow=true;ground.renderOrder=-2;
+ await stepRest();const paint=marchwoodPaint(),painted=paintAll();await stepRest();
+ const g=siteGroup(p,'Marchwood site'),G=MARG,ground=new THREE.Mesh(siteSheet(p.land,G.x,G.z,G.w,G.d,51,48,3,y=>y<p.sea-30),paint);ground.receiveShadow=true;ground.renderOrder=-2;
  g.add(ground);
- const near=new THREE.Group(),far=new THREE.Group();far.visible=false;g.add(near,far);siteLayer(p,near,marchwoodShell,true);siteLayer(p,far,marchwoodFar,true);p.swap=[near,far,34];HEROS.meshes.push(ground,...near.children,...far.children);
+ const near=new THREE.Group(),far=new THREE.Group();far.visible=false;g.add(near,far);await siteLayer(p,near,marchwoodShell,true);await siteLayer(p,far,marchwoodFar,true);await painted;p.swap=[near,far,34];HEROS.meshes.push(ground,...near.children,...far.children);
 }
 DRAWN.marchwood={stacks:MARW.stacks,lights:MARW.lights,prepare:prepareMarchwood};

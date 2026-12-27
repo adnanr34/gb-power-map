@@ -15,7 +15,10 @@ function lmA(mk,geo,x=0,y=0,z=0,ry=0){const g=(geo.index?geo.toNonIndexed():geo.
 const lmAt=(x,z,ry=0)=>LM.L.makeRotationY(ry).multiply(LM.S.makeScale(LM.s,LM.s,LM.s)).setPosition(x,LM.y0,z);
 // primitives, standing on y=0
 // blocks bigger than a window get chamfered edges, so they catch the light like real masonry instead of reading as plain boxes
-const lB=(w,h,d)=>{const m=Math.min(w,h,d);if(m<.014)return new THREE.BoxGeometry(w,h,d).translate(0,h/2,0);
+// thin boxes (thousands of window panes and sills) are stretched copies of one box, which is much quicker than making each afresh
+const LBOX=new THREE.BoxGeometry(2,2,2).toNonIndexed();
+const lB=(w,h,d)=>{const m=Math.min(w,h,d);if(m<.014){const g=new THREE.BufferGeometry(),A=LBOX.attributes,p=new Float32Array(A.position.array);for(let i=0;i<p.length;i+=3){p[i]*=w/2;p[i+1]*=h/2;p[i+2]*=d/2}
+ g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('normal',A.normal.clone());g.setAttribute('uv',A.uv.clone());return g.translate(0,h/2,0)}
   const c=Math.min(.0045,m*.14),x=w/2-c,z=d/2-c,sh=new THREE.Shape([new THREE.Vector2(-x,-z),new THREE.Vector2(x,-z),new THREE.Vector2(x,z),new THREE.Vector2(-x,z)]);
   return new THREE.ExtrudeGeometry(sh,{depth:h-2*c,bevelEnabled:true,bevelThickness:c,bevelSize:c,bevelSegments:1,curveSegments:1}).rotateX(-Math.PI/2).translate(0,c,0)},
  lC=(r1,r2,h,n=20)=>new THREE.CylinderGeometry(r1,r2,h,n).translate(0,h/2,0);
@@ -513,57 +516,70 @@ LMM.dial=toy(0xf4f0e2,{roughness:.35,emissive:0xffe7a6,emissiveIntensity:0});
 function lmPut(key,remap){if(LM.city)LM.city.q.push({key,remap:remap||{},M:LM.F.clone().multiply(LM.L)})}
 const CARCOL={BODY:1,glass:.22,dark:.12,white:1,lamp:1,red:.75,steel:.6};
 // fetch one packed model file (gzip, header JSON, then high and low bytes of 16-bit words) and rebuild its geometry
-async function lmGet(url,raw){if(typeof DecompressionStream==='undefined')throw new Error('no gzip');
+async function lmGet(url,raw,later){if(typeof DecompressionStream==='undefined')throw new Error('no gzip');
  let body;if(raw)body=new Blob([raw]).stream();else{const r=await fetch(url);if(!r.ok)throw new Error('HTTP '+r.status);body=r.body}
  const u=new Uint8Array(await new Response(body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
  const hl=u[0]|u[1]<<8|u[2]<<16|u[3]<<24,H=JSON.parse(new TextDecoder().decode(u.subarray(4,4+hl))),base=4+hl,N=(u.length-base)/2,w=k=>u[base+k]<<8|u[base+N+k];
- const G={};for(const key in H){const o=H[key];let k=o.o;G[key]=o.p.map(([mk,nv,ni])=>{const pos=new Float32Array(nv*3);
+ const part=key=>{const o=H[key];let k=o.o;return o.p.map(([mk,nv,ni])=>{const pos=new Float32Array(nv*3);
    for(let ax=0;ax<3;ax++){const mn=o.bb[ax],sp=o.bb[ax+3]-mn;for(let i=0;i<nv;i++)pos[i*3+ax]=mn+w(k++)/16383*sp}
    const idx=new Uint16Array(ni);let q=0;for(let i=0;i<ni;i++){q=(q+w(k++))&65535;idx[i]=q}
-   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setIndex(new THREE.BufferAttribute(idx,1));g.computeVertexNormals();return[mk,g.toNonIndexed()]})}
- return{H,G}}
+   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setIndex(new THREE.BufferAttribute(idx,1));g.computeVertexNormals();return[mk,g.toNonIndexed()]})};
+ // `later`: the caller unpacks the models it wants, one at a time, with part()
+ const G={};if(!later)for(const key in H)G[key]=part(key);return{H,G,part}}
 async function lmCity(name){const C=LMC[name];if(!C||C.state)return;C.state='loading';
- try{const{G}=await lmGet('lm/'+name.toLowerCase()+'.bin');
-  const miss=C.q.filter(q=>!G[q.key]).map(q=>q.key);if(miss.length)throw new Error('missing '+[...new Set(miss)]);
-  const bins={};for(const q of C.q)for(const[mk,g]of G[q.key]){const k=q.remap[mk]||mk;(bins[LMM[k]?k:'stone']||(bins[LMM[k]?k:'stone']=[])).push(g.clone().applyMatrix4(q.M))}
-  for(const m of C.meshes){scene.remove(m);m.geometry.dispose();const i=lmMesh.indexOf(m);if(i>=0)lmMesh.splice(i,1)}C.meshes=[];
-  for(const mk in bins){const m=new THREE.Mesh(merge(bins[mk]),LMM[mk]);m.castShadow=m.receiveShadow=true;scene.add(m);lmMesh.push(m);C.meshes.push(m)}
-  if(G.car&&C.cars){const pos=[],nor=[],col=[];for(const[mk,g]of G.car){const c=CARCOL[mk]??.5;pos.push(...g.attributes.position.array);nor.push(...g.attributes.normal.array);for(let i=0;i<g.attributes.position.count;i++)col.push(c,c,c)}
-   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));C.cars.geometry=g}
-  C.state='detailed';if(typeof celFlag==='function')celFlag()}
- catch(e){C.state='simple';C.err=String(e&&e.message||e)}}
+ // download first, then queue: a slow connection mustn't hold up the models that are ready to build
+ let fresh=[],car=null,file;try{file=await lmGet('lm/'+name.toLowerCase()+'.bin',null,true)}catch(e){C.state='simple';C.err=String(e&&e.message||e);return}
+ const ok=await stepJob(C,async()=>{const{H,part}=file,G={};
+  const miss=C.q.filter(q=>!H[q.key]).map(q=>q.key);if(miss.length)throw new Error('missing '+[...new Set(miss)]);
+  const bins={};for(const q of C.q){if(!G[q.key]){await stepRest();G[q.key]=part(q.key)}for(const[mk,g]of G[q.key]){const k=q.remap[mk]||mk;(bins[LMM[k]?k:'stone']||(bins[LMM[k]?k:'stone']=[])).push(g.clone().applyMatrix4(q.M));await stepRest()}}
+  for(const mk in bins){const m=new THREE.Mesh(packNormals(merge(bins[mk])),LMM[mk]);m.castShadow=m.receiveShadow=true;m.geometry.computeBoundingSphere();fresh.push(m);await stepRest()}
+  if(H.car&&C.cars){const pos=[],nor=[],col=[];for(const[mk,g]of part('car')){const c=CARCOL[mk]??.5;pos.push(...g.attributes.position.array);nor.push(...g.attributes.normal.array);for(let i=0;i<g.attributes.position.count;i++)col.push(c,c,c)}
+   car=new THREE.BufferGeometry();car.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));car.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));car.setAttribute('color',new THREE.Float32BufferAttribute(col,3))}
+  await stepWarm(fresh)});
+ if(!ok){C.state='simple';C.err=HEROS.err;return}
+ // everything is ready: fade it in over the simple city, which then goes
+ for(const m of fresh){scene.add(m);lmMesh.push(m)}renderer.shadowMap.needsUpdate=true;await stepFade(fresh);
+ for(const m of C.meshes){scene.remove(m);m.geometry.dispose();const i=lmMesh.indexOf(m);if(i>=0)lmMesh.splice(i,1)}C.meshes=fresh;
+ if(car)C.cars.geometry=car;renderer.shadowMap.needsUpdate=true;C.state='detailed'}
 // fetch a detailed city once the camera comes within reach of it
 function lmNear(){for(const n in LMC){const C=LMC[n];if(!C.state&&camera.position.distanceTo(new THREE.Vector3(C.x,C.y,C.z))<C.R+24)lmCity(n)}}
 // hero power stations: their own buildings stay in one small group per site, swapped for a detailed Blender model when the camera comes close
-const HERO={'Drax':'drax','Sizewell B':'sizewell','Hinkley Point C':'hinkley','Pembroke':'pembroke','Dinorwig':'dinorwig','Staythorpe':'staythorpe','Marchwood':'marchwood','Shoreham':'shoreham','Great Yarmouth':'yarmouth','Coryton':'coryton','Langage':'langage','Seabank':'seabank','Didcot B':'didcot','Saltend':'saltend','Little Barford':'barford'},HEROS={state:null,err:null,meshes:[]};
+const HERO={'Drax':'drax','Sizewell B':'sizewell','Hinkley Point C':'hinkley','Pembroke':'pembroke','Dinorwig':'dinorwig','Staythorpe':'staythorpe','Marchwood':'marchwood','Shoreham':'shoreham','Great Yarmouth':'yarmouth','Coryton':'coryton','Langage':'langage','Seabank':'seabank','Didcot B':'didcot','Saltend':'saltend','Little Barford':'barford'},HEROS={state:null,err:null,meshes:[],avi:{}};
 // the hero sites' own buildings join the normal per-type merge; we only note where they sit in it, so they can be flattened away later
-const HEROSET=new Set(),HERORANGES=[];
-function heroPrep(s){s.hero={key:HERO[s.name]};for(const c of s.group.children.slice(s.group.userData.n0||0))c.traverse(o=>{if(o.isMesh&&o.material!==hitMat)HEROSET.add(o)})}
-async function heroLoad(){if(HEROS.state)return;HEROS.state='loading';
- try{const{H,G}=await lmGet('lm/stations.bin');const S=SITES.filter(s=>s.hero);
-  for(const k in DRAWN){G[k]=[];H[k]={em:(DRAWN[k].em||DRAWN[k].stacks).map(([x,z,h=1000])=>[x/1000,h/1000,z/1000])}}// drawn by script, so they aren't in the file
-  const miss=S.filter(s=>!G[s.hero.key]).map(s=>s.hero.key);if(miss.length)throw new Error('missing '+miss);
-  const B={},avi={},M4=new THREE.Matrix4(),L4=new THREE.Matrix4();
-  for(const s of S){const k=s.hero.key;s.group.updateMatrixWorld(true);/* 'fuel' parts take the station's colour from the key */M4.copy(s.group.matrixWorld).multiply(L4.makeTranslation(0,.031,0)).multiply(new THREE.Matrix4().makeScale(s.sc,s.sc,s.sc));
-   if(k==='pembroke')preparePembroke(s,G[k]);if(DRAWN[k])DRAWN[k].prepare(s,G[k]);
-   for(const[mk,geo]of G[k]){
-    if(k==='pembroke'&&['clad','cladB','roof'].includes(mk))continue;
-    const kk=s.t+'|'+(SM[mk]||mk==='fuel'?mk:'clad');(B[kk]=B[kk]||[]).push(geo.clone().applyMatrix4(M4))}
-   const E=H[k].em||[];let i=0;
-   for(const e of emitters){if(e.site!==s||!E.length)continue;const p=E[i++%E.length];e.local.set(p[0]*s.sc,p[1]*s.sc+.031,p[2]*s.sc);e.pos=s.group.localToWorld(e.local.clone());
-    (avi[s.t]=avi[s.t]||[]).push([e.pos.x,e.pos.y+.08,e.pos.z,0xff2a1a,.2,(e.pos.x*.37)%1])}}
-  // flatten the old hero buildings inside the merged meshes
-  for(const[m,st,n]of HERORANGES){m.geometry.attributes.position.array.fill(0,st*3,(st+n)*3);m.geometry.attributes.position.needsUpdate=true}
-  // add the new models to the merged mesh of the same type and colour (no extra draw calls), or make one
-  for(const kk in B){const[t,mk]=kk.split('|'),mt=mk==='fuel'?SACC[t]:SM[mk];if(!TG[t]){TG[t]=new THREE.Group();scene.add(TG[t])}
-   const host=TG[t].children.find(m=>m.isMesh&&m.material===mt&&m.castShadow&&m.receiveShadow&&m.renderOrder===0);
-   if(host){const old=host.geometry;host.geometry=merge([old,...B[kk]]);host.geometry.computeBoundingSphere();old.dispose();HEROS.meshes.push(host)}
-   else{const m=new THREE.Mesh(merge(B[kk]),mt);m.castShadow=m.receiveShadow=true;m.userData.hero=1;TG[t].add(m);HEROS.meshes.push(m)}}
-  heroBlobs(S,G);
-  if(typeof nightPoints==='function')for(const t in avi)nightPoints(t+'_hero',avi[t]);
-  HEROS.state='detailed';if(typeof celFlag==='function')celFlag();renderer.shadowMap.needsUpdate=true}
- catch(e){HEROS.state='simple';HEROS.err=String(e&&e.message||e)}}
-function heroNear(){if(HEROS.state)return;const c=camera.position;for(const s of SITES)if(s.hero&&Math.hypot(c.x-s.x,c.z-s.z)<34&&c.y<40){heroLoad();return}}
+const HEROSET=new Map(),HERORANGES=[];
+function heroPrep(s){s.hero={key:HERO[s.name]};for(const c of s.group.children.slice(s.group.userData.n0||0))c.traverse(o=>{if(o.isMesh&&o.material!==hitMat)HEROSET.set(o,s)})}
+// the downloaded models, fetched once, when the first station that needs them is built
+let heroBin=null;const heroFile=()=>heroBin=heroBin||lmGet('lm/stations.bin',null,true);
+// one station, built out of sight in small steps while its plain model stays on show
+async function heroBuild(s){const k=s.hero.key,D=DRAWN[k],M4=new THREE.Matrix4(),em=[];let parts=[];
+ if(D)em.push(...(D.em||D.stacks).map(([x,z,h=1000])=>[x/1000,h/1000,z/1000]));// drawn by script, so it isn't in the file
+ else{const f=await heroFile();if(!f.H[k])throw new Error('missing '+k);await stepRest();em.push(...(f.H[k].em||[]));parts=f.part(k)}
+ s.group.updateMatrixWorld(true);M4.copy(s.group.matrixWorld).multiply(new THREE.Matrix4().makeTranslation(0,.031,0)).multiply(new THREE.Matrix4().makeScale(s.sc,s.sc,s.sc));
+ if(k==='pembroke')await preparePembroke(s,parts);if(D)await D.prepare(s,parts);
+ const B={},made=[];/* 'fuel' parts take the station's colour from the key */
+ for(const[mk,geo]of parts){await stepRest();const kk=SM[mk]||mk==='fuel'?mk:'clad';(B[kk]=B[kk]||[]).push(geo.clone().applyMatrix4(M4))}
+ for(const mk in B){await stepRest();const m=new THREE.Mesh(packNormals(merge(B[mk])),mk==='fuel'?SACC[s.t]:SM[mk]);m.geometry.computeBoundingSphere();m.castShadow=m.receiveShadow=true;m.userData.of=s.name;m.visible=false;TG[s.t].add(m);made.push(m)}
+ HEROS.meshes.push(...made);
+ const p=sitePlaces.find(p=>p.s===s);if(!D){const o=await heroBlob(s,parts);o.visible=false;TG[s.t].add(o);BLOB.soft[s.name]=o;made.push(o)}
+ await stepWarm(p?[...p.groups,...made]:made);return()=>heroShow(s,em,p,made)}
+// the changeover: the detailed model fades in over the plain one, which then goes, and its steam and warning lights move to its own chimneys
+async function heroShow(s,em,p,made){
+ for(const m of made)m.visible=true;if(p){for(const g of p.groups)g.visible=true;p.ready=true;updateSites()}renderer.shadowMap.needsUpdate=true;
+ await stepFade(p?[...p.groups,...made]:made);
+ // the plain buildings share a mesh with others of their kind: flatten this station's away, and send only that stretch to the graphics chip again
+ for(const[m,st,n,o]of HERORANGES)if(o===s){const a=m.geometry.attributes.position,u=a.updateRange,x0=st*3,x1=(st+n)*3;a.array.fill(0,x0,x1);if(u.count<0){u.offset=x0;u.count=n*3}else{const e=Math.max(u.offset+u.count,x1);u.offset=Math.min(u.offset,x0);u.count=e-u.offset}a.needsUpdate=true}
+ const none=new THREE.Matrix4().makeScale(0,0,0);for(const[im,i,o]of BLOB.hero)if(o===s){im.setMatrixAt(i,none);im.instanceMatrix.needsUpdate=true}
+ let i=0;const A=HEROS.avi[s.t]=HEROS.avi[s.t]||[];
+ for(const e of emitters){if(e.site!==s||!em.length)continue;const q=em[i++%em.length];e.local.set(q[0]*s.sc,q[1]*s.sc+.031,q[2]*s.sc);e.pos=s.group.localToWorld(e.local.clone());A.push([e.pos.x,e.pos.y+.08,e.pos.z,0xff2a1a,.2,(e.pos.x*.37)%1])}
+ nightPoints(s.t+'_hero',A);
+ s.hero.state='detailed';renderer.shadowMap.needsUpdate=true}
+function heroWant(s){return s.hero.done=s.hero.done||(async()=>{let show;
+ if(!DRAWN[s.hero.key])try{await heroFile()}catch(e){HEROS.err=String(e&&e.message||e);s.hero.state='simple';return}
+ if(await stepJob(s,async()=>{show=await heroBuild(s)}))await show();else s.hero.state='simple'})()}
+// every station, for the journey, which visits them; HEROS.state says when they are all there
+async function heroLoad(){if(HEROS.state)return;HEROS.state='loading';await Promise.all(SITES.filter(s=>s.hero).map(heroWant));HEROS.state='detailed'}
+// otherwise a station is built as the camera comes towards it, or as soon as the map sets off for it
+function heroNear(){const c=camera.position,f=tween&&!tween.path&&tween.tp;for(const s of HEROS.all=HEROS.all||SITES.filter(s=>s.hero))if(!s.hero.done&&(Math.hypot(c.x-s.x,c.z-s.z)<46&&c.y<52||f&&Math.hypot(f.x-s.x,f.z-s.z)<34&&f.y<40))heroWant(s)}
 Object.assign(K,{
  bigBen(x,z,r,mat='stone'){K.clockTower(x,z,r,.42,mat)},
  tbridge(x,z,r){K.towerBridge(x,z,r)},
@@ -649,5 +665,5 @@ function zoomTick(){if(!PLAZAS.length)return;carTick(performance.now());lmNear()
  if(Math.abs(nr-camera.near)>.01){camera.near=nr;camera.updateProjectionMatrix()}}
 // substations that sit in a town centre move to the plaza's edge, so their lines and yards stay off it
 function plazaNodes(){for(const n of nodeList)for(const p of PLAZAS){const dx=n.x-p.x,dz=n.z-p.z,d=Math.hypot(dx,dz);if(d<p.R+.35){const a=d>1e-3?Math.atan2(dz,dx):hash(n.x,n.z)*6.283;n.x=p.x+Math.cos(a)*(p.R+.4);n.z=p.z+Math.sin(a)*(p.R+.4)}}}
-function finishPlazas(){for(const mk in LM.bins){const m=new THREE.Mesh(merge(LM.bins[mk]),LMM[mk]);m.castShadow=m.receiveShadow=true;scene.add(m);lmMesh.push(m)}LM.bins={};
- for(const n in LMC){const C=LMC[n];for(const mk in C.bins){const m=new THREE.Mesh(merge(C.bins[mk]),LMM[mk]);m.castShadow=m.receiveShadow=true;scene.add(m);lmMesh.push(m);C.meshes.push(m)}C.bins=null}}
+function finishPlazas(){for(const mk in LM.bins){const m=new THREE.Mesh(packNormals(merge(LM.bins[mk])),LMM[mk]);m.castShadow=m.receiveShadow=true;scene.add(m);lmMesh.push(m)}LM.bins={};
+ for(const n in LMC){const C=LMC[n];for(const mk in C.bins){const m=new THREE.Mesh(packNormals(merge(C.bins[mk])),LMM[mk]);m.castShadow=m.receiveShadow=true;scene.add(m);lmMesh.push(m);C.meshes.push(m)}C.bins=null}}

@@ -6,6 +6,48 @@
    siteMaterial  the one finish they share
    siteKit       shape makers; each layer ends up as one mesh, plus one for its pools of light
    sitePlace     a station's record: where it stands, its layers and how near they show */
+// ---------- building in small steps ----------
+// Detailed models are built a few milliseconds at a time, so that the page never stops while someone is zooming in. One job runs at a time,
+// the one nearest to where the map is looking (or flying to) first, and the plain model stays on show until its replacement is complete.
+const STEP={id:0,end:0,last:0,x:0,z:0,moved:0,jobs:[],on:false};
+// a slow phone's frames are longer, so each takes a bigger share of the work: about a quarter of the frame, or the model would arrive late
+const stepFrame=()=>new Promise(ok=>requestAnimationFrame(t=>{const n=performance.now();if(t!==STEP.last){STEP.end=n+clamp((t-STEP.last)*.3,4,16);STEP.last=t}ok()}));
+// `await stepRest()` between pieces of work: carries straight on if there's time left in this frame, or waits for the next one
+const stepRest=()=>performance.now()<STEP.end?null:stepFrame();
+const stepAim=()=>tween&&tween.tt?tween.tt:controls.target;
+function stepJob(at,run){return new Promise(done=>{STEP.jobs.push({at,run,done});stepRun()})}
+async function stepRun(){if(STEP.on)return;STEP.on=true;
+ // the nearest first, or on the journey its own station
+ while(STEP.jobs.length){await stepFrame();const a=stepAim(),d=j=>TOUR.i>=0&&j.at===MACH.site?-1:Math.hypot(j.at.x-a.x,j.at.z-a.z);let b=0;STEP.jobs.forEach((j,i)=>{if(d(j)<d(STEP.jobs[b]))b=i});
+  // while the map is moving, leave the ones it isn't heading for: each would hold up the one that is wanted
+  const n=performance.now();if(Math.hypot(a.x-STEP.x,a.z-STEP.z)>.02){STEP.x=a.x;STEP.z=a.z;STEP.moved=n}
+  if(HEROS.state!=='loading'&&n-STEP.moved<400&&d(STEP.jobs[b])>Math.max(4,.12*camera.position.distanceTo(controls.target)))continue;
+  const[j]=STEP.jobs.splice(b,1);try{await j.run();j.done(true)}catch(e){HEROS.err=String(e&&e.message||e);j.done(false)}}
+ STEP.on=false}
+// ground pictures: thousands of strokes at once would hold up the graphics chip, so they're noted down as the script asks for them, then painted
+// over several frames by paintAll(). Everything a script asks for returns nothing, except the gradients
+const PAINT=[];
+function paintLater(cv){const c=cv.getContext('2d');return new Proxy({},{set:(_,k,v)=>{PAINT.push([c,k,v]);return true},
+ get:(_,k)=>/^create/.test(k)?(...a)=>c[k](...a):(...a)=>{PAINT.push([c,k,a,1])}})}
+async function paintAll(){const L=PAINT.splice(0);let n=0,blur=false;for(const[c,k,a,call]of L){if(call){c[k](...a);if(k==='restore')blur=false}else{c[k]=a;if(k==='shadowBlur')blur=a>0}
+  // soft edges cost the chip far more than plain shapes
+  n+=blur&&/^fill/.test(k)?PAINT.soft:1;if(n>PAINT.most){n=0;await stepFrame()}}await stepFrame()}
+PAINT.most=2400;PAINT.soft=300;
+
+// hand new models to the graphics chip one a frame while they're still out of sight: a stand-in that draws none of its triangles sends the
+// shapes, pictures and shaders over, so that nothing is left to do when the real one is shown
+async function stepWarm(roots){if(CEL.on)celFlag();if(LP.on)lpFlat(true);const out=[],L=[];for(const r of roots)r.traverse(o=>{if(o.isMesh)L.push(o)});
+ for(const o of L){const w=new THREE.Mesh(o.geometry,o.material);w.frustumCulled=false;w.castShadow=o.castShadow;w.receiveShadow=o.receiveShadow;w.renderOrder=o.renderOrder;w.userData.warm=1;o.geometry.setDrawRange(0,0);scene.add(w);out.push(w);await stepFrame()}
+ await stepFrame();for(const w of out){scene.remove(w);w.geometry.setDrawRange(0,Infinity)}}
+
+// new models fade in over what they replace. Stand-in materials share the originals' ready-made shaders, so nothing is built again
+async function stepFade(roots){if(RM())return;const L=[],of=new Map();for(const r of roots)r.traverse(o=>{if(o.isMesh&&o.material.blending!==THREE.AdditiveBlending)L.push([o,o.material])});
+ for(const[o,m]of L){let c=of.get(m);if(!c){c=Object.assign(Object.create(Object.getPrototypeOf(m)),m,{uuid:THREE.MathUtils.generateUUID(),transparent:true,opacity:0});delete c._listeners;Object.defineProperty(c,'id',{value:1e6+STEP.id++});of.set(m,c)}o.material=c}
+ const t0=performance.now();for(let k=0;k<1;){await stepFrame();k=Math.min(1,(performance.now()-t0)/350);for(const[m,c]of of)c.opacity=m.opacity*k}
+ for(const[o,m]of L)o.material=m;
+ // if the drawing style was switched meanwhile, pass the change on
+ for(const[m,c]of of){if(c.version!==m.version){m.flatShading=c.flatShading;m.needsUpdate=true}if(LP.flat.has(c)){if(!LP.flat.has(m))LP.flat.set(m,LP.flat.get(c));LP.flat.delete(c)}c.dispose()}}
+
 const siteRnd=i=>{const s=Math.sin(i*127.1+11.7)*43758.5453;return s-Math.floor(s)};
 // height of the drawn land, following the same triangles as the terrain mesh, so that things laid on it neither sink nor float
 function siteLand(x,z){
@@ -79,7 +121,7 @@ function siteKit(land,solids){
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setIndex(ix);g.computeVertexNormals();return g};
  const K={list,glow,V,add,skin,land,
   // draw a group of parts round 0, 0, then turn it and stand it at x, z
-  turn(x,z,ry,draw){const a=list.length,b=glow.length,m=new T.Matrix4().makeRotationY(ry).setPosition(x,0,z),v=V(0,0,0);draw();for(let i=a;i<list.length;i++)list[i][0].applyMatrix4(m);
+  turn(x,z,ry,draw){const a=list.length,b=glow.length,m=new T.Matrix4().makeRotationY(ry).setPosition(x,0,z),v=V(0,0,0);draw();for(let i=a;i<list.length;i++)list[i][0]?list[i][0].applyMatrix4(m):list[i].turns.push(m);
    for(let i=b;i<glow.length;i++){const p=glow[i][0];for(let j=0;j<p.length;j+=3){v.set(p[j],p[j+1],p[j+2]).applyMatrix4(m);p[j]=v.x;p[j+1]=v.y;p[j+2]=v.z}}},
   // rounded block standing on y
   block(x,y,z,w,h,d,col,kind=0,r=8,b=Math.min(5,h/3)){return add(skin([[y,x,z,w/2,d/2,r],[y+Math.min(40,h*.4),x,z,w/2,d/2,r],[y+h-b,x,z,w/2,d/2,r],[y+h-b*.3,x,z,w/2-b*.3,d/2-b*.3,r],[y+h,x,z,w/2-b,d/2-b,Math.max(1,r-b)]]),col,kind)},
@@ -146,7 +188,10 @@ function siteKit(land,solids){
   wash(x,y,z,w,h,ry=0,col=[.5,.36,.18]){const p=[],k=[],C=Math.cos(ry),S=Math.sin(ry),P=[[-1,1,0],[-.35,1,0],[.35,1,0],[1,1,0],[-.7,.45,0],[-.2,.45,.5],[.2,.45,.5],[.7,.45,0],[-.3,0,0],[-.12,0,1],[.12,0,1],[.3,0,0]];
    for(let r=0;r<2;r++)for(let i=0;i<3;i++){const a=r*4+i;for(const j of[a+4,a+5,a,a,a+5,a+1]){const[u,v,f]=P[j];p.push(x+u*w/2*C,y+v*h,z-u*w/2*S);k.push(col[0]*f,col[1]*f,col[2]*f)}}glow.push([p,k])},
   // join everything, darkening corners, undersides of neighbours and the foot of each wall
-  bake(){
+  async bake(){
+   // make the shapes that were only noted down (see `later`), in their order
+   later=false;const asked=list.splice(0);
+   for(const e of asked){if(e[0]){list.push(e);continue}const a=list.length;e[1]();for(const m of e.turns)for(let i=a;i<list.length;i++)list[i][0].applyMatrix4(m);if(performance.now()>=STEP.end)await stepRest()}
    // Keep shared vertices within each part. Separate parts retain their own
    // normals, colours and paint finishes even where their edges coincide.
    let n=0,indices=0;
@@ -156,17 +201,22 @@ function siteKit(land,solids){
    }
    const Index=n<65536?Uint16Array:Uint32Array,ix=new Index(indices);
    const pos=new Float32Array(n*3),nor=new Float32Array(n*3),col=new Uint8Array(n*3),kind=new Float32Array(n);
-   let o=0,next=0;
+   let o=0,next=0,part=0;
    for(const[g,c,k]of list){
+    if(!(++part&7))await stepRest();
     const p=g.attributes.position.array,m=g.attributes.normal.array,cnt=p.length/3;
     const tint=.985+.03*siteRnd(next*.01);
+    // only the shapes within reach of this part (190) can shade it
+    let by=solids;
+    if(k>=0&&k<4){let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9,y0=1e9;for(let i=0;i<p.length;i+=3){if(p[i]<x0)x0=p[i];if(p[i]>x1)x1=p[i];if(p[i+1]<y0)y0=p[i+1];if(p[i+2]<z0)z0=p[i+2];if(p[i+2]>z1)z1=p[i+2]}
+     by=solids.filter(([bx,bz,w,d,h])=>{const dx=Math.max(bx-w/2-x1,x0-bx-w/2,0),dz=Math.max(bz-d/2-z1,z0-bz-d/2,0),dy=Math.max(y0-h,0);return dx*dx+dy*dy+dz*dz<=190.01**2})}
     if(g.index){for(const index of g.index.array)ix[next++]=o+index}
     else{for(let i=0;i<cnt;i++)ix[next++]=o+i}
     pos.set(p,o*3);nor.set(m,o*3);kind.fill(Math.max(0,k),o,o+cnt);
     for(let i=0;i<cnt;i++){const j=i*3,x=p[j],y=p[j+1],z=p[j+2],nx=m[j],ny=m[j+1],nz=m[j+2];let a=1;
      if(k===-1)a=.76+.3*Math.max(-.6,ny);
      else if(k<4){a-=.26*(1-Math.max(0,ny))*Math.exp(-Math.max(0,y)/38);
-      for(const[bx,bz,w,d,h]of solids){const dx=Math.max(Math.abs(x-bx)-w/2,0)*Math.sign(bx-x),dz=Math.max(Math.abs(z-bz)-d/2,0)*Math.sign(bz-z),dy=Math.min(h-y,0),q=Math.hypot(dx,dy,dz);if(q<4||q>190)continue;const f=(dx*nx+dy*ny+dz*nz)/q;if(f>-.2)a-=.3*(f*.8+.2)*(1-q/190)**2}}
+      for(const[bx,bz,w,d,h]of by){const dx=Math.max(Math.abs(x-bx)-w/2,0)*Math.sign(bx-x),dz=Math.max(Math.abs(z-bz)-d/2,0)*Math.sign(bz-z),dy=Math.min(h-y,0),q=Math.hypot(dx,dy,dz);if(q<4||q>190)continue;const f=(dx*nx+dy*ny+dz*nz)/q;if(f>-.2)a-=.3*(f*.8+.2)*(1-q/190)**2}}
      const shade=255*Math.max(.42,a)*tint,base=(o+i)*3;
      col[base]=Math.min(255,shade*c.r);
      col[base+1]=Math.min(255,shade*c.g);
@@ -175,6 +225,8 @@ function siteKit(land,solids){
    const G=new T.BufferGeometry();G.setIndex(new T.BufferAttribute(ix,1));G.setAttribute('position',new T.BufferAttribute(pos,3));G.setAttribute('normal',new T.BufferAttribute(nor,3));G.setAttribute('color',new T.BufferAttribute(col,3,true));G.setAttribute('kind',new T.BufferAttribute(kind,1));return G},
   bakeGlow(){const p=[],k=[];for(const[a,b]of glow){for(const v of a)p.push(v);for(const v of b)k.push(v)}const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(p,3));G.setAttribute('color',new T.Float32BufferAttribute(k,3));return G}
  };
+ // a station has thousands of shapes, so asking for one only notes it down; bake() makes them a few at a time. These therefore return nothing
+ let later=true;for(const n of['block','wall','bar','duct','tube','rod','pipe','ring','rail','barrel','panes','person','car','fence','lorry','willow','hedge','tree','bush']){const f=K[n];K[n]=(...a)=>{if(!later)return f(...a);const e=[null,()=>f(...a)];e.turns=[];list.push(e)}}
  return K;
 }
 
@@ -187,14 +239,15 @@ function sitePlace(s,solids,layers){
  const f=s.sc/1000,base=s.group.position.y+.031,at=new THREE.Vector3(),m=s.group.matrixWorld;
  const land=(x,z)=>{at.set(x*f,0,z*f).applyMatrix4(m);return(siteLand(at.x,at.z)-base)/f};
  const light=new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,vertexColors:true,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-3});
- const p={s,land,sea:-base/f,solids,material:siteMaterial(),light,layers,drawn:{}};sitePlaces.push(p);return p;
+ const p={s,land,sea:-base/f,solids,material:siteMaterial(),light,layers,drawn:{},asked:{},groups:[],ready:false};sitePlaces.push(p);return p;
 }
+// a new group stays hidden until its station is complete (heroShow), or for a closer layer until the camera is near enough (updateSites)
 function siteGroup(p,name){
- const s=p.s,g=new THREE.Group();g.name=name;g.position.copy(s.group.position);g.position.y+=.031;g.rotation.y=s.group.rotation.y;g.scale.setScalar(s.sc/1000);TG[s.t].add(g);return g;
+ const s=p.s,g=new THREE.Group();g.visible=false;p.groups.push(g);g.name=name;g.position.copy(s.group.position);g.position.y+=.031;g.rotation.y=s.group.rotation.y;g.scale.setScalar(s.sc/1000);TG[s.t].add(g);return g;
 }
-function siteLayer(p,g,build,shadow){
- const K=siteKit(p.land,p.solids);K.sea=p.sea;build(K);
- const m=new THREE.Mesh(K.bake(),p.material);m.receiveShadow=true;m.castShadow=shadow;g.add(m);
+async function siteLayer(p,g,build,shadow){
+ const K=siteKit(p.land,p.solids);K.sea=p.sea;await stepRest();build(K);await stepRest();
+ const m=new THREE.Mesh(packNormals(await K.bake()),p.material);m.receiveShadow=true;m.castShadow=shadow;g.add(m);
  if(K.glow.length){const l=new THREE.Mesh(K.bakeGlow(),p.light);l.renderOrder=2;g.add(l)}
  return g;
 }
@@ -207,19 +260,18 @@ function siteSheet(land,x0,z0,w,d,nx,nz,lift,skip){
 }
 // Distances are in map units. A small gap between showing and hiding stops flicker while orbiting.
 function updateSites(){
- if(HEROS.state!=='detailed')return;
  for(const p of sitePlaces){
-  if(!TG[p.s.t].visible)continue;
+  if(!p.ready||!TG[p.s.t].visible)continue;
   const d=camera.position.distanceTo(p.s.group.position),night=U_NIGHT.value;
   p.light.opacity=night;p.light.visible=night>.01;if(p.tick)p.tick();
   // from far away the shapes give way to a plain copy, so that many detailed stations don't add up
   if(p.swap){const[near,plain,far]=p.swap,show=d<far*SIZE.site+(near.visible?1:0);if(show!==near.visible){near.visible=show;plain.visible=!show;renderer.shadowMap.needsUpdate=true}}
   for(const[key,far,build,shadow]of p.layers){const limit=far*SIZE.site;// smaller models show their detail from closer, at the same size on the screen
-   let g=p.drawn[key];
+   const g=p.drawn[key];
    if(!g){
-    if(d>=limit)continue;
-    g=p.drawn[key]=siteLayer(p,siteGroup(p,p.s.name+': '+key),build,shadow&&innerWidth>=700);
-    if(CEL.on)celFlag();if(LP.on)lpFlat(true);renderer.shadowMap.needsUpdate=true;
+    // begin before it's needed, so that it's ready by the time it should show
+    if(d<limit*1.3&&!p.asked[key]){p.asked[key]=true;stepJob(p.s,async()=>{const n=siteGroup(p,p.s.name+': '+key);await siteLayer(p,n,build,shadow&&innerWidth>=700);await stepWarm([n]);p.drawn[key]=n;if(camera.position.distanceTo(p.s.group.position)<limit){n.visible=true;renderer.shadowMap.needsUpdate=true;stepFade([n])}})}
+    continue;
    }
    const show=d<limit+(g.visible?1:0);if(show!==g.visible){g.visible=show;renderer.shadowMap.needsUpdate=true}
   }

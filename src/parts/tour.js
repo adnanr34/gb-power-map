@@ -520,7 +520,7 @@ function fxTick(dt){const q=FX.q;let live=false;
  LHL.a=FX.a.glow;if(GLOW.a)GLOW.a.value=FX.a.glow;
  if(TOUR.i<0){if(!live&&FXK.some(k=>FX.cur[k])){for(const k of FXK){fxSet(k,null);FX.cur[k]=''}FX.cur.cam=''}return}
  if(!q)return;q.t+=dt;
- if(q.ph==='out'){if(q.t<q.pop||q.ch.some(k=>FX.a[k]>0)||(q.V.hero&&HEROS.state==='loading'&&q.t<4))return;
+ if(q.ph==='out'){if(q.t<q.pop||q.ch.some(k=>FX.a[k]>0)||(q.V.hero&&HEROS.state==='loading'&&MACH.site&&MACH.site.hero&&!MACH.site.hero.state&&q.t<4))return;
   for(const k of q.ch)fxSet(k,q.V);FX.cur=q.want;tourVeil(q.V.veil||0);q.ph='move';
   if(q.move){TOUR.moved=false;q.move=q.V.camK==='rideEnd'&&!q.fresh?rideGo():tourFly(CAMS[q.V.camK]())}}
  if(q.ph==='move'&&(!tween||tween.t>.94)){for(const k of FXK)FX.to[k]=1;q.ph='in'}

@@ -20,6 +20,14 @@ Complete pre-release checks before publication. Close A8 and record the final me
 1. **No errors:** a scripted run through the main features (menu, map, journey, 24-hour replay, what-ifs, text view, 2D lite map) on a desktop-sized and a phone-sized screen, with no errors in the browser console.
 2. **Accessibility:** an automated WCAG 2.1 AA audit (axe) with zero issues on desktop and phone; everything usable by keyboard alone; labels for screen readers; reduced-motion respected; colours checked with the colour-blind palette.
 3. **Speed budget** (baseline re-measured 2026-12-20, every drawing pass in a frame added up, shadows included): the normal map view costs about 2.0 million triangles and 340–390 draw calls on desktop and phone; the page itself about 870 KB (350 KB compressed); detailed models load only when you fly close. A new feature shouldn't add more than about a third to that, or must say why. (Item 1 recorded 1.1 million triangles and 150 draw calls on 2026-12-19; the models added since then probably explain most of the rise, but the two may not have been measured the same way. A speed check-up is due, see C.)
+   **Phones come first** (the owner's decision, 27 December 2026): where phone and desktop speed conflict, the phone wins. The phone budget, at High quality on a 448 × 900 screen, is checked by `zoom.js`:
+
+   | | Triangles | With shadows | Draw calls | With shadows |
+   |---|---|---|---|---|
+   | Opening view | 1.8 million | 3.5 million | 420 | 720 |
+   | Close to a station or city | 2.2 million | 4.5 million | 420 | 720 |
+
+   Models take at most 115 MB of memory, and at most 1.5 MB is downloaded before the map shows. The first zoom to a station or city must never pause the map for more than 100 ms on the test computer, or 250 ms with its processor slowed four times (best of three runs). New stations have to fit within this.
 4. **Looks right at every size:** screenshots at six widths, from a small phone (320 px) to a large screen (1920 px), with nothing cut off or overlapping.
 5. **Data cases:** live, replay, what-ifs, night and day, zero and negative figures (for example no sun, exporting, power flowing north), and the live feed failing (the free saved snapshot takes over).
 6. **Facts:** every new fact checked against a current official source; estimates and modelled figures labelled as such.

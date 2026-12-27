@@ -35,7 +35,7 @@ const nightMat=new THREE.ShaderMaterial({uniforms:{uN:U_NIGHT,uT:{value:0},uS:{v
    vA=uN*b*tw;vC=color;gl_PointSize=vA<.01?0.:clamp(size*uS/-mv.z,1.,64.);}`,
  fragmentShader:`varying vec3 vC;varying float vA;void main(){vec2 q=gl_PointCoord-.5;float r=dot(q,q)*4.;float a=exp(-r*3.5)+.6*exp(-r*18.);if(a<.02)discard;gl_FragColor=vec4(vC*a*vA,1.);}`});
 const nightGrp={};
-function nightPoints(key,P){if(!P.length)return;const g=new THREE.BufferGeometry(),n=P.length,pos=new Float32Array(n*3),col=new Float32Array(n*3),sz=new Float32Array(n),ph=new Float32Array(n);
+function nightPoints(key,P){if(!P.length)return;if(nightGrp[key]){scene.remove(nightGrp[key]);nightGrp[key].geometry.dispose()}const g=new THREE.BufferGeometry(),n=P.length,pos=new Float32Array(n*3),col=new Float32Array(n*3),sz=new Float32Array(n),ph=new Float32Array(n);
  P.forEach((p,i)=>{pos.set([p[0],p[1],p[2]],i*3);_ca.setHex(p[3]);col.set([_ca.r,_ca.g,_ca.b],i*3);sz[i]=p[4];ph[i]=p[5]});
  g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));g.setAttribute('size',new THREE.BufferAttribute(sz,1));g.setAttribute('ph',new THREE.BufferAttribute(ph,1));
  g.computeBoundingSphere();const m=new THREE.Points(g,nightMat);m.frustumCulled=false;m.renderOrder=5;scene.add(m);nightGrp[key]=m}
