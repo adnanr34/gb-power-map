@@ -1,5 +1,7 @@
 # GB Power Map handover
 
+For Adaptive Selection, start with the [pass-two record](reviews/adaptive-selection/pass-2/README.md) and carry the [full protocol](reviews/adaptive-selection/pass-2/HANDOVER.md) forward. Retrieve evidence from GitHub without attachments. The next decision concerns recovery if the originals remain missing.
+
 Follow the owner’s current task and [TEAM workflow](TEAM.md#release-workflow). Continue work in place when possible. The planning brief below applies only when planning. A handover grants no permission to edit, post, merge or publish.
 
 ## Next Session Brief

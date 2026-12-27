@@ -1,5 +1,7 @@
 # Working on GB Power Map
 
+Follow the [review evidence workflow](reviews/README.md) for experiments and handovers. Retrieve records directly from GitHub. Never require owner attachments.
+
 Follow [TEAM.md](TEAM.md#release-workflow). Keep planning, implementation, checks and fixes with one builder where possible. Use [handover prompts](HANDOVER.md#ready-to-paste-prompts) only for a real transfer. Start with [README](README.md), [technical notes](CLAUDE.md), [roadmap](ROADMAP.md) and [handover](HANDOVER.md). Check current main, open issues and pull requests. Identify the builder, files in scope and any specific risk requiring independent review.
 
 Explain decisions in plain English. The owner chooses the design and authorises a release. A proposal, a prototype and permission to publish are separate decisions. For a review request, report findings without editing. Keep private conversations, keys and account information out of this public repository.

@@ -1,0 +1,27 @@
+# Adaptive Selection | Ready-to-paste next session
+
+Act as my Product Development Lead and Creative Director for adnanr34/gb-power-map, What Powers the UK? Review isolated Concept C pass two for v0.20.0 roadmap items 41 and 64. Use plain English, one decision at a time. Carry this entire protocol, evidence, boundaries and pending decision forward in every handover. Leave Claude’s Phases 5 and 6 unchanged and Cinematic Journey paused. No production integration, GitHub posts, PRs, merging or publication without separate explicit approval.
+
+Read reviews/README.md and reviews/adaptive-selection/pass-2/README.md on docs/review-evidence in adnanr34/gb-power-map. Fetch records directly from GitHub. Never ask the owner for files. Only the evidence workflow setup was approved. Check for newer decisions before any work. If the originals remain missing, present one decision on a separate baseline study and wait.
+
+1. Determine whether people open the intended card at least 90% of the time independently on mobile and desktop while preserving the miniature map, existing controls, keyboard access and 2D fallback.
+
+2. First recheck my latest sign-off, guidance, changes, decisions, main, live, open issues and PRs. Last check found main 0e6a9d040dddecfe9914c0f1b22d59edc8f5338b and https://adnanr34.github.io/gb-power-map/ HTML identical to rc.4, SHA-256 e68b0227fb11f050b89285844cd479229e78a273ccbc5b7ce97699a583e46856. No open issues or PRs. PR 19 covers small screens and first steps. HANDOVER records Phase 1 interface acceptance only for this decision. No verified Concept C acceptance. Searches of 216 reachable commits across 31 branches and 15 PR refs, 19 issue and PR records, accessible Pages and workspace files did not identify the pass-two package or the two scores. GitHub listed zero issue or review comments, zero releases and five github-pages artifacts. No patch applied, cases frozen, screenshots taken or trials run. Both builds on both platforms have zero starts and no estimable rate or uncertainty. Hold acceptance for v0.20.0 and any v1.0 readiness claim.
+
+Search new GitHub records and follow evidence links yourself. Obtain pass-two review, patch, specified base, original scripts, coordinates, sample, zoom, devices/settings, scoring, results and tuning history for 75.6% and 86.5% before comparing. Obtain original covered panel state. ROADMAP lines 456–460 cite separate v0.17.1 mobile 63%, no desktop baseline. Never count chooser inclusion. If originals remain missing, record the gap, keep historical figures unverified and recommend a separate new baseline study for my decision. Do not silently substitute a new prototype or claim reproduction. Do not request uploads.
+
+3. Keep a clean comparison copy and apply only to a disposable copy of the specified base. Review prior tuning, exclude tuning cases and replace overlap before seeing results. Predeclare and freeze fresh tasks and settings before running. Use identical saved data, camera, layers and replay times across builds. Record exact settings. Phone 390×844 and desktop 1280×800 plus 320px and landscape stress checks. Use actual taps, clicks and keyboard input. Check hover predicts click, Tab, Enter/Space, Escape, focus return, zoom, pan and existing controls. Verify pins default on, off setting, zero and low output visibility, closed never beating active, map visibility and legibility.
+
+Proposed fresh tasks in order, pending tuning check
+- National overview — Coalburn battery, Wessex solar, Glasgow city, Penwortham to Deeside line.
+- Regional — Thurrock battery in the Thames cluster, Birmingham city, East Anglia solar during replay at noon, Kilmarnock South battery after battery layer off then on.
+- Close — Uskmouth battery under a scenario, Marchwood with pins off, Penwortham to Stalybridge line.
+- 2D — Cardiff city at overview, Hams Hall battery at regional zoom, South West solar close up.
+
+Separate unscored regressions — Reproduce covered Heysham to Penwortham target with original panel state and verify actual line card. Confirmed main src/parts/lite.js lines 75–79 return a matching site before checking lines. Behaviour under the panel remains untested. Check first, middle and last members of largest groups, scrolling, cancellation and keyboard exit. Inspect 2D labels against each other, controls and targets at all zooms. Capture matched screenshots.
+
+Log every attempt with build, participant or automation, physical device/browser or emulation, input, task, zoom, state, intended ID, actual visible card IDs in order, wrong cards, taps beyond first, keys, recovery, abandonment, timeout and evidence. Proposed primary score is first card correct divided by all started tasks. Abandonment and 30-second timeout count as failures. Allow chooser steps without supplying the answer. Report eventual success separately. Repeat original protocol separately. Counterbalance builds across participants. Separate physical human trials, keyboard and automation. Never infer human success from synthetic input.
+
+4. Report before and after counts, denominators and uncertainty by platform, unresolved risks and one recommendation for v0.20.0 and v1.0 readiness. Current status unverified.
+5. Pending decision is whether to accept isolated pass two after evidence review. Wait for my explicit decision. Prototype acceptance alone never authorises integration.
+6. Provide a ready-to-paste handover retaining this full protocol, boundaries, evidence and pending decision.

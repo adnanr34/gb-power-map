@@ -1,0 +1,1 @@
+run_id,started_utc,attempt_id,cohort,participant_or_automation_id,platform,device,physical_or_emulated,browser,viewport,input,build_sha,build_order,task_id,zoom,state_ref,intended_id,visible_card_ids_in_order,wrong_card_ids,extra_taps_or_clicks,keys,recovery,abandoned,timed_out,elapsed_seconds,first_card_correct,eventual_success,evidence_path
