@@ -1,0 +1,4897 @@
+{
+ "utc": "2026-12-27T17:24:58.148266+00:00",
+ "browser": "156.0.8078.79",
+ "O": {
+  "cam": [
+   [
+    97.1230715744995,
+    84.31573614360379,
+    114.06621232761073
+   ],
+   [
+    15,
+    0,
+    26
+   ]
+  ],
+  "snapshot": "2026-12-19T15:50:00Z",
+  "time": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "focus": "3D map of the GB electricity system. Use the arrow keys to pan, plus and minus to zoom, or search for a station.",
+  "card": null,
+  "panels": {
+   "hud": [
+    12,
+    12,
+    366,
+    50,
+    50,
+    50
+   ],
+   "nearer": [
+    332,
+    658,
+    44,
+    44,
+    44,
+    44
+   ],
+   "further": [
+    332,
+    702,
+    44,
+    44,
+    44,
+    44
+   ],
+   "qbox": [
+    17,
+    15,
+    224,
+    44,
+    44,
+    44
+   ],
+   "menuBtn": [
+    329,
+    15,
+    44,
+    44,
+    44,
+    44
+   ],
+   "hint": [
+    10,
+    710,
+    302,
+    48,
+    48,
+    48
+   ],
+   "bar": [
+    12,
+    762,
+    366,
+    70,
+    70,
+    70
+   ]
+  },
+  "pins": [
+   [
+    "Drax",
+    [
+     "Drax",
+     "Keadby 1 & 2",
+     "Ferrybridge to Drax",
+     "South Humber, Immingham & Killingholme",
+     "West Burton & Cottam",
+     "Saltend"
+    ],
+    235.8293775468301,
+    355.3779439688601,
+    24,
+    "1"
+   ],
+   [
+    "Spalding & Sutton Bridge",
+    [
+     "Spalding & Sutton Bridge",
+     "Bicker Fen to Walpole",
+     "West Burton to Bicker Fen",
+     "Walpole to Norwich Main",
+     "Staythorpe",
+     "Viking Link"
+    ],
+    209.85862186567823,
+    416.47315889720056,
+    24,
+    "1"
+   ],
+   [
+    "Sizewell B",
+    [
+     "Sizewell B",
+     "Norwich Main to Bramford",
+     "Bramford to Sizewell",
+     "Ipswich",
+     "Norwich",
+     "Great Yarmouth"
+    ],
+    236.20259274174717,
+    477.4360899255481,
+    23.667467911679857,
+    "1"
+   ],
+   [
+    "Hartlepool",
+    [
+     "Hartlepool",
+     "Middlesbrough",
+     "Newcastle",
+     "Stella West to Blyth",
+     "Harker to Stella West",
+     "North Sea Link"
+    ],
+    265.70022854028235,
+    314.7213414944474,
+    23.522030274529655,
+    "1"
+   ],
+   [
+    "BritNed",
+    [
+     "BritNed",
+     "Canterbury to Kemsley",
+     "Sellindge to Canterbury",
+     "Grain",
+     "Damhead Creek & Medway",
+     "Coryton"
+    ],
+    135.56550197589496,
+    502.63760876645443,
+    23.1317279836453,
+    "1"
+   ],
+   [
+    "Hornsea 1 & 2",
+    [
+     "Hornsea 1 & 2"
+    ],
+    369.6377759249492,
+    413.2652098742248,
+    21.437196594791867,
+    "1"
+   ],
+   [
+    "Torness",
+    [
+     "Torness",
+     "Tealing to Kincardine",
+     "Edinburgh",
+     "Denny to Smeaton",
+     "Lynemouth",
+     "Kincardine to Denny"
+    ],
+    300.9384416792665,
+    251.77306565002013,
+    21.259992012774457,
+    "1"
+   ],
+   [
+    "Dinorwig",
+    [
+     "Dinorwig",
+     "Ffestiniog",
+     "Pentir to Trawsfynydd",
+     "Trawsfynydd to Legacy",
+     "Deeside to Pentir",
+     "East\u2013West"
+    ],
+    68.31564058401719,
+    314.8863689772357,
+    21.123724356957943,
+    "1"
+   ],
+   [
+    "Seagreen",
+    [
+     "Seagreen",
+     "Inch Cape",
+     "Aberdeen",
+     "Kintore to Tealing",
+     "Kintore to Peterhead"
+    ],
+    366.0014474259295,
+    247.26909493512147,
+    20.820223363411408,
+    "1"
+   ],
+   [
+    "Moyle",
+    [
+     "Moyle",
+     "Galloway & Ayrshire wind",
+     "Galloway scheme",
+     "Auchencrosh to Neilston",
+     "Robin Rigg"
+    ],
+    161.57795341388956,
+    238.22020522165752,
+    20.303300858899107,
+    "1"
+   ],
+   [
+    "Seabank",
+    [
+     "Seabank",
+     "Iron Acton battery",
+     "Walham to Melksham",
+     "Bristol",
+     "Severn Power",
+     "Didcot to Melksham"
+    ],
+    17.891552613201714,
+    410.96463089924777,
+    19.74341649025257,
+    "1"
+   ],
+   [
+    "Foyers",
+    [
+     "Foyers",
+     "Affric & Beauly scheme",
+     "Glendoe",
+     "Conon scheme",
+     "Tummel Valley scheme",
+     "Beauly to Denny"
+    ],
+    299.4298735075016,
+    183.01177872250136,
+    19.330127018922195,
+    "1"
+   ],
+   [
+    "Cruachan",
+    [
+     "Cruachan",
+     "Sloy",
+     "Glasgow",
+     "Neilston to Strathaven",
+     "Hunterston to Neilston",
+     "Denny to Strathaven"
+    ],
+    232.99655743163854,
+    197.72900719275648,
+    18.872983346207416,
+    "1"
+   ],
+   [
+    "Sheringham Shoal & Dudgeon",
+    [
+     "Sheringham Shoal & Dudgeon",
+     "Race Bank & Lincs",
+     "Triton Knoll"
+    ],
+    289.94018194978224,
+    430.95116481926135,
+    18.68272996566406,
+    "1"
+   ],
+   [
+    "Rampion",
+    [
+     "Rampion",
+     "Brighton",
+     "Shoreham",
+     "Lovedean to Bolney",
+     "Chilling to Lovedean"
+    ],
+    33.30845604582754,
+    513.1716018057639,
+    18.535533905932738,
+    "1"
+   ],
+   [
+    "Sheffield",
+    [
+     "Sheffield",
+     "Stalybridge to Thurcroft",
+     "Ferrybridge to Thurcroft",
+     "Manchester",
+     "Penwortham to Stalybridge",
+     "Rocksavage & Carrington"
+    ],
+    188.56344134662612,
+    357.57123108009165,
+    12,
+    "1"
+   ],
+   [
+    "Leicester",
+    [
+     "Leicester",
+     "Ratcliffe to Enderby",
+     "Enderby to Grendon",
+     "Nottingham",
+     "Midlands solar",
+     "Feckenham to Enderby"
+    ],
+    150.47886626322497,
+    395.71707366169426,
+    12,
+    "1"
+   ],
+   [
+    "Spittal to Beauly",
+    [
+     "Spittal to Beauly",
+     "Beauly to Blackhillock",
+     "Moray & Aberdeenshire wind",
+     "Moray West",
+     "Caithness\u2013Moray HVDC link",
+     "Blackhillock to Kintore"
+    ],
+    355.25763725231593,
+    177.37508908305614,
+    11,
+    "1"
+   ],
+   [
+    "Strathaven to Harker",
+    [
+     "Strathaven to Harker",
+     "Dumfriesshire wind",
+     "Coalburn battery",
+     "Kilmarnock South battery",
+     "Carlisle",
+     "Harker to Heysham"
+    ],
+    229.53771723560203,
+    250.39432464215187,
+    11,
+    "1"
+   ],
+   [
+    "Feckenham to Walham",
+    [
+     "Feckenham to Walham",
+     "Oxford",
+     "Didcot B",
+     "Bushbury to Feckenham",
+     "Birmingham",
+     "Cowley to Didcot"
+    ],
+    67.66526571625411,
+    398.1144808028811,
+    11,
+    "1"
+   ],
+   [
+    "Nursling to Fleet",
+    [
+     "Nursling to Fleet",
+     "IFA2",
+     "Nursling to Chilling",
+     "Southampton",
+     "Wessex solar",
+     "Reading"
+    ],
+    33.17100893375373,
+    461.6792438688639,
+    11,
+    "1"
+   ],
+   [
+    "Bolney to Rowdown",
+    [
+     "Bolney to Rowdown",
+     "South East solar",
+     "Bolney to Dungeness",
+     "Barking to Rowdown",
+     "London",
+     "Didcot to Iver"
+    ],
+    82.2065180810719,
+    487.9571024453273,
+    11,
+    "1"
+   ],
+   [
+    "Bramford to Pelham",
+    [
+     "Bramford to Pelham",
+     "Cambridge",
+     "Walpole to Eaton Socon",
+     "Wymondley to Pelham",
+     "Little Barford",
+     "Eaton Socon to Wymondley"
+    ],
+    178.9316380299013,
+    464.5762969383541,
+    11,
+    "1"
+   ]
+  ],
+  "options": []
+ },
+ "clear": {
+  "cam": [
+   [
+    97.1230715744995,
+    84.31573614360379,
+    114.06621232761073
+   ],
+   [
+    15,
+    0,
+    26
+   ]
+  ],
+  "snapshot": "2026-12-19T15:50:00Z",
+  "time": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "focus": "3D map of the GB electricity system. Use the arrow keys to pan, plus and minus to zoom, or search for a station.",
+  "card": null,
+  "panels": {
+   "hud": [
+    12,
+    12,
+    366,
+    50,
+    50,
+    50
+   ],
+   "nearer": [
+    332,
+    658,
+    44,
+    44,
+    44,
+    44
+   ],
+   "further": [
+    332,
+    702,
+    44,
+    44,
+    44,
+    44
+   ],
+   "qbox": [
+    17,
+    15,
+    224,
+    44,
+    44,
+    44
+   ],
+   "menuBtn": [
+    329,
+    15,
+    44,
+    44,
+    44,
+    44
+   ],
+   "bar": [
+    12,
+    762,
+    366,
+    70,
+    70,
+    70
+   ]
+  },
+  "pins": [
+   [
+    "Drax",
+    [
+     "Drax",
+     "Keadby 1 & 2",
+     "Ferrybridge to Drax",
+     "South Humber, Immingham & Killingholme",
+     "West Burton & Cottam",
+     "Saltend"
+    ],
+    235.8293775468301,
+    355.3779439688601,
+    24,
+    "1"
+   ],
+   [
+    "Spalding & Sutton Bridge",
+    [
+     "Spalding & Sutton Bridge",
+     "Bicker Fen to Walpole",
+     "West Burton to Bicker Fen",
+     "Walpole to Norwich Main",
+     "Staythorpe",
+     "Viking Link"
+    ],
+    209.85862186567823,
+    416.47315889720056,
+    24,
+    "1"
+   ],
+   [
+    "Sizewell B",
+    [
+     "Sizewell B",
+     "Norwich Main to Bramford",
+     "Bramford to Sizewell",
+     "Ipswich",
+     "Norwich",
+     "Great Yarmouth"
+    ],
+    236.20259274174717,
+    477.4360899255481,
+    23.667467911679857,
+    "1"
+   ],
+   [
+    "Hartlepool",
+    [
+     "Hartlepool",
+     "Middlesbrough",
+     "Newcastle",
+     "Stella West to Blyth",
+     "Harker to Stella West",
+     "North Sea Link"
+    ],
+    265.70022854028235,
+    314.7213414944474,
+    23.522030274529655,
+    "1"
+   ],
+   [
+    "BritNed",
+    [
+     "BritNed",
+     "Canterbury to Kemsley",
+     "Sellindge to Canterbury",
+     "Grain",
+     "Damhead Creek & Medway",
+     "Coryton"
+    ],
+    135.56550197589496,
+    502.63760876645443,
+    23.1317279836453,
+    "1"
+   ],
+   [
+    "Hornsea 1 & 2",
+    [
+     "Hornsea 1 & 2"
+    ],
+    369.6377759249492,
+    413.2652098742248,
+    21.437196594791867,
+    "1"
+   ],
+   [
+    "Torness",
+    [
+     "Torness",
+     "Tealing to Kincardine",
+     "Edinburgh",
+     "Denny to Smeaton",
+     "Lynemouth",
+     "Kincardine to Denny"
+    ],
+    300.9384416792665,
+    251.77306565002013,
+    21.259992012774457,
+    "1"
+   ],
+   [
+    "Dinorwig",
+    [
+     "Dinorwig",
+     "Ffestiniog",
+     "Pentir to Trawsfynydd",
+     "Trawsfynydd to Legacy",
+     "Deeside to Pentir",
+     "East\u2013West"
+    ],
+    68.31564058401719,
+    314.8863689772357,
+    21.123724356957943,
+    "1"
+   ],
+   [
+    "Seagreen",
+    [
+     "Seagreen",
+     "Inch Cape",
+     "Aberdeen",
+     "Kintore to Tealing",
+     "Kintore to Peterhead"
+    ],
+    366.0014474259295,
+    247.26909493512147,
+    20.820223363411408,
+    "1"
+   ],
+   [
+    "Moyle",
+    [
+     "Moyle",
+     "Galloway & Ayrshire wind",
+     "Galloway scheme",
+     "Auchencrosh to Neilston",
+     "Robin Rigg"
+    ],
+    161.57795341388956,
+    238.22020522165752,
+    20.303300858899107,
+    "1"
+   ],
+   [
+    "Seabank",
+    [
+     "Seabank",
+     "Iron Acton battery",
+     "Walham to Melksham",
+     "Bristol",
+     "Severn Power",
+     "Didcot to Melksham"
+    ],
+    17.891552613201714,
+    410.96463089924777,
+    19.74341649025257,
+    "1"
+   ],
+   [
+    "Foyers",
+    [
+     "Foyers",
+     "Affric & Beauly scheme",
+     "Glendoe",
+     "Conon scheme",
+     "Tummel Valley scheme",
+     "Beauly to Denny"
+    ],
+    299.4298735075016,
+    183.01177872250136,
+    19.330127018922195,
+    "1"
+   ],
+   [
+    "Cruachan",
+    [
+     "Cruachan",
+     "Sloy",
+     "Glasgow",
+     "Neilston to Strathaven",
+     "Hunterston to Neilston",
+     "Denny to Strathaven"
+    ],
+    232.99655743163854,
+    197.72900719275648,
+    18.872983346207416,
+    "1"
+   ],
+   [
+    "Sheringham Shoal & Dudgeon",
+    [
+     "Sheringham Shoal & Dudgeon",
+     "Race Bank & Lincs",
+     "Triton Knoll"
+    ],
+    289.94018194978224,
+    430.95116481926135,
+    18.68272996566406,
+    "1"
+   ],
+   [
+    "Rampion",
+    [
+     "Rampion",
+     "Brighton",
+     "Shoreham",
+     "Lovedean to Bolney",
+     "Chilling to Lovedean"
+    ],
+    33.30845604582754,
+    513.1716018057639,
+    18.535533905932738,
+    "1"
+   ],
+   [
+    "Sheffield",
+    [
+     "Sheffield",
+     "Stalybridge to Thurcroft",
+     "Ferrybridge to Thurcroft",
+     "Manchester",
+     "Penwortham to Stalybridge",
+     "Rocksavage & Carrington"
+    ],
+    188.56344134662612,
+    357.57123108009165,
+    12,
+    "1"
+   ],
+   [
+    "Leicester",
+    [
+     "Leicester",
+     "Ratcliffe to Enderby",
+     "Enderby to Grendon",
+     "Nottingham",
+     "Midlands solar",
+     "Feckenham to Enderby"
+    ],
+    150.47886626322497,
+    395.71707366169426,
+    12,
+    "1"
+   ],
+   [
+    "Spittal to Beauly",
+    [
+     "Spittal to Beauly",
+     "Beauly to Blackhillock",
+     "Moray & Aberdeenshire wind",
+     "Moray West",
+     "Caithness\u2013Moray HVDC link",
+     "Blackhillock to Kintore"
+    ],
+    355.25763725231593,
+    177.37508908305614,
+    11,
+    "1"
+   ],
+   [
+    "Strathaven to Harker",
+    [
+     "Strathaven to Harker",
+     "Dumfriesshire wind",
+     "Coalburn battery",
+     "Kilmarnock South battery",
+     "Carlisle",
+     "Harker to Heysham"
+    ],
+    229.53771723560203,
+    250.39432464215187,
+    11,
+    "1"
+   ],
+   [
+    "Feckenham to Walham",
+    [
+     "Feckenham to Walham",
+     "Oxford",
+     "Didcot B",
+     "Bushbury to Feckenham",
+     "Birmingham",
+     "Cowley to Didcot"
+    ],
+    67.66526571625411,
+    398.1144808028811,
+    11,
+    "1"
+   ],
+   [
+    "Nursling to Fleet",
+    [
+     "Nursling to Fleet",
+     "IFA2",
+     "Nursling to Chilling",
+     "Southampton",
+     "Wessex solar",
+     "Reading"
+    ],
+    33.17100893375373,
+    461.6792438688639,
+    11,
+    "1"
+   ],
+   [
+    "Bolney to Rowdown",
+    [
+     "Bolney to Rowdown",
+     "South East solar",
+     "Bolney to Dungeness",
+     "Barking to Rowdown",
+     "London",
+     "Didcot to Iver"
+    ],
+    82.2065180810719,
+    487.9571024453273,
+    11,
+    "1"
+   ],
+   [
+    "Bramford to Pelham",
+    [
+     "Bramford to Pelham",
+     "Cambridge",
+     "Walpole to Eaton Socon",
+     "Wymondley to Pelham",
+     "Little Barford",
+     "Eaton Socon to Wymondley"
+    ],
+    178.9316380299013,
+    464.5762969383541,
+    11,
+    "1"
+   ]
+  ],
+  "options": []
+ },
+ "M": {
+  "cam": [
+   [
+    51.066169846986256,
+    81.94915331386794,
+    69.83413139473868
+   ],
+   [
+    -1,
+    0,
+    14
+   ]
+  ],
+  "snapshot": "2026-12-19T15:50:00Z",
+  "time": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "focus": "3D map of the GB electricity system. Use the arrow keys to pan, plus and minus to zoom, or search for a station.",
+  "card": null,
+  "panels": {
+   "hud": [
+    12,
+    12,
+    366,
+    50,
+    50,
+    50
+   ],
+   "nearer": [
+    332,
+    658,
+    44,
+    44,
+    44,
+    44
+   ],
+   "further": [
+    332,
+    702,
+    44,
+    44,
+    44,
+    44
+   ],
+   "qbox": [
+    17,
+    15,
+    224,
+    44,
+    44,
+    44
+   ],
+   "menuBtn": [
+    329,
+    15,
+    44,
+    44,
+    44,
+    44
+   ],
+   "bar": [
+    12,
+    762,
+    366,
+    70,
+    70,
+    70
+   ]
+  },
+  "pins": [
+   [
+    "Drax",
+    [
+     "Drax",
+     "Drax to Creyke Beck",
+     "Killingholme to Keadby",
+     "Norton to Ferrybridge",
+     "Drax to Keadby",
+     "Keadby 1 & 2"
+    ],
+    300.62868197048215,
+    486.32535254765156,
+    24,
+    "1"
+   ],
+   [
+    "West Burton & Cottam",
+    [
+     "West Burton & Cottam",
+     "West Burton to Cottam",
+     "Keadby to West Burton",
+     "Staythorpe",
+     "West Burton to Bicker Fen",
+     "Cottam"
+    ],
+    265.6338430446886,
+    516.6937101875972,
+    24,
+    "1"
+   ],
+   [
+    "Spalding & Sutton Bridge",
+    [
+     "Spalding & Sutton Bridge",
+     "Bicker Fen to Walpole",
+     "Lincolnshire solar"
+    ],
+    266.5358734504412,
+    616.2023687914713,
+    24,
+    "1"
+   ],
+   [
+    "Viking Link",
+    [
+     "Viking Link",
+     "Lincolnshire & Fens wind",
+     "Race Bank & Lincs"
+    ],
+    324.95887186025783,
+    587.8772040968528,
+    24,
+    "1"
+   ],
+   [
+    "Hartlepool",
+    [
+     "Hartlepool",
+     "Middlesbrough",
+     "Norton to Hartlepool",
+     "Hawthorn Pit to Norton",
+     "Hartlepool to Lackenby",
+     "Newcastle"
+    ],
+    341.1567910603194,
+    402.32101608135474,
+    23.522030274529655,
+    "1"
+   ],
+   [
+    "Heysham 1 & 2",
+    [
+     "Heysham 1 & 2",
+     "Preston",
+     "Heysham to Penwortham"
+    ],
+    217.6544617040116,
+    396.91095800963825,
+    23.042853971072706,
+    "1"
+   ],
+   [
+    "Didcot B",
+    [
+     "Didcot B",
+     "Cowley to Didcot",
+     "Oxford",
+     "Reading",
+     "Didcot to Iver"
+    ],
+    55.77252467830853,
+    660.9745140981155,
+    21.675514961409345,
+    "1"
+   ],
+   [
+    "Dinorwig",
+    [
+     "Dinorwig",
+     "Ffestiniog",
+     "Pentir to Trawsfynydd",
+     "Trawsfynydd to Legacy"
+    ],
+    53.52564278068573,
+    403.5539202167096,
+    21.123724356957943,
+    "1"
+   ],
+   [
+    "East\u2013West",
+    [
+     "East\u2013West",
+     "Deeside to Pentir",
+     "Legacy to Deeside",
+     "Gwynt y M\u00f4r & Burbo Bank",
+     "Liverpool",
+     "Western Link HVDC"
+    ],
+    112.15872903371302,
+    424.43348471921314,
+    20.44288526426931,
+    "1"
+   ],
+   [
+    "Moyle",
+    [
+     "Moyle"
+    ],
+    185.8894576404554,
+    248.85020089384318,
+    20.303300858899107,
+    "1"
+   ],
+   [
+    "Saltend",
+    [
+     "Saltend",
+     "Hull",
+     "Creyke Beck to Killingholme",
+     "Yorkshire & Humber wind",
+     "South Humber, Immingham & Killingholme"
+    ],
+    353.9948373212899,
+    506.28107091889854,
+    19.84122918275927,
+    "1"
+   ],
+   [
+    "Cruachan",
+    [
+     "Cruachan",
+     "Sloy",
+     "Perthshire & Argyll wind"
+    ],
+    285.33061377346934,
+    169.47699929053525,
+    18.872983346207416,
+    "1"
+   ],
+   [
+    "Walney & Morecambe Bay",
+    [
+     "Walney & Morecambe Bay"
+    ],
+    170.4478353869363,
+    362.98870089195515,
+    18.072051431861127,
+    "1"
+   ],
+   [
+    "Edinburgh",
+    [
+     "Edinburgh",
+     "Denny to Smeaton",
+     "Lammermuirs & Borders wind",
+     "Kincardine to Denny",
+     "Torness",
+     "Longannet"
+    ],
+    350.78504041581476,
+    253.90599563352262,
+    12,
+    "1"
+   ],
+   [
+    "Nottingham",
+    [
+     "Nottingham",
+     "Thurcroft to Ratcliffe",
+     "Cottam to Ratcliffe",
+     "Leicester",
+     "Ratcliffe-on-Soar"
+    ],
+    208.71256239214037,
+    544.0913346242004,
+    12,
+    "1"
+   ],
+   [
+    "Glendoe",
+    [
+     "Glendoe",
+     "Foyers",
+     "Affric & Beauly scheme",
+     "Lochaber",
+     "Tummel Valley scheme",
+     "Breadalbane scheme"
+    ],
+    359.915471600805,
+    145.89687119209924,
+    17.5,
+    "1"
+   ],
+   [
+    "Auchencrosh to Neilston",
+    [
+     "Auchencrosh to Neilston",
+     "Kilmarnock South battery",
+     "Hunterston to Neilston",
+     "Galloway & Ayrshire wind",
+     "Neilston to Strathaven",
+     "Galloway scheme"
+    ],
+    241.35709540788494,
+    236.59219946771614,
+    11,
+    "1"
+   ],
+   [
+    "Eccles to Stella West",
+    [
+     "Eccles to Stella West",
+     "Northumberland & Durham wind",
+     "Lynemouth",
+     "North Sea Link",
+     "Stella West to Blyth",
+     "Stella West to Hawthorn Pit"
+    ],
+    365.8936166216025,
+    339.3450249921414,
+    11,
+    "1"
+   ],
+   [
+    "Strathaven to Harker",
+    [
+     "Strathaven to Harker",
+     "Clyde",
+     "Dumfriesshire wind",
+     "Coalburn battery",
+     "Denny to Strathaven"
+    ],
+    284.2728113170702,
+    274.50623213753875,
+    11,
+    "1"
+   ],
+   [
+    "Harker to Heysham",
+    [
+     "Harker to Heysham",
+     "Carlisle",
+     "Pennines & Cumbria wind",
+     "Robin Rigg"
+    ],
+    258.4963028857724,
+    339.1940900714359,
+    11,
+    "1"
+   ],
+   [
+    "Harker to Stella West",
+    [
+     "Harker to Stella West"
+    ],
+    319.62487402330356,
+    339.85839378676576,
+    11,
+    "1"
+   ],
+   [
+    "Legacy to Bushbury",
+    [
+     "Legacy to Bushbury",
+     "Ocker Hill batteries",
+     "Bushbury to Feckenham",
+     "Stoke"
+    ],
+    106.39051941482892,
+    490.3710158159288,
+    11,
+    "1"
+   ],
+   [
+    "Ratcliffe to Enderby",
+    [
+     "Ratcliffe to Enderby",
+     "Ratcliffe to Drakelow",
+     "Enderby to Grendon",
+     "Hams Hall battery (Welbar)",
+     "Midlands solar",
+     "Feckenham to Enderby"
+    ],
+    166.66027468952544,
+    571.4483666018149,
+    11,
+    "1"
+   ],
+   [
+    "Feckenham to Walham",
+    [
+     "Feckenham to Walham"
+    ],
+    53.89224391189887,
+    577.165053760055,
+    11,
+    "1"
+   ],
+   [
+    "Grendon to Sundon",
+    [
+     "Grendon to Sundon",
+     "Eaton Socon to Grendon",
+     "Milton Keynes",
+     "Eaton Socon to Wymondley",
+     "Sundon to Cowley",
+     "Sundon to Elstree"
+    ],
+    151.68120734812982,
+    651.0294046827885,
+    11,
+    "1"
+   ],
+   [
+    "Walpole to Norwich Main",
+    [
+     "Walpole to Norwich Main"
+    ],
+    303.5561430577078,
+    666.9041234121509,
+    11,
+    "1"
+   ],
+   [
+    "Norwich Main to Bramford",
+    [
+     "Norwich Main to Bramford",
+     "Sizewell B",
+     "Bramford to Sizewell",
+     "East Anglia solar",
+     "Ipswich"
+    ],
+    299.7926800982415,
+    723.0453272548951,
+    11,
+    "1"
+   ],
+   [
+    "Bramford to Pelham",
+    [
+     "Bramford to Pelham"
+    ],
+    223.29268613034688,
+    723.3206027920423,
+    11,
+    "1"
+   ],
+   [
+    "Walpole to Eaton Socon",
+    [
+     "Walpole to Eaton Socon",
+     "Cambridge",
+     "Little Barford"
+    ],
+    219.95440538412015,
+    654.1067983771015,
+    11,
+    "1"
+   ]
+  ],
+  "options": []
+ },
+ "P": {
+  "cam": [
+   [
+    13.876048527710353,
+    23.414043803962272,
+    26.952608969925336
+   ],
+   [
+    -1,
+    0,
+    11
+   ]
+  ],
+  "snapshot": "2026-12-19T15:50:00Z",
+  "time": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "focus": "Close",
+  "card": null,
+  "panels": {
+   "hud": [
+    12,
+    12,
+    366,
+    50,
+    50,
+    50
+   ],
+   "nearer": [
+    332,
+    658,
+    44,
+    44,
+    44,
+    44
+   ],
+   "further": [
+    332,
+    702,
+    44,
+    44,
+    44,
+    44
+   ],
+   "qbox": [
+    17,
+    15,
+    224,
+    44,
+    44,
+    44
+   ],
+   "menuBtn": [
+    329,
+    15,
+    44,
+    44,
+    44,
+    44
+   ],
+   "bar": [
+    12,
+    762,
+    366,
+    70,
+    70,
+    70
+   ],
+   "nearby": [
+    35.09375,
+    336,
+    319.796875,
+    172,
+    170,
+    170
+   ]
+  },
+  "pins": [
+   [
+    "Heysham 1 & 2",
+    [
+     "Heysham 1 & 2"
+    ],
+    186.12719958881158,
+    402.43219634639394,
+    23.042853971072706,
+    "1"
+   ],
+   [
+    "Manchester",
+    [
+     "Manchester"
+    ],
+    89.40151982657557,
+    627.1747459924117,
+    12,
+    "1"
+   ],
+   [
+    "Walney & Morecambe Bay",
+    [
+     "Walney & Morecambe Bay"
+    ],
+    32.0596627407393,
+    288.60963298274106,
+    18.072051431861127,
+    "1"
+   ],
+   [
+    "Harker to Heysham",
+    [
+     "Harker to Heysham"
+    ],
+    324.71375841916336,
+    211.5126500359049,
+    11,
+    "1"
+   ],
+   [
+    "Kirkstall to Stalybridge",
+    [
+     "Kirkstall to Stalybridge"
+    ],
+    245.7843688654933,
+    625.931063315918,
+    11,
+    "1"
+   ],
+   [
+    "Robin Rigg",
+    [
+     "Robin Rigg"
+    ],
+    220.8637926254943,
+    144.22661277637394,
+    15.353553390593273,
+    "1"
+   ],
+   [
+    "Northern solar",
+    [
+     "Northern solar"
+    ],
+    255.18192199546365,
+    676.7615763288674,
+    15,
+    "0.7"
+   ]
+  ],
+  "options": [
+   "Heysham to Penwortham\n400 kV line",
+   "Preston\nCity"
+  ]
+ },
+ "Pcard": {
+  "cam": [
+   [
+    13.876048527710353,
+    23.414043803962272,
+    26.952608969925336
+   ],
+   [
+    -1,
+    0,
+    11
+   ]
+  ],
+  "snapshot": "2026-12-19T15:50:00Z",
+  "time": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "focus": "labels",
+  "card": "Heysham to Penwortham",
+  "panels": {
+   "hud": [
+    12,
+    12,
+    366,
+    50,
+    50,
+    50
+   ],
+   "qbox": [
+    17,
+    15,
+    224,
+    44,
+    44,
+    44
+   ],
+   "menuBtn": [
+    329,
+    15,
+    44,
+    44,
+    44,
+    44
+   ],
+   "card": [
+    12,
+    694.4375,
+    366,
+    137.5625,
+    138,
+    138
+   ],
+   "close": [
+    331,
+    696.4375,
+    44,
+    44,
+    44,
+    44
+   ]
+  },
+  "pins": [
+   [
+    "Heysham 1 & 2",
+    [
+     "Heysham 1 & 2"
+    ],
+    186.12719958881158,
+    402.43219634639394,
+    23.042853971072706,
+    "1"
+   ],
+   [
+    "Manchester",
+    [
+     "Manchester"
+    ],
+    89.40151982657557,
+    627.1747459924117,
+    12,
+    "1"
+   ],
+   [
+    "Walney & Morecambe Bay",
+    [
+     "Walney & Morecambe Bay"
+    ],
+    32.0596627407393,
+    288.60963298274106,
+    18.072051431861127,
+    "1"
+   ],
+   [
+    "Harker to Heysham",
+    [
+     "Harker to Heysham"
+    ],
+    324.71375841916336,
+    211.5126500359049,
+    11,
+    "1"
+   ],
+   [
+    "Kirkstall to Stalybridge",
+    [
+     "Kirkstall to Stalybridge"
+    ],
+    245.7843688654933,
+    625.931063315918,
+    11,
+    "1"
+   ],
+   [
+    "Robin Rigg",
+    [
+     "Robin Rigg"
+    ],
+    220.8637926254943,
+    144.22661277637394,
+    15.353553390593273,
+    "1"
+   ]
+  ],
+  "options": []
+ },
+ "D30": {
+  "cam": [
+   [
+    20.6506010286613,
+    21.950666066214627,
+    44.45537090930499
+   ],
+   [
+    6.704305533932838,
+    0,
+    29.499799999999983
+   ]
+  ],
+  "snapshot": "2026-12-19T15:50:00Z",
+  "time": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "focus": "labels",
+  "card": null,
+  "panels": {
+   "hud": [
+    12,
+    12,
+    366,
+    50,
+    50,
+    50
+   ],
+   "nearer": [
+    332,
+    658,
+    44,
+    44,
+    44,
+    44
+   ],
+   "further": [
+    332,
+    702,
+    44,
+    44,
+    44,
+    44
+   ],
+   "qbox": [
+    17,
+    15,
+    224,
+    44,
+    44,
+    44
+   ],
+   "menuBtn": [
+    329,
+    15,
+    44,
+    44,
+    44,
+    44
+   ],
+   "bar": [
+    12,
+    762,
+    366,
+    70,
+    70,
+    70
+   ]
+  },
+  "pins": [
+   [
+    "Birmingham",
+    [
+     "Birmingham"
+    ],
+    146.11249410339505,
+    300.9190741921626,
+    12,
+    "1"
+   ],
+   [
+    "Leicester",
+    [
+     "Leicester",
+     "Ratcliffe to Enderby"
+    ],
+    361.02678741278777,
+    370.57071322348435,
+    12,
+    "1"
+   ],
+   [
+    "Legacy to Bushbury",
+    [
+     "Legacy to Bushbury"
+    ],
+    121.89174099166826,
+    154.11030087007845,
+    11,
+    "1"
+   ],
+   [
+    "Ratcliffe to Drakelow",
+    [
+     "Ratcliffe to Drakelow",
+     "Drakelow to Enderby"
+    ],
+    336.196039154331,
+    288.8902317696036,
+    11,
+    "1"
+   ],
+   [
+    "Enderby to Grendon",
+    [
+     "Enderby to Grendon"
+    ],
+    326.2252668034191,
+    452.91493478296,
+    11,
+    "1"
+   ],
+   [
+    "Grendon to Sundon",
+    [
+     "Grendon to Sundon"
+    ],
+    299.15816169718937,
+    628.8248899172349,
+    11,
+    "1"
+   ],
+   [
+    "Sundon to Cowley",
+    [
+     "Sundon to Cowley"
+    ],
+    144.69739452128897,
+    678.4640060712079,
+    11,
+    "1"
+   ],
+   [
+    "Eaton Socon to Grendon",
+    [
+     "Eaton Socon to Grendon"
+    ],
+    343.35832669017026,
+    610.8555583185286,
+    11,
+    "1"
+   ],
+   [
+    "Hams Hall battery (Welbar)",
+    [
+     "Hams Hall battery (Welbar)"
+    ],
+    214.7971723052701,
+    321.405607771347,
+    15,
+    "0.7"
+   ],
+   [
+    "Midlands solar",
+    [
+     "Midlands solar",
+     "Feckenham to Enderby"
+    ],
+    195,
+    398.90077463718103,
+    15,
+    "1"
+   ]
+  ],
+  "options": []
+ },
+ "D69": {
+  "cam": [
+   [
+    38.780785171808304,
+    50.48653195229364,
+    63.897613091401496
+   ],
+   [
+    6.704305533932838,
+    0,
+    29.499799999999983
+   ]
+  ],
+  "snapshot": "2026-12-19T15:50:00Z",
+  "time": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "focus": "labels",
+  "card": null,
+  "panels": {
+   "hud": [
+    12,
+    12,
+    366,
+    50,
+    50,
+    50
+   ],
+   "nearer": [
+    332,
+    658,
+    44,
+    44,
+    44,
+    44
+   ],
+   "further": [
+    332,
+    702,
+    44,
+    44,
+    44,
+    44
+   ],
+   "qbox": [
+    17,
+    15,
+    224,
+    44,
+    44,
+    44
+   ],
+   "menuBtn": [
+    329,
+    15,
+    44,
+    44,
+    44,
+    44
+   ],
+   "bar": [
+    12,
+    762,
+    366,
+    70,
+    70,
+    70
+   ]
+  },
+  "pins": [
+   [
+    "Heysham 1 & 2",
+    [
+     "Heysham 1 & 2",
+     "Preston",
+     "Heysham to Penwortham"
+    ],
+    310.8427628547778,
+    179.7575760393745,
+    23.042853971072706,
+    "1"
+   ],
+   [
+    "Coryton",
+    [
+     "Coryton",
+     "Pelham to Barking",
+     "Thurrock battery"
+    ],
+    253.4213559010085,
+    649.0537730262613,
+    22.057797106746552,
+    "1"
+   ],
+   [
+    "Dinorwig",
+    [
+     "Dinorwig",
+     "Ffestiniog",
+     "Pentir to Trawsfynydd"
+    ],
+    82.44129893895392,
+    188.36337516896603,
+    21.123724356957943,
+    "1"
+   ],
+   [
+    "Damhead Creek & Medway",
+    [
+     "Damhead Creek & Medway",
+     "Grain to Barking",
+     "Kemsley to Rowdown",
+     "Barking to Rowdown"
+    ],
+    217.26685864416768,
+    682.8295566215689,
+    20.477225575051662,
+    "1"
+   ],
+   [
+    "East\u2013West",
+    [
+     "East\u2013West",
+     "Deeside to Pentir",
+     "Legacy to Deeside",
+     "Gwynt y M\u00f4r & Burbo Bank",
+     "Connah's Quay",
+     "Capenhurst batteries"
+    ],
+    165.22072586965248,
+    213.1298561756519,
+    20.44288526426931,
+    "1"
+   ],
+   [
+    "Walney & Morecambe Bay",
+    [
+     "Walney & Morecambe Bay"
+    ],
+    241.72999463021168,
+    143.0114077703185,
+    18.072051431861127,
+    "1"
+   ],
+   [
+    "Harker to Heysham",
+    [
+     "Harker to Heysham"
+    ],
+    361.9619419267868,
+    112.00728676317604,
+    11,
+    "1"
+   ],
+   [
+    "Trawsfynydd to Legacy",
+    [
+     "Trawsfynydd to Legacy"
+    ],
+    107.59425803389084,
+    229.7457611395749,
+    11,
+    "1"
+   ],
+   [
+    "Legacy to Bushbury",
+    [
+     "Legacy to Bushbury"
+    ],
+    160.18652613248167,
+    294.43341359046644,
+    11,
+    "1"
+   ],
+   [
+    "Feckenham to Walham",
+    [
+     "Feckenham to Walham"
+    ],
+    87.84620749860994,
+    405.51354394036696,
+    11,
+    "1"
+   ],
+   [
+    "Feckenham to Enderby",
+    [
+     "Feckenham to Enderby",
+     "Midlands solar",
+     "Hams Hall battery (Welbar)",
+     "Birmingham"
+    ],
+    191.3072603208718,
+    394.5578721673611,
+    11,
+    "1"
+   ],
+   [
+    "Enderby to Grendon",
+    [
+     "Enderby to Grendon",
+     "Ratcliffe to Enderby",
+     "Leicester"
+    ],
+    250.06692988670352,
+    434.97303932096776,
+    11,
+    "1"
+   ],
+   [
+    "Grendon to Sundon",
+    [
+     "Grendon to Sundon",
+     "Eaton Socon to Grendon",
+     "Milton Keynes"
+    ],
+    236.1164693160688,
+    503.64419476607117,
+    11,
+    "1"
+   ],
+   [
+    "Sundon to Elstree",
+    [
+     "Sundon to Elstree",
+     "Wymondley to Elstree"
+    ],
+    211.54931286725488,
+    559.9862763366458,
+    11,
+    "1"
+   ],
+   [
+    "Sundon to Cowley",
+    [
+     "Sundon to Cowley"
+    ],
+    175.47318795296457,
+    521.5559652571407,
+    11,
+    "1"
+   ],
+   [
+    "Didcot to Melksham",
+    [
+     "Didcot to Melksham"
+    ],
+    21.034601547287192,
+    509.1315345398986,
+    11,
+    "1"
+   ],
+   [
+    "Lovedean to Bolney",
+    [
+     "Lovedean to Bolney",
+     "Shoreham"
+    ],
+    49.00081062816222,
+    675.3401382455852,
+    11,
+    "1"
+   ],
+   [
+    "Fleet to Iver",
+    [
+     "Fleet to Iver",
+     "Didcot to Iver",
+     "Fleet to Rowdown",
+     "Reading"
+    ],
+    115.62482564828247,
+    597.1140703224186,
+    11,
+    "1"
+   ],
+   [
+    "Kemsley to Grain",
+    [
+     "Kemsley to Grain",
+     "BritNed",
+     "Canterbury to Kemsley",
+     "Grain",
+     "Cleve Hill solar & battery"
+    ],
+    253.8355119701049,
+    712.8443457576906,
+    11,
+    "1"
+   ],
+   [
+    "Bramford to Pelham",
+    [
+     "Bramford to Pelham"
+    ],
+    350.5096735924737,
+    604.4234555273355,
+    11,
+    "1"
+   ],
+   [
+    "Wymondley to Pelham",
+    [
+     "Wymondley to Pelham",
+     "Eaton Socon to Wymondley"
+    ],
+    268.84657640083515,
+    563.0853902853657,
+    11,
+    "1"
+   ],
+   [
+    "Western Link HVDC",
+    [
+     "Western Link HVDC"
+    ],
+    189.163693222835,
+    171.7129452328353,
+    11,
+    "1"
+   ],
+   [
+    "Stoke",
+    [
+     "Stoke"
+    ],
+    223.39614897207636,
+    296.2218213143424,
+    12,
+    "1"
+   ],
+   [
+    "Mid Wales wind",
+    [
+     "Mid Wales wind"
+    ],
+    24.35182620210225,
+    270.20230147640314,
+    16.268152765312685,
+    "1"
+   ],
+   [
+    "Robin Rigg",
+    [
+     "Robin Rigg"
+    ],
+    314.8355413153966,
+    86.41208414503404,
+    15.353553390593273,
+    "1"
+   ],
+   [
+    "South East solar",
+    [
+     "South East solar",
+     "Bolney to Dungeness"
+    ],
+    154.2017803681245,
+    742.6972916363276,
+    15,
+    "1"
+   ],
+   [
+    "Lincolnshire solar",
+    [
+     "Lincolnshire solar"
+    ],
+    367.8132557644382,
+    409.75628391922646,
+    15,
+    "0.7"
+   ]
+  ],
+  "options": []
+ },
+ "noon": {
+  "cam": [
+   [
+    38.780785171808304,
+    50.48653195229364,
+    63.897613091401496
+   ],
+   [
+    6.704305533932838,
+    0,
+    29.499799999999983
+   ]
+  ],
+  "snapshot": "2026-12-19T15:50:00Z",
+  "time": "2026-12-19T12:00:00Z",
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "focus": "labels",
+  "card": null,
+  "panels": {
+   "hud": [
+    12,
+    12,
+    366,
+    50,
+    50,
+    50
+   ],
+   "qbox": [
+    17,
+    15,
+    224,
+    44,
+    44,
+    44
+   ],
+   "menuBtn": [
+    329,
+    15,
+    44,
+    44,
+    44,
+    44
+   ],
+   "bar": [
+    12,
+    653,
+    366,
+    179,
+    179,
+    179
+   ],
+   "rp": [
+    24,
+    663,
+    342,
+    159,
+    159,
+    159
+   ],
+   "rpRange": [
+    75,
+    736,
+    209.328125,
+    34,
+    34,
+    34
+   ]
+  },
+  "pins": [
+   [
+    "Heysham 1 & 2",
+    [
+     "Heysham 1 & 2",
+     "Preston",
+     "Heysham to Penwortham"
+    ],
+    310.8427628547778,
+    179.7575760393745,
+    24,
+    "1"
+   ],
+   [
+    "Connah's Quay",
+    [
+     "Connah's Quay",
+     "Legacy to Deeside",
+     "Deeside to Pentir",
+     "Capenhurst batteries",
+     "Liverpool"
+    ],
+    172.70730432095192,
+    237.34353586617283,
+    20.149349324220708,
+    "1"
+   ],
+   [
+    "Walney & Morecambe Bay",
+    [
+     "Walney & Morecambe Bay"
+    ],
+    241.72999463021168,
+    143.0114077703185,
+    19.142537270374632,
+    "1"
+   ],
+   [
+    "Gwynt y M\u00f4r & Burbo Bank",
+    [
+     "Gwynt y M\u00f4r & Burbo Bank",
+     "East\u2013West",
+     "Western Link HVDC"
+    ],
+    174.17502178869097,
+    191.96514715437385,
+    18.22496089113641,
+    "1"
+   ],
+   [
+    "Harker to Heysham",
+    [
+     "Harker to Heysham"
+    ],
+    361.9619419267868,
+    112.00728676317604,
+    11,
+    "1"
+   ],
+   [
+    "Pentir to Trawsfynydd",
+    [
+     "Pentir to Trawsfynydd",
+     "Ffestiniog",
+     "Dinorwig",
+     "Trawsfynydd to Legacy"
+    ],
+    92.61170103825336,
+    209.2990110145304,
+    11,
+    "1"
+   ],
+   [
+    "Legacy to Bushbury",
+    [
+     "Legacy to Bushbury"
+    ],
+    160.18652613248167,
+    294.43341359046644,
+    11,
+    "1"
+   ],
+   [
+    "Feckenham to Walham",
+    [
+     "Feckenham to Walham"
+    ],
+    87.84620749860994,
+    405.51354394036696,
+    11,
+    "1"
+   ],
+   [
+    "Feckenham to Enderby",
+    [
+     "Feckenham to Enderby",
+     "Midlands solar",
+     "Hams Hall battery (Welbar)",
+     "Birmingham"
+    ],
+    191.3072603208718,
+    394.5578721673611,
+    11,
+    "1"
+   ],
+   [
+    "Enderby to Grendon",
+    [
+     "Enderby to Grendon",
+     "Ratcliffe to Enderby",
+     "Leicester"
+    ],
+    250.06692988670352,
+    434.97303932096776,
+    11,
+    "1"
+   ],
+   [
+    "Grendon to Sundon",
+    [
+     "Grendon to Sundon",
+     "Eaton Socon to Grendon",
+     "Milton Keynes"
+    ],
+    236.1164693160688,
+    503.64419476607117,
+    11,
+    "1"
+   ],
+   [
+    "Sundon to Elstree",
+    [
+     "Sundon to Elstree",
+     "Wymondley to Elstree"
+    ],
+    211.54931286725488,
+    559.9862763366458,
+    11,
+    "1"
+   ],
+   [
+    "Sundon to Cowley",
+    [
+     "Sundon to Cowley"
+    ],
+    175.47318795296457,
+    521.5559652571407,
+    11,
+    "1"
+   ],
+   [
+    "Didcot to Melksham",
+    [
+     "Didcot to Melksham"
+    ],
+    21.034601547287192,
+    509.1315345398986,
+    11,
+    "1"
+   ],
+   [
+    "Fleet to Iver",
+    [
+     "Fleet to Iver",
+     "Didcot to Iver",
+     "Fleet to Rowdown",
+     "Reading"
+    ],
+    115.62482564828247,
+    597.1140703224186,
+    11,
+    "1"
+   ],
+   [
+    "Bramford to Pelham",
+    [
+     "Bramford to Pelham"
+    ],
+    350.5096735924737,
+    604.4234555273355,
+    11,
+    "1"
+   ],
+   [
+    "Pelham to Barking",
+    [
+     "Pelham to Barking",
+     "Coryton",
+     "Rye House & Enfield",
+     "Elstree to Barking"
+    ],
+    247.05597938155617,
+    630.0541463320271,
+    11,
+    "1"
+   ],
+   [
+    "Wymondley to Pelham",
+    [
+     "Wymondley to Pelham",
+     "Eaton Socon to Wymondley"
+    ],
+    268.84657640083515,
+    563.0853902853657,
+    11,
+    "1"
+   ],
+   [
+    "Mid Wales wind",
+    [
+     "Mid Wales wind"
+    ],
+    24.35182620210225,
+    270.20230147640314,
+    17.163369533207792,
+    "1"
+   ],
+   [
+    "Stoke",
+    [
+     "Stoke"
+    ],
+    223.39614897207636,
+    296.2218213143424,
+    12,
+    "1"
+   ],
+   [
+    "Robin Rigg",
+    [
+     "Robin Rigg"
+    ],
+    314.8355413153966,
+    86.41208414503404,
+    16.345237844542194,
+    "1"
+   ],
+   [
+    "Lincolnshire solar",
+    [
+     "Lincolnshire solar"
+    ],
+    367.8132557644382,
+    409.75628391922646,
+    15,
+    "0.7"
+   ]
+  ],
+  "options": []
+ },
+ "R": {
+  "cam": [
+   [
+    38.780785171808304,
+    50.48653195229364,
+    63.897613091401496
+   ],
+   [
+    6.704305533932838,
+    0,
+    29.499799999999983
+   ]
+  ],
+  "snapshot": "2026-12-19T15:50:00Z",
+  "time": "2026-12-19T12:00:00Z",
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "focus": "labels",
+  "card": "Midlands solar",
+  "panels": {
+   "hud": [
+    12,
+    12,
+    366,
+    50,
+    50,
+    50
+   ],
+   "qbox": [
+    17,
+    15,
+    224,
+    44,
+    44,
+    44
+   ],
+   "menuBtn": [
+    329,
+    15,
+    44,
+    44,
+    44,
+    44
+   ],
+   "card": [
+    12,
+    599.625,
+    366,
+    166.375,
+    166,
+    166
+   ],
+   "close": [
+    331,
+    601.625,
+    44,
+    44,
+    44,
+    44
+   ],
+   "bar": [
+    12,
+    776,
+    366,
+    56,
+    56,
+    56
+   ],
+   "rp": [
+    22,
+    782,
+    346,
+    44,
+    44,
+    44
+   ],
+   "fullReplay": [
+    286.28125,
+    782,
+    81.71875,
+    44,
+    44,
+    44
+   ],
+   "rpRange": [
+    134.625,
+    787,
+    143.65625,
+    34,
+    34,
+    34
+   ]
+  },
+  "pins": [
+   [
+    "Heysham 1 & 2",
+    [
+     "Heysham 1 & 2",
+     "Preston",
+     "Heysham to Penwortham"
+    ],
+    310.8427628547778,
+    179.7575760393745,
+    24,
+    "1"
+   ],
+   [
+    "Connah's Quay",
+    [
+     "Connah's Quay",
+     "Legacy to Deeside",
+     "Deeside to Pentir",
+     "Capenhurst batteries",
+     "Liverpool"
+    ],
+    172.70730432095192,
+    237.34353586617283,
+    20.149349324220708,
+    "1"
+   ],
+   [
+    "Walney & Morecambe Bay",
+    [
+     "Walney & Morecambe Bay"
+    ],
+    241.72999463021168,
+    143.0114077703185,
+    19.142537270374632,
+    "1"
+   ],
+   [
+    "Gwynt y M\u00f4r & Burbo Bank",
+    [
+     "Gwynt y M\u00f4r & Burbo Bank",
+     "East\u2013West",
+     "Western Link HVDC"
+    ],
+    174.17502178869097,
+    191.96514715437385,
+    18.22496089113641,
+    "1"
+   ],
+   [
+    "Harker to Heysham",
+    [
+     "Harker to Heysham"
+    ],
+    361.9619419267868,
+    112.00728676317604,
+    11,
+    "1"
+   ],
+   [
+    "Pentir to Trawsfynydd",
+    [
+     "Pentir to Trawsfynydd",
+     "Ffestiniog",
+     "Dinorwig",
+     "Trawsfynydd to Legacy"
+    ],
+    92.61170103825336,
+    209.2990110145304,
+    11,
+    "1"
+   ],
+   [
+    "Legacy to Bushbury",
+    [
+     "Legacy to Bushbury"
+    ],
+    160.18652613248167,
+    294.43341359046644,
+    11,
+    "1"
+   ],
+   [
+    "Cottam to Ratcliffe",
+    [
+     "Cottam to Ratcliffe",
+     "Nottingham",
+     "Thurcroft to Ratcliffe",
+     "Staythorpe",
+     "Ratcliffe-on-Soar"
+    ],
+    313.93643918290536,
+    373.14365068606674,
+    11,
+    "1"
+   ],
+   [
+    "Feckenham to Walham",
+    [
+     "Feckenham to Walham"
+    ],
+    87.84620749860994,
+    405.51354394036696,
+    11,
+    "1"
+   ],
+   [
+    "Enderby to Grendon",
+    [
+     "Enderby to Grendon",
+     "Ratcliffe to Enderby",
+     "Leicester"
+    ],
+    250.06692988670352,
+    434.97303932096776,
+    11,
+    "1"
+   ],
+   [
+    "Grendon to Sundon",
+    [
+     "Grendon to Sundon",
+     "Eaton Socon to Grendon",
+     "Milton Keynes"
+    ],
+    236.1164693160688,
+    503.64419476607117,
+    11,
+    "1"
+   ],
+   [
+    "Sundon to Elstree",
+    [
+     "Sundon to Elstree",
+     "Wymondley to Elstree"
+    ],
+    211.54931286725488,
+    559.9862763366458,
+    11,
+    "1"
+   ],
+   [
+    "Sundon to Cowley",
+    [
+     "Sundon to Cowley"
+    ],
+    175.47318795296457,
+    521.5559652571407,
+    11,
+    "1"
+   ],
+   [
+    "Didcot to Melksham",
+    [
+     "Didcot to Melksham"
+    ],
+    21.034601547287192,
+    509.1315345398986,
+    11,
+    "1"
+   ],
+   [
+    "Wymondley to Pelham",
+    [
+     "Wymondley to Pelham",
+     "Eaton Socon to Wymondley"
+    ],
+    268.84657640083515,
+    563.0853902853657,
+    11,
+    "1"
+   ],
+   [
+    "Mid Wales wind",
+    [
+     "Mid Wales wind"
+    ],
+    24.35182620210225,
+    270.20230147640314,
+    17.163369533207792,
+    "1"
+   ],
+   [
+    "Stoke",
+    [
+     "Stoke"
+    ],
+    223.39614897207636,
+    296.2218213143424,
+    12,
+    "1"
+   ],
+   [
+    "Robin Rigg",
+    [
+     "Robin Rigg"
+    ],
+    314.8355413153966,
+    86.41208414503404,
+    16.345237844542194,
+    "1"
+   ],
+   [
+    "Lincolnshire solar",
+    [
+     "Lincolnshire solar"
+    ],
+    367.8132557644382,
+    409.75628391922646,
+    15,
+    "0.7"
+   ]
+  ],
+  "options": []
+ },
+ "Rcard": {
+  "cam": [
+   [
+    38.780785171808304,
+    50.48653195229364,
+    63.897613091401496
+   ],
+   [
+    6.704305533932838,
+    0,
+    29.499799999999983
+   ]
+  ],
+  "snapshot": "2026-12-19T15:50:00Z",
+  "time": "2026-12-19T12:00:00Z",
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "focus": "labels",
+  "card": "Midlands solar",
+  "panels": {
+   "hud": [
+    12,
+    12,
+    366,
+    50,
+    50,
+    50
+   ],
+   "qbox": [
+    17,
+    15,
+    224,
+    44,
+    44,
+    44
+   ],
+   "menuBtn": [
+    329,
+    15,
+    44,
+    44,
+    44,
+    44
+   ],
+   "card": [
+    12,
+    599.625,
+    366,
+    166.375,
+    166,
+    166
+   ],
+   "close": [
+    331,
+    601.625,
+    44,
+    44,
+    44,
+    44
+   ],
+   "bar": [
+    12,
+    776,
+    366,
+    56,
+    56,
+    56
+   ],
+   "rp": [
+    22,
+    782,
+    346,
+    44,
+    44,
+    44
+   ],
+   "fullReplay": [
+    286.28125,
+    782,
+    81.71875,
+    44,
+    44,
+    44
+   ],
+   "rpRange": [
+    134.625,
+    787,
+    143.65625,
+    34,
+    34,
+    34
+   ]
+  },
+  "pins": [
+   [
+    "Heysham 1 & 2",
+    [
+     "Heysham 1 & 2",
+     "Preston",
+     "Heysham to Penwortham"
+    ],
+    310.8427628547778,
+    179.7575760393745,
+    24,
+    "1"
+   ],
+   [
+    "Connah's Quay",
+    [
+     "Connah's Quay",
+     "Legacy to Deeside",
+     "Deeside to Pentir",
+     "Capenhurst batteries",
+     "Liverpool"
+    ],
+    172.70730432095192,
+    237.34353586617283,
+    20.149349324220708,
+    "1"
+   ],
+   [
+    "Walney & Morecambe Bay",
+    [
+     "Walney & Morecambe Bay"
+    ],
+    241.72999463021168,
+    143.0114077703185,
+    19.142537270374632,
+    "1"
+   ],
+   [
+    "Gwynt y M\u00f4r & Burbo Bank",
+    [
+     "Gwynt y M\u00f4r & Burbo Bank",
+     "East\u2013West",
+     "Western Link HVDC"
+    ],
+    174.17502178869097,
+    191.96514715437385,
+    18.22496089113641,
+    "1"
+   ],
+   [
+    "Harker to Heysham",
+    [
+     "Harker to Heysham"
+    ],
+    361.9619419267868,
+    112.00728676317604,
+    11,
+    "1"
+   ],
+   [
+    "Pentir to Trawsfynydd",
+    [
+     "Pentir to Trawsfynydd",
+     "Ffestiniog",
+     "Dinorwig",
+     "Trawsfynydd to Legacy"
+    ],
+    92.61170103825336,
+    209.2990110145304,
+    11,
+    "1"
+   ],
+   [
+    "Legacy to Bushbury",
+    [
+     "Legacy to Bushbury"
+    ],
+    160.18652613248167,
+    294.43341359046644,
+    11,
+    "1"
+   ],
+   [
+    "Cottam to Ratcliffe",
+    [
+     "Cottam to Ratcliffe",
+     "Nottingham",
+     "Thurcroft to Ratcliffe",
+     "Staythorpe",
+     "Ratcliffe-on-Soar"
+    ],
+    313.93643918290536,
+    373.14365068606674,
+    11,
+    "1"
+   ],
+   [
+    "Feckenham to Walham",
+    [
+     "Feckenham to Walham"
+    ],
+    87.84620749860994,
+    405.51354394036696,
+    11,
+    "1"
+   ],
+   [
+    "Enderby to Grendon",
+    [
+     "Enderby to Grendon",
+     "Ratcliffe to Enderby",
+     "Leicester"
+    ],
+    250.06692988670352,
+    434.97303932096776,
+    11,
+    "1"
+   ],
+   [
+    "Grendon to Sundon",
+    [
+     "Grendon to Sundon",
+     "Eaton Socon to Grendon",
+     "Milton Keynes"
+    ],
+    236.1164693160688,
+    503.64419476607117,
+    11,
+    "1"
+   ],
+   [
+    "Sundon to Elstree",
+    [
+     "Sundon to Elstree",
+     "Wymondley to Elstree"
+    ],
+    211.54931286725488,
+    559.9862763366458,
+    11,
+    "1"
+   ],
+   [
+    "Sundon to Cowley",
+    [
+     "Sundon to Cowley"
+    ],
+    175.47318795296457,
+    521.5559652571407,
+    11,
+    "1"
+   ],
+   [
+    "Didcot to Melksham",
+    [
+     "Didcot to Melksham"
+    ],
+    21.034601547287192,
+    509.1315345398986,
+    11,
+    "1"
+   ],
+   [
+    "Wymondley to Pelham",
+    [
+     "Wymondley to Pelham",
+     "Eaton Socon to Wymondley"
+    ],
+    268.84657640083515,
+    563.0853902853657,
+    11,
+    "1"
+   ],
+   [
+    "Mid Wales wind",
+    [
+     "Mid Wales wind"
+    ],
+    24.35182620210225,
+    270.20230147640314,
+    17.163369533207792,
+    "1"
+   ],
+   [
+    "Stoke",
+    [
+     "Stoke"
+    ],
+    223.39614897207636,
+    296.2218213143424,
+    12,
+    "1"
+   ],
+   [
+    "Robin Rigg",
+    [
+     "Robin Rigg"
+    ],
+    314.8355413153966,
+    86.41208414503404,
+    16.345237844542194,
+    "1"
+   ],
+   [
+    "Lincolnshire solar",
+    [
+     "Lincolnshire solar"
+    ],
+    367.8132557644382,
+    409.75628391922646,
+    15,
+    "0.7"
+   ]
+  ],
+  "options": []
+ },
+ "rotate320": {
+  "cam": [
+   [
+    38.780785171808304,
+    50.48653195229364,
+    63.897613091401496
+   ],
+   [
+    6.704305533932838,
+    0,
+    29.499799999999983
+   ]
+  ],
+  "snapshot": "2026-12-19T15:50:00Z",
+  "time": "2026-12-19T12:00:00Z",
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "focus": "labels",
+  "card": "Midlands solar",
+  "panels": {
+   "hud": [
+    12,
+    12,
+    296,
+    50,
+    50,
+    50
+   ],
+   "qbox": [
+    17,
+    15,
+    154,
+    44,
+    44,
+    44
+   ],
+   "menuBtn": [
+    259,
+    15,
+    44,
+    44,
+    44,
+    44
+   ],
+   "card": [
+    12,
+    274.546875,
+    296,
+    215.453125,
+    215,
+    215
+   ],
+   "close": [
+    261,
+    276.546875,
+    44,
+    44,
+    44,
+    44
+   ],
+   "bar": [
+    12,
+    500,
+    296,
+    56,
+    56,
+    56
+   ],
+   "rp": [
+    22,
+    506,
+    276,
+    44,
+    44,
+    44
+   ],
+   "fullReplay": [
+    216.28125,
+    506,
+    81.71875,
+    44,
+    44,
+    44
+   ],
+   "rpRange": [
+    134.625,
+    511,
+    73.65625,
+    34,
+    34,
+    34
+   ]
+  },
+  "pins": [
+   [
+    "West Burton & Cottam",
+    [
+     "West Burton & Cottam",
+     "West Burton to Cottam",
+     "Ferrybridge to Drax",
+     "Staythorpe",
+     "Sheffield",
+     "Kirkstall to Ferrybridge"
+    ],
+    291.1929808433762,
+    220.61283908590707,
+    20.83998847722972,
+    "1"
+   ],
+   [
+    "Walney & Morecambe Bay",
+    [
+     "Walney & Morecambe Bay",
+     "Heysham to Penwortham"
+    ],
+    191.44862197862585,
+    96.24464409187311,
+    19.142537270374632,
+    "1"
+   ],
+   [
+    "Deeside to Pentir",
+    [
+     "Deeside to Pentir",
+     "Legacy to Deeside",
+     "Connah's Quay",
+     "Gwynt y M\u00f4r & Burbo Bank",
+     "Liverpool",
+     "Penwortham to Deeside"
+    ],
+    138.0864641660457,
+    149.29083955813707,
+    11,
+    "1"
+   ],
+   [
+    "Pentir to Trawsfynydd",
+    [
+     "Pentir to Trawsfynydd",
+     "Ffestiniog",
+     "Dinorwig",
+     "Trawsfynydd to Legacy"
+    ],
+    91.09413055654966,
+    140.85525859745647,
+    11,
+    "1"
+   ],
+   [
+    "Mid Wales wind",
+    [
+     "Mid Wales wind"
+    ],
+    45.156205311367366,
+    181.84230715473575,
+    17.163369533207792,
+    "1"
+   ]
+  ],
+  "options": []
+ },
+ "rotate844": {
+  "cam": [
+   [
+    38.780785171808304,
+    50.48653195229364,
+    63.897613091401496
+   ],
+   [
+    6.704305533932838,
+    0,
+    29.499799999999983
+   ]
+  ],
+  "snapshot": "2026-12-19T15:50:00Z",
+  "time": "2026-12-19T12:00:00Z",
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "focus": "labels",
+  "card": "Midlands solar",
+  "panels": {
+   "hud": [
+    207,
+    12,
+    430,
+    50,
+    50,
+    50
+   ],
+   "qbox": [
+    212,
+    15,
+    288,
+    44,
+    44,
+    44
+   ],
+   "menuBtn": [
+    588,
+    15,
+    44,
+    44,
+    44,
+    44
+   ],
+   "card": [
+    71,
+    223,
+    702,
+    89,
+    89,
+    89
+   ],
+   "close": [
+    726,
+    225,
+    44,
+    44,
+    44,
+    44
+   ],
+   "bar": [
+    137,
+    322,
+    570,
+    56,
+    56,
+    56
+   ],
+   "rp": [
+    147,
+    328,
+    550,
+    44,
+    44,
+    44
+   ],
+   "fullReplay": [
+    615.28125,
+    328,
+    81.71875,
+    44,
+    44,
+    44
+   ],
+   "rpRange": [
+    259.625,
+    333,
+    347.65625,
+    34,
+    34,
+    34
+   ]
+  },
+  "pins": [
+   [
+    "South Humber, Immingham & Killingholme",
+    [
+     "South Humber, Immingham & Killingholme",
+     "Keadby 1 & 2",
+     "Saltend",
+     "Yorkshire & Humber wind",
+     "Lincolnshire & Fens wind",
+     "West Burton & Cottam"
+    ],
+    548.2132652567215,
+    158.16474743278152,
+    22.84129514041384,
+    "1"
+   ],
+   [
+    "Hartlepool",
+    [
+     "Hartlepool",
+     "Norton to Kirkstall",
+     "Middlesbrough",
+     "Norton to Hartlepool",
+     "Hartlepool to Lackenby",
+     "Norton to Lackenby"
+    ],
+    554.9411353835676,
+    86.59622386795887,
+    22.030668169254344,
+    "1"
+   ],
+   [
+    "Pembroke",
+    [
+     "Pembroke",
+     "Greenlink",
+     "West Wales solar",
+     "Swansea North to Pembroke",
+     "Swansea"
+    ],
+    250.00626852217326,
+    130.47993122346404,
+    21.501658462797465,
+    "1"
+   ],
+   [
+    "Dogger Bank A\u2013C",
+    [
+     "Dogger Bank A\u2013C"
+    ],
+    725.910384204089,
+    160.64144569805157,
+    19.326739066415584,
+    "1"
+   ],
+   [
+    "Sheffield",
+    [
+     "Sheffield",
+     "Stalybridge to Thurcroft",
+     "Ferrybridge to Thurcroft",
+     "Kirkstall to Ferrybridge",
+     "Ferrybridge to Drax",
+     "Ferrybridge C"
+    ],
+    488.416751138996,
+    137.0872583460246,
+    12,
+    "1"
+   ],
+   [
+    "Triton Knoll",
+    [
+     "Triton Knoll",
+     "Race Bank & Lincs",
+     "Sheringham Shoal & Dudgeon"
+    ],
+    600.9768730213175,
+    196.69416176663108,
+    17.98548479249199,
+    "1"
+   ],
+   [
+    "Pentir to Trawsfynydd",
+    [
+     "Pentir to Trawsfynydd",
+     "Ffestiniog",
+     "Dinorwig",
+     "Trawsfynydd to Legacy",
+     "Gwynt y M\u00f4r & Burbo Bank",
+     "Mid Wales wind"
+    ],
+    374.68787133284224,
+    96.71399798064793,
+    11,
+    "1"
+   ],
+   [
+    "Legacy to Bushbury",
+    [
+     "Legacy to Bushbury",
+     "Connah's Quay",
+     "Stoke",
+     "Birmingham",
+     "Liverpool",
+     "Penwortham to Deeside"
+    ],
+    405.9132052033979,
+    136.0533546211871,
+    11,
+    "1"
+   ],
+   [
+    "Enderby to Grendon",
+    [
+     "Enderby to Grendon",
+     "Ratcliffe to Enderby",
+     "Leicester",
+     "Drakelow to Enderby",
+     "Ratcliffe to Drakelow",
+     "Little Barford"
+    ],
+    447.44561926044355,
+    200.9946508710633,
+    11,
+    "1"
+   ],
+   [
+    "Cornwall & Devon wind",
+    [
+     "Cornwall & Devon wind",
+     "Exeter to Landulph",
+     "Plymouth",
+     "Langage"
+    ],
+    154.1778253581355,
+    194.56881617017171,
+    16.612480445568202,
+    "1"
+   ]
+  ],
+  "options": []
+ },
+ "rotate448": {
+  "cam": [
+   [
+    38.780785171808304,
+    50.48653195229364,
+    63.897613091401496
+   ],
+   [
+    6.704305533932838,
+    0,
+    29.499799999999983
+   ]
+  ],
+  "snapshot": "2026-12-19T15:50:00Z",
+  "time": "2026-12-19T12:00:00Z",
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "focus": "labels",
+  "card": "Midlands solar",
+  "panels": {
+   "hud": [
+    12,
+    12,
+    424,
+    50,
+    50,
+    50
+   ],
+   "qbox": [
+    17,
+    15,
+    282,
+    44,
+    44,
+    44
+   ],
+   "menuBtn": [
+    387,
+    15,
+    44,
+    44,
+    44,
+    44
+   ],
+   "card": [
+    12,
+    558.625,
+    424,
+    166.375,
+    166,
+    166
+   ],
+   "close": [
+    389,
+    560.625,
+    44,
+    44,
+    44,
+    44
+   ],
+   "bar": [
+    12,
+    735,
+    424,
+    56,
+    56,
+    56
+   ],
+   "rp": [
+    22,
+    741,
+    404,
+    44,
+    44,
+    44
+   ],
+   "fullReplay": [
+    344.28125,
+    741,
+    81.71875,
+    44,
+    44,
+    44
+   ],
+   "rpRange": [
+    134.625,
+    746,
+    201.65625,
+    34,
+    34,
+    34
+   ]
+  },
+  "pins": [
+   [
+    "Heysham 1 & 2",
+    [
+     "Heysham 1 & 2",
+     "Preston",
+     "Heysham to Penwortham"
+    ],
+    334.21533006206937,
+    171.02527672940488,
+    24,
+    "1"
+   ],
+   [
+    "Spalding & Sutton Bridge",
+    [
+     "Spalding & Sutton Bridge"
+    ],
+    421.58317078655773,
+    435.06440735537655,
+    20.732061834792272,
+    "1"
+   ],
+   [
+    "Connah's Quay",
+    [
+     "Connah's Quay",
+     "Legacy to Deeside",
+     "Deeside to Pentir",
+     "Capenhurst batteries",
+     "Liverpool"
+    ],
+    202.79024332905735,
+    225.8138143371289,
+    20.149349324220708,
+    "1"
+   ],
+   [
+    "Seabank",
+    [
+     "Seabank",
+     "Melksham to Seabank",
+     "Iron Acton battery",
+     "Walham to Melksham"
+    ],
+    19.06632946017433,
+    421.9838008343416,
+    19.700691302249442,
+    "1"
+   ],
+   [
+    "Walney & Morecambe Bay",
+    [
+     "Walney & Morecambe Bay"
+    ],
+    268.45993564936015,
+    136.06417113692626,
+    19.142537270374632,
+    "1"
+   ],
+   [
+    "Gwynt y M\u00f4r & Burbo Bank",
+    [
+     "Gwynt y M\u00f4r & Burbo Bank",
+     "East\u2013West",
+     "Western Link HVDC"
+    ],
+    204.18666172549626,
+    182.63982602483674,
+    18.22496089113641,
+    "1"
+   ],
+   [
+    "Pennines & Cumbria wind",
+    [
+     "Pennines & Cumbria wind"
+    ],
+    423.4616202055819,
+    126.9625070452683,
+    17.280391715183967,
+    "1"
+   ],
+   [
+    "Harker to Heysham",
+    [
+     "Harker to Heysham",
+     "Carlisle"
+    ],
+    382.85123147773675,
+    106.56617449150517,
+    11,
+    "1"
+   ],
+   [
+    "Pentir to Trawsfynydd",
+    [
+     "Pentir to Trawsfynydd",
+     "Ffestiniog",
+     "Dinorwig",
+     "Trawsfynydd to Legacy"
+    ],
+    126.58554020582636,
+    199.13164199605202,
+    11,
+    "1"
+   ],
+   [
+    "Legacy to Bushbury",
+    [
+     "Legacy to Bushbury"
+    ],
+    190.87770199571418,
+    280.13036861746986,
+    11,
+    "1"
+   ],
+   [
+    "West Burton to Cottam",
+    [
+     "West Burton to Cottam",
+     "West Burton & Cottam",
+     "Keadby to West Burton",
+     "West Burton to Bicker Fen",
+     "Drax to Keadby",
+     "Cottam"
+    ],
+    416.96614158460216,
+    328.3451776151217,
+    11,
+    "1"
+   ],
+   [
+    "Cottam to Ratcliffe",
+    [
+     "Cottam to Ratcliffe",
+     "Nottingham",
+     "Thurcroft to Ratcliffe",
+     "Staythorpe",
+     "Ratcliffe-on-Soar"
+    ],
+    337.1587211657263,
+    355.0170041479995,
+    11,
+    "1"
+   ],
+   [
+    "Feckenham to Walham",
+    [
+     "Feckenham to Walham"
+    ],
+    122.05154575993339,
+    385.81442628449605,
+    11,
+    "1"
+   ],
+   [
+    "Enderby to Grendon",
+    [
+     "Enderby to Grendon",
+     "Ratcliffe to Enderby",
+     "Leicester"
+    ],
+    276.3918776054774,
+    413.8428324345227,
+    11,
+    "1"
+   ],
+   [
+    "Grendon to Sundon",
+    [
+     "Grendon to Sundon",
+     "Eaton Socon to Grendon",
+     "Milton Keynes"
+    ],
+    263.1191052853119,
+    479.1780668212739,
+    11,
+    "1"
+   ],
+   [
+    "Sundon to Elstree",
+    [
+     "Sundon to Elstree",
+     "Wymondley to Elstree"
+    ],
+    239.74537705261335,
+    532.7831515383017,
+    11,
+    "1"
+   ],
+   [
+    "Sundon to Cowley",
+    [
+     "Sundon to Cowley"
+    ],
+    205.42176531543902,
+    496.21971576005205,
+    11,
+    "1"
+   ],
+   [
+    "Didcot to Melksham",
+    [
+     "Didcot to Melksham"
+    ],
+    58.48552730150663,
+    484.3988415113016,
+    11,
+    "1"
+   ],
+   [
+    "Wymondley to Pelham",
+    [
+     "Wymondley to Pelham",
+     "Eaton Socon to Wymondley"
+    ],
+    294.25924271311686,
+    535.7317161127354,
+    11,
+    "1"
+   ],
+   [
+    "Mid Wales wind",
+    [
+     "Mid Wales wind"
+    ],
+    61.64160715673943,
+    257.07636029093806,
+    17.163369533207792,
+    "1"
+   ],
+   [
+    "Stoke",
+    [
+     "Stoke"
+    ],
+    251.01671519499683,
+    281.831898714949,
+    12,
+    "1"
+   ],
+   [
+    "Monk Fryston & Ferrybridge batteries",
+    [
+     "Monk Fryston & Ferrybridge batteries",
+     "Norton to Ferrybridge",
+     "Leeds",
+     "Ferrybridge to Drax",
+     "Kirkstall to Ferrybridge",
+     "Ferrybridge C"
+    ],
+    426.1592053359572,
+    252.52718065670666,
+    15,
+    "1"
+   ],
+   [
+    "Lincolnshire solar",
+    [
+     "Lincolnshire solar"
+    ],
+    388.4182990270662,
+    389.8510615961361,
+    15,
+    "0.7"
+   ]
+  ],
+  "options": []
+ },
+ "rotate390": {
+  "cam": [
+   [
+    38.780785171808304,
+    50.48653195229364,
+    63.897613091401496
+   ],
+   [
+    6.704305533932838,
+    0,
+    29.499799999999983
+   ]
+  ],
+  "snapshot": "2026-12-19T15:50:00Z",
+  "time": "2026-12-19T12:00:00Z",
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "focus": "labels",
+  "card": "Midlands solar",
+  "panels": {
+   "hud": [
+    12,
+    12,
+    366,
+    50,
+    50,
+    50
+   ],
+   "qbox": [
+    17,
+    15,
+    224,
+    44,
+    44,
+    44
+   ],
+   "menuBtn": [
+    329,
+    15,
+    44,
+    44,
+    44,
+    44
+   ],
+   "card": [
+    12,
+    599.625,
+    366,
+    166.375,
+    166,
+    166
+   ],
+   "close": [
+    331,
+    601.625,
+    44,
+    44,
+    44,
+    44
+   ],
+   "bar": [
+    12,
+    776,
+    366,
+    56,
+    56,
+    56
+   ],
+   "rp": [
+    22,
+    782,
+    346,
+    44,
+    44,
+    44
+   ],
+   "fullReplay": [
+    286.28125,
+    782,
+    81.71875,
+    44,
+    44,
+    44
+   ],
+   "rpRange": [
+    134.625,
+    787,
+    143.65625,
+    34,
+    34,
+    34
+   ]
+  },
+  "pins": [
+   [
+    "Heysham 1 & 2",
+    [
+     "Heysham 1 & 2",
+     "Preston",
+     "Heysham to Penwortham"
+    ],
+    310.8427628547778,
+    179.7575760393745,
+    24,
+    "1"
+   ],
+   [
+    "Connah's Quay",
+    [
+     "Connah's Quay",
+     "Legacy to Deeside",
+     "Deeside to Pentir",
+     "Capenhurst batteries",
+     "Liverpool"
+    ],
+    172.70730432095192,
+    237.34353586617283,
+    20.149349324220708,
+    "1"
+   ],
+   [
+    "Walney & Morecambe Bay",
+    [
+     "Walney & Morecambe Bay"
+    ],
+    241.72999463021168,
+    143.0114077703185,
+    19.142537270374632,
+    "1"
+   ],
+   [
+    "Gwynt y M\u00f4r & Burbo Bank",
+    [
+     "Gwynt y M\u00f4r & Burbo Bank",
+     "East\u2013West",
+     "Western Link HVDC"
+    ],
+    174.17502178869097,
+    191.96514715437385,
+    18.22496089113641,
+    "1"
+   ],
+   [
+    "Harker to Heysham",
+    [
+     "Harker to Heysham"
+    ],
+    361.9619419267868,
+    112.00728676317604,
+    11,
+    "1"
+   ],
+   [
+    "Pentir to Trawsfynydd",
+    [
+     "Pentir to Trawsfynydd",
+     "Ffestiniog",
+     "Dinorwig",
+     "Trawsfynydd to Legacy"
+    ],
+    92.61170103825336,
+    209.2990110145304,
+    11,
+    "1"
+   ],
+   [
+    "Legacy to Bushbury",
+    [
+     "Legacy to Bushbury"
+    ],
+    160.18652613248167,
+    294.43341359046644,
+    11,
+    "1"
+   ],
+   [
+    "Cottam to Ratcliffe",
+    [
+     "Cottam to Ratcliffe",
+     "Nottingham",
+     "Thurcroft to Ratcliffe",
+     "Staythorpe",
+     "Ratcliffe-on-Soar"
+    ],
+    313.93643918290536,
+    373.14365068606674,
+    11,
+    "1"
+   ],
+   [
+    "Feckenham to Walham",
+    [
+     "Feckenham to Walham"
+    ],
+    87.84620749860994,
+    405.51354394036696,
+    11,
+    "1"
+   ],
+   [
+    "Enderby to Grendon",
+    [
+     "Enderby to Grendon",
+     "Ratcliffe to Enderby",
+     "Leicester"
+    ],
+    250.06692988670352,
+    434.97303932096776,
+    11,
+    "1"
+   ],
+   [
+    "Grendon to Sundon",
+    [
+     "Grendon to Sundon",
+     "Eaton Socon to Grendon",
+     "Milton Keynes"
+    ],
+    236.1164693160688,
+    503.64419476607117,
+    11,
+    "1"
+   ],
+   [
+    "Sundon to Elstree",
+    [
+     "Sundon to Elstree",
+     "Wymondley to Elstree"
+    ],
+    211.54931286725488,
+    559.9862763366458,
+    11,
+    "1"
+   ],
+   [
+    "Sundon to Cowley",
+    [
+     "Sundon to Cowley"
+    ],
+    175.47318795296457,
+    521.5559652571407,
+    11,
+    "1"
+   ],
+   [
+    "Didcot to Melksham",
+    [
+     "Didcot to Melksham"
+    ],
+    21.034601547287192,
+    509.1315345398986,
+    11,
+    "1"
+   ],
+   [
+    "Wymondley to Pelham",
+    [
+     "Wymondley to Pelham",
+     "Eaton Socon to Wymondley"
+    ],
+    268.84657640083515,
+    563.0853902853657,
+    11,
+    "1"
+   ],
+   [
+    "Mid Wales wind",
+    [
+     "Mid Wales wind"
+    ],
+    24.35182620210225,
+    270.20230147640314,
+    17.163369533207792,
+    "1"
+   ],
+   [
+    "Stoke",
+    [
+     "Stoke"
+    ],
+    223.39614897207636,
+    296.2218213143424,
+    12,
+    "1"
+   ],
+   [
+    "Robin Rigg",
+    [
+     "Robin Rigg"
+    ],
+    314.8355413153966,
+    86.41208414503404,
+    16.345237844542194,
+    "1"
+   ],
+   [
+    "Lincolnshire solar",
+    [
+     "Lincolnshire solar"
+    ],
+    367.8132557644382,
+    409.75628391922646,
+    15,
+    "0.7"
+   ]
+  ],
+  "options": []
+ },
+ "Rstep": {
+  "cam": [
+   [
+    38.780785171808304,
+    50.48653195229364,
+    63.897613091401496
+   ],
+   [
+    6.704305533932838,
+    0,
+    29.499799999999983
+   ]
+  ],
+  "snapshot": "2026-12-19T15:50:00Z",
+  "time": "2026-12-19T11:55:00Z",
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "focus": "Replay time",
+  "card": "Midlands solar",
+  "panels": {
+   "hud": [
+    12,
+    12,
+    366,
+    50,
+    50,
+    50
+   ],
+   "qbox": [
+    17,
+    15,
+    224,
+    44,
+    44,
+    44
+   ],
+   "menuBtn": [
+    329,
+    15,
+    44,
+    44,
+    44,
+    44
+   ],
+   "card": [
+    12,
+    599.625,
+    366,
+    166.375,
+    166,
+    166
+   ],
+   "close": [
+    331,
+    601.625,
+    44,
+    44,
+    44,
+    44
+   ],
+   "bar": [
+    12,
+    776,
+    366,
+    56,
+    56,
+    56
+   ],
+   "rp": [
+    22,
+    782,
+    346,
+    44,
+    44,
+    44
+   ],
+   "fullReplay": [
+    286.28125,
+    782,
+    81.71875,
+    44,
+    44,
+    44
+   ],
+   "rpRange": [
+    134.625,
+    787,
+    143.65625,
+    34,
+    34,
+    34
+   ]
+  },
+  "pins": [
+   [
+    "Heysham 1 & 2",
+    [
+     "Heysham 1 & 2",
+     "Preston",
+     "Heysham to Penwortham"
+    ],
+    310.8427628547778,
+    179.7575760393745,
+    24,
+    "1"
+   ],
+   [
+    "Walney & Morecambe Bay",
+    [
+     "Walney & Morecambe Bay"
+    ],
+    241.72999463021168,
+    143.0114077703185,
+    20.55779696153046,
+    "1"
+   ],
+   [
+    "Gwynt y M\u00f4r & Burbo Bank",
+    [
+     "Gwynt y M\u00f4r & Burbo Bank",
+     "East\u2013West",
+     "Western Link HVDC",
+     "Deeside to Pentir",
+     "Legacy to Deeside"
+    ],
+    174.17502178869097,
+    191.96514715437385,
+    19.326739066415584,
+    "1"
+   ],
+   [
+    "Mid Wales wind",
+    [
+     "Mid Wales wind"
+    ],
+    24.35182620210225,
+    270.20230147640314,
+    17.902464802022767,
+    "1"
+   ],
+   [
+    "Harker to Heysham",
+    [
+     "Harker to Heysham"
+    ],
+    361.9619419267868,
+    112.00728676317604,
+    11,
+    "1"
+   ],
+   [
+    "Pentir to Trawsfynydd",
+    [
+     "Pentir to Trawsfynydd",
+     "Ffestiniog",
+     "Dinorwig",
+     "Trawsfynydd to Legacy"
+    ],
+    92.61170103825336,
+    209.2990110145304,
+    11,
+    "1"
+   ],
+   [
+    "Legacy to Bushbury",
+    [
+     "Legacy to Bushbury"
+    ],
+    160.18652613248167,
+    294.43341359046644,
+    11,
+    "1"
+   ],
+   [
+    "Cottam to Ratcliffe",
+    [
+     "Cottam to Ratcliffe",
+     "Nottingham",
+     "Thurcroft to Ratcliffe",
+     "Staythorpe",
+     "Ratcliffe-on-Soar"
+    ],
+    313.93643918290536,
+    373.14365068606674,
+    11,
+    "1"
+   ],
+   [
+    "Feckenham to Walham",
+    [
+     "Feckenham to Walham"
+    ],
+    87.84620749860994,
+    405.51354394036696,
+    11,
+    "1"
+   ],
+   [
+    "Enderby to Grendon",
+    [
+     "Enderby to Grendon",
+     "Ratcliffe to Enderby",
+     "Leicester"
+    ],
+    250.06692988670352,
+    434.97303932096776,
+    11,
+    "1"
+   ],
+   [
+    "Grendon to Sundon",
+    [
+     "Grendon to Sundon",
+     "Eaton Socon to Grendon",
+     "Milton Keynes"
+    ],
+    236.1164693160688,
+    503.64419476607117,
+    11,
+    "1"
+   ],
+   [
+    "Sundon to Elstree",
+    [
+     "Sundon to Elstree",
+     "Wymondley to Elstree"
+    ],
+    211.54931286725488,
+    559.9862763366458,
+    11,
+    "1"
+   ],
+   [
+    "Sundon to Cowley",
+    [
+     "Sundon to Cowley"
+    ],
+    175.47318795296457,
+    521.5559652571407,
+    11,
+    "1"
+   ],
+   [
+    "Didcot to Melksham",
+    [
+     "Didcot to Melksham"
+    ],
+    21.034601547287192,
+    509.1315345398986,
+    11,
+    "1"
+   ],
+   [
+    "Wymondley to Pelham",
+    [
+     "Wymondley to Pelham",
+     "Eaton Socon to Wymondley"
+    ],
+    268.84657640083515,
+    563.0853902853657,
+    11,
+    "1"
+   ],
+   [
+    "Stoke",
+    [
+     "Stoke"
+    ],
+    223.39614897207636,
+    296.2218213143424,
+    12,
+    "1"
+   ],
+   [
+    "Robin Rigg",
+    [
+     "Robin Rigg"
+    ],
+    314.8355413153966,
+    86.41208414503404,
+    16.80482595978098,
+    "1"
+   ],
+   [
+    "Connah's Quay",
+    [
+     "Connah's Quay",
+     "Capenhurst batteries",
+     "Liverpool"
+    ],
+    172.70730432095192,
+    237.34353586617283,
+    16.716449774740237,
+    "1"
+   ],
+   [
+    "Lincolnshire solar",
+    [
+     "Lincolnshire solar"
+    ],
+    367.8132557644382,
+    409.75628391922646,
+    15,
+    "0.7"
+   ]
+  ],
+  "options": []
+ },
+ "Rback": {
+  "cam": [
+   [
+    38.780785171808304,
+    50.48653195229364,
+    63.897613091401496
+   ],
+   [
+    6.704305533932838,
+    0,
+    29.499799999999983
+   ]
+  ],
+  "snapshot": "2026-12-19T15:50:00Z",
+  "time": "2026-12-19T11:55:00Z",
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "focus": "Replay time",
+  "card": null,
+  "panels": {
+   "hud": [
+    12,
+    12,
+    366,
+    50,
+    50,
+    50
+   ],
+   "qbox": [
+    17,
+    15,
+    224,
+    44,
+    44,
+    44
+   ],
+   "menuBtn": [
+    329,
+    15,
+    44,
+    44,
+    44,
+    44
+   ],
+   "bar": [
+    12,
+    653,
+    366,
+    179,
+    179,
+    179
+   ],
+   "rp": [
+    24,
+    663,
+    342,
+    159,
+    159,
+    159
+   ],
+   "rpRange": [
+    75,
+    736,
+    209.328125,
+    34,
+    34,
+    34
+   ]
+  },
+  "pins": [
+   [
+    "Heysham 1 & 2",
+    [
+     "Heysham 1 & 2",
+     "Preston",
+     "Heysham to Penwortham"
+    ],
+    310.8427628547778,
+    179.7575760393745,
+    24,
+    "1"
+   ],
+   [
+    "Walney & Morecambe Bay",
+    [
+     "Walney & Morecambe Bay"
+    ],
+    241.72999463021168,
+    143.0114077703185,
+    20.55779696153046,
+    "1"
+   ],
+   [
+    "Gwynt y M\u00f4r & Burbo Bank",
+    [
+     "Gwynt y M\u00f4r & Burbo Bank",
+     "East\u2013West",
+     "Western Link HVDC",
+     "Deeside to Pentir",
+     "Legacy to Deeside"
+    ],
+    174.17502178869097,
+    191.96514715437385,
+    19.326739066415584,
+    "1"
+   ],
+   [
+    "Mid Wales wind",
+    [
+     "Mid Wales wind"
+    ],
+    24.35182620210225,
+    270.20230147640314,
+    17.902464802022767,
+    "1"
+   ],
+   [
+    "Harker to Heysham",
+    [
+     "Harker to Heysham"
+    ],
+    361.9619419267868,
+    112.00728676317604,
+    11,
+    "1"
+   ],
+   [
+    "Pentir to Trawsfynydd",
+    [
+     "Pentir to Trawsfynydd",
+     "Ffestiniog",
+     "Dinorwig",
+     "Trawsfynydd to Legacy"
+    ],
+    92.61170103825336,
+    209.2990110145304,
+    11,
+    "1"
+   ],
+   [
+    "Legacy to Bushbury",
+    [
+     "Legacy to Bushbury"
+    ],
+    160.18652613248167,
+    294.43341359046644,
+    11,
+    "1"
+   ],
+   [
+    "Feckenham to Walham",
+    [
+     "Feckenham to Walham"
+    ],
+    87.84620749860994,
+    405.51354394036696,
+    11,
+    "1"
+   ],
+   [
+    "Feckenham to Enderby",
+    [
+     "Feckenham to Enderby",
+     "Midlands solar",
+     "Hams Hall battery (Welbar)",
+     "Birmingham"
+    ],
+    191.3072603208718,
+    394.5578721673611,
+    11,
+    "1"
+   ],
+   [
+    "Enderby to Grendon",
+    [
+     "Enderby to Grendon",
+     "Ratcliffe to Enderby",
+     "Leicester"
+    ],
+    250.06692988670352,
+    434.97303932096776,
+    11,
+    "1"
+   ],
+   [
+    "Grendon to Sundon",
+    [
+     "Grendon to Sundon",
+     "Eaton Socon to Grendon",
+     "Milton Keynes"
+    ],
+    236.1164693160688,
+    503.64419476607117,
+    11,
+    "1"
+   ],
+   [
+    "Sundon to Elstree",
+    [
+     "Sundon to Elstree",
+     "Wymondley to Elstree"
+    ],
+    211.54931286725488,
+    559.9862763366458,
+    11,
+    "1"
+   ],
+   [
+    "Sundon to Cowley",
+    [
+     "Sundon to Cowley"
+    ],
+    175.47318795296457,
+    521.5559652571407,
+    11,
+    "1"
+   ],
+   [
+    "Didcot to Melksham",
+    [
+     "Didcot to Melksham"
+    ],
+    21.034601547287192,
+    509.1315345398986,
+    11,
+    "1"
+   ],
+   [
+    "Fleet to Iver",
+    [
+     "Fleet to Iver",
+     "Didcot to Iver",
+     "Fleet to Rowdown",
+     "Reading"
+    ],
+    115.62482564828247,
+    597.1140703224186,
+    11,
+    "1"
+   ],
+   [
+    "Bramford to Pelham",
+    [
+     "Bramford to Pelham"
+    ],
+    350.5096735924737,
+    604.4234555273355,
+    11,
+    "1"
+   ],
+   [
+    "Pelham to Barking",
+    [
+     "Pelham to Barking",
+     "Coryton",
+     "Rye House & Enfield",
+     "Elstree to Barking"
+    ],
+    247.05597938155617,
+    630.0541463320271,
+    11,
+    "1"
+   ],
+   [
+    "Wymondley to Pelham",
+    [
+     "Wymondley to Pelham",
+     "Eaton Socon to Wymondley"
+    ],
+    268.84657640083515,
+    563.0853902853657,
+    11,
+    "1"
+   ],
+   [
+    "Stoke",
+    [
+     "Stoke"
+    ],
+    223.39614897207636,
+    296.2218213143424,
+    12,
+    "1"
+   ],
+   [
+    "Robin Rigg",
+    [
+     "Robin Rigg"
+    ],
+    314.8355413153966,
+    86.41208414503404,
+    16.80482595978098,
+    "1"
+   ],
+   [
+    "Connah's Quay",
+    [
+     "Connah's Quay",
+     "Capenhurst batteries",
+     "Liverpool"
+    ],
+    172.70730432095192,
+    237.34353586617283,
+    16.716449774740237,
+    "1"
+   ],
+   [
+    "Lincolnshire solar",
+    [
+     "Lincolnshire solar"
+    ],
+    367.8132557644382,
+    409.75628391922646,
+    15,
+    "0.7"
+   ]
+  ],
+  "options": []
+ }
+}

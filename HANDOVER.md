@@ -1,6 +1,6 @@
 # GB Power Map handover
 
-Adaptive Selection · [mobile pilot and replay](reviews/adaptive-selection/mobile-pilot/README.md) · [current handover](reviews/adaptive-selection/mobile-pilot/HANDOVER.md). Mobile visual and usability review approved for next session. Desktop deferred. Claude owns Phase 5 and rc.6. No integration permission.
+Adaptive Selection · [mobile visual review](reviews/adaptive-selection/mobile-visual/README.md) · [current handover](reviews/adaptive-selection/mobile-visual/HANDOVER.md) · [previous pilot](reviews/adaptive-selection/mobile-pilot/README.md). Isolated review complete. Await a decision before refinement. Desktop deferred. Claude published rc.6. No integration permission.
 
 Follow the owner’s current task and [TEAM workflow](TEAM.md#release-workflow). Continue work in place when possible. The planning brief below applies only when planning. A handover grants no permission to edit, post, merge or publish.
 

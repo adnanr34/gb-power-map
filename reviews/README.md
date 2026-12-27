@@ -1,6 +1,8 @@
 # Review evidence
 
-[Mobile pilot and replay](adaptive-selection/mobile-pilot/README.md) · [Current handover](adaptive-selection/mobile-pilot/HANDOVER.md)
+[Mobile visual review](adaptive-selection/mobile-visual/README.md) · [Current handover](adaptive-selection/mobile-visual/HANDOVER.md)
+
+[Mobile pilot and replay](adaptive-selection/mobile-pilot/README.md) · [Pilot handover](adaptive-selection/mobile-pilot/HANDOVER.md)
 
 [Physical validation 01](adaptive-selection/physical/README.md) · [Study handover](adaptive-selection/physical/HANDOVER.md)
 

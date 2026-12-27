@@ -1,0 +1,152 @@
+{
+ "utc": "2026-12-27T17:15:59.076950+00:00",
+ "browser": "156.0.8078.79",
+ "L": {
+  "cam": {
+   "x": -1,
+   "z": 14,
+   "s": 12.324105401788456
+  },
+  "snapshot": "2026-12-19T15:50:00Z",
+  "time": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "focus": "",
+  "card": null,
+  "panels": {
+   "hud": [
+    12,
+    12,
+    366,
+    50,
+    50,
+    50
+   ],
+   "nearer": [
+    332,
+    658,
+    44,
+    44,
+    44,
+    44
+   ],
+   "further": [
+    332,
+    702,
+    44,
+    44,
+    44,
+    44
+   ],
+   "qbox": [
+    17,
+    15,
+    224,
+    44,
+    44,
+    44
+   ],
+   "menuBtn": [
+    329,
+    15,
+    44,
+    44,
+    44,
+    44
+   ],
+   "bar": [
+    12,
+    762,
+    366,
+    70,
+    70,
+    70
+   ]
+  },
+  "pins": [],
+  "options": []
+ },
+ "probe": [
+  305.6866864089098,
+  542.3673191202953,
+  "Ratcliffe-on-Soar",
+  "Thurcroft to Ratcliffe"
+ ],
+ "site": {
+  "cam": {
+   "x": -1,
+   "z": 14,
+   "s": 12.324105401788456
+  },
+  "snapshot": "2026-12-19T15:50:00Z",
+  "time": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "focus": "2D map of the GB electricity system. Drag or use the arrow keys to pan, scroll or plus and minus to zoom, or search for a station.",
+  "card": "Ratcliffe-on-Soar",
+  "panels": {
+   "hud": [
+    12,
+    12,
+    366,
+    50,
+    50,
+    50
+   ],
+   "qbox": [
+    17,
+    15,
+    224,
+    44,
+    44,
+    44
+   ],
+   "menuBtn": [
+    329,
+    15,
+    44,
+    44,
+    44,
+    44
+   ],
+   "card": [
+    12,
+    665.625,
+    366,
+    166.375,
+    166,
+    166
+   ],
+   "close": [
+    331,
+    667.625,
+    44,
+    44,
+    44,
+    44
+   ]
+  },
+  "pins": [],
+  "options": []
+ }
+}

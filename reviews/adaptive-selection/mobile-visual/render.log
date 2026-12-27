@@ -1,0 +1,60 @@
+start O 2026-12-27 17:19:32.131311
+390A O 0 None []
+start clear 2026-12-27 17:20:56.121380
+390A clear 0 None []
+start M 2026-12-27 17:20:57.651485
+390A M 0 None []
+start P 2026-12-27 17:21:28.930124
+390A P 0 Preston []
+start Pcard 2026-12-27 17:22:27.691589
+390A Pcard 0 Preston []
+start D30 2026-12-27 17:22:29.029567
+390A D30 0 None []
+start D69 2026-12-27 17:22:35.355058
+390A D69 0 None []
+start noon 2026-12-27 17:23:00.768683
+390A noon 0 None []
+start R 2026-12-27 17:23:17.854395
+390A R 0 None []
+start Rcard 2026-12-27 17:23:18.226359
+390A Rcard 0 None []
+start rotate320 2026-12-27 17:23:37.118847
+390A rotate320 0 None []
+start rotate844 2026-12-27 17:24:01.311867
+390A rotate844 0 None []
+start rotate448 2026-12-27 17:24:33.782615
+390A rotate448 0 None []
+start rotate390 2026-12-27 17:24:48.954140
+390A rotate390 0 None []
+start O 2026-12-27 17:25:23.921491
+390B O 23 None []
+start clear 2026-12-27 17:25:52.484173
+390B clear 23 None []
+start M 2026-12-27 17:25:54.052712
+390B M 29 None []
+start P 2026-12-27 17:26:13.327670
+390B P 7 None ['Heysham to Penwortham\n400 kV line', 'Preston\nCity']
+start Pcard 2026-12-27 17:26:55.777114
+390B Pcard 6 Heysham to Penwortham []
+start D30 2026-12-27 17:26:57.691707
+390B D30 10 None []
+start D69 2026-12-27 17:27:04.950812
+390B D69 27 None []
+start noon 2026-12-27 17:27:16.882642
+390B noon 22 None []
+start R 2026-12-27 17:27:29.279672
+390B R 19 Midlands solar []
+start Rcard 2026-12-27 17:27:29.742338
+390B Rcard 19 Midlands solar []
+start rotate320 2026-12-27 17:27:42.034198
+390B rotate320 5 Midlands solar []
+start rotate844 2026-12-27 17:27:53.216264
+390B rotate844 10 Midlands solar []
+start rotate448 2026-12-27 17:28:10.843442
+390B rotate448 23 Midlands solar []
+start rotate390 2026-12-27 17:28:28.042683
+390B rotate390 19 Midlands solar []
+start Rstep 2026-12-27 17:28:40.182405
+390B Rstep 19 Midlands solar []
+start Rback 2026-12-27 17:28:51.979160
+390B Rback 22 None []

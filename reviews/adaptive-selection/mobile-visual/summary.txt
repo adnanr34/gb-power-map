@@ -1,0 +1,73 @@
+. 390A O 0 0 85.5 None None  
+. 390A clear 0 0 85.5 None None  
+. 390A M 0 0 85.5 None None  
+. 390A D30 0 0 85.5 None None  
+. 390A D69 0 0 85.5 None None  
+. 390A Rcard 0 0 74.5 None 2026-12-19T12:00:00Z  
+. 390A rotate320 0 0 60.3 None 2026-12-19T12:00:00Z  
+. 390A rotate844 0 0 64.4 None 2026-12-19T12:00:00Z  
+. 390A rotate448 0 0 73.0 None 2026-12-19T12:00:00Z  
+. 390A rotate390 0 0 74.5 None 2026-12-19T12:00:00Z  
+. 390B O 23 22 81.1 None None  
+. 390B clear 23 22 85.5 None None  
+. 390B M 29 23 85.5 None None  
+. 390B D30 10 3 85.5 None None  
+. 390B D69 27 14 85.5 None None  
+. 390B Rcard 19 9 69.8 Midlands solar 2026-12-19T12:00:00Z  [12, 599.625, 366, 166.375, 166, 166]
+. 390B rotate320 5 4 47.7 Midlands solar 2026-12-19T12:00:00Z  [12, 274.546875, 296, 215.453125, 215, 215]
+. 390B rotate844 10 9 64.8 Midlands solar 2026-12-19T12:00:00Z  [71, 223, 702, 89, 89, 89]
+. 390B rotate448 23 13 67.9 Midlands solar 2026-12-19T12:00:00Z  [12, 558.625, 424, 166.375, 166, 166]
+. 390B rotate390 19 9 69.8 Midlands solar 2026-12-19T12:00:00Z  [12, 599.625, 366, 166.375, 166, 166]
+. 390B Rstep 19 9 69.8 Midlands solar 2026-12-19T11:55:00Z  [12, 599.625, 366, 166.375, 166, 166]
+. 390B Rback 22 11 74.5 None 2026-12-19T11:55:00Z  
+fallback 320A L 0 0 78.3 None None  
+fallback 320A site 0 0 57.0 Ratcliffe-on-Soar None  [12, 342.0625, 296, 213.9375, 214, 214]
+fallback 320B L 16 16 78.3 None None  
+fallback 320B touch 16 16 36.5 None None [28.796875, 136.3125, 262.390625, 295.359375, 367, 293] 
+fallback 320B site 0 0 57.0 Ratcliffe-on-Soar None  [12, 342.0625, 296, 213.9375, 214, 214]
+fallback 390A L 0 0 85.5 None None  
+fallback 390A site 0 0 76.0 Ratcliffe-on-Soar None  [12, 665.625, 366, 166.375, 166, 166]
+fallback 390B L 24 19 85.5 None None  
+fallback 390B touch 24 19 49.3 None None [35.09375, 236.5, 319.796875, 371, 369, 369] 
+fallback 448A L 0 0 84.8 None None  
+fallback 448A site 0 0 74.5 Ratcliffe-on-Soar None  [12, 624.625, 424, 166.375, 166, 166]
+fallback 448B L 33 25 84.8 None None  
+fallback 448B touch 33 25 51.8 None None [64, 216, 320, 371, 369, 369] 
+fallback 448B site 0 0 74.5 Ratcliffe-on-Soar None  [12, 624.625, 424, 166.375, 166, 166]
+fallback 844A L 0 0 82.3 None None  
+fallback 844A site 0 0 74.5 Hartlepool None  [71, 289, 702, 89, 89, 89]
+fallback 844B L 11 10 82.3 None None  
+fallback 844B touch 11 10 62.6 None None [262, 93.59375, 320, 202.796875, 367, 201] 
+fallback 844B site 0 0 74.5 Hartlepool None  [71, 289, 702, 89, 89, 89]
+initial 390A O 0 0 85.5 None None  
+retry 320B L 16 16 78.3 None None  
+retry 320B G0 16 16 36.5 None None [28.796875, 136.3125, 262.390625, 295.359375, 367, 293] 
+retry 320B chosen5 11 9 53.4 Lincolnshire & Fens wind None  [12, 320.25, 296, 235.75, 236, 236]
+retry 390B L 24 19 85.5 None None  
+retry 390B G0 24 19 49.3 None None [35.09375, 236.5, 319.796875, 371, 369, 369] 
+retry 390B chosen5 21 17 76.0 Cottam None  [12, 665.625, 366, 166.375, 166, 166]
+retry 390B found 4 1 76.0 Drax None  [12, 665.625, 366, 166.375, 166, 166]
+retry 390B site 0 0 76.0 Ratcliffe-on-Soar None  [12, 665.625, 366, 166.375, 166, 166]
+retry 448B L 33 25 84.8 None None  
+retry 448B G0 33 25 51.8 None None [64, 216, 320, 371, 369, 369] 
+retry 448B chosen5 26 19 74.5 Staythorpe None  [12, 624.625, 424, 166.375, 166, 166]
+retry 844B L 11 10 82.3 None None  
+retry 844B G0 11 10 62.6 None None [262, 93.59375, 320, 202.796875, 367, 201] 
+retry 844B chosen5 10 9 74.5 Lynemouth None  [71, 289, 702, 89, 89, 89]
+slow 390A O 0 0 78.0 None None  
+slow 390A clear 0 0 85.5 None None  
+slow 390A M 0 0 85.5 None None  
+detail 390A L 0 0 85.5 None None  
+detail 390A card320 0 0 60.3 None 2026-12-19T12:00:00Z  
+detail 390A card844 0 0 64.4 None 2026-12-19T12:00:00Z  
+detail 390A card448 0 0 73.0 None 2026-12-19T12:00:00Z  
+detail 390A card390 0 0 74.5 None 2026-12-19T12:00:00Z  
+detail 390B L 24 19 85.5 None None  
+detail 390B card320 9 8 47.7 Midlands solar 2026-12-19T12:00:00Z  [12, 274.546875, 296, 215.453125, 215, 215]
+detail 390B back320 10 8 60.3 None 2026-12-19T11:55:00Z  
+detail 390B card844 10 9 64.8 Midlands solar 2026-12-19T12:00:00Z  [71, 223, 702, 89, 89, 89]
+detail 390B back844 9 8 64.4 None 2026-12-19T11:55:00Z  
+detail 390B card448 12 8 67.9 Midlands solar 2026-12-19T12:00:00Z  [12, 558.625, 424, 166.375, 166, 166]
+detail 390B back448 14 10 73.0 None 2026-12-19T11:55:00Z  
+detail 390B card390 11 7 69.8 Midlands solar 2026-12-19T12:00:00Z  [12, 599.625, 366, 166.375, 166, 166]
+detail 390B back390 12 7 74.5 None 2026-12-19T11:55:00Z  

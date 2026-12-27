@@ -1,0 +1,2 @@
+run_id,started_utc,attempt_id,cohort,participant_or_automation_id,platform,device,physical_or_emulated,browser,viewport,input,build_sha,build_order,task_id,zoom,state_ref,intended_id,visible_card_ids_in_order,wrong_card_ids,extra_taps_or_clicks,keys,recovery,abandoned,timed_out,elapsed_seconds,first_card_correct,eventual_success,evidence_path
+initial,2026-12-27T17:14:25.134322+00:00,390A-O,T,Codex,mobile,Chromium,emulated,156.0.8078.79,390x844,setup,e0403b00534b7b028159cea92e218f364a70d861ce9a1feb55b9e298a835c8b1,AB,O,147.0,390A.json#O,,[],[],,[],diagnostic,,,,,,390A-O.jpg

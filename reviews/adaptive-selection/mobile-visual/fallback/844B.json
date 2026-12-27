@@ -1,0 +1,1235 @@
+{
+ "utc": "2026-12-27T17:18:22.263843+00:00",
+ "browser": "156.0.8078.79",
+ "L": {
+  "cam": {
+   "x": -1,
+   "z": 14,
+   "s": 5.69478804111078
+  },
+  "snapshot": "2026-12-19T15:50:00Z",
+  "time": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "focus": "",
+  "card": null,
+  "panels": {
+   "hud": [
+    207,
+    12,
+    430,
+    50,
+    50,
+    50
+   ],
+   "nearer": [
+    786,
+    288,
+    44,
+    44,
+    44,
+    44
+   ],
+   "further": [
+    786,
+    332,
+    44,
+    44,
+    44,
+    44
+   ],
+   "qbox": [
+    212,
+    15,
+    288,
+    44,
+    44,
+    44
+   ],
+   "menuBtn": [
+    588,
+    15,
+    44,
+    44,
+    44,
+    44
+   ],
+   "bar": [
+    186,
+    308,
+    472,
+    70,
+    70,
+    70
+   ]
+  },
+  "pins": [
+   [
+    "Hartlepool",
+    [
+     "Hartlepool",
+     "Middlesbrough",
+     "Newcastle",
+     "North Sea Link",
+     "Eccles to Stella West",
+     "Lynemouth"
+    ],
+    465.60996515903116,
+    142.2477966953394,
+    23.522030274529655,
+    "1"
+   ],
+   [
+    "Heysham 1 & 2",
+    [
+     "Heysham 1 & 2",
+     "Manchester",
+     "Walney & Morecambe Bay",
+     "Rocksavage & Carrington",
+     "Leeds",
+     "Harker to Heysham"
+    ],
+    422.52519698181857,
+    180.14365919449494,
+    23.042853971072706,
+    "1"
+   ],
+   [
+    "Hornsea 1 & 2",
+    [
+     "Hornsea 1 & 2"
+    ],
+    585.8674123809983,
+    185.0067859454589,
+    21.437196594791867,
+    "1"
+   ],
+   [
+    "Dogger Bank A\u2013C",
+    [
+     "Dogger Bank A\u2013C",
+     "Sofia"
+    ],
+    589.5035646646738,
+    127.95184351917831,
+    20.793315113128234,
+    "1"
+   ],
+   [
+    "Moyle",
+    [
+     "Moyle",
+     "Galloway & Ayrshire wind",
+     "Galloway scheme",
+     "Auchencrosh to Neilston",
+     "Kilmarnock South battery"
+    ],
+    338.589925911808,
+    112.46108883643653,
+    20.303300858899107,
+    "1"
+   ],
+   [
+    "Sheringham Shoal & Dudgeon",
+    [
+     "Sheringham Shoal & Dudgeon",
+     "Race Bank & Lincs",
+     "Triton Knoll",
+     "Viking Link",
+     "Bicker Fen to Walpole"
+    ],
+    562.2324225371071,
+    232.5525713006928,
+    18.68272996566406,
+    "1"
+   ],
+   [
+    "Nottingham",
+    [
+     "Nottingham",
+     "Thurcroft to Ratcliffe",
+     "Cottam to Ratcliffe",
+     "Lincolnshire solar",
+     "Stoke",
+     "Ratcliffe-on-Soar"
+    ],
+    476.7828438707311,
+    245.23144739542155,
+    12,
+    "1"
+   ],
+   [
+    "Strathaven to Harker",
+    [
+     "Strathaven to Harker",
+     "Clyde",
+     "Dumfriesshire wind",
+     "Carlisle",
+     "Robin Rigg",
+     "Glasgow"
+    ],
+    389.8803514860225,
+    94.37431330185227,
+    11,
+    "1"
+   ],
+   [
+    "Trawsfynydd to Legacy",
+    [
+     "Trawsfynydd to Legacy",
+     "East\u2013West",
+     "Dinorwig",
+     "Mid Wales wind",
+     "Legacy to Bushbury",
+     "Liverpool"
+    ],
+    392.2031113861866,
+    245.2529598594597,
+    11,
+    "1"
+   ],
+   [
+    "Norwich Main to Bramford",
+    [
+     "Norwich Main to Bramford",
+     "Sizewell B",
+     "Norwich",
+     "Great Yarmouth",
+     "Walpole to Norwich Main",
+     "Greater Gabbard & Galloper"
+    ],
+    560.4050633204942,
+    284.8561500111351,
+    11,
+    "1"
+   ],
+   [
+    "East Anglia Three",
+    [
+     "East Anglia Three",
+     "East Anglia One"
+    ],
+    602.2300976575384,
+    267.4194805611975,
+    15.968245836551855,
+    "1"
+   ]
+  ],
+  "options": []
+ },
+ "touch": {
+  "cam": {
+   "x": -1,
+   "z": 14,
+   "s": 5.69478804111078
+  },
+  "snapshot": "2026-12-19T15:50:00Z",
+  "time": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "focus": "Choose a place",
+  "card": null,
+  "panels": {
+   "hud": [
+    207,
+    12,
+    430,
+    50,
+    50,
+    50
+   ],
+   "nearer": [
+    786,
+    288,
+    44,
+    44,
+    44,
+    44
+   ],
+   "further": [
+    786,
+    332,
+    44,
+    44,
+    44,
+    44
+   ],
+   "qbox": [
+    212,
+    15,
+    288,
+    44,
+    44,
+    44
+   ],
+   "menuBtn": [
+    588,
+    15,
+    44,
+    44,
+    44,
+    44
+   ],
+   "bar": [
+    186,
+    308,
+    472,
+    70,
+    70,
+    70
+   ],
+   "nearby": [
+    262,
+    93.59375,
+    320,
+    202.796875,
+    367,
+    201
+   ]
+  },
+  "pins": [
+   [
+    "Hartlepool",
+    [
+     "Hartlepool",
+     "Middlesbrough",
+     "Newcastle",
+     "North Sea Link",
+     "Eccles to Stella West",
+     "Lynemouth"
+    ],
+    465.60996515903116,
+    142.2477966953394,
+    23.522030274529655,
+    "1"
+   ],
+   [
+    "Heysham 1 & 2",
+    [
+     "Heysham 1 & 2",
+     "Manchester",
+     "Walney & Morecambe Bay",
+     "Rocksavage & Carrington",
+     "Leeds",
+     "Harker to Heysham"
+    ],
+    422.52519698181857,
+    180.14365919449494,
+    23.042853971072706,
+    "1"
+   ],
+   [
+    "Hornsea 1 & 2",
+    [
+     "Hornsea 1 & 2"
+    ],
+    585.8674123809983,
+    185.0067859454589,
+    21.437196594791867,
+    "1"
+   ],
+   [
+    "Dogger Bank A\u2013C",
+    [
+     "Dogger Bank A\u2013C",
+     "Sofia"
+    ],
+    589.5035646646738,
+    127.95184351917831,
+    20.793315113128234,
+    "1"
+   ],
+   [
+    "Moyle",
+    [
+     "Moyle",
+     "Galloway & Ayrshire wind",
+     "Galloway scheme",
+     "Auchencrosh to Neilston",
+     "Kilmarnock South battery"
+    ],
+    338.589925911808,
+    112.46108883643653,
+    20.303300858899107,
+    "1"
+   ],
+   [
+    "Sheringham Shoal & Dudgeon",
+    [
+     "Sheringham Shoal & Dudgeon",
+     "Race Bank & Lincs",
+     "Triton Knoll",
+     "Viking Link",
+     "Bicker Fen to Walpole"
+    ],
+    562.2324225371071,
+    232.5525713006928,
+    18.68272996566406,
+    "1"
+   ],
+   [
+    "Nottingham",
+    [
+     "Nottingham",
+     "Thurcroft to Ratcliffe",
+     "Cottam to Ratcliffe",
+     "Lincolnshire solar",
+     "Stoke",
+     "Ratcliffe-on-Soar"
+    ],
+    476.7828438707311,
+    245.23144739542155,
+    12,
+    "1"
+   ],
+   [
+    "Strathaven to Harker",
+    [
+     "Strathaven to Harker",
+     "Clyde",
+     "Dumfriesshire wind",
+     "Carlisle",
+     "Robin Rigg",
+     "Glasgow"
+    ],
+    389.8803514860225,
+    94.37431330185227,
+    11,
+    "1"
+   ],
+   [
+    "Trawsfynydd to Legacy",
+    [
+     "Trawsfynydd to Legacy",
+     "East\u2013West",
+     "Dinorwig",
+     "Mid Wales wind",
+     "Legacy to Bushbury",
+     "Liverpool"
+    ],
+    392.2031113861866,
+    245.2529598594597,
+    11,
+    "1"
+   ],
+   [
+    "Norwich Main to Bramford",
+    [
+     "Norwich Main to Bramford",
+     "Sizewell B",
+     "Norwich",
+     "Great Yarmouth",
+     "Walpole to Norwich Main",
+     "Greater Gabbard & Galloper"
+    ],
+    560.4050633204942,
+    284.8561500111351,
+    11,
+    "1"
+   ],
+   [
+    "East Anglia Three",
+    [
+     "East Anglia Three",
+     "East Anglia One"
+    ],
+    602.2300976575384,
+    267.4194805611975,
+    15.968245836551855,
+    "1"
+   ]
+  ],
+  "options": [
+   "Hartlepool\nNuclear",
+   "Norton to Kirkstall\n400 kV line",
+   "Middlesbrough\nCity",
+   "Norton to Hartlepool\n400 kV line",
+   "Hawthorn Pit to Norton\n400 kV line"
+  ]
+ },
+ "cancel": {
+  "cam": {
+   "x": -1,
+   "z": 14,
+   "s": 5.69478804111078
+  },
+  "snapshot": "2026-12-19T15:50:00Z",
+  "time": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "focus": "",
+  "card": null,
+  "panels": {
+   "hud": [
+    207,
+    12,
+    430,
+    50,
+    50,
+    50
+   ],
+   "nearer": [
+    786,
+    288,
+    44,
+    44,
+    44,
+    44
+   ],
+   "further": [
+    786,
+    332,
+    44,
+    44,
+    44,
+    44
+   ],
+   "qbox": [
+    212,
+    15,
+    288,
+    44,
+    44,
+    44
+   ],
+   "menuBtn": [
+    588,
+    15,
+    44,
+    44,
+    44,
+    44
+   ],
+   "bar": [
+    186,
+    308,
+    472,
+    70,
+    70,
+    70
+   ]
+  },
+  "pins": [
+   [
+    "Hartlepool",
+    [
+     "Hartlepool",
+     "Middlesbrough",
+     "Newcastle",
+     "North Sea Link",
+     "Eccles to Stella West",
+     "Lynemouth"
+    ],
+    465.60996515903116,
+    142.2477966953394,
+    23.522030274529655,
+    "1"
+   ],
+   [
+    "Heysham 1 & 2",
+    [
+     "Heysham 1 & 2",
+     "Manchester",
+     "Walney & Morecambe Bay",
+     "Rocksavage & Carrington",
+     "Leeds",
+     "Harker to Heysham"
+    ],
+    422.52519698181857,
+    180.14365919449494,
+    23.042853971072706,
+    "1"
+   ],
+   [
+    "Hornsea 1 & 2",
+    [
+     "Hornsea 1 & 2"
+    ],
+    585.8674123809983,
+    185.0067859454589,
+    21.437196594791867,
+    "1"
+   ],
+   [
+    "Dogger Bank A\u2013C",
+    [
+     "Dogger Bank A\u2013C",
+     "Sofia"
+    ],
+    589.5035646646738,
+    127.95184351917831,
+    20.793315113128234,
+    "1"
+   ],
+   [
+    "Moyle",
+    [
+     "Moyle",
+     "Galloway & Ayrshire wind",
+     "Galloway scheme",
+     "Auchencrosh to Neilston",
+     "Kilmarnock South battery"
+    ],
+    338.589925911808,
+    112.46108883643653,
+    20.303300858899107,
+    "1"
+   ],
+   [
+    "Sheringham Shoal & Dudgeon",
+    [
+     "Sheringham Shoal & Dudgeon",
+     "Race Bank & Lincs",
+     "Triton Knoll",
+     "Viking Link",
+     "Bicker Fen to Walpole"
+    ],
+    562.2324225371071,
+    232.5525713006928,
+    18.68272996566406,
+    "1"
+   ],
+   [
+    "Nottingham",
+    [
+     "Nottingham",
+     "Thurcroft to Ratcliffe",
+     "Cottam to Ratcliffe",
+     "Lincolnshire solar",
+     "Stoke",
+     "Ratcliffe-on-Soar"
+    ],
+    476.7828438707311,
+    245.23144739542155,
+    12,
+    "1"
+   ],
+   [
+    "Strathaven to Harker",
+    [
+     "Strathaven to Harker",
+     "Clyde",
+     "Dumfriesshire wind",
+     "Carlisle",
+     "Robin Rigg",
+     "Glasgow"
+    ],
+    389.8803514860225,
+    94.37431330185227,
+    11,
+    "1"
+   ],
+   [
+    "Trawsfynydd to Legacy",
+    [
+     "Trawsfynydd to Legacy",
+     "East\u2013West",
+     "Dinorwig",
+     "Mid Wales wind",
+     "Legacy to Bushbury",
+     "Liverpool"
+    ],
+    392.2031113861866,
+    245.2529598594597,
+    11,
+    "1"
+   ],
+   [
+    "Norwich Main to Bramford",
+    [
+     "Norwich Main to Bramford",
+     "Sizewell B",
+     "Norwich",
+     "Great Yarmouth",
+     "Walpole to Norwich Main",
+     "Greater Gabbard & Galloper"
+    ],
+    560.4050633204942,
+    284.8561500111351,
+    11,
+    "1"
+   ],
+   [
+    "East Anglia Three",
+    [
+     "East Anglia Three",
+     "East Anglia One"
+    ],
+    602.2300976575384,
+    267.4194805611975,
+    15.968245836551855,
+    "1"
+   ]
+  ],
+  "options": []
+ },
+ "space": {
+  "cam": {
+   "x": -1,
+   "z": 14,
+   "s": 5.69478804111078
+  },
+  "snapshot": "2026-12-19T15:50:00Z",
+  "time": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "focus": "Close",
+  "card": null,
+  "panels": {
+   "hud": [
+    207,
+    12,
+    430,
+    50,
+    50,
+    50
+   ],
+   "nearer": [
+    786,
+    288,
+    44,
+    44,
+    44,
+    44
+   ],
+   "further": [
+    786,
+    332,
+    44,
+    44,
+    44,
+    44
+   ],
+   "qbox": [
+    212,
+    15,
+    288,
+    44,
+    44,
+    44
+   ],
+   "menuBtn": [
+    588,
+    15,
+    44,
+    44,
+    44,
+    44
+   ],
+   "bar": [
+    186,
+    308,
+    472,
+    70,
+    70,
+    70
+   ],
+   "nearby": [
+    262,
+    93.59375,
+    320,
+    202.796875,
+    369,
+    201
+   ]
+  },
+  "pins": [
+   [
+    "Hartlepool",
+    [
+     "Hartlepool",
+     "Middlesbrough",
+     "Newcastle",
+     "North Sea Link",
+     "Eccles to Stella West",
+     "Lynemouth"
+    ],
+    465.60996515903116,
+    142.2477966953394,
+    23.522030274529655,
+    "1"
+   ],
+   [
+    "Heysham 1 & 2",
+    [
+     "Heysham 1 & 2",
+     "Manchester",
+     "Walney & Morecambe Bay",
+     "Rocksavage & Carrington",
+     "Leeds",
+     "Harker to Heysham"
+    ],
+    422.52519698181857,
+    180.14365919449494,
+    23.042853971072706,
+    "1"
+   ],
+   [
+    "Hornsea 1 & 2",
+    [
+     "Hornsea 1 & 2"
+    ],
+    585.8674123809983,
+    185.0067859454589,
+    21.437196594791867,
+    "1"
+   ],
+   [
+    "Dogger Bank A\u2013C",
+    [
+     "Dogger Bank A\u2013C",
+     "Sofia"
+    ],
+    589.5035646646738,
+    127.95184351917831,
+    20.793315113128234,
+    "1"
+   ],
+   [
+    "Moyle",
+    [
+     "Moyle",
+     "Galloway & Ayrshire wind",
+     "Galloway scheme",
+     "Auchencrosh to Neilston",
+     "Kilmarnock South battery"
+    ],
+    338.589925911808,
+    112.46108883643653,
+    20.303300858899107,
+    "1"
+   ],
+   [
+    "Sheringham Shoal & Dudgeon",
+    [
+     "Sheringham Shoal & Dudgeon",
+     "Race Bank & Lincs",
+     "Triton Knoll",
+     "Viking Link",
+     "Bicker Fen to Walpole"
+    ],
+    562.2324225371071,
+    232.5525713006928,
+    18.68272996566406,
+    "1"
+   ],
+   [
+    "Nottingham",
+    [
+     "Nottingham",
+     "Thurcroft to Ratcliffe",
+     "Cottam to Ratcliffe",
+     "Lincolnshire solar",
+     "Stoke",
+     "Ratcliffe-on-Soar"
+    ],
+    476.7828438707311,
+    245.23144739542155,
+    12,
+    "1"
+   ],
+   [
+    "Strathaven to Harker",
+    [
+     "Strathaven to Harker",
+     "Clyde",
+     "Dumfriesshire wind",
+     "Carlisle",
+     "Robin Rigg",
+     "Glasgow"
+    ],
+    389.8803514860225,
+    94.37431330185227,
+    11,
+    "1"
+   ],
+   [
+    "Trawsfynydd to Legacy",
+    [
+     "Trawsfynydd to Legacy",
+     "East\u2013West",
+     "Dinorwig",
+     "Mid Wales wind",
+     "Legacy to Bushbury",
+     "Liverpool"
+    ],
+    392.2031113861866,
+    245.2529598594597,
+    11,
+    "1"
+   ],
+   [
+    "Norwich Main to Bramford",
+    [
+     "Norwich Main to Bramford",
+     "Sizewell B",
+     "Norwich",
+     "Great Yarmouth",
+     "Walpole to Norwich Main",
+     "Greater Gabbard & Galloper"
+    ],
+    560.4050633204942,
+    284.8561500111351,
+    11,
+    "1"
+   ],
+   [
+    "East Anglia Three",
+    [
+     "East Anglia Three",
+     "East Anglia One"
+    ],
+    602.2300976575384,
+    267.4194805611975,
+    15.968245836551855,
+    "1"
+   ]
+  ],
+  "options": [
+   "Hartlepool\nNuclear",
+   "Middlesbrough\nCity",
+   "Newcastle\nCity",
+   "North Sea Link\nInterconnectors",
+   "Eccles to Stella West\n400 kV line"
+  ]
+ },
+ "exit": {
+  "cam": {
+   "x": -1,
+   "z": 14,
+   "s": 5.69478804111078
+  },
+  "snapshot": "2026-12-19T15:50:00Z",
+  "time": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "focus": "Hartlepool, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+  "card": null,
+  "panels": {
+   "hud": [
+    207,
+    12,
+    430,
+    50,
+    50,
+    50
+   ],
+   "nearer": [
+    786,
+    288,
+    44,
+    44,
+    44,
+    44
+   ],
+   "further": [
+    786,
+    332,
+    44,
+    44,
+    44,
+    44
+   ],
+   "qbox": [
+    212,
+    15,
+    288,
+    44,
+    44,
+    44
+   ],
+   "menuBtn": [
+    588,
+    15,
+    44,
+    44,
+    44,
+    44
+   ],
+   "bar": [
+    186,
+    308,
+    472,
+    70,
+    70,
+    70
+   ]
+  },
+  "pins": [
+   [
+    "Hartlepool",
+    [
+     "Hartlepool",
+     "Middlesbrough",
+     "Newcastle",
+     "North Sea Link",
+     "Eccles to Stella West",
+     "Lynemouth"
+    ],
+    465.60996515903116,
+    142.2477966953394,
+    23.522030274529655,
+    "1"
+   ],
+   [
+    "Heysham 1 & 2",
+    [
+     "Heysham 1 & 2",
+     "Manchester",
+     "Walney & Morecambe Bay",
+     "Rocksavage & Carrington",
+     "Leeds",
+     "Harker to Heysham"
+    ],
+    422.52519698181857,
+    180.14365919449494,
+    23.042853971072706,
+    "1"
+   ],
+   [
+    "Hornsea 1 & 2",
+    [
+     "Hornsea 1 & 2"
+    ],
+    585.8674123809983,
+    185.0067859454589,
+    21.437196594791867,
+    "1"
+   ],
+   [
+    "Dogger Bank A\u2013C",
+    [
+     "Dogger Bank A\u2013C",
+     "Sofia"
+    ],
+    589.5035646646738,
+    127.95184351917831,
+    20.793315113128234,
+    "1"
+   ],
+   [
+    "Moyle",
+    [
+     "Moyle",
+     "Galloway & Ayrshire wind",
+     "Galloway scheme",
+     "Auchencrosh to Neilston",
+     "Kilmarnock South battery"
+    ],
+    338.589925911808,
+    112.46108883643653,
+    20.303300858899107,
+    "1"
+   ],
+   [
+    "Sheringham Shoal & Dudgeon",
+    [
+     "Sheringham Shoal & Dudgeon",
+     "Race Bank & Lincs",
+     "Triton Knoll",
+     "Viking Link",
+     "Bicker Fen to Walpole"
+    ],
+    562.2324225371071,
+    232.5525713006928,
+    18.68272996566406,
+    "1"
+   ],
+   [
+    "Nottingham",
+    [
+     "Nottingham",
+     "Thurcroft to Ratcliffe",
+     "Cottam to Ratcliffe",
+     "Lincolnshire solar",
+     "Stoke",
+     "Ratcliffe-on-Soar"
+    ],
+    476.7828438707311,
+    245.23144739542155,
+    12,
+    "1"
+   ],
+   [
+    "Strathaven to Harker",
+    [
+     "Strathaven to Harker",
+     "Clyde",
+     "Dumfriesshire wind",
+     "Carlisle",
+     "Robin Rigg",
+     "Glasgow"
+    ],
+    389.8803514860225,
+    94.37431330185227,
+    11,
+    "1"
+   ],
+   [
+    "Trawsfynydd to Legacy",
+    [
+     "Trawsfynydd to Legacy",
+     "East\u2013West",
+     "Dinorwig",
+     "Mid Wales wind",
+     "Legacy to Bushbury",
+     "Liverpool"
+    ],
+    392.2031113861866,
+    245.2529598594597,
+    11,
+    "1"
+   ],
+   [
+    "Norwich Main to Bramford",
+    [
+     "Norwich Main to Bramford",
+     "Sizewell B",
+     "Norwich",
+     "Great Yarmouth",
+     "Walpole to Norwich Main",
+     "Greater Gabbard & Galloper"
+    ],
+    560.4050633204942,
+    284.8561500111351,
+    11,
+    "1"
+   ],
+   [
+    "East Anglia Three",
+    [
+     "East Anglia Three",
+     "East Anglia One"
+    ],
+    602.2300976575384,
+    267.4194805611975,
+    15.968245836551855,
+    "1"
+   ]
+  ],
+  "options": []
+ },
+ "probe": [
+  465.60996515903116,
+  142.2477966953394,
+  "Hartlepool",
+  "Norton to Ferrybridge"
+ ],
+ "site": {
+  "cam": {
+   "x": -1,
+   "z": 14,
+   "s": 5.69478804111078
+  },
+  "snapshot": "2026-12-19T15:50:00Z",
+  "time": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "focus": "2D map of the GB electricity system. Drag or use the arrow keys to pan, scroll or plus and minus to zoom, or search for a station.",
+  "card": "Hartlepool",
+  "panels": {
+   "hud": [
+    207,
+    12,
+    430,
+    50,
+    50,
+    50
+   ],
+   "qbox": [
+    212,
+    15,
+    288,
+    44,
+    44,
+    44
+   ],
+   "menuBtn": [
+    588,
+    15,
+    44,
+    44,
+    44,
+    44
+   ],
+   "card": [
+    71,
+    289,
+    702,
+    89,
+    89,
+    89
+   ],
+   "close": [
+    726,
+    291,
+    44,
+    44,
+    44,
+    44
+   ]
+  },
+  "pins": [],
+  "options": []
+ }
+}
