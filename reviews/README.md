@@ -1,6 +1,8 @@
 # Review evidence
 
-[Keyboard refinement](adaptive-selection/keyboard/README.md) · [Current handover](adaptive-selection/keyboard/HANDOVER.md)
+[Physical validation 01](adaptive-selection/physical/README.md) · [Current handover](adaptive-selection/physical/HANDOVER.md)
+
+[Keyboard refinement](adaptive-selection/keyboard/README.md) · [Previous handover](adaptive-selection/keyboard/HANDOVER.md)
 
 [Keyboard and orientation review](adaptive-selection/orientation/README.md) · [Earlier handover](adaptive-selection/orientation/HANDOVER.md)
 

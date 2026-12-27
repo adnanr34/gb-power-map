@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>What Powers the UK? · Device study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#102638;color:#fff;font:16px/1.4 system-ui}main{max-width:540px;margin:auto;padding:24px}label{display:block;margin:16px 0}input:not([type=checkbox]),select,button{font:inherit;padding:10px;border-radius:12px;border:none}input:not([type=checkbox]),select{width:100%}button{background:#ffcb51;color:#102638;font-weight:650;cursor:pointer;margin:4px}iframe{border:none;position:fixed;inset:64px 0 0;width:100%;height:calc(100% - 64px);background:white}header{height:64px;display:flex;align-items:center;justify-content:space-between;padding:4px 8px;font-size:15px}header button{flex:none}small{color:#bcd5df}main{position:relative;z-index:3;background:#102638;min-height:100dvh}body:has(main:not([hidden])) iframe{opacity:0;pointer-events:none}[hidden]{display:none!important}
+</style>
+<header hidden><strong id="prompt"></strong><button id="stop">Give up</button></header>
+<main><div id="intro">
+<small>WHAT POWERS THE UK? · LOCAL DEVICE STUDY</small><h1>Find a place on the map</h1>
+<p>Use the map to open each named card. You can pan, zoom, search or choose from a list. If the wrong card opens, keep trying. Each task lasts up to 30 seconds. You can stop at any time.</p>
+<p>Only use a study code. The browser stores card names, tap locations, timings and device settings locally. Typed characters are masked. No automatic upload.</p>
+<label>Session code<input id="code" value="X01" maxlength="3"></label>
+<label>Device model and browser version, no names<input id="device" placeholder="Model, OS, browser version"></label>
+<label>Accessibility settings<input id="settings" value="Standard"></label>
+<label><input type="checkbox" id="consent"> I am 18 or over and agree to this local recording.</label>
+<button id="go">Prepare session</button><p id="error"></p>
+</div><section id="stage" hidden><small id="count"></small><h2 id="status"></h2><button id="next" hidden>Show task</button><button id="save">Save private log</button><button id="end">Stop session</button></section></main>
+<script>
+const el=id=>document.getElementById(id),main=document.querySelector('main'),bar=document.querySelector('header');
+const targets=['Dinorwig','Lincolnshire solar','Bristol','Kintore to Tealing','Monk Fryston & Ferrybridge batteries','Hull','Midlands solar','Severn Power','Langage','Little Barford','Torness to Eccles','Exeter','Ffestiniog','Great Yarmouth'];
+let data,key,frame,row,t0,timer,started=false,generation=0;
+function store(){localStorage.setItem(key,JSON.stringify(data))}
+function elapsed(){return Math.round(performance.now()-t0)}
+function finish(reason){
+ if(!started)return;
+ started=false;clearTimeout(timer);
+ const ms=elapsed();if(ms>=30000)reason='timeout';
+ row.reason=reason;row.ms=Math.min(ms,30000);row.eventual=reason==='correct';row.first=row.eventual&&row.cards[0]===row.target;store();
+ main.hidden=false;bar.hidden=true;const old=frame;setTimeout(()=>old.remove(),100);
+ el('next').hidden=data.rows.length>=28;el('next').textContent='Prepare next task';
+ el('status').textContent=data.rows.length===28?'Session complete. Save your log.':data.rows.length===14?'Halfway. Take a break.':'Task ended';
+ el('next').onclick=prepare;
+}
+window.studyEvent=(kind,value)=>{
+ if(!started)return;
+ if(elapsed()>=30000)return finish('timeout');
+ row.events.push([elapsed(),kind,value]);
+ if(kind==='card'){row.cards.push(value);if(value===row.target)return finish('correct')}
+ store();
+};
+function start(){
+ row.state=frame.contentWindow.readTrial();
+ if(!row.state.tip)throw Error('Tip missing');
+ row.start=new Date().toISOString();row.reason='interrupted';row.first=row.eventual=false;
+ data.rows.push(row);store();frame.contentWindow.startTrial();
+ main.hidden=true;bar.hidden=false;el('prompt').textContent='Open '+row.target;
+ t0=performance.now();started=true;timer=setTimeout(()=>finish('timeout'),30000);
+}
+function prepare(){
+ const g=++generation,k=data.rows.length,i=k%14,b=data.order[Math.floor(k/14)];
+ if(k>=28)return;
+ el('count').textContent='Task '+(k+1)+' of 28';el('next').hidden=true;el('status').textContent='Preparing the map…';
+ if(frame)frame.remove();
+ for(const s of Object.keys(localStorage))if(s.startsWith('gbmap.'))localStorage.removeItem(s);
+ localStorage.setItem('gbmap.liteAsked','1');localStorage.setItem('gbmap.welcome','1');
+ frame=document.createElement('iframe');frame.title='Electricity map';frame.inert=true;
+ frame.onload=async()=>{
+  try{
+   const state=await frame.contentWindow.prepareTrial(i,targets[i]);if(g!==generation)return;
+   row={task:i+1,build:b,target:targets[i],state,events:[],cards:[]};
+   el('next').hidden=false;el('status').textContent='Ready when you are';el('next').textContent='Show task';
+   el('next').onclick=()=>{frame.inert=false;start()};
+  }catch(e){if(g!==generation)return;el('status').textContent='Setup failed. '+e.message;el('next').hidden=false;el('next').textContent='Retry setup';el('next').onclick=prepare}
+ };
+ frame.src=b+'.html';document.body.append(frame);
+}
+el('go').onclick=()=>{
+ const id=el('code').value.trim().toUpperCase();
+ if(!/^[PDXYT](0[1-9]|1\d|2[0-4])$/.test(id)||!el('consent').checked||!el('device').value.trim())return el('error').textContent='Check the code, consent and device details.';
+ key='physical01-'+id;const existing=localStorage.getItem(key);
+ data=existing?JSON.parse(existing):{plan:'9d5bcbe96c92d10c1ef53ac0d99f53a11659757b',id,cohort:'PD'.includes(id[0])?'physical':id[0]==='T'?'technical':'pilot',platform:'PX'.includes(id[0])?'phone':'desktop',order:Number(id.slice(1))%2?'AB':'BA',device:el('device').value.trim(),settings:el('settings').value,browser:navigator.userAgent,rows:[]};
+ store();el('intro').hidden=true;el('stage').hidden=false;
+ if(data.rows.length===28)el('status').textContent='Complete. Save your log.';else prepare();
+};
+el('stop').onclick=()=>finish('abandoned');
+el('save').onclick=()=>{const a=document.createElement('a');a.download=data.id+'-private.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+el('end').onclick=()=>location.reload();
+addEventListener('pagehide',()=>finish('interrupted'));
+</script></html>

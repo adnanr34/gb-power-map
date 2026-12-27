@@ -1,0 +1,40 @@
+WHAT POWERS THE UK?    PRIVATE DEVICE STUDY 01
+
+Do not host publicly. This folder contains two private instrumented builds.
+No installation of map dependencies or internet connection is required to run them.
+
+1. Unzip on a computer with Python 3.10+ installed. Open a terminal inside
+   the study folder. Run python3 serve.py (Windows: py serve.py).
+   Open the address it prints in a recent browser. It is different each run.
+
+2. For a phone on the same trusted private Wi-Fi, stop the first server with
+   Ctrl+C. Run python3 serve.py followed by the computer's private IPv4
+   address, for example python3 serve.py 192.168.1.25. Use your actual address.
+   Type the newly printed address, including the random path, into the phone.
+   Keep it private. Use only an isolated trusted network. This is local HTTP,
+   not encrypted. Never forward ports, use a tunnel or upload the kit.
+   Stop with Ctrl+C immediately after testing. Store no logs in this folder.
+
+3. Pilot only: X01 on a physical phone and Y02 on a computer with a mouse.
+   These are excluded from the study. Use a fresh dedicated browser profile.
+   Enter device model, OS and browser version without names. Check consent
+   only if you agree. Keep the same device, orientation and zoom throughout.
+   Choose Prepare session, then Show task. Timing starts when the target
+   appears. Use the map until the intended card opens, or choose Give up.
+   Take a break at 14. Each session has 28 tasks, 30 seconds maximum each.
+   Stop any time by closing the page. Do not use real personal information.
+
+4. Choose Save private log at a break or at completion. Files stay on the
+   device unless deliberately transferred. Resume with the same browser,
+   host, port and code. Never reuse a participant's code. To withdraw,
+   delete the log and clear the dedicated study site's browser storage.
+   No automatic transfer, public upload or participant contact is included.
+
+Facilitator: Read PLAN.md before enrollment. Use only consenting adults
+unfamiliar with the targets. P01–P24 phone, D01–D24 desktop. Use different
+people for each platform. Never include pilot users in those cohorts.
+Keep both local builds private, use the same starting conditions, and give
+no location hints. Record any interruption, state mismatch or deviation.
+Keep one latest authorised JSON per ID outside this folder. Run
+python3 analyse.py /path/to/private-logs on that separate folder. Only
+share anonymised aggregates with authorisation. Do not post raw logs.

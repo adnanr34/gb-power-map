@@ -1,6 +1,6 @@
 # GB Power Map handover
 
-For Adaptive Selection read the [keyboard refinement](reviews/adaptive-selection/keyboard/README.md) and [full protocol](reviews/adaptive-selection/keyboard/HANDOVER.md). No attachments needed. Physical validation decision pending.
+For Adaptive Selection start with [physical validation 01](reviews/adaptive-selection/physical/README.md) and the [current handover](reviews/adaptive-selection/physical/HANDOVER.md). Private study kit prepared. No participant data yet.
 
 Follow the owner’s current task and [TEAM workflow](TEAM.md#release-workflow). Continue work in place when possible. The planning brief below applies only when planning. A handover grants no permission to edit, post, merge or publish.
 

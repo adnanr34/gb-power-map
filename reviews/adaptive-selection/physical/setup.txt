@@ -1,0 +1,28 @@
+A 1 Dinorwig 3D 148 None live
+A 2 Lincolnshire solar 3D 148 None live
+A 3 Bristol 3D 148 None live
+A 4 Kintore to Tealing 3D 148 None live
+A 5 Monk Fryston & Ferrybridge batteries 3D 69 None live
+A 6 Hull 3D 69 None live
+A 7 Midlands solar 3D 69 2026-12-19T12:00:00Z live
+A 8 Severn Power 3D 69 None live
+A 9 Langage 3D 30 None windy
+A 10 Little Barford 3D 30 None live
+A 11 Torness to Eccles 3D 30 None live
+A 12 Exeter 2D 148 None live
+A 13 Ffestiniog 2D 69 None live
+A 14 Great Yarmouth 2D 30 None live
+B 1 Dinorwig 3D 148 None live
+B 2 Lincolnshire solar 3D 148 None live
+B 3 Bristol 3D 148 None live
+B 4 Kintore to Tealing 3D 148 None live
+B 5 Monk Fryston & Ferrybridge batteries 3D 69 None live
+B 6 Hull 3D 69 None live
+B 7 Midlands solar 3D 69 2026-12-19T12:00:00Z live
+B 8 Severn Power 3D 69 None live
+B 9 Langage 3D 30 None windy
+B 10 Little Barford 3D 30 None live
+B 11 Torness to Eccles 3D 30 None live
+B 12 Exeter 2D 148 None live
+B 13 Ffestiniog 2D 69 None live
+B 14 Great Yarmouth 2D 30 None live
