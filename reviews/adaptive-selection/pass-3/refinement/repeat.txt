@@ -1,0 +1,28 @@
+390-B-01 Capenhurst batteries Capenhurst batteries <canvas id="c" tabindex="0" role="img" aria-label="3D map of the GB electricity system. Use the
+390-B-02 Northern solar Northern solar <canvas id="c" tabindex="0" role="img" aria-label="3D map of the GB electricity system. Use the
+390-B-03 Sheffield Sheffield <canvas id="c" tabindex="0" role="img" aria-label="3D map of the GB electricity system. Use the
+390-B-04 Ratcliffe to Enderby Ratcliffe to Enderby <canvas id="c" tabindex="0" role="img" aria-label="3D map of the GB electricity system. Use the
+390-B-05 Cleve Hill solar & battery Cleve Hill solar & battery <div class="lb city" style="display: block; transform: translate(149px, 397px);">Canterbury</di
+390-B-06 Newcastle Newcastle <canvas id="c" tabindex="0" role="img" aria-label="3D map of the GB electricity system. Use the
+390-B-07 West Wales solar West Wales solar <canvas id="c" tabindex="0" role="img" aria-label="3D map of the GB electricity system. Use the
+390-B-08 Iron Acton battery Iron Acton battery <canvas id="c" tabindex="0" role="img" aria-label="3D map of the GB electricity system. Use the
+390-B-09 Ocker Hill batteries Ocker Hill batteries <canvas id="c" tabindex="0" role="img" aria-label="3D map of the GB electricity system. Use the
+390-B-10 Coryton Coryton <canvas id="c" tabindex="0" role="img" aria-label="3D map of the GB electricity system. Use the
+390-B-11 Bolney to Rowdown Bolney to Rowdown <canvas id="c" tabindex="0" role="img" aria-label="3D map of the GB electricity system. Use the
+390-B-12 Liverpool Liverpool <canvas id="lite" tabindex="0" role="img" aria-label="2D map of the GB electricity system. Drag
+390-B-13 Wilton battery Wilton battery <canvas id="lite" tabindex="0" role="img" aria-label="2D map of the GB electricity system. Drag
+390-B-14 South East solar South East solar <canvas id="lite" tabindex="0" role="img" aria-label="2D map of the GB electricity system. Drag
+1280-B-01 Capenhurst batteries Capenhurst batteries <canvas id="c" tabindex="0" role="img" aria-label="3D map of the GB electricity system. Use the
+1280-B-02 Northern solar Northern solar <div class="lb city" style="display: block; transform: translate(622px, 372px);">Manchester</di
+1280-B-03 Sheffield Sheffield <canvas id="c" tabindex="0" role="img" aria-label="3D map of the GB electricity system. Use the
+1280-B-04 Ratcliffe to Enderby Ratcliffe to Enderby <div class="lb city" style="display: block; transform: translate(698px, 444px);">Birmingham</di
+1280-B-05 Cleve Hill solar & battery Cleve Hill solar & battery <canvas id="c" tabindex="0" role="img" aria-label="3D map of the GB electricity system. Use the
+1280-B-06 Newcastle Newcastle <canvas id="c" tabindex="0" role="img" aria-label="3D map of the GB electricity system. Use the
+1280-B-07 West Wales solar West Wales solar <canvas id="c" tabindex="0" role="img" aria-label="3D map of the GB electricity system. Use the
+1280-B-08 Iron Acton battery Iron Acton battery <canvas id="c" tabindex="0" role="img" aria-label="3D map of the GB electricity system. Use the
+1280-B-09 Ocker Hill batteries Ocker Hill batteries <canvas id="c" tabindex="0" role="img" aria-label="3D map of the GB electricity system. Use the
+1280-B-10 Coryton Coryton <canvas id="c" tabindex="0" role="img" aria-label="3D map of the GB electricity system. Use the
+1280-B-11 Bolney to Rowdown Bolney to Rowdown <canvas id="c" tabindex="0" role="img" aria-label="3D map of the GB electricity system. Use the
+1280-B-12 Liverpool Liverpool <canvas id="lite" tabindex="0" role="img" aria-label="2D map of the GB electricity system. Drag
+1280-B-13 Wilton battery Wilton battery <canvas id="lite" tabindex="0" role="img" aria-label="2D map of the GB electricity system. Drag
+1280-B-14 South East solar South East solar <canvas id="lite" tabindex="0" role="img" aria-label="2D map of the GB electricity system. Drag

@@ -1,0 +1,49 @@
+{
+  "x": 701.7048802451576,
+  "y": 386.305795591827,
+  "under": "<div class=\"lb city\" style=\"display: block; transform: translate(622px, 372px);\">Manchester</di",
+  "camera": [
+    [
+      -38.65015638084153,
+      92.19279747810144,
+      91.19426026370064
+    ],
+    [
+      -1,
+      0,
+      14
+    ]
+  ],
+  "layers": {
+    "off": 1,
+    "on": 1,
+    "nuc": 1,
+    "gas": 1,
+    "bio": 1,
+    "hyd": 1,
+    "sol": 1,
+    "bat": 1,
+    "ic": 1,
+    "coal": 1
+  },
+  "scenario": "live",
+  "replay": null,
+  "pins": null,
+  "hover": [
+    "Connah's Quay",
+    null
+  ],
+  "utc": "2026-12-27T01:04:00.875909+00:00",
+  "build": "A",
+  "width": 1280,
+  "task": 2,
+  "intended": "Northern solar",
+  "cards": [
+    "Manchester"
+  ],
+  "extra": 0,
+  "seconds": 0.7565684119999787,
+  "abandoned": false,
+  "timeout": false,
+  "correct": false
+}

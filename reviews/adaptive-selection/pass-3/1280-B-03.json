@@ -1,0 +1,49 @@
+{
+  "x": 727.8803993099982,
+  "y": 398.10803571629896,
+  "under": "<canvas id=\"c\" tabindex=\"0\" role=\"img\" aria-label=\"3D map of the GB electricity system. Use the",
+  "camera": [
+    [
+      -38.65015638084153,
+      92.19279747810144,
+      91.19426026370064
+    ],
+    [
+      -1,
+      0,
+      14
+    ]
+  ],
+  "layers": {
+    "off": 1,
+    "on": 1,
+    "nuc": 1,
+    "gas": 1,
+    "bio": 1,
+    "hyd": 1,
+    "sol": 1,
+    "bat": 1,
+    "ic": 1,
+    "coal": 1
+  },
+  "scenario": "live",
+  "replay": null,
+  "pins": true,
+  "hover": [
+    "Sheffield",
+    "West Burton & Cottam, 20 nearby. Choose a place. Arrow keys browse pins"
+  ],
+  "utc": "2026-12-27T01:09:39.743473+00:00",
+  "build": "B",
+  "width": 1280,
+  "task": 3,
+  "intended": "Sheffield",
+  "cards": [
+    "Sheffield"
+  ],
+  "extra": 0,
+  "seconds": 0.8940227579996645,
+  "abandoned": false,
+  "timeout": false,
+  "correct": true
+}

@@ -1,0 +1,45 @@
+{
+  "x": 136.43602030693347,
+  "y": 440.7091474191096,
+  "under": "<canvas id=\"c\" tabindex=\"0\" role=\"img\" aria-label=\"3D map of the GB electricity system. Use the",
+  "camera": [
+    [
+      57.574441077859554,
+      92.19279747810144,
+      76.81339781908103
+    ],
+    [
+      -1,
+      0,
+      14
+    ]
+  ],
+  "layers": {
+    "off": 1,
+    "on": 1,
+    "nuc": 1,
+    "gas": 1,
+    "bio": 1,
+    "hyd": 1,
+    "sol": 1,
+    "bat": 1,
+    "ic": 1,
+    "coal": 1
+  },
+  "scenario": "live",
+  "replay": null,
+  "pins": true,
+  "utc": "2026-12-27T01:11:49.841074+00:00",
+  "build": "B",
+  "width": 390,
+  "task": 1,
+  "intended": "Capenhurst batteries",
+  "cards": [
+    "Capenhurst batteries"
+  ],
+  "extra": 1,
+  "seconds": 2.3509944269999323,
+  "abandoned": false,
+  "timeout": false,
+  "correct": true
+}

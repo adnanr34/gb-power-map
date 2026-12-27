@@ -1,0 +1,49 @@
+{
+  "x": 701.7048802451576,
+  "y": 386.305795591827,
+  "under": "<div class=\"lb city\" style=\"display: block; transform: translate(622px, 372px);\">Manchester</di",
+  "camera": [
+    [
+      -38.65015638084153,
+      92.19279747810144,
+      91.19426026370064
+    ],
+    [
+      -1,
+      0,
+      14
+    ]
+  ],
+  "layers": {
+    "off": 1,
+    "on": 1,
+    "nuc": 1,
+    "gas": 1,
+    "bio": 1,
+    "hyd": 1,
+    "sol": 1,
+    "bat": 1,
+    "ic": 1,
+    "coal": 1
+  },
+  "scenario": "live",
+  "replay": null,
+  "pins": true,
+  "hover": [
+    "Capenhurst batteries",
+    "West Burton & Cottam, 20 nearby. Choose a place. Arrow keys browse pins"
+  ],
+  "utc": "2026-12-27T01:08:59.245802+00:00",
+  "build": "B",
+  "width": 1280,
+  "task": 2,
+  "intended": "Northern solar",
+  "cards": [
+    "Northern solar"
+  ],
+  "extra": 1,
+  "seconds": 1.619052383000053,
+  "abandoned": false,
+  "timeout": false,
+  "correct": true
+}

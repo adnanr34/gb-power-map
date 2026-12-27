@@ -1,0 +1,45 @@
+{
+  "x": 191.5,
+  "y": 393.58186166252597,
+  "under": "<canvas id=\"c\" tabindex=\"0\" role=\"img\" aria-label=\"3D map of the GB electricity system. Use the",
+  "camera": [
+    [
+      15.128304891594365,
+      19.755599459593164,
+      40.575382210288865
+    ],
+    [
+      2.5766389463387536,
+      0,
+      27.115368391914366
+    ]
+  ],
+  "layers": {
+    "off": 1,
+    "on": 1,
+    "nuc": 1,
+    "gas": 1,
+    "bio": 1,
+    "hyd": 1,
+    "sol": 1,
+    "bat": 1,
+    "ic": 1,
+    "coal": 1
+  },
+  "scenario": "windy",
+  "replay": null,
+  "pins": true,
+  "utc": "2026-12-27T01:05:09.961596+00:00",
+  "build": "B",
+  "width": 390,
+  "task": 9,
+  "intended": "Ocker Hill batteries",
+  "cards": [
+    "Ocker Hill batteries"
+  ],
+  "extra": 0,
+  "seconds": 0.7849698410000201,
+  "abandoned": false,
+  "timeout": false,
+  "correct": true
+}

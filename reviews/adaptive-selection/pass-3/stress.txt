@@ -1,0 +1,56 @@
+320 B 24 {'labels': 2, 'overlap': [], 'controls': [], 'pinOverlap': [], 'zero': 2, 'low': [["Connah's Quay", 4, 15.5]], 'closedNearActive': [], 'largest': 15}
+320 B 57 {'labels': 6, 'overlap': [], 'controls': [], 'pinOverlap': [], 'zero': 9, 'low': [["Connah's Quay", 4, 15.5], ['Robin Rigg', 2, 15.353553390593273]], 'closedNearActive': [], 'largest': 31}
+320 B 112 {'labels': 5, 'overlap': [], 'controls': [], 'pinOverlap': [], 'zero': 28, 'low': [['Neart na Gaoithe', 7, 15.661437827766148], ["Connah's Quay", 4, 15.5]], 'closedNearActive': ['Cottam', 'Fiddlers Ferry', 'Ferrybridge C'], 'largest': 92}
+tab 1 <button class="ap" tabindex="0" style="left: 160.765px; top: 262.363px; --size: 23.0428539
+largest 8 ['West Burton to Bicker Fen', 'Lincolnshire & Fens wind', 'West Burton to Cottam', 'Staythorpe', 'Lincolnshire solar', 'West Burton & Cottam', 'Keadby to West Burton', 'Viking Link', 'Drax to Keadby', 'Bicker Fen to Walpole', 'Cottam to Ratcliffe', 'Spalding & Sutton Bridge', 'Nottingham', 'Thurcroft to Ratcliffe', 'Ferrybridge to Thurcroft', 'Sheffield', 'Stalybridge to Thurcroft', 'Leicester', 'Ratcliffe to Drakelow', 'Ratcliffe to Enderby', 'Drakelow to Enderby', 'Enderby to Grendon', 'Walpole to Eaton Socon', 'Hams Hall battery (Welbar)', 'Drakelow to Bushbury', 'Little Barford', 'Feckenham to Enderby', 'Midlands solar', 'Eaton Socon to Grendon', 'Cambridge', 'Birmingham', 'Grendon to Sundon', 'Ocker Hill batteries', 'Milton Keynes', 'Eaton Socon to Wymondley', 'Bushbury to Feckenham', 'Wymondley to Pelham', 'Sundon to Cowley', 'Wymondley to Elstree', 'Sundon to Elstree', 'Feckenham to Walham', 'Rye House & Enfield', 'Oxford', 'Pelham to Barking', 'Iver to Elstree', 'Cowley to Didcot', 'Elstree to Barking', 'Didcot B', 'Coryton', 'Didcot to Iver', 'London', 'Reading', 'Barking to Rowdown', 'Fleet to Iver', 'Damhead Creek & Medway', 'Walham to Melksham', 'Fleet to Rowdown', 'Iron Acton battery', 'Didcot to Melksham', 'Seabank', 'Bolney to Rowdown', 'Melksham to Seabank', 'Nursling to Fleet', 'Bristol', 'Severn Power', 'Walham to Cilfynydd', 'Wessex solar', 'South East solar', 'Uskmouth battery', 'Lovedean to Bolney', 'Seabank to Cilfynydd', 'Melksham to Hinkley Point', 'Shoreham', 'Hinkley Point to Seabank', 'IFA2', 'Cardiff', 'Chilling to Lovedean', 'Nursling to Chilling', 'Brighton', 'Southampton', 'Mannington to Nursling', 'Marchwood', 'Rampion', 'Hinkley Point C', 'Hinkley Point to Exeter', 'Chickerell to Mannington', 'South West solar', 'Exeter to Chickerell', 'Exeter', 'Cottam', 'Ratcliffe-on-Soar', 'Aberthaw B']
+cancel, focus [False, True]
+row 0 West Burton to Bicker Fen West Burton to Bicker Fen 0
+card ['West Burton to Bicker Fen', False]
+exit [True, '']
+row 46 Elstree to Barking Elstree to Barking 0
+card ['Elstree to Barking', False]
+exit [True, '']
+row 91 Aberthaw B Shoreham 0
+card ['Shoreham', False]
+exit [True, '']
+zoom then pan {'x': -1, 'z': 14, 's': 8.293947711156212} {'x': -1, 'z': 11.375041389102186, 's': 11.195658367479046} {'x': 3.0009795341839682, 'z': 11.375041389102186, 's': 11.195658367479046}
+settings True
+pins storage/count ['0', 0]
+pins storage/count ['1', 0]
+settings exit True menuBtn
+844 B 24 {'labels': 11, 'overlap': [], 'controls': [], 'pinOverlap': [], 'zero': 6, 'low': [["Connah's Quay", 4, 15.5]], 'closedNearActive': [], 'largest': 19}
+844 B 57 {'labels': 2, 'overlap': [], 'controls': [], 'pinOverlap': [], 'zero': 16, 'low': [["Connah's Quay", 4, 15.5], ['Robin Rigg', 2, 15.353553390593273]], 'closedNearActive': ['Fiddlers Ferry'], 'largest': 29}
+844 B 112 {'labels': 1, 'overlap': [], 'controls': [], 'pinOverlap': [], 'zero': 33, 'low': [['Neart na Gaoithe', 7, 15.661437827766148], ["Connah's Quay", 4, 15.5]], 'closedNearActive': ['Ratcliffe-on-Soar', 'Cottam', 'Fiddlers Ferry', 'Ferrybridge C', 'Aberthaw B'], 'largest': 102}
+zoom then pan {'x': -1, 'z': 14, 's': 5.69478804111078} {'x': -1, 'z': 14, 's': 5.827134915186211} {'x': 22.168545428415747, 'z': 14, 's': 5.827134915186211}
+settings True
+pins storage/count ['0', 0]
+pins storage/count ['1', 1]
+settings exit True menuBtn
+390 B 24 {'labels': 5, 'overlap': [], 'controls': [], 'pinOverlap': [], 'zero': 2, 'low': [["Connah's Quay", 4, 15.5]], 'closedNearActive': [], 'largest': 7}
+390 B 57 {'labels': 14, 'overlap': [], 'controls': [], 'pinOverlap': [], 'zero': 6, 'low': [["Connah's Quay", 4, 15.5], ['Robin Rigg', 2, 15.353553390593273]], 'closedNearActive': [], 'largest': 16}
+390 B 112 {'labels': 14, 'overlap': [], 'controls': [], 'pinOverlap': [], 'zero': 27, 'low': [['Neart na Gaoithe', 7, 15.661437827766148], ["Connah's Quay", 4, 15.5]], 'closedNearActive': [], 'largest': 30}
+zoom then pan {'x': -1, 'z': 14, 's': 12.324105401788456} {'x': -1, 'z': 9.331234752316485, 's': 16.635802222099144} {'x': 2.983504920007266, 'z': 9.331234752316485, 's': 16.635802222099144}
+settings True
+pins storage/count ['0', 0]
+pins storage/count ['1', 0]
+settings exit True menuBtn
+1280 B 24 {'labels': 13, 'overlap': [], 'controls': [], 'pinOverlap': [], 'zero': 5, 'low': [["Connah's Quay", 4, 15.5]], 'closedNearActive': [], 'largest': 10}
+1280 B 57 {'labels': 32, 'overlap': [], 'controls': [], 'pinOverlap': [], 'zero': 15, 'low': [["Connah's Quay", 4, 15.5], ['Robin Rigg', 2, 15.353553390593273]], 'closedNearActive': [], 'largest': 20}
+1280 B 112 {'labels': 9, 'overlap': [], 'controls': [], 'pinOverlap': [], 'zero': 33, 'low': [['Neart na Gaoithe', 7, 15.661437827766148], ["Connah's Quay", 4, 15.5]], 'closedNearActive': ['Fiddlers Ferry'], 'largest': 22}
+tab 1 <button class="ap" tabindex="0" style="left: 768.156px; top: 445.825px; --size: 24px; --to
+largest 16 ['Seabank', 'Melksham to Seabank', 'Iron Acton battery', 'Walham to Melksham', 'Bristol', 'Melksham to Hinkley Point', 'Hinkley Point to Seabank', 'Walham to Cilfynydd', 'Uskmouth battery', 'Seabank to Cilfynydd', 'Severn Power', 'Cardiff', 'Wessex solar', 'Hinkley Point C', 'Hinkley Point to Exeter', 'Cilfynydd to Swansea North', 'Mannington to Nursling', 'Chickerell to Mannington', 'South West solar', 'Exeter to Chickerell', 'Exeter', 'Aberthaw B']
+cancel, focus [False, True]
+row 0 Seabank Seabank 0
+card ['Seabank', False]
+exit [True, '']
+row 11 Cardiff Cardiff 0
+card ['Cardiff', False]
+exit [True, '']
+row 21 Aberthaw B Aberthaw B 0
+card ['Aberthaw B', False]
+exit [True, '']
+zoom then pan {'x': -1, 'z': 14, 's': 11.681616494586216} {'x': -1, 'z': 9.562569967291793, 's': 15.76853291194232} {'x': 11.98464487111113, 'z': 9.562569967291793, 's': 15.76853291194232}
+settings True
+pins storage/count ['0', 0]
+pins storage/count ['1', 30]
+settings exit True menuBtn

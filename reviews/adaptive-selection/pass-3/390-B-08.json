@@ -1,0 +1,45 @@
+{
+  "x": 191.5000000000003,
+  "y": 413.8639214369396,
+  "under": "<canvas id=\"c\" tabindex=\"0\" role=\"img\" aria-label=\"3D map of the GB electricity system. Use the",
+  "camera": [
+    [
+      29.877912403114024,
+      46.09639873905072,
+      68.35807124645854
+    ],
+    [
+      0.5906918641842758,
+      0,
+      36.95137233691805
+    ]
+  ],
+  "layers": {
+    "off": 1,
+    "on": 1,
+    "nuc": 1,
+    "gas": 1,
+    "bio": 1,
+    "hyd": 1,
+    "sol": 1,
+    "bat": 1,
+    "ic": 1,
+    "coal": 1
+  },
+  "scenario": "live",
+  "replay": null,
+  "pins": true,
+  "utc": "2026-12-27T01:04:57.087851+00:00",
+  "build": "B",
+  "width": 390,
+  "task": 8,
+  "intended": "Iron Acton battery",
+  "cards": [
+    "Iron Acton battery"
+  ],
+  "extra": 0,
+  "seconds": 1.3454291309999462,
+  "abandoned": false,
+  "timeout": false,
+  "correct": true
+}

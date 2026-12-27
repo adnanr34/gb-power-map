@@ -1,0 +1,3 @@
+390 ['Heysham to Penwortham', False]
+[False, 'Penwortham to Deeside', 'Penwortham to Deeside']
+1280 ['Penwortham to Deeside', False]

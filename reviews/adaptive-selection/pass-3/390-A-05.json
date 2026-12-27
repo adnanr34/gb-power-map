@@ -1,0 +1,45 @@
+{
+  "x": 191.49999999999966,
+  "y": 416.4402493740849,
+  "under": "<div class=\"lb city\" style=\"display: block; transform: translate(149px, 397px);\">Canterbury</di",
+  "camera": [
+    [
+      51.0713743996771,
+      46.09639873905072,
+      72.24520051632595
+    ],
+    [
+      21.784153860747328,
+      0,
+      40.83850160678543
+    ]
+  ],
+  "layers": {
+    "off": 1,
+    "on": 1,
+    "nuc": 1,
+    "gas": 1,
+    "bio": 1,
+    "hyd": 1,
+    "sol": 1,
+    "bat": 1,
+    "ic": 1,
+    "coal": 1
+  },
+  "scenario": "live",
+  "replay": null,
+  "pins": null,
+  "utc": "2026-12-27T01:01:20.701018+00:00",
+  "build": "A",
+  "width": 390,
+  "task": 5,
+  "intended": "Cleve Hill solar & battery",
+  "cards": [
+    "Canterbury"
+  ],
+  "extra": 0,
+  "seconds": 0.7022741969999515,
+  "abandoned": false,
+  "timeout": false,
+  "correct": false
+}

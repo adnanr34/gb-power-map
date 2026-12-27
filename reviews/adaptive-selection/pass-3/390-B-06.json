@@ -1,0 +1,45 @@
+{
+  "x": 191.50000000000014,
+  "y": 414.9608450094535,
+  "under": "<canvas id=\"c\" tabindex=\"0\" role=\"img\" aria-label=\"3D map of the GB electricity system. Use the",
+  "camera": [
+    [
+      34.96991761054902,
+      46.09639873905072,
+      31.740658909540528
+    ],
+    [
+      5.682697071619263,
+      0,
+      0.3339600000000118
+    ]
+  ],
+  "layers": {
+    "off": 1,
+    "on": 1,
+    "nuc": 1,
+    "gas": 1,
+    "bio": 1,
+    "hyd": 1,
+    "sol": 1,
+    "bat": 1,
+    "ic": 1,
+    "coal": 1
+  },
+  "scenario": "live",
+  "replay": null,
+  "pins": true,
+  "utc": "2026-12-27T01:04:27.092033+00:00",
+  "build": "B",
+  "width": 390,
+  "task": 6,
+  "intended": "Newcastle",
+  "cards": [
+    "Newcastle"
+  ],
+  "extra": 0,
+  "seconds": 0.9925157229999968,
+  "abandoned": false,
+  "timeout": false,
+  "correct": true
+}

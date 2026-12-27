@@ -1,0 +1,6 @@
+first 10 148 10 ['Pembroke', True, '1']
+card ['Pembroke', False]
+middle 10 148 84 ['Sundon to Elstree', True, '1']
+card ['Sundon to Elstree', False]
+last 10 148 157 ['Aberthaw B', True, '1']
+card ['Aberthaw B', False]

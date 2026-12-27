@@ -1,6 +1,8 @@
 # Review evidence
 
-[Validation 01 and pending decision](adaptive-selection/validation/README.md) · [Current handover](adaptive-selection/validation/HANDOVER.md)
+[Pass three report](adaptive-selection/pass-3/README.md) · [Current handover](adaptive-selection/pass-3/HANDOVER.md)
+
+[Validation 01 and pending decision](adaptive-selection/validation/README.md) · [Earlier handover](adaptive-selection/validation/HANDOVER.md)
 
 [Adaptive Selection · Concept C](adaptive-selection/pass-2/README.md) · [Pass one](adaptive-selection/pass-2/pass-1/original/README.md) · [Pass two](adaptive-selection/pass-2/pass-2/original/README.md) · [Inventory](adaptive-selection/pass-2/FILES.md) · [Handover](adaptive-selection/pass-2/HANDOVER.md)
 

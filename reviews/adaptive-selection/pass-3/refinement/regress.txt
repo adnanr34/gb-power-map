@@ -1,0 +1,21 @@
+390 Heysham to Penwortham 88.45625168059435 449.43392078782665 ['Preston', None, None]
+options ['Heysham to Penwortham\n400 kV line', 'Preston\nCity']
+opened Heysham to Penwortham
+390 Penwortham to Deeside 153.05095098970986 431.5879034502657 ['Manchester', None, None]
+options ['Penwortham to Deeside\n400 kV line', 'Liverpool\nCity', 'Capenhurst batteries\nBattery storage', 'Manchester\nCity', 'Fiddlers Ferry\nCoal (all closed) · Closed']
+opened Penwortham to Deeside
+390 Penwortham to Stalybridge 199 390.5309340244453 ['Manchester', None, None]
+options ['Penwortham to Stalybridge\n400 kV line', 'Manchester\nCity']
+opened Penwortham to Stalybridge
+1280 Wessex solar 882.8872901046464 628.2362240604762 ['Southampton', 'Choose · Wessex solar +1', None]
+options ['Wessex solar\nSolar', 'Southampton\nCity']
+opened Wessex solar
+1280 Glasgow 434.7614373198819 264.4878556148228 ['c', 'Glasgow', 'Glasgow']
+opened Glasgow
+1280 Penwortham to Deeside 646.7683889731711 429.95188810413083 ['c', None, 'Penwortham to Deeside']
+opened Penwortham to Deeside
+1280 Thurrock battery 641.9999999999999 390.55893821552064 ['c', 'Thurrock battery', 'Thurrock battery']
+opened Thurrock battery
+1280 Penwortham to Stalybridge 642 371.06723604212823 ['Manchester', 'Choose · Penwortham to Stalybridge +1', 'Thurrock battery']
+options ['Penwortham to Stalybridge\n400 kV line', 'Manchester\nCity']
+opened Penwortham to Stalybridge

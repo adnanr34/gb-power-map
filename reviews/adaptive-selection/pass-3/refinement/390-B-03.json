@@ -1,0 +1,45 @@
+{
+  "x": 223.6227011555333,
+  "y": 486.99076317529375,
+  "under": "<canvas id=\"c\" tabindex=\"0\" role=\"img\" aria-label=\"3D map of the GB electricity system. Use the",
+  "camera": [
+    [
+      57.574441077859554,
+      92.19279747810144,
+      76.81339781908103
+    ],
+    [
+      -1,
+      0,
+      14
+    ]
+  ],
+  "layers": {
+    "off": 1,
+    "on": 1,
+    "nuc": 1,
+    "gas": 1,
+    "bio": 1,
+    "hyd": 1,
+    "sol": 1,
+    "bat": 1,
+    "ic": 1,
+    "coal": 1
+  },
+  "scenario": "live",
+  "replay": null,
+  "pins": true,
+  "utc": "2026-12-27T01:11:55.773957+00:00",
+  "build": "B",
+  "width": 390,
+  "task": 3,
+  "intended": "Sheffield",
+  "cards": [
+    "Sheffield"
+  ],
+  "extra": 1,
+  "seconds": 1.3641057849999925,
+  "abandoned": false,
+  "timeout": false,
+  "correct": true
+}

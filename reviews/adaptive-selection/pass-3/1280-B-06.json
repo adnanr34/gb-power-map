@@ -1,0 +1,49 @@
+{
+  "x": 638.25,
+  "y": 392.0737867388187,
+  "under": "<canvas id=\"c\" tabindex=\"0\" role=\"img\" aria-label=\"3D map of the GB electricity system. Use the",
+  "camera": [
+    [
+      -13.142381118801502,
+      46.09639873905072,
+      38.93109013185033
+    ],
+    [
+      5.682697071619263,
+      0,
+      0.3339600000000118
+    ]
+  ],
+  "layers": {
+    "off": 1,
+    "on": 1,
+    "nuc": 1,
+    "gas": 1,
+    "bio": 1,
+    "hyd": 1,
+    "sol": 1,
+    "bat": 1,
+    "ic": 1,
+    "coal": 1
+  },
+  "scenario": "live",
+  "replay": null,
+  "pins": true,
+  "hover": [
+    "Newcastle",
+    "Stella West to Hawthorn Pit, 4 nearby. Choose a place. Arrow keys browse pins"
+  ],
+  "utc": "2026-12-27T01:10:38.766975+00:00",
+  "build": "B",
+  "width": 1280,
+  "task": 6,
+  "intended": "Newcastle",
+  "cards": [
+    "Newcastle"
+  ],
+  "extra": 1,
+  "seconds": 1.4789379359999657,
+  "abandoned": false,
+  "timeout": false,
+  "correct": true
+}

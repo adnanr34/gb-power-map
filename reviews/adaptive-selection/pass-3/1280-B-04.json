@@ -1,0 +1,49 @@
+{
+  "x": 788.5372674728446,
+  "y": 455.83842230535805,
+  "under": "<div class=\"lb city\" style=\"display: block; transform: translate(698px, 444px);\">Birmingham</di",
+  "camera": [
+    [
+      -38.65015638084153,
+      92.19279747810144,
+      91.19426026370064
+    ],
+    [
+      -1,
+      0,
+      14
+    ]
+  ],
+  "layers": {
+    "off": 1,
+    "on": 1,
+    "nuc": 1,
+    "gas": 1,
+    "bio": 1,
+    "hyd": 1,
+    "sol": 1,
+    "bat": 1,
+    "ic": 1,
+    "coal": 1
+  },
+  "scenario": "live",
+  "replay": null,
+  "pins": true,
+  "hover": [
+    "Sheffield",
+    "Nottingham, 10 nearby. Choose a place. Arrow keys browse pins"
+  ],
+  "utc": "2026-12-27T01:10:04.834691+00:00",
+  "build": "B",
+  "width": 1280,
+  "task": 4,
+  "intended": "Ratcliffe to Enderby",
+  "cards": [
+    "Ratcliffe to Enderby"
+  ],
+  "extra": 1,
+  "seconds": 0.9539345229995888,
+  "abandoned": false,
+  "timeout": false,
+  "correct": true
+}

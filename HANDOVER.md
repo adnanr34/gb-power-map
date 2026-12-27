@@ -1,6 +1,6 @@
 # GB Power Map handover
 
-For Adaptive Selection read [validation 01](reviews/adaptive-selection/validation/README.md) and its [full handover](reviews/adaptive-selection/validation/HANDOVER.md). Automated checks completed. Human accuracy is unverified. Retrieve evidence from GitHub without attachments.
+For Adaptive Selection read the [pass-three report](reviews/adaptive-selection/pass-3/README.md) and [current protocol](reviews/adaptive-selection/pass-3/HANDOVER.md). Retrieve evidence directly. Keep the scored patch and subsequent correction separate. Human validation is pending.
 
 Follow the owner’s current task and [TEAM workflow](TEAM.md#release-workflow). Continue work in place when possible. The planning brief below applies only when planning. A handover grants no permission to edit, post, merge or publish.
 

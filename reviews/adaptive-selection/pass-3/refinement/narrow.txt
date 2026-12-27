@@ -1,0 +1,6 @@
+320 B {'camera': [51.066169846986256, 81.94915331386794, 69.83413139473868], 'groups': 9, 'overControls': [], 'labels': 0}
+settings {'x': 10, 'y': 94, 'width': 300, 'height': 464}
+exit True menuBtn
+844 B {'camera': [51.066169846986256, 81.94915331386794, 69.83413139473868], 'groups': 10, 'overControls': [], 'labels': 0}
+settings {'x': 237, 'y': 70, 'width': 400, 'height': 308}
+exit True menuBtn

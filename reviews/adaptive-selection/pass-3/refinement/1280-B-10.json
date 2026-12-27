@@ -1,0 +1,49 @@
+{
+  "x": 638.25,
+  "y": 380.9299727419616,
+  "under": "<canvas id=\"c\" tabindex=\"0\" role=\"img\" aria-label=\"3D map of the GB electricity system. Use the",
+  "camera": [
+    [
+      9.916211890520817,
+      19.755599459593164,
+      54.46920300531727
+    ],
+    [
+      17.98410254355828,
+      0,
+      37.92757580595284
+    ]
+  ],
+  "layers": {
+    "off": 1,
+    "on": 1,
+    "nuc": 1,
+    "gas": 1,
+    "bio": 1,
+    "hyd": 1,
+    "sol": 1,
+    "bat": 1,
+    "ic": 1,
+    "coal": 1
+  },
+  "scenario": "live",
+  "replay": null,
+  "pins": false,
+  "hover": [
+    "Coryton",
+    null
+  ],
+  "utc": "2026-12-27T01:13:16.974279+00:00",
+  "build": "B",
+  "width": 1280,
+  "task": 10,
+  "intended": "Coryton",
+  "cards": [
+    "Coryton"
+  ],
+  "extra": 0,
+  "seconds": 0.685636293999778,
+  "abandoned": false,
+  "timeout": false,
+  "correct": true
+}

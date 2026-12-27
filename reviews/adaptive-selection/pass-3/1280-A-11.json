@@ -1,0 +1,49 @@
+{
+  "x": 638.2499999999997,
+  "y": 378.34979188191954,
+  "under": "<canvas id=\"c\" tabindex=\"0\" role=\"img\" aria-label=\"3D map of the GB electricity system. Use the",
+  "camera": [
+    [
+      7.197021860728494,
+      19.755599459593164,
+      59.1800172220503
+    ],
+    [
+      15.264912513765957,
+      0,
+      42.638390022685876
+    ]
+  ],
+  "layers": {
+    "off": 1,
+    "on": 1,
+    "nuc": 1,
+    "gas": 1,
+    "bio": 1,
+    "hyd": 1,
+    "sol": 1,
+    "bat": 1,
+    "ic": 1,
+    "coal": 1
+  },
+  "scenario": "live",
+  "replay": null,
+  "pins": null,
+  "hover": [
+    "Bolney to Rowdown",
+    null
+  ],
+  "utc": "2026-12-27T01:09:26.454059+00:00",
+  "build": "A",
+  "width": 1280,
+  "task": 11,
+  "intended": "Bolney to Rowdown",
+  "cards": [
+    "Bolney to Rowdown"
+  ],
+  "extra": 0,
+  "seconds": 0.7800470239999413,
+  "abandoned": false,
+  "timeout": false,
+  "correct": true
+}
