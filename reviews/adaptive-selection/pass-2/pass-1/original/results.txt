@@ -1,0 +1,33 @@
+../review/audit-390-105 [{'site': [258, 210, 88, 170, 257], 'city': [67, 0, 13, 54, 67], 'line': [252, 21, 61, 189, 246]}, 29]
+../review/audit-390-32 [{'site': [23, 23, 23, 0, 23], 'city': [15, 0, 14, 1, 15], 'line': [14, 5, 14, 0, 14]}, 16]
+../review/audit-1366-105 [{'site': [502, 460, 326, 176, 502], 'city': [153, 0, 97, 56, 153], 'line': [463, 240, 270, 182, 452]}, 61]
+../review/audit-1366-32 [{'site': [120, 109, 115, 5, 120], 'city': [55, 0, 40, 15, 55], 'line': [130, 31, 101, 29, 130]}, 61]
+document.querySelectorAll('.ap') True
+!document.querySelector('.ap') & True
+339.171875 419.40625 8
+[['pointerdown', 'lite', 339.171875, 419.40625, False], ['pointerup', 'lite', 339.171875, 419.40625, False], ['click', '', 339, 419, True]]
+document.querySelector('#nearby' True
+!document.querySelector('#nearby True
+[['pointerdown', 'lite', 339.171875, 419.40625, False], ['pointerup', 'lite', 339.171875, 419.40625, False], ['click', '', 339, 419, True], ['close', 'nearby', None, None, False], ['click', '', 0, 0, False]]
+document.querySelector('#nearby' True
+!document.getElementById('card') True
+__W().state.scen!=='live' True
+!document.getElementById('rp').h True
+!document.querySelector('.ap .fu True
+document.querySelectorAll('.ap') True
+!document.querySelector('.ap') & True
+828.1875 422.390625 7
+!!document.querySelector('.ap.ho True
+[['pointerdown', 'lite', 828.1875, 422.390625, False], ['pointerup', 'lite', 828.1875, 422.390625, False], ['click', 'lite', 828, 422, True]]
+document.querySelector('#nearby' True
+!document.querySelector('#nearby True
+[['pointerdown', 'lite', 828.1875, 422.390625, False], ['pointerup', 'lite', 828.1875, 422.390625, False], ['click', 'lite', 828, 422, True], ['close', 'nearby', None, None, False], ['click', '', 0, 0, False]]
+document.querySelector('#nearby' True
+!document.getElementById('card') True
+__W().state.scen!=='live' True
+!document.getElementById('rp').h True
+!document.querySelector('.ap .fu True
+390 True [308.046875, 490.84375] Drax
+390 False [43.34375, 588.75] Feckenham – Walham
+1366 True [808.796875, 372.859375] Drax
+1366 False [987.578125, 297.296875] Hornsea 1 & 2

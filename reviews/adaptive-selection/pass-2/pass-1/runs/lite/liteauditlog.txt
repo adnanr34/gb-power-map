@@ -1,0 +1,25 @@
+document.querySelectorAll('.ap') True
+!document.querySelector('.ap') & True
+339.171875 419.40625 8
+[['pointerdown', 'lite', 339.171875, 419.40625, False], ['pointerup', 'lite', 339.171875, 419.40625, False], ['click', '', 339, 419, True]]
+document.querySelector('#nearby' True
+!document.querySelector('#nearby True
+[['pointerdown', 'lite', 339.171875, 419.40625, False], ['pointerup', 'lite', 339.171875, 419.40625, False], ['click', '', 339, 419, True], ['close', 'nearby', None, None, False], ['click', '', 0, 0, False]]
+document.querySelector('#nearby' True
+!document.getElementById('card') True
+__W().state.scen!=='live' True
+!document.getElementById('rp').h True
+!document.querySelector('.ap .fu True
+document.querySelectorAll('.ap') True
+!document.querySelector('.ap') & True
+828.1875 422.390625 7
+!!document.querySelector('.ap.ho True
+[['pointerdown', 'lite', 828.1875, 422.390625, False], ['pointerup', 'lite', 828.1875, 422.390625, False], ['click', 'lite', 828, 422, True]]
+document.querySelector('#nearby' True
+!document.querySelector('#nearby True
+[['pointerdown', 'lite', 828.1875, 422.390625, False], ['pointerup', 'lite', 828.1875, 422.390625, False], ['click', 'lite', 828, 422, True], ['close', 'nearby', None, None, False], ['click', '', 0, 0, False]]
+document.querySelector('#nearby' True
+!document.getElementById('card') True
+__W().state.scen!=='live' True
+!document.getElementById('rp').h True
+!document.querySelector('.ap .fu True

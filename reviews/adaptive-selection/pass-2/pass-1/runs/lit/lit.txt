@@ -1,0 +1,13 @@
+document.querySelectorAll('.ap') True
+!document.querySelector('.ap') & True
+339.171875 419.40625 8
+document.querySelector('#nearby' False
+Traceback (most recent call last):
+  File "/workspace/adaptive/../review/lite.py", line 24, in <module>
+    smoke(p,W)
+  File "/workspace/review/smoke.py", line 23, in smoke
+    check("document.querySelector('#nearby').open")
+  File "/workspace/review/smoke.py", line 5, in check
+    assert result
+           ^^^^^^
+AssertionError

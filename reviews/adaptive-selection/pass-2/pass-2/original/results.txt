@@ -1,0 +1,65 @@
+TRIAL 390 105 [{'site': [258, 210, 118, 140, 257], 'city': [67, 0, 23, 44, 67], 'line': [252, 21, 85, 164, 246]}, 33]
+390 105 groups, largest, label collisions [33, 13, 0]
+390 105 Drax chooser [True, 'Drax']
+390 105 Coalburn battery direct [True, 'Coalburn battery']
+390 105 Manchester direct [True, 'Manchester']
+390 105 Birmingham direct [True, 'Birmingham']
+390 105 Ferrybridge to Drax direct [True, 'Ferrybridge to Drax']
+390 105 Feckenham to Walham direct [True, 'Feckenham to Walham']
+TRIAL 390 32 [{'site': [23, 23, 23, 0, 23], 'city': [15, 0, 15, 0, 15], 'line': [14, 5, 14, 0, 14]}, 10]
+390 32 groups, largest, label collisions [10, 1, 0]
+390 32 Heysham 1 & 2 direct [True, 'Heysham 1 & 2']
+390 32 Preston direct [True, 'Preston']
+390 32 Manchester direct [True, 'Manchester']
+390 32 Heysham to Penwortham unavailable [88.45625168059435, 449.43392078782665, '']
+390 replay 0 ['2026-12-19T00:00:00Z', 0, 10]
+390 replay 2 ['2026-12-19T00:10:00Z', 0, 10]
+TRIAL 1366 105 [{'site': [502, 460, 366, 136, 502], 'city': [153, 0, 109, 44, 153], 'line': [463, 240, 257, 196, 452]}, 60]
+1366 105 groups, largest, label collisions [60, 12, 0]
+1366 105 Drax direct [True, 'Drax']
+1366 105 Coalburn battery direct [True, 'Coalburn battery']
+1366 105 Manchester direct [True, 'Manchester']
+1366 105 Birmingham direct [True, 'Birmingham']
+1366 105 Ferrybridge to Drax direct [True, 'Ferrybridge to Drax']
+1366 105 Feckenham to Walham direct [True, 'Feckenham to Walham']
+TRIAL 1366 32 [{'site': [120, 109, 115, 5, 120], 'city': [55, 0, 40, 15, 55], 'line': [130, 31, 109, 21, 130]}, 41]
+1366 32 groups, largest, label collisions [41, 5, 0]
+1366 32 Heysham 1 & 2 direct [True, 'Heysham 1 & 2']
+1366 32 Preston direct [True, 'Preston']
+1366 32 Manchester direct [True, 'Manchester']
+1366 32 Heysham to Penwortham chooser [True, 'Heysham to Penwortham']
+1366 replay 0 ['2026-12-19T00:00:00Z', 101.62516710896739, 41]
+1366 replay 2 ['2026-12-19T00:10:00Z', 126.76200624441182, 41]
+document.querySelectorAll('.ap') True
+!document.querySelector('.ap') & True
+339.171875 419.40625 9
+[['pointerdown', 'lite', 339.171875, 419.40625, False], ['pointerup', 'lite', 339.171875, 419.40625, False], ['click', '', 339, 419, True]]
+document.querySelector('#nearby' True
+document.querySelectorAll('#near True
+!document.querySelector('#nearby True
+!document.querySelector('#nearby True
+[['pointerdown', 'lite', 339.171875, 419.40625, False], ['pointerup', 'lite', 339.171875, 419.40625, False], ['click', '', 339, 419, True], ['pointerdown', '', 194.99000549316406, 545, True], ['pointerup', '', 194.99000549316406, 545, True], ['click', '', 194, 545, True], ['close', 'nearby', None, None, False], ['click', '', 0, 0, False]]
+document.querySelector('#nearby' True
+!document.getElementById('card') True
+__W().state.scen!=='live' True
+!document.getElementById('rp').h True
+!document.querySelector('.ap .fu True
+document.querySelectorAll('.ap') True
+!document.querySelector('.ap') & True
+828.1875 422.390625 7
+!!document.querySelector('.ap.ho True
+[['pointerdown', 'lite', 828.1875, 422.390625, False], ['pointerup', 'lite', 828.1875, 422.390625, False], ['click', 'lite', 828, 422, True]]
+document.querySelector('#nearby' True
+document.querySelectorAll('#near True
+!document.querySelector('#nearby True
+!document.querySelector('#nearby True
+[['pointerdown', 'lite', 828.1875, 422.390625, False], ['pointerup', 'lite', 828.1875, 422.390625, False], ['click', 'lite', 828, 422, True], ['pointerdown', '', 683, 548, True], ['pointerup', '', 683, 548, True], ['click', '', 683, 548, True], ['close', 'nearby', None, None, False], ['click', '', 0, 0, False]]
+document.querySelector('#nearby' True
+!document.getElementById('card') True
+__W().state.scen!=='live' True
+!document.getElementById('rp').h True
+!document.querySelector('.ap .fu True
+390 replay 0 ['2026-12-19T00:00:00Z', 185.19531149868382, 46]
+390 replay 2 ['2026-12-19T00:10:00Z', 228.8631823924295, 42]
+1366 replay 0 ['2026-12-19T00:00:00Z', 333.1773268908722, 83]
+1366 replay 2 ['2026-12-19T00:10:00Z', 404.91591965110865, 85]
