@@ -195,7 +195,7 @@ function gkLand(g,x,z,sc,{Y,sea,out,fade,clear,keep,facets,apron}){
   else if(HB[n]>=80){const o=out(u,v),k=town(px,pz,clamp((o-60)/400,0,1))*(1-gkEase(clamp((o-60)/fade,0,1)));y=belowTowns(n,y+(Y-y)*k,HY[n])}
   if(y!==HY[n]){old.set(n,HY[n]);HY[n]=y;P.setY(n,y)}
  }
- P.needsUpdate=true;TERG.computeVertexNormals();
+ P.needsUpdate=true;
  const was=(px,pz)=>{const i=Math.floor((px-HM.x0)/HST),j=Math.floor((pz-HM.z0)/HST),u=(px-HM.x0)/HST-i,v=(pz-HM.z0)/HST-j,h=(a,b)=>{const n=hIdx(a,b);return old.has(n)?old.get(n):HY[n]};return h(i,j)*(1-u)*(1-v)+h(i+1,j)*u*(1-v)+h(i,j+1)*(1-u)*v+h(i+1,j+1)*u*v};
  siteHouses((px,pz)=>clear(...local(px,pz)),(px,pz)=>{const e=groundY(px,pz)-was(px,pz);return Math.abs(e)>1e-4?e:0});
  SITE_KEEP.push((px,pz)=>{const[u,v]=local(px,pz);return u>keep[0]&&u<keep[1]&&v>keep[2]&&v<keep[3]});
@@ -226,7 +226,7 @@ function gkSimple(D,g,x,z,sc,em){return gkTint(D,()=>{
 const gkMat={};
 function gkPaint(D){
  const[x0,x1,z0,z1]=D.box,W=x1-x0,H=z1-z0,N=Q.lvl>=2?640:1280,q=N/W,cv=document.createElement('canvas'),R=siteRnd;cv.width=N;cv.height=Math.round(H*q);
- const c=cv.getContext('2d');c.setTransform(q,0,0,q,-x0*q,-z0*q);c.lineCap=c.lineJoin='round';const b=siteBrush(c,q),Y=D.yard||D.edge,line=(P,w,col)=>{b.line(P,50);b.stroke(col,w)};
+ const c=paintLater(cv);c.setTransform(q,0,0,q,-x0*q,-z0*q);c.lineCap=c.lineJoin='round';const b=siteBrush(c,q),Y=D.yard||D.edge,line=(P,w,col)=>{b.line(P,50);b.stroke(col,w)};
  b.soft('rgba(138,160,84,.92)',70,()=>c.fillRect(x0+130,z0+130,W-260,H-260));
  for(let i=0;i<500;i++){c.fillStyle=['rgba(96,128,58,.24)','rgba(176,184,104,.26)','rgba(120,150,70,.26)'][i%3];c.beginPath();c.ellipse(x0+W*R(i+.1),z0+H*R(i+.6),16+40*R(i),8+20*R(i+.3),R(i)*3,0,6.283);c.fill()}
  if(D.paint)D.paint(c,b);
@@ -247,16 +247,17 @@ function gkFar(K,D){
  for(const[x,z,H,r]of D.stacks){K.tube(x,0,z,r,r,H,C.metal,10,0,true);for(const y of[H-92,H-34])K.tube(x,y-6,z,r+17,r+17,8,C.shade,10)}
  for(const[x,z,q]of D.wood)K.add(new THREE.IcosahedronGeometry(33*q,0).translate(x,K.land(x,z)+44*q,z),0x5d8a3c,-1);
 }
-function gkPrepare(s,parts,D){
+async function gkPrepare(s,parts,D){
  const bands=merge(D.stacks.map(([x,z,H,r])=>new THREE.CylinderGeometry(r+1.6,r+1.6,46,28).translate(x,H-119,z)));bands.scale(.001,.001,.001);parts.push(['fuel',bands]);
  // trees keep clear of the line that leaves for the grid
  D.wood=[];const n=NI[s.n],f=s.sc/1000,loc=(x,z)=>{const v=s.group.worldToLocal(new THREE.Vector3(x,s.group.position.y,z));return[v.x/f,v.z/f]},[ax,az]=loc(...joinStart(s,n)),[bx,bz]=loc(n.x,n.z),L=Math.hypot(bx-ax,bz-az)||1;
  const clear=(x,z)=>{const t=clamp(((x-ax)*(bx-ax)+(z-az)*(bz-az))/L/L,0,1);return Math.hypot(ax+(bx-ax)*t-x,az+(bz-az)*t-z)<75};
  const layer=lv=>K=>gkTint(D,()=>{const T=K.tree;K.tree=(x,z,q,t)=>{if(clear(x,z))return;D.wood.push([x,z,q]);T(x,z,q,t)};D.draw(K,lv);if(lv===1)for(const[x,z,a]of D.lamps)K.lamp(x,z,a)});
  const p=sitePlace(s,gkSolid(D),[['buildings',24,layer(1),true],['equipment',14,layer(2),false]]),low=p.land,rise=gkRise(D),beach=gkBeach(D,f);p.land=(x,z)=>{const b=beach(x,z);return b===undefined?low(x,z)+rise(x,z):Math.max(low(x,z)+(D.shore[3]?26:0),p.sea+b)};
- const g=siteGroup(p,s.name+' site'),[x0,x1,z0,z1]=D.box,ground=new THREE.Mesh(siteSheet(p.land,x0,z0,x1-x0,z1-z0,D.fine||54,D.fine||50,3,y=>y<p.sea-(D.shore&&D.shore[3]?66:30)),gkPaint(D));ground.receiveShadow=true;ground.renderOrder=-2;g.add(ground);
+ await stepRest();const paint=gkPaint(D),painted=paintAll();await stepRest();
+ const g=siteGroup(p,s.name+' site'),[x0,x1,z0,z1]=D.box,ground=new THREE.Mesh(siteSheet(p.land,x0,z0,x1-x0,z1-z0,D.fine||54,D.fine||50,3,y=>y<p.sea-(D.shore&&D.shore[3]?66:30)),paint);ground.receiveShadow=true;ground.renderOrder=-2;g.add(ground);
  for(const[a,b,c,e]of D.water||[]){const G=siteSheet(()=>p.sea+D.Y/f,a,c,b-a,e-c,24,24,4),P=G.attributes.position,A=[],L=Math.max(b-a,e-c);for(let i=0;i<P.count;i++){const t=b-a>e-c?(P.getX(i)-a)/L:(P.getZ(i)-c)/L;A.push(1,1,1,gkEase(clamp(Math.min(t,1-t)*7,0,1)))}G.setAttribute('color',new THREE.Float32BufferAttribute(A,4));const w=new THREE.Mesh(G,gkWater());w.receiveShadow=true;w.renderOrder=-1;w.name='water';g.add(w)}
- const near=new THREE.Group(),far=new THREE.Group();far.visible=false;g.add(near,far);siteLayer(p,near,layer(0),true);siteLayer(p,far,K=>gkTint(D,()=>gkFar(K,D)),true);p.swap=[near,far,34];if(D.water)p.tick=()=>gkWater().color.setHex(0x2f86ad).multiplyScalar(1-.72*U_NIGHT.value);HEROS.meshes.push(...g.children.filter(o=>o.isMesh),...near.children,...far.children);
+ const near=new THREE.Group(),far=new THREE.Group();far.visible=false;g.add(near,far);await siteLayer(p,near,layer(0),true);await siteLayer(p,far,K=>gkTint(D,()=>gkFar(K,D)),true);await painted;p.swap=[near,far,34];if(D.water)p.tick=()=>gkWater().color.setHex(0x2f86ad).multiplyScalar(1-.72*U_NIGHT.value);HEROS.meshes.push(...g.children.filter(o=>o.isMesh),...near.children,...far.children);
 }
 let gkW=null;const gkWater=()=>gkW=gkW||new THREE.MeshStandardMaterial({color:0x2f86ad,roughness:.22,envMapIntensity:.5,vertexColors:true,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
 function gkStation(key,name,D){GK[name]=D;D.lights=D.lamps.slice(0,7);DRAWN[key]={em:D.stacks.flatMap(([x,z,H,r,n])=>n?[-1,1].map(i=>[x,z+i*r*.46,H]):[[x,z,H]]),lights:D.lights,prepare:(s,parts)=>gkPrepare(s,parts,D)}}

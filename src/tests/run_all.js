@@ -22,7 +22,10 @@ const JOBS={
  ...Object.fromEntries(['adult','student','savvy','keyboard','oldphone','colour'].map(x=>['visitor_'+x,[200,`visitors.js LIVE ${x}`]])),
  joins:[120,'joins.js'],sizes_d:[120,`sizes.js ${D}`],sizes_m:[120,`sizes.js ${M}`],pembroke:[120,'pembroke.js'],staythorpe:[120,'pembroke.js Staythorpe'],marchwood:[120,'pembroke.js Marchwood'],
  shoreham:[120,'pembroke.js Shoreham'],yarmouth:[120,'pembroke.js Yarmouth'],coryton:[120,'pembroke.js Coryton'],langage:[120,'pembroke.js Langage'],
- seabank:[120,'pembroke.js Seabank'],didcot:[120,'pembroke.js Didcot'],saltend:[120,'pembroke.js Saltend'],barford:[120,'pembroke.js Barford']};
+ seabank:[120,'pembroke.js Seabank'],didcot:[120,'pembroke.js Didcot'],saltend:[120,'pembroke.js Saltend'],barford:[120,'pembroke.js Barford'],zoom_swap:[120,'zoom.js swap'],zoom_budget:[120,'zoom.js budget'],
+ zoom_pause:[150,'zoom.js pause'],zoom_pause_slow:[200,'zoom.js pause 4']};
+// these time the page, so they run alone, after the rest
+const ALONE=/^zoom_pause/;
 
 // What went wrong in one test's output. Several scripts finish with exit code 0 after finding a fault, so the words are read too.
 function judge(name,code,text){
@@ -62,7 +65,7 @@ async function main(){
  // the latest saved figures; the last copy will do if they can't be fetched
  try{const b=execFileSync('curl',['-sfL','--max-time','30','https://raw.githubusercontent.com/adnanr34/gb-power-map/data/live.json']);JSON.parse(b);fs.writeFileSync(LIVE,b)}catch{if(!fs.existsSync(LIVE))throw Error('Could not fetch the saved live figures, and there is no earlier copy.');console.log('Using the last copy of the live figures.')}
  const stop=()=>{for(const c of going)c.kill('SIGTERM');console.log('Stopped before the end.');setTimeout(()=>process.exit(130),3000)};process.on('SIGINT',stop);process.on('SIGTERM',stop);
- const t0=Date.now(),todo=[...names],done=[];await Promise.all(Array.from({length:AT_ONCE},async()=>{while(todo.length)done.push(await run(todo.shift()))}));s.close();
+ const t0=Date.now(),todo=names.filter(n=>!ALONE.test(n)),done=[];await Promise.all(Array.from({length:AT_ONCE},async()=>{while(todo.length)done.push(await run(todo.shift()))}));for(const n of names)if(ALONE.test(n))done.push(await run(n));s.close();
  const bad=done.filter(r=>r.bad.length);for(const r of bad)console.log(`\nFAILED ${r.name} (${r.secs} s)  node ${r.cmd.replace('LIVE','out/live.json')}\n  ${r.bad.join('\n  ')}`);
  console.log(`\n${done.length-bad.length} of ${names.length} checks passed in ${Math.round((Date.now()-t0)/6e4)} min.${bad.length?' Logs: src/tests/out/log/':''}`);process.exitCode=bad.length?1:0}
 module.exports={judge};

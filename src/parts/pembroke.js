@@ -29,7 +29,7 @@ function pembrokeGround(g,x,z,w,d){
   let f=clamp((r-.32)/.7,0,1);f=f*f*(3-2*f);
   HY[n]=Y+(HY[n]-Y)*f;P.setY(n,HY[n]);
  }
- P.needsUpdate=true;TERG.computeVertexNormals();g.position.y=Y-.0305;
+ P.needsUpdate=true;g.position.y=Y-.0305;
  // everything added from here on belongs to the simple model, and goes when the detailed one arrives
  g.userData.n0=g.children.length;
  const slab=(u,v,l,b)=>g.add(mesh(box(l*k,.003,b*k),SM.conc2,u*k,.0306,v*k,false));
@@ -42,7 +42,7 @@ function pembrokePaint(){
  // Size the yard once when the station loads. Keep the prototype's phone
  // resolution for high quality, and use a smaller surface on lower settings.
  const N=Q.lvl>=2?512:1024,cv=document.createElement('canvas');cv.width=cv.height=N;
- const c=cv.getContext('2d'),q=N/2600,rnd=PEMB.rnd,TAU=Math.PI*2;c.setTransform(q,0,0,q,1300*q,1150*q);c.lineCap=c.lineJoin='round';
+ const c=paintLater(cv),q=N/2600,rnd=PEMB.rnd,TAU=Math.PI*2;c.setTransform(q,0,0,q,1300*q,1150*q);c.lineCap=c.lineJoin='round';
  const{rect,blobby,line,stroke,soft}=siteBrush(c,q);
  // worn grass, thinning out into the hillside
  for(const[col,b]of[['rgba(136,142,88,.6)',150],['rgba(158,150,108,.75)',46]])soft(col,b,()=>{blobby(PEMB.yard);c.fill()});
@@ -249,13 +249,14 @@ function pembrokeEquipment(K){
 }
 
 // ---------- fitting it into the map ----------
-function preparePembroke(s,parts){
+async function preparePembroke(s,parts){
  // every part of the downloaded model is replaced here. Only the coloured chimney bands go through the shared mesh, so they keep the colour the visitor sees for gas.
  const bands=merge(PEMB.units.flatMap(x=>[new THREE.CylinderGeometry(36.5,37,84,24).translate(x,855,-610)]));bands.scale(.001,.001,.001);
  parts.splice(0,parts.length,['fuel',bands]);
  const p=sitePlace(s,PEMB.solids,[['buildings',24,pembrokeBuildings,true],['equipment',14,pembrokeEquipment,false]]);
  // the painted yard, laid over the land in small squares and left out over the sea
  const geo=siteSheet(p.land,-1300,-1150,2600,2600,52,52,3,low=>low<=-120);
- const g=siteGroup(p,'Pembroke site');const yard=new THREE.Mesh(geo,pembrokePaint());yard.receiveShadow=true;yard.renderOrder=-1;g.add(yard);
- siteLayer(p,g,pembrokeShell,true);HEROS.meshes.push(...g.children);
+ await stepRest();const paint=pembrokePaint(),painted=paintAll();await stepRest();
+ const g=siteGroup(p,'Pembroke site');const yard=new THREE.Mesh(geo,paint);yard.receiveShadow=true;yard.renderOrder=-1;g.add(yard);
+ await siteLayer(p,g,pembrokeShell,true);await painted;HEROS.meshes.push(...g.children);
 }

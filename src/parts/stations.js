@@ -62,26 +62,27 @@ function buildBlobs(terr){
  const tex=new THREE.CanvasTexture(cv);tex.minFilter=THREE.LinearFilter;tex.generateMipmaps=false;
  const by={},v=new THREE.Vector3(),q=new THREE.Quaternion(),yA=new THREE.Vector3(0,1,0),sc=new THREE.Vector3(),m=new THREE.Matrix4();
  const put=(t,a)=>(by[t]=by[t]||[]).push(a),own=new Map(SITES.map(s=>[s.group,s]));
- for(const b of BLOBQ){const s=own.get(b.g);b.g.updateMatrixWorld(true);v.set(b.x,.036,b.z);b.g.localToWorld(v);put(s.t,[v.x,v.y,v.z,b.g.rotation.y,b.w*1.7,b.d*1.7,s.hero])}
+ for(const b of BLOBQ){const s=own.get(b.g);b.g.updateMatrixWorld(true);v.set(b.x,.036,b.z);b.g.localToWorld(v);put(s.t,[v.x,v.y,v.z,b.g.rotation.y,b.w*1.7,b.d*1.7,s.hero&&s])}
  for(const t of turb.on)put('on',[t.x,t.y+.02,t.z,0,.55*t.k,.55*t.k]);
  for(const t of terr.trees){if(isOcc(t.x,t.z))continue;put('land',[t.x,t.top+.02,t.z,0,.34,.34])}
  const mat=new THREE.MeshBasicMaterial({map:tex,color:0x101a0a,transparent:true,opacity:.5,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
  for(const t in by){const L=by[t],im=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),mat,L.length);im.renderOrder=1;im.frustumCulled=false;
-  L.forEach(([x,y,z,r,w,d,hero],i)=>{q.setFromAxisAngle(yA,r);sc.set(w,1,d);m.compose(v.set(x,y,z),q,sc);im.setMatrixAt(i,m);if(hero)BLOB.hero.push([im,i])});
+  L.forEach(([x,y,z,r,w,d,hero],i)=>{q.setFromAxisAngle(yA,r);sc.set(w,1,d);m.compose(v.set(x,y,z),q,sc);im.setMatrixAt(i,m);if(hero)BLOB.hero.push([im,i,hero])});
   if(t==='land')scene.add(im);else{if(!TG[t]){TG[t]=new THREE.Group();scene.add(TG[t])}TG[t].add(im)}BLOB.by[t]=im}
  BLOB.mat=mat}
 const BLOB={by:{},hero:[],soft:{},mat:null};
-// when the detailed stations load, the patches of the buildings they replace go, and each gets one soft patch traced from its new model's footprint
-function heroBlobs(S,G){const m=new THREE.Matrix4().makeScale(0,0,0);for(const[im,i]of BLOB.hero){im.setMatrixAt(i,m);im.instanceMatrix.needsUpdate=true}
- const N=128;for(const s of S){if(DRAWN[s.hero.key])continue;/* its shade is painted on its own ground */const{w,d}=siteLayout(s,s.sc),cv=document.createElement('canvas');cv.width=cv.height=N;const c=cv.getContext('2d',{willReadFrequently:true}),k=s.sc;c.beginPath();
-  for(const[,g]of G[s.hero.key]){const p=g.attributes.position.array;for(let i=0;i<p.length;i+=9){if((p[i+1]+p[i+4]+p[i+7])*k/3<.03)continue;
-   for(let j=0;j<9;j+=3){const x=(p[i+j]*k/w+.5)*N,y=(p[i+j+2]*k/d+.5)*N;j?c.lineTo(x,y):c.moveTo(x,y)}c.closePath()}}
-  c.fill();c.lineWidth=1;c.stroke();const im=c.getImageData(0,0,N,N),D=im.data;let a=new Float32Array(N*N);for(let i=0;i<a.length;i++)a[i]=D[i*4+3];
-  // blur it (three passes each way)
-  for(let n=0;n<6;n++){const o=new Float32Array(N*N),st=n%2?N:1,R=4;for(let y=0;y<N;y++)for(let x=0;x<N;x++){let t=0;const q=n%2?y:x;for(let r=-R;r<=R;r++)if(q+r>=0&&q+r<N)t+=a[y*N+x+r*st];o[y*N+x]=t/(2*R+1)}a=o}
-  for(let i=0;i<a.length;i++){D[i*4]=D[i*4+1]=D[i*4+2]=0;D[i*4+3]=Math.min(255,a[i]*1.6)}c.putImageData(im,0,0);
-  const mt=BLOB.mat.clone();mt.map=new THREE.CanvasTexture(cv);const o=new THREE.Mesh(new THREE.PlaneGeometry(w,d).rotateX(-Math.PI/2).translate(0,.036,0),mt);
-  o.matrixAutoUpdate=false;o.matrix.copy(s.group.matrixWorld);o.renderOrder=1;TG[s.t].add(o);BLOB.soft[s.name]=o}}
+// the soft patch of a detailed station, traced from its new model's footprint (heroShow then takes away the patches of the buildings it replaces)
+async function heroBlob(s,parts){const N=128,{w,d}=siteLayout(s,s.sc),cv=document.createElement('canvas');cv.width=cv.height=N;const c=cv.getContext('2d',{willReadFrequently:true}),k=s.sc;c.lineWidth=1;
+ // filled a few triangles at a time: as one outline, Drax's 20,000 took more than half a second
+ let n=0;const ink=()=>{c.fill();c.stroke();c.beginPath()};c.beginPath();
+ for(const[,g]of parts){const p=g.attributes.position.array;for(let i=0;i<p.length;i+=9){if((p[i+1]+p[i+4]+p[i+7])*k/3<.03)continue;
+   for(let j=0;j<9;j+=3){const x=(p[i+j]*k/w+.5)*N,y=(p[i+j+2]*k/d+.5)*N;j?c.lineTo(x,y):c.moveTo(x,y)}c.closePath();if(!(++n%40)){ink();if(!(n%800))await stepRest()}}}
+ ink();await stepRest();const im=c.getImageData(0,0,N,N),D=im.data;let a=new Float32Array(N*N);for(let i=0;i<a.length;i++)a[i]=D[i*4+3];
+ // blur it (three passes each way)
+ for(let n=0;n<6;n++){await stepRest();const o=new Float32Array(N*N),st=n%2?N:1,R=4;for(let y=0;y<N;y++)for(let x=0;x<N;x++){let t=0;const q=n%2?y:x;for(let r=-R;r<=R;r++)if(q+r>=0&&q+r<N)t+=a[y*N+x+r*st];o[y*N+x]=t/(2*R+1)}a=o}
+ for(let i=0;i<a.length;i++){D[i*4]=D[i*4+1]=D[i*4+2]=0;D[i*4+3]=Math.min(255,a[i]*1.6)}c.putImageData(im,0,0);
+ const mt=BLOB.mat.clone();mt.map=new THREE.CanvasTexture(cv);const o=new THREE.Mesh(new THREE.PlaneGeometry(w,d).rotateX(-Math.PI/2).translate(0,.036,0),mt);
+ o.matrixAutoUpdate=false;o.matrix.copy(s.group.matrixWorld);o.renderOrder=1;return o}
 // rounded-rectangle outline
 function rrect(w,d,r){const s=new THREE.Shape(),x=w/2,z=d/2;r=Math.min(r,x*.9,z*.9);
  s.moveTo(-x+r,-z);s.lineTo(x-r,-z);s.quadraticCurveTo(x,-z,x,-z+r);s.lineTo(x,z-r);s.quadraticCurveTo(x,z,x-r,z);s.lineTo(-x+r,z);s.quadraticCurveTo(-x,z,-x,z-r);s.lineTo(-x,-z+r);s.quadraticCurveTo(-x,-z,-x+r,-z);return s}
@@ -168,12 +169,13 @@ function polyHit(A,B){for(const P of[A,B])for(let i=0;i<4;i++){const[x1,z1]=P[i]
   for(const[x,z]of A){const v=x*nx+z*nz;a0=Math.min(a0,v);a1=Math.max(a1,v)}for(const[x,z]of B){const v=x*nx+z*nz;b0=Math.min(b0,v);b1=Math.max(b1,v)}if(a1<b0||b1<a0)return false}return true}
 // corners of a plot that hang over the sea; a nudge avoids adding to them
 const wetN=(s,x,z)=>sitePoly(s,x,z,s.sc0).filter(([a,b])=>groundY(a,b)<.08).length;
-function declump(){const S=SITES.filter(s=>siteLayout(s,1));
+function declump(){const S=SITES.filter(s=>siteLayout(s,1)),reach=(s,m)=>{const L=siteLayout(s,s.sc0);return(L.round?L.round*Math.SQRT2:Math.hypot(L.w,L.d)/2)+m*Math.SQRT2+1e-6};// how far a plot's corners stand from its middle
  for(const s of S){const[x,z,sc]=siteSpot(s);s.x0=x;s.z0=z;s.ox=x;s.oz=z;s.sc0=sc;s.wet0=wetN(s,x,z)}
  let slack=0;const dry=(x,z)=>groundY(x,z)>.1,cities=occupied.slice(),ok=(s,x,z)=>dry(x,z)&&wetN(s,x,z)<=s.wet0+slack&&Math.hypot(x-s.ox,z-s.oz)<2.5,R=s=>{const L=siteLayout(s,s.sc0);return L.round||Math.min(L.w,L.d)/2};
  for(let it=0;it<240;it++){let any=false;slack=it>140?1:0;// staying apart comes first: allow one more wet corner if they're still stuck
-  for(let i=0;i<S.length;i++)for(let j=i+1;j<S.length;j++){const a=S[i],b=S[j];
-   if(Math.hypot(b.x0-a.x0,b.z0-a.z0)>8||!polyHit(sitePoly(a,a.x0,a.z0,a.sc0,.05),sitePoly(b,b.x0,b.z0,b.sc0,.05)))continue;any=true;
+  const far=S.map(s=>reach(s,.05));// plots only shrink during a pass
+  for(let i=0;i<S.length;i++)for(let j=i+1;j<S.length;j++){const a=S[i],b=S[j],apart=Math.hypot(b.x0-a.x0,b.z0-a.z0);
+   if(apart>8||apart>far[i]+far[j]||!polyHit(sitePoly(a,a.x0,a.z0,a.sc0,.05),sitePoly(b,b.x0,b.z0,b.sc0,.05)))continue;any=true;
    const dx=b.x0-a.x0,dz=b.z0-a.z0,d=Math.hypot(dx,dz)||1e-3,ux=dx/d,uz=dz/d,st=.06,wa=b.mw/(a.mw+b.mw),wb=1-wa;
    const ax=a.x0-ux*st*wa*2,az=a.z0-uz*st*wa*2,bx=b.x0+ux*st*wb*2,bz=b.z0+uz*st*wb*2,ma=ok(a,ax,az),mb=ok(b,bx,bz);
    if(ma){a.x0=ax;a.z0=az}if(mb){b.x0=bx;b.z0=bz}
@@ -181,7 +183,7 @@ function declump(){const S=SITES.filter(s=>siteLayout(s,1));
   for(const s of S)for(const[cx,cz,cr]of cities){const dx=s.x0-cx,dz=s.z0-cz,d=Math.hypot(dx,dz)||1e-3,need=R(s)+cr*(s.t==='bat'?1:.5);if(d>=need)continue;
    const nx=s.x0+dx/d*.05,nz=s.z0+dz/d*.05;if(ok(s,nx,nz)){s.x0=nx;s.z0=nz;any=true}}
   // town plazas: push a plot out of any plaza it touches (or shrink it a little when it can't move)
-  for(const s of S)for(const P of PLAZAS){const L=siteLayout(s,s.sc0),a=siteRot(s),c=Math.cos(a),n=Math.sin(a);let hit=false;
+  for(const s of S)for(const P of PLAZAS){if(Math.hypot(s.x0-P.x,s.z0-P.z)>P.R+.08+reach(s,0))continue;const L=siteLayout(s,s.sc0),a=siteRot(s),c=Math.cos(a),n=Math.sin(a);let hit=false;
    for(let i=0;i<=6&&!hit;i++)for(let j=0;j<=6;j++){const u=(i/6-.5)*L.w,v=(j/6-.5)*L.d;if(Math.hypot(s.x0+u*c+v*n-P.x,s.z0-u*n+v*c-P.z)<P.R+.08){hit=true;break}}
    if(!hit)continue;any=true;const dx=s.x0-P.x,dz=s.z0-P.z,d=Math.hypot(dx,dz)||1e-3,nx=s.x0+dx/d*.05,nz=s.z0+dz/d*.05;
    if(ok(s,nx,nz)){s.x0=nx;s.z0=nz}else if(s.sc0>siteScale(s)*.45)s.sc0*=.97}

@@ -4,6 +4,16 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the main menu and About panel follows the latest numbered release.
 
+## v0.20.0-rc.6 · Smooth zooming on phones · 27 December 2026 · [PR 21](https://github.com/adnanr34/gb-power-map/pull/21)
+Speed only. The look at High quality, figures, power flows, station positions and the journey's words and order are unchanged. Times are from a test computer, with a phone-sized screen and the drawing itself left out.
+
+- **The first zoom no longer stops the map.** It used to build all 15 detailed stations at once, a pause of about 1.8 seconds. Now only stations near where you're heading are built, a few thousandths of a second in each frame, and the longest pause is 0.05 to 0.07 seconds. The plain model stays until its replacement is ready, which then fades in over a third of a second. London and Glasgow do the same.
+- **The map opens sooner:** about 2.2 seconds instead of 2.6, with every position and flow the same.
+- **On the owner's Pixel 8 Pro at High quality**, the longest pause on a zoom is 0.23 seconds at Staythorpe, 0.18 at Drax and 0.20 at London, at 43 to 58 frames a second, and the owner signed it off as smooth. Nearly all of what's left is the phone's browser or graphics chip, not the map's own code. The earlier version wasn't timed on the phone.
+- **Models take less memory:** about 105 MB at most, from 115.
+- **Tests:** `zoom.js` fails if a first zoom pauses the map, if a station flashes or vanishes while it changes, or if the new phone speed budget in ROADMAP.md is passed.
+- **Known:** with the data of 27 December, two journey texts are slightly too long for their box, which scrolls: scene 2 by 24 pixels on an upright phone and scene 6 by 15 pixels on its side. v0.20.0-rc.5 does the same, so three journey checks fail with that data; the other 64 of 67 pass.
+
 ## v0.20.0-rc.5 · Four more gas stations · 27 December 2026 · [PR 20](https://github.com/adnanr34/gb-power-map/pull/20)
 Stage 2 of [the infrastructure plan](PHASE5.md): the second group, from the pictures the owner approved on 26 December 2026.
 

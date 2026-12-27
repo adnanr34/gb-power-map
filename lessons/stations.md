@@ -36,3 +36,12 @@ Read this before changing a station, its ground, the size of things, or the line
 - The map's coast may cut across a waterside plot. Print the ground's height over the plot first, then step the wall, fence, road and beach (`shore`'s fourth value) in to follow it.
 - Land points are about 270 of a station's lengths apart, so lowering one outside a yard also lowers the yard's edge. Reshape the painted beach above the land instead.
 - Red chimney lights blink, so one night picture can show a station without them.
+- Building a detailed station must never stop the page. Work goes through `stepJob` (`sitekit.js`) with `await stepRest()` between pieces. A new station's `prepare` is async, its shapes are only noted down when asked for (`K.bar` and the rest return nothing) and `bake` makes them a few at a time.
+- Ground pictures are painted over several frames (`paintLater`, `paintAll`). Queued all at once, their strokes held up the graphics chip for 0.4 s on a slowed computer with no page code running, so a profile of the page showed nothing.
+- New models are sent to the graphics chip out of sight, one a frame (`stepWarm`), before they show. Otherwise the first frame that shows them pauses.
+- Finished meshes hold their surface directions as 16-bit numbers (`packNormals`). Never merge or read such a mesh again.
+- To prove a speed change left the map alone, compare a hash of every shape, colour, position and flow with the old build. Only moving things (blades, clouds, cars) may differ, and they differ between two runs of the old build too.
+- A phone's real speed can only be read on the phone: `phone_preview.py` makes a private copy with a readout.
+- `requestAnimationFrame` work spread over frames must start its download before joining the queue, or one slow file holds up every other model. `zoom.js swap` stalls the downloads to check.
+- A 2D canvas is painted after the script has finished, so timing the script shows nothing and one frame can still stall. `paintAll()` sizes each batch from how long the last frames took; don't go back to a fixed number, which suits only the computer it was tuned on. Count what each stroke costs, too: one soft line (`shadowBlur`) across the ground can cost as much as hundreds of plain shapes, so it gets a frame to itself, or strips if it's very soft.
+- Redrawing shadows by the clock instead of by frame count made no visible difference on the owner's phone (27 December 2026), so it was dropped.

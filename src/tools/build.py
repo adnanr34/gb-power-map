@@ -156,7 +156,7 @@ rep("$('tilt').checked=state.tilt;", "$('tilt').checked=state.tilt;$('todMode').
 rep("hitMat=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false});", "hitMat=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false,visible:false});")
 rep("function buildSite(s){", part('perf.js')+"function buildSite(s){")
 rep("addEventListener('resize',resize);resize();", "addEventListener('resize',resize);resize();renderer.shadowMap.autoUpdate=false;")
-rep("renderer.setAnimationLoop(()=>{const dt=Math.min(.05,clock.getDelta());time+=dt;frame++;", "renderer.setAnimationLoop(()=>{const dt=Math.min(.05,clock.getDelta());if(TV.open||LITE.on)return;time+=dt;frame++;renderer.shadowMap.needsUpdate=frame%(WX.mesh&&WX.mesh.visible?2:10)===0;")
+rep("renderer.setAnimationLoop(()=>{const dt=Math.min(.05,clock.getDelta());time+=dt;frame++;", "renderer.setAnimationLoop(()=>{const dt=Math.min(.05,clock.getDelta());if(TV.open||LITE.on)return;time+=dt;frame++;if(frame%(WX.mesh&&WX.mesh.visible?2:10)===0)renderer.shadowMap.needsUpdate=true;")
 rep("else if(S_.city){const c_=S_.city;", "else if(CITIES.includes(S_)){const c_=S_;")
 # performance 2: batched lines, per-type station meshes, steam particles, adaptive quality
 t=re.sub(r"const m=lineMat\.clone\(\);.*?\n const me=new THREE\.Mesh\(g,m\);me\.frustumCulled=false;scene\.add\(me\);\n", "", t, count=1, flags=re.S)
@@ -207,6 +207,7 @@ rep("if(state.tilt===undefined)state.tilt=true;", "if(state.tilt===undefined)sta
 rep("buildTV();buildLite();", "buildTV();buildLite();setStyle(state.style,true);")
 rep(" $('tilt').onchange=e=>{state.tilt=e.target.checked;snap()};", " $('tilt').onchange=e=>{state.tilt=e.target.checked;snap()};$('styleMode').onchange=e=>setStyle(e.target.value);")
 rep(" SITES.forEach(s=>{buildSite(s);"," declump();nodesOut();flattenSites();clearYards();SITES.forEach(s=>{buildSite(s);")
+rep("if(!s.n)s.n=nearestNode(s.x,s.z).id});", "if(!s.n)s.n=nearestNode(s.x,s.z).id});TERG.computeVertexNormals();")
 assert 'tiles.' not in t, 'hex tiles left'
 assert 'postScene' in t and 'PX=' not in t, 'leftover pixel code'
 rep("buildLineBatches();mergeByType();", "buildLineBatches();mergeByType();buildBatteries();buildHome();")
