@@ -1,0 +1,117 @@
+diff --git a/src/parts/explore.css b/src/parts/explore.css
+index 15956b4..1d87d5f 100644
+--- a/src/parts/explore.css
++++ b/src/parts/explore.css
+@@ -255,7 +255,7 @@ body:not(.touring) #bar:has(#rp:not([hidden])):has(#energy:not([hidden])){paddin
+ .ap .wire{transform:rotate(45deg);border-radius:2px}
+ .ap b{position:absolute;left:57%;bottom:56%;border-radius:10px;background:#102638;color:white;font:700 10px/15px system-ui;min-width:15px;padding:0 2px}
+ .ap.hot,.ap:focus-visible{scale:1.18;transform-origin:0 0;filter:drop-shadow(0 0 3px white)}
+-#nearby{background:#102638;color:#fff;border:1px solid #ffffff45;border-radius:18px;padding:12px;width:min(320px,82vw);max-height:52dvh;font:16px system-ui}
++#nearby{background:#102638;color:#fff;border:1px solid #ffffff45;border-radius:18px;padding:12px;width:min(320px,82vw);max-height:70dvh;overflow:hidden;font:16px system-ui}
+ #nearby::backdrop{background:#06192c40}
+ #nearby button{display:flex;align-items:center;text-align:left;gap:12px;width:100%;min-height:48px;color:inherit;background:none;border:0;border-top:1px solid #ffffff25;font:600 14px system-ui}
+ #nearby button:hover,#nearby button:focus-visible{background:#284760}
+@@ -263,11 +263,13 @@ body:not(.touring) #bar:has(#rp:not([hidden])):has(#energy:not([hidden])){paddin
+ #nearby i{width:12px;height:12px;flex:none;background:var(--tone);border-radius:50%}
+ #nearby header{display:flex;align-items:center;justify-content:space-between;padding-left:6px}
+ #nearby header button{width:44px;justify-content:center;font-size:22px;border:0}
+-#nearby header{position:sticky;top:-12px;background:#102638;z-index:1}
+-#nearby button[hidden]{display:none}
+-#nearby button[aria-expanded]{color:#ffca52;justify-content:center}
+-#nearby nav{display:flex;gap:6px;position:sticky;bottom:-12px;background:#102638}
+-#nearby nav button{color:#ffda79;justify-content:center}
++#nearby[open]{display:flex;flex-direction:column}
++#nearby header,#nearby .scrollHint{flex:none}
++#nearby strong span{display:inline-block;background:#284760;border-radius:16px;padding:2px 8px;font-size:14px;color:#ffda79}
++#nearby .places{overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#ffda79 #102638}
++#nearby .places button{padding:7px 6px;overflow-wrap:anywhere}
++#nearby .places button:focus-visible{outline:2px solid #ffda79;outline-offset:-3px}
++#nearby .scrollHint{padding-top:8px;border-top:1px solid #ffffff30;text-align:center;color:#ffda79;font:600 14px system-ui}
+ #pinCue{position:fixed;z-index:50;pointer-events:none;max-width:min(250px,80vw);padding:7px 11px;background:#102638;color:#fff;border-radius:10px;font:600 13px/1.3 system-ui;box-shadow:0 2px 8px #0004}
+ #hint{left:10px;right:auto;bottom:calc(var(--barH,64px) + 16px);padding:4px 6px 4px 10px;gap:6px;font-size:13px;line-height:1.25;max-width:min(340px,calc(100vw - 88px))}
+ #hint #hintOk{min-height:40px;padding:5px 9px}
+diff --git a/src/parts/ui.js b/src/parts/ui.js
+index f713a54..22269e9 100644
+--- a/src/parts/ui.js
++++ b/src/parts/ui.js
+@@ -388,6 +388,15 @@ function drawPins(){
+ }
+ function pinChoices(x,y,touch){
+  drawPins();
++ // Hit the painted symbol or its count before searching nearby objects.
++ // Other map taps still reach objects that have no marker.
++ for(const button of pinLayer.children){
++  const g=button._pin;
++  if(g.items.length<2 || pinDistance(g,x,y)>32)continue;
++  const badge=button.querySelector('b').getBoundingClientRect();
++  if(pinDistance(g,x,y)<=g.size/2+2 ||
++     (x>=badge.left-2&&x<=badge.right+2&&y>=badge.top-2&&y<=badge.bottom+2))return g.items;
++ }
+  const radius=touch?24:14;
+  const rank=list=>list.map(p=>[p,pinDistance(p,x,y)]).filter(a=>a[1]<=radius).sort((a,b)=>a[1]-b[1]);
+  const nearest=rank(points);
+@@ -398,13 +407,10 @@ function pinChoices(x,y,touch){
+  const margin=touch?6:2.5;
+  const limit=Math.max(d+margin,touch?12:6);
+  const candidates=nearest.filter(a=>a[1]<=limit).map(a=>a[0]);
+- // A numbered pin or its badge explicitly asks for the full group.
+- const group=groups.find(g=>g.items.length>1&&(
+-  pinDistance(g,x,y)<=g.size/2+2||pinDistance(g,x-10,y+10)<=9));
+  // Include working neighbours when a closed site is within the hit band.
+  if(candidates.some(retired))for(const [p] of nearest)
+   if(p.data.site&&!retired(p))candidates.push(p);
+- return [...new Set([...candidates,...(group?.items||[])])].sort((a,b)=>retired(a)-retired(b));
++ return [...new Set(candidates)].sort((a,b)=>retired(a)-retired(b));
+ }
+ function cityChoices(c,e){
+  const list=pinChoices(e.clientX,e.clientY,e.pointerType==='touch');
+@@ -415,29 +421,27 @@ function cityChoices(c,e){
+ function openPins(items,keyboard=false){
+  function choose(p){if(keyboard)keyboardCard(p);else select(p.data)}
+  if(items.length===1){choose(items[0]);return}
+- const limit=5;
+- function page(start){
+-  nearby.innerHTML='<header><strong>Choose a place</strong><button aria-label="Close">×</button></header>';
+-  nearby.querySelector('button').onclick=()=>nearby.close();
+-  const end=Math.min(start+limit,items.length);
+-  if(items.length>limit)nearby.querySelector('strong').textContent='Places '+(start+1)+'–'+end+' of '+items.length;
+-  for(const p of items.slice(start,end)){
+-   const b=document.createElement('button');
+-   b.innerHTML=(p.data.site?fuelBadge(p.data.site.t):'<i style="--tone:'+p.color+'"></i>')+'<span>'+esc(p.name)+'<small>'+esc(p.kind)+(retired(p)?' · Closed':'')+'</small></span>';
+-   b.onclick=()=>{nearby.close();choose(p)};
+-   nearby.append(b);
+-  }
+-  const nav=document.createElement('nav');
+-  function move(label,to){
+-   const b=document.createElement('button');b.textContent=label;b.onclick=()=>page(to);nav.append(b);
+-  }
+-  if(start)move('Previous',start-limit);
+-  if(end<items.length)move('Next',end);
+-  if(nav.childNodes.length)nearby.append(nav);
+-  if(nearby.open)nearby.querySelector(':scope > button').focus({preventScroll:true});
+-  nearby.scrollTop=0;
++ nearby.innerHTML='<header><strong>Choose a place <span></span></strong><button aria-label="Close">×</button></header><div class="places"></div><div class="scrollHint" hidden></div>';
++ nearby.querySelector('strong span').textContent=items.length;
++ nearby.querySelector('button').onclick=()=>nearby.close();
++ const list=nearby.querySelector('.places'),hint=nearby.querySelector('.scrollHint');
++ for(const p of items){
++  const b=document.createElement('button');
++  b.innerHTML=(p.data.site?fuelBadge(p.data.site.t):'<i style="--tone:'+p.color+'"></i>')+'<span>'+esc(p.name)+'<small>'+esc(p.kind)+(retired(p)?' · Closed':'')+'</small></span>';
++  b.onclick=()=>{nearby.close();choose(p)};
++  list.append(b);
++ }
++ function updateHint(){
++  const end=list.scrollHeight-list.clientHeight;
++  hint.hidden=end<=1;
++  hint.textContent=list.scrollTop>=end-1?'↑ Scroll back':'Scroll for more ↓';
+  }
+- page(0);nearby.showModal();
++ const observer=new ResizeObserver(updateHint);
++ nearby.addEventListener('close',()=>observer.disconnect(),{once:true});
++ list.onscroll=updateHint;
++ nearby.showModal();
++ observer.observe(list);
++ updateHint();
+ }
+ function adaptiveTap(e){
+  const items=pinChoices(e.clientX,e.clientY,e.pointerType!=='mouse');
