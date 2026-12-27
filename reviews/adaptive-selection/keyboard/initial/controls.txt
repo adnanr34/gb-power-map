@@ -1,0 +1,28 @@
+320 origin ['Staythorpe, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.', {'x': -1, 'z': 14, 's': 8.293947711156212}, 16, False, None]
+320 space ['Close', {'x': -1, 'z': 14, 's': 8.293947711156212}, 16, True, None]
+320 cancel ['Staythorpe, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.', {'x': -1, 'z': 14, 's': 8.293947711156212}, 16, False, None]
+320 page control ['Next', {'x': -1, 'z': 14, 's': 8.293947711156212}, 16, True, None]
+320 last item ['Lincolnshire & Fens wind\nOnshore wind', {'x': -1, 'z': 14, 's': 8.293947711156212}, 16, True, None]
+320 card ['close', {'x': 15.004874290230637, 'z': 21.150799999999983, 's': 8.293947711156212}, 9, False, 'Lincolnshire & Fens wind']
+320 return ['keyReturn', {'x': -1, 'z': 14, 's': 8.293947711156212}, 16, False, None]
+320 start ['lite', {'x': -1, 'z': 14, 's': 8.293947711156212}, 16, False, None]
+320 zoom ['lite', {'x': -1, 'z': 14, 's': 8.486699055963465}, 15, False, None]
+320 pan ['lite', {'x': 8.049454857956098, 'z': 14, 's': 8.486699055963465}, 14, False, None]
+stored 0
+320 pins ['menuBtn', {'x': 8.049454857956098, 'z': 14, 's': 8.486699055963465}, 0, False, None]
+stored 1
+320 pins ['menuBtn', {'x': 8.049454857956098, 'z': 14, 's': 8.486699055963465}, 14, False, None]
+1280 origin ['West Burton & Cottam, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.', {'x': -1, 'z': 14, 's': 11.681616494586216}, 53, False, None]
+1280 space ['Close', {'x': -1, 'z': 14, 's': 11.681616494586216}, 53, True, None]
+1280 cancel ['West Burton & Cottam, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.', {'x': -1, 'z': 14, 's': 11.681616494586216}, 53, False, None]
+1280 page control ['Next', {'x': -1, 'z': 14, 's': 11.681616494586216}, 53, True, None]
+1280 last item ['Ferrybridge to Drax\n400 kV line', {'x': -1, 'z': 14, 's': 11.681616494586216}, 53, True, None]
+1280 card ['close', {'x': -1, 'z': 14, 's': 11.681616494586216}, 53, False, 'Ferrybridge to Drax']
+1280 return ['keyReturn', {'x': -1, 'z': 14, 's': 11.681616494586216}, 53, False, None]
+1280 start ['lite', {'x': -1, 'z': 14, 's': 11.681616494586216}, 53, False, None]
+1280 zoom ['lite', {'x': -1, 'z': 14, 's': 11.681616494586216}, 53, False, None]
+1280 pan ['lite', {'x': 20.912583769432036, 'z': 14, 's': 11.681616494586216}, 57, False, None]
+stored 0
+1280 pins ['menuBtn', {'x': 20.912583769432036, 'z': 14, 's': 11.681616494586216}, 0, False, None]
+stored 1
+1280 pins ['menuBtn', {'x': 20.912583769432036, 'z': 14, 's': 11.681616494586216}, 57, False, None]

@@ -1,0 +1,481 @@
+diff --git a/src/parts/explore.css b/src/parts/explore.css
+index d7d7fb6..6c8270a 100644
+--- a/src/parts/explore.css
++++ b/src/parts/explore.css
+@@ -248,3 +248,42 @@ body:not(.touring) #bar:has(#rp:not([hidden])):has(#energy:not([hidden])){paddin
+  #card:not(.reading) #siteSummary .bActions{margin:0 32px 0 0;min-width:0;gap:6px;flex-wrap:wrap}
+  #card:not(.reading) .bActions button{padding:6px 10px;font-size:.87rem}
+ }
++#pinLayer{position:fixed;inset:0;pointer-events:none;overflow:hidden}
++#pinLayer .ap{position:absolute;display:grid;place-items:center;padding:0;border:0;width:44px;height:44px;transform:translate(-50%,-50%);background:none;color:white}
++.ap .fuel,.ap .spot{width:var(--size);box-shadow:0 0 0 2px #122b40,0 2px 6px #00182e88}
++.ap .spot{height:var(--size);background:var(--tone);border-radius:50%}
++.ap .wire{transform:rotate(45deg);border-radius:2px}
++.ap b{position:absolute;left:57%;bottom:56%;border-radius:10px;background:#102638;color:white;font:700 10px/15px system-ui;min-width:15px;padding:0 2px}
++.ap.hot,.ap:focus-visible{scale:1.18;transform-origin:0 0;filter:drop-shadow(0 0 3px white)}
++#nearby{background:#102638;color:#fff;border:1px solid #ffffff45;border-radius:18px;padding:12px;width:min(320px,82vw);max-height:52dvh;font:16px system-ui}
++#nearby::backdrop{background:#06192c40}
++#nearby button{display:flex;align-items:center;text-align:left;gap:12px;width:100%;min-height:48px;color:inherit;background:none;border:0;border-top:1px solid #ffffff25;font:600 14px system-ui}
++#nearby button:hover,#nearby button:focus-visible{background:#284760}
++#nearby small{display:block;color:#c6d6e2;font-weight:400}
++#nearby i{width:12px;height:12px;flex:none;background:var(--tone);border-radius:50%}
++#nearby header{display:flex;align-items:center;justify-content:space-between;padding-left:6px}
++#nearby header button{width:44px;justify-content:center;font-size:22px;border:0}
++#nearby header{position:sticky;top:-12px;background:#102638;z-index:1}
++#nearby button[hidden]{display:none}
++#nearby button[aria-expanded]{color:#ffca52;justify-content:center}
++#nearby nav{display:flex;gap:6px;position:sticky;bottom:-12px;background:#102638}
++#nearby nav button{color:#ffda79;justify-content:center}
++#pinCue{position:fixed;z-index:50;pointer-events:none;max-width:min(250px,80vw);padding:7px 11px;background:#102638;color:#fff;border-radius:10px;font:600 13px/1.3 system-ui;box-shadow:0 2px 8px #0004}
++#hint{left:10px;right:auto;bottom:calc(var(--barH,64px) + 16px);padding:4px 6px 4px 10px;gap:6px;font-size:13px;line-height:1.25;max-width:min(340px,calc(100vw - 88px))}
++#hint #hintOk{min-height:40px;padding:5px 9px}
++@media(max-height:500px) and (orientation:landscape){#hint{max-width:158px;bottom:12px}}
++#keyName,#keyRing{position:fixed;z-index:500;pointer-events:none}
++#keyName{top:68px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;overflow-wrap:anywhere;border-radius:12px;background:#102638;color:white;box-shadow:0 0 0 3px #ffce66;padding:9px 12px;font:bold 15px/1.25 system-ui}
++#keyName::after{content:'Arrows move · Type to find';display:block;font:12px system-ui;color:#ffda85;margin-top:3px}
++#keyName.below{top:48%}
++#keyRing{width:32px;height:32px;transform:translate(-50%,-50%);border-radius:50%;border:3px solid #ffce66;box-shadow:0 0 0 2px #102638,inset 0 0 0 2px #102638}
++#keyReturn{position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none;padding:0}
++#pinFind{width:min(390px,90vw);max-height:85dvh;box-sizing:border-box;padding:16px;border:0;border-radius:18px;background:#102638;color:white;font:16px system-ui}
++#pinFind::backdrop{background:#08192799}
++#pinFind header{display:flex;align-items:center;justify-content:space-between;font-weight:bold}
++#pinFind button,#pinFind input{font:inherit;min-height:44px;border:0;padding:8px;background:transparent;color:white;text-align:left}
++#pinFind input,#pinFind section button{display:block;width:100%;box-sizing:border-box}
++#pinFind input{background:white;color:#102638;border-radius:8px}
++#pinFind section{max-height:42dvh;overflow:auto;padding:4px}
++#pinFind button:focus-visible,#pinFind input:focus-visible{outline:3px solid #ffd374;outline-offset:-2px}
++#pinFind p{font-size:13px;color:#e0ebed;margin:8px 0}
+diff --git a/src/parts/explore.js b/src/parts/explore.js
+index 098f418..0b80e6b 100644
+--- a/src/parts/explore.js
++++ b/src/parts/explore.js
+@@ -248,7 +248,12 @@ function buildExplorer(){
+  $('mixShare').onclick=share;
+  $('siteDetails').onclick=()=>setReading(!$('card').classList.contains('reading'));
+  $('findNode').onclick=()=>{rememberMap();const node=NI[selected.n];select({node});cardFly();$('siteDetails').focus()};
+- $('close').onclick=()=>{select(null);$(LITE.on?'lite':'c').focus({preventScroll:true})};
++ $('close').onclick=()=>{
++  const from=keyOrigin&&pinObject(keyOrigin)===selected?keyOrigin:null;
++  keyOrigin=null;select(null);
++  if(!from){mapCanvas().focus({preventScroll:true});return}
++  requestAnimationFrame(()=>{pinKey='';drawPins();restorePin(from)});
++ };
+  dialog.onclose=()=>{$('hud').append($('hudBody'));scenOpen(false);syncUI();$('menuBtn').focus()};
+  $('scen').addEventListener('click',e=>{if(!dialog.open)return;$('hudBody').hidden=false;if(e.target.closest('button')?.dataset.s==='live')dialog.close()});
+  const backLive=()=>{rpOpen(false);$('scen').querySelector('[data-s=live]').click()};
+diff --git a/src/parts/head.html b/src/parts/head.html
+index cebe488..4c85719 100644
+--- a/src/parts/head.html
++++ b/src/parts/head.html
+@@ -595,6 +595,7 @@ document.body.classList.toggle('afterDark',startSky==='night'||startSky==='dusk'
+  <div class="head"><h2 id="setH">Settings</h2><button class="icon" data-close="settings" aria-label="Close">×</button></div>
+  <div id="setBody">
+   <h3>Map and accessibility</h3>
++  <label class="tg"><span class="nm">Selection pins<small style="display:block">Group nearby places as you zoom out</small></span><input type="checkbox" class="switch" id="pinToggle" checked></label>
+   <label class="tg"><span class="nm">2D map (lite)<small style="display:block">A flat view for slower devices</small></span><input type="checkbox" class="switch" id="liteT"></label>
+   <p class="note" id="liteWhy" hidden>This browser can’t show the 3D map (WebGL is unavailable or turned off), so the 2D map is always on.</p>
+   <button id="tvBtn" class="tvopen">Open data tables</button>
+diff --git a/src/parts/lite.js b/src/parts/lite.js
+index bcc84ff..9422333 100644
+--- a/src/parts/lite.js
++++ b/src/parts/lite.js
+@@ -19,7 +19,8 @@ function liteParts(){const out=[];
+  for(const l of lines)for(const p of l.parts){if(!p.vis||!p.xz)continue;out.push({p,own:{line:l},w:LITE_KV[l.kv]||2,dir:l.flow>=0?1:-1,load:l.planned?0:Math.min(1,Math.abs(l.flow)/l.rating),planned:l.planned,sel:selected===l})}
+  for(const c of cables){const s=c.site;if(!state.f[s.t])continue;for(const p of s.parts){if(!p.vis||!p.xz)continue;const sg=s.t==='ic'||s.t==='bat'||s.sub==='ps',f=sg?(s.out||0):Math.max(0,s.out||0);out.push({p,own:{site:s},w:1.5,dir:sg&&f<0?-1:1,load:Math.min(1,Math.abs(f)/(s.mw||1)),sel:selected===s})}}
+  return out}
+-function liteDraw(dt){const cv=LITE.cv,x=LITE.cx,dpr=Math.min(devicePixelRatio,2),W=cv.clientWidth,H=cv.clientHeight;
++function liteDraw(dt){LITE.labels=[];LITE.blocks=tourOpen()?[]:mapObstacles();
++ const cv=LITE.cv,x=LITE.cx,dpr=Math.min(devicePixelRatio,2),W=cv.clientWidth,H=cv.clientHeight;
+  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+  x.setTransform(dpr,0,0,dpr,0,0);x.fillStyle='#9ccfe2';x.fillRect(0,0,W,H);const V=LITE.V;
+  const[ox,oy]=liteS(HM.x0-HST/2,HM.z0-HST/2);x.imageSmoothingEnabled=true;x.drawImage(liteLand(),ox,oy,HW*HST*V.s,HH*HST*V.s);
+@@ -70,7 +71,16 @@ function liteTour([x,z,d,,,,fit,near]){const V=LITE.V,[a,b,c,e]=tourSpace(),w=in
+ const P_=c=>P(c[1],c[2]);
+ // the region tint, upscaled and softened once per carbon update so its edges don't show as steps
+ function liteCI(){const k=ciPaint.k+'|'+(CI&&CI.t.length)+'|'+CB;if(LITE.ciK===k&&LITE.ciD===CI&&LITE.ciC)return LITE.ciC;LITE.ciD=CI;const c=LITE.ciC||document.createElement('canvas'),F=3;c.width=HW*F;c.height=HH*F;const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.filter='blur(2px)';x.imageSmoothingEnabled=true;x.drawImage(ciTex.image,0,0,c.width,c.height);x.filter='none';LITE.ciK=k;return LITE.ciC=c}
+-function liteText(t,a,b,col){const x=LITE.cx;x.lineWidth=3.5;x.strokeStyle='rgba(255,253,246,.92)';x.strokeText(t,a,b);x.fillStyle=col;x.fillText(t,a,b)}
++function liteText(t,a,b,col){const x=LITE.cx;
++ if(!tourOpen()){
++  const w=x.measureText(t).width;
++  const choices=[a,a-12-w];
++  const left=choices.find(u=>u>=4&&u+w<innerWidth-4&&b>=10&&b<innerHeight-10&&
++   !LITE.blocks.concat(LITE.labels).some(([l,y,r,h])=>u-3<r&&u+w+3>l&&b-9<h&&b+9>y));
++  if(left===undefined)return;
++  a=left;LITE.labels.push([a-3,b-9,a+w+3,b+9]);
++ }
++ x.lineWidth=3.5;x.strokeStyle='rgba(255,253,246,.92)';x.strokeText(t,a,b);x.fillStyle=col;x.fillText(t,a,b)}
+ // what's under a point on screen: a station, then a line or cable, then a carbon region
+ function litePick(sx,sy){let best=null,bd=1e9;
+  for(const s of SITES){if(!state.f[s.t])continue;const[a,b]=liteS(s.x,s.z),d=Math.hypot(a-sx,b-sy),r=Math.max(liteR(s)+3,10);if(d<r&&d-liteR(s)<bd){bd=d-liteR(s);best={site:s}}}
+@@ -91,7 +101,7 @@ function liteLoop(t){if(!LITE.on)return;requestAnimationFrame(liteLoop);tourTick
+ function liteHome(){const w=innerWidth,h=innerHeight;if(TOUR.i>=0){if(TOUR.i>=0&&FX.V)liteTour(CAMS[FX.V.camK]());return}if(w>700||h<=500)return;
+  const y0=$('hud').getBoundingClientRect().bottom+8,y1=$('bar').getBoundingClientRect().top-8,p=GBPTS.map(a=>P(...a)),X=p.map(q=>q[0]),Z=p.map(q=>q[1]),x0=Math.min(...X),x1=Math.max(...X),z0=Math.min(...Z),z1=Math.max(...Z);
+  LITE.V.s=Math.min((w-20)/(x1-x0),(y1-y0)/(z1-z0));LITE.V.x=(x0+x1)/2;LITE.V.z=(z0+z1)/2-((y0+y1)/2-h/2)/LITE.V.s;liteClamp();LITE.dirty=true}
+-function liteSet(on,save){on=!!on||NOGL;if(save)try{localStorage.setItem('gbmap.lite',on?'1':'0')}catch(e){}LITE_PREF=on;const t=$('liteT');if(t)t.checked=on;if(on===LITE.on)return;
++function liteSet(on,save){on=!!on||NOGL;mapTip(on);if(save)try{localStorage.setItem('gbmap.lite',on?'1':'0')}catch(e){}LITE_PREF=on;const t=$('liteT');if(t)t.checked=on;if(on===LITE.on)return;
+  const fh=2*Math.tan(camera.fov*Math.PI/360),H=innerHeight;
+  if(on){const d=camera.position.distanceTo(controls.target),far=(tween?tween.tp.distanceTo(tween.tt):d)>150;tween=null;LITE.V.x=controls.target.x;LITE.V.z=controls.target.z;LITE.V.s=H/(d*fh);liteClamp();
+   LITE.on=true;LITE.cv.style.display='block';canvas.style.display='none';if(far)liteHome();$('labels').hidden=true;LITE.dirty=true;LITE.last=0;requestAnimationFrame(liteLoop);if(document.activeElement===canvas)LITE.cv.focus({preventScroll:true})}
+@@ -107,7 +117,7 @@ function buildLite(){const cv=LITE.cv=$('lite');LITE.cx=cv.getContext('2d');
+   if(LITE.ptr.size===2){const [o]=[...LITE.ptr.entries()].filter(([k])=>k!==e.pointerId),q=o[1],d0=Math.hypot(pr[0]-q[0],pr[1]-q[1]),d1=Math.hypot(e.clientX-q[0],e.clientY-q[1]);if(d0>0)liteZoom(d1/d0,(e.clientX+q[0])/2,(e.clientY+q[1])/2);LITE.moved+=99}
+   else{const dx=e.clientX-pr[0],dy=e.clientY-pr[1];LITE.V.x-=dx/LITE.V.s;LITE.V.z-=dy/LITE.V.s;liteClamp();LITE.moved+=Math.abs(dx)+Math.abs(dy);LITE.dirty=true}
+   LITE.ptr.set(e.pointerId,[e.clientX,e.clientY])});
+- const up=e=>{if(!LITE.ptr.has(e.pointerId))return;LITE.ptr.delete(e.pointerId);if(LITE.ptr.size===0&&LITE.moved<6&&e.type==='pointerup'){const r=cv.getBoundingClientRect(),p=tourTap(e.clientX,e.clientY)?undefined:litePick(e.clientX-r.left,e.clientY-r.top);if(p!==undefined)select(p);LITE.dirty=true}};
++ const up=e=>{if(!LITE.ptr.has(e.pointerId))return;LITE.ptr.delete(e.pointerId);if(LITE.ptr.size===0&&LITE.moved<6&&e.type==='pointerup'){const r=cv.getBoundingClientRect(),p=tourTap(e.clientX,e.clientY)||adaptiveTap(e)?undefined:litePick(e.clientX-r.left,e.clientY-r.top);if(p!==undefined)select(p);LITE.dirty=true}};
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect();liteZoom(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+  cv.addEventListener('dblclick',e=>{const r=cv.getBoundingClientRect();liteZoom(1.8,e.clientX-r.left,e.clientY-r.top)});
+diff --git a/src/parts/ui.js b/src/parts/ui.js
+index c145d00..c4f24c3 100644
+--- a/src/parts/ui.js
++++ b/src/parts/ui.js
+@@ -145,10 +145,13 @@ function cardDeco(){siteSummary();placeCard();const c=$('card'),ct=c.querySelect
+  $('cardFly').hidden=!S_||(S_.x===undefined&&!(S_.a&&S_.b))}
+ function cardFly(){const S_=selected;if(!S_)return;if(S_.mw!==undefined&&S_.t)focusStation(S_);else if(S_.x!==undefined)flyTo(S_.x,S_.z,14);else if(S_.a)flyTo((S_.a.x+S_.b.x)/2,(S_.a.z+S_.b.z)/2,Math.max(26,(S_.len||20)*1.1),.75)}
+ 
++function mapTip(flat){
++ const touch=matchMedia('(pointer:coarse)').matches;
++ $('hintTx').textContent='Drag to pan · '+(touch?'Pinch':'Scroll')+' to zoom'+(flat?'':touch?' · Twist to rotate':' · Right-drag to rotate');
++}
+ let hintT=0,hintUp=null;
+ function hint(){if(tourOpen())return;clearTimeout(hintT);let seen=null;try{seen=localStorage.getItem('gbmap.hint')}catch(e){}if(seen)return;
+- const touch=matchMedia('(pointer:coarse)').matches;
+- $('hintTx').innerHTML=touch?'<b>Drag</b> to move, <b>pinch</b> to zoom, <b>two fingers</b> to rotate. Tap anything for details.':'<b>Drag</b> to move, <b>scroll</b> to zoom, <b>right-drag</b> to rotate. Click anything for details.';
++ mapTip(LITE.on);
+  const h=$('hint'),done=()=>{if(h.hidden)return;h.hidden=true;try{localStorage.setItem('gbmap.hint','1')}catch(e){}};h.hidden=false;$('hintOk').onclick=done;
+  if(hintUp)canvas.removeEventListener('pointerup',hintUp);let n=0;const f=hintUp=()=>{if(++n>=4){setTimeout(done,1200);canvas.removeEventListener('pointerup',f)}};canvas.addEventListener('pointerup',f);hintT=setTimeout(done,45e3)}
+ 
+@@ -214,7 +217,7 @@ function hamUI(){const b=$('menuBtn'),m=$('hamMenu'),items=()=>[...m.querySelect
+ function searchClear(){$('hud').classList.remove('srch');$('qBtn').setAttribute('aria-expanded',false)}
+ function searchToggle(o){const h=$('hud'),b=$('qBtn');o=o??!h.classList.contains('srch');h.classList.toggle('srch',o);b.setAttribute('aria-expanded',o);if(o)$('q').focus();else if(document.activeElement===$('q'))b.focus()}
+ function scenOpen(o){$('scen').hidden=!o;$('scenBtn').setAttribute('aria-expanded',o)}
+-function buildUI(){cardUI();buildExplorer();buildControlIcons();
++function buildUI(){setupPins();cardUI();buildExplorer();buildControlIcons();
+  // the big focus frame round the map (and the ring on the menu's first button) is for keyboard users: hidden while someone is using touch or a mouse
+  {const b=document.body.classList;b.toggle('ptr',matchMedia('(pointer:coarse)').matches);addEventListener('pointerdown',()=>b.add('ptr'),true);addEventListener('keydown',()=>b.remove('ptr'),true)}
+  document.querySelectorAll('.cyr').forEach(e=>e.textContent=new Date().getFullYear()); // Elexon's licence asks for the year in its credit
+@@ -289,3 +292,281 @@ function openingView(){
+  frameOpening();
+  portraitOpening.addEventListener('change',frameOpening);
+ }
++
++// Explore only. Keep the canvases in charge of gestures, including pinch and drag.
++let pinLayer,nearby,groups=[],points=[],pinKey='',pinTime=0;
++// Reserve space for controls before placing labels or markers.
++function mapObstacles(){
++ return [...document.querySelectorAll('#hud,#bar,#magnify button,#hint,#card,#rp,#settings,#layers,#qbox,#menuBtn,#nearer,#further')]
++  .map(el=>el.getBoundingClientRect()).filter(r=>r.width&&r.height)
++  .map(r=>[r.left-4,r.top-4,r.right+4,r.bottom+4]);
++}
++const retired=p=>p.data.site?.status==='closed'?1:0;
++function pinPoints(){
++ const out=[];
++ function add(data,name,kind,color,x,y,z,priority,size){
++  const [a,b,ok]=tXY([x,y,z]);
++  if(ok&&a>=0&&b>=0&&a<innerWidth&&b<innerHeight)
++   out.push({data,name,kind,color,x:a,y:b,priority,size});
++ }
++ for(const s of SITES)if(state.f[s.t]){
++  const v=Math.abs(s.out||0);
++  add({site:s},s.name,TYPES[s.t].name,TYPES[s.t].c,s.x,(s.group?.position.y||0)+.2,s.z,v,15+Math.min(9,Math.sqrt(v)/4));
++ }
++ for(const c of CITIES)if(state.labels!=='off')
++  add({city:c},c[0],'City','#f2c14e',c.x,groundY(c.x,c.z)+.2,c.z,c[3]*130,12);
++ for(const l of lines){
++  const p=l.parts.filter(p=>p.vis&&p.xz).sort((a,b)=>b.xz.length-a.xz.length)[0];
++  if(!p)continue;
++  const [x,z]=p.xz[Math.floor(p.xz.length/2)];
++  add({line:l},lnName(l),l.kv==='HVDC'?'HVDC link':l.kv+' kV line','#'+STYLE[p.style].c.toString(16).padStart(6,'0'),x,groundY(x,z)+.2,z,80,11);
++ }
++ return out.sort((a,b)=>retired(a)-retired(b)||b.priority-a.priority);
++}
++function pinDistance(p,x,y){return Math.hypot(p.x-x,p.y-y)}
++function drawPins(){
++ if(!pinLayer)return;
++ const active=!TV.open&&$('pinToggle').checked&&!tourOpen()&&$('welcome').hidden;
++ const key=[active,LITE.on,innerWidth,innerHeight,...(LITE.on?Object.values(LITE.V):camera.matrixWorld.elements)].join(',');
++ if(key===pinKey&&performance.now()-pinTime<450)return;
++ pinTime=performance.now();pinKey=key;
++ points=active?pinPoints():[];groups=[];
++ const coarse=matchMedia('(pointer:coarse)').matches;
++ const zoom=LITE.on?800/LITE.V.s:camera.position.distanceTo(controls.target);
++ const spacing=(coarse?41:35)+clamp((zoom-45)/12,0,4);
++ // Keep the miniature's existing labels clear. A covered object remains
++ // selectable by proximity even when it cannot host a visible marker.
++ const exclusions=mapObstacles().concat(LITE.on?LITE.labels||[]:placed);
++ const covered=p=>p.x<15||p.y<19||p.x>innerWidth-20||p.y>innerHeight-15||
++  (exclusions.some(([l,t,r,b])=>p.x+20>l&&p.x-15<r&&p.y+15>t&&p.y-19<b));
++ const deferred=[];
++ for(const p of points){
++  if(covered(p)){deferred.push(p);continue}
++  let best,d=spacing;
++  for(const g of groups){const r=pinDistance(g,p.x,p.y);if(r<d){best=g;d=r}}
++  if(best){if(best.items.length<6)best.items.push(p);}else groups.push({...p,items:[p]});
++ }
++ for(const p of deferred){
++  let best,d=spacing;
++  for(const g of groups){const r=pinDistance(g,p.x,p.y);if(r<d){best=g;d=r}}
++  if(best&&best.items.length<6)best.items.push(p);
++
++ }
++ for(const g of groups)g.items.sort((a,b)=>retired(a)-retired(b)||pinDistance(a,g.x,g.y)-pinDistance(b,g.x,g.y));
++ const stops=groups;
++ const current=pinLayer.contains(document.activeElement)?document.activeElement._pin:null;
++ stops.forEach((g,i)=>{
++  let b=pinLayer.children[i];
++  if(!b){
++   b=document.createElement('button');b.className='ap';
++
++   pinLayer.append(b);
++  }
++  b._pin=g;
++  b.onclick=()=>openPins(g.items,true);
++
++  b.tabIndex=i===0?0:-1;
++  b.style.left=g.x+'px';b.style.top=g.y+'px';
++  b.style.setProperty('--size',g.size+'px');b.style.setProperty('--tone',g.color);
++  const n=g.items.length,s=g.data.site;
++  const html=(s?fuelBadge(s.t):'<span class="spot '+(g.data.line?'wire':'')+'"></span>')+(n>1?'<b>'+n+'</b>':'');
++  if(b.innerHTML!==html)b.innerHTML=html;
++  b.style.opacity=s&&!s.out&&n===1?'.7':'1';
++  b.setAttribute('aria-label',g.name+(n>1?', '+n+' nearby. Choose a place':'')+'. Arrows move between groups. Type to find a place or line.');
++ });
++ while(pinLayer.children.length>stops.length)pinLayer.lastChild.remove();
++ if(current&&!nearby.open){
++  const match=[...pinLayer.children].find(el=>pinObject(el._pin)===pinObject(current));
++  if(match){if(match!==document.activeElement)match.focus({preventScroll:true});showPin(match._pin)}
++  else if(!selected)restorePin(current);
++ }
++ if(document.activeElement===returnPin){
++  const point=points.find(q=>pinObject(q)===pinObject(returnPin._pin));
++  if(point){returnPin._pin=point;showPin(point)}else mapCanvas().focus({preventScroll:true});
++ }
++
++}
++function pinChoices(x,y,touch){
++ drawPins();
++ const radius=touch?24:14;
++ const rank=list=>list.map(p=>[p,pinDistance(p,x,y)]).filter(a=>a[1]<=radius).sort((a,b)=>a[1]-b[1]);
++ const nearest=rank(points);
++ if(!nearest.length)return [];
++ const [,d]=nearest[0];
++ // A precise hit on an isolated object needs no confirmation. For
++ // less precise gestures keep competitors within the uncertainty band.
++ const margin=touch?6:2.5;
++ const limit=Math.max(d+margin,touch?12:6);
++ const candidates=nearest.filter(a=>a[1]<=limit).map(a=>a[0]);
++ // A numbered pin or its badge explicitly asks for the full group.
++ const group=groups.find(g=>g.items.length>1&&(
++  pinDistance(g,x,y)<=g.size/2+2||pinDistance(g,x-10,y+10)<=9));
++ // Include working neighbours when a closed site is within the hit band.
++ if(candidates.some(retired))for(const [p] of nearest)
++  if(p.data.site&&!retired(p))candidates.push(p);
++ return [...new Set([...candidates,...(group?.items||[])])].sort((a,b)=>retired(a)-retired(b));
++}
++function cityChoices(c,e){
++ const list=pinChoices(e.clientX,e.clientY,e.pointerType==='touch');
++ const city=points.find(p=>p.data.city===c);
++ if(!city||!list.length)return [];
++ return [...new Set([...list,city])].sort((a,b)=>retired(a)-retired(b));
++}
++function openPins(items,keyboard=false){
++ function choose(p){if(keyboard)keyboardCard(p);else select(p.data)}
++ if(items.length===1){choose(items[0]);return}
++ const limit=5;
++ function page(start){
++  nearby.innerHTML='<header><strong>Choose a place</strong><button aria-label="Close">×</button></header>';
++  nearby.querySelector('button').onclick=()=>nearby.close();
++  const end=Math.min(start+limit,items.length);
++  if(items.length>limit)nearby.querySelector('strong').textContent='Places '+(start+1)+'–'+end+' of '+items.length;
++  for(const p of items.slice(start,end)){
++   const b=document.createElement('button');
++   b.innerHTML=(p.data.site?fuelBadge(p.data.site.t):'<i style="--tone:'+p.color+'"></i>')+'<span>'+esc(p.name)+'<small>'+esc(p.kind)+(retired(p)?' · Closed':'')+'</small></span>';
++   b.onclick=()=>{nearby.close();choose(p)};
++   nearby.append(b);
++  }
++  const nav=document.createElement('nav');
++  function move(label,to){
++   const b=document.createElement('button');b.textContent=label;b.onclick=()=>page(to);nav.append(b);
++  }
++  if(start)move('Previous',start-limit);
++  if(end<items.length)move('Next',end);
++  if(nav.childNodes.length)nearby.append(nav);
++  if(nearby.open)nearby.querySelector(':scope > button').focus({preventScroll:true});
++  nearby.scrollTop=0;
++ }
++ page(0);nearby.showModal();
++}
++function adaptiveTap(e){
++ const items=pinChoices(e.clientX,e.clientY,e.pointerType!=='mouse');
++ if(!items.length)return false;
++ // A compatibility click from this tap can land on a newly opened row.
++ if(e.pointerType==="touch"&&items.length>1){
++  const abort=new AbortController(),opts={capture:true,signal:abort.signal};
++  document.addEventListener("pointerdown",()=>abort.abort(),opts);
++  document.addEventListener("click",event=>{
++   if(event.detail){event.preventDefault();event.stopImmediatePropagation()}
++   abort.abort();
++  },opts);
++  setTimeout(()=>abort.abort(),650);
++ }
++ openPins(items);return true;
++}
++function setupPins(){
++ pinLayer=document.createElement('div');pinLayer.id='pinLayer';
++ $('labels').before(pinLayer);
++ nearby=document.createElement('dialog');nearby.id='nearby';nearby.setAttribute('aria-label','Choose a place');document.body.append(nearby);
++ nearby.onkeydown=e=>e.stopPropagation();
++ nearby.onpointerdown=e=>{if(e.target===nearby)nearby.close()};
++ const t=$('pinToggle');
++ try{t.checked=localStorage.getItem('gbmap.pins')!=='0'}catch{}
++ t.onchange=()=>{drawPins();try{localStorage.setItem('gbmap.pins',t.checked?'1':'0')}catch{}};
++ setupMapKeys();
++ let hot;
++ const cue=document.createElement('div');cue.id='pinCue';cue.hidden=true;document.body.appendChild(cue);
++ function clearCue(){hot?.classList.remove('hot');cue.hidden=true}
++ addEventListener('pointermove',e=>{
++  clearCue();
++  if(e.pointerType!=='mouse'||e.buttons||!$('pinToggle').checked||tourOpen())return;
++  const c=e.target._pinCity;
++  if(!c&&![canvas,$('lite')].includes(e.target))return;
++  const list=c?cityChoices(c,e):pinChoices(e.clientX,e.clientY,false);
++  if(!list.length)return;
++  hot=pinLayer.children[groups.findIndex(g=>g.items.includes(list[0]))];
++  hot?.classList.add('hot');
++  cue.textContent=(list.length>1?'Choose · ':'')+list[0].name+(list.length>1?' +'+(list.length-1):'');
++  cue.hidden=false;
++  cue.style.left=clamp(e.clientX+12,6,innerWidth-cue.offsetWidth-6)+'px';
++  cue.style.top=(e.clientY>75?e.clientY-cue.offsetHeight-13:e.clientY+16)+'px';
++ });
++ for(const k of ['pointerdown','keydown','wheel','blur','resize'])addEventListener(k,clearCue,true);
++ document.addEventListener('mouseleave',clearCue);
++ function frame(){requestAnimationFrame(frame);drawPins()}
++ requestAnimationFrame(frame);
++}
++
++// A single map tab stop, directional group navigation and direct lookup.
++let keyOrigin=null,returnPin,pinName,pinRing;
++const mapCanvas=()=>LITE.on?LITE.cv:canvas;
++const pinObject=p=>p.data.site||p.data.city||p.data.line;
++function keyboardCard(p){
++ keyOrigin=p;select(p.data);
++ if(!$('card').hidden)$('close').focus({preventScroll:true});
++}
++function restorePin(p){
++ const q=points.find(a=>pinObject(a)===pinObject(p));
++ if(!q||!$('pinToggle').checked){mapCanvas().focus({preventScroll:true});return}
++ returnPin._pin=q;
++ returnPin.setAttribute('aria-label',q.name+'. Enter reopens card. Arrows browse groups. Type to find.');
++ returnPin.focus({preventScroll:true});showPin(q);
++}
++function showPin(p){
++ if(!p)return;
++ pinName.textContent=p.name+(p.items?.length>1?' · '+p.items.length+' choices':'');
++ pinRing.style.left=p.x+'px';pinRing.style.top=p.y+'px';
++ pinName.classList.toggle('below',p.y<110);
++ pinName.hidden=pinRing.hidden=false;
++}
++function setupMapKeys(){
++ pinName=document.createElement('div');pinName.id='keyName';
++ pinRing=document.createElement('div');pinRing.id='keyRing';
++ returnPin=document.createElement('button');returnPin.id='keyReturn';returnPin.tabIndex=-1;
++ returnPin.onclick=()=>keyboardCard(returnPin._pin);
++ pinLayer.after(returnPin);
++ document.body.append(pinName,pinRing);pinName.hidden=pinRing.hidden=true;
++ const find=document.createElement('dialog');find.id='pinFind';
++ find.setAttribute('aria-label','Find on this map');
++ find.innerHTML='<header><label for="pinQuery">Find on this map</label><button aria-label="Close">×</button></header><input id="pinQuery" type="search" placeholder="Source, city or line" autocomplete="off"><p role="status"></p><section></section>';
++ document.body.append(find);
++ const input=find.querySelector('input'),list=find.querySelector('section');
++ find.querySelector('button').onclick=()=>find.close();
++ function results(){
++  const term=input.value.trim().toLowerCase();
++  const matches=points.filter(p=>p.name.toLowerCase().includes(term))
++   .sort((a,b)=>retired(a)-retired(b)||Number(b.name.toLowerCase()===term)-Number(a.name.toLowerCase()===term)||a.name.localeCompare(b.name));
++  list.replaceChildren();
++  find.querySelector('p').textContent=matches.length?matches.length+' in view · Enter opens first result':'No matches in view';
++  for(const p of matches){
++   const b=document.createElement('button');
++   b.textContent=p.name+' · '+p.kind+(retired(p)?' · Closed':'');
++   b.onclick=()=>{find.close();keyboardCard(p)};
++   list.append(b);
++  }
++ }
++ input.oninput=results;
++ find.onkeydown=e=>{
++  e.stopPropagation();
++  if(e.isComposing)return;
++  if(e.key==='Escape'){e.preventDefault();find.close();return}
++  if(e.key==='Enter'&&e.target===input){e.preventDefault();list.firstChild?.click();return}
++  if(['ArrowDown','ArrowUp'].includes(e.key)){
++   e.preventDefault();
++   (e.key==='ArrowDown'?(e.target===input?list.firstChild:e.target.nextElementSibling):e.target===input?list.lastChild:e.target.previousElementSibling||input)?.focus();
++  }
++ };
++ function move(e){
++  if(e.ctrlKey||e.altKey||e.metaKey||e.isComposing||!$('pinToggle').checked||tourOpen()||!points.length)return;
++  const p=e.target._pin;
++  if(e.key==='/'||(p&&e.key.length===1&&e.key!==' ')){
++   e.preventDefault();e.stopPropagation();input.value=e.key==='/'?'':e.key;
++   results();find.showModal();input.focus();return;
++  }
++  if(!p||!e.key.startsWith('Arrow'))return;
++  e.preventDefault();e.stopPropagation();
++  const horizontal=/Right|Left/.test(e.key),sign=/Left|Up/.test(e.key)?-1:1;
++  const options=[...pinLayer.children].filter(b=>b!==e.target);
++  function cost(b){
++   const dx=b._pin.x-p.x,dy=b._pin.y-p.y;
++   const forward=sign*(horizontal?dx:dy),side=Math.abs(horizontal?dy:dx);
++   return (forward>1?forward:10000+forward)+side*2;
++  }
++  options.sort((a,b)=>cost(a)-cost(b))[0]?.focus({preventScroll:true});
++ }
++ for(const el of [pinLayer,returnPin,canvas,$('lite')]){
++  el.addEventListener('keydown',move);
++  el.addEventListener('focusin',e=>{if(e.target._pin)showPin(e.target._pin)});
++  el.addEventListener('focusout',()=>{pinName.hidden=pinRing.hidden=true});
++ }
++}
+diff --git a/src/template.html b/src/template.html
+index afeed8f..1f63f78 100644
+--- a/src/template.html
++++ b/src/template.html
+@@ -499,9 +499,9 @@ function pick(cx,cy,near=8){const r=canvas.getBoundingClientRect();mouse.set((cx
+ const selRing=new THREE.Mesh(new THREE.RingGeometry(.92,1,6),new THREE.MeshBasicMaterial({color:0xf2c14e,side:THREE.DoubleSide,depthTest:false}));selRing.rotation.x=-Math.PI/2;selRing.rotation.z=Math.PI/2;selRing.visible=false;selRing.renderOrder=5;scene.add(selRing);
+ let down=null;
+ canvas.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];if(!rideSkip())tween=null});
+-canvas.addEventListener('pointerup',e=>{if(!down)return;const moved=Math.hypot(e.clientX-down[0],e.clientY-down[1]);down=null;if(moved>6||tourTap(e.clientX,e.clientY))return;select(pick(e.clientX,e.clientY,e.pointerType==='mouse'?8:24))});
++canvas.addEventListener('pointerup',e=>{if(!down)return;const moved=Math.hypot(e.clientX-down[0],e.clientY-down[1]);down=null;if(moved>6||tourTap(e.clientX,e.clientY))return;adaptiveTap(e)||select(pick(e.clientX,e.clientY,e.pointerType==='mouse'?8:24))});
+ canvas.addEventListener('dblclick',e=>{const p=pick(e.clientX,e.clientY);const o=p&&(p.site||p.node);if(o)flyTo(o.x,o.z,15)});
+-let lastMove=0;canvas.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons)return;const now=performance.now();if(now-lastMove<60)return;lastMove=now;const p=pick(e.clientX,e.clientY);hovered=p?(p.site||p.node||p.line):null;canvas.style.cursor=p?'pointer':''});
++let lastMove=0;canvas.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons)return;const now=performance.now();if(now-lastMove<60&&!$('pinToggle').checked)return;lastMove=now;const p=pinChoices(e.clientX,e.clientY,false)[0]?.data||pick(e.clientX,e.clientY);hovered=p?(p.site||p.node||p.line||p.city):null;canvas.style.cursor=p?'pointer':''});
+ function select(p){if(!tourOpen()){closeEnergy();setReading(false);if(!p)leaveSite()}if(TOUR.i>=0&&(mob()||innerHeight<=500)){tourFact(p);p=null}selected=p?(p.site||p.node||p.line||p.city):null;
+  if(selected&&selected.x!==undefined){selRing.visible=true;const r=(selected.foot||.8)+.25;selRing.scale.set(r,r,r);selRing.position.set(selected.x,(selected.group?selected.group.position.y:(selected.y??groundY(selected.x,selected.z)))+.14,selected.z)}else selRing.visible=false;
+  renderCard();if(p)fitSelection()}
+@@ -611,7 +611,10 @@ function start(data){
+  for(const e of emitters){e.site.group.updateMatrixWorld(true);e.pos=e.site.group.localToWorld(e.local.clone());e.parts=[]}
+  // labels
+  const show=(fn)=>z=>state.labels==='off'?0:fn(z);
+- for(const c of CITIES){const w=c[3];const L=addLabel(c[0],'city',new THREE.Vector3(c.x,c.top,c.z),100+w*10,z=>selected===c?2:state.labels==='off'?0:w>=(z>120?2:z>80?1:z>50?.55:state.labels==='all'?0:.3)?1:0);L.el.onclick=()=>select({city:Object.assign(c,{foot:1.1,y:groundY(c.x,c.z)})})}
++ for(const c of CITIES){const w=c[3];const L=addLabel(c[0],'city',new THREE.Vector3(c.x,c.top,c.z),100+w*10,z=>selected===c?2:state.labels==='off'?0:w>=(z>120?2:z>80?1:z>50?.55:state.labels==='all'?0:.3)?1:0);L.el._pinCity=c;L.el.onclick=e=>{
++   const list=e.detail?cityChoices(c,e):[];
++   if(list.length)openPins(list);else select({city:Object.assign(c,{foot:1.1,y:groundY(c.x,c.z)})});
++  }}
+  for(const s of SITES){const L=addLabel(s.name,'site',new THREE.Vector3(s.x,s.top+.4,s.z),s.mw/100,z=>{if(!state.f[s.t])return 0;if(selected===s||hovered===s)return 2;if(state.labels==='off')return 0;return(state.labels==='all'?(z<70&&s.mw>=800||z<38):(z<38&&s.mw>=1200||z<20))?1:0});L.site=s;L.el.style.setProperty('--c',TYPES[s.t].c)}
+  for(const s of SITES.filter(s=>s.t==='ic'))addLabel(s.country,'country',new THREE.Vector3(s.cx,.5,s.cz),90,show(z=>state.f.ic&&z<170?1:0));
+  for(const n of nodeList){const L=addLabel(n.name,'site',new THREE.Vector3(n.x,n.y+1,n.z),0,()=>selected===n||hovered===n?2:0);L.node=1;L.el.style.setProperty('--c','#a7acb0')}
+diff --git a/src/tools/build.py b/src/tools/build.py
+index c3467c5..7bee135 100644
+--- a/src/tools/build.py
++++ b/src/tools/build.py
+@@ -107,8 +107,8 @@ rep("sp.position.set(e.pos.x+t*.8*e.sz,e.pos.y+t*2.2*e.sz,e.pos.z-t*.4);const s=
+ rep("pylons.mesh.visible=!!state.lf.oh&&zoom<75;", "pylons.mesh.visible=!!state.lf.oh&&zoom<90;")
+ rep("new THREE.RingGeometry(.92,1,6),new THREE.MeshBasicMaterial({color:0xf2c14e,", "new THREE.RingGeometry(.9,1,48),new THREE.MeshBasicMaterial({color:0xffcf3a,")
+ rep("selRing.rotation.x=-Math.PI/2;selRing.rotation.z=Math.PI/2;", "selRing.rotation.x=-Math.PI/2;")
+-rep("L.el.onclick=()=>select({city:Object.assign(c,{foot:1.1,y:groundY(c.x,c.z)})})}",
+-    "L.el.onclick=()=>select({city:Object.assign(c,{foot:1.1,y:groundY(c.x,c.z)})})}\n for(const c of XTOWNS){const w=c[3];const L=addLabel(c[0],'city',new THREE.Vector3(c.x,c.top,c.z),100+w*10,z=>state.labels==='off'?0:w>=(z>120?2:z>80?1:z>50?.55:state.labels==='all'?0:.3)?1:0);L.el.onclick=()=>placeGo([c[0],c[1],c[2],c[0]==='Dublin'?2:1],false)}")
++rep("else select({city:Object.assign(c,{foot:1.1,y:groundY(c.x,c.z)})});\n  }}",
++    "else select({city:Object.assign(c,{foot:1.1,y:groundY(c.x,c.z)})});\n  }}\n for(const c of XTOWNS){const w=c[3];const L=addLabel(c[0],'city',new THREE.Vector3(c.x,c.top,c.z),100+w*10,z=>state.labels==='off'?0:w>=(z>120?2:z>80?1:z>50?.55:state.labels==='all'?0:.3)?1:0);L.el.onclick=()=>placeGo([c[0],c[1],c[2],c[0]==='Dublin'?2:1],false)}")
+ rep("if(mode==='oh'){const pts=resample(poly,2.4)", "if(mode==='oh'){const pts=ohPts(poly)")
+ rep(" buildCities();\n", " buildCities();plazaNodes();\n")
+ # grid equipment: fine silver conductors, lattice pylons, cables on the ground and sea floor, substation compounds

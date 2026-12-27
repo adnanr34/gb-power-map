@@ -126,7 +126,7 @@ index bcc84ff..9422333 100644
   cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect();liteZoom(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
   cv.addEventListener('dblclick',e=>{const r=cv.getBoundingClientRect();liteZoom(1.8,e.clientX-r.left,e.clientY-r.top)});
 diff --git a/src/parts/ui.js b/src/parts/ui.js
-index c145d00..c4f24c3 100644
+index c145d00..f713a54 100644
 --- a/src/parts/ui.js
 +++ b/src/parts/ui.js
 @@ -145,10 +145,13 @@ function cardDeco(){siteSummary();placeCard();const c=$('card'),ct=c.querySelect
@@ -154,7 +154,7 @@ index c145d00..c4f24c3 100644
   // the big focus frame round the map (and the ring on the menu's first button) is for keyboard users: hidden while someone is using touch or a mouse
   {const b=document.body.classList;b.toggle('ptr',matchMedia('(pointer:coarse)').matches);addEventListener('pointerdown',()=>b.add('ptr'),true);addEventListener('keydown',()=>b.remove('ptr'),true)}
   document.querySelectorAll('.cyr').forEach(e=>e.textContent=new Date().getFullYear()); // Elexon's licence asks for the year in its credit
-@@ -289,3 +292,281 @@ function openingView(){
+@@ -289,3 +292,289 @@ function openingView(){
   frameOpening();
   portraitOpening.addEventListener('change',frameOpening);
  }
@@ -364,7 +364,7 @@ index c145d00..c4f24c3 100644
 +function restorePin(p){
 + const q=points.find(a=>pinObject(a)===pinObject(p));
 + if(!q||!$('pinToggle').checked){mapCanvas().focus({preventScroll:true});return}
-+ returnPin._pin=q;
++ returnPin.hidden=false;returnPin._pin=q;
 + returnPin.setAttribute('aria-label',q.name+'. Enter reopens card. Arrows browse groups. Type to find.');
 + returnPin.focus({preventScroll:true});showPin(q);
 +}
@@ -378,8 +378,15 @@ index c145d00..c4f24c3 100644
 +function setupMapKeys(){
 + pinName=document.createElement('div');pinName.id='keyName';
 + pinRing=document.createElement('div');pinRing.id='keyRing';
-+ returnPin=document.createElement('button');returnPin.id='keyReturn';returnPin.tabIndex=-1;
-+ returnPin.onclick=()=>keyboardCard(returnPin._pin);
++ returnPin=document.createElement('button');returnPin.id='keyReturn';returnPin.tabIndex=-1;returnPin.hidden=true;
++ returnPin.onclick=()=>{if(returnPin._pin)keyboardCard(returnPin._pin)};
++ // Keep the invoking control available while the modal owns focus.
++ function retireReturn(){
++  if(document.activeElement!==returnPin&&!find.open){
++   returnPin.hidden=true;returnPin._pin=null;
++  }
++ }
++ returnPin.onblur=()=>requestAnimationFrame(retireReturn);
 + pinLayer.after(returnPin);
 + document.body.append(pinName,pinRing);pinName.hidden=pinRing.hidden=true;
 + const find=document.createElement('dialog');find.id='pinFind';
@@ -388,6 +395,7 @@ index c145d00..c4f24c3 100644
 + document.body.append(find);
 + const input=find.querySelector('input'),list=find.querySelector('section');
 + find.querySelector('button').onclick=()=>find.close();
++ find.onclose=retireReturn;
 + function results(){
 +  const term=input.value.trim().toLowerCase();
 +  const matches=points.filter(p=>p.name.toLowerCase().includes(term))

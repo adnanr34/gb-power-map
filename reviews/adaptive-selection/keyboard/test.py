@@ -14,6 +14,7 @@ with sync_playwright() as w:
    f=('lite' if lite else 'map')+str(W)
    log={'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'browser':b.version}
    p=page(b,'B',W,H,lite)
+   log['returnInitiallyHidden']=p.locator('#keyReturn').is_hidden()
    p.evaluate("""()=>{let w=__W();window.namesSeen={};if(w.LITE.on){let c=w.LITE.cx,fn=c.fillText;c.fillText=function(t,...args){namesSeen[t]=true;return fn.call(this,t,...args)}}w.flyTo(-1,14,112,.75)}""")
    p.wait_for_timeout(1600)
    for state in ['open','dismissed']:
@@ -43,6 +44,7 @@ with sync_playwright() as w:
     key('/');key('Escape');state('cancel')
     key('ArrowRight');state('move')
     p.locator('.ap').first.focus();key('Tab');state('leave')
+    log['returnHiddenAfterLeaving']=p.locator('#keyReturn').is_hidden()
    print(f,a['stops'],log.get('matches'),log.get('return',{}).get('focus'),flush=True)
    open(f+'.json','w').write(json.dumps(log,indent=2))
    p.close()
