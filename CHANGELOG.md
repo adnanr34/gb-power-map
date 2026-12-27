@@ -9,7 +9,6 @@ Speed only. The look at High quality, figures, power flows, station positions an
 
 - **The first zoom no longer stops the map.** It used to build all 15 detailed stations at once, a pause of about 1.8 seconds. Now only stations near where you're heading are built, a few thousandths of a second in each frame, and the longest pause is about 0.05 seconds. The plain model stays until its replacement is ready, which then fades in over a third of a second. London and Glasgow do the same.
 - **The map opens sooner:** about 2.2 seconds instead of 2.6, with every position and flow the same.
-- **Shadows** are redrawn by the clock, not by counting frames, so a 120 Hz phone no longer redraws them twice as often as a 60 Hz one.
 - **Models take less memory:** about 105 MB at most, from 115.
 - **Tests:** `zoom.js` fails if a first zoom pauses the map, if a station flashes or vanishes while it changes, or if the new phone speed budget in ROADMAP.md is passed.
 

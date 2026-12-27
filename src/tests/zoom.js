@@ -40,9 +40,6 @@ async function open(b){const p=await(await b.newContext({viewport:{width:448,hei
   ok('stations never flash or vanish while they change',!r.bad.length,r.bad.join('; '));ok('the three visited are detailed',['Staythorpe','Drax','Hinkley Point C'].every(n=>r.seen.includes(n)),r.seen.join())}
  if(MODE==='swap'){const p=await open(b);await p.route('**/lm/*.bin',()=>{});// downloads that never arrive
   const r=await p.evaluate(async()=>{await zoomTo('London',.5);wide();await zoomTo('Staythorpe',4);return __W().SITES.find(s=>s.name==='Staythorpe').hero.state});ok('a stalled download holds up nothing else',r==='detailed',String(r))}
- // how often shadows are redrawn at a given frame rate: never more often than every tenth frame, nor than about six times a second
- if(MODE==='swap'){const p=await open(b);const r=await p.evaluate(()=>{const w=__W(),now=performance.now,out={};w.state.wx='off';if(w.wxMesh())w.wxMesh().visible=false;let t=now.call(performance)+1e6;performance.now=()=>t;for(const fps of[20,30,60,120]){let n=0;for(let i=0;i<fps*10;i++){t+=1000/fps;if(w.shadowDue())n++}out[fps]=n/10}performance.now=now;return out});
-  ok('shadows are redrawn by the clock, and never more than on every tenth frame',r[20]<=2.1&&r[30]<=3.1&&r[60]>=5.5&&r[60]<=6.1&&r[120]>=5.5&&r[120]<=6.3,JSON.stringify(r))}
  if(MODE==='budget'){const p=await open(b);
   const cost=()=>p.evaluate(()=>new Promise(res=>{const F=[];const f=()=>{F.push([__gl.t,__gl.d]);if(F.length<63)return requestAnimationFrame(f);const D=F.slice(1).map((x,i)=>[Math.round((x[0]-F[i][0])/1e3),x[1]-F[i][1]]).sort((a,b)=>a[0]-b[0]);res([D[20][0],D[61][0],D[20][1],D[61][1]])};requestAnimationFrame(f)}));
   const models=()=>p.evaluate(()=>{const seen=new Set();let g=0;__W().scene.traverse(o=>{const G=o.geometry;if(!G||seen.has(G))return;seen.add(G);for(const k in G.attributes)g+=G.attributes[k].array.byteLength;if(G.index)g+=G.index.array.byteLength});return Math.round(g/1e6)});

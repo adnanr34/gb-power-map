@@ -43,3 +43,5 @@ Read this before changing a station, its ground, the size of things, or the line
 - To prove a speed change left the map alone, compare a hash of every shape, colour, position and flow with the old build. Only moving things (blades, clouds, cars) may differ, and they differ between two runs of the old build too.
 - A phone's real speed can only be read on the phone: `phone_preview.py` makes a private copy with a readout.
 - `requestAnimationFrame` work spread over frames must start its download before joining the queue, or one slow file holds up every other model. `zoom.js swap` stalls the downloads to check.
+- A 2D canvas is painted after the script has finished, so timing the script shows nothing and one frame can still stall. `paintAll()` sizes each batch from how long the last frames took; don't go back to a fixed number, which suits only the computer it was tuned on.
+- Redrawing shadows by the clock instead of by frame count made no visible difference on the owner's phone (27 December 2026), so it was dropped.

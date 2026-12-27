@@ -2188,10 +2188,6 @@ function syncLines(){if(!LB)return;const d=LB.data,k=LB.flt?1:255,H=LHL.f,e=LHL.
  for(const p of LB.P){const j=p.id*8;p.off-=Math.floor(p.off);const C=H?H(p):p.col,o=p.col;if(H&&e<1){d[j]=(o.r+(C.r-o.r)*e)*k;d[j+1]=(o.g+(C.g-o.g)*e)*k;d[j+2]=(o.b+(C.b-o.b)*e)*k}else{d[j]=C.r*k;d[j+1]=C.g*k;d[j+2]=C.b*k}d[j+3]=LHL.still?0:p.flow*k;d[j+4]=p.off*k;d[j+5]=p.vis?k:0;d[j+6]=p.hi*k}
  LB.tex.needsUpdate=true}
 
-// shadows are redrawn by the clock, not by counting frames, or a 120 Hz phone would do the work twice as often as a 60 Hz one:
-// at most 30 times a second while clouds drift, otherwise 6. A slow phone still skips frames in between (1 in 2, or 9 in 10), so it never does more than before
-let shadowAt=0,shadowGap=0;function shadowDue(){const n=performance.now(),cloud=WX.mesh&&WX.mesh.visible;if(++shadowGap<(cloud?2:10)||n-shadowAt<(cloud?1000/30:1000/6)-4)return false;shadowAt=n;shadowGap=0;return true}
-
 // steam: all puffs in one particle system
 let STEAM=null;const _v2=new THREE.Vector2();
 function buildSteam(tex){const N=Math.max(1,emitters.length*4),g=new THREE.BufferGeometry();
@@ -2422,10 +2418,15 @@ async function stepRun(){if(STEP.on)return;STEP.on=true;
 const PAINT=[];
 function paintLater(cv){const c=cv.getContext('2d');return new Proxy({},{set:(_,k,v)=>{PAINT.push([c,k,v]);return true},
  get:(_,k)=>/^create/.test(k)?(...a)=>c[k](...a):(...a)=>{PAINT.push([c,k,a,1])}})}
-async function paintAll(){const L=PAINT.splice(0);let n=0,blur=false;for(const[c,k,a,call]of L){if(call){c[k](...a);if(k==='restore')blur=false}else{c[k]=a;if(k==='shadowBlur')blur=a>0}
+// How much each frame gets depends on the device: the browser paints after the script has finished, so the only sign of too much is a long frame.
+// Less after a long one, more after a short one
+async function paintAll(){const L=PAINT.splice(0);let n=0,blur=false,most=PAINT.least*2,best=1e3,t0=await stepTick();
+ const rest=async()=>{n=0;const a=await stepTick(),b=await stepTick(),d=Math.max(a-t0,b-a);t0=b;best=Math.min(best,d);most=clamp(d>Math.max(24,best*1.4)?most*.5:most*1.5,PAINT.least,PAINT.most)};
+ for(const[c,k,a,call]of L){if(call){c[k](...a);if(k==='restore')blur=false}else{c[k]=a;if(k==='shadowBlur')blur=a>0}
   // soft edges cost the chip far more than plain shapes
-  n+=blur&&/^fill/.test(k)?PAINT.soft:1;if(n>PAINT.most){n=0;await stepFrame()}}await stepFrame()}
-PAINT.most=2400;PAINT.soft=300;
+  n+=blur&&/^fill/.test(k)?PAINT.soft:1;if(n>most)await rest()}await stepFrame()}
+const stepTick=async()=>{await stepFrame();return STEP.last};
+PAINT.most=2400;PAINT.least=150;PAINT.soft=300;
 
 // hand new models to the graphics chip one a frame while they're still out of sight: a stand-in that draws none of its triangles sends the
 // shapes, pictures and shaders over, so that nothing is left to do when the real one is shown
@@ -7779,7 +7780,7 @@ function start(data){
  $('loading').style.opacity=0;setTimeout(()=>$('loading').remove(),700);
  const clock=new THREE.Clock(),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let time=0,frame=0;
  const fwd=new THREE.Vector3(),right=new THREE.Vector3(),hot=new THREE.Color();
- renderer.setAnimationLoop(()=>{const dt=Math.min(.05,clock.getDelta());if(TV.open||LITE.on)return;time+=dt;frame++;if(shadowDue())renderer.shadowMap.needsUpdate=true;
+ renderer.setAnimationLoop(()=>{const dt=Math.min(.05,clock.getDelta());if(TV.open||LITE.on)return;time+=dt;frame++;if(frame%(WX.mesh&&WX.mesh.visible?2:10)===0)renderer.shadowMap.needsUpdate=true;
   if(tween&&tween.path){tween.t=Math.min(1,tween.t+dt/tween.dur);tween.path(tween.t);if(tween.t>=1)tween=null}
   else if(tween){tween.t+=dt/(tween.dur||1.4);const k=tween.t>=1?1:tween.sph?(tween.t<.5?4*tween.t**3:1-(-2*tween.t+2)**3/2):1-(1-tween.t)**3;
    // while zooming a long way, slide sideways in step with the zoom, so the picture never swoops at the close end

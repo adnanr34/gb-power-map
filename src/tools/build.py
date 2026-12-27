@@ -156,7 +156,7 @@ rep("$('tilt').checked=state.tilt;", "$('tilt').checked=state.tilt;$('todMode').
 rep("hitMat=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false});", "hitMat=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false,visible:false});")
 rep("function buildSite(s){", part('perf.js')+"function buildSite(s){")
 rep("addEventListener('resize',resize);resize();", "addEventListener('resize',resize);resize();renderer.shadowMap.autoUpdate=false;")
-rep("renderer.setAnimationLoop(()=>{const dt=Math.min(.05,clock.getDelta());time+=dt;frame++;", "renderer.setAnimationLoop(()=>{const dt=Math.min(.05,clock.getDelta());if(TV.open||LITE.on)return;time+=dt;frame++;if(shadowDue())renderer.shadowMap.needsUpdate=true;")
+rep("renderer.setAnimationLoop(()=>{const dt=Math.min(.05,clock.getDelta());time+=dt;frame++;", "renderer.setAnimationLoop(()=>{const dt=Math.min(.05,clock.getDelta());if(TV.open||LITE.on)return;time+=dt;frame++;if(frame%(WX.mesh&&WX.mesh.visible?2:10)===0)renderer.shadowMap.needsUpdate=true;")
 rep("else if(S_.city){const c_=S_.city;", "else if(CITIES.includes(S_)){const c_=S_;")
 # performance 2: batched lines, per-type station meshes, steam particles, adaptive quality
 t=re.sub(r"const m=lineMat\.clone\(\);.*?\n const me=new THREE\.Mesh\(g,m\);me\.frustumCulled=false;scene\.add\(me\);\n", "", t, count=1, flags=re.S)

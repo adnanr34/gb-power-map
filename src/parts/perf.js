@@ -45,10 +45,6 @@ function syncLines(){if(!LB)return;const d=LB.data,k=LB.flt?1:255,H=LHL.f,e=LHL.
  for(const p of LB.P){const j=p.id*8;p.off-=Math.floor(p.off);const C=H?H(p):p.col,o=p.col;if(H&&e<1){d[j]=(o.r+(C.r-o.r)*e)*k;d[j+1]=(o.g+(C.g-o.g)*e)*k;d[j+2]=(o.b+(C.b-o.b)*e)*k}else{d[j]=C.r*k;d[j+1]=C.g*k;d[j+2]=C.b*k}d[j+3]=LHL.still?0:p.flow*k;d[j+4]=p.off*k;d[j+5]=p.vis?k:0;d[j+6]=p.hi*k}
  LB.tex.needsUpdate=true}
 
-// shadows are redrawn by the clock, not by counting frames, or a 120 Hz phone would do the work twice as often as a 60 Hz one:
-// at most 30 times a second while clouds drift, otherwise 6. A slow phone still skips frames in between (1 in 2, or 9 in 10), so it never does more than before
-let shadowAt=0,shadowGap=0;function shadowDue(){const n=performance.now(),cloud=WX.mesh&&WX.mesh.visible;if(++shadowGap<(cloud?2:10)||n-shadowAt<(cloud?1000/30:1000/6)-4)return false;shadowAt=n;shadowGap=0;return true}
-
 // steam: all puffs in one particle system
 let STEAM=null;const _v2=new THREE.Vector2();
 function buildSteam(tex){const N=Math.max(1,emitters.length*4),g=new THREE.BufferGeometry();
