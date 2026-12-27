@@ -74,3 +74,26 @@ The usual view measures above the 2.0 million in PHASE5.md even on the live map,
 - **Saltend:** the north road goes round the transformers. The small boilers and their two thin chimneys moved about 165 lengths east, out of the end of a cooling row. Two tanks and some parked cars moved slightly.
 - **Seabank:** parked cars moved off a road and a basin.
 - **All four:** the steps on the cooling rows run along the end wall, not out across the road.
+
+## Checks on the built version (v0.20.0-rc.5, 26 December 2026)
+| Check | Result |
+|---|---|
+| `run_all.js` (check A's automated part, the simulated journeys of check B, `joins.js` and `sizes.js`) | 63 of 63 passed |
+| Looked at by eye | All four by day and night in the three drawing styles, in 2D, and with their details open at phone size |
+| Added to the page, compressed | 7.2 KB, including the notes in the station details |
+| Usual map view, once detail has loaded | 2.559M triangles, against 2.533M for the live map measured the same way |
+| Other sites, towns, substations and power flows | Unchanged (234 places and 111 lines compared with the live build) |
+| Check C | Not run: due with the final v0.20.0 |
+| Speed on real phones | Not measured |
+
+### The six simulated visitors
+All six finished the journey without errors; its words are unchanged. What the new stations mean for each:
+
+| Visitor | Liked | Confused by | Would change |
+|---|---|---|---|
+| Curious adult, phone | The four are easy to tell apart, Saltend's blue and Didcot's towers above all | Little Barford can show 0 MW and no steam, so it looks switched off (it is) | Nothing |
+| Student, laptop | Chimney heights they can quote | The estimate notes are a tap away, under "Site details" | Nothing |
+| Energy-savvy, large screen | Estimates are named, and unit data is unchanged | "To scale" covers chimneys only; the note says buildings and spacing are illustrative | Nothing |
+| Keyboard and screen reader | Search opens each station and the note is plain text | Nothing new | Nothing |
+| Older phone | The 2D map is unchanged and the page is only 7 KB bigger | Nothing new | Nothing |
+| Colour-blind | The name labels and chimney shapes tell stations apart without colour | Nothing new | Nothing |
