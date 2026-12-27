@@ -1,0 +1,19 @@
+// Pictures of the stations: node shoot.js <output folder> <name:x:height:z[:look x:look y:look z][:style][:night]> ...  (needs a server on port 8765, or PORT, and audit.html)
+// Camera and target are in the station's own lengths (1000 = one scale), from its middle. CLEAR=1 hides the map's long-distance power lines and pylons. Prints page errors.
+const fs=require('fs'),T=__dirname+'/../../src/tests/',{chromium}=require('playwright');
+const KEY={pet:'Peterhead',gra:'Grain',con:"Connah's Quay",sev:'Severn Power',sea:'Seabank'},PORT=process.env.PORT||8765;
+(async()=>{const out=process.argv[2],b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+ const W=+(process.env.W||900),H=+(process.env.H||600),p=await(await b.newContext({viewport:{width:W,height:H},deviceScaleFactor:+(process.env.DSF||1),reducedMotion:'reduce'})).newPage();
+ p.on('pageerror',e=>console.log('ERR',e.message,(e.stack||'').split('\n')[1]));p.on('console',m=>{if(m.type()==='error'&&!/Failed to load|ERR_/.test(m.text()))console.log('CON',m.text().slice(0,300))});
+ await p.addInitScript(()=>{localStorage.setItem('gbmap.liteAsked','1');localStorage.setItem('gbmap.hint','1')});
+ for(const[g,f]of[['three.min.js','build/three.min.js'],['OrbitControls.js','examples/js/controls/OrbitControls.js']])await p.route('**/'+g,r=>r.fulfill({body:fs.readFileSync(T+'node_modules/three/'+f),contentType:'text/javascript'}));
+ for(const h of['data.elexon.co.uk','api.open-meteo.com','api.carbonintensity.org.uk','raw.githubusercontent.com'])await p.route('**/'+h+'/**',r=>r.abort());
+ await p.goto(`http://127.0.0.1:${PORT}/`+(process.env.PAGE||'audit.html'));await p.waitForFunction(()=>!document.getElementById('loading'),null,{timeout:90000});
+ await p.evaluate(async CLEAR=>{document.getElementById('wlGo').click();const w=__W();window.__r=w.renderer.render.bind(w.renderer);w.renderer.render=()=>{};for(const n of['Peterhead','Grain',"Connah's Quay",'Severn Power','Seabank']){const s=w.SITES.find(s=>s.name===n);Object.defineProperty(s,'out',{get:()=>s.mw*.7,set(){}})}await w.heroLoad();w.state.tilt=false;window.__draw=(sc,cam)=>{if(CLEAR)sc.traverse(o=>{const u=o.material&&o.material.uniforms;if(o===w.pylons.mesh||(u&&u.uDash))o.visible=false});__r(sc,cam)};w.controls.minDistance=.2;w.controls.maxPolarAngle=1.56},!!process.env.CLEAR);
+ await p.addStyleTag({content:'body *:not(#c):not(:has(#c)){visibility:hidden!important}#c{visibility:visible!important}'});
+ for(const a of process.argv.slice(3)){const[k,x,y,z,lx=0,ly=150,lz=0,st='',tod='']=a.split(':'),n=k.split('-')[0];
+  await p.evaluate(({n,v,st,tod})=>{const w=__W(),s=w.SITES.find(s=>s.name===n),f=s.sc/1000,V=(a,b,c)=>s.group.localToWorld(s.group.position.clone().set(a*f,b*f,c*f));const sm=document.getElementById('styleMode');if(sm&&st&&sm.value!==st){sm.value=st;sm.dispatchEvent(new Event('change'))}if(w.setTod)w.setTod(tod||'day');
+   const go=()=>{w.camera.near=.02;w.camera.updateProjectionMatrix();w.controls.target.copy(V(v[3],v[4],v[5]));w.camera.position.copy(V(v[0],v[1],v[2]));w.controls.update();window.__f=(window.__f||0)+1;window.__id=requestAnimationFrame(go)};cancelAnimationFrame(window.__id||0);document.getElementById('c').dispatchEvent(new PointerEvent('pointerdown',{button:5,pointerId:99,pointerType:'pen'}));go()},{n:KEY[n],v:[x,y,z,lx,ly,lz].map(Number),st,tod});
+  await p.waitForTimeout(tod?3500:1200);await p.evaluate(()=>{const w=__W();w.renderer.shadowMap.needsUpdate=true;w.renderer.render=__draw});const f=await p.evaluate(()=>window.__f);await p.waitForFunction(f=>window.__f>f+2,f,{timeout:60000,polling:200});
+  await p.screenshot({path:out+'/'+k+'.png'});await p.evaluate(()=>{__W().renderer.render=()=>{}});console.log(k,'done')}
+ await b.close()})().catch(e=>{console.error(e.message);process.exit(1)});
