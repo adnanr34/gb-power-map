@@ -307,3 +307,18 @@ index afeed8f..1f63f78 100644
   for(const s of SITES){const L=addLabel(s.name,'site',new THREE.Vector3(s.x,s.top+.4,s.z),s.mw/100,z=>{if(!state.f[s.t])return 0;if(selected===s||hovered===s)return 2;if(state.labels==='off')return 0;return(state.labels==='all'?(z<70&&s.mw>=800||z<38):(z<38&&s.mw>=1200||z<20))?1:0});L.site=s;L.el.style.setProperty('--c',TYPES[s.t].c)}
   for(const s of SITES.filter(s=>s.t==='ic'))addLabel(s.country,'country',new THREE.Vector3(s.cx,.5,s.cz),90,show(z=>state.f.ic&&z<170?1:0));
   for(const n of nodeList){const L=addLabel(n.name,'site',new THREE.Vector3(n.x,n.y+1,n.z),0,()=>selected===n||hovered===n?2:0);L.node=1;L.el.style.setProperty('--c','#a7acb0')}
+diff --git a/src/tools/build.py b/src/tools/build.py
+index c3467c5..7bee135 100644
+--- a/src/tools/build.py
++++ b/src/tools/build.py
+@@ -107,8 +107,8 @@ rep("sp.position.set(e.pos.x+t*.8*e.sz,e.pos.y+t*2.2*e.sz,e.pos.z-t*.4);const s=
+ rep("pylons.mesh.visible=!!state.lf.oh&&zoom<75;", "pylons.mesh.visible=!!state.lf.oh&&zoom<90;")
+ rep("new THREE.RingGeometry(.92,1,6),new THREE.MeshBasicMaterial({color:0xf2c14e,", "new THREE.RingGeometry(.9,1,48),new THREE.MeshBasicMaterial({color:0xffcf3a,")
+ rep("selRing.rotation.x=-Math.PI/2;selRing.rotation.z=Math.PI/2;", "selRing.rotation.x=-Math.PI/2;")
+-rep("L.el.onclick=()=>select({city:Object.assign(c,{foot:1.1,y:groundY(c.x,c.z)})})}",
+-    "L.el.onclick=()=>select({city:Object.assign(c,{foot:1.1,y:groundY(c.x,c.z)})})}\n for(const c of XTOWNS){const w=c[3];const L=addLabel(c[0],'city',new THREE.Vector3(c.x,c.top,c.z),100+w*10,z=>state.labels==='off'?0:w>=(z>120?2:z>80?1:z>50?.55:state.labels==='all'?0:.3)?1:0);L.el.onclick=()=>placeGo([c[0],c[1],c[2],c[0]==='Dublin'?2:1],false)}")
++rep("else select({city:Object.assign(c,{foot:1.1,y:groundY(c.x,c.z)})});\n  }}",
++    "else select({city:Object.assign(c,{foot:1.1,y:groundY(c.x,c.z)})});\n  }}\n for(const c of XTOWNS){const w=c[3];const L=addLabel(c[0],'city',new THREE.Vector3(c.x,c.top,c.z),100+w*10,z=>state.labels==='off'?0:w>=(z>120?2:z>80?1:z>50?.55:state.labels==='all'?0:.3)?1:0);L.el.onclick=()=>placeGo([c[0],c[1],c[2],c[0]==='Dublin'?2:1],false)}")
+ rep("if(mode==='oh'){const pts=resample(poly,2.4)", "if(mode==='oh'){const pts=ohPts(poly)")
+ rep(" buildCities();\n", " buildCities();plazaNodes();\n")
+ # grid equipment: fine silver conductors, lattice pylons, cables on the ground and sea floor, substation compounds
