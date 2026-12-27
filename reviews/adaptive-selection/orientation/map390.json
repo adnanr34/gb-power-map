@@ -1,0 +1,264 @@
+{
+  "utc": "2026-12-27T01:32:13.776806+00:00",
+  "browser": "156.0.8078.79",
+  "open": {
+    "focus": "3D map of the GB electricity system. Use the arrow keys to pan, plus and minus to zoom, or search for a station.",
+    "idx": -1,
+    "stops": 111,
+    "groups": 23,
+    "overflow": 88,
+    "cam": [
+      -1,
+      0,
+      14
+    ],
+    "tip": [
+      302,
+      80.890625
+    ],
+    "names": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Sheffield",
+      "Glasgow",
+      "Belfast"
+    ],
+    "card": null,
+    "dialog": false
+  },
+  "dismissed": {
+    "focus": "BODY",
+    "idx": -1,
+    "stops": 96,
+    "groups": 29,
+    "overflow": 67,
+    "cam": [
+      -1,
+      0,
+      14
+    ],
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Sheffield",
+      "Glasgow",
+      "Belfast"
+    ],
+    "card": null,
+    "dialog": false
+  },
+  "tab": {
+    "focus": "Drax, 6 nearby. Choose a place. Arrow keys browse pins",
+    "idx": 0,
+    "stops": 96,
+    "groups": 29,
+    "overflow": 67,
+    "cam": [
+      -1,
+      0,
+      14
+    ],
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Sheffield",
+      "Glasgow",
+      "Belfast"
+    ],
+    "card": null,
+    "dialog": false
+  },
+  "left": {
+    "focus": "Ferrybridge C. Arrow keys browse pins",
+    "idx": 95,
+    "stops": 96,
+    "groups": 29,
+    "overflow": 67,
+    "cam": [
+      -1,
+      0,
+      14
+    ],
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Sheffield",
+      "Glasgow",
+      "Belfast"
+    ],
+    "card": null,
+    "dialog": false
+  },
+  "first extra": {
+    "focus": "Norton to Lackenby. Arrow keys browse pins",
+    "idx": 29,
+    "stops": 96,
+    "groups": 29,
+    "overflow": 67,
+    "cam": [
+      -1,
+      0,
+      14
+    ],
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Sheffield",
+      "Glasgow",
+      "Belfast"
+    ],
+    "card": null,
+    "dialog": false
+  },
+  "enter": {
+    "focus": "Wilton battery. Arrow keys browse pins",
+    "idx": 29,
+    "stops": 99,
+    "groups": 27,
+    "overflow": 72,
+    "cam": [
+      -1,
+      0,
+      14
+    ],
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Sheffield",
+      "Glasgow",
+      "Belfast"
+    ],
+    "card": "Norton to Lackenby",
+    "dialog": false
+  },
+  "escape": {
+    "focus": "3D map of the GB electricity system. Use the arrow keys to pan, plus and minus to zoom, or search for a station.",
+    "idx": -1,
+    "stops": 96,
+    "groups": 29,
+    "overflow": 67,
+    "cam": [
+      -1,
+      0,
+      14
+    ],
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Sheffield",
+      "Glasgow",
+      "Belfast"
+    ],
+    "card": null,
+    "dialog": false
+  },
+  "next tab": {
+    "focus": "Drax, 6 nearby. Choose a place. Arrow keys browse pins",
+    "idx": 0,
+    "stops": 96,
+    "groups": 29,
+    "overflow": 67,
+    "cam": [
+      -1,
+      0,
+      14
+    ],
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Sheffield",
+      "Glasgow",
+      "Belfast"
+    ],
+    "card": null,
+    "dialog": false
+  },
+  "before hold": {
+    "focus": "Drax, 6 nearby. Choose a place. Arrow keys browse pins",
+    "idx": 0,
+    "stops": 96,
+    "groups": 29,
+    "overflow": 67,
+    "cam": [
+      -1,
+      0,
+      14
+    ],
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Sheffield",
+      "Glasgow",
+      "Belfast"
+    ],
+    "card": null,
+    "dialog": false
+  },
+  "after hold": {
+    "focus": "West Burton & Cottam, 6 nearby. Choose a place. Arrow keys browse pins",
+    "idx": 1,
+    "stops": 96,
+    "groups": 29,
+    "overflow": 67,
+    "cam": [
+      -1,
+      0,
+      14
+    ],
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Sheffield",
+      "Glasgow",
+      "Belfast"
+    ],
+    "card": null,
+    "dialog": false
+  }
+}

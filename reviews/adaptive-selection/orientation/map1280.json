@@ -1,0 +1,324 @@
+{
+  "utc": "2026-12-27T01:32:50.962412+00:00",
+  "browser": "156.0.8078.79",
+  "open": {
+    "focus": "3D map of the GB electricity system. Use the arrow keys to pan, plus and minus to zoom, or search for a station.",
+    "idx": -1,
+    "stops": 135,
+    "groups": 48,
+    "overflow": 87,
+    "cam": [
+      -1,
+      0,
+      14
+    ],
+    "tip": [
+      612.515625,
+      64
+    ],
+    "names": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Glasgow",
+      "Edinburgh",
+      "Bristol",
+      "Southampton",
+      "Belfast",
+      "Dublin"
+    ],
+    "card": null,
+    "dialog": false
+  },
+  "dismissed": {
+    "focus": "BODY",
+    "idx": -1,
+    "stops": 134,
+    "groups": 49,
+    "overflow": 85,
+    "cam": [
+      -1,
+      0,
+      14
+    ],
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Glasgow",
+      "Edinburgh",
+      "Bristol",
+      "Southampton",
+      "Belfast",
+      "Dublin"
+    ],
+    "card": null,
+    "dialog": false
+  },
+  "tab": {
+    "focus": "IFA & ElecLink, 5 nearby. Choose a place. Arrow keys browse pins",
+    "idx": 0,
+    "stops": 134,
+    "groups": 49,
+    "overflow": 85,
+    "cam": [
+      -1,
+      0,
+      14
+    ],
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Glasgow",
+      "Edinburgh",
+      "Bristol",
+      "Southampton",
+      "Belfast",
+      "Dublin"
+    ],
+    "card": null,
+    "dialog": false
+  },
+  "left": {
+    "focus": "Ferrybridge C. Arrow keys browse pins",
+    "idx": 133,
+    "stops": 134,
+    "groups": 49,
+    "overflow": 85,
+    "cam": [
+      -1,
+      0,
+      14
+    ],
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Glasgow",
+      "Edinburgh",
+      "Bristol",
+      "Southampton",
+      "Belfast",
+      "Dublin"
+    ],
+    "card": null,
+    "dialog": false
+  },
+  "first extra": {
+    "focus": "Norton to Kirkstall. Arrow keys browse pins",
+    "idx": 49,
+    "stops": 134,
+    "groups": 49,
+    "overflow": 85,
+    "cam": [
+      -1,
+      0,
+      14
+    ],
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Glasgow",
+      "Edinburgh",
+      "Bristol",
+      "Southampton",
+      "Belfast",
+      "Dublin"
+    ],
+    "card": null,
+    "dialog": false
+  },
+  "enter": {
+    "focus": "Pembroke. Arrow keys browse pins",
+    "idx": 49,
+    "stops": 145,
+    "groups": 45,
+    "overflow": 100,
+    "cam": [
+      -1,
+      0,
+      14
+    ],
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Glasgow",
+      "Edinburgh",
+      "Bristol",
+      "Southampton",
+      "Belfast",
+      "Dublin"
+    ],
+    "card": "Norton to Kirkstall",
+    "dialog": false
+  },
+  "escape": {
+    "focus": "3D map of the GB electricity system. Use the arrow keys to pan, plus and minus to zoom, or search for a station.",
+    "idx": -1,
+    "stops": 134,
+    "groups": 49,
+    "overflow": 85,
+    "cam": [
+      -1,
+      0,
+      14
+    ],
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Glasgow",
+      "Edinburgh",
+      "Bristol",
+      "Southampton",
+      "Belfast",
+      "Dublin"
+    ],
+    "card": null,
+    "dialog": false
+  },
+  "next tab": {
+    "focus": "IFA & ElecLink, 5 nearby. Choose a place. Arrow keys browse pins",
+    "idx": 0,
+    "stops": 134,
+    "groups": 49,
+    "overflow": 85,
+    "cam": [
+      -1,
+      0,
+      14
+    ],
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Glasgow",
+      "Edinburgh",
+      "Bristol",
+      "Southampton",
+      "Belfast",
+      "Dublin"
+    ],
+    "card": null,
+    "dialog": false
+  },
+  "before hold": {
+    "focus": "IFA & ElecLink, 5 nearby. Choose a place. Arrow keys browse pins",
+    "idx": 0,
+    "stops": 134,
+    "groups": 49,
+    "overflow": 85,
+    "cam": [
+      -1,
+      0,
+      14
+    ],
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Glasgow",
+      "Edinburgh",
+      "Bristol",
+      "Southampton",
+      "Belfast",
+      "Dublin"
+    ],
+    "card": null,
+    "dialog": false
+  },
+  "after hold": {
+    "focus": "Pembroke, 2 nearby. Choose a place. Arrow keys browse pins",
+    "idx": 1,
+    "stops": 134,
+    "groups": 49,
+    "overflow": 85,
+    "cam": [
+      -1,
+      0,
+      14
+    ],
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Glasgow",
+      "Edinburgh",
+      "Bristol",
+      "Southampton",
+      "Belfast",
+      "Dublin"
+    ],
+    "card": null,
+    "dialog": false
+  }
+}

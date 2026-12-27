@@ -1,0 +1,272 @@
+{
+  "utc": "2026-12-27T01:31:13.906706+00:00",
+  "browser": "156.0.8078.79",
+  "open": {
+    "focus": "BODY",
+    "idx": -1,
+    "stops": 158,
+    "groups": 10,
+    "overflow": 148,
+    "cam": {
+      "x": -1,
+      "z": 14,
+      "s": 8.293947711156212
+    },
+    "tip": [
+      232,
+      141.78125
+    ],
+    "names": [
+      "Manchester",
+      "Leeds",
+      "Newcastle",
+      "Middlesbrough",
+      "Glasgow"
+    ],
+    "card": null,
+    "dialog": false
+  },
+  "dismissed": {
+    "focus": "BODY",
+    "idx": -1,
+    "stops": 137,
+    "groups": 16,
+    "overflow": 121,
+    "cam": {
+      "x": -1,
+      "z": 14,
+      "s": 8.293947711156212
+    },
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Middlesbrough",
+      "Glasgow"
+    ],
+    "card": null,
+    "dialog": false
+  },
+  "tab": {
+    "focus": "Heysham 1 & 2, 3 nearby. Choose a place. Arrow keys browse pins",
+    "idx": 0,
+    "stops": 137,
+    "groups": 16,
+    "overflow": 121,
+    "cam": {
+      "x": -1,
+      "z": 14,
+      "s": 8.293947711156212
+    },
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Middlesbrough",
+      "Glasgow"
+    ],
+    "card": null,
+    "dialog": false
+  },
+  "left": {
+    "focus": "Aberthaw B. Arrow keys browse pins",
+    "idx": 136,
+    "stops": 137,
+    "groups": 16,
+    "overflow": 121,
+    "cam": {
+      "x": -1,
+      "z": 14,
+      "s": 8.293947711156212
+    },
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Middlesbrough",
+      "Glasgow"
+    ],
+    "card": null,
+    "dialog": false
+  },
+  "first extra": {
+    "focus": "Lincolnshire solar. Arrow keys browse pins",
+    "idx": 16,
+    "stops": 137,
+    "groups": 16,
+    "overflow": 121,
+    "cam": {
+      "x": -1,
+      "z": 14,
+      "s": 8.293947711156212
+    },
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Middlesbrough",
+      "Glasgow"
+    ],
+    "card": null,
+    "dialog": false
+  },
+  "enter": {
+    "focus": "Sizewell B. Arrow keys browse pins",
+    "idx": 16,
+    "stops": 155,
+    "groups": 10,
+    "overflow": 145,
+    "cam": {
+      "x": 12.863120884707472,
+      "z": 23.508514594566755,
+      "s": 8.293947711156212
+    },
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Middlesbrough",
+      "Glasgow"
+    ],
+    "card": "Lincolnshire solar",
+    "dialog": false
+  },
+  "escape": {
+    "focus": "2D map of the GB electricity system. Drag or use the arrow keys to pan, scroll or plus and minus to zoom, or search for a station.",
+    "idx": -1,
+    "stops": 137,
+    "groups": 16,
+    "overflow": 121,
+    "cam": {
+      "x": -1,
+      "z": 14,
+      "s": 8.293947711156212
+    },
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Middlesbrough",
+      "Glasgow"
+    ],
+    "card": null,
+    "dialog": false
+  },
+  "next tab": {
+    "focus": "Heysham 1 & 2, 3 nearby. Choose a place. Arrow keys browse pins",
+    "idx": 0,
+    "stops": 137,
+    "groups": 16,
+    "overflow": 121,
+    "cam": {
+      "x": -1,
+      "z": 14,
+      "s": 8.293947711156212
+    },
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Middlesbrough",
+      "Glasgow"
+    ],
+    "card": null,
+    "dialog": false
+  },
+  "before hold": {
+    "focus": "Heysham 1 & 2, 3 nearby. Choose a place. Arrow keys browse pins",
+    "idx": 0,
+    "stops": 137,
+    "groups": 16,
+    "overflow": 121,
+    "cam": {
+      "x": -1,
+      "z": 14,
+      "s": 8.293947711156212
+    },
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Middlesbrough",
+      "Glasgow"
+    ],
+    "card": null,
+    "dialog": false
+  },
+  "after hold": {
+    "focus": "Staythorpe, 6 nearby. Choose a place. Arrow keys browse pins",
+    "idx": 1,
+    "stops": 137,
+    "groups": 16,
+    "overflow": 121,
+    "cam": {
+      "x": -1,
+      "z": 14,
+      "s": 8.293947711156212
+    },
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Middlesbrough",
+      "Glasgow"
+    ],
+    "card": null,
+    "dialog": false
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "utc": "2026-12-27T01:31:29.771690+00:00",
+  "browser": "156.0.8078.79",
+  "open": {
+    "focus": "BODY",
+    "idx": -1,
+    "stops": 210,
+    "groups": 6,
+    "overflow": 204,
+    "cam": {
+      "x": -1,
+      "z": 14,
+      "s": 5.69478804111078
+    },
+    "tip": [
+      614.84375,
+      64
+    ],
+    "names": [
+      "Leeds"
+    ],
+    "card": null,
+    "dialog": false
+  },
+  "dismissed": {
+    "focus": "BODY",
+    "idx": -1,
+    "stops": 190,
+    "groups": 11,
+    "overflow": 179,
+    "cam": {
+      "x": -1,
+      "z": 14,
+      "s": 5.69478804111078
+    },
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool"
+    ],
+    "card": null,
+    "dialog": false
+  },
+  "tab": {
+    "focus": "Hartlepool, 6 nearby. Choose a place. Arrow keys browse pins",
+    "idx": 0,
+    "stops": 190,
+    "groups": 11,
+    "overflow": 179,
+    "cam": {
+      "x": -1,
+      "z": 14,
+      "s": 5.69478804111078
+    },
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool"
+    ],
+    "card": null,
+    "dialog": false
+  },
+  "left": {
+    "focus": "Aberthaw B. Arrow keys browse pins",
+    "idx": 189,
+    "stops": 190,
+    "groups": 11,
+    "overflow": 179,
+    "cam": {
+      "x": -1,
+      "z": 14,
+      "s": 5.69478804111078
+    },
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool"
+    ],
+    "card": null,
+    "dialog": false
+  },
+  "first extra": {
+    "focus": "Harker to Stella West. Arrow keys browse pins",
+    "idx": 11,
+    "stops": 190,
+    "groups": 11,
+    "overflow": 179,
+    "cam": {
+      "x": -1,
+      "z": 14,
+      "s": 5.69478804111078
+    },
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool"
+    ],
+    "card": null,
+    "dialog": false
+  },
+  "enter": {
+    "focus": "Stella West to Blyth. Arrow keys browse pins",
+    "idx": 11,
+    "stops": 192,
+    "groups": 10,
+    "overflow": 182,
+    "cam": {
+      "x": -1,
+      "z": 14,
+      "s": 5.69478804111078
+    },
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool"
+    ],
+    "card": "Harker to Stella West",
+    "dialog": false
+  },
+  "escape": {
+    "focus": "2D map of the GB electricity system. Drag or use the arrow keys to pan, scroll or plus and minus to zoom, or search for a station.",
+    "idx": -1,
+    "stops": 190,
+    "groups": 11,
+    "overflow": 179,
+    "cam": {
+      "x": -1,
+      "z": 14,
+      "s": 5.69478804111078
+    },
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool"
+    ],
+    "card": null,
+    "dialog": false
+  },
+  "next tab": {
+    "focus": "Hartlepool, 6 nearby. Choose a place. Arrow keys browse pins",
+    "idx": 0,
+    "stops": 190,
+    "groups": 11,
+    "overflow": 179,
+    "cam": {
+      "x": -1,
+      "z": 14,
+      "s": 5.69478804111078
+    },
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool"
+    ],
+    "card": null,
+    "dialog": false
+  },
+  "before hold": {
+    "focus": "Hartlepool, 6 nearby. Choose a place. Arrow keys browse pins",
+    "idx": 0,
+    "stops": 190,
+    "groups": 11,
+    "overflow": 179,
+    "cam": {
+      "x": -1,
+      "z": 14,
+      "s": 5.69478804111078
+    },
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool"
+    ],
+    "card": null,
+    "dialog": false
+  },
+  "after hold": {
+    "focus": "Heysham 1 & 2, 6 nearby. Choose a place. Arrow keys browse pins",
+    "idx": 1,
+    "stops": 190,
+    "groups": 11,
+    "overflow": 179,
+    "cam": {
+      "x": -1,
+      "z": 14,
+      "s": 5.69478804111078
+    },
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool"
+    ],
+    "card": null,
+    "dialog": false
+  }
+}

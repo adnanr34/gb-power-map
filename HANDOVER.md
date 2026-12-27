@@ -1,6 +1,6 @@
 # GB Power Map handover
 
-For Adaptive Selection read the [pass-three report](reviews/adaptive-selection/pass-3/README.md) and [current protocol](reviews/adaptive-selection/pass-3/HANDOVER.md). Retrieve evidence directly. Keep the scored patch and subsequent correction separate. Human validation is pending.
+For Adaptive Selection start with the [keyboard and orientation review](reviews/adaptive-selection/orientation/README.md) and [current handover](reviews/adaptive-selection/orientation/HANDOVER.md). No attachments needed. Await the next design decision.
 
 Follow the owner’s current task and [TEAM workflow](TEAM.md#release-workflow). Continue work in place when possible. The planning brief below applies only when planning. A handover grants no permission to edit, post, merge or publish.
 
