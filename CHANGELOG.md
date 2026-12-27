@@ -4,7 +4,7 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the main menu and About panel follows the latest numbered release.
 
-## v0.20.0-rc.5 · Four more gas stations · 26 December 2026 · private version, not published
+## v0.20.0-rc.5 · Four more gas stations · 27 December 2026 · [PR 20](https://github.com/adnanr34/gb-power-map/pull/20)
 Stage 2 of [the infrastructure plan](PHASE5.md): the second group, from the pictures the owner approved on 26 December 2026.
 
 - Seabank, Didcot B, Saltend and Little Barford are redrawn from the site plans in their environmental permits (EPR/BV3006IN/V005, EPR/YP3930LZ/V011, EPR/QP3539LE/V012 and EPR/AP3630LG/V006), Ordnance Survey building outlines and photographs. Contains OS data © Crown copyright and database right 2026.
