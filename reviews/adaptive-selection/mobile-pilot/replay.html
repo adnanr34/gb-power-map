@@ -1,0 +1,14 @@
+<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><title>Replay · Midlands solar</title>
+<style>body{margin:0;background:#113c3c;color:white;font:15px system-ui}header{height:64px;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 10px}button{flex:none;background:#ffdc32;color:#132f31;border:none;border-radius:24px;padding:12px;font-weight:bold}iframe{border:none;width:100%;height:calc(100dvh - 64px);display:block}i{position:fixed;border:4px solid #ffdc32;box-shadow:0 0 0 2px #132f31;border-radius:50%;width:40px;height:40px;transform:translate(-50%,-50%);pointer-events:none}</style>
+<header><span>Preparing Midlands solar at noon…</span><button hidden>I’m ready</button></header><iframe title="Map" inert></iframe><i hidden></i>
+<script>
+const f=document.querySelector('iframe'),b=document.querySelector('button'),label=document.querySelector('span'),ring=document.querySelector('i');
+window.studyEvent=()=>{};
+f.onload=async()=>{try{
+ const w=f.contentWindow;await w.prepareTrial(6,'Midlands solar');
+ label.textContent='Midlands solar is inside the ring.';b.hidden=ring.hidden=false;
+ function place(){if(ring.hidden)return;const [x,y]=w.guidePoint();ring.style.left=x+'px';ring.style.top=y+64+'px';requestAnimationFrame(place)}place();
+ b.onclick=()=>{ring.hidden=b.hidden=true;f.inert=false;w.startTrial();w.focus();label.textContent='Select Midlands solar. Use Replay ↑ to return to the full timeline.'}
+}catch(e){label.textContent='Map unavailable. Reload with WebGL enabled.'}};
+f.src='B.html';
+</script>

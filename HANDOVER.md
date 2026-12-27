@@ -1,6 +1,6 @@
 # GB Power Map handover
 
-For Adaptive Selection start with [physical validation 01](reviews/adaptive-selection/physical/README.md) and the [current handover](reviews/adaptive-selection/physical/HANDOVER.md). Private study kit prepared. No participant data yet.
+Adaptive Selection · [mobile pilot and replay](reviews/adaptive-selection/mobile-pilot/README.md) · [current handover](reviews/adaptive-selection/mobile-pilot/HANDOVER.md). Mobile visual and usability review approved for next session. Desktop deferred. Claude owns Phase 5 and rc.6. No integration permission.
 
 Follow the owner’s current task and [TEAM workflow](TEAM.md#release-workflow). Continue work in place when possible. The planning brief below applies only when planning. A handover grants no permission to edit, post, merge or publish.
 

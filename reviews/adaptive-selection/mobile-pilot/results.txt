@@ -1,0 +1,23 @@
+448 867 ×
+SOLAR · REPLAY 19 DEC, 12:00
+Midlands solar
+0 MW estimated · 2,000 MW capacity {'x': 12, 'y': 622.625, 'width': 424, 'height': 166.375} {'x': 12, 'y': 799, 'width': 424, 'height': 56} 19 Dec, 12:00 UK
+320 632 ×
+SOLAR · REPLAY 19 DEC, 12:00
+Midlands solar
+0 MW estimated · 2,000 MW capacity {'x': 12, 'y': 318.25, 'width': 296, 'height': 235.75} {'x': 12, 'y': 564, 'width': 296, 'height': 56} 19 Dec, 12:00 UK
+844 390 ×
+SOLAR · REPLAY 19 DEC, 12:00
+Midlands solar
+0 MW estimated · 2,000 MW capacity {'x': 71, 'y': 223, 'width': 702, 'height': 89} {'x': 137, 'y': 322, 'width': 570, 'height': 56} 19 Dec, 12:00 UK
+PASS 448
+1280 864 ×
+SOLAR · REPLAY 19 DEC, 12:00
+Midlands solar
+0 MW estimated · 2,000 MW capacity {'x': 289, 'y': 660, 'width': 702, 'height': 114} {'x': 262, 'y': 784, 'width': 756, 'height': 56} 19 Dec, 12:00 UK
+PASS 1280
+390 844 ×
+SOLAR · REPLAY 19 DEC, 12:00
+Midlands solar
+0 MW estimated · 2,000 MW capacity {'x': 12, 'y': 599.625, 'width': 366, 'height': 166.375} {'x': 12, 'y': 776, 'width': 366, 'height': 56} 19 Dec, 12:00 UK
+PASS 390

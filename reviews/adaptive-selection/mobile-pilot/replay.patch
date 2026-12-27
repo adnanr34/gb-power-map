@@ -1,0 +1,62 @@
+--- a/study/B.html
++++ b/study/B.html
+@@ -499,5 +499,5 @@
+ body:not(.touring) #bar:has(#energy[hidden]):has(#rp[hidden]){overflow:visible}
+ body:not(.touring):has(#card:not([hidden])) #bar:has(#energy[hidden]):has(#rp[hidden]),
+-body:not(.touring):has(#energy:not([hidden]),#rp:not([hidden])) #card,
++body:not(.touring):has(#energy:not([hidden])) #card,
+ body:not(.touring):has(#rp:not([hidden]),#energy:not([hidden])) #dock,
+ body:not(.touring):has(#results:not([hidden]),#hamMenu:not([hidden])) :is(#card,#magnify),
+@@ -1100,5 +1100,15 @@
+ @media(min-width:701px) and (max-height:500px){#tsay .tgo{margin:2px 0}}
+ </style>
+-</head>
++<style>
++#fullReplay{display:none}
++body:not(.touring):has(#card:not([hidden])) #bar:has(#rp:not([hidden])):has(#energy[hidden]){padding:6px 10px}
++body:not(.touring):has(#rp:not([hidden])) #card{bottom:calc(var(--gap) + 66px);max-height:calc(100dvh - 170px)}
++body:not(.touring):has(#card:not([hidden])) #rp:not([hidden]){
++ display:grid;grid-template-columns:auto minmax(40px,1fr) auto;grid-template-areas:"time track more";gap:8px;align-items:center}
++body:not(.touring):has(#card:not([hidden])) #rp :is(#replayTitle,#rpPlay,#rpLive,#rpClose,#rpNote,#replayMix){display:none!important}
++body:not(.touring):has(#card:not([hidden])) #rp #rpTime{grid-area:time;font-size:13px;white-space:nowrap}
++body:not(.touring):has(#card:not([hidden])) #rp #rpTrack{grid-area:track;min-width:0}
++body:not(.touring):has(#card:not([hidden])) #rp #fullReplay{display:block;grid-area:more;background:#154640;color:white;font-weight:700;font-size:14px;border-radius:24px;height:44px;padding:0 12px}
++</style></head>
+ <body>
+ <a href="#tv" class="skip" id="tvSkip">Skip to a text view of the data</a>
+@@ -1418,5 +1428,5 @@
+  <section id="mixMore" hidden aria-labelledby="mixH"></section>
+  <section id="rp" hidden aria-label="Replay the last 24 hours">
+-  <strong class="bNew" id="replayTitle">24-hour replay</strong>
++  <button id="fullReplay" aria-label="Return to full replay controls">Replay ↑</button><strong class="bNew" id="replayTitle">24-hour replay</strong>
+   <button id="rpPlay" class="rpc" aria-label="Play the last 24 hours" disabled></button>
+   <div id="rpTrack"><canvas id="rpSpark" aria-hidden="true"></canvas><input id="rpRange" type="range" min="0" max="287" step="1" value="287" disabled aria-label="Replay time"></div>
+@@ -6576,6 +6586,13 @@
+ function select(p){if(!tourOpen()){closeEnergy();setReading(false);if(!p)leaveSite()}if(TOUR.i>=0&&(mob()||innerHeight<=500)){tourFact(p);p=null}selected=p?(p.site||p.node||p.line||p.city||p.region):null;
+  if(selected&&selected.x!==undefined){selRing.visible=true;const r=(selected.foot||.8)+.25;selRing.scale.set(r,r,r);selRing.position.set(selected.x,(selected.group?selected.group.position.y:(selected.y??groundY(selected.x,selected.z)))+.14,selected.z)}else selRing.visible=false;
++ if(selected&&!$('rp').hidden&&!tourOpen())rpStop();
+  renderCard();if(p)fitSelection()}
+-$('close').onclick=()=>select(null);
++function expandReplay(){select(null);$('rpRange').focus()}
++$('fullReplay').onclick=expandReplay;
++$('close').onclick=()=>$('rp').hidden?select(null):expandReplay();
++document.addEventListener('keydown',e=>{
++ if(e.key==='Escape'&&!e.defaultPrevented&&!$('rp').hidden&&selected&&!tourOpen()&&!document.querySelector('dialog[open]')&&$('fullReplay').getClientRects().length&&($('card').contains(e.target)||$('rp').contains(e.target)||e.target===canvas||e.target===document.body)){
++ e.preventDefault();e.stopImmediatePropagation();expandReplay()}
++},true);
+ const stName={build:'Under construction',part:'Partly operating, still commissioning',closed:'Closed'};
+ const modeName={oh:'Overhead line',ug:'Underground cable',dc:'Subsea HVDC link'};
+@@ -7937,8 +7954,11 @@
+  if(s.a&&s.parts){const a=s.parts.filter(p=>p.vis&&p.xz).sort((u,v)=>v.xz.length-u.xz.length)[0].xz;[x,z]=a[Math.floor(a.length/2)]}
+  const d=i<4||i===11?148:i<8||i===12?69:30;
+- if(d===148){x=-1;z=14}
++ window.guidePoint=()=>tXY([x,s.y||0,z]);
++ $('q').disabled=true;$('qBtn').disabled=true;
++ for(const e of [$('q'),$('qBtn')]){e.title='Search is off during this test';e.style.opacity='.45'}
++ $('q').placeholder='Search is off during this test';
+  tween=null;controls.target.set(x,0,z);camera.position.set(x,d*Math.cos(.75),z+d*Math.sin(.75));controls.update();
+  if(LITE.on)liteFly(x,z,d);
+- hint();await delay(1000);
++ clearTimeout(hintT);$('hint').hidden=true;await delay(1000);
+  if(!LITE.on){window.studyRunning=true;await new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)));window.studyRunning=false}
+  if(LIVE.at!==SNAP.at||!state.f.gas||i===6&&Date.parse(VIEW?.at)!==Date.UTC(2026,11,19,12)||i===8&&state.scen!=='windy')throw Error('State mismatch');

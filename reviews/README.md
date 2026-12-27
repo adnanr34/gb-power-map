@@ -1,6 +1,8 @@
 # Review evidence
 
-[Physical validation 01](adaptive-selection/physical/README.md) · [Current handover](adaptive-selection/physical/HANDOVER.md)
+[Mobile pilot and replay](adaptive-selection/mobile-pilot/README.md) · [Current handover](adaptive-selection/mobile-pilot/HANDOVER.md)
+
+[Physical validation 01](adaptive-selection/physical/README.md) · [Study handover](adaptive-selection/physical/HANDOVER.md)
 
 [Keyboard refinement](adaptive-selection/keyboard/README.md) · [Previous handover](adaptive-selection/keyboard/HANDOVER.md)
 
