@@ -1,6 +1,6 @@
 # Phase 5 plan: infrastructure
 
-Status: **approved by the owner on 25 December 2026, starting with stage 1.** Stage 1 was published as v0.19.4. The owner brought stage 2 forward, ahead of v1.0, and chose the Marchwood design from pictures. The owner was sent a private version of the pilot, then approved it for publication as v0.19.5. The other gas stations still need their own go-ahead. The first group of four (Shoreham, Great Yarmouth, Coryton and Langage) was approved from pictures and built as a private version (v0.20.0-rc.3); it isn't published. Each later stage still needs the owner's go-ahead, and each release needs explicit permission to publish, as [TEAM.md](TEAM.md) says.
+Status: **approved by the owner on 25 December 2026, starting with stage 1.** Stage 1 was published as v0.19.4. The owner brought stage 2 forward, ahead of v1.0, and chose the Marchwood design from pictures. The owner was sent a private version of the pilot, then approved it for publication as v0.19.5. The other gas stations still need their own go-ahead. The first group of four (Shoreham, Great Yarmouth, Coryton and Langage) was approved from pictures and is published: it's live in v0.20.0-rc.4. Designs for a second group (Seabank, Didcot B, Saltend and Little Barford) were approved from pictures on 26 December 2026 and are built in v0.20.0-rc.5, signed off by the owner on 27 December 2026 and published in [PR 20](https://github.com/adnanr34/gb-power-map/pull/20): see [design/gas-group-2](design/gas-group-2/README.md). Each later stage still needs the owner's go-ahead, and each release needs explicit permission to publish, as [TEAM.md](TEAM.md) says.
 
 ## The goal
 Every piece of Britain's electricity system on the map looks like what it is, sits in its landscape and visibly joins the grid.
@@ -10,7 +10,7 @@ Someone should be able to look at a station and say what kind it is without read
 ## Where we are
 | | On the map | Drawn to the Pembroke standard |
 |---|---|---|
-| Gas | 22 | 2: Pembroke, Staythorpe |
+| Gas | 22 | 11: Pembroke, Staythorpe, Marchwood, Shoreham, Great Yarmouth, Coryton, Langage, Seabank, Didcot B, Saltend, Little Barford |
 | Nuclear | 5 | none; Sizewell B and Hinkley Point C have their own earlier models |
 | Biomass | 2 | none; Drax has its own earlier model |
 | Hydro and pumped storage | 12 | none; Dinorwig has its own earlier model |
@@ -44,7 +44,7 @@ Roadmap items 42 and 66. The v1.0 goal needs both.
 **Done when:** the test finds no gaps, and the owner can follow a line from any working station to the grid. The map must not feel crowded again: compare it with v0.19.3 from the same camera positions.
 
 ### Stage 2. The gas family (after v1.0)
-- **Done so far:** Marchwood, then a first group of four, built from layouts in `gassites.js`. The other 15 ordinary stations remain.
+- **Done so far:** Marchwood, then a first group of four, built from layouts in `gassites.js`. A [second group of four](design/gas-group-2/README.md) followed in v0.20.0-rc.5. The other 11 ordinary stations remain.
 - Build a kit from what Pembroke and Staythorpe taught us, with about three layouts for large, medium and small stations.
 - Pilot one ordinary station, then apply the kit to the remaining 20.
 - Include the "more solid, less like plastic" trial (item 112) in the pilot, shown as before-and-after pictures.
@@ -96,7 +96,7 @@ These are proposals for the owner to approve with the plan.
 ## What could go wrong
 | Risk | What we do |
 |---|---|
-| Older phones slow down | We have never measured a real one. The owner tries one before stage 2 |
+| Phones slow down | The owner tries private versions on a Google Pixel 8 Pro and a Samsung Galaxy S23 Ultra. Older phones won't be checked |
 | 78 new connections bring the clutter back | Keep them short and thin, and hide them when zoomed out if needed |
 | A connection looks like a surveyed route | Say in the station's details that it is illustrative |
 | Stations in a family all look the same | Vary the layout, size and direction, and draw the famous ones individually |

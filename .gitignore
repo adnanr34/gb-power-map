@@ -3,3 +3,4 @@ src/tests/out/
 src/tests/node_modules/
 __pycache__/
 *.pyc
+trial.html
