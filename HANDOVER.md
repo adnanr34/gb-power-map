@@ -1,6 +1,6 @@
 # GB Power Map handover
 
-For Adaptive Selection, start with the [pass-two record](reviews/adaptive-selection/pass-2/README.md) and carry the [full protocol](reviews/adaptive-selection/pass-2/HANDOVER.md) forward. Retrieve evidence from GitHub without attachments. The next decision concerns recovery if the originals remain missing.
+For Adaptive Selection, start with the [pass-two record](reviews/adaptive-selection/pass-2/README.md) and carry the [full protocol](reviews/adaptive-selection/pass-2/HANDOVER.md) forward. Retrieve evidence from GitHub without attachments. Both passes are archived. Pass two was accepted for device validation only. The historical baseline and covering panel remain unresolved. Seek a separate decision on fresh physical-device validation before testing.
 
 Follow the owner’s current task and [TEAM workflow](TEAM.md#release-workflow). Continue work in place when possible. The planning brief below applies only when planning. A handover grants no permission to edit, post, merge or publish.
 
