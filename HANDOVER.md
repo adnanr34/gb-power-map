@@ -1,6 +1,6 @@
 # GB Power Map handover
 
-For Adaptive Selection start with the [keyboard and orientation review](reviews/adaptive-selection/orientation/README.md) and [current handover](reviews/adaptive-selection/orientation/HANDOVER.md). No attachments needed. Await the next design decision.
+For Adaptive Selection read the [keyboard refinement](reviews/adaptive-selection/keyboard/README.md) and [full protocol](reviews/adaptive-selection/keyboard/HANDOVER.md). No attachments needed. Physical validation decision pending.
 
 Follow the owner’s current task and [TEAM workflow](TEAM.md#release-workflow). Continue work in place when possible. The planning brief below applies only when planning. A handover grants no permission to edit, post, merge or publish.
 

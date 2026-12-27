@@ -1,6 +1,8 @@
 # Review evidence
 
-[Keyboard and orientation review](adaptive-selection/orientation/README.md) · [Current handover](adaptive-selection/orientation/HANDOVER.md)
+[Keyboard refinement](adaptive-selection/keyboard/README.md) · [Current handover](adaptive-selection/keyboard/HANDOVER.md)
+
+[Keyboard and orientation review](adaptive-selection/orientation/README.md) · [Earlier handover](adaptive-selection/orientation/HANDOVER.md)
 
 [Pass three report](adaptive-selection/pass-3/README.md) · [Pass three handover](adaptive-selection/pass-3/HANDOVER.md)
 

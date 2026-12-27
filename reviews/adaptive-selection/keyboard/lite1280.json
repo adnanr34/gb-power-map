@@ -1,0 +1,386 @@
+{
+  "utc": "2026-12-27T01:51:47.515624+00:00",
+  "browser": "156.0.8078.79",
+  "returnInitiallyHidden": true,
+  "open": {
+    "focus": "BODY",
+    "idx": -1,
+    "stops": 53,
+    "groups": 53,
+    "overflow": 0,
+    "cam": {
+      "x": -1,
+      "z": 14,
+      "s": 11.681616494586216
+    },
+    "tip": [
+      248.03125,
+      48
+    ],
+    "names": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Middlesbrough",
+      "Glasgow",
+      "Edinburgh"
+    ],
+    "card": null,
+    "dialog": false
+  },
+  "dismissed": {
+    "focus": "BODY",
+    "idx": -1,
+    "stops": 53,
+    "groups": 53,
+    "overflow": 0,
+    "cam": {
+      "x": -1,
+      "z": 14,
+      "s": 11.681616494586216
+    },
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Middlesbrough",
+      "Glasgow",
+      "Edinburgh"
+    ],
+    "card": null,
+    "dialog": false
+  },
+  "tab": {
+    "focus": "Pembroke, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "idx": 0,
+    "stops": 53,
+    "groups": 53,
+    "overflow": 0,
+    "cam": {
+      "x": -1,
+      "z": 14,
+      "s": 11.681616494586216
+    },
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Middlesbrough",
+      "Glasgow",
+      "Edinburgh"
+    ],
+    "card": null,
+    "dialog": false
+  },
+  "tipText": "Drag to pan \u00b7 Scroll to zoom",
+  "max": 6,
+  "left": {
+    "focus": "Moyle. Arrows move between groups. Type to find a place or line.",
+    "idx": 14,
+    "stops": 53,
+    "groups": 53,
+    "overflow": 0,
+    "cam": {
+      "x": -1,
+      "z": 14,
+      "s": 11.681616494586216
+    },
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Middlesbrough",
+      "Glasgow",
+      "Edinburgh"
+    ],
+    "card": null,
+    "dialog": false,
+    "cue": [
+      false,
+      "Moyle",
+      68,
+      124.75,
+      "500"
+    ]
+  },
+  "held": {
+    "focus": "Galloway scheme, 2 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "idx": 42,
+    "stops": 53,
+    "groups": 53,
+    "overflow": 0,
+    "cam": {
+      "x": -1,
+      "z": 14,
+      "s": 11.681616494586216
+    },
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Middlesbrough",
+      "Glasgow",
+      "Edinburgh"
+    ],
+    "card": null,
+    "dialog": false,
+    "cue": [
+      false,
+      "Galloway scheme \u00b7 2 choices",
+      68,
+      124.75,
+      "500"
+    ]
+  },
+  "target": "Drax",
+  "matches": 4,
+  "tree": "- dialog \"Find on this map\":\n  - banner:\n    - text: Find on this map\n    - button \"Close\": \u00d7\n  - searchbox \"Find on this map\": drax\n  - status: 4 in view \u00b7 Enter opens first result\n  - button \"Drax \u00b7 Biomass\"\n  - button \"Drax to Creyke Beck \u00b7 400 kV line\"\n  - button \"Drax to Keadby \u00b7 400 kV line\"\n  - button \"Ferrybridge to Drax \u00b7 400 kV line\"",
+  "enter": {
+    "focus": "Close",
+    "idx": -1,
+    "stops": 47,
+    "groups": 47,
+    "overflow": 0,
+    "cam": {
+      "x": -1,
+      "z": 14,
+      "s": 11.681616494586216
+    },
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Middlesbrough",
+      "Glasgow",
+      "Edinburgh"
+    ],
+    "card": "Drax",
+    "dialog": false,
+    "cue": [
+      true,
+      "Galloway scheme \u00b7 2 choices",
+      0,
+      0,
+      "500"
+    ]
+  },
+  "return": {
+    "focus": "Drax. Enter reopens card. Arrows browse groups. Type to find.",
+    "idx": -1,
+    "stops": 53,
+    "groups": 53,
+    "overflow": 0,
+    "cam": {
+      "x": -1,
+      "z": 14,
+      "s": 11.681616494586216
+    },
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Middlesbrough",
+      "Glasgow",
+      "Edinburgh"
+    ],
+    "card": null,
+    "dialog": false,
+    "cue": [
+      false,
+      "Drax",
+      68,
+      124.75,
+      "500"
+    ]
+  },
+  "reopen": {
+    "focus": "Close",
+    "idx": -1,
+    "stops": 53,
+    "groups": 53,
+    "overflow": 0,
+    "cam": {
+      "x": -1,
+      "z": 14,
+      "s": 11.681616494586216
+    },
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Middlesbrough",
+      "Glasgow",
+      "Edinburgh"
+    ],
+    "card": "Drax",
+    "dialog": false,
+    "cue": [
+      true,
+      "Drax",
+      0,
+      0,
+      "500"
+    ]
+  },
+  "cancel": {
+    "focus": "Drax. Enter reopens card. Arrows browse groups. Type to find.",
+    "idx": -1,
+    "stops": 53,
+    "groups": 53,
+    "overflow": 0,
+    "cam": {
+      "x": -1,
+      "z": 14,
+      "s": 11.681616494586216
+    },
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Middlesbrough",
+      "Glasgow",
+      "Edinburgh"
+    ],
+    "card": null,
+    "dialog": false,
+    "cue": [
+      false,
+      "Drax",
+      68,
+      124.75,
+      "500"
+    ]
+  },
+  "move": {
+    "focus": "Saltend, 4 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "idx": 16,
+    "stops": 53,
+    "groups": 53,
+    "overflow": 0,
+    "cam": {
+      "x": -1,
+      "z": 14,
+      "s": 11.681616494586216
+    },
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Middlesbrough",
+      "Glasgow",
+      "Edinburgh"
+    ],
+    "card": null,
+    "dialog": false,
+    "cue": [
+      false,
+      "Saltend \u00b7 4 choices",
+      68,
+      124.75,
+      "500"
+    ]
+  },
+  "leave": {
+    "focus": "Zoom in",
+    "idx": -1,
+    "stops": 53,
+    "groups": 53,
+    "overflow": 0,
+    "cam": {
+      "x": -1,
+      "z": 14,
+      "s": 11.681616494586216
+    },
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Middlesbrough",
+      "Glasgow",
+      "Edinburgh"
+    ],
+    "card": null,
+    "dialog": false,
+    "cue": [
+      true,
+      "Pembroke \u00b7 3 choices",
+      0,
+      0,
+      "500"
+    ]
+  },
+  "returnHiddenAfterLeaving": true
+}

@@ -1,0 +1,419 @@
+{
+  "utc": "2026-12-27T01:52:48.027880+00:00",
+  "browser": "156.0.8078.79",
+  "returnInitiallyHidden": true,
+  "open": {
+    "focus": "3D map of the GB electricity system. Use the arrow keys to pan, plus and minus to zoom, or search for a station.",
+    "idx": -1,
+    "stops": 49,
+    "groups": 49,
+    "overflow": 0,
+    "cam": [
+      -1,
+      0,
+      14
+    ],
+    "tip": [
+      340,
+      48
+    ],
+    "names": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Glasgow",
+      "Edinburgh",
+      "Bristol",
+      "Southampton",
+      "Belfast",
+      "Dublin"
+    ],
+    "card": null,
+    "dialog": false
+  },
+  "dismissed": {
+    "focus": "BODY",
+    "idx": -1,
+    "stops": 49,
+    "groups": 49,
+    "overflow": 0,
+    "cam": [
+      -1,
+      0,
+      14
+    ],
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Glasgow",
+      "Edinburgh",
+      "Bristol",
+      "Southampton",
+      "Belfast",
+      "Dublin"
+    ],
+    "card": null,
+    "dialog": false
+  },
+  "tab": {
+    "focus": "IFA & ElecLink, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "idx": 0,
+    "stops": 49,
+    "groups": 49,
+    "overflow": 0,
+    "cam": [
+      -1,
+      0,
+      14
+    ],
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Glasgow",
+      "Edinburgh",
+      "Bristol",
+      "Southampton",
+      "Belfast",
+      "Dublin"
+    ],
+    "card": null,
+    "dialog": false
+  },
+  "tipText": "Drag to pan \u00b7 Scroll to zoom \u00b7 Right-drag to rotate",
+  "max": 6,
+  "left": {
+    "focus": "BritNed, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "idx": 6,
+    "stops": 49,
+    "groups": 49,
+    "overflow": 0,
+    "cam": [
+      -1,
+      0,
+      14
+    ],
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Glasgow",
+      "Edinburgh",
+      "Bristol",
+      "Southampton",
+      "Belfast",
+      "Dublin"
+    ],
+    "card": null,
+    "dialog": false,
+    "cue": [
+      false,
+      "BritNed \u00b7 6 choices",
+      68,
+      124.75,
+      "500"
+    ]
+  },
+  "held": {
+    "focus": "IFA & ElecLink, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "idx": 0,
+    "stops": 49,
+    "groups": 49,
+    "overflow": 0,
+    "cam": [
+      -1,
+      0,
+      14
+    ],
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Glasgow",
+      "Edinburgh",
+      "Bristol",
+      "Southampton",
+      "Belfast",
+      "Dublin"
+    ],
+    "card": null,
+    "dialog": false,
+    "cue": [
+      false,
+      "IFA & ElecLink \u00b7 5 choices",
+      68,
+      124.75,
+      "500"
+    ]
+  },
+  "target": "Norton to Kirkstall",
+  "matches": 1,
+  "tree": "- dialog \"Find on this map\":\n  - banner:\n    - text: Find on this map\n    - button \"Close\": \u00d7\n  - searchbox \"Find on this map\": norton to Kirkstall\n  - status: 1 in view \u00b7 Enter opens first result\n  - button \"Norton to Kirkstall \u00b7 400 kV line\"",
+  "enter": {
+    "focus": "Close",
+    "idx": -1,
+    "stops": 45,
+    "groups": 45,
+    "overflow": 0,
+    "cam": [
+      -1,
+      0,
+      14
+    ],
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Glasgow",
+      "Edinburgh",
+      "Bristol",
+      "Southampton",
+      "Belfast",
+      "Dublin"
+    ],
+    "card": "Norton to Kirkstall",
+    "dialog": false,
+    "cue": [
+      true,
+      "IFA & ElecLink \u00b7 5 choices",
+      0,
+      0,
+      "500"
+    ]
+  },
+  "return": {
+    "focus": "Norton to Kirkstall. Enter reopens card. Arrows browse groups. Type to find.",
+    "idx": -1,
+    "stops": 49,
+    "groups": 49,
+    "overflow": 0,
+    "cam": [
+      -1,
+      0,
+      14
+    ],
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Glasgow",
+      "Edinburgh",
+      "Bristol",
+      "Southampton",
+      "Belfast",
+      "Dublin"
+    ],
+    "card": null,
+    "dialog": false,
+    "cue": [
+      false,
+      "Norton to Kirkstall",
+      68,
+      124.75,
+      "500"
+    ]
+  },
+  "reopen": {
+    "focus": "Close",
+    "idx": -1,
+    "stops": 49,
+    "groups": 49,
+    "overflow": 0,
+    "cam": [
+      -1,
+      0,
+      14
+    ],
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Glasgow",
+      "Edinburgh",
+      "Bristol",
+      "Southampton",
+      "Belfast",
+      "Dublin"
+    ],
+    "card": "Norton to Kirkstall",
+    "dialog": false,
+    "cue": [
+      true,
+      "Norton to Kirkstall",
+      0,
+      0,
+      "500"
+    ]
+  },
+  "cancel": {
+    "focus": "Norton to Kirkstall. Enter reopens card. Arrows browse groups. Type to find.",
+    "idx": -1,
+    "stops": 49,
+    "groups": 49,
+    "overflow": 0,
+    "cam": [
+      -1,
+      0,
+      14
+    ],
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Glasgow",
+      "Edinburgh",
+      "Bristol",
+      "Southampton",
+      "Belfast",
+      "Dublin"
+    ],
+    "card": null,
+    "dialog": false,
+    "cue": [
+      false,
+      "Norton to Kirkstall",
+      68,
+      124.75,
+      "500"
+    ]
+  },
+  "move": {
+    "focus": "Saltend, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "idx": 14,
+    "stops": 49,
+    "groups": 49,
+    "overflow": 0,
+    "cam": [
+      -1,
+      0,
+      14
+    ],
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Glasgow",
+      "Edinburgh",
+      "Bristol",
+      "Southampton",
+      "Belfast",
+      "Dublin"
+    ],
+    "card": null,
+    "dialog": false,
+    "cue": [
+      false,
+      "Saltend \u00b7 5 choices",
+      68,
+      124.75,
+      "500"
+    ]
+  },
+  "leave": {
+    "focus": "Zoom in",
+    "idx": -1,
+    "stops": 49,
+    "groups": 49,
+    "overflow": 0,
+    "cam": [
+      -1,
+      0,
+      14
+    ],
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "London",
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Glasgow",
+      "Edinburgh",
+      "Bristol",
+      "Southampton",
+      "Belfast",
+      "Dublin"
+    ],
+    "card": null,
+    "dialog": false,
+    "cue": [
+      true,
+      "IFA & ElecLink \u00b7 5 choices",
+      0,
+      0,
+      "500"
+    ]
+  },
+  "returnHiddenAfterLeaving": true
+}

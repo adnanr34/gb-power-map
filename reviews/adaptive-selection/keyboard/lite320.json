@@ -1,0 +1,372 @@
+{
+  "utc": "2026-12-27T01:50:48.827668+00:00",
+  "browser": "156.0.8078.79",
+  "returnInitiallyHidden": true,
+  "open": {
+    "focus": "BODY",
+    "idx": -1,
+    "stops": 14,
+    "groups": 14,
+    "overflow": 0,
+    "cam": {
+      "x": -1,
+      "z": 14,
+      "s": 8.293947711156212
+    },
+    "tip": [
+      232,
+      48
+    ],
+    "names": [
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Middlesbrough",
+      "Glasgow"
+    ],
+    "card": null,
+    "dialog": false
+  },
+  "dismissed": {
+    "focus": "BODY",
+    "idx": -1,
+    "stops": 16,
+    "groups": 16,
+    "overflow": 0,
+    "cam": {
+      "x": -1,
+      "z": 14,
+      "s": 8.293947711156212
+    },
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Middlesbrough",
+      "Glasgow"
+    ],
+    "card": null,
+    "dialog": false
+  },
+  "tab": {
+    "focus": "Heysham 1 & 2, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "idx": 0,
+    "stops": 16,
+    "groups": 16,
+    "overflow": 0,
+    "cam": {
+      "x": -1,
+      "z": 14,
+      "s": 8.293947711156212
+    },
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Middlesbrough",
+      "Glasgow"
+    ],
+    "card": null,
+    "dialog": false
+  },
+  "tipText": "Drag to pan \u00b7 Pinch to zoom",
+  "max": 6,
+  "left": {
+    "focus": "Walney & Morecambe Bay, 2 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "idx": 7,
+    "stops": 16,
+    "groups": 16,
+    "overflow": 0,
+    "cam": {
+      "x": -1,
+      "z": 14,
+      "s": 8.293947711156212
+    },
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Middlesbrough",
+      "Glasgow"
+    ],
+    "card": null,
+    "dialog": false,
+    "cue": [
+      false,
+      "Walney & Morecambe Bay \u00b7 2 choices",
+      68,
+      143.5,
+      "500"
+    ]
+  },
+  "held": {
+    "focus": "Heysham 1 & 2, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "idx": 0,
+    "stops": 16,
+    "groups": 16,
+    "overflow": 0,
+    "cam": {
+      "x": -1,
+      "z": 14,
+      "s": 8.293947711156212
+    },
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Middlesbrough",
+      "Glasgow"
+    ],
+    "card": null,
+    "dialog": false,
+    "cue": [
+      false,
+      "Heysham 1 & 2 \u00b7 3 choices",
+      68,
+      124.75,
+      "500"
+    ]
+  },
+  "target": "Lincolnshire solar",
+  "matches": 1,
+  "tree": "- dialog \"Find on this map\":\n  - banner:\n    - text: Find on this map\n    - button \"Close\": \u00d7\n  - searchbox \"Find on this map\": lincolnshire solar\n  - status: 1 in view \u00b7 Enter opens first result\n  - button \"Lincolnshire solar \u00b7 Solar\"",
+  "axe": {
+    "violations": [],
+    "incomplete": [
+      "color-contrast",
+      "label-content-name-mismatch"
+    ],
+    "passes": 14
+  },
+  "enter": {
+    "focus": "Close",
+    "idx": -1,
+    "stops": 10,
+    "groups": 10,
+    "overflow": 0,
+    "cam": {
+      "x": 12.863120884707472,
+      "z": 23.508514594566755,
+      "s": 8.293947711156212
+    },
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Middlesbrough",
+      "Glasgow"
+    ],
+    "card": "Lincolnshire solar",
+    "dialog": false,
+    "cue": [
+      true,
+      "Heysham 1 & 2 \u00b7 3 choices",
+      0,
+      0,
+      "500"
+    ]
+  },
+  "return": {
+    "focus": "Lincolnshire solar. Enter reopens card. Arrows browse groups. Type to find.",
+    "idx": -1,
+    "stops": 16,
+    "groups": 16,
+    "overflow": 0,
+    "cam": {
+      "x": -1,
+      "z": 14,
+      "s": 8.293947711156212
+    },
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Middlesbrough",
+      "Glasgow"
+    ],
+    "card": null,
+    "dialog": false,
+    "cue": [
+      false,
+      "Lincolnshire solar",
+      68,
+      124.75,
+      "500"
+    ]
+  },
+  "reopen": {
+    "focus": "Close",
+    "idx": -1,
+    "stops": 10,
+    "groups": 10,
+    "overflow": 0,
+    "cam": {
+      "x": 12.863120884707472,
+      "z": 23.508514594566755,
+      "s": 8.293947711156212
+    },
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Middlesbrough",
+      "Glasgow"
+    ],
+    "card": "Lincolnshire solar",
+    "dialog": false,
+    "cue": [
+      true,
+      "Lincolnshire solar",
+      0,
+      0,
+      "500"
+    ]
+  },
+  "cancel": {
+    "focus": "Lincolnshire solar. Enter reopens card. Arrows browse groups. Type to find.",
+    "idx": -1,
+    "stops": 16,
+    "groups": 16,
+    "overflow": 0,
+    "cam": {
+      "x": -1,
+      "z": 14,
+      "s": 8.293947711156212
+    },
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Middlesbrough",
+      "Glasgow"
+    ],
+    "card": null,
+    "dialog": false,
+    "cue": [
+      false,
+      "Lincolnshire solar",
+      68,
+      124.75,
+      "500"
+    ]
+  },
+  "move": {
+    "focus": "Saltend, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "idx": 5,
+    "stops": 16,
+    "groups": 16,
+    "overflow": 0,
+    "cam": {
+      "x": -1,
+      "z": 14,
+      "s": 8.293947711156212
+    },
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Middlesbrough",
+      "Glasgow"
+    ],
+    "card": null,
+    "dialog": false,
+    "cue": [
+      false,
+      "Saltend \u00b7 6 choices",
+      68,
+      124.75,
+      "500"
+    ]
+  },
+  "leave": {
+    "focus": "Zoom in",
+    "idx": -1,
+    "stops": 16,
+    "groups": 16,
+    "overflow": 0,
+    "cam": {
+      "x": -1,
+      "z": 14,
+      "s": 8.293947711156212
+    },
+    "tip": [
+      0,
+      0
+    ],
+    "names": [
+      "Birmingham",
+      "Manchester",
+      "Leeds",
+      "Liverpool",
+      "Newcastle",
+      "Middlesbrough",
+      "Glasgow"
+    ],
+    "card": null,
+    "dialog": false,
+    "cue": [
+      true,
+      "Heysham 1 & 2 \u00b7 3 choices",
+      0,
+      0,
+      "500"
+    ]
+  },
+  "returnHiddenAfterLeaving": true
+}
