@@ -31,13 +31,13 @@ function paintLater(cv){const c=cv.getContext('2d');return new Proxy({},{set:(_,
  get:(_,k)=>/^create/.test(k)?(...a)=>c[k](...a):(...a)=>{PAINT.push([c,k,a,1])}})}
 // How much each frame gets depends on the device: the browser paints after the script has finished, so the only sign of too much is a long frame.
 // Less after a long one, more after a short one
-async function paintAll(){const L=PAINT.splice(0);let n=0,blur=false,most=PAINT.least*2,best=1e3,t0=await stepTick();
- const rest=async()=>{n=0;const a=await stepTick(),b=await stepTick(),d=Math.max(a-t0,b-a);t0=b;best=Math.min(best,d);most=clamp(d>Math.max(24,best*1.4)?most*.5:most*1.5,PAINT.least,PAINT.most)};
- for(const[c,k,a,call]of L){if(call){c[k](...a);if(k==='restore')blur=false}else{c[k]=a;if(k==='shadowBlur')blur=a>0}
-  // soft edges cost the chip far more than plain shapes
-  n+=blur&&/^fill/.test(k)?PAINT.soft:1;if(n>most)await rest()}await stepFrame()}
-const stepTick=async()=>{await stepFrame();return STEP.last};
-PAINT.most=2400;PAINT.least=150;PAINT.soft=300;
+async function paintAll(){const L=PAINT.splice(0);let n=0,blur=false,most=PAINT.least*2,best=1e3;await stepFrame();let t0=performance.now();
+ const rest=async()=>{n=0;await stepFrame();const t=performance.now(),d=t-t0;t0=t;best=Math.min(best,d);most=clamp(d>Math.max(50,best*1.6)?most*.5:most*1.6,PAINT.least,PAINT.most)};
+ for(const[c,k,a,call]of L){
+  // soft edges cost the chip far more than plain shapes: a few fills a frame, and a soft line, which can run the width of the picture, has one to itself
+  const cost=!blur||!call?1:/^stroke/.test(k)?PAINT.most:/^fill/.test(k)?PAINT.soft:1;if(n&&n+cost>most)await rest();n+=cost;
+  if(call){c[k](...a);if(k==='restore')blur=false}else{c[k]=a;if(k==='shadowBlur')blur=a>0}}await stepFrame()}
+PAINT.most=2400;PAINT.least=300;PAINT.soft=300;
 
 // hand new models to the graphics chip one a frame while they're still out of sight: a stand-in that draws none of its triangles sends the
 // shapes, pictures and shaders over, so that nothing is left to do when the real one is shown

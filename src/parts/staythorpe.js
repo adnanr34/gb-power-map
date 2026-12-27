@@ -93,7 +93,8 @@ function staythorpePaint(){
  const{rect,blobby,line,stroke,soft}=siteBrush(c,q),river=()=>{c.beginPath();stayRiver().forEach(([x,z],i)=>i?c.lineTo(x,z):c.moveTo(x,z))};
  const poly=P=>{c.beginPath();P.forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p));c.closePath()},turned=(x,z,a,draw)=>{c.save();c.translate(x,z);c.rotate(-a);draw();c.restore()},disc=(x,z,r)=>{c.beginPath();c.arc(x,z,r,0,TAU)};
  // the flood plain: lusher grass along the water
- const wide=(col,w,blur)=>{c.save();c.shadowColor=col;c.shadowBlur=blur*q;c.shadowOffsetX=6000*q;c.translate(-6000,0);river();c.strokeStyle='#000';c.lineWidth=w;c.stroke();c.restore()};
+ // (in strips when it's very soft, so that no frame has to paint it all: the picture comes out the same)
+ const wide=(col,w,blur)=>{const strips=blur>100?6:1,h=Math.ceil(cv.height/strips);for(let i=0;i<strips;i++){c.save();c.setTransform(1,0,0,1,0,0);c.beginPath();c.rect(0,i*h,N,h);c.clip();c.setTransform(q,0,0,q,-STAYG.x*q,-STAYG.z*q);c.shadowColor=col;c.shadowBlur=blur*q;c.shadowOffsetX=6000*q;c.translate(-6000,0);river();c.strokeStyle='#000';c.lineWidth=w;c.stroke();c.restore()}};
  wide('rgba(142,168,84,.55)',430,170);
  // fields: rows follow each field, with a worn headland round the edge and tractor lines through the crops
  STAY.fields.forEach(([col,ang,...P],n)=>{const soil=n===2||n===3;soft(`rgba(${col},${soil?.92:.8})`,20,()=>{poly(P);c.fill()});c.save();poly(P);c.clip();const cx=P.reduce((a,p)=>a+p[0],0)/P.length,cz=P.reduce((a,p)=>a+p[1],0)/P.length;c.translate(cx,cz);c.rotate(ang);
