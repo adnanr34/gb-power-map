@@ -1,0 +1,150 @@
+{
+ "group": {
+  "i": 0,
+  "names": [
+   "Drax",
+   "Drax to Creyke Beck",
+   "Killingholme to Keadby",
+   "Norton to Ferrybridge",
+   "Drax to Keadby",
+   "Keadby 1 & 2"
+  ],
+  "xy": [
+   300.62868197048215,
+   486.32535254765156
+  ],
+  "badge": [
+   311.203125,
+   476.1875
+  ]
+ },
+ "map": {
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": [
+   [
+    51.066169846986256,
+    81.94915331386794,
+    69.83413139473868
+   ],
+   [
+    -1,
+    0,
+    14
+   ]
+  ],
+  "card": null,
+  "focus": "3D map of the GB electricity system. Use the arrow keys to pan, plus and minus to zoom, or search for a station.",
+  "header": null,
+  "rows": [],
+  "heights": [],
+  "scroll": null,
+  "utc": "2026-12-27T21:58:41.175214+00:00"
+ },
+ "touch": {
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": [
+   [
+    51.066169846986256,
+    81.94915331386794,
+    69.83413139473868
+   ],
+   [
+    -1,
+    0,
+    14
+   ]
+  ],
+  "card": null,
+  "focus": "Close",
+  "header": "Places 1\u20135 of 6",
+  "rows": [
+   "Drax",
+   "Drax to Creyke Beck",
+   "Killingholme to Keadby",
+   "Norton to Ferrybridge",
+   "Drax to Keadby"
+  ],
+  "heights": [
+   51,
+   49,
+   49,
+   49,
+   49
+  ],
+  "scroll": null,
+  "utc": "2026-12-27T21:58:45.955452+00:00"
+ },
+ "space": {
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": [
+   [
+    51.066169846986256,
+    81.94915331386794,
+    69.83413139473868
+   ],
+   [
+    -1,
+    0,
+    14
+   ]
+  ],
+  "card": null,
+  "focus": "Close",
+  "header": "Places 1\u20135 of 6",
+  "rows": [
+   "Drax",
+   "Drax to Creyke Beck",
+   "Killingholme to Keadby",
+   "Norton to Ferrybridge",
+   "Drax to Keadby"
+  ],
+  "heights": [
+   51,
+   49,
+   49,
+   49,
+   49
+  ],
+  "scroll": null,
+  "utc": "2026-12-27T21:58:46.974969+00:00"
+ }
+}

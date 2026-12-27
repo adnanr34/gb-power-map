@@ -1,0 +1,15 @@
+A390 map None None None
+A390 touch Places 1–5 of 6 None None
+A390 space Places 1–5 of 6 None None
+B390 map None None None
+B390 touch Choose a place 6 None [298, 298, 0, 0]
+B390 space Choose a place 6 None [298, 298, 0, 0]
+B390 enter None Keadby 1 & 2 [0, 0, 0, 0]
+B390 return None None [0, 0, 0, 0]
+B390 badge Choose a place 6 None [298, 298, 0, 0]
+B390 choice0 None Drax [0, 0, 0, 0]
+B390 choice3 None Norton to Ferrybridge [0, 0, 0, 0]
+B390 choice5 None Keadby 1 & 2 [0, 0, 0, 0]
+B390 preston Choose a place 2 None [98, 98, 0, 0]
+B390 line None Heysham to Penwortham [0, 0, 0, 0]
+B390 replay None Midlands solar [0, 0, 0, 0]

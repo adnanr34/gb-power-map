@@ -1,0 +1,50 @@
+A844 map None None None
+A844 touch Places 1–5 of 11 None None
+A844 space Places 1–5 of 6 None None
+A320 map None None None
+A320 touch Places 1–5 of 6 None None
+A320 space Places 1–5 of 6 None None
+A390 map None None None
+A390 touch Places 1–5 of 6 None None
+A390 space Places 1–5 of 6 None None
+A448 map None None None
+A448 touch Places 1–5 of 6 None None
+A448 space Places 1–5 of 6 None None
+B844 map None None None
+B844 touch Choose a place 6 None [171, 300, 0, 0]
+B844 swipe Choose a place 6 None [171, 300, 121, 0]
+B844 space Choose a place 6 None [171, 300, 0, 0]
+B844 enter None Lynemouth [0, 0, 0, 0]
+B844 return None None [0, 0, 0, 0]
+B844 badge Choose a place 6 None [171, 300, 0, 0]
+B844 choice0 None Hartlepool [0, 0, 0, 0]
+B844 choice3 None North Sea Link [0, 0, 0, 0]
+B844 choice5 None Lynemouth [0, 0, 0, 0]
+B320 map None None [0, 0, 0, 0]
+B320 touch Choose a place 6 None [298, 298, 0, 0]
+B320 space Choose a place 6 None [298, 298, 0, 0]
+B320 enter None Lincolnshire & Fens wind [0, 0, 0, 0]
+B320 return None None [0, 0, 0, 0]
+B320 badge Choose a place 6 None [298, 298, 0, 0]
+B320 choice0 None Staythorpe [0, 0, 0, 0]
+B320 choice3 None Thurcroft to Ratcliffe [0, 0, 0, 0]
+B320 choice5 None Lincolnshire & Fens wind [0, 0, 0, 0]
+B390 map None None [0, 0, 0, 0]
+B390 touch Choose a place 6 None [300, 300, 0, 0]
+B390 space Choose a place 6 None [300, 300, 0, 0]
+B390 enter None Cottam [0, 0, 0, 0]
+B390 return None None [0, 0, 0, 0]
+B390 badge Choose a place 6 None [300, 300, 0, 0]
+B390 choice0 None West Burton & Cottam [0, 0, 0, 0]
+B390 choice3 None Keadby 1 & 2 [0, 0, 0, 0]
+B390 choice5 None Cottam [0, 0, 0, 0]
+B448 map None None [0, 0, 0, 0]
+B448 touch Choose a place 6 None [300, 300, 0, 0]
+B448 space Choose a place 6 None [300, 300, 0, 0]
+B448 enter None Staythorpe [0, 0, 0, 0]
+B448 return None None [0, 0, 0, 0]
+B448 badge Choose a place 6 None [300, 300, 0, 0]
+B448 choice0 None West Burton & Cottam [0, 0, 0, 0]
+B448 choice3 None Drax to Creyke Beck [0, 0, 0, 0]
+B448 choice5 None Staythorpe [0, 0, 0, 0]
+B448 rotated Choose a place 6 None [171, 300, 0, 0]

@@ -1,0 +1,129 @@
+{
+ "group": {
+  "i": 1,
+  "names": [
+   "West Burton & Cottam",
+   "West Burton to Cottam",
+   "Keadby to West Burton",
+   "Keadby 1 & 2",
+   "Sheffield",
+   "Cottam"
+  ],
+  "xy": [
+   330.2041249762501,
+   470.3450969228315
+  ],
+  "badge": [
+   340.78125,
+   460.21875
+  ]
+ },
+ "map": {
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": {
+   "x": -1,
+   "z": 14,
+   "s": 12.324105401788456
+  },
+  "card": null,
+  "focus": "Staythorpe, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+  "header": null,
+  "rows": [],
+  "heights": [],
+  "scroll": null,
+  "utc": "2026-12-27T21:58:45.145868+00:00"
+ },
+ "touch": {
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": {
+   "x": -1,
+   "z": 14,
+   "s": 12.324105401788456
+  },
+  "card": null,
+  "focus": "Keadby 1 & 2\nGas",
+  "header": "Places 1\u20135 of 6",
+  "rows": [
+   "West Burton & Cottam",
+   "West Burton to Cottam",
+   "Keadby to West Burton",
+   "Keadby 1 & 2",
+   "Sheffield"
+  ],
+  "heights": [
+   51,
+   49,
+   49,
+   51,
+   49
+  ],
+  "scroll": null,
+  "utc": "2026-12-27T21:58:45.760079+00:00"
+ },
+ "space": {
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": {
+   "x": -1,
+   "z": 14,
+   "s": 12.324105401788456
+  },
+  "card": null,
+  "focus": "Close",
+  "header": "Places 1\u20135 of 6",
+  "rows": [
+   "West Burton & Cottam",
+   "West Burton to Cottam",
+   "Keadby to West Burton",
+   "Keadby 1 & 2",
+   "Sheffield"
+  ],
+  "heights": [
+   51,
+   49,
+   49,
+   51,
+   49
+  ],
+  "scroll": null,
+  "utc": "2026-12-27T21:58:46.725369+00:00"
+ }
+}

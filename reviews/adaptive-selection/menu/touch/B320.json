@@ -1,0 +1,360 @@
+{
+ "group": {
+  "i": 1,
+  "names": [
+   "Staythorpe",
+   "Cottam to Ratcliffe",
+   "Nottingham",
+   "Thurcroft to Ratcliffe",
+   "West Burton to Bicker Fen",
+   "Lincolnshire & Fens wind"
+  ],
+  "xy": [
+   255.14391118011702,
+   346.07820807055356
+  ],
+  "badge": [
+   265.71875,
+   335.953125
+  ]
+ },
+ "map": {
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": {
+   "x": -1,
+   "z": 14,
+   "s": 8.293947711156212
+  },
+  "card": null,
+  "focus": "2D map of the GB electricity system. Drag or use the arrow keys to pan, scroll or plus and minus to zoom, or search for a station.",
+  "header": null,
+  "rows": [],
+  "heights": [],
+  "scroll": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "utc": "2026-12-27T21:59:16.624416+00:00"
+ },
+ "touch": {
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": {
+   "x": -1,
+   "z": 14,
+   "s": 8.293947711156212
+  },
+  "card": null,
+  "focus": "Thurcroft to Ratcliffe\n400 kV line",
+  "header": "Choose a place 6",
+  "rows": [
+   "Staythorpe",
+   "Cottam to Ratcliffe",
+   "Nottingham",
+   "Thurcroft to Ratcliffe",
+   "West Burton to Bicker Fen",
+   "Lincolnshire & Fens wind"
+  ],
+  "heights": [
+   51,
+   49,
+   49,
+   49,
+   49,
+   51
+  ],
+  "scroll": [
+   298,
+   298,
+   0,
+   0
+  ],
+  "utc": "2026-12-27T21:59:17.162193+00:00"
+ },
+ "space": {
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": {
+   "x": -1,
+   "z": 14,
+   "s": 8.293947711156212
+  },
+  "card": null,
+  "focus": "Close",
+  "header": "Choose a place 6",
+  "rows": [
+   "Staythorpe",
+   "Cottam to Ratcliffe",
+   "Nottingham",
+   "Thurcroft to Ratcliffe",
+   "West Burton to Bicker Fen",
+   "Lincolnshire & Fens wind"
+  ],
+  "heights": [
+   51,
+   49,
+   49,
+   49,
+   49,
+   51
+  ],
+  "scroll": [
+   298,
+   298,
+   0,
+   0
+  ],
+  "utc": "2026-12-27T21:59:18.128395+00:00"
+ },
+ "enter": {
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": {
+   "x": 15.004874290230637,
+   "z": 21.150799999999983,
+   "s": 8.293947711156212
+  },
+  "card": "Lincolnshire & Fens wind",
+  "focus": "Close",
+  "header": null,
+  "rows": [],
+  "heights": [],
+  "scroll": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "utc": "2026-12-27T21:59:19.740721+00:00"
+ },
+ "return": {
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": {
+   "x": -1,
+   "z": 14,
+   "s": 8.293947711156212
+  },
+  "card": null,
+  "focus": "Lincolnshire & Fens wind. Enter reopens card. Arrows browse groups. Type to find.",
+  "header": null,
+  "rows": [],
+  "heights": [],
+  "scroll": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "utc": "2026-12-27T21:59:20.494542+00:00"
+ },
+ "badge": {
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": {
+   "x": -1,
+   "z": 14,
+   "s": 8.293947711156212
+  },
+  "card": null,
+  "focus": "Thurcroft to Ratcliffe\n400 kV line",
+  "header": "Choose a place 6",
+  "rows": [
+   "Staythorpe",
+   "Cottam to Ratcliffe",
+   "Nottingham",
+   "Thurcroft to Ratcliffe",
+   "West Burton to Bicker Fen",
+   "Lincolnshire & Fens wind"
+  ],
+  "heights": [
+   51,
+   49,
+   49,
+   49,
+   49,
+   51
+  ],
+  "scroll": [
+   298,
+   298,
+   0,
+   0
+  ],
+  "utc": "2026-12-27T21:59:21.047473+00:00"
+ },
+ "choice0": {
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": {
+   "x": 10.471486738714146,
+   "z": 21.484759999999998,
+   "s": 8.293947711156212
+  },
+  "card": "Staythorpe",
+  "focus": "Skip to a text view of the data\n6\n4\n6\n6\n6\n3\n5\n5\n5\n",
+  "header": null,
+  "rows": [],
+  "heights": [],
+  "scroll": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "utc": "2026-12-27T21:59:22.482330+00:00"
+ },
+ "choice3": {
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": {
+   "x": -1,
+   "z": 14,
+   "s": 8.293947711156212
+  },
+  "card": "Thurcroft to Ratcliffe",
+  "focus": "2D map of the GB electricity system. Drag or use the arrow keys to pan, scroll or plus and minus to zoom, or search for a station.",
+  "header": null,
+  "rows": [],
+  "heights": [],
+  "scroll": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "utc": "2026-12-27T21:59:24.484241+00:00"
+ },
+ "choice5": {
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": {
+   "x": 15.004874290230637,
+   "z": 21.150799999999983,
+   "s": 8.293947711156212
+  },
+  "card": "Lincolnshire & Fens wind",
+  "focus": "2D map of the GB electricity system. Drag or use the arrow keys to pan, scroll or plus and minus to zoom, or search for a station.",
+  "header": null,
+  "rows": [],
+  "heights": [],
+  "scroll": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "utc": "2026-12-27T21:59:26.567826+00:00"
+ }
+}

@@ -1,0 +1,544 @@
+{
+ "group": {
+  "i": 0,
+  "names": [
+   "Drax",
+   "Drax to Creyke Beck",
+   "Killingholme to Keadby",
+   "Norton to Ferrybridge",
+   "Drax to Keadby",
+   "Keadby 1 & 2"
+  ],
+  "xy": [
+   300.62868197048215,
+   486.32535254765156
+  ],
+  "badge": [
+   311.203125,
+   476.1875
+  ]
+ },
+ "map": {
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": [
+   [
+    51.066169846986256,
+    81.94915331386794,
+    69.83413139473868
+   ],
+   [
+    -1,
+    0,
+    14
+   ]
+  ],
+  "card": null,
+  "focus": "3D map of the GB electricity system. Use the arrow keys to pan, plus and minus to zoom, or search for a station.",
+  "header": null,
+  "rows": [],
+  "heights": [],
+  "scroll": null,
+  "utc": "2026-12-27T21:59:03.557151+00:00"
+ },
+ "touch": {
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": [
+   [
+    51.066169846986256,
+    81.94915331386794,
+    69.83413139473868
+   ],
+   [
+    -1,
+    0,
+    14
+   ]
+  ],
+  "card": null,
+  "focus": "Close",
+  "header": "Choose a place 6",
+  "rows": [
+   "Drax",
+   "Drax to Creyke Beck",
+   "Killingholme to Keadby",
+   "Norton to Ferrybridge",
+   "Drax to Keadby",
+   "Keadby 1 & 2"
+  ],
+  "heights": [
+   51,
+   49,
+   49,
+   49,
+   49,
+   51
+  ],
+  "scroll": [
+   298,
+   298,
+   0,
+   0
+  ],
+  "utc": "2026-12-27T21:59:08.536564+00:00"
+ },
+ "space": {
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": [
+   [
+    51.066169846986256,
+    81.94915331386794,
+    69.83413139473868
+   ],
+   [
+    -1,
+    0,
+    14
+   ]
+  ],
+  "card": null,
+  "focus": "Close",
+  "header": "Choose a place 6",
+  "rows": [
+   "Drax",
+   "Drax to Creyke Beck",
+   "Killingholme to Keadby",
+   "Norton to Ferrybridge",
+   "Drax to Keadby",
+   "Keadby 1 & 2"
+  ],
+  "heights": [
+   51,
+   49,
+   49,
+   49,
+   49,
+   51
+  ],
+  "scroll": [
+   298,
+   298,
+   0,
+   0
+  ],
+  "utc": "2026-12-27T21:59:09.544239+00:00"
+ },
+ "enter": {
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": [
+   [
+    51.066169846986256,
+    81.94915331386794,
+    69.83413139473868
+   ],
+   [
+    -1,
+    0,
+    14
+   ]
+  ],
+  "card": "Keadby 1 & 2",
+  "focus": "Close",
+  "header": null,
+  "rows": [],
+  "heights": [],
+  "scroll": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "utc": "2026-12-27T21:59:11.136028+00:00"
+ },
+ "return": {
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": [
+   [
+    51.066169846986256,
+    81.94915331386794,
+    69.83413139473868
+   ],
+   [
+    -1,
+    0,
+    14
+   ]
+  ],
+  "card": null,
+  "focus": "Keadby 1 & 2. Enter reopens card. Arrows browse groups. Type to find.",
+  "header": null,
+  "rows": [],
+  "heights": [],
+  "scroll": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "utc": "2026-12-27T21:59:11.894542+00:00"
+ },
+ "badge": {
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": [
+   [
+    51.066169846986256,
+    81.94915331386794,
+    69.83413139473868
+   ],
+   [
+    -1,
+    0,
+    14
+   ]
+  ],
+  "card": null,
+  "focus": "Close",
+  "header": "Choose a place 6",
+  "rows": [
+   "Drax",
+   "Drax to Creyke Beck",
+   "Killingholme to Keadby",
+   "Norton to Ferrybridge",
+   "Drax to Keadby",
+   "Keadby 1 & 2"
+  ],
+  "heights": [
+   51,
+   49,
+   49,
+   49,
+   49,
+   51
+  ],
+  "scroll": [
+   298,
+   298,
+   0,
+   0
+  ],
+  "utc": "2026-12-27T21:59:12.487660+00:00"
+ },
+ "choice0": {
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": [
+   [
+    51.066169846986256,
+    81.94915331386794,
+    69.83413139473868
+   ],
+   [
+    -1,
+    0,
+    14
+   ]
+  ],
+  "card": "Drax",
+  "focus": "Skip to a text view of the data\n6\n3\n3\n6\n3\n4\n6\n5\n3\n",
+  "header": null,
+  "rows": [],
+  "heights": [],
+  "scroll": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "utc": "2026-12-27T21:59:13.939142+00:00"
+ },
+ "choice3": {
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": [
+   [
+    51.066169846986256,
+    81.94915331386794,
+    69.83413139473868
+   ],
+   [
+    -1,
+    0,
+    14
+   ]
+  ],
+  "card": "Norton to Ferrybridge",
+  "focus": "3D map of the GB electricity system. Use the arrow keys to pan, plus and minus to zoom, or search for a station.",
+  "header": null,
+  "rows": [],
+  "heights": [],
+  "scroll": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "utc": "2026-12-27T21:59:15.866224+00:00"
+ },
+ "choice5": {
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": [
+   [
+    51.066169846986256,
+    81.94915331386794,
+    69.83413139473868
+   ],
+   [
+    -1,
+    0,
+    14
+   ]
+  ],
+  "card": "Keadby 1 & 2",
+  "focus": "3D map of the GB electricity system. Use the arrow keys to pan, plus and minus to zoom, or search for a station.",
+  "header": null,
+  "rows": [],
+  "heights": [],
+  "scroll": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "utc": "2026-12-27T21:59:17.880644+00:00"
+ },
+ "preston": {
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": [
+   [
+    13.876048527710353,
+    23.414043803962272,
+    26.952608969925336
+   ],
+   [
+    -1,
+    0,
+    11
+   ]
+  ],
+  "card": null,
+  "focus": "Close",
+  "header": "Choose a place 2",
+  "rows": [
+   "Heysham to Penwortham",
+   "Preston"
+  ],
+  "heights": [
+   49,
+   49
+  ],
+  "scroll": [
+   98,
+   98,
+   0,
+   0
+  ],
+  "utc": "2026-12-27T21:59:33.961627+00:00"
+ },
+ "line": {
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": [
+   [
+    13.876048527710353,
+    23.414043803962272,
+    26.952608969925336
+   ],
+   [
+    -1,
+    0,
+    11
+   ]
+  ],
+  "card": "Heysham to Penwortham",
+  "focus": "labels",
+  "header": null,
+  "rows": [],
+  "heights": [],
+  "scroll": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "utc": "2026-12-27T21:59:34.283602+00:00"
+ },
+ "replay": {
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": "2026-12-19T12:00:00Z",
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": [
+   [
+    38.780785171808304,
+    50.48653195229364,
+    63.897613091401496
+   ],
+   [
+    6.704305533932838,
+    0,
+    29.499799999999983
+   ]
+  ],
+  "card": "Midlands solar",
+  "focus": "labels",
+  "header": null,
+  "rows": [],
+  "heights": [],
+  "scroll": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "utc": "2026-12-27T21:59:39.984268+00:00"
+ }
+}
