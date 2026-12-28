@@ -1,0 +1,313 @@
+{
+ "preston": {
+  "pins": [
+   {
+    "name": "Heysham 1 & 2",
+    "names": [
+     "Heysham 1 & 2"
+    ],
+    "aria": "Heysham 1 & 2. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 23.042853971072706,
+    "box": [
+     164.125,
+     380.421875,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Manchester",
+    "names": [
+     "Manchester"
+    ],
+    "aria": "Manchester. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 12,
+    "box": [
+     67.390625,
+     605.171875,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Walney & Morecambe Bay",
+    "names": [
+     "Walney & Morecambe Bay"
+    ],
+    "aria": "Walney & Morecambe Bay. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 18.072051431861127,
+    "box": [
+     10.046875,
+     266.609375,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Harker to Heysham",
+    "names": [
+     "Harker to Heysham"
+    ],
+    "aria": "Harker to Heysham. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     302.703125,
+     189.5,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Kirkstall to Stalybridge",
+    "names": [
+     "Kirkstall to Stalybridge"
+    ],
+    "aria": "Kirkstall to Stalybridge. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     223.78125,
+     603.921875,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Robin Rigg",
+    "names": [
+     "Robin Rigg"
+    ],
+    "aria": "Robin Rigg. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 15.353553390593273,
+    "box": [
+     198.859375,
+     122.21875,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Northern solar",
+    "names": [
+     "Northern solar"
+    ],
+    "aria": "Northern solar. Arrows move between groups. Type to find a place or line.",
+    "opacity": "0.7",
+    "size": 15,
+    "box": [
+     233.171875,
+     654.75,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   }
+  ],
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": [
+   [
+    13.876048527710353,
+    23.414043803962272,
+    26.952608969925336
+   ],
+   [
+    -1,
+    0,
+    11
+   ]
+  ],
+  "card": null,
+  "focus": "Close",
+  "header": "Choose a place 2",
+  "rows": [
+   "Heysham to Penwortham",
+   "Preston"
+  ],
+  "heights": [
+   49,
+   49
+  ],
+  "scroll": [
+   98,
+   98,
+   0,
+   0
+  ],
+  "utc": "2026-12-28T00:53:05.716157+00:00"
+ },
+ "line": {
+  "pins": [
+   {
+    "name": "Heysham 1 & 2",
+    "names": [
+     "Heysham 1 & 2"
+    ],
+    "aria": "Heysham 1 & 2. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 23.042853971072706,
+    "box": [
+     164.125,
+     380.421875,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Manchester",
+    "names": [
+     "Manchester"
+    ],
+    "aria": "Manchester. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 12,
+    "box": [
+     67.390625,
+     605.171875,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Walney & Morecambe Bay",
+    "names": [
+     "Walney & Morecambe Bay"
+    ],
+    "aria": "Walney & Morecambe Bay. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 18.072051431861127,
+    "box": [
+     10.046875,
+     266.609375,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Harker to Heysham",
+    "names": [
+     "Harker to Heysham"
+    ],
+    "aria": "Harker to Heysham. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     302.703125,
+     189.5,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Kirkstall to Stalybridge",
+    "names": [
+     "Kirkstall to Stalybridge"
+    ],
+    "aria": "Kirkstall to Stalybridge. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     223.78125,
+     603.921875,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Robin Rigg",
+    "names": [
+     "Robin Rigg"
+    ],
+    "aria": "Robin Rigg. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 15.353553390593273,
+    "box": [
+     198.859375,
+     122.21875,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   }
+  ],
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": [
+   [
+    13.876048527710353,
+    23.414043803962272,
+    26.952608969925336
+   ],
+   [
+    -1,
+    0,
+    11
+   ]
+  ],
+  "card": "Heysham to Penwortham",
+  "focus": "labels",
+  "header": null,
+  "rows": [],
+  "heights": [],
+  "scroll": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "utc": "2026-12-28T00:53:07.845095+00:00"
+ }
+}

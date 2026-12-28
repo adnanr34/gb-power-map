@@ -1,0 +1,18 @@
+# Reproducing the pin comparison
+
+[Plan](PLAN.md) committed locally at 8df6aaa535a5f948d577bba88641570687e01d3b. [Standalone candidate](standalone.patch) and [difference from the accepted menu](change.diff). Never apply both patches together. The candidate includes the menu and compact replay. A clean export rebuilt the exact candidate. Reversing just the visual difference on a copy reproduced the accepted build byte for byte.
+
+Use a trusted clone named evidence and sibling directories menu, pins and lab. Follow the plan to export and build A in menu and B in pins. Use [the kit rebuild](../mobile-pilot/README.md#reproduce-in-isolation) in lab with Three.js 0.128.0 to obtain unchanged assets at lab/replay/study. Copy [check.py](check.py), [compare.py](compare.py) and [gallery.py](gallery.py) into lab/pins. Start the two commands concurrently there using Python 3.12 with Playwright and /usr/bin/chromium. Use a fresh output directory per run.
+
+    python -u check.py flat flat >flat.log 2>&1
+    python -u check.py map map >map.log 2>&1
+
+Then run python compare.py to compare logs. The gallery script embeds the original images in a local file at /workspace/shared/Pin-comparison.html. Chromium 156 on Linux used emulated mobile layout, touch, keyboard and mouse, UTC and a fixed daylight clock. No external feeds. Study guidance was absent. The camera opens from Start exploring. The comparison then dismisses the hint and sets matched cameras. Fixture time and saved data are in the plan. The renderer draws 3D at camera setup and pauses between captures. Menus and cards are real interactive overlays. Do not judge motion, refreshed selection rings, lighting changes during replay or hardware speed from these images.
+
+[Fallback log](flat.log) · [3D log](map.log) · [Fallback actions](flat/attempts.csv) · [3D actions](map/attempts.csv). First sandbox browser launch failed before a start. Both diagnostic scripts were then run with browser access. Rows describe scripted selection actions, including menu openings. Keyboard setup, hover, dismissal, swipe and rotation are recorded as intermediate checkpoints in the matching JSON and script. The viewport field describes the starting action. Visible card IDs are recorded at each checkpoint. No scoring, participant timing, abandonment, timeout rate or uncertainty estimate applies. No physical sessions. JPEGs and data are linked in [the file list](FILES.md).
+
+Acceptance of the menu did not authorise release or further changes beyond this isolated hierarchy pass. Always check for a newer owner decision and verify inherited manifests.
+
+[Comparison log](comparison.txt) records three transient-state differences for investigation. The existing pin renderer can reuse its prior layout for 450ms while a card opens or closes. A short capture can therefore contain the earlier marker set. Counts immediately after Cottam opened were 21 and 24, after Escape 24 and 27, and after the Preston line opened seven and six. [Supplementary script](settle.py) waits 1.8 seconds before capture. Run with map map2 and flat flat2. The first supplementary fallback run focused the first pin by mistake, reaching Pembroke instead of Cottam. Preserve that mismatch in the logs. [Corrected runner](cottam.py) with flat flat3 selects the Cottam group explicitly. All follow-ups are separate from the frozen matrix.
+
+At 1.8 seconds all three comparisons matched in position, tap rectangles, membership and accessible names. Both versions had 21 pins with Cottam open, 24 on dismissal and six with the line card open. See [Cottam](flat3.log), [line](map2.log) and [mistaken Pembroke run](flat2.log). The earlier differences did not persist. This is not a measurement of transition speed.

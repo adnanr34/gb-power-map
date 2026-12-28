@@ -1,0 +1,21 @@
+flat/A320.json map pins 16 groups 16 dots 16 subdued 
+flat/A320.json focused pins 16 groups 16 dots 15 subdued 
+flat/A320.json hover pins 16 groups 16 dots 15 subdued 
+flat/A390.json map pins 24 groups 19 dots 19 subdued 
+flat/A390.json focused pins 24 groups 19 dots 18 subdued 
+check geometry flat/A390.json enter
+check geometry flat/A390.json return
+flat/A390.json hover pins 24 groups 19 dots 18 subdued 
+flat/A448.json map pins 33 groups 25 dots 25 subdued 
+flat/A448.json focused pins 33 groups 25 dots 24 subdued 
+flat/A448.json hover pins 33 groups 25 dots 24 subdued 
+flat/A844.json map pins 11 groups 10 dots 10 subdued 
+flat/A844.json focused pins 11 groups 10 dots 9 subdued 
+flat/A844.json hover pins 11 groups 10 dots 9 subdued 
+map/A390.json opening pins 23 groups 22 dots 22 subdued 
+map/A390.json map pins 29 groups 23 dots 23 subdued 
+map/A390.json focused pins 29 groups 23 dots 22 subdued 
+map/A390.json hover pins 29 groups 23 dots 22 subdued 
+check geometry map/A390.json line
+map/A390.json close pins 10 groups 3 dots 0 subdued Hams Hall battery (Welbar)
+map/A390.json region pins 27 groups 14 dots 14 subdued Lincolnshire solar

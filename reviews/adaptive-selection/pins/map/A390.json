@@ -1,0 +1,9999 @@
+{
+ "opening": {
+  "pins": [
+   {
+    "name": "Drax",
+    "names": [
+     "Drax",
+     "Keadby 1 & 2",
+     "Ferrybridge to Drax",
+     "South Humber, Immingham & Killingholme",
+     "West Burton & Cottam",
+     "Saltend"
+    ],
+    "aria": "Drax, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     213.828125,
+     333.375,
+     44,
+     44
+    ],
+    "badge": [
+     238.90625,
+     337.75,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Spalding & Sutton Bridge",
+    "names": [
+     "Spalding & Sutton Bridge",
+     "Bicker Fen to Walpole",
+     "West Burton to Bicker Fen",
+     "Walpole to Norwich Main",
+     "Staythorpe",
+     "Viking Link"
+    ],
+    "aria": "Spalding & Sutton Bridge, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     187.84375,
+     394.46875,
+     44,
+     44
+    ],
+    "badge": [
+     212.921875,
+     398.84375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Sizewell B",
+    "names": [
+     "Sizewell B",
+     "Norwich Main to Bramford",
+     "Bramford to Sizewell",
+     "Ipswich",
+     "Norwich",
+     "Great Yarmouth"
+    ],
+    "aria": "Sizewell B, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 23.667467911679857,
+    "box": [
+     214.1875,
+     455.421875,
+     44,
+     44
+    ],
+    "badge": [
+     239.265625,
+     459.796875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Hartlepool",
+    "names": [
+     "Hartlepool",
+     "Middlesbrough",
+     "Newcastle",
+     "Stella West to Blyth",
+     "Harker to Stella West",
+     "North Sea Link"
+    ],
+    "aria": "Hartlepool, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 23.522030274529655,
+    "box": [
+     243.6875,
+     292.71875,
+     44,
+     44
+    ],
+    "badge": [
+     268.765625,
+     297.09375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "BritNed",
+    "names": [
+     "BritNed",
+     "Canterbury to Kemsley",
+     "Sellindge to Canterbury",
+     "Grain",
+     "Damhead Creek & Medway",
+     "Coryton"
+    ],
+    "aria": "BritNed, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 23.1317279836453,
+    "box": [
+     113.5625,
+     480.625,
+     44,
+     44
+    ],
+    "badge": [
+     138.640625,
+     485,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Hornsea 1 & 2",
+    "names": [
+     "Hornsea 1 & 2"
+    ],
+    "aria": "Hornsea 1 & 2. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 21.437196594791867,
+    "box": [
+     347.625,
+     391.25,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Torness",
+    "names": [
+     "Torness",
+     "Tealing to Kincardine",
+     "Edinburgh",
+     "Denny to Smeaton",
+     "Lynemouth",
+     "Kincardine to Denny"
+    ],
+    "aria": "Torness, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 21.259992012774457,
+    "box": [
+     278.9375,
+     229.765625,
+     44,
+     44
+    ],
+    "badge": [
+     304.015625,
+     234.140625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Dinorwig",
+    "names": [
+     "Dinorwig",
+     "Ffestiniog",
+     "Pentir to Trawsfynydd",
+     "Trawsfynydd to Legacy",
+     "Deeside to Pentir",
+     "East\u2013West"
+    ],
+    "aria": "Dinorwig, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 21.123724356957943,
+    "box": [
+     46.3125,
+     292.875,
+     44,
+     44
+    ],
+    "badge": [
+     71.390625,
+     297.25,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Seagreen",
+    "names": [
+     "Seagreen",
+     "Inch Cape",
+     "Aberdeen",
+     "Kintore to Tealing",
+     "Kintore to Peterhead"
+    ],
+    "aria": "Seagreen, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 20.820223363411408,
+    "box": [
+     344,
+     225.265625,
+     44,
+     44
+    ],
+    "badge": [
+     369.078125,
+     229.640625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Moyle",
+    "names": [
+     "Moyle",
+     "Galloway & Ayrshire wind",
+     "Galloway scheme",
+     "Auchencrosh to Neilston",
+     "Robin Rigg"
+    ],
+    "aria": "Moyle, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 20.303300858899107,
+    "box": [
+     139.5625,
+     216.21875,
+     44,
+     44
+    ],
+    "badge": [
+     164.640625,
+     220.59375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Seabank",
+    "names": [
+     "Seabank",
+     "Iron Acton battery",
+     "Walham to Melksham",
+     "Bristol",
+     "Severn Power",
+     "Didcot to Melksham"
+    ],
+    "aria": "Seabank, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 19.74341649025257,
+    "box": [
+     -4.109375,
+     388.953125,
+     44,
+     44
+    ],
+    "badge": [
+     20.96875,
+     393.328125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Foyers",
+    "names": [
+     "Foyers",
+     "Affric & Beauly scheme",
+     "Glendoe",
+     "Conon scheme",
+     "Tummel Valley scheme",
+     "Beauly to Denny"
+    ],
+    "aria": "Foyers, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 19.330127018922195,
+    "box": [
+     277.421875,
+     161,
+     44,
+     44
+    ],
+    "badge": [
+     302.5,
+     165.375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Cruachan",
+    "names": [
+     "Cruachan",
+     "Sloy",
+     "Glasgow",
+     "Neilston to Strathaven",
+     "Hunterston to Neilston",
+     "Denny to Strathaven"
+    ],
+    "aria": "Cruachan, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 18.872983346207416,
+    "box": [
+     210.984375,
+     175.71875,
+     44,
+     44
+    ],
+    "badge": [
+     236.0625,
+     180.09375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Sheringham Shoal & Dudgeon",
+    "names": [
+     "Sheringham Shoal & Dudgeon",
+     "Race Bank & Lincs",
+     "Triton Knoll"
+    ],
+    "aria": "Sheringham Shoal & Dudgeon, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 18.68272996566406,
+    "box": [
+     267.9375,
+     408.9375,
+     44,
+     44
+    ],
+    "badge": [
+     293.015625,
+     413.3125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Rampion",
+    "names": [
+     "Rampion",
+     "Brighton",
+     "Shoreham",
+     "Lovedean to Bolney",
+     "Chilling to Lovedean"
+    ],
+    "aria": "Rampion, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 18.535533905932738,
+    "box": [
+     11.296875,
+     491.15625,
+     44,
+     44
+    ],
+    "badge": [
+     36.375,
+     495.53125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Sheffield",
+    "names": [
+     "Sheffield",
+     "Stalybridge to Thurcroft",
+     "Ferrybridge to Thurcroft",
+     "Manchester",
+     "Penwortham to Stalybridge",
+     "Rocksavage & Carrington"
+    ],
+    "aria": "Sheffield, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 12,
+    "box": [
+     166.5625,
+     335.5625,
+     44,
+     44
+    ],
+    "badge": [
+     191.640625,
+     339.9375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Leicester",
+    "names": [
+     "Leicester",
+     "Ratcliffe to Enderby",
+     "Enderby to Grendon",
+     "Nottingham",
+     "Midlands solar",
+     "Feckenham to Enderby"
+    ],
+    "aria": "Leicester, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 12,
+    "box": [
+     128.46875,
+     373.703125,
+     44,
+     44
+    ],
+    "badge": [
+     153.546875,
+     378.078125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Spittal to Beauly",
+    "names": [
+     "Spittal to Beauly",
+     "Beauly to Blackhillock",
+     "Moray & Aberdeenshire wind",
+     "Moray West",
+     "Caithness\u2013Moray HVDC link",
+     "Blackhillock to Kintore"
+    ],
+    "aria": "Spittal to Beauly, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     333.25,
+     155.375,
+     44,
+     44
+    ],
+    "badge": [
+     358.328125,
+     159.75,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Strathaven to Harker",
+    "names": [
+     "Strathaven to Harker",
+     "Dumfriesshire wind",
+     "Coalburn battery",
+     "Kilmarnock South battery",
+     "Carlisle",
+     "Harker to Heysham"
+    ],
+    "aria": "Strathaven to Harker, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     207.53125,
+     228.390625,
+     44,
+     44
+    ],
+    "badge": [
+     232.609375,
+     232.765625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Feckenham to Walham",
+    "names": [
+     "Feckenham to Walham",
+     "Oxford",
+     "Didcot B",
+     "Bushbury to Feckenham",
+     "Birmingham",
+     "Cowley to Didcot"
+    ],
+    "aria": "Feckenham to Walham, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     45.65625,
+     376.109375,
+     44,
+     44
+    ],
+    "badge": [
+     70.734375,
+     380.484375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Nursling to Fleet",
+    "names": [
+     "Nursling to Fleet",
+     "IFA2",
+     "Nursling to Chilling",
+     "Southampton",
+     "Wessex solar",
+     "Reading"
+    ],
+    "aria": "Nursling to Fleet, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     11.15625,
+     439.671875,
+     44,
+     44
+    ],
+    "badge": [
+     36.234375,
+     444.046875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Bolney to Rowdown",
+    "names": [
+     "Bolney to Rowdown",
+     "South East solar",
+     "Bolney to Dungeness",
+     "Barking to Rowdown",
+     "London",
+     "Didcot to Iver"
+    ],
+    "aria": "Bolney to Rowdown, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     60.203125,
+     465.953125,
+     44,
+     44
+    ],
+    "badge": [
+     85.28125,
+     470.328125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Bramford to Pelham",
+    "names": [
+     "Bramford to Pelham",
+     "Cambridge",
+     "Walpole to Eaton Socon",
+     "Wymondley to Pelham",
+     "Little Barford",
+     "Eaton Socon to Wymondley"
+    ],
+    "aria": "Bramford to Pelham, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     156.921875,
+     442.5625,
+     44,
+     44
+    ],
+    "badge": [
+     182,
+     446.9375,
+     15,
+     15
+    ],
+    "dots": false
+   }
+  ],
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": [
+   [
+    97.1230715744995,
+    84.31573614360379,
+    114.06621232761073
+   ],
+   [
+    15,
+    0,
+    26
+   ]
+  ],
+  "card": null,
+  "focus": "3D map of the GB electricity system. Use the arrow keys to pan, plus and minus to zoom, or search for a station.",
+  "header": null,
+  "rows": [],
+  "heights": [],
+  "scroll": null,
+  "utc": "2026-12-28T00:49:48.253614+00:00"
+ },
+ "group": {
+  "i": 0,
+  "names": [
+   "Drax",
+   "Drax to Creyke Beck",
+   "Killingholme to Keadby",
+   "Norton to Ferrybridge",
+   "Drax to Keadby",
+   "Keadby 1 & 2"
+  ],
+  "xy": [
+   300.62868197048215,
+   486.32535254765156
+  ],
+  "badge": [
+   311.203125,
+   476.1875
+  ]
+ },
+ "map": {
+  "pins": [
+   {
+    "name": "Drax",
+    "names": [
+     "Drax",
+     "Drax to Creyke Beck",
+     "Killingholme to Keadby",
+     "Norton to Ferrybridge",
+     "Drax to Keadby",
+     "Keadby 1 & 2"
+    ],
+    "aria": "Drax, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     278.625,
+     464.3125,
+     44,
+     44
+    ],
+    "badge": [
+     303.703125,
+     468.6875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "West Burton & Cottam",
+    "names": [
+     "West Burton & Cottam",
+     "West Burton to Cottam",
+     "Keadby to West Burton",
+     "Staythorpe",
+     "West Burton to Bicker Fen",
+     "Cottam"
+    ],
+    "aria": "West Burton & Cottam, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     243.625,
+     494.6875,
+     44,
+     44
+    ],
+    "badge": [
+     268.703125,
+     499.0625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Spalding & Sutton Bridge",
+    "names": [
+     "Spalding & Sutton Bridge",
+     "Bicker Fen to Walpole",
+     "Lincolnshire solar"
+    ],
+    "aria": "Spalding & Sutton Bridge, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     244.53125,
+     594.1875,
+     44,
+     44
+    ],
+    "badge": [
+     269.609375,
+     598.5625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Viking Link",
+    "names": [
+     "Viking Link",
+     "Lincolnshire & Fens wind",
+     "Race Bank & Lincs"
+    ],
+    "aria": "Viking Link, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     302.953125,
+     565.875,
+     44,
+     44
+    ],
+    "badge": [
+     328.03125,
+     570.25,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Hartlepool",
+    "names": [
+     "Hartlepool",
+     "Middlesbrough",
+     "Norton to Hartlepool",
+     "Hawthorn Pit to Norton",
+     "Hartlepool to Lackenby",
+     "Newcastle"
+    ],
+    "aria": "Hartlepool, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 23.522030274529655,
+    "box": [
+     319.15625,
+     380.3125,
+     44,
+     44
+    ],
+    "badge": [
+     344.234375,
+     384.6875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Heysham 1 & 2",
+    "names": [
+     "Heysham 1 & 2",
+     "Preston",
+     "Heysham to Penwortham"
+    ],
+    "aria": "Heysham 1 & 2, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 23.042853971072706,
+    "box": [
+     195.640625,
+     374.90625,
+     44,
+     44
+    ],
+    "badge": [
+     220.71875,
+     379.28125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Didcot B",
+    "names": [
+     "Didcot B",
+     "Cowley to Didcot",
+     "Oxford",
+     "Reading",
+     "Didcot to Iver"
+    ],
+    "aria": "Didcot B, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 21.675514961409345,
+    "box": [
+     33.765625,
+     638.96875,
+     44,
+     44
+    ],
+    "badge": [
+     58.84375,
+     643.34375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Dinorwig",
+    "names": [
+     "Dinorwig",
+     "Ffestiniog",
+     "Pentir to Trawsfynydd",
+     "Trawsfynydd to Legacy"
+    ],
+    "aria": "Dinorwig, 4 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 21.123724356957943,
+    "box": [
+     31.515625,
+     381.546875,
+     44,
+     44
+    ],
+    "badge": [
+     56.59375,
+     385.921875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "East\u2013West",
+    "names": [
+     "East\u2013West",
+     "Deeside to Pentir",
+     "Legacy to Deeside",
+     "Gwynt y M\u00f4r & Burbo Bank",
+     "Liverpool",
+     "Western Link HVDC"
+    ],
+    "aria": "East\u2013West, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 20.44288526426931,
+    "box": [
+     90.15625,
+     402.421875,
+     44,
+     44
+    ],
+    "badge": [
+     115.234375,
+     406.796875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Moyle",
+    "names": [
+     "Moyle"
+    ],
+    "aria": "Moyle. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 20.303300858899107,
+    "box": [
+     163.875,
+     226.84375,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Saltend",
+    "names": [
+     "Saltend",
+     "Hull",
+     "Creyke Beck to Killingholme",
+     "Yorkshire & Humber wind",
+     "South Humber, Immingham & Killingholme"
+    ],
+    "aria": "Saltend, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 19.84122918275927,
+    "box": [
+     331.984375,
+     484.265625,
+     44,
+     44
+    ],
+    "badge": [
+     357.0625,
+     488.640625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Cruachan",
+    "names": [
+     "Cruachan",
+     "Sloy",
+     "Perthshire & Argyll wind"
+    ],
+    "aria": "Cruachan, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 18.872983346207416,
+    "box": [
+     263.328125,
+     147.46875,
+     44,
+     44
+    ],
+    "badge": [
+     288.40625,
+     151.84375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Walney & Morecambe Bay",
+    "names": [
+     "Walney & Morecambe Bay"
+    ],
+    "aria": "Walney & Morecambe Bay. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 18.072051431861127,
+    "box": [
+     148.4375,
+     340.984375,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Edinburgh",
+    "names": [
+     "Edinburgh",
+     "Denny to Smeaton",
+     "Lammermuirs & Borders wind",
+     "Kincardine to Denny",
+     "Torness",
+     "Longannet"
+    ],
+    "aria": "Edinburgh, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 12,
+    "box": [
+     328.78125,
+     231.890625,
+     44,
+     44
+    ],
+    "badge": [
+     353.859375,
+     236.265625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Nottingham",
+    "names": [
+     "Nottingham",
+     "Thurcroft to Ratcliffe",
+     "Cottam to Ratcliffe",
+     "Leicester",
+     "Ratcliffe-on-Soar"
+    ],
+    "aria": "Nottingham, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 12,
+    "box": [
+     186.703125,
+     522.078125,
+     44,
+     44
+    ],
+    "badge": [
+     211.78125,
+     526.453125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Glendoe",
+    "names": [
+     "Glendoe",
+     "Foyers",
+     "Affric & Beauly scheme",
+     "Lochaber",
+     "Tummel Valley scheme",
+     "Breadalbane scheme"
+    ],
+    "aria": "Glendoe, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 17.5,
+    "box": [
+     337.90625,
+     123.890625,
+     44,
+     44
+    ],
+    "badge": [
+     362.984375,
+     128.265625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Auchencrosh to Neilston",
+    "names": [
+     "Auchencrosh to Neilston",
+     "Kilmarnock South battery",
+     "Hunterston to Neilston",
+     "Galloway & Ayrshire wind",
+     "Neilston to Strathaven",
+     "Galloway scheme"
+    ],
+    "aria": "Auchencrosh to Neilston, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     219.34375,
+     214.578125,
+     44,
+     44
+    ],
+    "badge": [
+     244.421875,
+     218.953125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Eccles to Stella West",
+    "names": [
+     "Eccles to Stella West",
+     "Northumberland & Durham wind",
+     "Lynemouth",
+     "North Sea Link",
+     "Stella West to Blyth",
+     "Stella West to Hawthorn Pit"
+    ],
+    "aria": "Eccles to Stella West, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     343.890625,
+     317.34375,
+     44,
+     44
+    ],
+    "badge": [
+     368.96875,
+     321.71875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Strathaven to Harker",
+    "names": [
+     "Strathaven to Harker",
+     "Clyde",
+     "Dumfriesshire wind",
+     "Coalburn battery",
+     "Denny to Strathaven"
+    ],
+    "aria": "Strathaven to Harker, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     262.265625,
+     252.5,
+     44,
+     44
+    ],
+    "badge": [
+     287.34375,
+     256.875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Harker to Heysham",
+    "names": [
+     "Harker to Heysham",
+     "Carlisle",
+     "Pennines & Cumbria wind",
+     "Robin Rigg"
+    ],
+    "aria": "Harker to Heysham, 4 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     236.484375,
+     317.1875,
+     44,
+     44
+    ],
+    "badge": [
+     261.5625,
+     321.5625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Harker to Stella West",
+    "names": [
+     "Harker to Stella West"
+    ],
+    "aria": "Harker to Stella West. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     297.609375,
+     317.84375,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Legacy to Bushbury",
+    "names": [
+     "Legacy to Bushbury",
+     "Ocker Hill batteries",
+     "Bushbury to Feckenham",
+     "Stoke"
+    ],
+    "aria": "Legacy to Bushbury, 4 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     84.375,
+     468.359375,
+     44,
+     44
+    ],
+    "badge": [
+     109.453125,
+     472.734375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Ratcliffe to Enderby",
+    "names": [
+     "Ratcliffe to Enderby",
+     "Ratcliffe to Drakelow",
+     "Enderby to Grendon",
+     "Hams Hall battery (Welbar)",
+     "Midlands solar",
+     "Feckenham to Enderby"
+    ],
+    "aria": "Ratcliffe to Enderby, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     144.65625,
+     549.4375,
+     44,
+     44
+    ],
+    "badge": [
+     169.734375,
+     553.8125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Feckenham to Walham",
+    "names": [
+     "Feckenham to Walham"
+    ],
+    "aria": "Feckenham to Walham. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     31.890625,
+     555.15625,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Grendon to Sundon",
+    "names": [
+     "Grendon to Sundon",
+     "Eaton Socon to Grendon",
+     "Milton Keynes",
+     "Eaton Socon to Wymondley",
+     "Sundon to Cowley",
+     "Sundon to Elstree"
+    ],
+    "aria": "Grendon to Sundon, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     129.671875,
+     629.015625,
+     44,
+     44
+    ],
+    "badge": [
+     154.75,
+     633.390625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Walpole to Norwich Main",
+    "names": [
+     "Walpole to Norwich Main"
+    ],
+    "aria": "Walpole to Norwich Main. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     281.546875,
+     644.890625,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Norwich Main to Bramford",
+    "names": [
+     "Norwich Main to Bramford",
+     "Sizewell B",
+     "Bramford to Sizewell",
+     "East Anglia solar",
+     "Ipswich"
+    ],
+    "aria": "Norwich Main to Bramford, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     277.78125,
+     701.03125,
+     44,
+     44
+    ],
+    "badge": [
+     302.859375,
+     705.40625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Bramford to Pelham",
+    "names": [
+     "Bramford to Pelham"
+    ],
+    "aria": "Bramford to Pelham. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     201.28125,
+     701.3125,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Walpole to Eaton Socon",
+    "names": [
+     "Walpole to Eaton Socon",
+     "Cambridge",
+     "Little Barford"
+    ],
+    "aria": "Walpole to Eaton Socon, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     197.953125,
+     632.09375,
+     44,
+     44
+    ],
+    "badge": [
+     223.03125,
+     636.46875,
+     15,
+     15
+    ],
+    "dots": false
+   }
+  ],
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": [
+   [
+    51.066169846986256,
+    81.94915331386794,
+    69.83413139473868
+   ],
+   [
+    -1,
+    0,
+    14
+   ]
+  ],
+  "card": null,
+  "focus": "3D map of the GB electricity system. Use the arrow keys to pan, plus and minus to zoom, or search for a station.",
+  "header": null,
+  "rows": [],
+  "heights": [],
+  "scroll": null,
+  "utc": "2026-12-28T00:49:54.437335+00:00"
+ },
+ "touch": {
+  "pins": [
+   {
+    "name": "Drax",
+    "names": [
+     "Drax",
+     "Drax to Creyke Beck",
+     "Killingholme to Keadby",
+     "Norton to Ferrybridge",
+     "Drax to Keadby",
+     "Keadby 1 & 2"
+    ],
+    "aria": "Drax, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     278.625,
+     464.3125,
+     44,
+     44
+    ],
+    "badge": [
+     303.703125,
+     468.6875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "West Burton & Cottam",
+    "names": [
+     "West Burton & Cottam",
+     "West Burton to Cottam",
+     "Keadby to West Burton",
+     "Staythorpe",
+     "West Burton to Bicker Fen",
+     "Cottam"
+    ],
+    "aria": "West Burton & Cottam, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     243.625,
+     494.6875,
+     44,
+     44
+    ],
+    "badge": [
+     268.703125,
+     499.0625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Spalding & Sutton Bridge",
+    "names": [
+     "Spalding & Sutton Bridge",
+     "Bicker Fen to Walpole",
+     "Lincolnshire solar"
+    ],
+    "aria": "Spalding & Sutton Bridge, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     244.53125,
+     594.1875,
+     44,
+     44
+    ],
+    "badge": [
+     269.609375,
+     598.5625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Viking Link",
+    "names": [
+     "Viking Link",
+     "Lincolnshire & Fens wind",
+     "Race Bank & Lincs"
+    ],
+    "aria": "Viking Link, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     302.953125,
+     565.875,
+     44,
+     44
+    ],
+    "badge": [
+     328.03125,
+     570.25,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Hartlepool",
+    "names": [
+     "Hartlepool",
+     "Middlesbrough",
+     "Norton to Hartlepool",
+     "Hawthorn Pit to Norton",
+     "Hartlepool to Lackenby",
+     "Newcastle"
+    ],
+    "aria": "Hartlepool, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 23.522030274529655,
+    "box": [
+     319.15625,
+     380.3125,
+     44,
+     44
+    ],
+    "badge": [
+     344.234375,
+     384.6875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Heysham 1 & 2",
+    "names": [
+     "Heysham 1 & 2",
+     "Preston",
+     "Heysham to Penwortham"
+    ],
+    "aria": "Heysham 1 & 2, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 23.042853971072706,
+    "box": [
+     195.640625,
+     374.90625,
+     44,
+     44
+    ],
+    "badge": [
+     220.71875,
+     379.28125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Didcot B",
+    "names": [
+     "Didcot B",
+     "Cowley to Didcot",
+     "Oxford",
+     "Reading",
+     "Didcot to Iver"
+    ],
+    "aria": "Didcot B, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 21.675514961409345,
+    "box": [
+     33.765625,
+     638.96875,
+     44,
+     44
+    ],
+    "badge": [
+     58.84375,
+     643.34375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Dinorwig",
+    "names": [
+     "Dinorwig",
+     "Ffestiniog",
+     "Pentir to Trawsfynydd",
+     "Trawsfynydd to Legacy"
+    ],
+    "aria": "Dinorwig, 4 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 21.123724356957943,
+    "box": [
+     31.515625,
+     381.546875,
+     44,
+     44
+    ],
+    "badge": [
+     56.59375,
+     385.921875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "East\u2013West",
+    "names": [
+     "East\u2013West",
+     "Deeside to Pentir",
+     "Legacy to Deeside",
+     "Gwynt y M\u00f4r & Burbo Bank",
+     "Liverpool",
+     "Western Link HVDC"
+    ],
+    "aria": "East\u2013West, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 20.44288526426931,
+    "box": [
+     90.15625,
+     402.421875,
+     44,
+     44
+    ],
+    "badge": [
+     115.234375,
+     406.796875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Moyle",
+    "names": [
+     "Moyle"
+    ],
+    "aria": "Moyle. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 20.303300858899107,
+    "box": [
+     163.875,
+     226.84375,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Saltend",
+    "names": [
+     "Saltend",
+     "Hull",
+     "Creyke Beck to Killingholme",
+     "Yorkshire & Humber wind",
+     "South Humber, Immingham & Killingholme"
+    ],
+    "aria": "Saltend, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 19.84122918275927,
+    "box": [
+     331.984375,
+     484.265625,
+     44,
+     44
+    ],
+    "badge": [
+     357.0625,
+     488.640625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Cruachan",
+    "names": [
+     "Cruachan",
+     "Sloy",
+     "Perthshire & Argyll wind"
+    ],
+    "aria": "Cruachan, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 18.872983346207416,
+    "box": [
+     263.328125,
+     147.46875,
+     44,
+     44
+    ],
+    "badge": [
+     288.40625,
+     151.84375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Walney & Morecambe Bay",
+    "names": [
+     "Walney & Morecambe Bay"
+    ],
+    "aria": "Walney & Morecambe Bay. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 18.072051431861127,
+    "box": [
+     148.4375,
+     340.984375,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Edinburgh",
+    "names": [
+     "Edinburgh",
+     "Denny to Smeaton",
+     "Lammermuirs & Borders wind",
+     "Kincardine to Denny",
+     "Torness",
+     "Longannet"
+    ],
+    "aria": "Edinburgh, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 12,
+    "box": [
+     328.78125,
+     231.890625,
+     44,
+     44
+    ],
+    "badge": [
+     353.859375,
+     236.265625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Nottingham",
+    "names": [
+     "Nottingham",
+     "Thurcroft to Ratcliffe",
+     "Cottam to Ratcliffe",
+     "Leicester",
+     "Ratcliffe-on-Soar"
+    ],
+    "aria": "Nottingham, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 12,
+    "box": [
+     186.703125,
+     522.078125,
+     44,
+     44
+    ],
+    "badge": [
+     211.78125,
+     526.453125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Glendoe",
+    "names": [
+     "Glendoe",
+     "Foyers",
+     "Affric & Beauly scheme",
+     "Lochaber",
+     "Tummel Valley scheme",
+     "Breadalbane scheme"
+    ],
+    "aria": "Glendoe, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 17.5,
+    "box": [
+     337.90625,
+     123.890625,
+     44,
+     44
+    ],
+    "badge": [
+     362.984375,
+     128.265625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Auchencrosh to Neilston",
+    "names": [
+     "Auchencrosh to Neilston",
+     "Kilmarnock South battery",
+     "Hunterston to Neilston",
+     "Galloway & Ayrshire wind",
+     "Neilston to Strathaven",
+     "Galloway scheme"
+    ],
+    "aria": "Auchencrosh to Neilston, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     219.34375,
+     214.578125,
+     44,
+     44
+    ],
+    "badge": [
+     244.421875,
+     218.953125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Eccles to Stella West",
+    "names": [
+     "Eccles to Stella West",
+     "Northumberland & Durham wind",
+     "Lynemouth",
+     "North Sea Link",
+     "Stella West to Blyth",
+     "Stella West to Hawthorn Pit"
+    ],
+    "aria": "Eccles to Stella West, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     343.890625,
+     317.34375,
+     44,
+     44
+    ],
+    "badge": [
+     368.96875,
+     321.71875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Strathaven to Harker",
+    "names": [
+     "Strathaven to Harker",
+     "Clyde",
+     "Dumfriesshire wind",
+     "Coalburn battery",
+     "Denny to Strathaven"
+    ],
+    "aria": "Strathaven to Harker, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     262.265625,
+     252.5,
+     44,
+     44
+    ],
+    "badge": [
+     287.34375,
+     256.875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Harker to Heysham",
+    "names": [
+     "Harker to Heysham",
+     "Carlisle",
+     "Pennines & Cumbria wind",
+     "Robin Rigg"
+    ],
+    "aria": "Harker to Heysham, 4 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     236.484375,
+     317.1875,
+     44,
+     44
+    ],
+    "badge": [
+     261.5625,
+     321.5625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Harker to Stella West",
+    "names": [
+     "Harker to Stella West"
+    ],
+    "aria": "Harker to Stella West. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     297.609375,
+     317.84375,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Legacy to Bushbury",
+    "names": [
+     "Legacy to Bushbury",
+     "Ocker Hill batteries",
+     "Bushbury to Feckenham",
+     "Stoke"
+    ],
+    "aria": "Legacy to Bushbury, 4 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     84.375,
+     468.359375,
+     44,
+     44
+    ],
+    "badge": [
+     109.453125,
+     472.734375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Ratcliffe to Enderby",
+    "names": [
+     "Ratcliffe to Enderby",
+     "Ratcliffe to Drakelow",
+     "Enderby to Grendon",
+     "Hams Hall battery (Welbar)",
+     "Midlands solar",
+     "Feckenham to Enderby"
+    ],
+    "aria": "Ratcliffe to Enderby, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     144.65625,
+     549.4375,
+     44,
+     44
+    ],
+    "badge": [
+     169.734375,
+     553.8125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Feckenham to Walham",
+    "names": [
+     "Feckenham to Walham"
+    ],
+    "aria": "Feckenham to Walham. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     31.890625,
+     555.15625,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Grendon to Sundon",
+    "names": [
+     "Grendon to Sundon",
+     "Eaton Socon to Grendon",
+     "Milton Keynes",
+     "Eaton Socon to Wymondley",
+     "Sundon to Cowley",
+     "Sundon to Elstree"
+    ],
+    "aria": "Grendon to Sundon, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     129.671875,
+     629.015625,
+     44,
+     44
+    ],
+    "badge": [
+     154.75,
+     633.390625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Walpole to Norwich Main",
+    "names": [
+     "Walpole to Norwich Main"
+    ],
+    "aria": "Walpole to Norwich Main. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     281.546875,
+     644.890625,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Norwich Main to Bramford",
+    "names": [
+     "Norwich Main to Bramford",
+     "Sizewell B",
+     "Bramford to Sizewell",
+     "East Anglia solar",
+     "Ipswich"
+    ],
+    "aria": "Norwich Main to Bramford, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     277.78125,
+     701.03125,
+     44,
+     44
+    ],
+    "badge": [
+     302.859375,
+     705.40625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Bramford to Pelham",
+    "names": [
+     "Bramford to Pelham"
+    ],
+    "aria": "Bramford to Pelham. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     201.28125,
+     701.3125,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Walpole to Eaton Socon",
+    "names": [
+     "Walpole to Eaton Socon",
+     "Cambridge",
+     "Little Barford"
+    ],
+    "aria": "Walpole to Eaton Socon, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     197.953125,
+     632.09375,
+     44,
+     44
+    ],
+    "badge": [
+     223.03125,
+     636.46875,
+     15,
+     15
+    ],
+    "dots": false
+   }
+  ],
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": [
+   [
+    51.066169846986256,
+    81.94915331386794,
+    69.83413139473868
+   ],
+   [
+    -1,
+    0,
+    14
+   ]
+  ],
+  "card": null,
+  "focus": "Close",
+  "header": "Choose a place 6",
+  "rows": [
+   "Drax",
+   "Drax to Creyke Beck",
+   "Killingholme to Keadby",
+   "Norton to Ferrybridge",
+   "Drax to Keadby",
+   "Keadby 1 & 2"
+  ],
+  "heights": [
+   51,
+   49,
+   49,
+   49,
+   49,
+   51
+  ],
+  "scroll": [
+   298,
+   298,
+   0,
+   0
+  ],
+  "utc": "2026-12-28T00:49:59.344658+00:00"
+ },
+ "focused": {
+  "pins": [
+   {
+    "name": "Drax",
+    "names": [
+     "Drax",
+     "Drax to Creyke Beck",
+     "Killingholme to Keadby",
+     "Norton to Ferrybridge",
+     "Drax to Keadby",
+     "Keadby 1 & 2"
+    ],
+    "aria": "Drax, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     274.6650085449219,
+     460.3525085449219,
+     51.920013427734375,
+     51.920013427734375
+    ],
+    "badge": [
+     304.2572021484375,
+     465.5150146484375,
+     17.699981689453125,
+     17.699981689453125
+    ],
+    "dots": false
+   },
+   {
+    "name": "West Burton & Cottam",
+    "names": [
+     "West Burton & Cottam",
+     "West Burton to Cottam",
+     "Keadby to West Burton",
+     "Staythorpe",
+     "West Burton to Bicker Fen",
+     "Cottam"
+    ],
+    "aria": "West Burton & Cottam, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     243.625,
+     494.6875,
+     44,
+     44
+    ],
+    "badge": [
+     268.703125,
+     499.0625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Spalding & Sutton Bridge",
+    "names": [
+     "Spalding & Sutton Bridge",
+     "Bicker Fen to Walpole",
+     "Lincolnshire solar"
+    ],
+    "aria": "Spalding & Sutton Bridge, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     244.53125,
+     594.1875,
+     44,
+     44
+    ],
+    "badge": [
+     269.609375,
+     598.5625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Viking Link",
+    "names": [
+     "Viking Link",
+     "Lincolnshire & Fens wind",
+     "Race Bank & Lincs"
+    ],
+    "aria": "Viking Link, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     302.953125,
+     565.875,
+     44,
+     44
+    ],
+    "badge": [
+     328.03125,
+     570.25,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Hartlepool",
+    "names": [
+     "Hartlepool",
+     "Middlesbrough",
+     "Norton to Hartlepool",
+     "Hawthorn Pit to Norton",
+     "Hartlepool to Lackenby",
+     "Newcastle"
+    ],
+    "aria": "Hartlepool, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 23.522030274529655,
+    "box": [
+     319.15625,
+     380.3125,
+     44,
+     44
+    ],
+    "badge": [
+     344.234375,
+     384.6875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Heysham 1 & 2",
+    "names": [
+     "Heysham 1 & 2",
+     "Preston",
+     "Heysham to Penwortham"
+    ],
+    "aria": "Heysham 1 & 2, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 23.042853971072706,
+    "box": [
+     195.640625,
+     374.90625,
+     44,
+     44
+    ],
+    "badge": [
+     220.71875,
+     379.28125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Didcot B",
+    "names": [
+     "Didcot B",
+     "Cowley to Didcot",
+     "Oxford",
+     "Reading",
+     "Didcot to Iver"
+    ],
+    "aria": "Didcot B, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 21.675514961409345,
+    "box": [
+     33.765625,
+     638.96875,
+     44,
+     44
+    ],
+    "badge": [
+     58.84375,
+     643.34375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Dinorwig",
+    "names": [
+     "Dinorwig",
+     "Ffestiniog",
+     "Pentir to Trawsfynydd",
+     "Trawsfynydd to Legacy"
+    ],
+    "aria": "Dinorwig, 4 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 21.123724356957943,
+    "box": [
+     31.515625,
+     381.546875,
+     44,
+     44
+    ],
+    "badge": [
+     56.59375,
+     385.921875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "East\u2013West",
+    "names": [
+     "East\u2013West",
+     "Deeside to Pentir",
+     "Legacy to Deeside",
+     "Gwynt y M\u00f4r & Burbo Bank",
+     "Liverpool",
+     "Western Link HVDC"
+    ],
+    "aria": "East\u2013West, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 20.44288526426931,
+    "box": [
+     90.15625,
+     402.421875,
+     44,
+     44
+    ],
+    "badge": [
+     115.234375,
+     406.796875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Moyle",
+    "names": [
+     "Moyle"
+    ],
+    "aria": "Moyle. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 20.303300858899107,
+    "box": [
+     163.875,
+     226.84375,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Saltend",
+    "names": [
+     "Saltend",
+     "Hull",
+     "Creyke Beck to Killingholme",
+     "Yorkshire & Humber wind",
+     "South Humber, Immingham & Killingholme"
+    ],
+    "aria": "Saltend, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 19.84122918275927,
+    "box": [
+     331.984375,
+     484.265625,
+     44,
+     44
+    ],
+    "badge": [
+     357.0625,
+     488.640625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Cruachan",
+    "names": [
+     "Cruachan",
+     "Sloy",
+     "Perthshire & Argyll wind"
+    ],
+    "aria": "Cruachan, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 18.872983346207416,
+    "box": [
+     263.328125,
+     147.46875,
+     44,
+     44
+    ],
+    "badge": [
+     288.40625,
+     151.84375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Walney & Morecambe Bay",
+    "names": [
+     "Walney & Morecambe Bay"
+    ],
+    "aria": "Walney & Morecambe Bay. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 18.072051431861127,
+    "box": [
+     148.4375,
+     340.984375,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Edinburgh",
+    "names": [
+     "Edinburgh",
+     "Denny to Smeaton",
+     "Lammermuirs & Borders wind",
+     "Kincardine to Denny",
+     "Torness",
+     "Longannet"
+    ],
+    "aria": "Edinburgh, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 12,
+    "box": [
+     328.78125,
+     231.890625,
+     44,
+     44
+    ],
+    "badge": [
+     353.859375,
+     236.265625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Nottingham",
+    "names": [
+     "Nottingham",
+     "Thurcroft to Ratcliffe",
+     "Cottam to Ratcliffe",
+     "Leicester",
+     "Ratcliffe-on-Soar"
+    ],
+    "aria": "Nottingham, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 12,
+    "box": [
+     186.703125,
+     522.078125,
+     44,
+     44
+    ],
+    "badge": [
+     211.78125,
+     526.453125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Glendoe",
+    "names": [
+     "Glendoe",
+     "Foyers",
+     "Affric & Beauly scheme",
+     "Lochaber",
+     "Tummel Valley scheme",
+     "Breadalbane scheme"
+    ],
+    "aria": "Glendoe, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 17.5,
+    "box": [
+     337.90625,
+     123.890625,
+     44,
+     44
+    ],
+    "badge": [
+     362.984375,
+     128.265625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Auchencrosh to Neilston",
+    "names": [
+     "Auchencrosh to Neilston",
+     "Kilmarnock South battery",
+     "Hunterston to Neilston",
+     "Galloway & Ayrshire wind",
+     "Neilston to Strathaven",
+     "Galloway scheme"
+    ],
+    "aria": "Auchencrosh to Neilston, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     219.34375,
+     214.578125,
+     44,
+     44
+    ],
+    "badge": [
+     244.421875,
+     218.953125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Eccles to Stella West",
+    "names": [
+     "Eccles to Stella West",
+     "Northumberland & Durham wind",
+     "Lynemouth",
+     "North Sea Link",
+     "Stella West to Blyth",
+     "Stella West to Hawthorn Pit"
+    ],
+    "aria": "Eccles to Stella West, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     343.890625,
+     317.34375,
+     44,
+     44
+    ],
+    "badge": [
+     368.96875,
+     321.71875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Strathaven to Harker",
+    "names": [
+     "Strathaven to Harker",
+     "Clyde",
+     "Dumfriesshire wind",
+     "Coalburn battery",
+     "Denny to Strathaven"
+    ],
+    "aria": "Strathaven to Harker, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     262.265625,
+     252.5,
+     44,
+     44
+    ],
+    "badge": [
+     287.34375,
+     256.875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Harker to Heysham",
+    "names": [
+     "Harker to Heysham",
+     "Carlisle",
+     "Pennines & Cumbria wind",
+     "Robin Rigg"
+    ],
+    "aria": "Harker to Heysham, 4 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     236.484375,
+     317.1875,
+     44,
+     44
+    ],
+    "badge": [
+     261.5625,
+     321.5625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Harker to Stella West",
+    "names": [
+     "Harker to Stella West"
+    ],
+    "aria": "Harker to Stella West. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     297.609375,
+     317.84375,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Legacy to Bushbury",
+    "names": [
+     "Legacy to Bushbury",
+     "Ocker Hill batteries",
+     "Bushbury to Feckenham",
+     "Stoke"
+    ],
+    "aria": "Legacy to Bushbury, 4 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     84.375,
+     468.359375,
+     44,
+     44
+    ],
+    "badge": [
+     109.453125,
+     472.734375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Ratcliffe to Enderby",
+    "names": [
+     "Ratcliffe to Enderby",
+     "Ratcliffe to Drakelow",
+     "Enderby to Grendon",
+     "Hams Hall battery (Welbar)",
+     "Midlands solar",
+     "Feckenham to Enderby"
+    ],
+    "aria": "Ratcliffe to Enderby, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     144.65625,
+     549.4375,
+     44,
+     44
+    ],
+    "badge": [
+     169.734375,
+     553.8125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Feckenham to Walham",
+    "names": [
+     "Feckenham to Walham"
+    ],
+    "aria": "Feckenham to Walham. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     31.890625,
+     555.15625,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Grendon to Sundon",
+    "names": [
+     "Grendon to Sundon",
+     "Eaton Socon to Grendon",
+     "Milton Keynes",
+     "Eaton Socon to Wymondley",
+     "Sundon to Cowley",
+     "Sundon to Elstree"
+    ],
+    "aria": "Grendon to Sundon, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     129.671875,
+     629.015625,
+     44,
+     44
+    ],
+    "badge": [
+     154.75,
+     633.390625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Walpole to Norwich Main",
+    "names": [
+     "Walpole to Norwich Main"
+    ],
+    "aria": "Walpole to Norwich Main. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     281.546875,
+     644.890625,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Norwich Main to Bramford",
+    "names": [
+     "Norwich Main to Bramford",
+     "Sizewell B",
+     "Bramford to Sizewell",
+     "East Anglia solar",
+     "Ipswich"
+    ],
+    "aria": "Norwich Main to Bramford, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     277.78125,
+     701.03125,
+     44,
+     44
+    ],
+    "badge": [
+     302.859375,
+     705.40625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Bramford to Pelham",
+    "names": [
+     "Bramford to Pelham"
+    ],
+    "aria": "Bramford to Pelham. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     201.28125,
+     701.3125,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Walpole to Eaton Socon",
+    "names": [
+     "Walpole to Eaton Socon",
+     "Cambridge",
+     "Little Barford"
+    ],
+    "aria": "Walpole to Eaton Socon, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     197.953125,
+     632.09375,
+     44,
+     44
+    ],
+    "badge": [
+     223.03125,
+     636.46875,
+     15,
+     15
+    ],
+    "dots": false
+   }
+  ],
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": [
+   [
+    51.066169846986256,
+    81.94915331386794,
+    69.83413139473868
+   ],
+   [
+    -1,
+    0,
+    14
+   ]
+  ],
+  "card": null,
+  "focus": "Drax, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+  "header": null,
+  "rows": [],
+  "heights": [],
+  "scroll": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "utc": "2026-12-28T00:50:00.354186+00:00"
+ },
+ "space": {
+  "pins": [
+   {
+    "name": "Drax",
+    "names": [
+     "Drax",
+     "Drax to Creyke Beck",
+     "Killingholme to Keadby",
+     "Norton to Ferrybridge",
+     "Drax to Keadby",
+     "Keadby 1 & 2"
+    ],
+    "aria": "Drax, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     278.625,
+     464.3125,
+     44,
+     44
+    ],
+    "badge": [
+     303.703125,
+     468.6875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "West Burton & Cottam",
+    "names": [
+     "West Burton & Cottam",
+     "West Burton to Cottam",
+     "Keadby to West Burton",
+     "Staythorpe",
+     "West Burton to Bicker Fen",
+     "Cottam"
+    ],
+    "aria": "West Burton & Cottam, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     243.625,
+     494.6875,
+     44,
+     44
+    ],
+    "badge": [
+     268.703125,
+     499.0625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Spalding & Sutton Bridge",
+    "names": [
+     "Spalding & Sutton Bridge",
+     "Bicker Fen to Walpole",
+     "Lincolnshire solar"
+    ],
+    "aria": "Spalding & Sutton Bridge, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     244.53125,
+     594.1875,
+     44,
+     44
+    ],
+    "badge": [
+     269.609375,
+     598.5625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Viking Link",
+    "names": [
+     "Viking Link",
+     "Lincolnshire & Fens wind",
+     "Race Bank & Lincs"
+    ],
+    "aria": "Viking Link, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     302.953125,
+     565.875,
+     44,
+     44
+    ],
+    "badge": [
+     328.03125,
+     570.25,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Hartlepool",
+    "names": [
+     "Hartlepool",
+     "Middlesbrough",
+     "Norton to Hartlepool",
+     "Hawthorn Pit to Norton",
+     "Hartlepool to Lackenby",
+     "Newcastle"
+    ],
+    "aria": "Hartlepool, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 23.522030274529655,
+    "box": [
+     319.15625,
+     380.3125,
+     44,
+     44
+    ],
+    "badge": [
+     344.234375,
+     384.6875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Heysham 1 & 2",
+    "names": [
+     "Heysham 1 & 2",
+     "Preston",
+     "Heysham to Penwortham"
+    ],
+    "aria": "Heysham 1 & 2, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 23.042853971072706,
+    "box": [
+     195.640625,
+     374.90625,
+     44,
+     44
+    ],
+    "badge": [
+     220.71875,
+     379.28125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Didcot B",
+    "names": [
+     "Didcot B",
+     "Cowley to Didcot",
+     "Oxford",
+     "Reading",
+     "Didcot to Iver"
+    ],
+    "aria": "Didcot B, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 21.675514961409345,
+    "box": [
+     33.765625,
+     638.96875,
+     44,
+     44
+    ],
+    "badge": [
+     58.84375,
+     643.34375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Dinorwig",
+    "names": [
+     "Dinorwig",
+     "Ffestiniog",
+     "Pentir to Trawsfynydd",
+     "Trawsfynydd to Legacy"
+    ],
+    "aria": "Dinorwig, 4 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 21.123724356957943,
+    "box": [
+     31.515625,
+     381.546875,
+     44,
+     44
+    ],
+    "badge": [
+     56.59375,
+     385.921875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "East\u2013West",
+    "names": [
+     "East\u2013West",
+     "Deeside to Pentir",
+     "Legacy to Deeside",
+     "Gwynt y M\u00f4r & Burbo Bank",
+     "Liverpool",
+     "Western Link HVDC"
+    ],
+    "aria": "East\u2013West, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 20.44288526426931,
+    "box": [
+     90.15625,
+     402.421875,
+     44,
+     44
+    ],
+    "badge": [
+     115.234375,
+     406.796875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Moyle",
+    "names": [
+     "Moyle"
+    ],
+    "aria": "Moyle. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 20.303300858899107,
+    "box": [
+     163.875,
+     226.84375,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Saltend",
+    "names": [
+     "Saltend",
+     "Hull",
+     "Creyke Beck to Killingholme",
+     "Yorkshire & Humber wind",
+     "South Humber, Immingham & Killingholme"
+    ],
+    "aria": "Saltend, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 19.84122918275927,
+    "box": [
+     331.984375,
+     484.265625,
+     44,
+     44
+    ],
+    "badge": [
+     357.0625,
+     488.640625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Cruachan",
+    "names": [
+     "Cruachan",
+     "Sloy",
+     "Perthshire & Argyll wind"
+    ],
+    "aria": "Cruachan, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 18.872983346207416,
+    "box": [
+     263.328125,
+     147.46875,
+     44,
+     44
+    ],
+    "badge": [
+     288.40625,
+     151.84375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Walney & Morecambe Bay",
+    "names": [
+     "Walney & Morecambe Bay"
+    ],
+    "aria": "Walney & Morecambe Bay. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 18.072051431861127,
+    "box": [
+     148.4375,
+     340.984375,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Edinburgh",
+    "names": [
+     "Edinburgh",
+     "Denny to Smeaton",
+     "Lammermuirs & Borders wind",
+     "Kincardine to Denny",
+     "Torness",
+     "Longannet"
+    ],
+    "aria": "Edinburgh, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 12,
+    "box": [
+     328.78125,
+     231.890625,
+     44,
+     44
+    ],
+    "badge": [
+     353.859375,
+     236.265625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Nottingham",
+    "names": [
+     "Nottingham",
+     "Thurcroft to Ratcliffe",
+     "Cottam to Ratcliffe",
+     "Leicester",
+     "Ratcliffe-on-Soar"
+    ],
+    "aria": "Nottingham, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 12,
+    "box": [
+     186.703125,
+     522.078125,
+     44,
+     44
+    ],
+    "badge": [
+     211.78125,
+     526.453125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Glendoe",
+    "names": [
+     "Glendoe",
+     "Foyers",
+     "Affric & Beauly scheme",
+     "Lochaber",
+     "Tummel Valley scheme",
+     "Breadalbane scheme"
+    ],
+    "aria": "Glendoe, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 17.5,
+    "box": [
+     337.90625,
+     123.890625,
+     44,
+     44
+    ],
+    "badge": [
+     362.984375,
+     128.265625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Auchencrosh to Neilston",
+    "names": [
+     "Auchencrosh to Neilston",
+     "Kilmarnock South battery",
+     "Hunterston to Neilston",
+     "Galloway & Ayrshire wind",
+     "Neilston to Strathaven",
+     "Galloway scheme"
+    ],
+    "aria": "Auchencrosh to Neilston, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     219.34375,
+     214.578125,
+     44,
+     44
+    ],
+    "badge": [
+     244.421875,
+     218.953125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Eccles to Stella West",
+    "names": [
+     "Eccles to Stella West",
+     "Northumberland & Durham wind",
+     "Lynemouth",
+     "North Sea Link",
+     "Stella West to Blyth",
+     "Stella West to Hawthorn Pit"
+    ],
+    "aria": "Eccles to Stella West, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     343.890625,
+     317.34375,
+     44,
+     44
+    ],
+    "badge": [
+     368.96875,
+     321.71875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Strathaven to Harker",
+    "names": [
+     "Strathaven to Harker",
+     "Clyde",
+     "Dumfriesshire wind",
+     "Coalburn battery",
+     "Denny to Strathaven"
+    ],
+    "aria": "Strathaven to Harker, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     262.265625,
+     252.5,
+     44,
+     44
+    ],
+    "badge": [
+     287.34375,
+     256.875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Harker to Heysham",
+    "names": [
+     "Harker to Heysham",
+     "Carlisle",
+     "Pennines & Cumbria wind",
+     "Robin Rigg"
+    ],
+    "aria": "Harker to Heysham, 4 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     236.484375,
+     317.1875,
+     44,
+     44
+    ],
+    "badge": [
+     261.5625,
+     321.5625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Harker to Stella West",
+    "names": [
+     "Harker to Stella West"
+    ],
+    "aria": "Harker to Stella West. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     297.609375,
+     317.84375,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Legacy to Bushbury",
+    "names": [
+     "Legacy to Bushbury",
+     "Ocker Hill batteries",
+     "Bushbury to Feckenham",
+     "Stoke"
+    ],
+    "aria": "Legacy to Bushbury, 4 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     84.375,
+     468.359375,
+     44,
+     44
+    ],
+    "badge": [
+     109.453125,
+     472.734375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Ratcliffe to Enderby",
+    "names": [
+     "Ratcliffe to Enderby",
+     "Ratcliffe to Drakelow",
+     "Enderby to Grendon",
+     "Hams Hall battery (Welbar)",
+     "Midlands solar",
+     "Feckenham to Enderby"
+    ],
+    "aria": "Ratcliffe to Enderby, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     144.65625,
+     549.4375,
+     44,
+     44
+    ],
+    "badge": [
+     169.734375,
+     553.8125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Feckenham to Walham",
+    "names": [
+     "Feckenham to Walham"
+    ],
+    "aria": "Feckenham to Walham. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     31.890625,
+     555.15625,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Grendon to Sundon",
+    "names": [
+     "Grendon to Sundon",
+     "Eaton Socon to Grendon",
+     "Milton Keynes",
+     "Eaton Socon to Wymondley",
+     "Sundon to Cowley",
+     "Sundon to Elstree"
+    ],
+    "aria": "Grendon to Sundon, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     129.671875,
+     629.015625,
+     44,
+     44
+    ],
+    "badge": [
+     154.75,
+     633.390625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Walpole to Norwich Main",
+    "names": [
+     "Walpole to Norwich Main"
+    ],
+    "aria": "Walpole to Norwich Main. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     281.546875,
+     644.890625,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Norwich Main to Bramford",
+    "names": [
+     "Norwich Main to Bramford",
+     "Sizewell B",
+     "Bramford to Sizewell",
+     "East Anglia solar",
+     "Ipswich"
+    ],
+    "aria": "Norwich Main to Bramford, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     277.78125,
+     701.03125,
+     44,
+     44
+    ],
+    "badge": [
+     302.859375,
+     705.40625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Bramford to Pelham",
+    "names": [
+     "Bramford to Pelham"
+    ],
+    "aria": "Bramford to Pelham. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     201.28125,
+     701.3125,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Walpole to Eaton Socon",
+    "names": [
+     "Walpole to Eaton Socon",
+     "Cambridge",
+     "Little Barford"
+    ],
+    "aria": "Walpole to Eaton Socon, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     197.953125,
+     632.09375,
+     44,
+     44
+    ],
+    "badge": [
+     223.03125,
+     636.46875,
+     15,
+     15
+    ],
+    "dots": false
+   }
+  ],
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": [
+   [
+    51.066169846986256,
+    81.94915331386794,
+    69.83413139473868
+   ],
+   [
+    -1,
+    0,
+    14
+   ]
+  ],
+  "card": null,
+  "focus": "Close",
+  "header": "Choose a place 6",
+  "rows": [
+   "Drax",
+   "Drax to Creyke Beck",
+   "Killingholme to Keadby",
+   "Norton to Ferrybridge",
+   "Drax to Keadby",
+   "Keadby 1 & 2"
+  ],
+  "heights": [
+   51,
+   49,
+   49,
+   49,
+   49,
+   51
+  ],
+  "scroll": [
+   298,
+   298,
+   0,
+   0
+  ],
+  "utc": "2026-12-28T00:50:01.123687+00:00"
+ },
+ "enter": {
+  "pins": [
+   {
+    "name": "West Burton & Cottam",
+    "names": [
+     "West Burton & Cottam",
+     "West Burton to Cottam",
+     "Keadby to West Burton",
+     "Staythorpe",
+     "West Burton to Bicker Fen",
+     "Cottam"
+    ],
+    "aria": "West Burton & Cottam, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     243.625,
+     494.6875,
+     44,
+     44
+    ],
+    "badge": [
+     268.703125,
+     499.0625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Spalding & Sutton Bridge",
+    "names": [
+     "Spalding & Sutton Bridge",
+     "Bicker Fen to Walpole",
+     "Lincolnshire solar"
+    ],
+    "aria": "Spalding & Sutton Bridge, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     244.53125,
+     594.1875,
+     44,
+     44
+    ],
+    "badge": [
+     269.609375,
+     598.5625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Viking Link",
+    "names": [
+     "Viking Link",
+     "Lincolnshire & Fens wind",
+     "Race Bank & Lincs"
+    ],
+    "aria": "Viking Link, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     302.953125,
+     565.875,
+     44,
+     44
+    ],
+    "badge": [
+     328.03125,
+     570.25,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Hartlepool",
+    "names": [
+     "Hartlepool",
+     "Middlesbrough",
+     "Norton to Hartlepool",
+     "Hawthorn Pit to Norton",
+     "Hartlepool to Lackenby",
+     "Newcastle"
+    ],
+    "aria": "Hartlepool, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 23.522030274529655,
+    "box": [
+     319.15625,
+     380.3125,
+     44,
+     44
+    ],
+    "badge": [
+     344.234375,
+     384.6875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Heysham 1 & 2",
+    "names": [
+     "Heysham 1 & 2",
+     "Preston",
+     "Heysham to Penwortham"
+    ],
+    "aria": "Heysham 1 & 2, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 23.042853971072706,
+    "box": [
+     195.640625,
+     374.90625,
+     44,
+     44
+    ],
+    "badge": [
+     220.71875,
+     379.28125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Dinorwig",
+    "names": [
+     "Dinorwig",
+     "Ffestiniog",
+     "Pentir to Trawsfynydd",
+     "Trawsfynydd to Legacy"
+    ],
+    "aria": "Dinorwig, 4 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 21.123724356957943,
+    "box": [
+     31.515625,
+     381.546875,
+     44,
+     44
+    ],
+    "badge": [
+     56.59375,
+     385.921875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "East\u2013West",
+    "names": [
+     "East\u2013West",
+     "Deeside to Pentir",
+     "Legacy to Deeside",
+     "Gwynt y M\u00f4r & Burbo Bank",
+     "Liverpool",
+     "Western Link HVDC"
+    ],
+    "aria": "East\u2013West, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 20.44288526426931,
+    "box": [
+     90.15625,
+     402.421875,
+     44,
+     44
+    ],
+    "badge": [
+     115.234375,
+     406.796875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Moyle",
+    "names": [
+     "Moyle"
+    ],
+    "aria": "Moyle. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 20.303300858899107,
+    "box": [
+     163.875,
+     226.84375,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "South Humber, Immingham & Killingholme",
+    "names": [
+     "South Humber, Immingham & Killingholme",
+     "Creyke Beck to Killingholme",
+     "Hull",
+     "Keadby 1 & 2",
+     "Drax to Creyke Beck",
+     "Saltend"
+    ],
+    "aria": "South Humber, Immingham & Killingholme, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 19.465142774872938,
+    "box": [
+     296.984375,
+     506.171875,
+     44,
+     44
+    ],
+    "badge": [
+     322.0625,
+     510.546875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Cruachan",
+    "names": [
+     "Cruachan",
+     "Sloy",
+     "Perthshire & Argyll wind"
+    ],
+    "aria": "Cruachan, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 18.872983346207416,
+    "box": [
+     263.328125,
+     147.46875,
+     44,
+     44
+    ],
+    "badge": [
+     288.40625,
+     151.84375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Walney & Morecambe Bay",
+    "names": [
+     "Walney & Morecambe Bay"
+    ],
+    "aria": "Walney & Morecambe Bay. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 18.072051431861127,
+    "box": [
+     148.4375,
+     340.984375,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Edinburgh",
+    "names": [
+     "Edinburgh",
+     "Denny to Smeaton",
+     "Lammermuirs & Borders wind",
+     "Kincardine to Denny",
+     "Torness",
+     "Longannet"
+    ],
+    "aria": "Edinburgh, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 12,
+    "box": [
+     328.78125,
+     231.890625,
+     44,
+     44
+    ],
+    "badge": [
+     353.859375,
+     236.265625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Nottingham",
+    "names": [
+     "Nottingham",
+     "Thurcroft to Ratcliffe",
+     "Cottam to Ratcliffe",
+     "Leicester",
+     "Ratcliffe-on-Soar"
+    ],
+    "aria": "Nottingham, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 12,
+    "box": [
+     186.703125,
+     522.078125,
+     44,
+     44
+    ],
+    "badge": [
+     211.78125,
+     526.453125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Glendoe",
+    "names": [
+     "Glendoe",
+     "Foyers",
+     "Affric & Beauly scheme",
+     "Lochaber",
+     "Tummel Valley scheme",
+     "Breadalbane scheme"
+    ],
+    "aria": "Glendoe, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 17.5,
+    "box": [
+     337.90625,
+     123.890625,
+     44,
+     44
+    ],
+    "badge": [
+     362.984375,
+     128.265625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Auchencrosh to Neilston",
+    "names": [
+     "Auchencrosh to Neilston",
+     "Kilmarnock South battery",
+     "Hunterston to Neilston",
+     "Galloway & Ayrshire wind",
+     "Neilston to Strathaven",
+     "Galloway scheme"
+    ],
+    "aria": "Auchencrosh to Neilston, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     219.34375,
+     214.578125,
+     44,
+     44
+    ],
+    "badge": [
+     244.421875,
+     218.953125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Eccles to Stella West",
+    "names": [
+     "Eccles to Stella West",
+     "Northumberland & Durham wind",
+     "Lynemouth",
+     "North Sea Link",
+     "Stella West to Blyth",
+     "Stella West to Hawthorn Pit"
+    ],
+    "aria": "Eccles to Stella West, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     343.890625,
+     317.34375,
+     44,
+     44
+    ],
+    "badge": [
+     368.96875,
+     321.71875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Strathaven to Harker",
+    "names": [
+     "Strathaven to Harker",
+     "Clyde",
+     "Dumfriesshire wind",
+     "Coalburn battery",
+     "Denny to Strathaven"
+    ],
+    "aria": "Strathaven to Harker, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     262.265625,
+     252.5,
+     44,
+     44
+    ],
+    "badge": [
+     287.34375,
+     256.875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Harker to Heysham",
+    "names": [
+     "Harker to Heysham",
+     "Carlisle",
+     "Pennines & Cumbria wind",
+     "Robin Rigg"
+    ],
+    "aria": "Harker to Heysham, 4 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     236.484375,
+     317.1875,
+     44,
+     44
+    ],
+    "badge": [
+     261.5625,
+     321.5625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Harker to Stella West",
+    "names": [
+     "Harker to Stella West"
+    ],
+    "aria": "Harker to Stella West. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     297.609375,
+     317.84375,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Legacy to Bushbury",
+    "names": [
+     "Legacy to Bushbury",
+     "Ocker Hill batteries",
+     "Bushbury to Feckenham",
+     "Stoke"
+    ],
+    "aria": "Legacy to Bushbury, 4 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     84.375,
+     468.359375,
+     44,
+     44
+    ],
+    "badge": [
+     109.453125,
+     472.734375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Ratcliffe to Enderby",
+    "names": [
+     "Ratcliffe to Enderby",
+     "Ratcliffe to Drakelow",
+     "Enderby to Grendon",
+     "Hams Hall battery (Welbar)",
+     "Midlands solar",
+     "Feckenham to Enderby"
+    ],
+    "aria": "Ratcliffe to Enderby, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     144.65625,
+     549.4375,
+     44,
+     44
+    ],
+    "badge": [
+     169.734375,
+     553.8125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Feckenham to Walham",
+    "names": [
+     "Feckenham to Walham"
+    ],
+    "aria": "Feckenham to Walham. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     31.890625,
+     555.15625,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Eaton Socon to Grendon",
+    "names": [
+     "Eaton Socon to Grendon",
+     "Grendon to Sundon",
+     "Little Barford",
+     "Milton Keynes",
+     "Eaton Socon to Wymondley"
+    ],
+    "aria": "Eaton Socon to Grendon, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     142.078125,
+     624.125,
+     44,
+     44
+    ],
+    "badge": [
+     167.15625,
+     628.5,
+     15,
+     15
+    ],
+    "dots": false
+   }
+  ],
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": [
+   [
+    51.066169846986256,
+    81.94915331386794,
+    69.83413139473868
+   ],
+   [
+    -1,
+    0,
+    14
+   ]
+  ],
+  "card": "Keadby 1 & 2",
+  "focus": "Close",
+  "header": null,
+  "rows": [],
+  "heights": [],
+  "scroll": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "utc": "2026-12-28T00:50:02.785693+00:00"
+ },
+ "return": {
+  "pins": [
+   {
+    "name": "Drax",
+    "names": [
+     "Drax",
+     "Drax to Creyke Beck",
+     "Killingholme to Keadby",
+     "Norton to Ferrybridge",
+     "Drax to Keadby",
+     "Keadby 1 & 2"
+    ],
+    "aria": "Drax, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     278.625,
+     464.3125,
+     44,
+     44
+    ],
+    "badge": [
+     303.703125,
+     468.6875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "West Burton & Cottam",
+    "names": [
+     "West Burton & Cottam",
+     "West Burton to Cottam",
+     "Keadby to West Burton",
+     "Staythorpe",
+     "West Burton to Bicker Fen",
+     "Cottam"
+    ],
+    "aria": "West Burton & Cottam, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     243.625,
+     494.6875,
+     44,
+     44
+    ],
+    "badge": [
+     268.703125,
+     499.0625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Spalding & Sutton Bridge",
+    "names": [
+     "Spalding & Sutton Bridge",
+     "Bicker Fen to Walpole",
+     "Lincolnshire solar"
+    ],
+    "aria": "Spalding & Sutton Bridge, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     244.53125,
+     594.1875,
+     44,
+     44
+    ],
+    "badge": [
+     269.609375,
+     598.5625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Viking Link",
+    "names": [
+     "Viking Link",
+     "Lincolnshire & Fens wind",
+     "Race Bank & Lincs"
+    ],
+    "aria": "Viking Link, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     302.953125,
+     565.875,
+     44,
+     44
+    ],
+    "badge": [
+     328.03125,
+     570.25,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Hartlepool",
+    "names": [
+     "Hartlepool",
+     "Middlesbrough",
+     "Norton to Hartlepool",
+     "Hawthorn Pit to Norton",
+     "Hartlepool to Lackenby",
+     "Newcastle"
+    ],
+    "aria": "Hartlepool, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 23.522030274529655,
+    "box": [
+     319.15625,
+     380.3125,
+     44,
+     44
+    ],
+    "badge": [
+     344.234375,
+     384.6875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Heysham 1 & 2",
+    "names": [
+     "Heysham 1 & 2",
+     "Preston",
+     "Heysham to Penwortham"
+    ],
+    "aria": "Heysham 1 & 2, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 23.042853971072706,
+    "box": [
+     195.640625,
+     374.90625,
+     44,
+     44
+    ],
+    "badge": [
+     220.71875,
+     379.28125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Didcot B",
+    "names": [
+     "Didcot B",
+     "Cowley to Didcot",
+     "Oxford",
+     "Reading",
+     "Didcot to Iver"
+    ],
+    "aria": "Didcot B, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 21.675514961409345,
+    "box": [
+     33.765625,
+     638.96875,
+     44,
+     44
+    ],
+    "badge": [
+     58.84375,
+     643.34375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Dinorwig",
+    "names": [
+     "Dinorwig",
+     "Ffestiniog",
+     "Pentir to Trawsfynydd",
+     "Trawsfynydd to Legacy"
+    ],
+    "aria": "Dinorwig, 4 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 21.123724356957943,
+    "box": [
+     31.515625,
+     381.546875,
+     44,
+     44
+    ],
+    "badge": [
+     56.59375,
+     385.921875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "East\u2013West",
+    "names": [
+     "East\u2013West",
+     "Deeside to Pentir",
+     "Legacy to Deeside",
+     "Gwynt y M\u00f4r & Burbo Bank",
+     "Liverpool",
+     "Western Link HVDC"
+    ],
+    "aria": "East\u2013West, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 20.44288526426931,
+    "box": [
+     90.15625,
+     402.421875,
+     44,
+     44
+    ],
+    "badge": [
+     115.234375,
+     406.796875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Moyle",
+    "names": [
+     "Moyle"
+    ],
+    "aria": "Moyle. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 20.303300858899107,
+    "box": [
+     163.875,
+     226.84375,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Saltend",
+    "names": [
+     "Saltend",
+     "Hull",
+     "Creyke Beck to Killingholme",
+     "Yorkshire & Humber wind",
+     "South Humber, Immingham & Killingholme"
+    ],
+    "aria": "Saltend, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 19.84122918275927,
+    "box": [
+     331.984375,
+     484.265625,
+     44,
+     44
+    ],
+    "badge": [
+     357.0625,
+     488.640625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Cruachan",
+    "names": [
+     "Cruachan",
+     "Sloy",
+     "Perthshire & Argyll wind"
+    ],
+    "aria": "Cruachan, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 18.872983346207416,
+    "box": [
+     263.328125,
+     147.46875,
+     44,
+     44
+    ],
+    "badge": [
+     288.40625,
+     151.84375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Walney & Morecambe Bay",
+    "names": [
+     "Walney & Morecambe Bay"
+    ],
+    "aria": "Walney & Morecambe Bay. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 18.072051431861127,
+    "box": [
+     148.4375,
+     340.984375,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Edinburgh",
+    "names": [
+     "Edinburgh",
+     "Denny to Smeaton",
+     "Lammermuirs & Borders wind",
+     "Kincardine to Denny",
+     "Torness",
+     "Longannet"
+    ],
+    "aria": "Edinburgh, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 12,
+    "box": [
+     328.78125,
+     231.890625,
+     44,
+     44
+    ],
+    "badge": [
+     353.859375,
+     236.265625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Nottingham",
+    "names": [
+     "Nottingham",
+     "Thurcroft to Ratcliffe",
+     "Cottam to Ratcliffe",
+     "Leicester",
+     "Ratcliffe-on-Soar"
+    ],
+    "aria": "Nottingham, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 12,
+    "box": [
+     186.703125,
+     522.078125,
+     44,
+     44
+    ],
+    "badge": [
+     211.78125,
+     526.453125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Glendoe",
+    "names": [
+     "Glendoe",
+     "Foyers",
+     "Affric & Beauly scheme",
+     "Lochaber",
+     "Tummel Valley scheme",
+     "Breadalbane scheme"
+    ],
+    "aria": "Glendoe, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 17.5,
+    "box": [
+     337.90625,
+     123.890625,
+     44,
+     44
+    ],
+    "badge": [
+     362.984375,
+     128.265625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Auchencrosh to Neilston",
+    "names": [
+     "Auchencrosh to Neilston",
+     "Kilmarnock South battery",
+     "Hunterston to Neilston",
+     "Galloway & Ayrshire wind",
+     "Neilston to Strathaven",
+     "Galloway scheme"
+    ],
+    "aria": "Auchencrosh to Neilston, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     219.34375,
+     214.578125,
+     44,
+     44
+    ],
+    "badge": [
+     244.421875,
+     218.953125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Eccles to Stella West",
+    "names": [
+     "Eccles to Stella West",
+     "Northumberland & Durham wind",
+     "Lynemouth",
+     "North Sea Link",
+     "Stella West to Blyth",
+     "Stella West to Hawthorn Pit"
+    ],
+    "aria": "Eccles to Stella West, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     343.890625,
+     317.34375,
+     44,
+     44
+    ],
+    "badge": [
+     368.96875,
+     321.71875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Strathaven to Harker",
+    "names": [
+     "Strathaven to Harker",
+     "Clyde",
+     "Dumfriesshire wind",
+     "Coalburn battery",
+     "Denny to Strathaven"
+    ],
+    "aria": "Strathaven to Harker, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     262.265625,
+     252.5,
+     44,
+     44
+    ],
+    "badge": [
+     287.34375,
+     256.875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Harker to Heysham",
+    "names": [
+     "Harker to Heysham",
+     "Carlisle",
+     "Pennines & Cumbria wind",
+     "Robin Rigg"
+    ],
+    "aria": "Harker to Heysham, 4 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     236.484375,
+     317.1875,
+     44,
+     44
+    ],
+    "badge": [
+     261.5625,
+     321.5625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Harker to Stella West",
+    "names": [
+     "Harker to Stella West"
+    ],
+    "aria": "Harker to Stella West. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     297.609375,
+     317.84375,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Legacy to Bushbury",
+    "names": [
+     "Legacy to Bushbury",
+     "Ocker Hill batteries",
+     "Bushbury to Feckenham",
+     "Stoke"
+    ],
+    "aria": "Legacy to Bushbury, 4 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     84.375,
+     468.359375,
+     44,
+     44
+    ],
+    "badge": [
+     109.453125,
+     472.734375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Ratcliffe to Enderby",
+    "names": [
+     "Ratcliffe to Enderby",
+     "Ratcliffe to Drakelow",
+     "Enderby to Grendon",
+     "Hams Hall battery (Welbar)",
+     "Midlands solar",
+     "Feckenham to Enderby"
+    ],
+    "aria": "Ratcliffe to Enderby, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     144.65625,
+     549.4375,
+     44,
+     44
+    ],
+    "badge": [
+     169.734375,
+     553.8125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Feckenham to Walham",
+    "names": [
+     "Feckenham to Walham"
+    ],
+    "aria": "Feckenham to Walham. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     31.890625,
+     555.15625,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Grendon to Sundon",
+    "names": [
+     "Grendon to Sundon",
+     "Eaton Socon to Grendon",
+     "Milton Keynes",
+     "Eaton Socon to Wymondley",
+     "Sundon to Cowley",
+     "Sundon to Elstree"
+    ],
+    "aria": "Grendon to Sundon, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     129.671875,
+     629.015625,
+     44,
+     44
+    ],
+    "badge": [
+     154.75,
+     633.390625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Walpole to Norwich Main",
+    "names": [
+     "Walpole to Norwich Main"
+    ],
+    "aria": "Walpole to Norwich Main. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     281.546875,
+     644.890625,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Norwich Main to Bramford",
+    "names": [
+     "Norwich Main to Bramford",
+     "Sizewell B",
+     "Bramford to Sizewell",
+     "East Anglia solar",
+     "Ipswich"
+    ],
+    "aria": "Norwich Main to Bramford, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     277.78125,
+     701.03125,
+     44,
+     44
+    ],
+    "badge": [
+     302.859375,
+     705.40625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Bramford to Pelham",
+    "names": [
+     "Bramford to Pelham"
+    ],
+    "aria": "Bramford to Pelham. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     201.28125,
+     701.3125,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Walpole to Eaton Socon",
+    "names": [
+     "Walpole to Eaton Socon",
+     "Cambridge",
+     "Little Barford"
+    ],
+    "aria": "Walpole to Eaton Socon, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     197.953125,
+     632.09375,
+     44,
+     44
+    ],
+    "badge": [
+     223.03125,
+     636.46875,
+     15,
+     15
+    ],
+    "dots": false
+   }
+  ],
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": [
+   [
+    51.066169846986256,
+    81.94915331386794,
+    69.83413139473868
+   ],
+   [
+    -1,
+    0,
+    14
+   ]
+  ],
+  "card": null,
+  "focus": "Keadby 1 & 2. Enter reopens card. Arrows browse groups. Type to find.",
+  "header": null,
+  "rows": [],
+  "heights": [],
+  "scroll": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "utc": "2026-12-28T00:50:03.571743+00:00"
+ },
+ "badge": {
+  "pins": [
+   {
+    "name": "Drax",
+    "names": [
+     "Drax",
+     "Drax to Creyke Beck",
+     "Killingholme to Keadby",
+     "Norton to Ferrybridge",
+     "Drax to Keadby",
+     "Keadby 1 & 2"
+    ],
+    "aria": "Drax, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     278.625,
+     464.3125,
+     44,
+     44
+    ],
+    "badge": [
+     303.703125,
+     468.6875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "West Burton & Cottam",
+    "names": [
+     "West Burton & Cottam",
+     "West Burton to Cottam",
+     "Keadby to West Burton",
+     "Staythorpe",
+     "West Burton to Bicker Fen",
+     "Cottam"
+    ],
+    "aria": "West Burton & Cottam, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     243.625,
+     494.6875,
+     44,
+     44
+    ],
+    "badge": [
+     268.703125,
+     499.0625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Spalding & Sutton Bridge",
+    "names": [
+     "Spalding & Sutton Bridge",
+     "Bicker Fen to Walpole",
+     "Lincolnshire solar"
+    ],
+    "aria": "Spalding & Sutton Bridge, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     244.53125,
+     594.1875,
+     44,
+     44
+    ],
+    "badge": [
+     269.609375,
+     598.5625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Viking Link",
+    "names": [
+     "Viking Link",
+     "Lincolnshire & Fens wind",
+     "Race Bank & Lincs"
+    ],
+    "aria": "Viking Link, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     302.953125,
+     565.875,
+     44,
+     44
+    ],
+    "badge": [
+     328.03125,
+     570.25,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Hartlepool",
+    "names": [
+     "Hartlepool",
+     "Middlesbrough",
+     "Norton to Hartlepool",
+     "Hawthorn Pit to Norton",
+     "Hartlepool to Lackenby",
+     "Newcastle"
+    ],
+    "aria": "Hartlepool, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 23.522030274529655,
+    "box": [
+     319.15625,
+     380.3125,
+     44,
+     44
+    ],
+    "badge": [
+     344.234375,
+     384.6875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Heysham 1 & 2",
+    "names": [
+     "Heysham 1 & 2",
+     "Preston",
+     "Heysham to Penwortham"
+    ],
+    "aria": "Heysham 1 & 2, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 23.042853971072706,
+    "box": [
+     195.640625,
+     374.90625,
+     44,
+     44
+    ],
+    "badge": [
+     220.71875,
+     379.28125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Didcot B",
+    "names": [
+     "Didcot B",
+     "Cowley to Didcot",
+     "Oxford",
+     "Reading",
+     "Didcot to Iver"
+    ],
+    "aria": "Didcot B, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 21.675514961409345,
+    "box": [
+     33.765625,
+     638.96875,
+     44,
+     44
+    ],
+    "badge": [
+     58.84375,
+     643.34375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Dinorwig",
+    "names": [
+     "Dinorwig",
+     "Ffestiniog",
+     "Pentir to Trawsfynydd",
+     "Trawsfynydd to Legacy"
+    ],
+    "aria": "Dinorwig, 4 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 21.123724356957943,
+    "box": [
+     31.515625,
+     381.546875,
+     44,
+     44
+    ],
+    "badge": [
+     56.59375,
+     385.921875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "East\u2013West",
+    "names": [
+     "East\u2013West",
+     "Deeside to Pentir",
+     "Legacy to Deeside",
+     "Gwynt y M\u00f4r & Burbo Bank",
+     "Liverpool",
+     "Western Link HVDC"
+    ],
+    "aria": "East\u2013West, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 20.44288526426931,
+    "box": [
+     90.15625,
+     402.421875,
+     44,
+     44
+    ],
+    "badge": [
+     115.234375,
+     406.796875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Moyle",
+    "names": [
+     "Moyle"
+    ],
+    "aria": "Moyle. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 20.303300858899107,
+    "box": [
+     163.875,
+     226.84375,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Saltend",
+    "names": [
+     "Saltend",
+     "Hull",
+     "Creyke Beck to Killingholme",
+     "Yorkshire & Humber wind",
+     "South Humber, Immingham & Killingholme"
+    ],
+    "aria": "Saltend, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 19.84122918275927,
+    "box": [
+     331.984375,
+     484.265625,
+     44,
+     44
+    ],
+    "badge": [
+     357.0625,
+     488.640625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Cruachan",
+    "names": [
+     "Cruachan",
+     "Sloy",
+     "Perthshire & Argyll wind"
+    ],
+    "aria": "Cruachan, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 18.872983346207416,
+    "box": [
+     263.328125,
+     147.46875,
+     44,
+     44
+    ],
+    "badge": [
+     288.40625,
+     151.84375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Walney & Morecambe Bay",
+    "names": [
+     "Walney & Morecambe Bay"
+    ],
+    "aria": "Walney & Morecambe Bay. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 18.072051431861127,
+    "box": [
+     148.4375,
+     340.984375,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Edinburgh",
+    "names": [
+     "Edinburgh",
+     "Denny to Smeaton",
+     "Lammermuirs & Borders wind",
+     "Kincardine to Denny",
+     "Torness",
+     "Longannet"
+    ],
+    "aria": "Edinburgh, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 12,
+    "box": [
+     328.78125,
+     231.890625,
+     44,
+     44
+    ],
+    "badge": [
+     353.859375,
+     236.265625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Nottingham",
+    "names": [
+     "Nottingham",
+     "Thurcroft to Ratcliffe",
+     "Cottam to Ratcliffe",
+     "Leicester",
+     "Ratcliffe-on-Soar"
+    ],
+    "aria": "Nottingham, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 12,
+    "box": [
+     186.703125,
+     522.078125,
+     44,
+     44
+    ],
+    "badge": [
+     211.78125,
+     526.453125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Glendoe",
+    "names": [
+     "Glendoe",
+     "Foyers",
+     "Affric & Beauly scheme",
+     "Lochaber",
+     "Tummel Valley scheme",
+     "Breadalbane scheme"
+    ],
+    "aria": "Glendoe, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 17.5,
+    "box": [
+     337.90625,
+     123.890625,
+     44,
+     44
+    ],
+    "badge": [
+     362.984375,
+     128.265625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Auchencrosh to Neilston",
+    "names": [
+     "Auchencrosh to Neilston",
+     "Kilmarnock South battery",
+     "Hunterston to Neilston",
+     "Galloway & Ayrshire wind",
+     "Neilston to Strathaven",
+     "Galloway scheme"
+    ],
+    "aria": "Auchencrosh to Neilston, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     219.34375,
+     214.578125,
+     44,
+     44
+    ],
+    "badge": [
+     244.421875,
+     218.953125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Eccles to Stella West",
+    "names": [
+     "Eccles to Stella West",
+     "Northumberland & Durham wind",
+     "Lynemouth",
+     "North Sea Link",
+     "Stella West to Blyth",
+     "Stella West to Hawthorn Pit"
+    ],
+    "aria": "Eccles to Stella West, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     343.890625,
+     317.34375,
+     44,
+     44
+    ],
+    "badge": [
+     368.96875,
+     321.71875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Strathaven to Harker",
+    "names": [
+     "Strathaven to Harker",
+     "Clyde",
+     "Dumfriesshire wind",
+     "Coalburn battery",
+     "Denny to Strathaven"
+    ],
+    "aria": "Strathaven to Harker, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     262.265625,
+     252.5,
+     44,
+     44
+    ],
+    "badge": [
+     287.34375,
+     256.875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Harker to Heysham",
+    "names": [
+     "Harker to Heysham",
+     "Carlisle",
+     "Pennines & Cumbria wind",
+     "Robin Rigg"
+    ],
+    "aria": "Harker to Heysham, 4 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     236.484375,
+     317.1875,
+     44,
+     44
+    ],
+    "badge": [
+     261.5625,
+     321.5625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Harker to Stella West",
+    "names": [
+     "Harker to Stella West"
+    ],
+    "aria": "Harker to Stella West. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     297.609375,
+     317.84375,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Legacy to Bushbury",
+    "names": [
+     "Legacy to Bushbury",
+     "Ocker Hill batteries",
+     "Bushbury to Feckenham",
+     "Stoke"
+    ],
+    "aria": "Legacy to Bushbury, 4 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     84.375,
+     468.359375,
+     44,
+     44
+    ],
+    "badge": [
+     109.453125,
+     472.734375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Ratcliffe to Enderby",
+    "names": [
+     "Ratcliffe to Enderby",
+     "Ratcliffe to Drakelow",
+     "Enderby to Grendon",
+     "Hams Hall battery (Welbar)",
+     "Midlands solar",
+     "Feckenham to Enderby"
+    ],
+    "aria": "Ratcliffe to Enderby, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     144.65625,
+     549.4375,
+     44,
+     44
+    ],
+    "badge": [
+     169.734375,
+     553.8125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Feckenham to Walham",
+    "names": [
+     "Feckenham to Walham"
+    ],
+    "aria": "Feckenham to Walham. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     31.890625,
+     555.15625,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Grendon to Sundon",
+    "names": [
+     "Grendon to Sundon",
+     "Eaton Socon to Grendon",
+     "Milton Keynes",
+     "Eaton Socon to Wymondley",
+     "Sundon to Cowley",
+     "Sundon to Elstree"
+    ],
+    "aria": "Grendon to Sundon, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     129.671875,
+     629.015625,
+     44,
+     44
+    ],
+    "badge": [
+     154.75,
+     633.390625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Walpole to Norwich Main",
+    "names": [
+     "Walpole to Norwich Main"
+    ],
+    "aria": "Walpole to Norwich Main. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     281.546875,
+     644.890625,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Norwich Main to Bramford",
+    "names": [
+     "Norwich Main to Bramford",
+     "Sizewell B",
+     "Bramford to Sizewell",
+     "East Anglia solar",
+     "Ipswich"
+    ],
+    "aria": "Norwich Main to Bramford, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     277.78125,
+     701.03125,
+     44,
+     44
+    ],
+    "badge": [
+     302.859375,
+     705.40625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Bramford to Pelham",
+    "names": [
+     "Bramford to Pelham"
+    ],
+    "aria": "Bramford to Pelham. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     201.28125,
+     701.3125,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Walpole to Eaton Socon",
+    "names": [
+     "Walpole to Eaton Socon",
+     "Cambridge",
+     "Little Barford"
+    ],
+    "aria": "Walpole to Eaton Socon, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     197.953125,
+     632.09375,
+     44,
+     44
+    ],
+    "badge": [
+     223.03125,
+     636.46875,
+     15,
+     15
+    ],
+    "dots": false
+   }
+  ],
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": [
+   [
+    51.066169846986256,
+    81.94915331386794,
+    69.83413139473868
+   ],
+   [
+    -1,
+    0,
+    14
+   ]
+  ],
+  "card": null,
+  "focus": "Close",
+  "header": "Choose a place 6",
+  "rows": [
+   "Drax",
+   "Drax to Creyke Beck",
+   "Killingholme to Keadby",
+   "Norton to Ferrybridge",
+   "Drax to Keadby",
+   "Keadby 1 & 2"
+  ],
+  "heights": [
+   51,
+   49,
+   49,
+   49,
+   49,
+   51
+  ],
+  "scroll": [
+   298,
+   298,
+   0,
+   0
+  ],
+  "utc": "2026-12-28T00:50:04.171721+00:00"
+ },
+ "choice0": {
+  "pins": [
+   {
+    "name": "West Burton & Cottam",
+    "names": [
+     "West Burton & Cottam",
+     "Ferrybridge to Drax",
+     "Keadby 1 & 2",
+     "Drax to Creyke Beck",
+     "Staythorpe",
+     "Sheffield"
+    ],
+    "aria": "West Burton & Cottam, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     243.625,
+     494.6875,
+     44,
+     44
+    ],
+    "badge": [
+     268.703125,
+     499.0625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Spalding & Sutton Bridge",
+    "names": [
+     "Spalding & Sutton Bridge",
+     "Bicker Fen to Walpole",
+     "Lincolnshire solar"
+    ],
+    "aria": "Spalding & Sutton Bridge, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     244.53125,
+     594.1875,
+     44,
+     44
+    ],
+    "badge": [
+     269.609375,
+     598.5625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Viking Link",
+    "names": [
+     "Viking Link",
+     "Lincolnshire & Fens wind",
+     "Race Bank & Lincs"
+    ],
+    "aria": "Viking Link, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     302.953125,
+     565.875,
+     44,
+     44
+    ],
+    "badge": [
+     328.03125,
+     570.25,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Hartlepool",
+    "names": [
+     "Hartlepool",
+     "Middlesbrough",
+     "Norton to Hartlepool",
+     "Hawthorn Pit to Norton",
+     "Hartlepool to Lackenby",
+     "Newcastle"
+    ],
+    "aria": "Hartlepool, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 23.522030274529655,
+    "box": [
+     319.15625,
+     380.3125,
+     44,
+     44
+    ],
+    "badge": [
+     344.234375,
+     384.6875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Heysham 1 & 2",
+    "names": [
+     "Heysham 1 & 2",
+     "Preston",
+     "Heysham to Penwortham"
+    ],
+    "aria": "Heysham 1 & 2, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 23.042853971072706,
+    "box": [
+     195.640625,
+     374.90625,
+     44,
+     44
+    ],
+    "badge": [
+     220.71875,
+     379.28125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Dinorwig",
+    "names": [
+     "Dinorwig",
+     "Ffestiniog",
+     "Pentir to Trawsfynydd",
+     "Trawsfynydd to Legacy"
+    ],
+    "aria": "Dinorwig, 4 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 21.123724356957943,
+    "box": [
+     31.515625,
+     381.546875,
+     44,
+     44
+    ],
+    "badge": [
+     56.59375,
+     385.921875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "East\u2013West",
+    "names": [
+     "East\u2013West",
+     "Deeside to Pentir",
+     "Legacy to Deeside",
+     "Gwynt y M\u00f4r & Burbo Bank",
+     "Liverpool",
+     "Western Link HVDC"
+    ],
+    "aria": "East\u2013West, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 20.44288526426931,
+    "box": [
+     90.15625,
+     402.421875,
+     44,
+     44
+    ],
+    "badge": [
+     115.234375,
+     406.796875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Moyle",
+    "names": [
+     "Moyle"
+    ],
+    "aria": "Moyle. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 20.303300858899107,
+    "box": [
+     163.875,
+     226.84375,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Saltend",
+    "names": [
+     "Saltend",
+     "Hull",
+     "Creyke Beck to Killingholme",
+     "Yorkshire & Humber wind",
+     "South Humber, Immingham & Killingholme"
+    ],
+    "aria": "Saltend, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 19.84122918275927,
+    "box": [
+     331.984375,
+     484.265625,
+     44,
+     44
+    ],
+    "badge": [
+     357.0625,
+     488.640625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Cruachan",
+    "names": [
+     "Cruachan",
+     "Sloy",
+     "Perthshire & Argyll wind"
+    ],
+    "aria": "Cruachan, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 18.872983346207416,
+    "box": [
+     263.328125,
+     147.46875,
+     44,
+     44
+    ],
+    "badge": [
+     288.40625,
+     151.84375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Walney & Morecambe Bay",
+    "names": [
+     "Walney & Morecambe Bay"
+    ],
+    "aria": "Walney & Morecambe Bay. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 18.072051431861127,
+    "box": [
+     148.4375,
+     340.984375,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Edinburgh",
+    "names": [
+     "Edinburgh",
+     "Denny to Smeaton",
+     "Lammermuirs & Borders wind",
+     "Kincardine to Denny",
+     "Torness",
+     "Longannet"
+    ],
+    "aria": "Edinburgh, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 12,
+    "box": [
+     328.78125,
+     231.890625,
+     44,
+     44
+    ],
+    "badge": [
+     353.859375,
+     236.265625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Nottingham",
+    "names": [
+     "Nottingham",
+     "Thurcroft to Ratcliffe",
+     "Cottam to Ratcliffe",
+     "Leicester",
+     "Ratcliffe-on-Soar"
+    ],
+    "aria": "Nottingham, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 12,
+    "box": [
+     186.703125,
+     522.078125,
+     44,
+     44
+    ],
+    "badge": [
+     211.78125,
+     526.453125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Glendoe",
+    "names": [
+     "Glendoe",
+     "Foyers",
+     "Affric & Beauly scheme",
+     "Lochaber",
+     "Tummel Valley scheme",
+     "Breadalbane scheme"
+    ],
+    "aria": "Glendoe, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 17.5,
+    "box": [
+     337.90625,
+     123.890625,
+     44,
+     44
+    ],
+    "badge": [
+     362.984375,
+     128.265625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Auchencrosh to Neilston",
+    "names": [
+     "Auchencrosh to Neilston",
+     "Kilmarnock South battery",
+     "Hunterston to Neilston",
+     "Galloway & Ayrshire wind",
+     "Neilston to Strathaven",
+     "Galloway scheme"
+    ],
+    "aria": "Auchencrosh to Neilston, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     219.34375,
+     214.578125,
+     44,
+     44
+    ],
+    "badge": [
+     244.421875,
+     218.953125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Eccles to Stella West",
+    "names": [
+     "Eccles to Stella West",
+     "Northumberland & Durham wind",
+     "Lynemouth",
+     "North Sea Link",
+     "Stella West to Blyth",
+     "Stella West to Hawthorn Pit"
+    ],
+    "aria": "Eccles to Stella West, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     343.890625,
+     317.34375,
+     44,
+     44
+    ],
+    "badge": [
+     368.96875,
+     321.71875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Strathaven to Harker",
+    "names": [
+     "Strathaven to Harker",
+     "Clyde",
+     "Dumfriesshire wind",
+     "Coalburn battery",
+     "Denny to Strathaven"
+    ],
+    "aria": "Strathaven to Harker, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     262.265625,
+     252.5,
+     44,
+     44
+    ],
+    "badge": [
+     287.34375,
+     256.875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Harker to Heysham",
+    "names": [
+     "Harker to Heysham",
+     "Carlisle",
+     "Pennines & Cumbria wind",
+     "Robin Rigg"
+    ],
+    "aria": "Harker to Heysham, 4 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     236.484375,
+     317.1875,
+     44,
+     44
+    ],
+    "badge": [
+     261.5625,
+     321.5625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Harker to Stella West",
+    "names": [
+     "Harker to Stella West"
+    ],
+    "aria": "Harker to Stella West. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     297.609375,
+     317.84375,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Legacy to Bushbury",
+    "names": [
+     "Legacy to Bushbury",
+     "Ocker Hill batteries",
+     "Bushbury to Feckenham",
+     "Stoke"
+    ],
+    "aria": "Legacy to Bushbury, 4 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     84.375,
+     468.359375,
+     44,
+     44
+    ],
+    "badge": [
+     109.453125,
+     472.734375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Stalybridge to Thurcroft",
+    "names": [
+     "Stalybridge to Thurcroft",
+     "Northern solar",
+     "Kirkstall to Ferrybridge",
+     "Kirkstall to Stalybridge",
+     "Leeds",
+     "Ferrybridge C"
+    ],
+    "aria": "Stalybridge to Thurcroft, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     211.171875,
+     461.140625,
+     44,
+     44
+    ],
+    "badge": [
+     236.25,
+     465.515625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Ratcliffe to Enderby",
+    "names": [
+     "Ratcliffe to Enderby",
+     "Ratcliffe to Drakelow",
+     "Enderby to Grendon",
+     "Hams Hall battery (Welbar)",
+     "Midlands solar",
+     "Feckenham to Enderby"
+    ],
+    "aria": "Ratcliffe to Enderby, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     144.65625,
+     549.4375,
+     44,
+     44
+    ],
+    "badge": [
+     169.734375,
+     553.8125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Feckenham to Walham",
+    "names": [
+     "Feckenham to Walham"
+    ],
+    "aria": "Feckenham to Walham. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     31.890625,
+     555.15625,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Eaton Socon to Grendon",
+    "names": [
+     "Eaton Socon to Grendon",
+     "Grendon to Sundon",
+     "Little Barford",
+     "Milton Keynes",
+     "Eaton Socon to Wymondley"
+    ],
+    "aria": "Eaton Socon to Grendon, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     142.078125,
+     624.125,
+     44,
+     44
+    ],
+    "badge": [
+     167.15625,
+     628.5,
+     15,
+     15
+    ],
+    "dots": false
+   }
+  ],
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": [
+   [
+    51.066169846986256,
+    81.94915331386794,
+    69.83413139473868
+   ],
+   [
+    -1,
+    0,
+    14
+   ]
+  ],
+  "card": "Drax",
+  "focus": "Skip to a text view of the data\n6\n3\n3\n6\n3\n4\n6\n5\n3\n",
+  "header": null,
+  "rows": [],
+  "heights": [],
+  "scroll": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "utc": "2026-12-28T00:50:05.798853+00:00"
+ },
+ "choice3": {
+  "pins": [
+   {
+    "name": "Drax",
+    "names": [
+     "Drax",
+     "Drax to Creyke Beck",
+     "Killingholme to Keadby",
+     "Norton to Ferrybridge",
+     "Drax to Keadby",
+     "Keadby 1 & 2"
+    ],
+    "aria": "Drax, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     278.625,
+     464.3125,
+     44,
+     44
+    ],
+    "badge": [
+     303.703125,
+     468.6875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "West Burton & Cottam",
+    "names": [
+     "West Burton & Cottam",
+     "West Burton to Cottam",
+     "Keadby to West Burton",
+     "Staythorpe",
+     "West Burton to Bicker Fen",
+     "Cottam"
+    ],
+    "aria": "West Burton & Cottam, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     243.625,
+     494.6875,
+     44,
+     44
+    ],
+    "badge": [
+     268.703125,
+     499.0625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Spalding & Sutton Bridge",
+    "names": [
+     "Spalding & Sutton Bridge",
+     "Bicker Fen to Walpole",
+     "Lincolnshire solar"
+    ],
+    "aria": "Spalding & Sutton Bridge, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     244.53125,
+     594.1875,
+     44,
+     44
+    ],
+    "badge": [
+     269.609375,
+     598.5625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Viking Link",
+    "names": [
+     "Viking Link",
+     "Lincolnshire & Fens wind",
+     "Race Bank & Lincs"
+    ],
+    "aria": "Viking Link, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     302.953125,
+     565.875,
+     44,
+     44
+    ],
+    "badge": [
+     328.03125,
+     570.25,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Heysham 1 & 2",
+    "names": [
+     "Heysham 1 & 2",
+     "Preston",
+     "Heysham to Penwortham"
+    ],
+    "aria": "Heysham 1 & 2, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 23.042853971072706,
+    "box": [
+     195.640625,
+     374.90625,
+     44,
+     44
+    ],
+    "badge": [
+     220.71875,
+     379.28125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Didcot B",
+    "names": [
+     "Didcot B",
+     "Cowley to Didcot",
+     "Oxford",
+     "Reading",
+     "Didcot to Iver"
+    ],
+    "aria": "Didcot B, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 21.675514961409345,
+    "box": [
+     33.765625,
+     638.96875,
+     44,
+     44
+    ],
+    "badge": [
+     58.84375,
+     643.34375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Dinorwig",
+    "names": [
+     "Dinorwig",
+     "Ffestiniog",
+     "Pentir to Trawsfynydd",
+     "Trawsfynydd to Legacy"
+    ],
+    "aria": "Dinorwig, 4 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 21.123724356957943,
+    "box": [
+     31.515625,
+     381.546875,
+     44,
+     44
+    ],
+    "badge": [
+     56.59375,
+     385.921875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "East\u2013West",
+    "names": [
+     "East\u2013West",
+     "Deeside to Pentir",
+     "Legacy to Deeside",
+     "Gwynt y M\u00f4r & Burbo Bank",
+     "Liverpool",
+     "Western Link HVDC"
+    ],
+    "aria": "East\u2013West, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 20.44288526426931,
+    "box": [
+     90.15625,
+     402.421875,
+     44,
+     44
+    ],
+    "badge": [
+     115.234375,
+     406.796875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Moyle",
+    "names": [
+     "Moyle"
+    ],
+    "aria": "Moyle. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 20.303300858899107,
+    "box": [
+     163.875,
+     226.84375,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Saltend",
+    "names": [
+     "Saltend",
+     "Hull",
+     "Creyke Beck to Killingholme",
+     "Yorkshire & Humber wind",
+     "South Humber, Immingham & Killingholme"
+    ],
+    "aria": "Saltend, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 19.84122918275927,
+    "box": [
+     331.984375,
+     484.265625,
+     44,
+     44
+    ],
+    "badge": [
+     357.0625,
+     488.640625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Cruachan",
+    "names": [
+     "Cruachan",
+     "Sloy",
+     "Perthshire & Argyll wind"
+    ],
+    "aria": "Cruachan, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 18.872983346207416,
+    "box": [
+     263.328125,
+     147.46875,
+     44,
+     44
+    ],
+    "badge": [
+     288.40625,
+     151.84375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Newcastle",
+    "names": [
+     "Newcastle",
+     "Stella West to Blyth",
+     "Stella West to Hawthorn Pit",
+     "North Sea Link",
+     "Northumberland & Durham wind",
+     "Eccles to Stella West"
+    ],
+    "aria": "Newcastle, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 12,
+    "box": [
+     343.1875,
+     347,
+     44,
+     44
+    ],
+    "badge": [
+     368.265625,
+     351.375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Walney & Morecambe Bay",
+    "names": [
+     "Walney & Morecambe Bay"
+    ],
+    "aria": "Walney & Morecambe Bay. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 18.072051431861127,
+    "box": [
+     148.4375,
+     340.984375,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Edinburgh",
+    "names": [
+     "Edinburgh",
+     "Denny to Smeaton",
+     "Lammermuirs & Borders wind",
+     "Kincardine to Denny",
+     "Torness",
+     "Longannet"
+    ],
+    "aria": "Edinburgh, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 12,
+    "box": [
+     328.78125,
+     231.890625,
+     44,
+     44
+    ],
+    "badge": [
+     353.859375,
+     236.265625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Nottingham",
+    "names": [
+     "Nottingham",
+     "Thurcroft to Ratcliffe",
+     "Cottam to Ratcliffe",
+     "Leicester",
+     "Ratcliffe-on-Soar"
+    ],
+    "aria": "Nottingham, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 12,
+    "box": [
+     186.703125,
+     522.078125,
+     44,
+     44
+    ],
+    "badge": [
+     211.78125,
+     526.453125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Glendoe",
+    "names": [
+     "Glendoe",
+     "Foyers",
+     "Affric & Beauly scheme",
+     "Lochaber",
+     "Tummel Valley scheme",
+     "Breadalbane scheme"
+    ],
+    "aria": "Glendoe, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 17.5,
+    "box": [
+     337.90625,
+     123.890625,
+     44,
+     44
+    ],
+    "badge": [
+     362.984375,
+     128.265625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Auchencrosh to Neilston",
+    "names": [
+     "Auchencrosh to Neilston",
+     "Kilmarnock South battery",
+     "Hunterston to Neilston",
+     "Galloway & Ayrshire wind",
+     "Neilston to Strathaven",
+     "Galloway scheme"
+    ],
+    "aria": "Auchencrosh to Neilston, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     219.34375,
+     214.578125,
+     44,
+     44
+    ],
+    "badge": [
+     244.421875,
+     218.953125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Strathaven to Harker",
+    "names": [
+     "Strathaven to Harker",
+     "Clyde",
+     "Dumfriesshire wind",
+     "Coalburn battery",
+     "Denny to Strathaven"
+    ],
+    "aria": "Strathaven to Harker, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     262.265625,
+     252.5,
+     44,
+     44
+    ],
+    "badge": [
+     287.34375,
+     256.875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Harker to Heysham",
+    "names": [
+     "Harker to Heysham",
+     "Carlisle",
+     "Pennines & Cumbria wind",
+     "Robin Rigg"
+    ],
+    "aria": "Harker to Heysham, 4 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     236.484375,
+     317.1875,
+     44,
+     44
+    ],
+    "badge": [
+     261.5625,
+     321.5625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Harker to Stella West",
+    "names": [
+     "Harker to Stella West"
+    ],
+    "aria": "Harker to Stella West. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     297.609375,
+     317.84375,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Legacy to Bushbury",
+    "names": [
+     "Legacy to Bushbury",
+     "Ocker Hill batteries",
+     "Bushbury to Feckenham",
+     "Stoke"
+    ],
+    "aria": "Legacy to Bushbury, 4 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     84.375,
+     468.359375,
+     44,
+     44
+    ],
+    "badge": [
+     109.453125,
+     472.734375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Ratcliffe to Enderby",
+    "names": [
+     "Ratcliffe to Enderby",
+     "Ratcliffe to Drakelow",
+     "Enderby to Grendon",
+     "Hams Hall battery (Welbar)",
+     "Midlands solar",
+     "Feckenham to Enderby"
+    ],
+    "aria": "Ratcliffe to Enderby, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     144.65625,
+     549.4375,
+     44,
+     44
+    ],
+    "badge": [
+     169.734375,
+     553.8125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Feckenham to Walham",
+    "names": [
+     "Feckenham to Walham"
+    ],
+    "aria": "Feckenham to Walham. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     31.890625,
+     555.15625,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Grendon to Sundon",
+    "names": [
+     "Grendon to Sundon",
+     "Eaton Socon to Grendon",
+     "Milton Keynes",
+     "Eaton Socon to Wymondley",
+     "Sundon to Cowley",
+     "Sundon to Elstree"
+    ],
+    "aria": "Grendon to Sundon, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     129.671875,
+     629.015625,
+     44,
+     44
+    ],
+    "badge": [
+     154.75,
+     633.390625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Walpole to Norwich Main",
+    "names": [
+     "Walpole to Norwich Main",
+     "East Anglia solar"
+    ],
+    "aria": "Walpole to Norwich Main, 2 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     281.546875,
+     644.890625,
+     44,
+     44
+    ],
+    "badge": [
+     306.625,
+     649.265625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Walpole to Eaton Socon",
+    "names": [
+     "Walpole to Eaton Socon",
+     "Cambridge",
+     "Little Barford"
+    ],
+    "aria": "Walpole to Eaton Socon, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     197.953125,
+     632.09375,
+     44,
+     44
+    ],
+    "badge": [
+     223.03125,
+     636.46875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Wilton battery",
+    "names": [
+     "Wilton battery",
+     "Hartlepool to Lackenby",
+     "Middlesbrough",
+     "Norton to Hartlepool",
+     "Hawthorn Pit to Norton",
+     "Hartlepool"
+    ],
+    "aria": "Wilton battery, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 15,
+    "box": [
+     345.921875,
+     396.296875,
+     44,
+     44
+    ],
+    "badge": [
+     371,
+     400.671875,
+     15,
+     15
+    ],
+    "dots": false
+   }
+  ],
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": [
+   [
+    51.066169846986256,
+    81.94915331386794,
+    69.83413139473868
+   ],
+   [
+    -1,
+    0,
+    14
+   ]
+  ],
+  "card": "Norton to Ferrybridge",
+  "focus": "3D map of the GB electricity system. Use the arrow keys to pan, plus and minus to zoom, or search for a station.",
+  "header": null,
+  "rows": [],
+  "heights": [],
+  "scroll": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "utc": "2026-12-28T00:50:07.746918+00:00"
+ },
+ "choice5": {
+  "pins": [
+   {
+    "name": "West Burton & Cottam",
+    "names": [
+     "West Burton & Cottam",
+     "West Burton to Cottam",
+     "Keadby to West Burton",
+     "Staythorpe",
+     "West Burton to Bicker Fen",
+     "Cottam"
+    ],
+    "aria": "West Burton & Cottam, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     243.625,
+     494.6875,
+     44,
+     44
+    ],
+    "badge": [
+     268.703125,
+     499.0625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Spalding & Sutton Bridge",
+    "names": [
+     "Spalding & Sutton Bridge",
+     "Bicker Fen to Walpole",
+     "Lincolnshire solar"
+    ],
+    "aria": "Spalding & Sutton Bridge, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     244.53125,
+     594.1875,
+     44,
+     44
+    ],
+    "badge": [
+     269.609375,
+     598.5625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Viking Link",
+    "names": [
+     "Viking Link",
+     "Lincolnshire & Fens wind",
+     "Race Bank & Lincs"
+    ],
+    "aria": "Viking Link, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     302.953125,
+     565.875,
+     44,
+     44
+    ],
+    "badge": [
+     328.03125,
+     570.25,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Hartlepool",
+    "names": [
+     "Hartlepool",
+     "Middlesbrough",
+     "Norton to Hartlepool",
+     "Hawthorn Pit to Norton",
+     "Hartlepool to Lackenby",
+     "Newcastle"
+    ],
+    "aria": "Hartlepool, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 23.522030274529655,
+    "box": [
+     319.15625,
+     380.3125,
+     44,
+     44
+    ],
+    "badge": [
+     344.234375,
+     384.6875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Heysham 1 & 2",
+    "names": [
+     "Heysham 1 & 2",
+     "Preston",
+     "Heysham to Penwortham"
+    ],
+    "aria": "Heysham 1 & 2, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 23.042853971072706,
+    "box": [
+     195.640625,
+     374.90625,
+     44,
+     44
+    ],
+    "badge": [
+     220.71875,
+     379.28125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Dinorwig",
+    "names": [
+     "Dinorwig",
+     "Ffestiniog",
+     "Pentir to Trawsfynydd",
+     "Trawsfynydd to Legacy"
+    ],
+    "aria": "Dinorwig, 4 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 21.123724356957943,
+    "box": [
+     31.515625,
+     381.546875,
+     44,
+     44
+    ],
+    "badge": [
+     56.59375,
+     385.921875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "East\u2013West",
+    "names": [
+     "East\u2013West",
+     "Deeside to Pentir",
+     "Legacy to Deeside",
+     "Gwynt y M\u00f4r & Burbo Bank",
+     "Liverpool",
+     "Western Link HVDC"
+    ],
+    "aria": "East\u2013West, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 20.44288526426931,
+    "box": [
+     90.15625,
+     402.421875,
+     44,
+     44
+    ],
+    "badge": [
+     115.234375,
+     406.796875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Moyle",
+    "names": [
+     "Moyle"
+    ],
+    "aria": "Moyle. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 20.303300858899107,
+    "box": [
+     163.875,
+     226.84375,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "South Humber, Immingham & Killingholme",
+    "names": [
+     "South Humber, Immingham & Killingholme",
+     "Creyke Beck to Killingholme",
+     "Hull",
+     "Keadby 1 & 2",
+     "Drax to Creyke Beck",
+     "Saltend"
+    ],
+    "aria": "South Humber, Immingham & Killingholme, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 19.465142774872938,
+    "box": [
+     296.984375,
+     506.171875,
+     44,
+     44
+    ],
+    "badge": [
+     322.0625,
+     510.546875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Cruachan",
+    "names": [
+     "Cruachan",
+     "Sloy",
+     "Perthshire & Argyll wind"
+    ],
+    "aria": "Cruachan, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 18.872983346207416,
+    "box": [
+     263.328125,
+     147.46875,
+     44,
+     44
+    ],
+    "badge": [
+     288.40625,
+     151.84375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Walney & Morecambe Bay",
+    "names": [
+     "Walney & Morecambe Bay"
+    ],
+    "aria": "Walney & Morecambe Bay. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 18.072051431861127,
+    "box": [
+     148.4375,
+     340.984375,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Edinburgh",
+    "names": [
+     "Edinburgh",
+     "Denny to Smeaton",
+     "Lammermuirs & Borders wind",
+     "Kincardine to Denny",
+     "Torness",
+     "Longannet"
+    ],
+    "aria": "Edinburgh, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 12,
+    "box": [
+     328.78125,
+     231.890625,
+     44,
+     44
+    ],
+    "badge": [
+     353.859375,
+     236.265625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Nottingham",
+    "names": [
+     "Nottingham",
+     "Thurcroft to Ratcliffe",
+     "Cottam to Ratcliffe",
+     "Leicester",
+     "Ratcliffe-on-Soar"
+    ],
+    "aria": "Nottingham, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 12,
+    "box": [
+     186.703125,
+     522.078125,
+     44,
+     44
+    ],
+    "badge": [
+     211.78125,
+     526.453125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Glendoe",
+    "names": [
+     "Glendoe",
+     "Foyers",
+     "Affric & Beauly scheme",
+     "Lochaber",
+     "Tummel Valley scheme",
+     "Breadalbane scheme"
+    ],
+    "aria": "Glendoe, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 17.5,
+    "box": [
+     337.90625,
+     123.890625,
+     44,
+     44
+    ],
+    "badge": [
+     362.984375,
+     128.265625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Auchencrosh to Neilston",
+    "names": [
+     "Auchencrosh to Neilston",
+     "Kilmarnock South battery",
+     "Hunterston to Neilston",
+     "Galloway & Ayrshire wind",
+     "Neilston to Strathaven",
+     "Galloway scheme"
+    ],
+    "aria": "Auchencrosh to Neilston, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     219.34375,
+     214.578125,
+     44,
+     44
+    ],
+    "badge": [
+     244.421875,
+     218.953125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Eccles to Stella West",
+    "names": [
+     "Eccles to Stella West",
+     "Northumberland & Durham wind",
+     "Lynemouth",
+     "North Sea Link",
+     "Stella West to Blyth",
+     "Stella West to Hawthorn Pit"
+    ],
+    "aria": "Eccles to Stella West, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     343.890625,
+     317.34375,
+     44,
+     44
+    ],
+    "badge": [
+     368.96875,
+     321.71875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Strathaven to Harker",
+    "names": [
+     "Strathaven to Harker",
+     "Clyde",
+     "Dumfriesshire wind",
+     "Coalburn battery",
+     "Denny to Strathaven"
+    ],
+    "aria": "Strathaven to Harker, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     262.265625,
+     252.5,
+     44,
+     44
+    ],
+    "badge": [
+     287.34375,
+     256.875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Harker to Heysham",
+    "names": [
+     "Harker to Heysham",
+     "Carlisle",
+     "Pennines & Cumbria wind",
+     "Robin Rigg"
+    ],
+    "aria": "Harker to Heysham, 4 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     236.484375,
+     317.1875,
+     44,
+     44
+    ],
+    "badge": [
+     261.5625,
+     321.5625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Harker to Stella West",
+    "names": [
+     "Harker to Stella West"
+    ],
+    "aria": "Harker to Stella West. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     297.609375,
+     317.84375,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Legacy to Bushbury",
+    "names": [
+     "Legacy to Bushbury",
+     "Ocker Hill batteries",
+     "Bushbury to Feckenham",
+     "Stoke"
+    ],
+    "aria": "Legacy to Bushbury, 4 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     84.375,
+     468.359375,
+     44,
+     44
+    ],
+    "badge": [
+     109.453125,
+     472.734375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Ratcliffe to Enderby",
+    "names": [
+     "Ratcliffe to Enderby",
+     "Ratcliffe to Drakelow",
+     "Enderby to Grendon",
+     "Hams Hall battery (Welbar)",
+     "Midlands solar",
+     "Feckenham to Enderby"
+    ],
+    "aria": "Ratcliffe to Enderby, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     144.65625,
+     549.4375,
+     44,
+     44
+    ],
+    "badge": [
+     169.734375,
+     553.8125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Feckenham to Walham",
+    "names": [
+     "Feckenham to Walham"
+    ],
+    "aria": "Feckenham to Walham. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     31.890625,
+     555.15625,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Eaton Socon to Grendon",
+    "names": [
+     "Eaton Socon to Grendon",
+     "Grendon to Sundon",
+     "Little Barford",
+     "Milton Keynes",
+     "Eaton Socon to Wymondley"
+    ],
+    "aria": "Eaton Socon to Grendon, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     142.078125,
+     624.125,
+     44,
+     44
+    ],
+    "badge": [
+     167.15625,
+     628.5,
+     15,
+     15
+    ],
+    "dots": false
+   }
+  ],
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": [
+   [
+    51.066169846986256,
+    81.94915331386794,
+    69.83413139473868
+   ],
+   [
+    -1,
+    0,
+    14
+   ]
+  ],
+  "card": "Keadby 1 & 2",
+  "focus": "3D map of the GB electricity system. Use the arrow keys to pan, plus and minus to zoom, or search for a station.",
+  "header": null,
+  "rows": [],
+  "heights": [],
+  "scroll": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "utc": "2026-12-28T00:50:09.753391+00:00"
+ },
+ "hover": {
+  "pins": [
+   {
+    "name": "West Burton & Cottam",
+    "names": [
+     "West Burton & Cottam",
+     "Ferrybridge to Drax",
+     "Keadby 1 & 2",
+     "Drax to Creyke Beck",
+     "Staythorpe",
+     "Sheffield"
+    ],
+    "aria": "West Burton & Cottam, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     239.66500854492188,
+     490.7275085449219,
+     51.920013427734375,
+     51.920013427734375
+    ],
+    "badge": [
+     269.2572021484375,
+     495.8900146484375,
+     17.699981689453125,
+     17.70001220703125
+    ],
+    "dots": false
+   },
+   {
+    "name": "Spalding & Sutton Bridge",
+    "names": [
+     "Spalding & Sutton Bridge",
+     "Bicker Fen to Walpole",
+     "Lincolnshire solar"
+    ],
+    "aria": "Spalding & Sutton Bridge, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     244.53125,
+     594.1875,
+     44,
+     44
+    ],
+    "badge": [
+     269.609375,
+     598.5625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Viking Link",
+    "names": [
+     "Viking Link",
+     "Lincolnshire & Fens wind",
+     "Race Bank & Lincs"
+    ],
+    "aria": "Viking Link, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     302.953125,
+     565.875,
+     44,
+     44
+    ],
+    "badge": [
+     328.03125,
+     570.25,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Hartlepool",
+    "names": [
+     "Hartlepool",
+     "Middlesbrough",
+     "Norton to Hartlepool",
+     "Hawthorn Pit to Norton",
+     "Hartlepool to Lackenby",
+     "Newcastle"
+    ],
+    "aria": "Hartlepool, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 23.522030274529655,
+    "box": [
+     319.15625,
+     380.3125,
+     44,
+     44
+    ],
+    "badge": [
+     344.234375,
+     384.6875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Heysham 1 & 2",
+    "names": [
+     "Heysham 1 & 2",
+     "Preston",
+     "Heysham to Penwortham"
+    ],
+    "aria": "Heysham 1 & 2, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 23.042853971072706,
+    "box": [
+     195.640625,
+     374.90625,
+     44,
+     44
+    ],
+    "badge": [
+     220.71875,
+     379.28125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Didcot B",
+    "names": [
+     "Didcot B",
+     "Cowley to Didcot",
+     "Oxford",
+     "Reading",
+     "Didcot to Iver"
+    ],
+    "aria": "Didcot B, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 21.675514961409345,
+    "box": [
+     33.765625,
+     638.96875,
+     44,
+     44
+    ],
+    "badge": [
+     58.84375,
+     643.34375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Dinorwig",
+    "names": [
+     "Dinorwig",
+     "Ffestiniog",
+     "Pentir to Trawsfynydd",
+     "Trawsfynydd to Legacy"
+    ],
+    "aria": "Dinorwig, 4 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 21.123724356957943,
+    "box": [
+     31.515625,
+     381.546875,
+     44,
+     44
+    ],
+    "badge": [
+     56.59375,
+     385.921875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "East\u2013West",
+    "names": [
+     "East\u2013West",
+     "Deeside to Pentir",
+     "Legacy to Deeside",
+     "Gwynt y M\u00f4r & Burbo Bank",
+     "Liverpool",
+     "Western Link HVDC"
+    ],
+    "aria": "East\u2013West, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 20.44288526426931,
+    "box": [
+     90.15625,
+     402.421875,
+     44,
+     44
+    ],
+    "badge": [
+     115.234375,
+     406.796875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Moyle",
+    "names": [
+     "Moyle"
+    ],
+    "aria": "Moyle. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 20.303300858899107,
+    "box": [
+     163.875,
+     226.84375,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Saltend",
+    "names": [
+     "Saltend",
+     "Hull",
+     "Creyke Beck to Killingholme",
+     "Yorkshire & Humber wind",
+     "South Humber, Immingham & Killingholme"
+    ],
+    "aria": "Saltend, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 19.84122918275927,
+    "box": [
+     331.984375,
+     484.265625,
+     44,
+     44
+    ],
+    "badge": [
+     357.0625,
+     488.640625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Cruachan",
+    "names": [
+     "Cruachan",
+     "Sloy",
+     "Perthshire & Argyll wind"
+    ],
+    "aria": "Cruachan, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 18.872983346207416,
+    "box": [
+     263.328125,
+     147.46875,
+     44,
+     44
+    ],
+    "badge": [
+     288.40625,
+     151.84375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Walney & Morecambe Bay",
+    "names": [
+     "Walney & Morecambe Bay"
+    ],
+    "aria": "Walney & Morecambe Bay. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 18.072051431861127,
+    "box": [
+     148.4375,
+     340.984375,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Edinburgh",
+    "names": [
+     "Edinburgh",
+     "Denny to Smeaton",
+     "Lammermuirs & Borders wind",
+     "Kincardine to Denny",
+     "Torness",
+     "Longannet"
+    ],
+    "aria": "Edinburgh, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 12,
+    "box": [
+     328.78125,
+     231.890625,
+     44,
+     44
+    ],
+    "badge": [
+     353.859375,
+     236.265625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Nottingham",
+    "names": [
+     "Nottingham",
+     "Thurcroft to Ratcliffe",
+     "Cottam to Ratcliffe",
+     "Leicester",
+     "Ratcliffe-on-Soar"
+    ],
+    "aria": "Nottingham, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 12,
+    "box": [
+     186.703125,
+     522.078125,
+     44,
+     44
+    ],
+    "badge": [
+     211.78125,
+     526.453125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Glendoe",
+    "names": [
+     "Glendoe",
+     "Foyers",
+     "Affric & Beauly scheme",
+     "Lochaber",
+     "Tummel Valley scheme",
+     "Breadalbane scheme"
+    ],
+    "aria": "Glendoe, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 17.5,
+    "box": [
+     337.90625,
+     123.890625,
+     44,
+     44
+    ],
+    "badge": [
+     362.984375,
+     128.265625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Auchencrosh to Neilston",
+    "names": [
+     "Auchencrosh to Neilston",
+     "Kilmarnock South battery",
+     "Hunterston to Neilston",
+     "Galloway & Ayrshire wind",
+     "Neilston to Strathaven",
+     "Galloway scheme"
+    ],
+    "aria": "Auchencrosh to Neilston, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     219.34375,
+     214.578125,
+     44,
+     44
+    ],
+    "badge": [
+     244.421875,
+     218.953125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Eccles to Stella West",
+    "names": [
+     "Eccles to Stella West",
+     "Northumberland & Durham wind",
+     "Lynemouth",
+     "North Sea Link",
+     "Stella West to Blyth",
+     "Stella West to Hawthorn Pit"
+    ],
+    "aria": "Eccles to Stella West, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     343.890625,
+     317.34375,
+     44,
+     44
+    ],
+    "badge": [
+     368.96875,
+     321.71875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Strathaven to Harker",
+    "names": [
+     "Strathaven to Harker",
+     "Clyde",
+     "Dumfriesshire wind",
+     "Coalburn battery",
+     "Denny to Strathaven"
+    ],
+    "aria": "Strathaven to Harker, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     262.265625,
+     252.5,
+     44,
+     44
+    ],
+    "badge": [
+     287.34375,
+     256.875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Harker to Heysham",
+    "names": [
+     "Harker to Heysham",
+     "Carlisle",
+     "Pennines & Cumbria wind",
+     "Robin Rigg"
+    ],
+    "aria": "Harker to Heysham, 4 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     236.484375,
+     317.1875,
+     44,
+     44
+    ],
+    "badge": [
+     261.5625,
+     321.5625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Harker to Stella West",
+    "names": [
+     "Harker to Stella West"
+    ],
+    "aria": "Harker to Stella West. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     297.609375,
+     317.84375,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Legacy to Bushbury",
+    "names": [
+     "Legacy to Bushbury",
+     "Ocker Hill batteries",
+     "Bushbury to Feckenham",
+     "Stoke"
+    ],
+    "aria": "Legacy to Bushbury, 4 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     84.375,
+     468.359375,
+     44,
+     44
+    ],
+    "badge": [
+     109.453125,
+     472.734375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Stalybridge to Thurcroft",
+    "names": [
+     "Stalybridge to Thurcroft",
+     "Northern solar",
+     "Kirkstall to Ferrybridge",
+     "Kirkstall to Stalybridge",
+     "Leeds",
+     "Ferrybridge C"
+    ],
+    "aria": "Stalybridge to Thurcroft, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     211.171875,
+     461.140625,
+     44,
+     44
+    ],
+    "badge": [
+     236.25,
+     465.515625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Ratcliffe to Enderby",
+    "names": [
+     "Ratcliffe to Enderby",
+     "Ratcliffe to Drakelow",
+     "Enderby to Grendon",
+     "Hams Hall battery (Welbar)",
+     "Midlands solar",
+     "Feckenham to Enderby"
+    ],
+    "aria": "Ratcliffe to Enderby, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     144.65625,
+     549.4375,
+     44,
+     44
+    ],
+    "badge": [
+     169.734375,
+     553.8125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Feckenham to Walham",
+    "names": [
+     "Feckenham to Walham"
+    ],
+    "aria": "Feckenham to Walham. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     31.890625,
+     555.15625,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Grendon to Sundon",
+    "names": [
+     "Grendon to Sundon",
+     "Eaton Socon to Grendon",
+     "Milton Keynes",
+     "Eaton Socon to Wymondley",
+     "Sundon to Cowley",
+     "Sundon to Elstree"
+    ],
+    "aria": "Grendon to Sundon, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     129.671875,
+     629.015625,
+     44,
+     44
+    ],
+    "badge": [
+     154.75,
+     633.390625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Walpole to Norwich Main",
+    "names": [
+     "Walpole to Norwich Main"
+    ],
+    "aria": "Walpole to Norwich Main. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     281.546875,
+     644.890625,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Norwich Main to Bramford",
+    "names": [
+     "Norwich Main to Bramford",
+     "Sizewell B",
+     "Bramford to Sizewell",
+     "East Anglia solar",
+     "Ipswich"
+    ],
+    "aria": "Norwich Main to Bramford, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     277.78125,
+     701.03125,
+     44,
+     44
+    ],
+    "badge": [
+     302.859375,
+     705.40625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Bramford to Pelham",
+    "names": [
+     "Bramford to Pelham"
+    ],
+    "aria": "Bramford to Pelham. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     201.28125,
+     701.3125,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Walpole to Eaton Socon",
+    "names": [
+     "Walpole to Eaton Socon",
+     "Cambridge",
+     "Little Barford"
+    ],
+    "aria": "Walpole to Eaton Socon, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     197.953125,
+     632.09375,
+     44,
+     44
+    ],
+    "badge": [
+     223.03125,
+     636.46875,
+     15,
+     15
+    ],
+    "dots": false
+   }
+  ],
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": [
+   [
+    51.066169846986256,
+    81.94915331386794,
+    69.83413139473868
+   ],
+   [
+    -1,
+    0,
+    14
+   ]
+  ],
+  "card": null,
+  "focus": "3D map of the GB electricity system. Use the arrow keys to pan, plus and minus to zoom, or search for a station.",
+  "header": null,
+  "rows": [],
+  "heights": [],
+  "scroll": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "utc": "2026-12-28T00:50:11.285770+00:00"
+ },
+ "preston": {
+  "pins": [
+   {
+    "name": "Heysham 1 & 2",
+    "names": [
+     "Heysham 1 & 2"
+    ],
+    "aria": "Heysham 1 & 2. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 23.042853971072706,
+    "box": [
+     164.125,
+     380.421875,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Manchester",
+    "names": [
+     "Manchester"
+    ],
+    "aria": "Manchester. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 12,
+    "box": [
+     67.390625,
+     605.171875,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Walney & Morecambe Bay",
+    "names": [
+     "Walney & Morecambe Bay"
+    ],
+    "aria": "Walney & Morecambe Bay. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 18.072051431861127,
+    "box": [
+     10.046875,
+     266.609375,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Harker to Heysham",
+    "names": [
+     "Harker to Heysham"
+    ],
+    "aria": "Harker to Heysham. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     302.703125,
+     189.5,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Kirkstall to Stalybridge",
+    "names": [
+     "Kirkstall to Stalybridge"
+    ],
+    "aria": "Kirkstall to Stalybridge. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     223.78125,
+     603.921875,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Robin Rigg",
+    "names": [
+     "Robin Rigg"
+    ],
+    "aria": "Robin Rigg. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 15.353553390593273,
+    "box": [
+     198.859375,
+     122.21875,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Northern solar",
+    "names": [
+     "Northern solar"
+    ],
+    "aria": "Northern solar. Arrows move between groups. Type to find a place or line.",
+    "opacity": "0.7",
+    "size": 15,
+    "box": [
+     233.171875,
+     654.75,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   }
+  ],
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": [
+   [
+    13.876048527710353,
+    23.414043803962272,
+    26.952608969925336
+   ],
+   [
+    -1,
+    0,
+    11
+   ]
+  ],
+  "card": null,
+  "focus": "Close",
+  "header": "Choose a place 2",
+  "rows": [
+   "Heysham to Penwortham",
+   "Preston"
+  ],
+  "heights": [
+   49,
+   49
+  ],
+  "scroll": [
+   98,
+   98,
+   0,
+   0
+  ],
+  "utc": "2026-12-28T00:50:28.569125+00:00"
+ },
+ "line": {
+  "pins": [
+   {
+    "name": "Heysham 1 & 2",
+    "names": [
+     "Heysham 1 & 2"
+    ],
+    "aria": "Heysham 1 & 2. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 23.042853971072706,
+    "box": [
+     164.125,
+     380.421875,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Manchester",
+    "names": [
+     "Manchester"
+    ],
+    "aria": "Manchester. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 12,
+    "box": [
+     67.390625,
+     605.171875,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Walney & Morecambe Bay",
+    "names": [
+     "Walney & Morecambe Bay"
+    ],
+    "aria": "Walney & Morecambe Bay. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 18.072051431861127,
+    "box": [
+     10.046875,
+     266.609375,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Harker to Heysham",
+    "names": [
+     "Harker to Heysham"
+    ],
+    "aria": "Harker to Heysham. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     302.703125,
+     189.5,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Kirkstall to Stalybridge",
+    "names": [
+     "Kirkstall to Stalybridge"
+    ],
+    "aria": "Kirkstall to Stalybridge. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     223.78125,
+     603.921875,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Robin Rigg",
+    "names": [
+     "Robin Rigg"
+    ],
+    "aria": "Robin Rigg. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 15.353553390593273,
+    "box": [
+     198.859375,
+     122.21875,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Northern solar",
+    "names": [
+     "Northern solar"
+    ],
+    "aria": "Northern solar. Arrows move between groups. Type to find a place or line.",
+    "opacity": "0.7",
+    "size": 15,
+    "box": [
+     233.171875,
+     654.75,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   }
+  ],
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": [
+   [
+    13.876048527710353,
+    23.414043803962272,
+    26.952608969925336
+   ],
+   [
+    -1,
+    0,
+    11
+   ]
+  ],
+  "card": "Heysham to Penwortham",
+  "focus": "labels",
+  "header": null,
+  "rows": [],
+  "heights": [],
+  "scroll": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "utc": "2026-12-28T00:50:28.908720+00:00"
+ },
+ "close": {
+  "pins": [
+   {
+    "name": "Birmingham",
+    "names": [
+     "Birmingham"
+    ],
+    "aria": "Birmingham. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 12,
+    "box": [
+     124.109375,
+     278.90625,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Leicester",
+    "names": [
+     "Leicester",
+     "Ratcliffe to Enderby"
+    ],
+    "aria": "Leicester, 2 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 12,
+    "box": [
+     339.015625,
+     348.5625,
+     44,
+     44
+    ],
+    "badge": [
+     364.09375,
+     352.9375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Legacy to Bushbury",
+    "names": [
+     "Legacy to Bushbury"
+    ],
+    "aria": "Legacy to Bushbury. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     99.890625,
+     132.109375,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Ratcliffe to Drakelow",
+    "names": [
+     "Ratcliffe to Drakelow",
+     "Drakelow to Enderby"
+    ],
+    "aria": "Ratcliffe to Drakelow, 2 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     314.1875,
+     266.875,
+     44,
+     44
+    ],
+    "badge": [
+     339.265625,
+     271.25,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Enderby to Grendon",
+    "names": [
+     "Enderby to Grendon"
+    ],
+    "aria": "Enderby to Grendon. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     304.21875,
+     430.90625,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Grendon to Sundon",
+    "names": [
+     "Grendon to Sundon"
+    ],
+    "aria": "Grendon to Sundon. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     277.15625,
+     606.8125,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Sundon to Cowley",
+    "names": [
+     "Sundon to Cowley"
+    ],
+    "aria": "Sundon to Cowley. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     122.6875,
+     656.453125,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Eaton Socon to Grendon",
+    "names": [
+     "Eaton Socon to Grendon"
+    ],
+    "aria": "Eaton Socon to Grendon. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     321.34375,
+     588.84375,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Hams Hall battery (Welbar)",
+    "names": [
+     "Hams Hall battery (Welbar)"
+    ],
+    "aria": "Hams Hall battery (Welbar). Arrows move between groups. Type to find a place or line.",
+    "opacity": "0.7",
+    "size": 15,
+    "box": [
+     192.796875,
+     299.390625,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Midlands solar",
+    "names": [
+     "Midlands solar",
+     "Feckenham to Enderby"
+    ],
+    "aria": "Midlands solar, 2 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 15,
+    "box": [
+     173,
+     376.890625,
+     44,
+     44
+    ],
+    "badge": [
+     198.078125,
+     381.265625,
+     15,
+     15
+    ],
+    "dots": false
+   }
+  ],
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": [
+   [
+    20.6506010286613,
+    21.950666066214627,
+    44.45537090930499
+   ],
+   [
+    6.704305533932838,
+    0,
+    29.499799999999983
+   ]
+  ],
+  "card": null,
+  "focus": "labels",
+  "header": null,
+  "rows": [],
+  "heights": [],
+  "scroll": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "utc": "2026-12-28T00:50:30.325835+00:00"
+ },
+ "region": {
+  "pins": [
+   {
+    "name": "Heysham 1 & 2",
+    "names": [
+     "Heysham 1 & 2",
+     "Preston",
+     "Heysham to Penwortham"
+    ],
+    "aria": "Heysham 1 & 2, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 23.042853971072706,
+    "box": [
+     288.828125,
+     157.75,
+     44,
+     44
+    ],
+    "badge": [
+     313.90625,
+     162.125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Coryton",
+    "names": [
+     "Coryton",
+     "Pelham to Barking",
+     "Thurrock battery"
+    ],
+    "aria": "Coryton, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 22.057797106746552,
+    "box": [
+     231.40625,
+     627.046875,
+     44,
+     44
+    ],
+    "badge": [
+     256.484375,
+     631.421875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Dinorwig",
+    "names": [
+     "Dinorwig",
+     "Ffestiniog",
+     "Pentir to Trawsfynydd"
+    ],
+    "aria": "Dinorwig, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 21.123724356957943,
+    "box": [
+     60.4375,
+     166.359375,
+     44,
+     44
+    ],
+    "badge": [
+     85.515625,
+     170.734375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Damhead Creek & Medway",
+    "names": [
+     "Damhead Creek & Medway",
+     "Grain to Barking",
+     "Kemsley to Rowdown",
+     "Barking to Rowdown"
+    ],
+    "aria": "Damhead Creek & Medway, 4 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 20.477225575051662,
+    "box": [
+     195.265625,
+     660.828125,
+     44,
+     44
+    ],
+    "badge": [
+     220.34375,
+     665.203125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "East\u2013West",
+    "names": [
+     "East\u2013West",
+     "Deeside to Pentir",
+     "Legacy to Deeside",
+     "Gwynt y M\u00f4r & Burbo Bank",
+     "Connah's Quay",
+     "Capenhurst batteries"
+    ],
+    "aria": "East\u2013West, 6 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 20.44288526426931,
+    "box": [
+     143.21875,
+     191.125,
+     44,
+     44
+    ],
+    "badge": [
+     168.296875,
+     195.5,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Walney & Morecambe Bay",
+    "names": [
+     "Walney & Morecambe Bay"
+    ],
+    "aria": "Walney & Morecambe Bay. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 18.072051431861127,
+    "box": [
+     219.71875,
+     121,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Harker to Heysham",
+    "names": [
+     "Harker to Heysham"
+    ],
+    "aria": "Harker to Heysham. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     339.953125,
+     90,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Trawsfynydd to Legacy",
+    "names": [
+     "Trawsfynydd to Legacy"
+    ],
+    "aria": "Trawsfynydd to Legacy. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     85.59375,
+     207.734375,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Legacy to Bushbury",
+    "names": [
+     "Legacy to Bushbury"
+    ],
+    "aria": "Legacy to Bushbury. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     138.171875,
+     272.421875,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Feckenham to Walham",
+    "names": [
+     "Feckenham to Walham"
+    ],
+    "aria": "Feckenham to Walham. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     65.84375,
+     383.5,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Feckenham to Enderby",
+    "names": [
+     "Feckenham to Enderby",
+     "Midlands solar",
+     "Hams Hall battery (Welbar)",
+     "Birmingham"
+    ],
+    "aria": "Feckenham to Enderby, 4 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     169.296875,
+     372.546875,
+     44,
+     44
+    ],
+    "badge": [
+     194.375,
+     376.921875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Enderby to Grendon",
+    "names": [
+     "Enderby to Grendon",
+     "Ratcliffe to Enderby",
+     "Leicester"
+    ],
+    "aria": "Enderby to Grendon, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     228.0625,
+     412.96875,
+     44,
+     44
+    ],
+    "badge": [
+     253.140625,
+     417.34375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Grendon to Sundon",
+    "names": [
+     "Grendon to Sundon",
+     "Eaton Socon to Grendon",
+     "Milton Keynes"
+    ],
+    "aria": "Grendon to Sundon, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     214.109375,
+     481.640625,
+     44,
+     44
+    ],
+    "badge": [
+     239.1875,
+     486.015625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Sundon to Elstree",
+    "names": [
+     "Sundon to Elstree",
+     "Wymondley to Elstree"
+    ],
+    "aria": "Sundon to Elstree, 2 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     189.546875,
+     537.984375,
+     44,
+     44
+    ],
+    "badge": [
+     214.625,
+     542.359375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Sundon to Cowley",
+    "names": [
+     "Sundon to Cowley"
+    ],
+    "aria": "Sundon to Cowley. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     153.46875,
+     499.546875,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Didcot to Melksham",
+    "names": [
+     "Didcot to Melksham"
+    ],
+    "aria": "Didcot to Melksham. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     -0.96875,
+     487.125,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Lovedean to Bolney",
+    "names": [
+     "Lovedean to Bolney",
+     "Shoreham"
+    ],
+    "aria": "Lovedean to Bolney, 2 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     27,
+     653.328125,
+     44,
+     44
+    ],
+    "badge": [
+     52.078125,
+     657.703125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Fleet to Iver",
+    "names": [
+     "Fleet to Iver",
+     "Didcot to Iver",
+     "Fleet to Rowdown",
+     "Reading"
+    ],
+    "aria": "Fleet to Iver, 4 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     93.609375,
+     575.109375,
+     44,
+     44
+    ],
+    "badge": [
+     118.6875,
+     579.484375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Kemsley to Grain",
+    "names": [
+     "Kemsley to Grain",
+     "BritNed",
+     "Canterbury to Kemsley",
+     "Grain",
+     "Cleve Hill solar & battery"
+    ],
+    "aria": "Kemsley to Grain, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     231.828125,
+     690.84375,
+     44,
+     44
+    ],
+    "badge": [
+     256.90625,
+     695.21875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Bramford to Pelham",
+    "names": [
+     "Bramford to Pelham"
+    ],
+    "aria": "Bramford to Pelham. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     328.5,
+     582.421875,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Wymondley to Pelham",
+    "names": [
+     "Wymondley to Pelham",
+     "Eaton Socon to Wymondley"
+    ],
+    "aria": "Wymondley to Pelham, 2 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     246.84375,
+     541.078125,
+     44,
+     44
+    ],
+    "badge": [
+     271.921875,
+     545.453125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Western Link HVDC",
+    "names": [
+     "Western Link HVDC"
+    ],
+    "aria": "Western Link HVDC. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     167.15625,
+     149.703125,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Stoke",
+    "names": [
+     "Stoke"
+    ],
+    "aria": "Stoke. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 12,
+    "box": [
+     201.390625,
+     274.21875,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Mid Wales wind",
+    "names": [
+     "Mid Wales wind"
+    ],
+    "aria": "Mid Wales wind. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 16.268152765312685,
+    "box": [
+     2.34375,
+     248.1875,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Robin Rigg",
+    "names": [
+     "Robin Rigg"
+    ],
+    "aria": "Robin Rigg. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 15.353553390593273,
+    "box": [
+     292.828125,
+     64.40625,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "South East solar",
+    "names": [
+     "South East solar",
+     "Bolney to Dungeness"
+    ],
+    "aria": "South East solar, 2 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 15,
+    "box": [
+     132.1875,
+     720.6875,
+     44,
+     44
+    ],
+    "badge": [
+     157.265625,
+     725.0625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Lincolnshire solar",
+    "names": [
+     "Lincolnshire solar"
+    ],
+    "aria": "Lincolnshire solar. Arrows move between groups. Type to find a place or line.",
+    "opacity": "0.7",
+    "size": 15,
+    "box": [
+     345.8125,
+     387.75,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   }
+  ],
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": [
+   [
+    38.780785171808304,
+    50.48653195229364,
+    63.897613091401496
+   ],
+   [
+    6.704305533932838,
+    0,
+    29.499799999999983
+   ]
+  ],
+  "card": null,
+  "focus": "labels",
+  "header": null,
+  "rows": [],
+  "heights": [],
+  "scroll": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "utc": "2026-12-28T00:50:34.630047+00:00"
+ },
+ "replay": {
+  "pins": [
+   {
+    "name": "Heysham 1 & 2",
+    "names": [
+     "Heysham 1 & 2",
+     "Preston",
+     "Heysham to Penwortham"
+    ],
+    "aria": "Heysham 1 & 2, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 24,
+    "box": [
+     288.828125,
+     157.75,
+     44,
+     44
+    ],
+    "badge": [
+     313.90625,
+     162.125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Connah's Quay",
+    "names": [
+     "Connah's Quay",
+     "Legacy to Deeside",
+     "Deeside to Pentir",
+     "Capenhurst batteries",
+     "Liverpool"
+    ],
+    "aria": "Connah's Quay, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 20.149349324220708,
+    "box": [
+     150.703125,
+     215.328125,
+     44,
+     44
+    ],
+    "badge": [
+     175.78125,
+     219.703125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Walney & Morecambe Bay",
+    "names": [
+     "Walney & Morecambe Bay"
+    ],
+    "aria": "Walney & Morecambe Bay. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 19.142537270374632,
+    "box": [
+     219.71875,
+     121,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Gwynt y M\u00f4r & Burbo Bank",
+    "names": [
+     "Gwynt y M\u00f4r & Burbo Bank",
+     "East\u2013West",
+     "Western Link HVDC"
+    ],
+    "aria": "Gwynt y M\u00f4r & Burbo Bank, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 18.22496089113641,
+    "box": [
+     152.171875,
+     169.953125,
+     44,
+     44
+    ],
+    "badge": [
+     177.25,
+     174.328125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Harker to Heysham",
+    "names": [
+     "Harker to Heysham"
+    ],
+    "aria": "Harker to Heysham. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     339.953125,
+     90,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Pentir to Trawsfynydd",
+    "names": [
+     "Pentir to Trawsfynydd",
+     "Ffestiniog",
+     "Dinorwig",
+     "Trawsfynydd to Legacy"
+    ],
+    "aria": "Pentir to Trawsfynydd, 4 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     70.609375,
+     187.296875,
+     44,
+     44
+    ],
+    "badge": [
+     95.6875,
+     191.671875,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Legacy to Bushbury",
+    "names": [
+     "Legacy to Bushbury"
+    ],
+    "aria": "Legacy to Bushbury. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     138.171875,
+     272.421875,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Cottam to Ratcliffe",
+    "names": [
+     "Cottam to Ratcliffe",
+     "Nottingham",
+     "Thurcroft to Ratcliffe",
+     "Staythorpe",
+     "Ratcliffe-on-Soar"
+    ],
+    "aria": "Cottam to Ratcliffe, 5 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     291.921875,
+     351.140625,
+     44,
+     44
+    ],
+    "badge": [
+     317,
+     355.515625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Feckenham to Walham",
+    "names": [
+     "Feckenham to Walham"
+    ],
+    "aria": "Feckenham to Walham. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     65.84375,
+     383.5,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Enderby to Grendon",
+    "names": [
+     "Enderby to Grendon",
+     "Ratcliffe to Enderby",
+     "Leicester"
+    ],
+    "aria": "Enderby to Grendon, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     228.0625,
+     412.96875,
+     44,
+     44
+    ],
+    "badge": [
+     253.140625,
+     417.34375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Grendon to Sundon",
+    "names": [
+     "Grendon to Sundon",
+     "Eaton Socon to Grendon",
+     "Milton Keynes"
+    ],
+    "aria": "Grendon to Sundon, 3 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     214.109375,
+     481.640625,
+     44,
+     44
+    ],
+    "badge": [
+     239.1875,
+     486.015625,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Sundon to Elstree",
+    "names": [
+     "Sundon to Elstree",
+     "Wymondley to Elstree"
+    ],
+    "aria": "Sundon to Elstree, 2 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     189.546875,
+     537.984375,
+     44,
+     44
+    ],
+    "badge": [
+     214.625,
+     542.359375,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Sundon to Cowley",
+    "names": [
+     "Sundon to Cowley"
+    ],
+    "aria": "Sundon to Cowley. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     153.46875,
+     499.546875,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Didcot to Melksham",
+    "names": [
+     "Didcot to Melksham"
+    ],
+    "aria": "Didcot to Melksham. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     -0.96875,
+     487.125,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Wymondley to Pelham",
+    "names": [
+     "Wymondley to Pelham",
+     "Eaton Socon to Wymondley"
+    ],
+    "aria": "Wymondley to Pelham, 2 nearby. Choose a place. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 11,
+    "box": [
+     246.84375,
+     541.078125,
+     44,
+     44
+    ],
+    "badge": [
+     271.921875,
+     545.453125,
+     15,
+     15
+    ],
+    "dots": false
+   },
+   {
+    "name": "Mid Wales wind",
+    "names": [
+     "Mid Wales wind"
+    ],
+    "aria": "Mid Wales wind. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 17.163369533207792,
+    "box": [
+     2.34375,
+     248.1875,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Stoke",
+    "names": [
+     "Stoke"
+    ],
+    "aria": "Stoke. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 12,
+    "box": [
+     201.390625,
+     274.21875,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Robin Rigg",
+    "names": [
+     "Robin Rigg"
+    ],
+    "aria": "Robin Rigg. Arrows move between groups. Type to find a place or line.",
+    "opacity": "1",
+    "size": 16.345237844542194,
+    "box": [
+     292.828125,
+     64.40625,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   },
+   {
+    "name": "Lincolnshire solar",
+    "names": [
+     "Lincolnshire solar"
+    ],
+    "aria": "Lincolnshire solar. Arrows move between groups. Type to find a place or line.",
+    "opacity": "0.7",
+    "size": 15,
+    "box": [
+     345.8125,
+     387.75,
+     44,
+     44
+    ],
+    "badge": null,
+    "dots": false
+   }
+  ],
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": "2026-12-19T12:00:00Z",
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "camera": [
+   [
+    38.780785171808304,
+    50.48653195229364,
+    63.897613091401496
+   ],
+   [
+    6.704305533932838,
+    0,
+    29.499799999999983
+   ]
+  ],
+  "card": "Midlands solar",
+  "focus": "labels",
+  "header": null,
+  "rows": [],
+  "heights": [],
+  "scroll": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "utc": "2026-12-28T00:50:40.655952+00:00"
+ }
+}
