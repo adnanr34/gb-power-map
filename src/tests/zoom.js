@@ -42,7 +42,7 @@ async function open(b){const p=await(await b.newContext({viewport:{width:448,hei
   const r=await p.evaluate(async()=>{await zoomTo('London',.5);wide();await zoomTo('Staythorpe',4);return __W().SITES.find(s=>s.name==='Staythorpe').hero.state});ok('a stalled download holds up nothing else',r==='detailed',String(r))}
  if(MODE==='budget'){const p=await open(b);
   const cost=()=>p.evaluate(()=>new Promise(res=>{const F=[];const f=()=>{F.push([__gl.t,__gl.d]);if(F.length<63)return requestAnimationFrame(f);const D=F.slice(1).map((x,i)=>[Math.round((x[0]-F[i][0])/1e3),x[1]-F[i][1]]).sort((a,b)=>a[0]-b[0]);res([D[20][0],D[61][0],D[20][1],D[61][1]])};requestAnimationFrame(f)}));
-  const models=()=>p.evaluate(()=>{const seen=new Set();let g=0;__W().scene.traverse(o=>{const G=o.geometry;if(!G||seen.has(G))return;seen.add(G);for(const k in G.attributes)g+=G.attributes[k].array.byteLength;if(G.index)g+=G.index.array.byteLength});return Math.round(g/1e6)});
+  const models=()=>p.evaluate(()=>{const seen=new Set();let g=0;__W().scene.traverse(o=>{const G=o.geometry;if(!G||seen.has(G))return;seen.add(G);for(const a of new Set(Object.values(G.attributes).map(a=>a.array)))g+=a.byteLength;if(G.index)g+=G.index.array.byteLength});return Math.round(g/1e6)});
   const say=(n,v,B)=>ok(`${n}: ${v[0]}k triangles, ${v[1]}k with shadows; ${v[2]} draw calls, ${v[3]} with shadows`,v.every((x,i)=>x<=B[i]),'budget '+B.join(' / '));
   say('opening view',await cost(),BUDGET.opening);let mb=0;
   for(const at of['Staythorpe','Drax','London']){await p.evaluate(at=>zoomTo(at,3),at);say('close to '+at,await cost(),BUDGET.station);mb=Math.max(mb,await models());await p.evaluate(()=>wide())}
