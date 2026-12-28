@@ -1,0 +1,1066 @@
+{
+ "utc": "2026-12-28T02:29:14.952016+00:00",
+ "before": {
+  "viewport": [
+   390,
+   844
+  ],
+  "lite": false,
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "site": [
+   194.99999999999994,
+   420.0881585377957,
+   true
+  ],
+  "cam": [
+   33.91974447805806,
+   50.48653195229364,
+   64.47556194984816,
+   1.8432648401825906,
+   0,
+   30.077748858446647
+  ],
+  "zoom": 69,
+  "angle": [
+   0.75,
+   0.7504915783575618
+  ],
+  "label": "Hartlepool",
+  "meta": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "title": null,
+  "focus": "openEnergy",
+  "time": "Saved 15:50",
+  "controls": [
+   12,
+   762,
+   366,
+   70,
+   0,
+   0
+  ],
+  "hud": [
+   12,
+   12,
+   366,
+   50,
+   0,
+   0
+  ],
+  "card": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "slider": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "detailsButton": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "close": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "expand": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "menu": false,
+  "sent": [],
+  "tools": [
+   [
+    "cardShare",
+    "Share Hartlepool",
+    0,
+    0,
+    0,
+    0,
+    false
+   ],
+   [
+    "cardFly",
+    "Focus on Hartlepool",
+    0,
+    0,
+    0,
+    0,
+    false
+   ],
+   [
+    "close",
+    "Close",
+    0,
+    0,
+    0,
+    0,
+    false
+   ]
+  ],
+  "heading": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "reading": false
+ },
+ "selected": {
+  "viewport": [
+   390,
+   844
+  ],
+  "lite": false,
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "site": [
+   194.99999999999994,
+   420.0881585377957,
+   true
+  ],
+  "cam": [
+   33.91974447805806,
+   50.48653195229364,
+   64.47556194984816,
+   1.8432648401825906,
+   0,
+   30.077748858446647
+  ],
+  "zoom": 69,
+  "angle": [
+   0.75,
+   0.7504915783575618
+  ],
+  "label": "West Midlands",
+  "meta": [
+   30,
+   693.734375,
+   330,
+   36,
+   0,
+   0
+  ],
+  "title": "West Midlands",
+  "focus": "",
+  "time": "Saved 15:50",
+  "controls": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "hud": [
+   12,
+   12,
+   366,
+   50,
+   0,
+   0
+  ],
+  "card": [
+   12,
+   680.734375,
+   366,
+   151.265625,
+   0,
+   0
+  ],
+  "slider": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "detailsButton": [
+   200.34375,
+   770,
+   159.65625,
+   44,
+   0,
+   0
+  ],
+  "close": [
+   331,
+   682.734375,
+   44,
+   44,
+   0,
+   0
+  ],
+  "expand": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "menu": false,
+  "sent": [],
+  "tools": [
+   [
+    "cardShare",
+    "Share West Midlands",
+    235,
+    682.734375,
+    44,
+    44,
+    true
+   ],
+   [
+    "cardFly",
+    "Focus on West Midlands",
+    283,
+    682.734375,
+    44,
+    44,
+    true
+   ],
+   [
+    "close",
+    "Close",
+    331,
+    682.734375,
+    44,
+    44,
+    true
+   ]
+  ],
+  "heading": [
+   30,
+   732.734375,
+   330,
+   27.265625,
+   0,
+   3
+  ],
+  "reading": false
+ },
+ "focused": {
+  "viewport": [
+   390,
+   844
+  ],
+  "lite": false,
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "site": [
+   195,
+   411.1201097113258,
+   true
+  ],
+  "cam": [
+   9.322452188805354,
+   8.7025395557893,
+   38.098195347522164,
+   1.8432648401825906,
+   0,
+   30.077748858446647
+  ],
+  "zoom": 14.000000000000002,
+  "angle": [
+   0.9000000000000002,
+   0.7504915783575618
+  ],
+  "label": "West Midlands",
+  "meta": [
+   30,
+   693.734375,
+   330,
+   36,
+   0,
+   0
+  ],
+  "title": "West Midlands",
+  "focus": "cardFly",
+  "time": "Saved 15:50",
+  "controls": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "hud": [
+   12,
+   12,
+   366,
+   50,
+   0,
+   0
+  ],
+  "card": [
+   12,
+   680.734375,
+   366,
+   151.265625,
+   0,
+   0
+  ],
+  "slider": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "detailsButton": [
+   200.34375,
+   770,
+   159.65625,
+   44,
+   0,
+   0
+  ],
+  "close": [
+   331,
+   682.734375,
+   44,
+   44,
+   0,
+   0
+  ],
+  "expand": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "menu": false,
+  "sent": [
+   {
+    "title": "What Powers the UK?",
+    "text": "West Midlands \u00b7 What Powers the UK?",
+    "url": "http://localhost/map.html#v=1.8,30.1,69,43,43&sel=r%3A8"
+   }
+  ],
+  "tools": [
+   [
+    "cardShare",
+    "Share West Midlands",
+    235,
+    682.734375,
+    44,
+    44,
+    true
+   ],
+   [
+    "cardFly",
+    "Focus on West Midlands",
+    283,
+    682.734375,
+    44,
+    44,
+    true
+   ],
+   [
+    "close",
+    "Close",
+    331,
+    682.734375,
+    44,
+    44,
+    true
+   ]
+  ],
+  "heading": [
+   30,
+   732.734375,
+   330,
+   27.265625,
+   0,
+   3
+  ],
+  "reading": false
+ },
+ "expanded": {
+  "viewport": [
+   390,
+   844
+  ],
+  "lite": false,
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "site": [
+   195,
+   411.1201097113258,
+   true
+  ],
+  "cam": [
+   9.322452188805354,
+   8.7025395557893,
+   38.098195347522164,
+   1.8432648401825906,
+   0,
+   30.077748858446647
+  ],
+  "zoom": 14.000000000000002,
+  "angle": [
+   0.9000000000000002,
+   0.7504915783575618
+  ],
+  "label": "West Midlands",
+  "meta": [
+   28,
+   507.359375,
+   214.765625,
+   17,
+   0,
+   0
+  ],
+  "title": "West Midlands",
+  "focus": "siteDetails",
+  "time": "Saved 15:50",
+  "controls": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "hud": [
+   12,
+   12,
+   366,
+   50,
+   0,
+   0
+  ],
+  "card": [
+   12,
+   470.359375,
+   366,
+   361.640625,
+   0,
+   0
+  ],
+  "slider": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "detailsButton": [
+   208.4375,
+   562.921875,
+   153.5625,
+   44,
+   0,
+   0
+  ],
+  "close": [
+   331,
+   472.359375,
+   44,
+   44,
+   0,
+   0
+  ],
+  "expand": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "menu": false,
+  "sent": [
+   {
+    "title": "What Powers the UK?",
+    "text": "West Midlands \u00b7 What Powers the UK?",
+    "url": "http://localhost/map.html#v=1.8,30.1,69,43,43&sel=r%3A8"
+   }
+  ],
+  "tools": [
+   [
+    "cardShare",
+    "Share West Midlands",
+    235,
+    472.359375,
+    44,
+    44,
+    true
+   ],
+   [
+    "cardFly",
+    "Focus on West Midlands",
+    283,
+    472.359375,
+    44,
+    44,
+    true
+   ],
+   [
+    "close",
+    "Close",
+    331,
+    472.359375,
+    44,
+    44,
+    true
+   ]
+  ],
+  "heading": [
+   28,
+   525.65625,
+   214.765625,
+   27.265625,
+   0,
+   3
+  ],
+  "reading": true
+ },
+ "back": {
+  "viewport": [
+   390,
+   844
+  ],
+  "lite": false,
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "site": [
+   195,
+   411.1201097113258,
+   true
+  ],
+  "cam": [
+   9.322452188805354,
+   8.7025395557893,
+   38.098195347522164,
+   1.8432648401825906,
+   0,
+   30.077748858446647
+  ],
+  "zoom": 14.000000000000002,
+  "angle": [
+   0.9000000000000002,
+   0.7504915783575618
+  ],
+  "label": "West Midlands",
+  "meta": [
+   30,
+   693.734375,
+   330,
+   36,
+   0,
+   0
+  ],
+  "title": "West Midlands",
+  "focus": "siteDetails",
+  "time": "Saved 15:50",
+  "controls": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "hud": [
+   12,
+   12,
+   366,
+   50,
+   0,
+   0
+  ],
+  "card": [
+   12,
+   680.734375,
+   366,
+   151.265625,
+   0,
+   0
+  ],
+  "slider": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "detailsButton": [
+   184.890625,
+   770,
+   175.109375,
+   44,
+   0,
+   0
+  ],
+  "close": [
+   331,
+   682.734375,
+   44,
+   44,
+   0,
+   0
+  ],
+  "expand": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "menu": false,
+  "sent": [
+   {
+    "title": "What Powers the UK?",
+    "text": "West Midlands \u00b7 What Powers the UK?",
+    "url": "http://localhost/map.html#v=1.8,30.1,69,43,43&sel=r%3A8"
+   }
+  ],
+  "tools": [
+   [
+    "cardShare",
+    "Share West Midlands",
+    235,
+    682.734375,
+    44,
+    44,
+    true
+   ],
+   [
+    "cardFly",
+    "Focus on West Midlands",
+    283,
+    682.734375,
+    44,
+    44,
+    true
+   ],
+   [
+    "close",
+    "Close",
+    331,
+    682.734375,
+    44,
+    44,
+    true
+   ]
+  ],
+  "heading": [
+   30,
+   732.734375,
+   330,
+   27.265625,
+   0,
+   3
+  ],
+  "reading": false
+ },
+ "closed": {
+  "viewport": [
+   390,
+   844
+  ],
+  "lite": false,
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "site": [
+   194.99999999999994,
+   420.0881585377957,
+   true
+  ],
+  "cam": [
+   33.91974447805806,
+   50.48653195229364,
+   64.47556194984816,
+   1.8432648401825906,
+   0,
+   30.077748858446647
+  ],
+  "zoom": 69,
+  "angle": [
+   0.75,
+   0.7504915783575618
+  ],
+  "label": "West Midlands",
+  "meta": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "title": null,
+  "focus": "c",
+  "time": "Saved 15:50",
+  "controls": [
+   12,
+   762,
+   366,
+   70,
+   0,
+   0
+  ],
+  "hud": [
+   12,
+   12,
+   366,
+   50,
+   0,
+   0
+  ],
+  "card": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "slider": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "detailsButton": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "close": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "expand": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "menu": false,
+  "sent": [
+   {
+    "title": "What Powers the UK?",
+    "text": "West Midlands \u00b7 What Powers the UK?",
+    "url": "http://localhost/map.html#v=1.8,30.1,69,43,43&sel=r%3A8"
+   }
+  ],
+  "tools": [
+   [
+    "cardShare",
+    "Share West Midlands",
+    0,
+    0,
+    0,
+    0,
+    false
+   ],
+   [
+    "cardFly",
+    "Focus on West Midlands",
+    0,
+    0,
+    0,
+    0,
+    false
+   ],
+   [
+    "close",
+    "Close",
+    0,
+    0,
+    0,
+    0,
+    false
+   ]
+  ],
+  "heading": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "reading": false
+ },
+ "decoded": {
+  "v": "1.8,30.1,69,43,43",
+  "sel": "r:8"
+ },
+ "linked": {
+  "viewport": [
+   390,
+   844
+  ],
+  "lite": false,
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "site": [
+   195.9380609711427,
+   420.2808172797528,
+   true
+  ],
+  "cam": [
+   33.893401655827674,
+   50.46340541172276,
+   64.51595973396394,
+   1.8,
+   0,
+   30.1
+  ],
+  "zoom": 69,
+  "angle": [
+   0.7504915783575618,
+   0.7504915783575618
+  ],
+  "label": "West Midlands",
+  "meta": [
+   30,
+   693.734375,
+   330,
+   36,
+   0,
+   0
+  ],
+  "title": "West Midlands",
+  "focus": "c",
+  "time": "Saved 15:50",
+  "controls": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "hud": [
+   12,
+   12,
+   366,
+   50,
+   0,
+   0
+  ],
+  "card": [
+   12,
+   680.734375,
+   366,
+   151.265625,
+   0,
+   0
+  ],
+  "slider": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "detailsButton": [
+   200.34375,
+   770,
+   159.65625,
+   44,
+   0,
+   0
+  ],
+  "close": [
+   331,
+   682.734375,
+   44,
+   44,
+   0,
+   0
+  ],
+  "expand": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "menu": false,
+  "sent": [
+   {
+    "title": "What Powers the UK?",
+    "text": "West Midlands \u00b7 What Powers the UK?",
+    "url": "http://localhost/map.html#v=1.8,30.1,69,43,43&sel=r%3A8"
+   }
+  ],
+  "tools": [
+   [
+    "cardShare",
+    "Share West Midlands",
+    235,
+    682.734375,
+    44,
+    44,
+    true
+   ],
+   [
+    "cardFly",
+    "Focus on West Midlands",
+    283,
+    682.734375,
+    44,
+    44,
+    true
+   ],
+   [
+    "close",
+    "Close",
+    331,
+    682.734375,
+    44,
+    44,
+    true
+   ]
+  ],
+  "heading": [
+   30,
+   732.734375,
+   330,
+   27.265625,
+   0,
+   3
+  ],
+  "reading": false
+ }
+}

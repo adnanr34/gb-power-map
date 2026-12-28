@@ -1,0 +1,1012 @@
+{
+ "utc": "2026-12-28T02:26:45.841495+00:00",
+ "before": {
+  "viewport": [
+   390,
+   844
+  ],
+  "lite": true,
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "site": [
+   195,
+   422,
+   true
+  ],
+  "cam": [
+   1.6601137512595585,
+   16.920640000000034,
+   20.004345000004452
+  ],
+  "zoom": 20.004345000004452,
+  "angle": null,
+  "label": null,
+  "meta": null,
+  "title": null,
+  "focus": "",
+  "time": "Live",
+  "controls": [
+   12,
+   762,
+   366,
+   70,
+   0,
+   0
+  ],
+  "hud": [
+   12,
+   12,
+   366,
+   50,
+   0,
+   0
+  ],
+  "card": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "slider": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "detailsButton": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "close": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "expand": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "menu": false,
+  "sent": [],
+  "tools": [
+   [
+    "cardShare",
+    "Share a link to this",
+    0,
+    0,
+    0,
+    0,
+    false
+   ],
+   [
+    "cardFly",
+    "Fly to this",
+    0,
+    0,
+    0,
+    0,
+    false
+   ],
+   [
+    "close",
+    "Close",
+    0,
+    0,
+    0,
+    0,
+    false
+   ]
+  ],
+  "heading": null,
+  "reading": false
+ },
+ "selected": {
+  "viewport": [
+   390,
+   844
+  ],
+  "lite": true,
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "site": [
+   195,
+   422,
+   true
+  ],
+  "cam": [
+   1.6601137512595585,
+   16.920640000000034,
+   20.004345000004452
+  ],
+  "zoom": 20.004345000004452,
+  "angle": null,
+  "label": "Manchester",
+  "meta": [
+   30,
+   693.734375,
+   330,
+   36,
+   0,
+   0
+  ],
+  "title": "Manchester",
+  "focus": "",
+  "time": "Live",
+  "controls": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "hud": [
+   12,
+   12,
+   366,
+   50,
+   0,
+   0
+  ],
+  "card": [
+   12,
+   680.734375,
+   366,
+   151.265625,
+   0,
+   0
+  ],
+  "slider": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "detailsButton": [
+   200.34375,
+   770,
+   159.65625,
+   44,
+   0,
+   0
+  ],
+  "close": [
+   331,
+   682.734375,
+   44,
+   44,
+   0,
+   0
+  ],
+  "expand": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "menu": false,
+  "sent": [],
+  "tools": [
+   [
+    "cardShare",
+    "Share Manchester",
+    235,
+    682.734375,
+    44,
+    44,
+    true
+   ],
+   [
+    "cardFly",
+    "Focus on Manchester",
+    283,
+    682.734375,
+    44,
+    44,
+    true
+   ],
+   [
+    "close",
+    "Close",
+    331,
+    682.734375,
+    44,
+    44,
+    true
+   ]
+  ],
+  "heading": [
+   30,
+   732.734375,
+   330,
+   27.265625,
+   0,
+   3
+  ],
+  "reading": false
+ },
+ "focused": {
+  "viewport": [
+   390,
+   844
+  ],
+  "lite": true,
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "site": [
+   195,
+   422,
+   true
+  ],
+  "cam": [
+   1.6601137512595585,
+   16.920640000000034,
+   90
+  ],
+  "zoom": 90,
+  "angle": null,
+  "label": "Manchester",
+  "meta": [
+   30,
+   693.734375,
+   330,
+   36,
+   0,
+   0
+  ],
+  "title": "Manchester",
+  "focus": "cardFly",
+  "time": "Live",
+  "controls": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "hud": [
+   12,
+   12,
+   366,
+   50,
+   0,
+   0
+  ],
+  "card": [
+   12,
+   680.734375,
+   366,
+   151.265625,
+   0,
+   0
+  ],
+  "slider": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "detailsButton": [
+   200.34375,
+   770,
+   159.65625,
+   44,
+   0,
+   0
+  ],
+  "close": [
+   331,
+   682.734375,
+   44,
+   44,
+   0,
+   0
+  ],
+  "expand": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "menu": false,
+  "sent": [
+   {
+    "title": "What Powers the UK?",
+    "text": "Manchester \u00b7 What Powers the UK?",
+    "url": "http://localhost/map.html#v=-1,-6,116.8,0,36&sel=c%3AManchester&flat=1.660,16.921,20.004&lite=1"
+   }
+  ],
+  "tools": [
+   [
+    "cardShare",
+    "Share Manchester",
+    235,
+    682.734375,
+    44,
+    44,
+    true
+   ],
+   [
+    "cardFly",
+    "Focus on Manchester",
+    283,
+    682.734375,
+    44,
+    44,
+    true
+   ],
+   [
+    "close",
+    "Close",
+    331,
+    682.734375,
+    44,
+    44,
+    true
+   ]
+  ],
+  "heading": [
+   30,
+   732.734375,
+   330,
+   27.265625,
+   0,
+   3
+  ],
+  "reading": false
+ },
+ "expanded": {
+  "viewport": [
+   390,
+   844
+  ],
+  "lite": true,
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "site": [
+   195,
+   422,
+   true
+  ],
+  "cam": [
+   1.6601137512595585,
+   16.920640000000034,
+   90
+  ],
+  "zoom": 90,
+  "angle": null,
+  "label": "Manchester",
+  "meta": [
+   28,
+   400.6875,
+   198.03125,
+   17,
+   0,
+   0
+  ],
+  "title": "Manchester",
+  "focus": "siteDetails",
+  "time": "Live",
+  "controls": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "hud": [
+   12,
+   12,
+   366,
+   50,
+   0,
+   0
+  ],
+  "card": [
+   12,
+   363.6875,
+   366,
+   468.3125,
+   0,
+   0
+  ],
+  "slider": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "detailsButton": [
+   208.4375,
+   456.25,
+   153.5625,
+   44,
+   0,
+   0
+  ],
+  "close": [
+   331,
+   365.6875,
+   44,
+   44,
+   0,
+   0
+  ],
+  "expand": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "menu": false,
+  "sent": [
+   {
+    "title": "What Powers the UK?",
+    "text": "Manchester \u00b7 What Powers the UK?",
+    "url": "http://localhost/map.html#v=-1,-6,116.8,0,36&sel=c%3AManchester&flat=1.660,16.921,20.004&lite=1"
+   }
+  ],
+  "tools": [
+   [
+    "cardShare",
+    "Share Manchester",
+    235,
+    365.6875,
+    44,
+    44,
+    true
+   ],
+   [
+    "cardFly",
+    "Focus on Manchester",
+    283,
+    365.6875,
+    44,
+    44,
+    true
+   ],
+   [
+    "close",
+    "Close",
+    331,
+    365.6875,
+    44,
+    44,
+    true
+   ]
+  ],
+  "heading": [
+   28,
+   418.984375,
+   198.03125,
+   27.265625,
+   0,
+   3
+  ],
+  "reading": true
+ },
+ "back": {
+  "viewport": [
+   390,
+   844
+  ],
+  "lite": true,
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "site": [
+   195,
+   422,
+   true
+  ],
+  "cam": [
+   1.6601137512595585,
+   16.920640000000034,
+   90
+  ],
+  "zoom": 90,
+  "angle": null,
+  "label": "Manchester",
+  "meta": [
+   30,
+   693.734375,
+   330,
+   36,
+   0,
+   0
+  ],
+  "title": "Manchester",
+  "focus": "siteDetails",
+  "time": "Live",
+  "controls": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "hud": [
+   12,
+   12,
+   366,
+   50,
+   0,
+   0
+  ],
+  "card": [
+   12,
+   680.734375,
+   366,
+   151.265625,
+   0,
+   0
+  ],
+  "slider": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "detailsButton": [
+   184.890625,
+   770,
+   175.109375,
+   44,
+   0,
+   0
+  ],
+  "close": [
+   331,
+   682.734375,
+   44,
+   44,
+   0,
+   0
+  ],
+  "expand": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "menu": false,
+  "sent": [
+   {
+    "title": "What Powers the UK?",
+    "text": "Manchester \u00b7 What Powers the UK?",
+    "url": "http://localhost/map.html#v=-1,-6,116.8,0,36&sel=c%3AManchester&flat=1.660,16.921,20.004&lite=1"
+   }
+  ],
+  "tools": [
+   [
+    "cardShare",
+    "Share Manchester",
+    235,
+    682.734375,
+    44,
+    44,
+    true
+   ],
+   [
+    "cardFly",
+    "Focus on Manchester",
+    283,
+    682.734375,
+    44,
+    44,
+    true
+   ],
+   [
+    "close",
+    "Close",
+    331,
+    682.734375,
+    44,
+    44,
+    true
+   ]
+  ],
+  "heading": [
+   30,
+   732.734375,
+   330,
+   27.265625,
+   0,
+   3
+  ],
+  "reading": false
+ },
+ "closed": {
+  "viewport": [
+   390,
+   844
+  ],
+  "lite": true,
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "site": [
+   195,
+   422,
+   true
+  ],
+  "cam": [
+   1.6601137512595585,
+   16.920640000000034,
+   20.004345000004452
+  ],
+  "zoom": 20.004345000004452,
+  "angle": null,
+  "label": "Manchester",
+  "meta": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "title": null,
+  "focus": "lite",
+  "time": "Live",
+  "controls": [
+   12,
+   762,
+   366,
+   70,
+   0,
+   0
+  ],
+  "hud": [
+   12,
+   12,
+   366,
+   50,
+   0,
+   0
+  ],
+  "card": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "slider": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "detailsButton": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "close": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "expand": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "menu": false,
+  "sent": [
+   {
+    "title": "What Powers the UK?",
+    "text": "Manchester \u00b7 What Powers the UK?",
+    "url": "http://localhost/map.html#v=-1,-6,116.8,0,36&sel=c%3AManchester&flat=1.660,16.921,20.004&lite=1"
+   }
+  ],
+  "tools": [
+   [
+    "cardShare",
+    "Share Manchester",
+    0,
+    0,
+    0,
+    0,
+    false
+   ],
+   [
+    "cardFly",
+    "Focus on Manchester",
+    0,
+    0,
+    0,
+    0,
+    false
+   ],
+   [
+    "close",
+    "Close",
+    0,
+    0,
+    0,
+    0,
+    false
+   ]
+  ],
+  "heading": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "reading": false
+ },
+ "decoded": {
+  "v": "-1,-6,116.8,0,36",
+  "sel": "c:Manchester",
+  "flat": "1.660,16.921,20.004",
+  "lite": "1"
+ },
+ "linked": {
+  "viewport": [
+   390,
+   844
+  ],
+  "lite": true,
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "site": [
+   195.0022754801962,
+   421.9927985600007,
+   true
+  ],
+  "cam": [
+   1.66,
+   16.921,
+   20.004
+  ],
+  "zoom": 20.004,
+  "angle": null,
+  "label": "Manchester",
+  "meta": [
+   30,
+   693.734375,
+   330,
+   36,
+   0,
+   0
+  ],
+  "title": "Manchester",
+  "focus": "lite",
+  "time": "Live",
+  "controls": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "hud": [
+   12,
+   12,
+   366,
+   50,
+   0,
+   0
+  ],
+  "card": [
+   12,
+   680.734375,
+   366,
+   151.265625,
+   0,
+   0
+  ],
+  "slider": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "detailsButton": [
+   200.34375,
+   770,
+   159.65625,
+   44,
+   0,
+   0
+  ],
+  "close": [
+   331,
+   682.734375,
+   44,
+   44,
+   0,
+   0
+  ],
+  "expand": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "menu": false,
+  "sent": [
+   {
+    "title": "What Powers the UK?",
+    "text": "Manchester \u00b7 What Powers the UK?",
+    "url": "http://localhost/map.html#v=-1,-6,116.8,0,36&sel=c%3AManchester&flat=1.660,16.921,20.004&lite=1"
+   }
+  ],
+  "tools": [
+   [
+    "cardShare",
+    "Share Manchester",
+    235,
+    682.734375,
+    44,
+    44,
+    true
+   ],
+   [
+    "cardFly",
+    "Focus on Manchester",
+    283,
+    682.734375,
+    44,
+    44,
+    true
+   ],
+   [
+    "close",
+    "Close",
+    331,
+    682.734375,
+    44,
+    44,
+    true
+   ]
+  ],
+  "heading": [
+   30,
+   732.734375,
+   330,
+   27.265625,
+   0,
+   3
+  ],
+  "reading": false
+ }
+}

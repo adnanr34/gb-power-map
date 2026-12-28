@@ -1,6 +1,8 @@
 # Review evidence
 
-[Proposed immediate Focus and Share](adaptive-selection/actions/README.md) · [Current handover](adaptive-selection/actions/HANDOVER.md)
+[All mobile card controls](adaptive-selection/cards/README.md) · [Current handover](adaptive-selection/cards/HANDOVER.md)
+
+[Proposed immediate Focus and Share](adaptive-selection/actions/README.md) · [Station pass handover](adaptive-selection/actions/HANDOVER.md)
 
 [Accepted landscape replay](adaptive-selection/landscape/README.md) · [Landscape handover](adaptive-selection/landscape/HANDOVER.md)
 

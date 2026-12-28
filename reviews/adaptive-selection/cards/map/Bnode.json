@@ -1,0 +1,1066 @@
+{
+ "utc": "2026-12-28T02:28:10.973243+00:00",
+ "before": {
+  "viewport": [
+   390,
+   844
+  ],
+  "lite": false,
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "site": [
+   195,
+   420.0881585377956,
+   true
+  ],
+  "cam": [
+   40.50474945196246,
+   50.48653195229364,
+   38.4053330914015,
+   8.428269814086995,
+   0,
+   4.007519999999992
+  ],
+  "zoom": 69,
+  "angle": [
+   0.75,
+   0.7504915783575618
+  ],
+  "label": "Shetland HVDC link",
+  "meta": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "title": null,
+  "focus": "openEnergy",
+  "time": "Saved 15:50",
+  "controls": [
+   12,
+   762,
+   366,
+   70,
+   0,
+   0
+  ],
+  "hud": [
+   12,
+   12,
+   366,
+   50,
+   0,
+   0
+  ],
+  "card": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "slider": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "detailsButton": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "close": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "expand": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "menu": false,
+  "sent": [],
+  "tools": [
+   [
+    "cardShare",
+    "Share Shetland HVDC link",
+    0,
+    0,
+    0,
+    0,
+    false
+   ],
+   [
+    "cardFly",
+    "Focus on Shetland HVDC link",
+    0,
+    0,
+    0,
+    0,
+    false
+   ],
+   [
+    "close",
+    "Close",
+    0,
+    0,
+    0,
+    0,
+    false
+   ]
+  ],
+  "heading": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "reading": false
+ },
+ "selected": {
+  "viewport": [
+   390,
+   844
+  ],
+  "lite": false,
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "site": [
+   195,
+   420.0881585377956,
+   true
+  ],
+  "cam": [
+   40.50474945196246,
+   50.48653195229364,
+   38.4053330914015,
+   8.428269814086995,
+   0,
+   4.007519999999992
+  ],
+  "zoom": 69,
+  "angle": [
+   0.75,
+   0.7504915783575618
+  ],
+  "label": "Hartlepool",
+  "meta": [
+   30,
+   693.734375,
+   330,
+   36,
+   0,
+   0
+  ],
+  "title": "Hartlepool",
+  "focus": "",
+  "time": "Saved 15:50",
+  "controls": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "hud": [
+   12,
+   12,
+   366,
+   50,
+   0,
+   0
+  ],
+  "card": [
+   12,
+   680.734375,
+   366,
+   151.265625,
+   0,
+   0
+  ],
+  "slider": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "detailsButton": [
+   200.34375,
+   770,
+   159.65625,
+   44,
+   0,
+   0
+  ],
+  "close": [
+   331,
+   682.734375,
+   44,
+   44,
+   0,
+   0
+  ],
+  "expand": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "menu": false,
+  "sent": [],
+  "tools": [
+   [
+    "cardShare",
+    "Share Hartlepool",
+    235,
+    682.734375,
+    44,
+    44,
+    true
+   ],
+   [
+    "cardFly",
+    "Focus on Hartlepool",
+    283,
+    682.734375,
+    44,
+    44,
+    true
+   ],
+   [
+    "close",
+    "Close",
+    331,
+    682.734375,
+    44,
+    44,
+    true
+   ]
+  ],
+  "heading": [
+   30,
+   732.734375,
+   330,
+   27.265625,
+   0,
+   3
+  ],
+  "reading": false
+ },
+ "focused": {
+  "viewport": [
+   390,
+   844
+  ],
+  "lite": false,
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "site": [
+   194.99999999999977,
+   411.1201097113257,
+   true
+  ],
+  "cam": [
+   15.907457162709758,
+   8.7025395557893,
+   12.02796648907551,
+   8.428269814086995,
+   0,
+   4.007519999999993
+  ],
+  "zoom": 14,
+  "angle": [
+   0.9000000000000002,
+   0.7504915783575616
+  ],
+  "label": "Hartlepool",
+  "meta": [
+   30,
+   693.734375,
+   330,
+   36,
+   0,
+   0
+  ],
+  "title": "Hartlepool",
+  "focus": "cardFly",
+  "time": "Saved 15:50",
+  "controls": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "hud": [
+   12,
+   12,
+   366,
+   50,
+   0,
+   0
+  ],
+  "card": [
+   12,
+   680.734375,
+   366,
+   151.265625,
+   0,
+   0
+  ],
+  "slider": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "detailsButton": [
+   200.34375,
+   770,
+   159.65625,
+   44,
+   0,
+   0
+  ],
+  "close": [
+   331,
+   682.734375,
+   44,
+   44,
+   0,
+   0
+  ],
+  "expand": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "menu": false,
+  "sent": [
+   {
+    "title": "What Powers the UK?",
+    "text": "Hartlepool \u00b7 What Powers the UK?",
+    "url": "http://localhost/map.html#v=8.4,4,69,43,43&sel=n%3AHART"
+   }
+  ],
+  "tools": [
+   [
+    "cardShare",
+    "Share Hartlepool",
+    235,
+    682.734375,
+    44,
+    44,
+    true
+   ],
+   [
+    "cardFly",
+    "Focus on Hartlepool",
+    283,
+    682.734375,
+    44,
+    44,
+    true
+   ],
+   [
+    "close",
+    "Close",
+    331,
+    682.734375,
+    44,
+    44,
+    true
+   ]
+  ],
+  "heading": [
+   30,
+   732.734375,
+   330,
+   27.265625,
+   0,
+   3
+  ],
+  "reading": false
+ },
+ "expanded": {
+  "viewport": [
+   390,
+   844
+  ],
+  "lite": false,
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "site": [
+   194.99999999999977,
+   411.1201097113257,
+   true
+  ],
+  "cam": [
+   15.907457162709758,
+   8.7025395557893,
+   12.02796648907551,
+   8.428269814086995,
+   0,
+   4.007519999999993
+  ],
+  "zoom": 14,
+  "angle": [
+   0.9000000000000002,
+   0.7504915783575616
+  ],
+  "label": "Hartlepool",
+  "meta": [
+   28,
+   598.25,
+   204.390625,
+   17,
+   0,
+   0
+  ],
+  "title": "Hartlepool",
+  "focus": "siteDetails",
+  "time": "Saved 15:50",
+  "controls": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "hud": [
+   12,
+   12,
+   366,
+   50,
+   0,
+   0
+  ],
+  "card": [
+   12,
+   561.25,
+   366,
+   270.75,
+   0,
+   0
+  ],
+  "slider": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "detailsButton": [
+   208.4375,
+   653.8125,
+   153.5625,
+   44,
+   0,
+   0
+  ],
+  "close": [
+   331,
+   563.25,
+   44,
+   44,
+   0,
+   0
+  ],
+  "expand": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "menu": false,
+  "sent": [
+   {
+    "title": "What Powers the UK?",
+    "text": "Hartlepool \u00b7 What Powers the UK?",
+    "url": "http://localhost/map.html#v=8.4,4,69,43,43&sel=n%3AHART"
+   }
+  ],
+  "tools": [
+   [
+    "cardShare",
+    "Share Hartlepool",
+    235,
+    563.25,
+    44,
+    44,
+    true
+   ],
+   [
+    "cardFly",
+    "Focus on Hartlepool",
+    283,
+    563.25,
+    44,
+    44,
+    true
+   ],
+   [
+    "close",
+    "Close",
+    331,
+    563.25,
+    44,
+    44,
+    true
+   ]
+  ],
+  "heading": [
+   28,
+   616.546875,
+   204.390625,
+   27.265625,
+   0,
+   3
+  ],
+  "reading": true
+ },
+ "back": {
+  "viewport": [
+   390,
+   844
+  ],
+  "lite": false,
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "site": [
+   194.99999999999977,
+   411.1201097113257,
+   true
+  ],
+  "cam": [
+   15.907457162709758,
+   8.7025395557893,
+   12.02796648907551,
+   8.428269814086995,
+   0,
+   4.007519999999993
+  ],
+  "zoom": 14,
+  "angle": [
+   0.9000000000000002,
+   0.7504915783575616
+  ],
+  "label": "Hartlepool",
+  "meta": [
+   30,
+   693.734375,
+   330,
+   36,
+   0,
+   0
+  ],
+  "title": "Hartlepool",
+  "focus": "siteDetails",
+  "time": "Saved 15:50",
+  "controls": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "hud": [
+   12,
+   12,
+   366,
+   50,
+   0,
+   0
+  ],
+  "card": [
+   12,
+   680.734375,
+   366,
+   151.265625,
+   0,
+   0
+  ],
+  "slider": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "detailsButton": [
+   184.890625,
+   770,
+   175.109375,
+   44,
+   0,
+   0
+  ],
+  "close": [
+   331,
+   682.734375,
+   44,
+   44,
+   0,
+   0
+  ],
+  "expand": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "menu": false,
+  "sent": [
+   {
+    "title": "What Powers the UK?",
+    "text": "Hartlepool \u00b7 What Powers the UK?",
+    "url": "http://localhost/map.html#v=8.4,4,69,43,43&sel=n%3AHART"
+   }
+  ],
+  "tools": [
+   [
+    "cardShare",
+    "Share Hartlepool",
+    235,
+    682.734375,
+    44,
+    44,
+    true
+   ],
+   [
+    "cardFly",
+    "Focus on Hartlepool",
+    283,
+    682.734375,
+    44,
+    44,
+    true
+   ],
+   [
+    "close",
+    "Close",
+    331,
+    682.734375,
+    44,
+    44,
+    true
+   ]
+  ],
+  "heading": [
+   30,
+   732.734375,
+   330,
+   27.265625,
+   0,
+   3
+  ],
+  "reading": false
+ },
+ "closed": {
+  "viewport": [
+   390,
+   844
+  ],
+  "lite": false,
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "site": [
+   195,
+   420.0881585377956,
+   true
+  ],
+  "cam": [
+   40.50474945196246,
+   50.48653195229364,
+   38.4053330914015,
+   8.428269814086995,
+   0,
+   4.007519999999992
+  ],
+  "zoom": 69,
+  "angle": [
+   0.75,
+   0.7504915783575618
+  ],
+  "label": "Hartlepool",
+  "meta": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "title": null,
+  "focus": "c",
+  "time": "Saved 15:50",
+  "controls": [
+   12,
+   762,
+   366,
+   70,
+   0,
+   0
+  ],
+  "hud": [
+   12,
+   12,
+   366,
+   50,
+   0,
+   0
+  ],
+  "card": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "slider": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "detailsButton": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "close": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "expand": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "menu": false,
+  "sent": [
+   {
+    "title": "What Powers the UK?",
+    "text": "Hartlepool \u00b7 What Powers the UK?",
+    "url": "http://localhost/map.html#v=8.4,4,69,43,43&sel=n%3AHART"
+   }
+  ],
+  "tools": [
+   [
+    "cardShare",
+    "Share Hartlepool",
+    0,
+    0,
+    0,
+    0,
+    false
+   ],
+   [
+    "cardFly",
+    "Focus on Hartlepool",
+    0,
+    0,
+    0,
+    0,
+    false
+   ],
+   [
+    "close",
+    "Close",
+    0,
+    0,
+    0,
+    0,
+    false
+   ]
+  ],
+  "heading": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "reading": false
+ },
+ "decoded": {
+  "v": "8.4,4,69,43,43",
+  "sel": "n:HART"
+ },
+ "linked": {
+  "viewport": [
+   390,
+   844
+  ],
+  "lite": false,
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "site": [
+   195.31153825684098,
+   420.44984370825915,
+   true
+  ],
+  "cam": [
+   40.493401655827675,
+   50.46340541172276,
+   38.41595973396393,
+   8.4,
+   0,
+   4
+  ],
+  "zoom": 69,
+  "angle": [
+   0.7504915783575618,
+   0.7504915783575618
+  ],
+  "label": "Hartlepool",
+  "meta": [
+   30,
+   693.734375,
+   330,
+   36,
+   0,
+   0
+  ],
+  "title": "Hartlepool",
+  "focus": "c",
+  "time": "Saved 15:50",
+  "controls": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "hud": [
+   12,
+   12,
+   366,
+   50,
+   0,
+   0
+  ],
+  "card": [
+   12,
+   680.734375,
+   366,
+   151.265625,
+   0,
+   0
+  ],
+  "slider": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "detailsButton": [
+   200.34375,
+   770,
+   159.65625,
+   44,
+   0,
+   0
+  ],
+  "close": [
+   331,
+   682.734375,
+   44,
+   44,
+   0,
+   0
+  ],
+  "expand": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "menu": false,
+  "sent": [
+   {
+    "title": "What Powers the UK?",
+    "text": "Hartlepool \u00b7 What Powers the UK?",
+    "url": "http://localhost/map.html#v=8.4,4,69,43,43&sel=n%3AHART"
+   }
+  ],
+  "tools": [
+   [
+    "cardShare",
+    "Share Hartlepool",
+    235,
+    682.734375,
+    44,
+    44,
+    true
+   ],
+   [
+    "cardFly",
+    "Focus on Hartlepool",
+    283,
+    682.734375,
+    44,
+    44,
+    true
+   ],
+   [
+    "close",
+    "Close",
+    331,
+    682.734375,
+    44,
+    44,
+    true
+   ]
+  ],
+  "heading": [
+   30,
+   732.734375,
+   330,
+   27.265625,
+   0,
+   3
+  ],
+  "reading": false
+ }
+}

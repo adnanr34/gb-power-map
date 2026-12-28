@@ -1,0 +1,37 @@
+flat 111 unique route identifiers
+Bcity Manchester c:Manchester height A/B 138 151 zoom before/after 20.0 90 return 0.0 link cam 0.0005 replay Live
+Bdc Shetland HVDC link l:KERG:NOSS:HVDC:dc:Shetland HVDC link height A/B 147 146 zoom before/after 9.24 23.15 return 0.0 link cam 0.0004 replay 19 Dec, 12:00 UK
+Bnode Hartlepool n:HART height A/B 138 151 zoom before/after 20.0 90 return 0.0 link cam 0.0006 replay Saved 15:50
+Boh Norton – Hartlepool l:NORT:HART:400:oh: height A/B 185 151 zoom before/after 13.46 35.73 return 0.0 link cam 0.0004 replay Live
+Bplace Dublin p:Dublin height A/B 138 151 zoom before/after 13.46 66.35 return 0.0 link cam 0.0005 replay Saved 15:50
+Bregion West Midlands r:8 height A/B 138 151 zoom before/after 20.0 90 return 0.0 link cam 0.0005 replay Saved 15:50
+Bsite Hartlepool s:Hartlepool height A/B 195 195 zoom before/after 20.0 90 return 0.0 link cam 0.0004 replay Saved 15:50
+Bug Iver – Elstree l:IVER:ELST:400:ug: height A/B 147 175 zoom before/after 7.58 20.13 return 0.0 link cam 0.0006 replay 19 Dec, 12:00 UK
+map 111 unique route identifiers
+Bcity Manchester c:Manchester height A/B 138 151 zoom before/after 69 14 return 0.0 link cam 0.0761 replay Live
+Bdc Shetland HVDC link l:KERG:NOSS:HVDC:dc:Shetland HVDC link height A/B 147 146 zoom before/after 69 27.55 return 0.0 link cam 0.0437 replay 19 Dec, 12:00 UK
+Bnode Hartlepool n:HART height A/B 138 151 zoom before/after 69 14 return 0.0 link cam 0.0404 replay Saved 15:50
+Boh Norton – Hartlepool l:NORT:HART:400:oh: height A/B 185 151 zoom before/after 69.0 26 return 0.0 link cam 0.0624 replay Live
+Bplace Dublin p:Dublin height A/B 138 151 zoom before/after 69 14.0 return 0.0 link cam 0.0691 replay Saved 15:50
+Bregion West Midlands r:8 height A/B 138 151 zoom before/after 69 14.0 return 0.0 link cam 0.0723 replay Saved 15:50
+Bsite Hartlepool s:Hartlepool height A/B 195 195 zoom before/after 69 14 return 0.0 link cam 0.0866 replay Saved 15:50
+Bug Iver – Elstree l:IVER:ELST:400:ug: height A/B 147 175 zoom before/after 69 26.0 return 0.0 link cam 0.0425 replay 19 Dec, 12:00 UK
+final-flat 111 unique route identifiers
+Bcity Manchester c:Manchester height A/B 138 151 zoom before/after 20.0 90 return 0.0 link cam 0.0005 replay Live
+Bdc Shetland HVDC link l:KERG:NOSS:HVDC:dc:Shetland HVDC link height A/B 147 146 zoom before/after 9.24 23.15 return 0.0 link cam 0.0004 replay 19 Dec, 12:00 UK
+Bnode Hartlepool n:HART height A/B 138 151 zoom before/after 20.0 90 return 0.0 link cam 0.0006 replay Saved 15:50
+Boh Norton – Hartlepool l:NORT:HART:400:oh: height A/B 185 151 zoom before/after 13.46 35.73 return 0.0 link cam 0.0004 replay Live
+Bplace Dublin p:Dublin height A/B 138 151 zoom before/after 13.46 66.35 return 0.0 link cam 0.0005 replay Saved 15:50
+Bregion West Midlands r:8 height A/B 138 151 zoom before/after 20.0 90 return 0.0 link cam 0.0005 replay Saved 15:50
+Bsite Hartlepool s:Hartlepool height A/B 195 195 zoom before/after 20.0 90 return 0.0 link cam 0.0004 replay Saved 15:50
+Bug Iver – Elstree l:IVER:ELST:400:ug: height A/B 147 153 zoom before/after 7.58 20.13 return 0.0 link cam 0.0006 replay 19 Dec, 12:00 UK
+final-map 111 unique route identifiers
+Bcity Manchester c:Manchester height A/B 138 151 zoom before/after 69 14 return 0.0 link cam 0.0761 replay Live
+Bdc Shetland HVDC link l:KERG:NOSS:HVDC:dc:Shetland HVDC link height A/B 147 146 zoom before/after 69 27.55 return 0.0 link cam 0.0437 replay 19 Dec, 12:00 UK
+Bnode Hartlepool n:HART height A/B 138 151 zoom before/after 69 14 return 0.0 link cam 0.0404 replay Saved 15:50
+Boh Norton – Hartlepool l:NORT:HART:400:oh: height A/B 185 151 zoom before/after 69.0 26 return 0.0 link cam 0.0624 replay Live
+Bplace Dublin p:Dublin height A/B 138 151 zoom before/after 69 14.0 return 0.0 link cam 0.0691 replay Saved 15:50
+Bregion West Midlands r:8 height A/B 138 151 zoom before/after 69 14.0 return 0.0 link cam 0.0723 replay Saved 15:50
+Bsite Hartlepool s:Hartlepool height A/B 195 195 zoom before/after 69 14 return 0.0 link cam 0.0866 replay Saved 15:50
+Bug Iver – Elstree l:IVER:ELST:400:ug: height A/B 147 153 zoom before/after 69 26.0 return 0.0 link cam 0.0425 replay 19 Dec, 12:00 UK
+exceptions []

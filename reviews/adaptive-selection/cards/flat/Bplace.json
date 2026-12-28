@@ -1,0 +1,1026 @@
+{
+ "utc": "2026-12-28T02:27:11.330091+00:00",
+ "before": {
+  "viewport": [
+   320,
+   568
+  ],
+  "lite": true,
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "site": [
+   160,
+   284,
+   true
+  ],
+  "cam": [
+   -24.00779886436902,
+   18.367799999999985,
+   13.462639763036172
+  ],
+  "zoom": 13.462639763036172,
+  "angle": null,
+  "label": "Hartlepool",
+  "meta": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "title": null,
+  "focus": "openEnergy",
+  "time": "Saved 15:50",
+  "controls": [
+   12,
+   486,
+   296,
+   70,
+   0,
+   0
+  ],
+  "hud": [
+   12,
+   12,
+   296,
+   50,
+   0,
+   0
+  ],
+  "card": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "slider": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "detailsButton": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "close": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "expand": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "menu": false,
+  "sent": [],
+  "tools": [
+   [
+    "cardShare",
+    "Share Hartlepool",
+    0,
+    0,
+    0,
+    0,
+    false
+   ],
+   [
+    "cardFly",
+    "Focus on Hartlepool",
+    0,
+    0,
+    0,
+    0,
+    false
+   ],
+   [
+    "close",
+    "Close",
+    0,
+    0,
+    0,
+    0,
+    false
+   ]
+  ],
+  "heading": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "reading": false
+ },
+ "selected": {
+  "viewport": [
+   320,
+   568
+  ],
+  "lite": true,
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "site": [
+   160,
+   284,
+   true
+  ],
+  "cam": [
+   -24.00779886436902,
+   18.367799999999985,
+   13.462639763036172
+  ],
+  "zoom": 13.462639763036172,
+  "angle": null,
+  "label": "Dublin",
+  "meta": [
+   30,
+   417.734375,
+   260,
+   36,
+   0,
+   0
+  ],
+  "title": "Dublin",
+  "focus": "",
+  "time": "Saved 15:50",
+  "controls": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "hud": [
+   12,
+   12,
+   296,
+   50,
+   0,
+   0
+  ],
+  "card": [
+   12,
+   404.734375,
+   296,
+   151.265625,
+   0,
+   0
+  ],
+  "slider": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "detailsButton": [
+   165.34375,
+   494,
+   124.65625,
+   44,
+   0,
+   0
+  ],
+  "close": [
+   261,
+   406.734375,
+   44,
+   44,
+   0,
+   0
+  ],
+  "expand": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "menu": false,
+  "sent": [],
+  "tools": [
+   [
+    "cardShare",
+    "Share Dublin",
+    165,
+    406.734375,
+    44,
+    44,
+    true
+   ],
+   [
+    "cardFly",
+    "Focus on Dublin",
+    213,
+    406.734375,
+    44,
+    44,
+    true
+   ],
+   [
+    "close",
+    "Close",
+    261,
+    406.734375,
+    44,
+    44,
+    true
+   ]
+  ],
+  "heading": [
+   30,
+   456.734375,
+   260,
+   27.265625,
+   0,
+   3
+  ],
+  "reading": false
+ },
+ "focused": {
+  "viewport": [
+   320,
+   568
+  ],
+  "lite": true,
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "site": [
+   160,
+   284,
+   true
+  ],
+  "cam": [
+   -24.00779886436902,
+   18.367799999999985,
+   66.3515816892497
+  ],
+  "zoom": 66.3515816892497,
+  "angle": null,
+  "label": "Dublin",
+  "meta": [
+   30,
+   417.734375,
+   260,
+   36,
+   0,
+   0
+  ],
+  "title": "Dublin",
+  "focus": "cardFly",
+  "time": "Saved 15:50",
+  "controls": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "hud": [
+   12,
+   12,
+   296,
+   50,
+   0,
+   0
+  ],
+  "card": [
+   12,
+   404.734375,
+   296,
+   151.265625,
+   0,
+   0
+  ],
+  "slider": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "detailsButton": [
+   165.34375,
+   494,
+   124.65625,
+   44,
+   0,
+   0
+  ],
+  "close": [
+   261,
+   406.734375,
+   44,
+   44,
+   0,
+   0
+  ],
+  "expand": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "menu": false,
+  "sent": [
+   {
+    "title": "What Powers the UK?",
+    "text": "Dublin \u00b7 What Powers the UK?",
+    "url": "http://localhost/map.html#v=-1,-6,116.8,0,36&sel=p%3ADublin&flat=-24.008,18.368,13.463&lite=1"
+   }
+  ],
+  "tools": [
+   [
+    "cardShare",
+    "Share Dublin",
+    165,
+    406.734375,
+    44,
+    44,
+    true
+   ],
+   [
+    "cardFly",
+    "Focus on Dublin",
+    213,
+    406.734375,
+    44,
+    44,
+    true
+   ],
+   [
+    "close",
+    "Close",
+    261,
+    406.734375,
+    44,
+    44,
+    true
+   ]
+  ],
+  "heading": [
+   30,
+   456.734375,
+   260,
+   27.265625,
+   0,
+   3
+  ],
+  "reading": false
+ },
+ "expanded": {
+  "viewport": [
+   320,
+   568
+  ],
+  "lite": true,
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "site": [
+   160,
+   284,
+   true
+  ],
+  "cam": [
+   -24.00779886436902,
+   18.367799999999985,
+   66.3515816892497
+  ],
+  "zoom": 66.3515816892497,
+  "angle": null,
+  "label": "Dublin",
+  "meta": [
+   28,
+   266.0625,
+   196.609375,
+   17,
+   0,
+   0
+  ],
+  "title": "Dublin",
+  "focus": "siteDetails",
+  "time": "Saved 15:50",
+  "controls": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "hud": [
+   12,
+   12,
+   296,
+   50,
+   0,
+   0
+  ],
+  "card": [
+   12,
+   229.0625,
+   296,
+   326.9375,
+   0,
+   0
+  ],
+  "slider": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "detailsButton": [
+   173.4375,
+   321.625,
+   118.5625,
+   44,
+   0,
+   0
+  ],
+  "close": [
+   261,
+   231.0625,
+   44,
+   44,
+   0,
+   0
+  ],
+  "expand": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "menu": false,
+  "sent": [
+   {
+    "title": "What Powers the UK?",
+    "text": "Dublin \u00b7 What Powers the UK?",
+    "url": "http://localhost/map.html#v=-1,-6,116.8,0,36&sel=p%3ADublin&flat=-24.008,18.368,13.463&lite=1"
+   }
+  ],
+  "tools": [
+   [
+    "cardShare",
+    "Share Dublin",
+    165,
+    231.0625,
+    44,
+    44,
+    true
+   ],
+   [
+    "cardFly",
+    "Focus on Dublin",
+    213,
+    231.0625,
+    44,
+    44,
+    true
+   ],
+   [
+    "close",
+    "Close",
+    261,
+    231.0625,
+    44,
+    44,
+    true
+   ]
+  ],
+  "heading": [
+   28,
+   284.359375,
+   196.609375,
+   27.265625,
+   0,
+   3
+  ],
+  "reading": true
+ },
+ "back": {
+  "viewport": [
+   320,
+   568
+  ],
+  "lite": true,
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "site": [
+   160,
+   284,
+   true
+  ],
+  "cam": [
+   -24.00779886436902,
+   18.367799999999985,
+   66.3515816892497
+  ],
+  "zoom": 66.3515816892497,
+  "angle": null,
+  "label": "Dublin",
+  "meta": [
+   30,
+   417.734375,
+   260,
+   36,
+   0,
+   0
+  ],
+  "title": "Dublin",
+  "focus": "siteDetails",
+  "time": "Saved 15:50",
+  "controls": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "hud": [
+   12,
+   12,
+   296,
+   50,
+   0,
+   0
+  ],
+  "card": [
+   12,
+   404.734375,
+   296,
+   151.265625,
+   0,
+   0
+  ],
+  "slider": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "detailsButton": [
+   149.890625,
+   494,
+   140.109375,
+   44,
+   0,
+   0
+  ],
+  "close": [
+   261,
+   406.734375,
+   44,
+   44,
+   0,
+   0
+  ],
+  "expand": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "menu": false,
+  "sent": [
+   {
+    "title": "What Powers the UK?",
+    "text": "Dublin \u00b7 What Powers the UK?",
+    "url": "http://localhost/map.html#v=-1,-6,116.8,0,36&sel=p%3ADublin&flat=-24.008,18.368,13.463&lite=1"
+   }
+  ],
+  "tools": [
+   [
+    "cardShare",
+    "Share Dublin",
+    165,
+    406.734375,
+    44,
+    44,
+    true
+   ],
+   [
+    "cardFly",
+    "Focus on Dublin",
+    213,
+    406.734375,
+    44,
+    44,
+    true
+   ],
+   [
+    "close",
+    "Close",
+    261,
+    406.734375,
+    44,
+    44,
+    true
+   ]
+  ],
+  "heading": [
+   30,
+   456.734375,
+   260,
+   27.265625,
+   0,
+   3
+  ],
+  "reading": false
+ },
+ "closed": {
+  "viewport": [
+   320,
+   568
+  ],
+  "lite": true,
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "site": [
+   160,
+   284,
+   true
+  ],
+  "cam": [
+   -24.00779886436902,
+   18.367799999999985,
+   13.462639763036172
+  ],
+  "zoom": 13.462639763036172,
+  "angle": null,
+  "label": "Dublin",
+  "meta": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "title": null,
+  "focus": "lite",
+  "time": "Saved 15:50",
+  "controls": [
+   12,
+   486,
+   296,
+   70,
+   0,
+   0
+  ],
+  "hud": [
+   12,
+   12,
+   296,
+   50,
+   0,
+   0
+  ],
+  "card": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "slider": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "detailsButton": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "close": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "expand": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "menu": false,
+  "sent": [
+   {
+    "title": "What Powers the UK?",
+    "text": "Dublin \u00b7 What Powers the UK?",
+    "url": "http://localhost/map.html#v=-1,-6,116.8,0,36&sel=p%3ADublin&flat=-24.008,18.368,13.463&lite=1"
+   }
+  ],
+  "tools": [
+   [
+    "cardShare",
+    "Share Dublin",
+    0,
+    0,
+    0,
+    0,
+    false
+   ],
+   [
+    "cardFly",
+    "Focus on Dublin",
+    0,
+    0,
+    0,
+    0,
+    false
+   ],
+   [
+    "close",
+    "Close",
+    0,
+    0,
+    0,
+    0,
+    false
+   ]
+  ],
+  "heading": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "reading": false
+ },
+ "decoded": {
+  "v": "-1,-6,116.8,0,36",
+  "sel": "p:Dublin",
+  "flat": "-24.008,18.368,13.463",
+  "lite": "1"
+ },
+ "linked": {
+  "viewport": [
+   320,
+   568
+  ],
+  "lite": true,
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "site": [
+   160.0027078889999,
+   283.99730739999984,
+   true
+  ],
+  "cam": [
+   -24.008,
+   18.368,
+   13.463
+  ],
+  "zoom": 13.463,
+  "angle": null,
+  "label": "Dublin",
+  "meta": [
+   30,
+   417.734375,
+   260,
+   36,
+   0,
+   0
+  ],
+  "title": "Dublin",
+  "focus": "lite",
+  "time": "Saved 15:50",
+  "controls": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "hud": [
+   12,
+   12,
+   296,
+   50,
+   0,
+   0
+  ],
+  "card": [
+   12,
+   404.734375,
+   296,
+   151.265625,
+   0,
+   0
+  ],
+  "slider": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "detailsButton": [
+   165.34375,
+   494,
+   124.65625,
+   44,
+   0,
+   0
+  ],
+  "close": [
+   261,
+   406.734375,
+   44,
+   44,
+   0,
+   0
+  ],
+  "expand": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "menu": false,
+  "sent": [
+   {
+    "title": "What Powers the UK?",
+    "text": "Dublin \u00b7 What Powers the UK?",
+    "url": "http://localhost/map.html#v=-1,-6,116.8,0,36&sel=p%3ADublin&flat=-24.008,18.368,13.463&lite=1"
+   }
+  ],
+  "tools": [
+   [
+    "cardShare",
+    "Share Dublin",
+    165,
+    406.734375,
+    44,
+    44,
+    true
+   ],
+   [
+    "cardFly",
+    "Focus on Dublin",
+    213,
+    406.734375,
+    44,
+    44,
+    true
+   ],
+   [
+    "close",
+    "Close",
+    261,
+    406.734375,
+    44,
+    44,
+    true
+   ]
+  ],
+  "heading": [
+   30,
+   456.734375,
+   260,
+   27.265625,
+   0,
+   3
+  ],
+  "reading": false
+ }
+}
