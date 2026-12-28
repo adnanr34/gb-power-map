@@ -483,35 +483,36 @@ body:not(.touring):has(#card:not([hidden])) #rp #fullReplay{display:block;grid-a
  }
  body:not(.touring):has(#card:not([hidden])) #rp #rpTime{text-align:center;line-height:16px}
 }
-/* Map summaries reuse the detail controls in their original order. */
+/* Map summaries reuse the detail controls in their original order.
+   #card is doubled for weight. :has(#siteLabel) here made every change on the page restyle hundreds of elements. */
 @media (max-width:700px),(max-height:500px){
- body:not(.touring) #card:not(.reading):has(#siteLabel) .tools :is(#cardShare,#cardFly):not([hidden]){
+ body:not(.touring) #card#card:not(.reading) .tools :is(#cardShare,#cardFly):not([hidden]){
   display:flex
  }
- body:not(.touring) #card:not(.reading):has(#siteLabel) .tools{z-index:1}
+ body:not(.touring) #card#card:not(.reading) .tools{z-index:1}
 }
 @media (min-width:540px) and (max-height:500px){
- body:not(.touring):has(#rp[hidden]) #card:not(.reading):has(#siteLabel) #siteSummary .bActions{margin:36px 0 0}
+ body:not(.touring):has(#rp[hidden]) #card#card:not(.reading) #siteSummary .bActions{margin:36px 0 0}
 }
 @media (max-width:700px),(max-height:500px){
- body:not(.touring) #card:not(.reading):has(#siteLabel){container:place-card / inline-size}
+ body:not(.touring) #card#card:not(.reading){container:place-card / inline-size}
 }
 @container place-card (width < 510px){
- body:not(.touring) #card:not(.reading):has(#siteLabel) #siteSummary #siteLabel>div{
+ body:not(.touring) #card#card:not(.reading) #siteSummary #siteLabel>div{
   display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;padding-right:0;margin-top:-5px
  }
- body:not(.touring) #card:not(.reading):has(#siteLabel) #siteLabel>div>div{display:contents}
- body:not(.touring) #card:not(.reading):has(#siteLabel) #siteLabel small{
+ body:not(.touring) #card#card:not(.reading) #siteLabel>div>div{display:contents}
+ body:not(.touring) #card#card:not(.reading) #siteLabel small{
   grid-column:1/-1;grid-row:1;display:block;align-content:center;
   min-height:36px;padding-right:132px;overflow-wrap:anywhere
  }
- body:not(.touring) #card:not(.reading):has(#siteLabel) #siteLabel .fuel{grid-row:2}
- body:not(.touring) #card:not(.reading):has(#siteLabel) #siteLabel>div>div h2{grid-row:2}
- body:not(.touring) #card:not(.reading):has(#siteLabel) #siteLabel>div>div:only-child h2{grid-column:1/-1}
- body:not(.touring) #card:not(.reading):has(#siteLabel) #siteSummary .bActions{margin:10px 0 0}
+ body:not(.touring) #card#card:not(.reading) #siteLabel .fuel{grid-row:2}
+ body:not(.touring) #card#card:not(.reading) #siteLabel>div>div h2{grid-row:2}
+ body:not(.touring) #card#card:not(.reading) #siteLabel>div>div:only-child h2{grid-column:1/-1}
+ body:not(.touring) #card#card:not(.reading) #siteSummary .bActions{margin:10px 0 0}
 }
 @container place-card (width < 240px){
- body:not(.touring) #card:not(.reading):has(#siteLabel) #siteLabel>div>div:only-child small{
+ body:not(.touring) #card#card:not(.reading) #siteLabel>div>div:only-child small{
   display:flex;flex-direction:column-reverse;align-items:stretch;padding:0
  }
  #siteLabel>div>div:only-child small span:nth-child(2){display:none}

@@ -53,6 +53,7 @@ Each script takes `width height tag`. It writes screenshots to `src/tests/out/` 
 | `joins.js` | Every line, cable and working site reaches its substation, lines end on the equipment, no substation is hidden inside a station, and no land covers a town's base (`node joins.js`; add `v` to list the substations that were moved; quick) |
 | `perf.js` | Triangles and draw calls against the speed budget in ROADMAP.md |
 | `zoom.js` | Phones first: `pause` (add `4` for a processor slowed four times) fails if a first zoom to a station or London stops the map, `swap` if a station flashes or vanishes while its detailed model takes over, `budget` if the phone speed budget in ROADMAP.md is passed (add names to measure other places). The pause runs time the page, so `run_all.js` runs them alone at the end; by hand, run nothing else at the same time |
+| `pins.js` | The selection pins: `speed` fails if they cost too much while the map moves (it times the page, so `run_all.js` runs it alone at the end), `works` checks that every nearby place is listed and can be tapped, double-tap, 2D names, Play in the replay, the keys and the first-visit tip (`node pins.js works live.json`) |
 | `phone_preview.py` | Not a test: makes a private copy of the site in `out/preview/` with a small speed readout, for trying on a real phone. The published page never has it |
 | `replay_text.js` | Replay text and the no-data note |
 | `lite_map.js` | The 2D lite map |

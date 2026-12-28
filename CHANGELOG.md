@@ -4,6 +4,20 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the main menu and About panel follows the latest numbered release.
 
+## v0.20.0-rc.11 · Faster pins · Candidate, not published
+
+Built on rc.10, which wasn't published either. Nothing about the map, stations, figures or journey changes.
+
+- **Faster:** in rc.10 the pins made moving the map take 30 to 55% more work a frame than in rc.9. Most of that is won back. Each place keeps its own pin, and pins are grouped afresh about seven times a second while the map moves instead of on every frame. The replay slider is back to about rc.9's speed.
+- **Every nearby place is listed.** A pin's list stopped at six places and left the rest out without saying so. Now it holds them all and scrolls.
+- **Double-tapping a group zooms in,** as elsewhere on the map. It used to open a card for whichever place was under the finger.
+- **Replay from a place** shows the full controls with Play again.
+- **Keyboard:** `+` and `−` zoom after a card is closed, and `/` opens the main search.
+- **2D map:** a station's name no longer covers its own dot.
+- **Screen readers** no longer hear the card again at every step of the replay slider.
+- **The first-visit tip** sits clear of the bar, and says two fingers turn the map. It said "twist", which does nothing.
+- **Tests:** `pins.js` checks the pins' speed and all of the above. It fails on rc.10.
+
 ## v0.20.0-rc.10 · Adaptive Selection · Candidate pending approval and PR
 
 - Pins and dots respond to zoom. When several places are close together, choose from a nearby list with touch or keyboard.

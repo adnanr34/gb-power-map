@@ -260,7 +260,8 @@ body:not(.touring) #bar:has(#rp:not([hidden])):has(#energy:not([hidden])){paddin
  #card:not(.reading) .bActions button{padding:6px 10px;font-size:.87rem}
 }
 #pinLayer{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-#pinLayer .ap{position:absolute;display:grid;place-items:center;padding:0;border:0;width:44px;height:44px;transform:translate(-50%,-50%);background:none;color:white}
+/* placed with translate, which needs no new layout */
+#pinLayer .ap{position:absolute;left:0;top:0;display:grid;place-items:center;padding:0;border:0;width:44px;height:44px;transform:translate(-50%,-50%);background:none;color:white}
 .ap .fuel,.ap .spot{width:var(--size);box-shadow:0 0 0 2px #122b40,0 2px 6px #00182e88}
 .ap .spot{height:var(--size);background:var(--tone);border-radius:50%}
 .ap .wire{transform:rotate(45deg);border-radius:2px}
@@ -300,9 +301,9 @@ body:not(.touring) #bar:has(#rp:not([hidden])):has(#energy:not([hidden])){paddin
 #nearby .places button:focus-visible{outline:2px solid #ffda79;outline-offset:-3px}
 #nearby .scrollHint{padding-top:8px;border-top:1px solid #ffffff30;text-align:center;color:#ffda79;font:600 14px system-ui}
 #pinCue{position:fixed;z-index:50;pointer-events:none;max-width:min(250px,80vw);padding:7px 11px;background:#102638;color:#fff;border-radius:10px;font:600 13px/1.3 system-ui;box-shadow:0 2px 8px #0004}
-#hint{left:10px;right:auto;bottom:calc(var(--barH,64px) + 16px);padding:4px 6px 4px 10px;gap:6px;font-size:13px;line-height:1.25;max-width:min(340px,calc(100vw - 88px))}
+#hint{left:10px;right:auto;bottom:calc(var(--barH,64px) + 30px);padding:4px 6px 4px 10px;gap:6px;font-size:13px;line-height:1.25;max-width:min(340px,calc(100vw - 88px))}
 #hint #hintOk{min-height:40px;padding:5px 9px}
-@media(max-height:500px) and (orientation:landscape){#hint{max-width:158px;bottom:12px}}
+@media(max-height:500px) and (orientation:landscape){#hint{max-width:158px}}
 #keyName,#keyRing{position:fixed;z-index:500;pointer-events:none}
 #keyName{top:68px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;overflow-wrap:anywhere;border-radius:12px;background:#102638;color:white;box-shadow:0 0 0 3px #ffce66;padding:9px 12px;font:bold 15px/1.25 system-ui}
 #keyName::after{content:'Arrows move · Type to find';display:block;font:12px system-ui;color:#ffda85;margin-top:3px}

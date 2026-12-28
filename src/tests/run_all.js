@@ -26,9 +26,10 @@ const JOBS={
  peterhead:[120,'pembroke.js Peterhead'],grain:[120,'pembroke.js Grain'],connah:[120,'pembroke.js Connah'],severn:[120,'pembroke.js Severn'],
  keadby:[120,'pembroke.js Keadby'],humber:[120,'pembroke.js Humber'],westburton:[120,'pembroke.js Burton'],spalding:[120,'pembroke.js Spalding'],damhead:[120,'pembroke.js Damhead'],
  ryehouse:[120,'pembroke.js Rye'],rocksavage:[120,'pembroke.js Rocksavage'],wires:[120,'wires.js'],zoom_swap:[120,'zoom.js swap'],zoom_budget:[120,'zoom.js budget'],zoom_budget_gas:[200,'zoom.js budget Damhead Keadby Humber Burton Rye Rocksavage Spalding'],
+ pins_works:[200,'pins.js works LIVE'],pins_speed:[150,'pins.js speed'],
  zoom_pause:[150,'zoom.js pause'],zoom_pause_slow:[200,'zoom.js pause 4']};
 // these time the page, so they run alone, after the rest
-const ALONE=/^zoom_pause/;
+const ALONE=/^(zoom_pause|pins_speed)/;
 
 // What went wrong in one test's output. Several scripts finish with exit code 0 after finding a fault, so the words are read too.
 function judge(name,code,text){

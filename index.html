@@ -702,7 +702,8 @@ body:not(.touring) #bar:has(#rp:not([hidden])):has(#energy:not([hidden])){paddin
  #card:not(.reading) .bActions button{padding:6px 10px;font-size:.87rem}
 }
 #pinLayer{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-#pinLayer .ap{position:absolute;display:grid;place-items:center;padding:0;border:0;width:44px;height:44px;transform:translate(-50%,-50%);background:none;color:white}
+/* placed with translate, which needs no new layout */
+#pinLayer .ap{position:absolute;left:0;top:0;display:grid;place-items:center;padding:0;border:0;width:44px;height:44px;transform:translate(-50%,-50%);background:none;color:white}
 .ap .fuel,.ap .spot{width:var(--size);box-shadow:0 0 0 2px #122b40,0 2px 6px #00182e88}
 .ap .spot{height:var(--size);background:var(--tone);border-radius:50%}
 .ap .wire{transform:rotate(45deg);border-radius:2px}
@@ -742,9 +743,9 @@ body:not(.touring) #bar:has(#rp:not([hidden])):has(#energy:not([hidden])){paddin
 #nearby .places button:focus-visible{outline:2px solid #ffda79;outline-offset:-3px}
 #nearby .scrollHint{padding-top:8px;border-top:1px solid #ffffff30;text-align:center;color:#ffda79;font:600 14px system-ui}
 #pinCue{position:fixed;z-index:50;pointer-events:none;max-width:min(250px,80vw);padding:7px 11px;background:#102638;color:#fff;border-radius:10px;font:600 13px/1.3 system-ui;box-shadow:0 2px 8px #0004}
-#hint{left:10px;right:auto;bottom:calc(var(--barH,64px) + 16px);padding:4px 6px 4px 10px;gap:6px;font-size:13px;line-height:1.25;max-width:min(340px,calc(100vw - 88px))}
+#hint{left:10px;right:auto;bottom:calc(var(--barH,64px) + 30px);padding:4px 6px 4px 10px;gap:6px;font-size:13px;line-height:1.25;max-width:min(340px,calc(100vw - 88px))}
 #hint #hintOk{min-height:40px;padding:5px 9px}
-@media(max-height:500px) and (orientation:landscape){#hint{max-width:158px;bottom:12px}}
+@media(max-height:500px) and (orientation:landscape){#hint{max-width:158px}}
 #keyName,#keyRing{position:fixed;z-index:500;pointer-events:none}
 #keyName{top:68px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;overflow-wrap:anywhere;border-radius:12px;background:#102638;color:white;box-shadow:0 0 0 3px #ffce66;padding:9px 12px;font:bold 15px/1.25 system-ui}
 #keyName::after{content:'Arrows move · Type to find';display:block;font:12px system-ui;color:#ffda85;margin-top:3px}
@@ -1172,35 +1173,36 @@ body:not(.touring):has(#card:not([hidden])) #rp #fullReplay{display:block;grid-a
  }
  body:not(.touring):has(#card:not([hidden])) #rp #rpTime{text-align:center;line-height:16px}
 }
-/* Map summaries reuse the detail controls in their original order. */
+/* Map summaries reuse the detail controls in their original order.
+   #card is doubled for weight. :has(#siteLabel) here made every change on the page restyle hundreds of elements. */
 @media (max-width:700px),(max-height:500px){
- body:not(.touring) #card:not(.reading):has(#siteLabel) .tools :is(#cardShare,#cardFly):not([hidden]){
+ body:not(.touring) #card#card:not(.reading) .tools :is(#cardShare,#cardFly):not([hidden]){
   display:flex
  }
- body:not(.touring) #card:not(.reading):has(#siteLabel) .tools{z-index:1}
+ body:not(.touring) #card#card:not(.reading) .tools{z-index:1}
 }
 @media (min-width:540px) and (max-height:500px){
- body:not(.touring):has(#rp[hidden]) #card:not(.reading):has(#siteLabel) #siteSummary .bActions{margin:36px 0 0}
+ body:not(.touring):has(#rp[hidden]) #card#card:not(.reading) #siteSummary .bActions{margin:36px 0 0}
 }
 @media (max-width:700px),(max-height:500px){
- body:not(.touring) #card:not(.reading):has(#siteLabel){container:place-card / inline-size}
+ body:not(.touring) #card#card:not(.reading){container:place-card / inline-size}
 }
 @container place-card (width < 510px){
- body:not(.touring) #card:not(.reading):has(#siteLabel) #siteSummary #siteLabel>div{
+ body:not(.touring) #card#card:not(.reading) #siteSummary #siteLabel>div{
   display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;padding-right:0;margin-top:-5px
  }
- body:not(.touring) #card:not(.reading):has(#siteLabel) #siteLabel>div>div{display:contents}
- body:not(.touring) #card:not(.reading):has(#siteLabel) #siteLabel small{
+ body:not(.touring) #card#card:not(.reading) #siteLabel>div>div{display:contents}
+ body:not(.touring) #card#card:not(.reading) #siteLabel small{
   grid-column:1/-1;grid-row:1;display:block;align-content:center;
   min-height:36px;padding-right:132px;overflow-wrap:anywhere
  }
- body:not(.touring) #card:not(.reading):has(#siteLabel) #siteLabel .fuel{grid-row:2}
- body:not(.touring) #card:not(.reading):has(#siteLabel) #siteLabel>div>div h2{grid-row:2}
- body:not(.touring) #card:not(.reading):has(#siteLabel) #siteLabel>div>div:only-child h2{grid-column:1/-1}
- body:not(.touring) #card:not(.reading):has(#siteLabel) #siteSummary .bActions{margin:10px 0 0}
+ body:not(.touring) #card#card:not(.reading) #siteLabel .fuel{grid-row:2}
+ body:not(.touring) #card#card:not(.reading) #siteLabel>div>div h2{grid-row:2}
+ body:not(.touring) #card#card:not(.reading) #siteLabel>div>div:only-child h2{grid-column:1/-1}
+ body:not(.touring) #card#card:not(.reading) #siteSummary .bActions{margin:10px 0 0}
 }
 @container place-card (width < 240px){
- body:not(.touring) #card:not(.reading):has(#siteLabel) #siteLabel>div>div:only-child small{
+ body:not(.touring) #card#card:not(.reading) #siteLabel>div>div:only-child small{
   display:flex;flex-direction:column-reverse;align-items:stretch;padding:0
  }
  #siteLabel>div>div:only-child small span:nth-child(2){display:none}
@@ -6905,7 +6907,8 @@ function rpLabel(i){
  const H=HIST.H,t=new Date(H.t0+i*H.step);
  return t.toLocaleString('en-GB',{timeZone:'Europe/London',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' UK';
 }
-function rpSet(i,live){const H=HIST.H;if(!H)return;RP.i=clamp(i,0,H.n-1);const r=$('rpRange');r.value=RP.i;r.setAttribute('aria-valuetext',rpLabel(RP.i)+' time');
+function rpSet(i,live){const H=HIST.H;if(!H)return;$('card').setAttribute('aria-live',live?'polite':'off');// a selected place isn't read out again at every step
+ RP.i=clamp(i,0,H.n-1);const r=$('rpRange');r.value=RP.i;r.setAttribute('aria-valuetext',rpLabel(RP.i)+' time');
  VIEW=live?null:frameAt(H,RP.i);$('rpTime').textContent=live?readingTime():rpLabel(RP.i);$('rp').classList.toggle('past',!live);$('rpLive').disabled=!!live;
  if(!RP.raf)RP.raf=requestAnimationFrame(()=>{RP.raf=0;update();setMood();liveStatus();skyChip()})}
 function rpStop(){if(RP.play){clearInterval(RP.play);RP.play=null}$('rpPlay').innerHTML=ICO_PLAY;$('rpPlay').setAttribute('aria-label','Play the last 24 hours')}
@@ -7234,7 +7237,7 @@ function liteDraw(dt){LITE.labels=[];LITE.blocks=tourOpen()?[]:mapObstacles();
   x.beginPath();x.arc(a,b,r,0,6.283);x.fillStyle=off?'rgba(255,255,255,.55)':'#fffdf6';x.fill();
   if(f>.005){x.beginPath();x.moveTo(a,b);x.arc(a,b,r,-Math.PI/2,-Math.PI/2+f*6.283);x.closePath();x.fillStyle=T.c;x.fill()}
   x.beginPath();x.arc(a,b,r,0,6.283);x.lineWidth=selected===s?3.5:1.6;x.strokeStyle=selected===s?'#ffcf3a':off?'#8a8f96':'rgba(30,40,40,.75)';if(off)x.setLineDash([3,2]);x.stroke();x.setLineDash([])}
- if(V.s>=14){x.font='600 11.5px Fredoka,Nunito,system-ui,sans-serif';const min=V.s>=30?0:V.s>=20?400:900;for(const s of S){if(s.mw<min||s.cl)continue;const[a,b]=liteS(s.x,s.z),r=liteR(s);if(a<0||b<0||a>W||b>H)continue;liteText(s.name,a+r+4,b,'#2d3a3a')}}
+ if(V.s>=14){x.font='600 11.5px Fredoka,Nunito,system-ui,sans-serif';const min=V.s>=30?0:V.s>=20?400:900;for(const s of S){if(s.mw<min||s.cl)continue;const[a,b]=liteS(s.x,s.z),r=liteR(s);if(a<0||b<0||a>W||b>H)continue;liteText(s.name,a+r+4,b,'#2d3a3a',2*r+8)}}
  if(selected&&selected.ci){const[a,b]=liteS(selected.x,selected.z);x.beginPath();x.arc(a,b,7,0,6.283);x.strokeStyle='#ffcf3a';x.lineWidth=3;x.stroke()}
  if(TOUR.i>=0)liteScene(x,W,H);
  LITE.dirty=false;LITE.drawn=performance.now()}
@@ -7255,10 +7258,11 @@ function liteTour([x,z,d,,,,fit,near]){const V=LITE.V,[a,b,c,e]=tourSpace(),w=in
 const P_=c=>P(c[1],c[2]);
 // the region tint, upscaled and softened once per carbon update so its edges don't show as steps
 function liteCI(){const k=ciPaint.k+'|'+(CI&&CI.t.length)+'|'+CB;if(LITE.ciK===k&&LITE.ciD===CI&&LITE.ciC)return LITE.ciC;LITE.ciD=CI;const c=LITE.ciC||document.createElement('canvas'),F=3;c.width=HW*F;c.height=HH*F;const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.filter='blur(2px)';x.imageSmoothingEnabled=true;x.drawImage(ciTex.image,0,0,c.width,c.height);x.filter='none';LITE.ciK=k;return LITE.ciC=c}
-function liteText(t,a,b,col){const x=LITE.cx;
+// back: how far a name steps left past its own dot when there's no room on the right
+function liteText(t,a,b,col,back=12){const x=LITE.cx;
  if(!tourOpen()){
   const w=x.measureText(t).width;
-  const choices=[a,a-12-w];
+  const choices=[a,a-back-w];
   const left=choices.find(u=>u>=4&&u+w<innerWidth-4&&b>=10&&b<innerHeight-10&&
    !LITE.blocks.concat(LITE.labels).some(([l,y,r,h])=>u-3<r&&u+w+3>l&&b-9<h&&b+9>y));
   if(left===undefined)return;
@@ -7312,7 +7316,7 @@ function buildLite(){const cv=LITE.cv=$('lite');LITE.cx=cv.getContext('2d');
 
 /* ---------- labels: few, zoom-aware, never overlapping ---------- */
 const labelsEl=$('labels'),labels=[];
-const APPVER='0.20.0-rc.10';   // the release number, shown in the menu and About; matches CHANGELOG.md
+const APPVER='0.20.0-rc.11';   // the release number, shown in the menu and About; matches CHANGELOG.md
 let LBLF=null,FOGX=0;   // when set (by the journey), decides which labels show
 function addLabel(text,cls,pos,prio,show){const el=document.createElement('div');el.className='lb '+cls;el.textContent=text;labelsEl.appendChild(el);const L={el,pos,prio,show,vis:false,w:0,h:0,text,cls};labels.push(L);return L}
 const v3=new THREE.Vector3(),placed=[];
@@ -7401,7 +7405,7 @@ let lastMove=0;canvas.addEventListener('pointermove',e=>{if(e.pointerType!=='mou
 function select(p){if(!tourOpen()){closeEnergy();setReading(false);if(!p)leaveSite()}if(TOUR.i>=0&&(mob()||innerHeight<=500)){tourFact(p);p=null}selected=p?(p.site||p.node||p.line||p.city||p.region):null;
  if(selected&&selected.x!==undefined){selRing.visible=true;const r=(selected.foot||.8)+.25;selRing.scale.set(r,r,r);selRing.position.set(selected.x,(selected.group?selected.group.position.y:(selected.y??groundY(selected.x,selected.z)))+.14,selected.z)}else selRing.visible=false;
  if(selected&&!$('rp').hidden&&!tourOpen())rpStop();
- renderCard();if(p)fitSelection()}
+ $('card').setAttribute('aria-live','polite');renderCard();if(p)fitSelection()}
 function expandReplay(){keyOrigin=null;select(null);$('rpRange').focus()}
 $('fullReplay').onclick=expandReplay;
 $('close').onclick=()=>$('rp').hidden?select(null):expandReplay();
@@ -7911,7 +7915,7 @@ function cardFly(){const S_=selected;if(!S_)return;
 
 function mapTip(flat){
  const touch=matchMedia('(pointer:coarse)').matches;
- $('hintTx').textContent='Drag to pan · '+(touch?'Pinch':'Scroll')+' to zoom'+(flat?'':touch?' · Twist to rotate':' · Right-drag to rotate');
+ $('hintTx').textContent='Drag to pan · '+(touch?'Pinch':'Scroll')+' to zoom'+(flat?'':touch?' · Two fingers to rotate':' · Right-drag to rotate');
 }
 let hintT=0,hintUp=null;
 function hint(){if(tourOpen())return;clearTimeout(hintT);let seen=null;try{seen=localStorage.getItem('gbmap.hint')}catch(e){}if(seen)return;
@@ -8059,10 +8063,20 @@ function openingView(){
 
 // Explore only. Keep the canvases in charge of gestures, including pinch and drag.
 let pinLayer,nearby,groups=[],points=[],pinKey='',pinTime=0;
-// Reserve space for controls before placing labels or markers.
+// one button for each place, made once and kept: adding, removing or refilling elements while the map moves makes the browser restyle the page
+const pinEls=new Map();let pinShown=[];
+// Reserve space for controls before placing labels or markers. Measured again only when one of them changes size, and now and then in case one has moved.
+let boxes=null,boxTime=0,boxWatch=null;
 function mapObstacles(){
- return [...document.querySelectorAll('#hud,#bar,#magnify button,#hint,#card,#rp,#settings,#layers,#qbox,#menuBtn,#nearer,#further')]
-  .map(el=>el.getBoundingClientRect()).filter(r=>r.width&&r.height)
+ if(boxes&&performance.now()-boxTime<450)return boxes;
+ const els=[...document.querySelectorAll('#hud,#bar,#magnify button,#hint,#card,#rp,#settings,#layers,#qbox,#menuBtn,#nearer,#further')];
+ if(!boxWatch){
+  const stale=()=>{boxes=null;pinKey='';LITE.dirty=true};
+  addEventListener('resize',stale);boxWatch=true;
+  if(window.ResizeObserver){const o=new ResizeObserver(stale);for(const e of els)o.observe(e)}
+ }
+ boxTime=performance.now();
+ return boxes=els.map(el=>el.getBoundingClientRect()).filter(r=>r.width&&r.height)
   .map(r=>[r.left-4,r.top-4,r.right+4,r.bottom+4]);
 }
 const retired=p=>p.data.site?.status==='closed'?1:0;
@@ -8071,7 +8085,7 @@ function pinPoints(){
  function add(data,name,kind,color,x,y,z,priority,size){
   const [a,b,ok]=tXY([x,y,z]);
   if(ok&&a>=0&&b>=0&&a<innerWidth&&b<innerHeight)
-   out.push({data,name,kind,color,x:a,y:b,priority,size});
+   out.push({data,name,kind,color,x:a,y:b,at:[x,y,z],priority,size});
  }
  for(const s of SITES)if(state.f[s.t]){
   const v=Math.abs(s.out||0);
@@ -8088,11 +8102,30 @@ function pinPoints(){
  return out.sort((a,b)=>retired(a)-retired(b)||b.priority-a.priority);
 }
 function pinDistance(p,x,y){return Math.hypot(p.x-x,p.y-y)}
-function drawPins(){
+const movePin=(b,g)=>{b.style.translate=g.x+'px '+g.y+'px'};
+// write to the page only what has changed
+function putPin(b,k,v,write){if(b._was[k]!==v){b._was[k]=v;write(v)}}
+function pinButton(g){
+ const o=pinObject(g);let b=pinEls.get(o);
+ if(!b){
+  b=document.createElement('button');b.className='ap';b._was={};
+  b.onclick=()=>openPins(b._pin.items,true);
+  pinEls.set(o,b);pinLayer.append(b);
+ }
+ return b;
+}
+function drawPins(now){
  if(!pinLayer)return;
  const active=!TV.open&&$('pinToggle').checked&&!tourOpen()&&$('welcome').hidden;
  const key=[active,LITE.on,innerWidth,innerHeight,...(LITE.on?Object.values(LITE.V):camera.matrixWorld.elements)].join(',');
- if(key===pinKey&&performance.now()-pinTime<450)return;
+ const since=performance.now()-pinTime;
+ if(key===pinKey&&since<450)return;
+ // While the map moves, pins slide with their places and are grouped afresh about seven times a second.
+ // A tap (now), a keyboard user's highlighted pin and anything that resets pinKey get the new groups at once.
+ if(!now&&active&&pinKey&&since<140&&groups.length&&pinRing.hidden&&pinKey.startsWith([active,LITE.on,innerWidth,innerHeight].join(','))){
+  groups.forEach((g,i)=>{[g.x,g.y]=tXY(g.at);movePin(pinShown[i],g)});
+  return;
+ }
  pinTime=performance.now();pinKey=key;
  points=active?pinPoints():[];groups=[];
  const coarse=matchMedia('(pointer:coarse)').matches;
@@ -8103,47 +8136,42 @@ function drawPins(){
  const spacing=(coarse?41:35)+clamp((zoom-45)/12,0,4);
  // Keep the miniature's existing labels clear. A covered object remains
  // selectable by proximity even when it cannot host a visible marker.
- const exclusions=mapObstacles().concat(LITE.on?LITE.labels||[]:placed);
+ const exclusions=active?mapObstacles().concat(LITE.on?LITE.labels||[]:placed):[];
  const covered=p=>p.x<15||p.y<19||p.x>innerWidth-20||p.y>innerHeight-15||
   (exclusions.some(([l,t,r,b])=>p.x+20>l&&p.x-15<r&&p.y+15>t&&p.y-19<b));
+ // Every place near a marker joins its list, however many there are: the list scrolls.
+ const nearest=p=>{
+  let best,d=spacing;
+  for(const g of groups){const r=pinDistance(g,p.x,p.y);if(r<d){best=g;d=r}}
+  return best;
+ };
  const deferred=[];
  for(const p of points){
   if(covered(p)){deferred.push(p);continue}
-  let best,d=spacing;
-  for(const g of groups){const r=pinDistance(g,p.x,p.y);if(r<d){best=g;d=r}}
-  if(best){if(best.items.length<6)best.items.push(p);}else groups.push({...p,items:[p]});
+  const g=nearest(p);
+  if(g)g.items.push(p);else groups.push({...p,items:[p]});
  }
- for(const p of deferred){
-  let best,d=spacing;
-  for(const g of groups){const r=pinDistance(g,p.x,p.y);if(r<d){best=g;d=r}}
-  if(best&&best.items.length<6)best.items.push(p);
-
- }
+ for(const p of deferred)nearest(p)?.items.push(p);
  for(const g of groups)g.items.sort((a,b)=>retired(a)-retired(b)||pinDistance(a,g.x,g.y)-pinDistance(b,g.x,g.y));
- const stops=groups;
  const current=pinLayer.contains(document.activeElement)?document.activeElement._pin:null;
- stops.forEach((g,i)=>{
-  let b=pinLayer.children[i];
-  if(!b){
-   b=document.createElement('button');b.className='ap';
-
-   pinLayer.append(b);
-  }
-  b._pin=g;
-  b.onclick=()=>openPins(g.items,true);
-
-  b.tabIndex=i===0?0:-1;
-  b.style.left=g.x+'px';b.style.top=g.y+'px';
-  b.style.setProperty('--size',g.size+'px');b.style.setProperty('--tone',g.color);
-  const n=g.items.length,s=g.data.site;
-  const html=(s?fuelBadge(s.t):'<span class="spot '+(g.data.line?'wire':'')+'"></span>')+(n>1?'<b>'+n+'</b>':'');
-  if(b.innerHTML!==html)b.innerHTML=html;
-  b.style.opacity=s&&!s.out&&n===1?'.7':'1';
-  b.setAttribute('aria-label',g.name+(n>1?', '+n+' nearby. Choose a place':'')+'. Arrows move between groups. Type to find a place or line.');
+ pinShown=groups.map((g,i)=>{
+  const b=pinButton(g),n=g.items.length,s=g.data.site;
+  b._pin=g;movePin(b,g);
+  putPin(b,'tab',i===0?0:-1,v=>b.tabIndex=v);
+  putPin(b,'size',g.size,v=>b.style.setProperty('--size',v+'px'));
+  putPin(b,'tone',g.color,v=>b.style.setProperty('--tone',v));
+  // the count is always there, hidden when there's only one place
+  putPin(b,'art',s?fuelBadge(s.t):'<span class="spot '+(g.data.line?'wire':'')+'"></span>',v=>{b.innerHTML=v+'<b>1</b>';b._was.n=0});
+  putPin(b,'n',n,v=>{const c=b.lastChild;c.firstChild.data=v;c.style.visibility=v>1?'':'hidden'});
+  putPin(b,'fade',s&&!s.out&&n===1?'.7':'1',v=>b.style.opacity=v);
+  putPin(b,'label',g.name+(n>1?', '+n+' nearby. Choose a place':'')+'. Arrows move between groups. Type to find a place or line.',v=>b.setAttribute('aria-label',v));
+  putPin(b,'off',false,()=>b.style.visibility='');
+  return b;
  });
- while(pinLayer.children.length>stops.length)pinLayer.lastChild.remove();
+ const used=new Set(pinShown);
+ for(const b of pinEls.values())if(!used.has(b))putPin(b,'off',true,()=>b.style.visibility='hidden');
  if(current&&!nearby.open){
-  const match=[...pinLayer.children].find(el=>pinObject(el._pin)===pinObject(current));
+  const match=pinShown.find(el=>pinObject(el._pin)===pinObject(current));
   if(match){if(match!==document.activeElement)match.focus({preventScroll:true});showPin(match._pin)}
   else if(!selected)restorePin(current);
  }
@@ -8151,18 +8179,18 @@ function drawPins(){
   const point=points.find(q=>pinObject(q)===pinObject(returnPin._pin));
   if(point){returnPin._pin=point;showPin(point)}else mapCanvas().focus({preventScroll:true});
  }
-
 }
 function pinChoices(x,y,touch){
- drawPins();
+ drawPins(true);
  // Hit the painted symbol or its count before searching nearby objects.
  // Other map taps still reach objects that have no marker.
- for(const button of pinLayer.children){
+ for(const button of pinShown){
   const g=button._pin;
   if(g.items.length<2 || pinDistance(g,x,y)>32)continue;
-  const badge=button.querySelector('b').getBoundingClientRect();
+  const badge=button.lastChild.getBoundingClientRect();
   if(pinDistance(g,x,y)<=g.size/2+2 ||
-     (x>=badge.left-2&&x<=badge.right+2&&y>=badge.top-2&&y<=badge.bottom+2))return g.items;
+     (x>=badge.left-2&&x<=badge.right+2&&y>=badge.top-2&&y<=badge.bottom+2))
+   return [...new Set([...g.items,...points.filter(p=>pinDistance(p,x,y)<=6)])];// and a neighbour that the count covers
  }
  const radius=touch?24:14;
  const rank=list=>list.map(p=>[p,pinDistance(p,x,y)]).filter(a=>a[1]<=radius).sort((a,b)=>a[1]-b[1]);
@@ -8210,20 +8238,29 @@ function openPins(items,keyboard=false){
  observer.observe(list);
  updateHint();
 }
+// The list opens under the finger. The click that follows this tap mustn't press a row,
+// and a quick second tap in the same spot is a double-tap: it closes the list and zooms, as it does elsewhere on the map.
+function guardMenu(e,t0){
+ const abort=new AbortController(),opts={capture:true,signal:abort.signal},touch=e.pointerType==='touch';
+ const stop=event=>{event.preventDefault();event.stopImmediatePropagation()};
+ let twice=false;
+ document.addEventListener('pointerdown',event=>{
+  if(twice||performance.now()-t0>350||Math.hypot(event.clientX-e.clientX,event.clientY-e.clientY)>24){abort.abort();return}
+  twice=true;stop(event);nearby.close();
+  mapCanvas().dispatchEvent(new MouseEvent('dblclick',{clientX:e.clientX,clientY:e.clientY}));
+ },opts);
+ for(const k of ['click','dblclick'])document.addEventListener(k,event=>{
+  if(!event.isTrusted||!event.detail||(!touch&&!twice))return;
+  stop(event);
+ },opts);
+ setTimeout(()=>abort.abort(),650);
+}
 function adaptiveTap(e){
  const items=pinChoices(e.clientX,e.clientY,e.pointerType!=='mouse');
  if(!items.length)return false;
- // A compatibility click from this tap can land on a newly opened row.
- if(e.pointerType==="touch"&&items.length>1){
-  const abort=new AbortController(),opts={capture:true,signal:abort.signal};
-  document.addEventListener("pointerdown",()=>abort.abort(),opts);
-  document.addEventListener("click",event=>{
-   if(event.detail){event.preventDefault();event.stopImmediatePropagation()}
-   abort.abort();
-  },opts);
-  setTimeout(()=>abort.abort(),650);
- }
- openPins(items);return true;
+ openPins(items);
+ if(items.length>1)guardMenu(e,performance.now());
+ return true;
 }
 function setupPins(){
  pinLayer=document.createElement('div');pinLayer.id='pinLayer';
@@ -8245,7 +8282,7 @@ function setupPins(){
   if(!c&&![canvas,$('lite')].includes(e.target))return;
   const list=c?cityChoices(c,e):pinChoices(e.clientX,e.clientY,false);
   if(!list.length)return;
-  hot=pinLayer.children[groups.findIndex(g=>g.items.includes(list[0]))];
+  hot=pinShown[groups.findIndex(g=>g.items.includes(list[0]))];
   hot?.classList.add('hot');
   cue.textContent=(list.length>1?'Choose · ':'')+list[0].name+(list.length>1?' +'+(list.length-1):'');
   cue.hidden=false;
@@ -8328,14 +8365,15 @@ function setupMapKeys(){
  function move(e){
   if(e.ctrlKey||e.altKey||e.metaKey||e.isComposing||!$('pinToggle').checked||tourOpen()||!points.length)return;
   const p=e.target._pin;
-  if(e.key==='/'||(p&&e.key.length===1&&e.key!==' ')){
-   e.preventDefault();e.stopPropagation();input.value=e.key==='/'?'':e.key;
+  // / opens the main search and + and - zoom, here as everywhere on the map; anything else typed on a pin looks for a place
+  if(p&&e.key.length===1&&!' /+-=_'.includes(e.key)){
+   e.preventDefault();e.stopPropagation();input.value=e.key;
    results();find.showModal();input.focus();return;
   }
   if(!p||!e.key.startsWith('Arrow'))return;
   e.preventDefault();e.stopPropagation();
   const horizontal=/Right|Left/.test(e.key),sign=/Left|Up/.test(e.key)?-1:1;
-  const options=[...pinLayer.children].filter(b=>b!==e.target);
+  const options=pinShown.filter(b=>b!==e.target);
   function cost(b){
    const dx=b._pin.x-p.x,dy=b._pin.y-p.y;
    const forward=sign*(horizontal?dx:dy),side=Math.abs(horizontal?dy:dx);
@@ -8667,10 +8705,12 @@ function buildExplorer(){
  dialog.onclose=()=>{$('hud').append($('hudBody'));scenOpen(false);syncUI();$('menuBtn').focus()};
  $('scen').addEventListener('click',e=>{if(!dialog.open)return;$('hudBody').hidden=false;if(e.target.closest('button')?.dataset.s==='live')dialog.close()});
  const backLive=()=>{rpOpen(false);$('scen').querySelector('[data-s=live]').click()};
- $('quickReplay').onclick=()=>state.scen==='live'?rpOpen():backLive();
+ // The full controls, with Play: a selected place would shrink them to the slider. The map stays where it is.
+ const fullReplay=()=>{if(selected&&!tourOpen()){beforeFocus=null;keyOrigin=null;select(null)}rpOpen(true)};
+ $('quickReplay').onclick=()=>state.scen!=='live'?backLive():$('rp').hidden?fullReplay():rpOpen(false);
  $('energyReplay').onclick=()=>{
   if(state.scen!=='live'){showScenarios();return}
-  closeEnergy();rpOpen(true);$('rpClose').focus();
+  closeEnergy();fullReplay();$('rpClose').focus();
  };
  $('goLive').onclick=async()=>{
   if(VIEW||state.scen!=='live'){backLive();closeEnergy(true);return}

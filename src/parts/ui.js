@@ -149,7 +149,7 @@ function cardFly(){const S_=selected;if(!S_)return;
 
 function mapTip(flat){
  const touch=matchMedia('(pointer:coarse)').matches;
- $('hintTx').textContent='Drag to pan · '+(touch?'Pinch':'Scroll')+' to zoom'+(flat?'':touch?' · Twist to rotate':' · Right-drag to rotate');
+ $('hintTx').textContent='Drag to pan · '+(touch?'Pinch':'Scroll')+' to zoom'+(flat?'':touch?' · Two fingers to rotate':' · Right-drag to rotate');
 }
 let hintT=0,hintUp=null;
 function hint(){if(tourOpen())return;clearTimeout(hintT);let seen=null;try{seen=localStorage.getItem('gbmap.hint')}catch(e){}if(seen)return;
@@ -297,10 +297,20 @@ function openingView(){
 
 // Explore only. Keep the canvases in charge of gestures, including pinch and drag.
 let pinLayer,nearby,groups=[],points=[],pinKey='',pinTime=0;
-// Reserve space for controls before placing labels or markers.
+// one button for each place, made once and kept: adding, removing or refilling elements while the map moves makes the browser restyle the page
+const pinEls=new Map();let pinShown=[];
+// Reserve space for controls before placing labels or markers. Measured again only when one of them changes size, and now and then in case one has moved.
+let boxes=null,boxTime=0,boxWatch=null;
 function mapObstacles(){
- return [...document.querySelectorAll('#hud,#bar,#magnify button,#hint,#card,#rp,#settings,#layers,#qbox,#menuBtn,#nearer,#further')]
-  .map(el=>el.getBoundingClientRect()).filter(r=>r.width&&r.height)
+ if(boxes&&performance.now()-boxTime<450)return boxes;
+ const els=[...document.querySelectorAll('#hud,#bar,#magnify button,#hint,#card,#rp,#settings,#layers,#qbox,#menuBtn,#nearer,#further')];
+ if(!boxWatch){
+  const stale=()=>{boxes=null;pinKey='';LITE.dirty=true};
+  addEventListener('resize',stale);boxWatch=true;
+  if(window.ResizeObserver){const o=new ResizeObserver(stale);for(const e of els)o.observe(e)}
+ }
+ boxTime=performance.now();
+ return boxes=els.map(el=>el.getBoundingClientRect()).filter(r=>r.width&&r.height)
   .map(r=>[r.left-4,r.top-4,r.right+4,r.bottom+4]);
 }
 const retired=p=>p.data.site?.status==='closed'?1:0;
@@ -309,7 +319,7 @@ function pinPoints(){
  function add(data,name,kind,color,x,y,z,priority,size){
   const [a,b,ok]=tXY([x,y,z]);
   if(ok&&a>=0&&b>=0&&a<innerWidth&&b<innerHeight)
-   out.push({data,name,kind,color,x:a,y:b,priority,size});
+   out.push({data,name,kind,color,x:a,y:b,at:[x,y,z],priority,size});
  }
  for(const s of SITES)if(state.f[s.t]){
   const v=Math.abs(s.out||0);
@@ -326,11 +336,30 @@ function pinPoints(){
  return out.sort((a,b)=>retired(a)-retired(b)||b.priority-a.priority);
 }
 function pinDistance(p,x,y){return Math.hypot(p.x-x,p.y-y)}
-function drawPins(){
+const movePin=(b,g)=>{b.style.translate=g.x+'px '+g.y+'px'};
+// write to the page only what has changed
+function putPin(b,k,v,write){if(b._was[k]!==v){b._was[k]=v;write(v)}}
+function pinButton(g){
+ const o=pinObject(g);let b=pinEls.get(o);
+ if(!b){
+  b=document.createElement('button');b.className='ap';b._was={};
+  b.onclick=()=>openPins(b._pin.items,true);
+  pinEls.set(o,b);pinLayer.append(b);
+ }
+ return b;
+}
+function drawPins(now){
  if(!pinLayer)return;
  const active=!TV.open&&$('pinToggle').checked&&!tourOpen()&&$('welcome').hidden;
  const key=[active,LITE.on,innerWidth,innerHeight,...(LITE.on?Object.values(LITE.V):camera.matrixWorld.elements)].join(',');
- if(key===pinKey&&performance.now()-pinTime<450)return;
+ const since=performance.now()-pinTime;
+ if(key===pinKey&&since<450)return;
+ // While the map moves, pins slide with their places and are grouped afresh about seven times a second.
+ // A tap (now), a keyboard user's highlighted pin and anything that resets pinKey get the new groups at once.
+ if(!now&&active&&pinKey&&since<140&&groups.length&&pinRing.hidden&&pinKey.startsWith([active,LITE.on,innerWidth,innerHeight].join(','))){
+  groups.forEach((g,i)=>{[g.x,g.y]=tXY(g.at);movePin(pinShown[i],g)});
+  return;
+ }
  pinTime=performance.now();pinKey=key;
  points=active?pinPoints():[];groups=[];
  const coarse=matchMedia('(pointer:coarse)').matches;
@@ -341,47 +370,42 @@ function drawPins(){
  const spacing=(coarse?41:35)+clamp((zoom-45)/12,0,4);
  // Keep the miniature's existing labels clear. A covered object remains
  // selectable by proximity even when it cannot host a visible marker.
- const exclusions=mapObstacles().concat(LITE.on?LITE.labels||[]:placed);
+ const exclusions=active?mapObstacles().concat(LITE.on?LITE.labels||[]:placed):[];
  const covered=p=>p.x<15||p.y<19||p.x>innerWidth-20||p.y>innerHeight-15||
   (exclusions.some(([l,t,r,b])=>p.x+20>l&&p.x-15<r&&p.y+15>t&&p.y-19<b));
+ // Every place near a marker joins its list, however many there are: the list scrolls.
+ const nearest=p=>{
+  let best,d=spacing;
+  for(const g of groups){const r=pinDistance(g,p.x,p.y);if(r<d){best=g;d=r}}
+  return best;
+ };
  const deferred=[];
  for(const p of points){
   if(covered(p)){deferred.push(p);continue}
-  let best,d=spacing;
-  for(const g of groups){const r=pinDistance(g,p.x,p.y);if(r<d){best=g;d=r}}
-  if(best){if(best.items.length<6)best.items.push(p);}else groups.push({...p,items:[p]});
+  const g=nearest(p);
+  if(g)g.items.push(p);else groups.push({...p,items:[p]});
  }
- for(const p of deferred){
-  let best,d=spacing;
-  for(const g of groups){const r=pinDistance(g,p.x,p.y);if(r<d){best=g;d=r}}
-  if(best&&best.items.length<6)best.items.push(p);
-
- }
+ for(const p of deferred)nearest(p)?.items.push(p);
  for(const g of groups)g.items.sort((a,b)=>retired(a)-retired(b)||pinDistance(a,g.x,g.y)-pinDistance(b,g.x,g.y));
- const stops=groups;
  const current=pinLayer.contains(document.activeElement)?document.activeElement._pin:null;
- stops.forEach((g,i)=>{
-  let b=pinLayer.children[i];
-  if(!b){
-   b=document.createElement('button');b.className='ap';
-
-   pinLayer.append(b);
-  }
-  b._pin=g;
-  b.onclick=()=>openPins(g.items,true);
-
-  b.tabIndex=i===0?0:-1;
-  b.style.left=g.x+'px';b.style.top=g.y+'px';
-  b.style.setProperty('--size',g.size+'px');b.style.setProperty('--tone',g.color);
-  const n=g.items.length,s=g.data.site;
-  const html=(s?fuelBadge(s.t):'<span class="spot '+(g.data.line?'wire':'')+'"></span>')+(n>1?'<b>'+n+'</b>':'');
-  if(b.innerHTML!==html)b.innerHTML=html;
-  b.style.opacity=s&&!s.out&&n===1?'.7':'1';
-  b.setAttribute('aria-label',g.name+(n>1?', '+n+' nearby. Choose a place':'')+'. Arrows move between groups. Type to find a place or line.');
+ pinShown=groups.map((g,i)=>{
+  const b=pinButton(g),n=g.items.length,s=g.data.site;
+  b._pin=g;movePin(b,g);
+  putPin(b,'tab',i===0?0:-1,v=>b.tabIndex=v);
+  putPin(b,'size',g.size,v=>b.style.setProperty('--size',v+'px'));
+  putPin(b,'tone',g.color,v=>b.style.setProperty('--tone',v));
+  // the count is always there, hidden when there's only one place
+  putPin(b,'art',s?fuelBadge(s.t):'<span class="spot '+(g.data.line?'wire':'')+'"></span>',v=>{b.innerHTML=v+'<b>1</b>';b._was.n=0});
+  putPin(b,'n',n,v=>{const c=b.lastChild;c.firstChild.data=v;c.style.visibility=v>1?'':'hidden'});
+  putPin(b,'fade',s&&!s.out&&n===1?'.7':'1',v=>b.style.opacity=v);
+  putPin(b,'label',g.name+(n>1?', '+n+' nearby. Choose a place':'')+'. Arrows move between groups. Type to find a place or line.',v=>b.setAttribute('aria-label',v));
+  putPin(b,'off',false,()=>b.style.visibility='');
+  return b;
  });
- while(pinLayer.children.length>stops.length)pinLayer.lastChild.remove();
+ const used=new Set(pinShown);
+ for(const b of pinEls.values())if(!used.has(b))putPin(b,'off',true,()=>b.style.visibility='hidden');
  if(current&&!nearby.open){
-  const match=[...pinLayer.children].find(el=>pinObject(el._pin)===pinObject(current));
+  const match=pinShown.find(el=>pinObject(el._pin)===pinObject(current));
   if(match){if(match!==document.activeElement)match.focus({preventScroll:true});showPin(match._pin)}
   else if(!selected)restorePin(current);
  }
@@ -389,18 +413,18 @@ function drawPins(){
   const point=points.find(q=>pinObject(q)===pinObject(returnPin._pin));
   if(point){returnPin._pin=point;showPin(point)}else mapCanvas().focus({preventScroll:true});
  }
-
 }
 function pinChoices(x,y,touch){
- drawPins();
+ drawPins(true);
  // Hit the painted symbol or its count before searching nearby objects.
  // Other map taps still reach objects that have no marker.
- for(const button of pinLayer.children){
+ for(const button of pinShown){
   const g=button._pin;
   if(g.items.length<2 || pinDistance(g,x,y)>32)continue;
-  const badge=button.querySelector('b').getBoundingClientRect();
+  const badge=button.lastChild.getBoundingClientRect();
   if(pinDistance(g,x,y)<=g.size/2+2 ||
-     (x>=badge.left-2&&x<=badge.right+2&&y>=badge.top-2&&y<=badge.bottom+2))return g.items;
+     (x>=badge.left-2&&x<=badge.right+2&&y>=badge.top-2&&y<=badge.bottom+2))
+   return [...new Set([...g.items,...points.filter(p=>pinDistance(p,x,y)<=6)])];// and a neighbour that the count covers
  }
  const radius=touch?24:14;
  const rank=list=>list.map(p=>[p,pinDistance(p,x,y)]).filter(a=>a[1]<=radius).sort((a,b)=>a[1]-b[1]);
@@ -448,20 +472,29 @@ function openPins(items,keyboard=false){
  observer.observe(list);
  updateHint();
 }
+// The list opens under the finger. The click that follows this tap mustn't press a row,
+// and a quick second tap in the same spot is a double-tap: it closes the list and zooms, as it does elsewhere on the map.
+function guardMenu(e,t0){
+ const abort=new AbortController(),opts={capture:true,signal:abort.signal},touch=e.pointerType==='touch';
+ const stop=event=>{event.preventDefault();event.stopImmediatePropagation()};
+ let twice=false;
+ document.addEventListener('pointerdown',event=>{
+  if(twice||performance.now()-t0>350||Math.hypot(event.clientX-e.clientX,event.clientY-e.clientY)>24){abort.abort();return}
+  twice=true;stop(event);nearby.close();
+  mapCanvas().dispatchEvent(new MouseEvent('dblclick',{clientX:e.clientX,clientY:e.clientY}));
+ },opts);
+ for(const k of ['click','dblclick'])document.addEventListener(k,event=>{
+  if(!event.isTrusted||!event.detail||(!touch&&!twice))return;
+  stop(event);
+ },opts);
+ setTimeout(()=>abort.abort(),650);
+}
 function adaptiveTap(e){
  const items=pinChoices(e.clientX,e.clientY,e.pointerType!=='mouse');
  if(!items.length)return false;
- // A compatibility click from this tap can land on a newly opened row.
- if(e.pointerType==="touch"&&items.length>1){
-  const abort=new AbortController(),opts={capture:true,signal:abort.signal};
-  document.addEventListener("pointerdown",()=>abort.abort(),opts);
-  document.addEventListener("click",event=>{
-   if(event.detail){event.preventDefault();event.stopImmediatePropagation()}
-   abort.abort();
-  },opts);
-  setTimeout(()=>abort.abort(),650);
- }
- openPins(items);return true;
+ openPins(items);
+ if(items.length>1)guardMenu(e,performance.now());
+ return true;
 }
 function setupPins(){
  pinLayer=document.createElement('div');pinLayer.id='pinLayer';
@@ -483,7 +516,7 @@ function setupPins(){
   if(!c&&![canvas,$('lite')].includes(e.target))return;
   const list=c?cityChoices(c,e):pinChoices(e.clientX,e.clientY,false);
   if(!list.length)return;
-  hot=pinLayer.children[groups.findIndex(g=>g.items.includes(list[0]))];
+  hot=pinShown[groups.findIndex(g=>g.items.includes(list[0]))];
   hot?.classList.add('hot');
   cue.textContent=(list.length>1?'Choose · ':'')+list[0].name+(list.length>1?' +'+(list.length-1):'');
   cue.hidden=false;
@@ -566,14 +599,15 @@ function setupMapKeys(){
  function move(e){
   if(e.ctrlKey||e.altKey||e.metaKey||e.isComposing||!$('pinToggle').checked||tourOpen()||!points.length)return;
   const p=e.target._pin;
-  if(e.key==='/'||(p&&e.key.length===1&&e.key!==' ')){
-   e.preventDefault();e.stopPropagation();input.value=e.key==='/'?'':e.key;
+  // / opens the main search and + and - zoom, here as everywhere on the map; anything else typed on a pin looks for a place
+  if(p&&e.key.length===1&&!' /+-=_'.includes(e.key)){
+   e.preventDefault();e.stopPropagation();input.value=e.key;
    results();find.showModal();input.focus();return;
   }
   if(!p||!e.key.startsWith('Arrow'))return;
   e.preventDefault();e.stopPropagation();
   const horizontal=/Right|Left/.test(e.key),sign=/Left|Up/.test(e.key)?-1:1;
-  const options=[...pinLayer.children].filter(b=>b!==e.target);
+  const options=pinShown.filter(b=>b!==e.target);
   function cost(b){
    const dx=b._pin.x-p.x,dy=b._pin.y-p.y;
    const forward=sign*(horizontal?dx:dy),side=Math.abs(horizontal?dy:dx);
