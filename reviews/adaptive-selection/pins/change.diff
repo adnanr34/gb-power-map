@@ -1,0 +1,43 @@
+diff --git a/src/parts/explore.css b/src/parts/explore.css
+index 1d87d5f..f492d1e 100644
+--- a/src/parts/explore.css
++++ b/src/parts/explore.css
+@@ -254,6 +254,24 @@ body:not(.touring) #bar:has(#rp:not([hidden])):has(#energy:not([hidden])){paddin
+ .ap .spot{height:var(--size);background:var(--tone);border-radius:50%}
+ .ap .wire{transform:rotate(45deg);border-radius:2px}
+ .ap b{position:absolute;left:57%;bottom:56%;border-radius:10px;background:#102638;color:white;font:700 10px/15px system-ui;min-width:15px;padding:0 2px}
++/* The badge keeps its original hit rectangle even when drawn as a small ellipsis. */
++#pinLayer.overview .ap:not(.hot):not(:focus-visible) b{
++ background:transparent;color:transparent;box-shadow:none;text-shadow:none
++}
++#pinLayer.overview .ap:not(.hot):not(:focus-visible) b::after{
++ content:'';position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);
++ width:13px;height:8px;border-radius:5px;background:
++ radial-gradient(circle at 3px 4px,#fffaea 1px,transparent 1.3px),
++ radial-gradient(circle at 6.5px 4px,#fffaea 1px,transparent 1.3px),
++ radial-gradient(circle at 10px 4px,#fffaea 1px,transparent 1.3px) #102638
++}
++#pinLayer.overview .ap:not(.hot):not(:focus-visible) :is(.fuel,.spot){
++ box-shadow:0 0 0 1.5px #122b40,0 1px 3px #00182e66
++}
++@media(forced-colors:active){
++ #pinLayer.overview .ap:not(.hot):not(:focus-visible) b{background:Canvas;color:CanvasText}
++ #pinLayer.overview .ap:not(.hot):not(:focus-visible) b::after{display:none}
++}
+ .ap.hot,.ap:focus-visible{scale:1.18;transform-origin:0 0;filter:drop-shadow(0 0 3px white)}
+ #nearby{background:#102638;color:#fff;border:1px solid #ffffff45;border-radius:18px;padding:12px;width:min(320px,82vw);max-height:70dvh;overflow:hidden;font:16px system-ui}
+ #nearby::backdrop{background:#06192c40}
+diff --git a/src/parts/ui.js b/src/parts/ui.js
+index 22269e9..766d8e4 100644
+--- a/src/parts/ui.js
++++ b/src/parts/ui.js
+@@ -333,6 +333,9 @@ function drawPins(){
+  points=active?pinPoints():[];groups=[];
+  const coarse=matchMedia('(pointer:coarse)').matches;
+  const zoom=LITE.on?800/LITE.V.s:camera.position.distanceTo(controls.target);
++ // Use the same distance in both projections. Leave selection geometry alone.
++ const distance=LITE.on?innerHeight/(2*LITE.V.s*Math.tan(camera.fov*Math.PI/360)):zoom;
++ pinLayer.classList.toggle('overview',distance>=55);
+  const spacing=(coarse?41:35)+clamp((zoom-45)/12,0,4);
+  // Keep the miniature's existing labels clear. A covered object remains
+  // selectable by proximity even when it cannot host a visible marker.

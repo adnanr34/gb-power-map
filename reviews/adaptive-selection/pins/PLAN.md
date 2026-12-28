@@ -1,0 +1,8 @@
+# Pin hierarchy • 28 December 2026 • 41 and 64
+
+Owner approved isolated visual refinement only after [menu acceptance](../menu/HANDOVER.md) at local 8fd4b7dde483f8e381c116cf5e26f62568447c25. Codex, local precommit. Use separate disposable exports of 0e6a9d040dddecfe9914c0f1b22d59edc8f5338b with exactly one standalone patch per export. A uses ../menu/standalone.patch, B uses this directory's standalone.patch. Both retain the confirmed replay correction. Build with python src/tools/build.py. Hashes for A, B and B patch follow.
+3be4033836ecb1317ff06b4e3deae9abb302ec58734cb4e47b0f1eddf3806895  ../menu/index.html
+a91a034192579c4aefe73662d8d7666c354503a3b6114371fd334850f2e11980  ../pins/index.html
+7e1c0effcfdd49fe259b359b56f71d64f9a39ae629d8c7c8434bea9640a36d00  reviews/adaptive-selection/pins/standalone.patch
+
+Before then after per mode, separate Chromium processes, r128 local, SwiftShader or WebGL disabled, DPR 1, reduced motion, touch, saved 19 December 15:50 UTC, clock noon UTC, external feeds blocked. Inspect 390 × 844 3D Start exploring with hint dismissed, fixed (-1,14) distance 112, Midlands solar at 69 and 30, Preston point at 32 and synthetic replay noon. Fallback fixed 112 at 844 × 390, 320 × 568, 390 × 844 and 448 × 803. Compare geometry, ordered groups and names, centre and badge tap, Space, hover and keyboard cue, dismissal, first/middle/last visible cards, scrolling and rotation. Inspect low and zero style where present. Reuse prior menu runner. End after matrix. Log failures and technical retries separately. All exposed cases diagnostic, no new score, human starts or generalisation. No remote writes or production authority.
