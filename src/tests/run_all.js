@@ -26,6 +26,7 @@ const JOBS={
  peterhead:[120,'pembroke.js Peterhead'],grain:[120,'pembroke.js Grain'],connah:[120,'pembroke.js Connah'],severn:[120,'pembroke.js Severn'],
  keadby:[120,'pembroke.js Keadby'],humber:[120,'pembroke.js Humber'],westburton:[120,'pembroke.js Burton'],spalding:[120,'pembroke.js Spalding'],damhead:[120,'pembroke.js Damhead'],
  ryehouse:[120,'pembroke.js Rye'],rocksavage:[120,'pembroke.js Rocksavage'],wires:[120,'wires.js'],zoom_swap:[120,'zoom.js swap'],zoom_budget:[120,'zoom.js budget'],zoom_budget_gas:[200,'zoom.js budget Damhead Keadby Humber Burton Rye Rocksavage Spalding'],
+ smooth_work:[200,'smooth.js work'],smooth_same:[250,'smooth.js same'],smooth_styles:[300,'smooth.js same styles'],smooth_glide:[120,'smooth.js glide'],
  pins_works:[200,'pins.js works LIVE'],pins_speed:[150,'pins.js speed'],
  zoom_pause:[150,'zoom.js pause'],zoom_pause_slow:[200,'zoom.js pause 4']};
 // these time the page, so they run alone, after the rest

@@ -53,7 +53,7 @@ const CEL={on:false,t:0,def:null,seaC:0};
 const STYLES={mini:{},cel:{def:'CEL',sea:0x1d5fae,seaA:.6},low:{lp:1}},STYLE_ALIAS={flat:'cel'};
 function celSize(){const v=renderer.getDrawingBufferSize(new THREE.Vector2());rtC.setSize(v.x,v.y)}
 function celRender(){celMat.uniforms.tC.value=rtC.texture;celMat.uniforms.night.value=typeof U_NIGHT!=='undefined'?U_NIGHT.value:0;
- renderer.setRenderTarget(rtC);renderer.render(scene,camera);renderer.setRenderTarget(null);renderer.render(celScene,postCam)}
+ renderer.setRenderTarget(rtC);crowdsPick();renderer.render(scene,camera);bandsWhole();renderer.setRenderTarget(null);renderer.render(celScene,postCam)}
 // switch styles: flag every material in the scene with the style's define, which recompiles each once
 function celFlag(){const want=CEL.def,seen=new Set();scene.traverse(o=>{const ms=o.material?(Array.isArray(o.material)?o.material:[o.material]):[];for(const m of ms){if(seen.has(m)||m.isShaderMaterial)continue;seen.add(m);const d=m.defines||(m.defines={});
   const has='CEL' in d;if(has!==(want==='CEL')){if(has)delete d.CEL;else d.CEL='';m.needsUpdate=true}}})}
