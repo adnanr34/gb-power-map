@@ -353,3 +353,212 @@ gkStation('severn','Severn Power',{
 
   if(!lv){gkReeds(K,96,-1220,1220,800,890,[0xc4a35f,0xb08f50,0xd0b272]);gkReeds(K,36,-1220,150,1075,1130,[0xc4a35f,0xb08f50,0xd0b272]);gkReeds(K,26,-700,-420,940,1010,[0xc4a35f,0xb08f50,0xd0b272],1);gkReeds(K,22,520,780,925,985,[0xc4a35f,0xb08f50,0xd0b272],1);gkReeds(K,40,-1220,-880,320,780,[0xc4a35f,0xb08f50,0x9c9a58])}
   gkWood(K,lv,-960,-60,90,240,9,9100,.7);gkRow(K,lv,[[-860,-460],[340,-900]],1.4,50,9300,.65);gkRow(K,lv,[[640,-800],[980,0]],1.3,50,9500,.65)}});
+
+
+// ---------- places where the map's one station stands for two or more: the best-known parts of each, side by side ----------
+// Keadby: the old station east with its steel-framed chimneys, Keadby 2 west with one silver chimney, long cooling rows, and the canal in front
+gkStation('keadby','Keadby 1 & 2',{
+ col:{pale:0xe4e4dc,mid:0xd6d7cf,trim:0xf0efe6,cream:0xe9e6d8,roof:0xc6cac8,blue:0x9fb0b8,blueD:0x5e6f78,blueL:0xc6d0d4,hood:0xb7c2c7},
+ Y:.362,bank:1,wires:1,facets:[-1000,1000,-900,880],box:[-1290,1290,-1180,1180],water:[[-1020,1290,890,1050]],
+ edge:[[-960,-480],[-250,-520],[0,-810],[640,-810],[870,-560],[870,235],[700,262],[680,610],[-960,640]],
+ roads:[[42,[-1290,560],[-840,560],[610,560]],[36,[-640,560],[-640,-400],[610,-400],[610,560]],[30,[-90,-400],[-90,560]]],
+ paint(c,b){b.soft('rgba(120,140,72,.95)',30,()=>c.fillRect(-1290,770,2580,110));b.soft('rgba(150,136,96,.7)',50,()=>c.fillRect(-1250,-1120,2500,170))},
+ stacks:[[-250,100,1071,50],[330,35,857,47],[470,35,857,47],[170,-190,671,47]],trees:[[-1060,300],[-1060,-300],[-300,720],[300,720],[1060,200],[760,-880],[-760,-880]],
+ solids:[[-250,20,170,310,620,0xe4e4dc],[-460,0,220,270,370,0xe4e4dc],[-370,250,190,110,130],[110,120,260,260,330,0xdadbd6],[400,0,290,260,480,0xdadbd6],[170,-140,150,200,210,0xc9ccc8],[400,215,300,120,140,0xc9ccc8],[-800,10,130,840,170,0xc9ccc6],[770,-60,120,540,130,0xb9bbb4],[-460,-270,150,90,90],[-420,440,150,76,78]],
+ lamps:[[-590,-300,0],[-590,150,0],[-140,-250,2],[-140,300,2],[-40,300,0],[565,-300,2],[565,300,2],[-300,510,-1],[250,510,-1]],
+ far(K){K.tube(-250,600,100,50,50,471,0xd2d7d6,10,0,true);for(const x of[330,470]){K.tube(x,470,35,45,45,210,0xa9aaa4,10,0,true);K.tube(x,670,35,47,47,187,0x8f8a82,10,0,true)}K.tube(170,200,-190,42,42,290,0x9b8f84,10,0,true);K.tube(170,470,-190,47,47,201,0x7b5548,10,0,true)},
+ draw(K,lv){const C=GKC,L=(...a)=>gkShed(K,lv,...a),B=h=>[[24,C.foot],[h*.55,0xdedfd7],[h-8,0xe6e6de]],G=h=>[[26,0x7d868a],[h*.42,0xc9ccc9],[h*.74,0xd6d8d5],[h*.78,0x7a4a66],[h-6,0xdadbd8]];
+  // Keadby 2: tall white boiler house, turbine hall beside it
+  K.turn(-250,20,0,()=>gkHouse(K,lv,{w:170,d:310,h:620,H:1071,r:50,cz:80,bands:B,seed:4}));
+  K.turn(-460,0,0,()=>gkHall(K,lv,{w:220,d:270,h:370,rows:[[300,1,-90,90,7],[90,1,-90,90,7]],seed:12}));L(-370,250,190,110,130,C.pale,C.roof,2);
+  if(!lv){K.block(-150,0,60,30,560,70,C.mid,1,4,3);K.block(-355,0,-60,30,300,120,C.low,0,4,3)}
+  if(lv===1){for(let j=0;j<8;j++)K.bar(-133,50+j*62,60,3,24,40,0x41606c,5.3+.1*(j%4));gkVents(K,1,-250,480,175.4,120,70)}
+  K.turn(-460,-172,Math.PI,()=>gkIntake(K,lv,{w:130,d:90,y:210,h:110,n:3}));
+  // Keadby 1: grey blocks with a plum stripe, chimneys whose wide tops stand on steel legs
+  K.turn(110,120,0,()=>{if(!lv){K.wall(0,0,260,260,6,0,G(330));K.block(0,326,0,266,9,266,C.trim,2,6,3)}if(lv===1){K.panes(0,80,130.6,220,24,9,1,'z',31,.7);K.wash(0,30,136,230,220)}if(lv===2)K.rail([[-124,336,-124],[124,336,-124],[124,336,124],[-124,336,124],[-124,336,-124]],13,C.yellow,58)});
+  for(const x of[330,470])K.turn(x,0,0,()=>gkHouse(K,lv,{w:138,d:260,h:480,H:857,r:42,cz:35,bands:G,kind:'frame',tone:[0xa9aaa4,0x8f8a82],seed:x}));
+  if(!lv){K.block(170,0,-140,150,210,200,0xc9ccc8,1,6,4);K.block(400,0,215,300,140,120,0xc9ccc8,1,6,4);K.tube(170,205,-190,42,42,270,0x9b8f84,22,0,true);K.tube(170,470,-190,47,47,201,0x7b5548,22,0,true);K.add(new THREE.CircleGeometry(45,22).rotateX(-Math.PI/2).translate(170,664,-190),0x171b1e);K.block(170,458,-190,128,8,128,C.steel,0,14,2);for(const a of[-1,1])for(const b of[-1,1])K.bar(170+a*56,336,-190+b*56,6,260,6,C.steel)}
+  if(lv===1)for(const a of[-1,1])for(const b of[-1,1])K.rod([170+a*56,215,-190+b*56],[170-a*56,455,-190+b*56],2.2,C.steel,4);
+  if(lv===2)K.rail([[108,466,-252],[232,466,-252],[232,466,-128],[108,466,-128],[108,466,-252]],14,C.yellow,30);
+  for(const x of[330,470])K.turn(x,310,Math.PI,()=>gkTrafo(K,lv,{w:80}));
+  // cooling: a long white block with louvred sides, and the older low row
+  K.turn(-800,10,Math.PI/2,()=>gkFans(K,lv,{L:840,d:130,h:170,n:11,tub:52,body:0x8b9294,frame:0xe2e3dd,fan:0xcfd4d2}));K.turn(770,-60,Math.PI/2,()=>gkFans(K,lv,{L:540,d:120,h:130,n:7,body:0x6a7376,frame:0xb9bbb4,fan:0x9b9e98}));
+  gkYard(K,lv,300,-610,560,230,4,2);L(-460,-270,150,90,90,C.pale,C.roof,1,-1);gkOffice(K,lv,-420,440,150,76,2,C.cream);gkCars(K,lv,-250,470,5);gkCars(K,lv,60,470,7);
+  for(const x of[-300,-220])K.turn(x,-260,0,()=>gkTank(K,lv,{r:32,h:96}));
+  // the canal: a pump house, moorings and reeds
+  L(520,810,110,66,66,C.brick,C.cream,1);if(!lv){gkReeds(K,60,-1200,440,835,885,[0x8f9b58,0xa8a066,0x7d8f52]);gkReeds(K,40,-1200,1200,1055,1110,[0x8f9b58,0xa8a066,0x7d8f52]);for(const[x,q]of[[-120,0x2f5d50],[120,0x7b3a34]]){K.block(x,-6,970,170,20,30,q,0,8,4);K.block(x-12,20,970,120,16,22,0xe3dcc6,0,5,3)}}
+  gkRow(K,lv,[[-900,720],[380,720]],1.3,60,12100,.65);gkRow(K,lv,[[1040,-420],[1040,560]],1.3,50,12300,.65);gkRow(K,lv,[[-1050,-560],[-1050,480]],1.1,50,12500,.65)}});
+
+// The Humber bank: South Humber Bank's three white chimneys in blue frames, and Immingham's fat chimney with a black top behind its cooling rows
+const HUMW=[[-330,-500],[-330,-250],[-330,230]];
+gkStation('humber','South Humber, Immingham & Killingholme',{
+ col:{pale:0xdcdde2,mid:0xcfd2d9,trim:0xeeeef0,cream:0xe6e4da,roof:0xd3d6da,blue:0x5f8fc0,blueD:0x35608f,blueL:0x9dbcd8,hood:0x86a9cc,foot:0x67737f},
+ Y:.4,wires:1,box:[-1290,1290,-1180,1140],
+ edge:[[-960,-820],[860,-820],[960,-640],[960,700],[-960,700]],lawn:[[-70,-40,120,1180],[-560,520,560,110]],
+ roads:[[42,[-1290,630],[-900,630],[900,630]],[34,[-880,630],[-880,-730],[-180,-730],[-180,630]],[34,[40,630],[40,-730],[890,-730],[890,630]]],
+ paint(c,b){b.soft('rgba(150,136,98,.7)',60,()=>c.fillRect(-1250,-1100,2500,170))},
+ stacks:[...HUMW.map(([x,z])=>[x+20,z,1000,48]),[430,-430,1286,122,2],[790,-430,1286,46]],trees:[[-1060,-300],[-1060,400],[-70,-600],[-70,300],[1060,-100],[1060,420],[-70,560]],
+ solids:[[-640,-375,340,430,330,0xdcdde2],[-640,220,340,280,330,0xdcdde2],...HUMW.map(([x,z])=>[x,z,180,190,400,0xb9c6d6]),[190,-430,170,220,300,0x9fb2c8],[640,-430,150,220,300,0x9fb2c8],[460,130,740,130,160,0xc4bfb0],[460,340,740,130,160,0xc4bfb0],[430,-180,560,130,170,0xc9cdd2],[740,520,200,90,84,0x3f5fa0],[250,520,170,80,78]],
+ lamps:[[-830,-500,0],[-830,100,0],[-500,580,-1],[-230,0,2],[90,-600,0],[90,0,0],[840,-200,2],[600,580,-1],[840,300,2]],
+ far(K){for(const[x,z]of HUMW)K.tube(x+20,390,z,48,48,610,0xeceeee,10,0,true);K.tube(430,0,-430,122,122,800,0xb3ad9f,12,0,true);K.tube(430,800,-430,122,122,416,0x26292f,12);K.tube(430,1216,-430,80,80,70,0xb9c1c2,10);K.tube(790,0,-430,46,46,1286,0xd2d7d6,10,0,true)},
+ draw(K,lv){const C=GKC,L=(...a)=>gkShed(K,lv,...a),W=[0xeceeee,0xe6e9ea,0xf1f2f1],B=[[26,C.foot],[110,0xc9ced8],[322,0xdedfe5]];
+  // South Humber Bank
+  for(const[z,d]of[[-375,430],[220,280]])K.turn(-640,z,0,()=>{if(!lv){K.wall(0,0,340,d,6,0,B);K.barrel(0,322,-d/2,d/2,172,40,6,C.roof,C.pale);K.block(0,0,-d*.1-d/2+30,210,250,60,C.mid,1,5,3)}
+    if(lv===1){for(const s of[-1,1])K.panes(s*170.6,240,0,d-60,24,Math.round(d/34),1,'x',z+s*7+500,s*.7);K.panes(0,80,d/2+.6,280,24,11,1,'z',z+510,.7);for(let i=0;i<4;i++)K.tube(-110+i*74,356,d*.2,9,9,18,C.steel,10);K.wash(0,30,d/2+6,300,230);gkVents(K,1,70,130,d/2+1,110,120)}});
+  for(const[x,z]of HUMW)K.turn(x,z,0,()=>{gkFrame(K,lv,{w:180,d:190,h:400,col:0x3f78b4,core:0xc3ccd6,nz:2,ny:5});gkStack(K,lv,20,0,48,1000,396,W);if(!lv)for(const a of[-1,1])for(const b of[-1,1])K.rod([20+a*66,404,b*66],[20+a*50,560,b*50],4,0x3f78b4,5);if(!lv)K.bar(20,560,0,112,8,112,0x3f78b4);if(!lv)K.block(-120,60,0,70,190,110,C.pale,1,5,3)});
+  L(-640,470,170,90,90,C.pale,C.roof,2);gkOffice(K,lv,-400,470,170,80,2,C.cream);gkCars(K,lv,-520,560,8);for(const z of[-60,10])K.turn(-560,z,0,()=>gkTank(K,lv,{r:34,h:86}));if(lv===1)K.pipe([[-330,40,-140],[-330,40,-40],[-250,40,-40],[-250,40,120]],10,0x4f86bd,24);
+  // Immingham: four flues in one concrete chimney, between two boiler frames, a slim silver chimney for the third turbine
+  K.turn(430,-430,0,()=>gkShaft(K,lv,122,1286,420,70,[0xb3ad9f,0xaaa496],1));
+  for(const[x,w]of[[190,170],[640,150]])K.turn(x,-430,0,()=>gkFrame(K,lv,{w,d:220,h:300,col:0x44587c,core:0xb5bec8,nz:2,ny:4}));
+  if(!lv)for(const s of[-1,1])K.block(424+s*140,110,-430,70,120,90,C.metal,0,8,3);
+  gkStack(K,lv,790,-430,46,1286,0);
+  K.turn(430,-180,0,()=>gkHall(K,lv,{w:560,d:130,h:170,rows:[[120,1,-250,250,16]],seed:44}));
+  if(lv===1){for(let j=0;j<4;j++)K.pipe([[110,190+j*22,-300+j*8],[430,190+j*22,-300+j*8],[720,190+j*22,-300+j*8]],8,[0xd8dcd9,0x8fa3a8,0xd8dcd9,0xc9a45a][j],16);for(let j=0;j<7;j++)K.bar(120+j*98,95,-300,6,190,40,0x44587c)}
+  for(const z of[130,340])K.turn(460,z,0,()=>gkFans(K,lv,{L:740,d:130,h:160,n:9,tub:56,body:0x5a5d5a,frame:0xc4bfb0,fan:0xb9b4a6}));
+  L(740,520,200,90,84,0x3f5fa0,0x4f70b0,2);gkOffice(K,lv,250,520,170,80,2,C.cream);gkCars(K,lv,440,520,6);for(const x of[300,560])K.turn(x,-610,0,()=>gkTrafo(K,lv,{w:88}));
+  gkRow(K,lv,[[-85,-690],[-85,540]],1.9,60,13100,.7);gkRow(K,lv,[[-1050,-640],[-1050,520]],1.2,50,13300,.65);gkRow(K,lv,[[1050,-560],[1050,560]],1.2,50,13500,.65)}});
+
+// West Burton B's three white units, each with its own cooling block, and Cottam's blue-grey boiler house, on the bank of the Trent
+const WBU=[-770,-480,-190];
+gkStation('westburton','West Burton & Cottam',{
+ col:{pale:0xe2e5e4,mid:0xd2d7d7,trim:0xf0f1ee,cream:0xe6e4da,roof:0xc9cecd,blue:0x9fb6c2,blueD:0x5b7584,blueL:0xc4d2d9,hood:0xb2c3cc},
+ Y:.5,bank:1,wires:1,facets:[-1000,1000,-900,930],box:[-1290,1290,-1180,1180],water:[[-1290,1290,950,1120]],
+ edge:[[-980,-720],[900,-720],[980,-560],[980,600],[-980,600]],lawn:[[60,-30,110,1080]],
+ roads:[[42,[-1290,545],[-940,545],[920,545]],[34,[-930,545],[-930,-640],[-30,-640],[-30,545]],[34,[150,545],[150,-640],[910,-640],[910,545]]],
+ paint(c,b){b.soft('rgba(118,144,72,.95)',30,()=>c.fillRect(-1290,810,2580,130));b.soft('rgba(206,186,84,.75)',50,()=>c.fillRect(-1250,-1130,1500,250))},
+ stacks:[...WBU.map(x=>[x+30,-20,1000,46]),[520,130,1071,50],[330,30,571,60]],trees:[[-1070,-300],[-1070,300],[60,-500],[60,300],[1070,0],[-500,740],[300,740]],
+ solids:[...WBU.flatMap(x=>[[x+30,-60,150,220,420,0xe2e5e4],[x,-330,220,280,300,0xe2e5e4],[x,270,220,300,190,0x8f9695]]),[690,60,240,300,540,0x9fb4bd],[690,-260,250,280,330,0xe0e4e4],[400,-230,200,260,250,0xa9bcc4],[560,370,620,130,190,0xb5b2a6],[240,-440,130,110,90,0xa5553f],[820,-520,130,110,84]],
+ lamps:[[-880,-400,0],[-880,120,0],[-630,-100,1],[-340,-100,1],[-80,300,2],[200,100,0],[860,250,2],[-500,495,-1],[500,495,-1]],
+ far(K){for(const x of WBU)K.tube(x+30,410,-20,46,46,590,0xcfd6d8,10,0,true);K.tube(520,0,130,50,50,1071,0xd2d7d6,10,0,true);K.tube(330,0,30,60,60,571,0xd2d7d6,10,0,true)},
+ draw(K,lv){const C=GKC,L=(...a)=>gkShed(K,lv,...a),B=h=>[[24,C.foot],[h*.4,0xd6dbdb],[h-8,0xe6e8e6]],S=h=>[[26,0x6d7f88],[h*.35,0x8ea5b0],[h*.7,0x9bb0b9],[h-8,0xa8bbc2]];
+  for(const x of WBU){
+   K.turn(x+30,-60,0,()=>{gkHouse(K,lv,{w:150,d:220,h:420,H:1000,r:46,cz:40,bands:B,seed:x+900})});if(!lv)K.block(x-72,0,-60,54,250,150,C.low,0,5,3);
+   K.turn(x,-330,0,()=>gkHall(K,lv,{w:220,d:280,h:300,rows:[[250,-1,-90,90,7],[90,-1,-90,90,7]],seed:x+950}));if(lv===1)for(const s of[-1,1])K.panes(x+s*110.6,220,-330,240,22,9,1,'x',x+s+990,s*.7);
+   K.turn(x-60,-505,0,()=>gkTrafo(K,lv,{w:84}));
+   // two short rows of big round fans on one block
+   for(const z of[195,345])K.turn(x,z,0,()=>gkFans(K,lv,{L:220,d:148,h:190,n:2,tub:62,body:0x737b7c,frame:0x9ba2a1,fan:0x7f8787}));
+   if(lv===1)K.pipe([[x-90,30,60],[x-90,30,90],[x-90,30,118]],14,0x9fb6c2,20)}
+  // Cottam: a stepped blue-grey house, silver chimneys of two heights
+  K.turn(690,60,0,()=>{if(!lv){K.wall(0,0,240,300,10,0,S(470));K.add(K.skin([[462,0,0,123,153,10],[474,0,0,123,153,10],[540,0,0,92,122,10],[546,0,0,88,118,9]]),0xb4c5cb);K.block(-140,0,40,50,330,120,0x8ea5b0,1,4,3)}
+    if(lv===1){for(const s of[-1,1]){K.bar(s*120.6,235,0,3,4,280,C.shade);gkVents(K,1,0,330,s*150,180,60,s)}for(let j=0;j<5;j++)K.tube(-60+j*30,546,-40,6,6,34,C.pipe,8);K.bar(60,44,151,60,86,4,0x3b6aa5);K.panes(-30,120,150.6,110,22,5,1,'z',61,.7);K.wash(0,30,157,220,240)}
+    if(lv===2)K.rail([[-86,547,-116],[86,547,-116],[86,547,116],[-86,547,116],[-86,547,-116]],14,C.yellow,46)});
+  gkStack(K,lv,520,130,50,1071,0);if(!lv){K.block(560,220,130,60,120,70,C.metal,0,6,3);K.block(420,60,30,150,130,90,C.metal,0,8,3)}
+  if(!lv){K.tube(330,0,30,66,70,90,C.steel,22);K.tube(330,90,30,70,60,40,C.metal,22,0,true);K.tube(330,130,30,60,60,441,C.metal,22,0,true);for(const y of[250,390,540])K.tube(330,y,30,63,63,6,C.shade,22,0,true);K.add(new THREE.CircleGeometry(58,22).rotateX(-Math.PI/2).translate(330,564,30),0x171b1e)}
+  if(lv===2){const P=[];for(let j=0;j<=14;j++)P.push([330+78*Math.cos(j*.4488),250,30+78*Math.sin(j*.4488)]);K.rail(P,15,C.yellow,40)}
+  K.turn(690,-260,0,()=>gkHall(K,lv,{w:250,d:280,h:330,rows:[[270,-1,-100,100,8]],seed:71}));K.turn(400,-230,0,()=>{if(!lv){K.wall(0,0,200,260,6,0,S(250));K.block(0,246,0,206,9,266,0xb4c5cb,2,6,3)}if(lv===1){K.panes(-100.6,180,0,210,22,8,1,'x',66,-.7);K.panes(0,190,-130.6,160,22,6,1,'z',67,-.7)}});
+  K.turn(400,-425,0,()=>gkTrafo(K,lv,{w:88}));K.turn(560,370,0,()=>gkFans(K,lv,{L:620,d:130,h:190,n:8,body:0x5d5f58,frame:0xb5b2a6,fan:0xa7a497}));
+  L(240,-440,130,110,90,C.brick,C.cream,1,-1);L(820,-520,130,110,84,0x4f7fa8,0x6b95b5,1);for(const z of[-60,20])K.turn(850,z,0,()=>gkTank(K,lv,{r:30,h:90}));
+  gkCars(K,lv,-560,480,9);gkCars(K,lv,420,480,8);gkOffice(K,lv,-830,-560,120,80,2,C.cream);
+  if(!lv){gkReeds(K,50,-1200,1200,900,945,[0x8f9b58,0xa8a066,0x7d8f52]);gkReeds(K,36,-1200,1200,1125,1165,[0x8f9b58,0xa8a066,0x7d8f52])}
+  gkRow(K,lv,[[60,-600],[60,470]],1.8,50,14100,.7);gkRow(K,lv,[[-1070,-560],[-1070,460]],1.2,50,14300,.65);gkRow(K,lv,[[-900,700],[860,700]],1.2,60,14500,.6)}});
+
+// Spalding's long white hall with two dark chimneys and a big raised cooler, and Sutton Bridge with its red-framed boilers beside the River Nene
+gkStation('spalding','Spalding & Sutton Bridge',{
+ col:{pale:0xdfe5e8,mid:0xc2d0d6,trim:0xf0f1ee,cream:0xe8e2cf,roof:0xd9dddb,blue:0x84b2c4,blueD:0x487c92,blueL:0xb4d2dc,hood:0x8fbccd},
+ Y:.42,bank:1,wires:1,facets:[-1000,1000,-900,930],box:[-1290,1290,-1180,1180],water:[[-1290,1290,950,1115]],
+ edge:[[-980,-800],[640,-800],[930,-520],[980,-300],[980,596],[-980,596]],lawn:[[-90,-60,110,1180]],
+ roads:[[42,[-1290,545],[-940,545],[920,545]],[34,[-930,545],[-930,-740],[-180,-740],[-180,545]],[34,[0,545],[0,-740],[600,-740],[860,-500],[920,-260],[920,545]]],
+ paint(c,b){b.soft('rgba(118,144,72,.95)',30,()=>c.fillRect(-1290,810,2580,130));b.soft('rgba(134,104,74,.75)',40,()=>c.fillRect(-1250,-1130,2500,190))},
+ stacks:[[-660,-40,1114,46],[-430,-40,1114,46],[190,-330,1071,50],[190,-20,1071,50]],trees:[[-1070,-400],[-1070,200],[-90,-500],[-90,300],[1070,-200],[1070,400],[-500,740]],
+ solids:[[-550,238,640,190,330,0xdfe5e8],[-640,30,170,200,300,0xb9c6cb],[-410,30,170,200,300,0xb9c6cb],[-550,-420,620,400,300,0xa3abad],[170,-300,200,230,330,0xd9d2c8],[170,10,200,230,330,0xd9d2c8],[470,-150,340,420,280,0xe8e2cf],[610,290,440,300,300,0xe9eae6],[740,-330,150,180,120,0xe8e2cf],[-520,440,170,80,78],[190,330,150,110,84]],
+ lamps:[[-880,-400,0],[-880,200,0],[-230,-300,2],[-230,150,2],[50,-450,0],[50,150,0],[-700,495,-1],[300,495,-1],[870,-100,2]],
+ far(K){for(const x of[-660,-430])K.tube(x,290,-40,46,46,824,0x6d777c,10,0,true);for(const z of[-330,-20])K.tube(190,320,z,50,50,751,0xe6e4da,10,0,true)},
+ draw(K,lv){const C=GKC,L=(...a)=>gkShed(K,lv,...a),R=0xb23a34;
+  // Spalding
+  K.turn(-550,238,0,()=>{if(!lv){K.wall(0,0,640,190,6,0,[[60,0x7fa9b8],[150,0xc9d6dc],[322,0xe4e9ea]]);K.barrel(0,322,-95,95,322,34,6,C.roof,C.pale)}
+    if(lv===1){K.panes(0,100,95.6,560,28,20,1,'z',81,.75);K.panes(0,270,95.6,560,20,20,1,'z',85,.5);for(let i=0;i<6;i++)K.bar(-260+i*104,170,97,5,280,4,C.mid);K.wash(0,30,101,600,240)}});
+  for(const x of[-640,-410])K.turn(x,30,0,()=>{gkFrame(K,lv,{w:170,d:200,h:300,col:0x7d898e,core:0xb9c6cb,nz:2,ny:4});gkStack(K,lv,-20,-70,46,1114,296,[0x747e83,0x6b757a,0x7b858a]);if(!lv)K.block(100,0,20,40,230,90,0x9fc3d1,1,4,3)});
+  K.turn(-550,-420,0,()=>gkCooler(K,lv,{w:620,d:400,h:170,nx:6,nz:5,wall:130,col:0xa3abad,duct:16}));
+  for(const x of[-740,-550,-360])K.turn(x,393,Math.PI,()=>gkTrafo(K,lv,{w:80}));gkOffice(K,lv,-520,460,170,64,2,C.cream);gkCars(K,lv,-760,480,6);
+  // Sutton Bridge
+  for(const z of[-300,10])K.turn(170,z,0,()=>{gkFrame(K,lv,{w:200,d:230,h:330,col:R,core:0xddd6cc,nx:3,nz:3,ny:4});gkStack(K,lv,20,-30,50,1071,326,[0xe9e7de,0xe2e0d6,0xeeece4]);if(!lv)K.block(130,30,20,60,190,120,C.cream,1,5,3)});
+  K.turn(470,-150,0,()=>{if(!lv){K.wall(0,0,340,420,6,0,[[26,C.foot],[90,0xd9d3c1],[262,0xebe6d6]]);K.barrel(0,262,-210,210,172,34,6,0xe6e4da,C.cream);for(const z of[-120,60])K.block(-150,150,z,70,90,110,0xd3cdbc,0,4,3)}
+    if(lv===1){for(const s of[-1,1]){K.panes(0,200,s*210.6,280,22,10,1,'z',91+s,s*.7);K.panes(s*170.6,90,0,380,24,14,1,'x',95+s,s*.7)}K.wash(0,30,216,300,220)}});
+  K.turn(610,290,0,()=>gkCooler(K,lv,{w:440,d:300,h:170,nx:5,nz:4,wall:130,col:0xe9eae6,duct:0}));if(!lv)K.add(new THREE.CylinderGeometry(24,24,150,12).rotateX(Math.PI/2).translate(520,310,80),C.metal);
+  L(740,-330,150,180,120,C.cream,0xc58d5a,2);L(190,330,150,110,84,C.cream,0xc58d5a,2);for(const x of[330,450,570])K.turn(x,-470,0,()=>gkTrafo(K,lv,{w:80}));for(const x of[300,370])K.turn(x,190,0,()=>gkTank(K,lv,{r:30,h:104}));gkCars(K,lv,330,480,7);gkYard(K,lv,320,-640,500,130,4,1);
+  if(!lv){gkReeds(K,50,-1200,1200,900,945,[0x8f9b58,0xb0a468,0x7d8f52]);gkReeds(K,36,-1200,1200,1120,1160,[0x8f9b58,0xb0a468,0x7d8f52])}
+  gkRow(K,lv,[[-90,-690],[-90,470]],1.8,50,15100,.7);gkRow(K,lv,[[-1070,-660],[-1070,460]],1.2,50,15300,.65);gkRow(K,lv,[[1070,-560],[1070,520]],1.2,50,15500,.65);gkRow(K,lv,[[-880,700],[860,700]],1.1,60,15700,.55)}});
+
+// Damhead Creek's long hall, two silver boilers and dark grey cooler on legs, and Medway's grey hall with a slate foot behind its switchyard. `half` turns this plot round, so the low parts, on the -z side, face south
+gkStation('damhead','Damhead Creek & Medway',{
+ col:{pale:0xd3d8d9,mid:0xbcc4c6,trim:0xe9ebea,cream:0xe6e4da,roof:0xc3c9ca,blue:0x8fa3b2,blueD:0x55697a,blueL:0xbccad4,hood:0xe6e9e8},
+ Y:.48,half:1,bank:2,wires:1,box:[-1290,1290,-1180,1140],
+ edge:[[-960,-700],[960,-700],[960,590],[-960,590]],lawn:[[0,-70,110,1100]],
+ roads:[[42,[-1290,-630],[-900,-630],[900,-630]],[34,[-910,-630],[-910,535],[-90,535],[-90,-630]],[34,[90,-630],[90,535],[910,535],[910,-630]]],
+ paint(c,b){b.soft('rgba(150,150,96,.7)',60,()=>c.fillRect(-1250,-1050,2500,190))},
+ stacks:[[-640,50,1071,46],[-400,50,1071,46],[330,40,929,48],[620,40,929,48]],trees:[[-1050,-400],[-1050,200],[0,-450],[0,300],[1050,-300],[1050,300],[-500,-800]],
+ solids:[[-510,300,680,200,300,0xd3d8d9],[-640,80,150,210,360,0xb9c2c5],[-400,80,150,210,360,0xb9c2c5],[-520,-330,500,400,330,0x5f676b],[480,310,640,200,340,0xd3d8d9],[330,70,170,220,330,0xe6e9e8],[620,70,170,220,330,0xe6e9e8],[820,-20,110,330,130,0xc9ccc6],[-190,-150,110,90,84],[190,-150,90,130,74]],
+ lamps:[[-870,-300,0],[-870,200,0],[-130,-450,2],[-130,150,2],[130,-400,0],[130,200,0],[-600,-585,1],[500,-585,1],[870,-350,2]],
+ far(K){for(const x of[-640,-400])K.tube(x,350,50,46,46,721,0xd2d7d6,10,0,true);for(const x of[330,620])K.tube(x,320,40,48,48,609,0xe4e7e6,10,0,true)},
+ draw(K,lv){const C=GKC,L=(...a)=>gkShed(K,lv,...a),B=h=>[[24,C.foot],[h*.5,0xaeb8bc],[h-8,0xc3cbce]],M=h=>[[26,0x5b6b7a],[h*.32,0x71828f],[h-8,0xdde1e1]];
+  // Damhead Creek
+  K.turn(-510,300,0,()=>{if(!lv){K.wall(0,0,680,200,6,0,[[26,C.foot],[90,0xa9b3b8],[296,0xd9ddde]]);K.block(0,292,0,686,9,206,C.trim,2,6,3);for(const x of[-240,0,240])K.block(x,300,0,150,14,90,C.roof,0,4,3)}
+    if(lv===1){for(const s of[-1,1])K.panes(0,200,s*100.6,600,24,20,1,'z',101+s,s*.7);K.panes(0,80,100.6,560,24,18,1,'z',104,.7);K.wash(0,30,106,620,220)}});
+  for(const x of[-640,-400])K.turn(x,80,0,()=>gkHouse(K,lv,{w:150,d:210,h:360,H:1071,r:46,cz:-30,bands:B,seed:x+2000,top:'front'}));
+  K.turn(-520,-330,0,()=>gkCooler(K,lv,{w:500,d:400,h:190,nx:5,nz:4,wall:140,col:0x5f676b,duct:0}));if(!lv)for(const x of[-640,-400]){K.tube(x,0,-95,24,24,220,C.metal,14)}
+  L(-190,-150,110,90,84,C.pale,C.roof,1,-1);for(const x of[-760,-520,-280])K.turn(x,440,0,()=>gkTrafo(K,lv,{w:80}));gkCars(K,lv,-330,-580,7);
+  // Medway
+  K.turn(480,310,0,()=>{if(!lv){K.wall(0,0,640,200,6,0,[[26,0x4f5f6d],[120,0x71828f],[336,0xdde1e1]]);K.block(0,332,0,646,9,206,C.trim,2,6,3)}if(lv===1){for(const s of[-1,1])K.panes(0,230,s*100.6,560,24,18,1,'z',111+s,s*.7);K.wash(0,30,106,580,230)}});
+  for(const x of[330,620])K.turn(x,70,0,()=>{gkHouse(K,lv,{w:170,d:220,h:330,H:929,r:48,cz:-30,bands:M,seed:x+2100,tone:[0xdadfde,0xe7eae9]});if(lv===1)for(let i=0;i<8;i++)for(const s of[-1,1])K.bar(0,130+i*22,s*112,150,9,8,0xf0f2f1)});
+  K.turn(820,-20,Math.PI/2,()=>gkFans(K,lv,{L:330,d:110,h:130,n:4,body:0x5c6467,frame:0xc9ccc6,fan:0xb3b7b2}));gkYard(K,lv,480,-300,620,250,5,2);for(const x of[380,560])K.turn(x,-110,Math.PI,()=>gkTrafo(K,lv,{w:88}));
+  gkOffice(K,lv,190,-150,90,130,2,C.cream);gkCars(K,lv,480,-560,8);for(const z of[-390,-310])K.turn(-190,z,0,()=>gkTank(K,lv,{r:30,h:90}));
+  gkRow(K,lv,[[0,-590],[0,450]],1.8,50,16100,.7);gkRow(K,lv,[[-1050,-560],[-1050,460]],1.2,50,16300,.65);gkRow(K,lv,[[1050,-560],[1050,460]],1.2,50,16500,.65);gkRow(K,lv,[[-880,-790],[880,-790]],1.1,60,16700,.55)}});
+
+// The Lea Valley: Rye House's three silver chimneys on yellow frames above a cream hall, a white cooler with blue pipes, and Enfield's single chimney beside a two-tone block
+gkStation('ryehouse','Rye House & Enfield',{
+ col:{pale:0xe9e2cd,mid:0xd6cdb4,trim:0xf3efe2,cream:0xf0ead8,roof:0xd8d5c8,blue:0x5fa0cf,blueD:0x2f6e9e,blueL:0x9cc4de,hood:0xe0dac6},
+ Y:.48,bank:1,wires:1,box:[-1290,1290,-1180,1180],water:[[-1290,1290,950,1115]],
+ edge:[[-960,-700],[960,-700],[960,600],[-960,600]],lawn:[[60,-60,110,1120]],
+ roads:[[42,[-1290,545],[-900,545],[900,545]],[34,[-910,545],[-910,-640],[-30,-640],[-30,545]],[34,[150,545],[150,-640],[910,-640],[910,545]]],
+ paint(c,b){b.soft('rgba(96,134,64,.95)',30,()=>c.fillRect(-1290,790,2580,150));b.soft('rgba(88,124,60,.7)',60,()=>c.fillRect(-1250,-1050,2500,200))},
+ stacks:[[-730,250,829,46],[-500,250,829,46],[-270,250,829,46],[330,40,929,54]],trees:[[-1060,-300],[-1060,300],[60,-450],[60,250],[1060,0],[-500,740],[500,740]],
+ solids:[[-500,260,700,230,330,0xe9e2cd],[-480,-330,600,400,330,0xf0ead8],[-810,0,90,90,130,0xd2d7d6],[-690,0,90,90,130,0xd2d7d6],[-570,0,90,90,130,0xd2d7d6],[560,60,280,300,430,0xcfc6a8],[660,340,380,150,220,0xe0d8bd],[640,-390,400,340,310,0xe4dcc4],[330,-250,110,130,84],[-350,430,150,64,70]],
+ lamps:[[-870,-300,0],[-870,200,0],[-70,-400,2],[-70,100,2],[190,-450,0],[190,250,0],[-600,500,-1],[600,500,-1],[870,0,2]],
+ far(K){for(const x of[-730,-500,-270]){K.tube(x,420,250,46,46,409,0xc9cfcf,10,0,true);K.bar(x,375,250,96,90,96,0xd9ae2c)}K.tube(330,0,40,54,54,929,0xdcdcd4,10,0,true)},
+ draw(K,lv){const C=GKC,L=(...a)=>gkShed(K,lv,...a),Y=0xe3b42c,T=[[26,0x8d8262],[190,0xa89d7a],[422,0xe0d8bd]];
+  // Rye House
+  K.turn(-500,260,0,()=>{if(!lv){K.wall(0,0,700,230,6,0,[[26,0xc9bfa3],[110,0xded5bc],[326,0xeee7d3]]);K.block(0,322,0,706,9,236,C.trim,2,6,3);K.block(0,0,140,560,150,60,0xe6deca,1,4,3)}
+    if(lv===1){K.panes(0,230,115.6,620,24,20,1,'z',121,.75);K.panes(0,100,170.6,500,22,16,1,'z',124,.7);K.wash(0,30,176,600,200);for(let i=0;i<4;i++)K.tube(-300+i*200,330,70,9,9,20,C.steel,10)}});
+  for(const x of[-730,-500,-270]){gkStack(K,lv,x,250,46,829,420);if(!lv){for(const a of[-1,1])for(const b of[-1,1])K.rod([x+a*62,328,250+b*62],[x+a*46,424,250+b*46],5,Y,5);K.bar(x,424,250,112,9,112,Y);K.bar(x,372,250,122,6,122,Y);K.tube(x,326,250,40,46,100,C.metal,16)}
+   if(lv===1)for(const b of[-1,1]){K.rod([x-60,332,250+b*62],[x+52,420,250+b*48],3,Y,4);K.rod([x+60,332,250+b*62],[x-52,420,250+b*48],3,Y,4)}}
+  K.turn(-480,-330,0,()=>gkCooler(K,lv,{w:600,d:400,h:190,nx:6,nz:4,wall:140,col:0xf0ead8,duct:0}));
+  if(!lv)for(let i=0;i<7;i++){const x=-720+i*80;K.tube(x,0,-104,20,20,250,C.blue,12);K.bar(x,250,-118,34,26,60,C.blueD)}
+  for(const x of[-810,-690,-570])K.turn(x,0,0,()=>gkTank(K,lv,{r:44,h:130}));gkOffice(K,lv,-350,460,150,64,2,C.cream);gkCars(K,lv,-640,490,7);for(const x of[-370,-230])K.turn(x,60,0,()=>gkTrafo(K,lv,{w:84}));
+  // Enfield
+  K.turn(560,60,0,()=>{if(!lv){K.wall(0,0,280,300,8,0,T);K.block(0,418,0,288,10,308,C.trim,2,6,3);K.block(40,426,-40,120,34,120,0xcfc6a8,0,5,3);K.block(-120,0,60,70,330,120,0xcfc6a8,1,5,3)}
+    if(lv===1){K.panes(0,300,150.6,220,24,8,1,'z',131,.7);gkVents(K,1,40,60,150.6,120,90);for(let j=0;j<4;j++)K.tube(-20+j*34,428,60,7,7,30,C.pipe,8);K.wash(0,30,157,240,230)}
+    if(lv===2)K.rail([[-134,429,-144],[134,429,-144],[134,429,144],[-134,429,144],[-134,429,-144]],14,C.yellow,54)});
+  gkStack(K,lv,330,40,54,929,0,[0xd6d6ce,0xdfdfd7,0xcfd0c9]);if(!lv)K.block(410,200,40,90,130,80,C.metal,0,6,3);
+  K.turn(660,340,0,()=>gkHall(K,lv,{w:380,d:150,h:220,rows:[[150,1,-160,160,10]],seed:141}));K.turn(640,-390,0,()=>gkCooler(K,lv,{w:400,d:340,h:180,nx:4,nz:4,wall:130,col:0xe4dcc4,duct:0}));if(!lv)K.add(new THREE.CylinderGeometry(24,24,130,12).rotateX(Math.PI/2).translate(620,250,-155),C.metal);
+  L(330,-250,110,130,84,0xb8ad8a,C.roof,1);for(const z of[-90,-20])K.turn(830,z,0,()=>gkTank(K,lv,{r:30,h:100}));K.turn(320,330,0,()=>gkTrafo(K,lv,{w:88}));gkCars(K,lv,460,480,7);
+  if(!lv){gkReeds(K,60,-1200,1200,900,945,[0x8f9b58,0xa8a066,0x6f8a48]);gkReeds(K,36,-1200,1200,1120,1160,[0x8f9b58,0xa8a066,0x6f8a48])}
+  gkRow(K,lv,[[60,-590],[60,470]],1.8,50,17100,.75);gkRow(K,lv,[[-1060,-560],[-1060,480]],1.7,60,17300,.8);gkRow(K,lv,[[1060,-560],[1060,480]],1.5,60,17500,.75);gkRow(K,lv,[[-900,720],[900,720]],2,70,17700,.75)}});
+
+// Rocksavage's two chimneys wound with spiral ribs, open boilers and long row of white fans above the canal, and Carrington's two matching units
+gkStation('rocksavage','Rocksavage & Carrington',{
+ col:{pale:0xe2e5e3,mid:0xcdd3d2,trim:0xf1f2ef,cream:0xe8e4d8,roof:0xc6cccc,blue:0x8fb0c0,blueD:0x4d7487,blueL:0xbfd3db,hood:0xdfe4e3},
+ Y:.42,bank:1,wires:1,box:[-1290,1290,-1180,1180],water:[[-1290,1290,950,1115]],
+ edge:[[-980,-680],[960,-680],[960,600],[-980,600]],lawn:[[20,-50,110,1100]],
+ roads:[[42,[-1290,545],[-940,545],[900,545]],[34,[-930,545],[-930,-620],[-70,-620],[-70,545]],[34,[110,545],[110,-620],[910,-620],[910,545]]],
+ paint(c,b){b.soft('rgba(118,144,72,.95)',30,()=>c.fillRect(-1290,790,2580,150));b.soft('rgba(140,140,92,.7)',60,()=>c.fillRect(-1250,-1050,2500,200))},
+ stacks:[[-700,-60,1000,48],[-300,-60,1000,48],[290,120,1071,48],[600,120,1071,48]],trees:[[-1070,-300],[-1070,300],[20,-450],[20,250],[1060,0],[-500,740],[500,740]],
+ solids:[[-700,-90,170,230,320,0xc3cacb],[-300,-90,170,230,320,0xc3cacb],[-500,-430,640,170,210,0xd6dad8],[-500,330,770,170,190,0xe2e5e3],[290,70,180,260,400,0xb7c0c4],[600,70,180,260,400,0xb7c0c4],[290,-260,200,340,320,0xd3d8d8],[600,-260,200,340,320,0xd3d8d8],[810,-60,110,700,150,0xc2c6c3],[-500,-60,110,110,110,0xb9bfc0],[440,400,200,90,84]],
+ lamps:[[-890,-350,0],[-890,150,0],[-110,-300,2],[-110,200,2],[150,-450,0],[150,250,0],[-500,490,-1],[600,490,-1],[445,-100,1]],
+ far(K){for(const x of[-700,-300])K.tube(x,310,-60,48,48,690,0xe2e5e2,10,0,true);for(const x of[290,600])K.tube(x,390,120,48,48,681,0xcfd5d6,10,0,true)},
+ draw(K,lv){const C=GKC,L=(...a)=>gkShed(K,lv,...a),W=[0xe2e5e2,0xeceeeb,0xd9dddb],B=h=>[[26,0x5f7077],[h*.3,0x9aa9af],[h-8,0xbcc5c8]];
+  // Rocksavage
+  for(const x of[-700,-300])K.turn(x,-90,0,()=>{gkFrame(K,lv,{w:170,d:230,h:320,col:0x8d979b,core:0xd5dad9,nz:3,ny:4});gkStack(K,lv,0,30,48,1000,316,W);
+    if(!lv){for(let k=0;k<3;k++){const P=[];for(let i=0;i<=26;i++){const a=k*2.094+i*.42;P.push([50*Math.cos(a),500+i*13.4,30+50*Math.sin(a)])}K.pipe(P,4.5,0xf4f5f2,52)}K.block(-110,40,10,50,170,120,0xd5dad9,0,4,3)}});
+  K.turn(-500,-430,0,()=>gkHall(K,lv,{w:640,d:170,h:210,rows:[[150,1,-290,290,18],[150,-1,-290,290,18]],seed:151}));
+  K.turn(-500,330,0,()=>gkFans(K,lv,{L:770,d:170,h:190,n:12,tub:56,body:0x8a9293,frame:0xeff0ec,fan:0xe6e8e4}));
+  if(!lv)for(const z of[60,130])K.add(new THREE.CylinderGeometry(24,24,160,14).rotateZ(Math.PI/2).translate(-500,40,z),0xf1f2ef);
+  if(lv===1){for(let j=0;j<4;j++)K.pipe([[-840,130+j*20,-250+j*7],[-500,130+j*20,-250+j*7],[-160,130+j*20,-250+j*7]],8,[0xd8dcd9,0x8fb0c0,0xd8dcd9,0xc9a45a][j],16);for(let j=0;j<8;j++)K.bar(-830+j*95,65,-240,6,130,40,0x8d979b)}
+  K.turn(-500,-60,0,()=>{gkTank(K,lv,{r:44,h:110})});for(const x of[-620,-420])K.turn(x,-540,Math.PI,()=>gkTrafo(K,lv,{w:80}));gkCars(K,lv,-300,480,8);
+  // Carrington: two matching units side by side
+  for(const x of[290,600]){K.turn(x,70,0,()=>gkHouse(K,lv,{w:180,d:260,h:400,H:1071,r:48,cz:50,bands:B,seed:x+2200}));
+   K.turn(x,-260,0,()=>gkHall(K,lv,{w:200,d:340,h:320,rows:[[260,-1,-80,80,6],[90,-1,-80,80,6]],seed:x+2300}));if(lv===1)for(const s of[-1,1])K.panes(x+s*100.6,230,-260,290,22,11,1,'x',x+s+2400,s*.7);K.turn(x-40,-480,0,()=>gkTrafo(K,lv,{w:88}));
+   if(!lv){K.block(x-108,0,60,36,220,150,0xd3d8d8,0,4,3)}}
+  K.turn(810,-60,Math.PI/2,()=>gkFans(K,lv,{L:700,d:110,h:150,n:10,body:0x626a6c,frame:0xc2c6c3,fan:0xaeb3b0}));
+  gkOffice(K,lv,440,400,200,90,2,C.cream);gkCars(K,lv,640,480,8);for(const z of[310,390])K.turn(760,z,0,()=>gkTank(K,lv,{r:32,h:96}));
+  if(!lv){gkReeds(K,50,-1200,1200,900,945,[0x8f9b58,0xa8a066,0x7d8f52]);gkReeds(K,36,-1200,1200,1120,1160,[0x8f9b58,0xa8a066,0x7d8f52])}
+  gkRow(K,lv,[[20,-560],[20,470]],1.8,50,18100,.7);gkRow(K,lv,[[-1070,-560],[-1070,480]],1.2,50,18300,.65);gkRow(K,lv,[[1060,-560],[1060,480]],1.2,50,18500,.65);gkRow(K,lv,[[-900,720],[900,720]],1.3,60,18700,.6)}});

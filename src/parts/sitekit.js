@@ -42,6 +42,7 @@ PAINT.most=2400;PAINT.least=300;PAINT.soft=300;
 // hand new models to the graphics chip one a frame while they're still out of sight: a stand-in that draws none of its triangles sends the
 // shapes, pictures and shaders over, so that nothing is left to do when the real one is shown
 async function stepWarm(roots){if(CEL.on)celFlag();if(LP.on)lpFlat(true);const out=[],L=[];for(const r of roots)r.traverse(o=>{if(o.isMesh)L.push(o)});
+ for(const{material:m}of L)if((m.isMeshStandardMaterial||m.isMeshBasicMaterial)&&m.fog!==false&&m.blending===THREE.NormalBlending)hfPatch(m);// the same low haze as everything round them, or they stand out in fog
  for(const o of L){const w=new THREE.Mesh(o.geometry,o.material);w.frustumCulled=false;w.castShadow=o.castShadow;w.receiveShadow=o.receiveShadow;w.renderOrder=o.renderOrder;w.userData.warm=1;o.geometry.setDrawRange(0,0);scene.add(w);out.push(w);await stepFrame()}
  await stepFrame();for(const w of out){scene.remove(w);w.geometry.setDrawRange(0,Infinity)}}
 

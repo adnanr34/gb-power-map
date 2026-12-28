@@ -1,20 +1,46 @@
 /* ---------- performance: one mesh per station type and material, batched lines, steam particles, adaptive quality ---------- */
 // merge meshes (already placed in the world) into one geometry with position and normal
-function mergeList(list){const parts=list.map(o=>{const ge=o.geometry.index?o.geometry.toNonIndexed():o.geometry.clone();if(!ge.attributes.normal)ge.computeVertexNormals();ge.applyMatrix4(o.matrixWorld);return ge});
- const n=parts.reduce((a,q)=>a+q.attributes.position.count,0),pos=new Float32Array(n*3),nor=new Float32Array(n*3);let off=0;
- for(const q of parts){const P=q.attributes.position,N=q.attributes.normal,c=P.count;for(let i=0;i<c;i++){const j=(off+i)*3;pos[j]=P.getX(i);pos[j+1]=P.getY(i);pos[j+2]=P.getZ(i);nor[j]=N.getX(i);nor[j+1]=N.getY(i);nor[j+2]=N.getZ(i)}off+=c;q.dispose()}
- const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('normal',new THREE.BufferAttribute(nor,3));geo.computeBoundingSphere();
+function mergeList(list){const parts=list.map(o=>shareCorners(o.geometry)),n=parts.reduce((a,g)=>a+g.attributes.position.count,0),m=parts.reduce((a,g)=>a+g.index.count,0);
+ const pos=new Float32Array(n*3),nor=new Float32Array(n*3),ix=new(n<65536?Uint16Array:Uint32Array)(m),v=new THREE.Vector3(),N3=new THREE.Matrix3();let off=0,q=0;
+ parts.forEach((g,k)=>{const P=g.attributes.position,N=g.attributes.normal,X=g.index.array,W=list[k].matrixWorld,c=P.count;N3.getNormalMatrix(W);
+  for(let i=0;i<c;i++){const j=(off+i)*3;v.fromBufferAttribute(P,i).applyMatrix4(W);pos[j]=v.x;pos[j+1]=v.y;pos[j+2]=v.z;v.fromBufferAttribute(N,i).applyNormalMatrix(N3);nor[j]=v.x;nor[j+1]=v.y;nor[j+2]=v.z}
+  for(let i=0;i<X.length;i++)ix[q++]=X[i]+off;off+=c});
+ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('normal',new THREE.BufferAttribute(nor,3));geo.setIndex(new THREE.BufferAttribute(ix,1));geo.computeBoundingSphere();
  const f=list[0],mm=new THREE.Mesh(geo,f.material);mm.castShadow=f.castShadow;mm.receiveShadow=f.receiveShadow;mm.renderOrder=f.renderOrder;return mm}
+// Triangles that meet at a smooth corner each kept their own copy of it. Keep each different corner once, with a list of which triangles use it: the same
+// shapes in about half the memory, and the chip works out each corner once. A shape used many times is only looked through once
+const SHARED=new WeakMap();
+function shareCorners(g){if(!g.attributes.normal)(g=g.clone()).computeVertexNormals();if(g.index)return g;let out=SHARED.get(g);if(out)return out;
+ const P=new Uint32Array(Float32Array.from(g.attributes.position.array).buffer),N=new Uint32Array(Float32Array.from(g.attributes.normal.array).buffer),n=P.length/3;let size=64;while(size<n*2)size*=2;
+ const H=new Int32Array(size).fill(-1),at=new Uint32Array(n),ix=new Uint32Array(n);let c=0;
+ for(let i=0;i<n;i++){const j=i*3;let h=Math.imul(P[j],73856093)^Math.imul(P[j+1],19349663)^Math.imul(P[j+2],83492791)^Math.imul(N[j],2654435761)^Math.imul(N[j+1],1597334677)^Math.imul(N[j+2],3812015801);h=(h^h>>>15)&size-1;
+  for(;;h=h+1&size-1){const e=H[h];if(e<0){H[h]=c;at[c]=i;ix[i]=c++;break}const a=at[e]*3;if(P[a]===P[j]&&P[a+1]===P[j+1]&&P[a+2]===P[j+2]&&N[a]===N[j]&&N[a+1]===N[j+1]&&N[a+2]===N[j+2]){ix[i]=e;break}}}
+ const p=new Float32Array(c*3),m=new Float32Array(c*3),A=g.attributes.position.array,B=g.attributes.normal.array;for(let i=0;i<c;i++)for(let k=0,a=at[i]*3;k<3;k++){p[i*3+k]=A[a+k];m[i*3+k]=B[a+k]}
+ out=new THREE.BufferGeometry();out.setAttribute('position',new THREE.BufferAttribute(p,3));out.setAttribute('normal',new THREE.BufferAttribute(m,3));out.setIndex(new THREE.BufferAttribute(c<65536?Uint16Array.from(ix):ix,1));SHARED.set(g,out);return out}
 // surface directions were half of all the models' memory: 16-bit numbers hold them finely enough, in 8 bytes a point (phones like multiples of 4), not 12.
 // Only for finished meshes: anything that reads or merges the shape afterwards would see whole numbers
-function packNormals(g){const a=g.attributes.normal.array,o=new Int16Array(a.length/3*4);for(let i=0,j=0;i<a.length;i+=3,j+=4){o[j]=Math.round(a[i]*32767);o[j+1]=Math.round(a[i+1]*32767);o[j+2]=Math.round(a[i+2]*32767)}g.setAttribute('normal',new THREE.BufferAttribute(o,4,true));return g}
-// every station of one type shares one mesh per material; the type toggles show or hide the whole group
+function packNormals(g){if(!g.index&&!g.attributes.color)g=shareCorners(g);const a=g.attributes.normal.array,o=new Int16Array(a.length/3*4);for(let i=0,j=0;i<a.length;i+=3,j+=4){o[j]=Math.round(a[i]*32767);o[j+1]=Math.round(a[i+1]*32767);o[j+2]=Math.round(a[i+2]*32767)}g.setAttribute('normal',new THREE.BufferAttribute(o,4,true));return g}
+// Plain paints differ only in colour, shine and reflection, so models in many paints can be one mesh with a table of paints. Each point's place in the
+// table sits in the spare fourth number of its packed surface direction, so it costs no memory. `palSync` passes on a change of colour (srcPal).
+const PALS=[],PMAX=56;
+const plainPaint=m=>m.isMeshStandardMaterial&&!m.transparent&&m.side===THREE.FrontSide&&!m.map&&!m.vertexColors&&!m.emissive.getHex()&&(m.onBeforeCompile===THREE.Material.prototype.onBeforeCompile);
+function paintTable(paints){const f=paints[0],m=new THREE.MeshStandardMaterial({color:0xffffff,roughness:1,metalness:f.metalness,flatShading:f.flatShading}),T=Array.from({length:PMAX},()=>new THREE.Vector4()),E=new Float32Array(PMAX);
+ m.onBeforeCompile=sh=>{sh.uniforms.uPal={value:T};sh.uniforms.uPalE={value:E};
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute float pal;uniform vec4 uPal[56];uniform float uPalE[56];varying vec4 vPal;varying float vPalE;').replace('#include <begin_vertex>','#include <begin_vertex>\nint pi=int(pal+.5);vPal=uPal[pi];vPalE=uPalE[pi];');
+  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec4 vPal;varying float vPalE;').replace('#include <color_fragment>','diffuseColor.rgb*=vPal.rgb;').replace('#include <roughnessmap_fragment>','float roughnessFactor=vPal.a;')
+   .replace('#include <envmap_physical_pars_fragment>',THREE.ShaderChunk.envmap_physical_pars_fragment.replace(/envMapIntensity/g,'vPalE'))};
+ PALS.push([paints,T,E]);return m}
+function palSync(){for(const[P,T,E]of PALS)P.forEach((m,i)=>{T[i].set(m.color.r,m.color.g,m.color.b,m.roughness);E[i]=m.envMapIntensity})}
+// every station of one type shares one mesh for the plain paints and one for each special material; the type toggles show or hide the whole group
 const TG={};
-function mergeByType(){const B={};
+function mergeByType(){const B={},seen={},page=(t,M)=>{const L=seen[t]=seen[t]||new Map();if(!L.has(M))L.set(M,L.size);return Math.floor(L.get(M)/PMAX)};// a table holds PMAX paints; more start another
  for(const s of SITES){s.group.updateMatrixWorld(true);s.group.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||Array.isArray(o.material)||o.material===hitMat||o.material.map||o.material.vertexColors||!o.visible||o.children.length||Object.keys(o.userData).length)return;
-  const k=s.t+'|'+o.material.uuid+'|'+o.castShadow+'|'+o.receiveShadow+'|'+o.renderOrder;(B[k]=B[k]||[]).push(o)})}
- for(const k in B){const t=k.split('|')[0],list=B[k];if(!TG[t]){TG[t]=new THREE.Group();scene.add(TG[t])}const R=[];let off=0;for(const o of list){const c=o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count;if(typeof HEROSET!=='undefined'&&HEROSET.has(o))R.push([off,c,HEROSET.get(o)]);off+=c}
-  const mm=mergeList(list);packNormals(mm.geometry);for(const[a,c,s]of R)HERORANGES.push([mm,a,c,s]);for(const o of list)o.parent.remove(o);TG[t].add(mm)}}
+  const M=o.material,k=s.t+'|'+(plainPaint(M)?'p'+page(s.t,M)+'_'+M.metalness+M.flatShading:M.uuid)+'|'+o.castShadow+'|'+o.receiveShadow+'|'+o.renderOrder;(B[k]=B[k]||[]).push(o)})}
+ for(const k in B){const t=k.split('|')[0],list=B[k];if(!TG[t]){TG[t]=new THREE.Group();scene.add(TG[t])}const R=[];let off=0;for(const o of list){const c=shareCorners(o.geometry).attributes.position.count;if(typeof HEROSET!=='undefined'&&HEROSET.has(o))R.push([off,c,HEROSET.get(o)]);off+=c}
+  const mm=mergeList(list);packNormals(mm.geometry);
+  if(k.split('|')[1][0]==='p'){const P=[...new Set(list.map(o=>o.material))],a=mm.geometry.attributes.normal.array;let v=0;
+   for(const o of list){const i=P.indexOf(o.material),c=shareCorners(o.geometry).attributes.position.count;for(let j=0;j<c;j++)a[v++*4+3]=i}
+   const ib=new THREE.InterleavedBuffer(a,4);mm.geometry.setAttribute('normal',new THREE.InterleavedBufferAttribute(ib,3,0,true));mm.geometry.setAttribute('pal',new THREE.InterleavedBufferAttribute(ib,1,3,false));mm.material=paintTable(P)}for(const[a,c,s]of R)HERORANGES.push([mm,a,c,s]);for(const o of list)o.parent.remove(o);TG[t].add(mm)}palSync()}
 
 // lines: one mesh per cable style; each part's colour, flow pulse offset and visibility live in a small data texture
 let LB=null;

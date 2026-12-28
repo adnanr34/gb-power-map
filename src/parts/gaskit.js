@@ -7,6 +7,7 @@
    gkCooler   air-cooled condenser on legs, its fans under a raised deck            gkTwin    one chimney shared by two boilers
    gkShed, gkOffice, gkYard, gkCars, gkRow, gkWood, gkLamps   the smaller buildings and what stands round them
    gkFans    a low row of cooling cells, one round fan each, along x                gkShaft   round concrete chimney with two metal flues
+   gkFrame   boiler left open to the air inside a painted steel frame                gkVents   wall of upright louvres
    gkHouse   boiler house with a flat, funnel or front-funnel top and its chimney    gkTracks  a railway along z, with wires over it
  Below those: gkLand levels the ground when the map is built; gkStation turns a layout (gassites.js) into a station. */
 const GKC={hood:0x4797c4,foot:0x5b666b,low:0x9aa5a8,mid:0xc3c8c5,pale:0xdcddd6,trim:0xecebe2,roof:0xc4c8c4,cream:0xe2e0d4,ink:0x39444a,steel:0x9aa5a8,shade:0x8d989d,metal:0xd2d7d6,conc:0xbab6a9,yellow:0xd9ab3a,galv:0xb9c0be,pipe:0xc8ccc8,green:0x64876f,brick:0xa5553f,blue:0x3d8dbb,blueD:0x2c6b94,blueL:0x6db3d4};
@@ -53,10 +54,10 @@ function gkBoiler(K,lv,{w,d,h,H,r,s=1,seed=0}){
   for(const q of[-1,1])K.tube(q*(w/2-7),0,d/2+4,2.6,2.6,h-20,C.trim,6,0,true)}
 }
 // a steel chimney in courses, with ring platforms near the top; `foot` is where it leaves the roof below
-function gkStack(K,lv,x,z,r,H,foot=0){
+function gkStack(K,lv,x,z,r,H,foot=0,tones=[GKC.metal,0xdcdfdb,0xc9cfcf]){
  const C=GKC,at=[H-34,H-92,foot+(H-foot)*.36];
  if(!lv){K.tube(x,foot,z,r*1.32,r*1.2,18,C.shade,24);const n=Math.max(3,Math.round((H-foot-86)/62)),t=(H-86-foot)/n;
-  for(let j=0;j<n;j++){K.tube(x,foot+j*t,z,r,r,t+1,[C.metal,0xdcdfdb,0xc9cfcf][j%3],24,0,true);K.tube(x,foot+(j+1)*t-3,z,r+1.6,r+1.6,4,C.shade,24,0,true)}
+  for(let j=0;j<n;j++){K.tube(x,foot+j*t,z,r,r,t+1,tones[j%3],24,0,true);K.tube(x,foot+(j+1)*t-3,z,r+1.6,r+1.6,4,C.shade,24,0,true)}
   K.tube(x,H-86,z,r-.4,r-.4,78,0xa9b2b4,24,0,true);K.ring(x,H-7,z,r-1.6,4,0x4a5459,24);K.add(new THREE.CircleGeometry(r-2,24).rotateX(-Math.PI/2).translate(x,H-15,z),0x171b1e);
   for(const y of at){K.tube(x,y-5,z,r+19,r+19,5,C.shade,24);K.tube(x,y-16,z,r+2,r+15,11,C.steel,12,0,true)}}
  if(lv===2){for(const y of at){const P=[];for(let j=0;j<=14;j++){const a=j/14*6.2832;P.push([x+(r+17)*Math.cos(a),y,z+(r+17)*Math.sin(a)])}K.rail(P,15,C.yellow,40)}
@@ -143,7 +144,7 @@ function gkFans(K,lv,{L,d,h=120,n,body=0x59646a,frame=0xb9b8ae,fan=0x8d9488,tub=
 }
 // w across, d along, h to the eaves, T top of the funnel; chimney at 0, cz, radius r, top H.
 // top: 'flat', 'funnel' (over the whole roof) or 'front' (a funnel over the -z end, a barrel roof behind); kind: 'plain', 'bright' or 'frame'
-function gkHouse(K,lv,{w,d,h,T=h,H,r,cz=0,bands,top='flat',kind='plain',trim=GKC.trim,strip,seed=0}){
+function gkHouse(K,lv,{w,d,h,T=h,H,r,cz=0,bands,top='flat',kind='plain',trim=GKC.trim,strip,tone=[0xd9d8cd,0xe4e2d6],seed=0}){
  const C=GKC,q=top==='front'?w*.52:0,zf=-d/2+q;// q: half the depth of the front block
  if(!lv){
   if(q){K.wall(0,zf,w,q*2,6,0,bands(h));K.wall(0,q,w*.94,d-q*2,6,0,bands(h-16));K.barrel(0,h-18,zf+q-6,d/2+6,w*.47,34,7,trim,bands(h)[1][1])}
@@ -154,7 +155,7 @@ function gkHouse(K,lv,{w,d,h,T=h,H,r,cz=0,bands,top='flat',kind='plain',trim=GKC
   if(kind==='bright'){// polished sheets catch the light in strips
    for(let j=0;j<12;j++)K.add(new THREE.CylinderGeometry(r,r,H-f,2,1,true,j*.5236,.5236).translate(0,(H+f)/2,cz),[0xf3f5f3,0xb4bfc2,0xdfe5e4,0x8fa3a8][j%4]);
    K.tube(0,f,cz,r+2.5,r+2.5,(H-f)*.1,strip,24,0,true);K.tube(0,H-9,cz,r+2.5,r+2.5,9,strip,24,0,true);K.add(new THREE.CircleGeometry(r-1,24).rotateX(-Math.PI/2).translate(0,H-6,cz),0x171b1e)}
-  else if(kind==='frame'){const m=f+(H-f)*.56;K.tube(0,f,cz,r*.97,r*.97,m-f,0xd9d8cd,24,0,true);K.tube(0,m-4,cz,r+5,r+5,H-m+4,0xe4e2d6,24,0,true);K.add(new THREE.CircleGeometry(r+3,24).rotateX(-Math.PI/2).translate(0,H-6,cz),0x171b1e);
+  else if(kind==='frame'){const m=f+(H-f)*.56;K.tube(0,f,cz,r*.97,r*.97,m-f,tone[0],24,0,true);K.tube(0,m-4,cz,r+5,r+5,H-m+4,tone[1],24,0,true);K.add(new THREE.CircleGeometry(r+3,24).rotateX(-Math.PI/2).translate(0,H-6,cz),0x171b1e);
    K.block(0,m-14,cz,r*2.9,9,r*2.9,C.steel,0,16,2);for(const a of[-1,1])for(const b of[-1,1])K.bar(a*r*1.3,(f-26+m)/2,cz+b*r*1.3,6,m-f+26,6,C.steel)}
   else gkStack(K,0,0,cz,r,H,f)}
  if(lv===1){
@@ -167,11 +168,23 @@ function gkHouse(K,lv,{w,d,h,T=h,H,r,cz=0,bands,top='flat',kind='plain',trim=GKC
   if(kind==='plain')gkStack(K,2,0,cz,r,H,T-2);if(kind==='frame'){const m=T-2+(H-T+2)*.56-5,a=r*1.42;K.rail([[-a,m,cz-a],[a,m,cz-a],[a,m,cz+a],[-a,m,cz+a],[-a,m,cz-a]],15,C.yellow,30)}
   for(const s of[-5,5])K.bar(w*.42+s,h*.5,-d/2-7,2,h-30,2,C.steel);for(let j=0;j<h/20-2;j++)K.bar(w*.42,24+j*20,-d/2-7,10,1.8,2,C.steel)}
 }
-function gkShaft(K,lv,r,H,cap=0,pot=74,tone=[0xb1a896,0xaaa18f]){
- const C=GKC,B=H-pot,S=B-cap;// a dark top takes the shaft's place, so that the orange band (gkPrepare) stays outside it
+// w across, d along, h high: a pale casing with a painted frame of posts and beams round it, and drums and pipes on its roof
+function gkFrame(K,lv,{w,d,h,col,core=GKC.pale,nx=2,nz=3,ny=4,seed=0}){
+ const C=GKC,a=w/2,b=d/2,X=i=>(i/nx-.5)*w,Z=j=>(j/nz-.5)*d;
+ if(!lv){K.block(0,0,0,w-34,h-14,d-34,core,1,6,4);for(let i=0;i<=nx;i++)for(const s of[-1,1])K.bar(X(i),h/2+8,s*b,10,h+16,10,col);for(let j=1;j<nz;j++)for(const s of[-1,1])K.bar(s*a,h/2+8,Z(j),10,h+16,10,col);
+  for(let k=1;k<=ny;k++){const y=h*k/ny;for(const s of[-1,1]){K.bar(0,y,s*b,w,8,8,col);K.bar(s*a,y,0,8,8,d,col)}}K.bar(0,h-2,0,w+10,6,d+10,C.steel);
+  K.add(new THREE.CylinderGeometry(17,17,w*.8,14).rotateZ(Math.PI/2).translate(0,h+26,b*.45),C.metal);K.block(0,h,-b*.35,w*.55,34,d*.24,C.low,0,4,3)}
+ if(lv===1){for(let k=0;k<ny;k++){const y=h*k/ny+4,t=h*(k+1)/ny-4;for(let i=0;i<nx;i++)for(const s of[-1,1]){const f=(i+k)%2;K.rod([X(i+f),y,s*b],[X(i+1-f),t,s*b],2.6,col,4)}for(const s of[-1,1])for(let j=0;j<nz;j+=nz-1||1){const f=(j+k)%2;K.rod([s*a,y,Z(j+f)],[s*a,t,Z(j+1-f)],2.6,col,4)}}
+  for(let j=0;j<3;j++)K.pipe([[-a*.6+j*a*.6,h+24,b*.3],[-a*.6+j*a*.6,h+58,b*.1],[-a*.6+j*a*.6,h+58,-b*.4],[-a*.6+j*a*.6,h+20,-b*.6]],6,C.pipe,16);K.wash(0,30,-b-6,w*.9,170,Math.PI);K.wash(0,30,b+6,w*.9,170)}
+ if(lv===2)for(let k=1;k<=ny;k++){const y=h*k/ny+4;K.rail([[-a,y,-b],[a,y,-b],[a,y,b],[-a,y,b],[-a,y,-b]],14,C.yellow,44)}
+}
+// upright louvres along a wall, facing `face`: w long, from y, h high
+function gkVents(K,lv,x,y,z,w,h,face=1,col=GKC.shade){if(lv===1){K.bar(x,y+h/2,z+face,w,h,2,GKC.ink);const n=Math.round(w/14);for(let i=0;i<n;i++)K.bar(x+((i+.5)/n-.5)*w,y+h/2,z+face*3,5,h,4,col)}}
+function gkShaft(K,lv,r,H,cap=0,pot=74,tone=[0xb1a896,0xaaa18f],four=0){
+ const C=GKC,F=four?[[-1,-1],[1,-1],[-1,1],[1,1]].map(([a,b])=>[a*r*.4,b*r*.4]):[[0,-r*.46],[0,r*.46]],e=four?.34:.42,B=H-pot,S=B-cap;// a dark top takes the shaft's place, so that the orange band (gkPrepare) stays outside it
  if(!lv){K.tube(0,0,0,r*1.08,r*1.06,14,C.conc,28);for(let j=0;j<4;j++)K.tube(0,S*j/4,0,r,r,S/4+1,tone[j%2],28,0,true);K.tube(0,B-10,0,r+2,r+2,10,0x9d9584,28,0,true);K.add(new THREE.CircleGeometry(r,28).rotateX(-Math.PI/2).translate(0,B,0),0x8f897b);
-  for(const s of[-1,1]){K.tube(0,B,s*r*.46,r*.42,r*.42,pot,cap?0x303336:C.metal,18,0,true);K.add(new THREE.CircleGeometry(r*.41,18).rotateX(-Math.PI/2).translate(0,H-5,s*r*.46),0x171b1e)}if(cap)K.tube(0,S+1,0,r,r,cap-1,0x303336,28,0,true)}
- if(lv===1){if(!cap)for(let j=0;j<20;j++){const a=j/20*6.283;K.bar(r*Math.cos(a),B-104,r*Math.sin(a),4,20,9,0x2b2f30,0,-a)}for(const s of[-1,1])K.ring(0,H-30,s*r*.46,r*.42+1,2,C.shade,18);K.bar(0,34,r,40,62,6,C.trim);K.wash(0,20,r+6,r*1.6,260)}
+  for(const[x,z]of F){K.tube(x,B,z,r*e,r*e,pot,four?C.metal:cap?0x303336:C.metal,18,0,true);K.add(new THREE.CircleGeometry(r*(e-.01),18).rotateX(-Math.PI/2).translate(x,H-5,z),0x171b1e)}if(cap)K.tube(0,S+1,0,r,r,cap-1,0x303336,28,0,true)}
+ if(lv===1){if(!cap)for(let j=0;j<20;j++){const a=j/20*6.283;K.bar(r*Math.cos(a),B-104,r*Math.sin(a),4,20,9,0x2b2f30,0,-a)}for(const[x,z]of F)K.ring(x,H-30,z,r*e+1,2,C.shade,18);K.bar(0,34,r,40,62,6,C.trim);K.wash(0,20,r+6,r*1.6,260)}
  if(lv===2){const P=[];for(let j=0;j<=16;j++)P.push([(r-5)*Math.cos(j*.3927),B,(r-5)*Math.sin(j*.3927)]);K.rail(P,14,C.yellow,40);for(let j=0;j<B/26;j++)K.bar(r+5,20+j*26,0,3,2,12,C.steel)}
 }
 // one tall tapering concrete chimney with a dark top: r at the foot, t at the top
@@ -218,7 +231,7 @@ function gkLand(g,x,z,sc,{Y,sea,out,fade,clear,keep,facets,apron}){
 // ---------- a station from its layout ----------
 // D (see gassites.js): col colours; Y height of the ground; pad how far the yard stands above it, inside `edge`; rise extra ground
 // such as a bank; shore [first, last, axis, step] where the beach runs down into the sea, and how far inland it steps along its length; water; box the painted sheet; yard, roads, paint; solids [x, z, w, d, h, colour, angle]; stacks [x, z, height, radius];
-// lights; and draw(K, lv), called once for each level of detail
+// half turns the plot half round; lights; and draw(K, lv), called once for each level of detail
 const GK={},gkUnder=[];// gkUnder: is a place inside one of these yards, or under its beach or water? Cables are out of sight there
 const gkTint=(D,f)=>{const was={...GKC};Object.assign(GKC,D.col);try{return f()}finally{Object.assign(GKC,was)}};
 // how far down the beach a place is, then its height above the sea there, or nothing where there is no beach
@@ -228,8 +241,9 @@ const gkBeach=(D,f)=>(x,z)=>{if(!D.shore)return;const[a,b,k]=D.shore,t=gkShoreAt
 const gkSolid=D=>D.solids.flatMap(([x,z,w,d,h,c,a])=>{if(!a)return[[x,z,w,d,h]];const q=Math.min(w,d),L=Math.max(w,d)-q,n=1+Math.ceil(L/q),[u,v]=w>d?[Math.cos(a),-Math.sin(a)]:[Math.sin(a),Math.cos(a)];return Array.from({length:n},(_,i)=>{const t=n>1?(i/(n-1)-.5)*L:0;return[x+u*t,z+v*t,q*.8,q*.8,h]})});
 const gkRise=D=>(x,z)=>{const[i,d]=gkEdge(D.edge,x,z);return(D.pad&&i?D.pad*Math.min(1,d/14):0)+(D.rise?D.rise(x,z,i,d):0)};
 function gkSimple(D,g,x,z,sc,em){return gkTint(D,()=>{
+ if(D.half)g.rotation.y+=Math.PI;
  const f=sc/1000,U=v=>v*f,p=D.pad||0,B=gkBeach(D,f),cut=gkBeach({...D,shore:D.shore&&D.shore.slice(0,3)},f)/* the land's points are coarse, so a step there would lower the yard */,m=c=>gkMat[c]=gkMat[c]||toy(c);
- gkLand(g,x,z,sc,{Y:D.Y,apron:.3,sea:(u,v)=>{if(D.water&&D.water.some(([a,b,c,e])=>u>a-200&&u<b+200&&v>c-200&&v<e+60))return D.Y-.02;const b=cut(u,v);if(b!==undefined&&(D.shore[2]?u:v)<1900)return Math.min(D.Y,b*f-p*f)-.05*clamp(((D.shore[2]?u:v)-D.shore[0])/250,0,1)},out:(u,v)=>Math.hypot(Math.max(0,Math.abs(u)-1080),Math.max(0,Math.abs(v)-980)),fade:D.fade||420,clear:(u,v)=>{const[i,d]=gkEdge(D.edge,u,v);return i||d<60||(B(u,v)!==undefined&&(D.shore[2]?u:v)<1700)||(D.water&&D.water.some(([a,b,c,e])=>u>a-50&&u<b+50&&v>c-50&&v<e+50))},keep:[-1200,1200,-1150,1100],facets:[-1000,1000,-900,900]});
+ gkLand(g,x,z,sc,{Y:D.Y,apron:.3,sea:(u,v)=>{if(D.water&&D.water.some(([a,b,c,e])=>u>a-200&&u<b+200&&v>c-200&&v<e+60))return D.Y-.02;const b=cut(u,v);if(b!==undefined&&(D.shore[2]?u:v)<1900)return Math.min(D.Y,b*f-p*f)-.05*clamp(((D.shore[2]?u:v)-D.shore[0])/250,0,1)},out:(u,v)=>Math.hypot(Math.max(0,Math.abs(u)-1080),Math.max(0,Math.abs(v)-980)),fade:D.fade||420,clear:(u,v)=>{const[i,d]=gkEdge(D.edge,u,v);return i||d<60||(B(u,v)!==undefined&&(D.shore[2]?u:v)<1700)||(D.water&&D.water.some(([a,b,c,e])=>u>a-50&&u<b+50&&v>c-50&&v<e+50))},keep:[-1200,1200,-1150,1100],facets:D.facets||[-1000,1000,-900,900]});
  const ca=Math.cos(g.rotation.y),sa=Math.sin(g.rotation.y);gkUnder.push((px,pz)=>{const a=(px-x)/f,b=(pz-z)/f,u=a*ca-b*sa,v=b*ca+a*sa;return gkEdge(D.edge,u,v)[0]||B(u,v)!==undefined&&gkShoreAt(D,u,v)<D.shore[1]||!!D.water&&D.water.some(([a,b,c,e])=>u>a&&u<b&&v>c-40&&v<e+1)});
  g.position.y=D.Y+U(p)-.0305;g.userData.n0=g.children.length;
  const s=new THREE.Shape(D.edge.map(([a,b])=>new THREE.Vector2(U(a),-U(b))));g.add(mesh(new THREE.ExtrudeGeometry(s,{depth:U(p+12),bevelEnabled:false}).rotateX(-Math.PI/2),SM.conc2,0,.0306-U(p+12),0,false));
@@ -237,7 +251,7 @@ function gkSimple(D,g,x,z,sc,em){return gkTint(D,()=>{
  for(const[a,b,H,r,n]of D.stacks){stack(g,SM.white,U(a),.03,U(b),U(r),U(H),1,SACC.gas);for(let i=0;i<(n||1);i++)em(U(a),U(H)+.03,U(b),.35)}
  for(const[a,b,r,t,H,c]of D.tall||[])g.add(mesh(cyl(U(t),U(r),U(H-c),16),SM.conc,U(a),.03,U(b)),mesh(cyl(U(t)+.001,U(t)+.001,U(c),16),SM.dark,U(a),.03+U(H-c),U(b)));
  trees(g,D.trees.map(([a,b])=>[U(a),U(b)]),sc);return U(Math.max(...D.stacks.concat(D.tall||[]).map(q=>q[q.length>5?4:2])))})}
-const gkMat={};
+const gkMat={};const GK_CAST=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false});
 function gkPaint(D){
  const[x0,x1,z0,z1]=D.box,W=x1-x0,H=z1-z0,N=Q.lvl>=2?640:1280,q=N/W,cv=document.createElement('canvas'),R=siteRnd;cv.width=N;cv.height=Math.round(H*q);
  const c=paintLater(cv);c.setTransform(q,0,0,q,-x0*q,-z0*q);c.lineCap=c.lineJoin='round';const b=siteBrush(c,q),Y=D.yard||D.edge,line=(P,w,col)=>{b.line(P,50);b.stroke(col,w)};
@@ -271,9 +285,12 @@ async function gkPrepare(s,parts,D){
  const layer=lv=>K=>gkTint(D,()=>{const T=K.tree;K.tree=(x,z,q,t)=>{if(clear(x,z))return;D.wood.push([x,z,q]);T(x,z,q,t)};D.draw(K,lv);if(lv===1)for(const[x,z,a]of D.lamps)K.lamp(x,z,a)});
  const p=sitePlace(s,gkSolid(D),[['buildings',24,layer(1),true],['equipment',14,layer(2),false]]),low=p.land,rise=gkRise(D),beach=gkBeach(D,f);p.land=(x,z)=>{const b=beach(x,z);return b===undefined?low(x,z)+rise(x,z):Math.max(low(x,z)+(D.shore[3]?26:0),p.sea+b)};
  await stepRest();const paint=gkPaint(D),painted=paintAll();await stepRest();
- const g=siteGroup(p,s.name+' site'),[x0,x1,z0,z1]=D.box,ground=new THREE.Mesh(siteSheet(D.bank?(x,z)=>{const y=p.land(x,z);return y+clamp(-y*.5,0,8)}/* where a steep bank starts, the hillside would poke through */:p.land,x0,z0,x1-x0,z1-z0,D.fine||54,D.fine||50,3,y=>y<p.sea-(D.shore&&D.shore[3]?66:30)),paint);ground.receiveShadow=true;ground.renderOrder=-2;g.add(ground);
+ const g=siteGroup(p,s.name+' site'),[x0,x1,z0,z1]=D.box,ground=new THREE.Mesh(siteSheet(D.bank?(x,z)=>{const y=p.land(x,z),e=D.bank>1?Math.max(...[[48,0],[-48,0],[0,48],[0,-48]].map(([a,b])=>p.land(x+a,z+b))):y;return y+clamp(Math.max(-y*.5,e-y),0,D.bank>1?24:8)}/* where a steep bank starts, the hillside would poke through; 2 for a sharper one */:p.land,x0,z0,x1-x0,z1-z0,D.fine||54,D.fine||50,3,y=>y<p.sea-(D.shore&&D.shore[3]?66:30)),paint);ground.receiveShadow=true;ground.renderOrder=-2;g.add(ground);
  for(const[a,b,c,e]of D.water||[]){const G=siteSheet(()=>p.sea+D.Y/f,a,c,b-a,e-c,24,24,4),P=G.attributes.position,A=[],L=Math.max(b-a,e-c);for(let i=0;i<P.count;i++){const t=b-a>e-c?(P.getX(i)-a)/L:(P.getZ(i)-c)/L;A.push(1,1,1,gkEase(clamp(Math.min(t,1-t)*7,0,1)))}G.setAttribute('color',new THREE.Float32BufferAttribute(A,4));const w=new THREE.Mesh(G,gkWater());w.receiveShadow=true;w.renderOrder=-1;w.name='water';g.add(w)}
- const near=new THREE.Group(),far=new THREE.Group();far.visible=false;g.add(near,far);await siteLayer(p,near,layer(0),true);await siteLayer(p,far,K=>gkTint(D,()=>gkFar(K,D)),true);await painted;p.swap=[near,far,34];if(D.water)p.tick=()=>gkWater().color.setHex(0x2f86ad).multiplyScalar(1-.72*U_NIGHT.value);HEROS.meshes.push(...g.children.filter(o=>o.isMesh),...near.children,...far.children);
+ const near=new THREE.Group(),far=new THREE.Group();far.visible=false;g.add(near,far);await siteLayer(p,near,layer(0),true);await siteLayer(p,far,K=>gkTint(D,()=>gkFar(K,D)),true);
+ // a phone's shadow picture gives a whole station about 26 dots, too few to tell the detailed shapes from the plain copy, so the plain copy casts the shadow
+ if(innerWidth<700){const c=new THREE.Mesh(far.children[0].geometry,GK_CAST);c.castShadow=true;c.name='shadow';for(const o of[...near.children,...far.children])o.castShadow=false;g.add(c)}
+ await painted;p.swap=[near,far,34];if(D.water)p.tick=()=>gkWater().color.setHex(0x2f86ad).multiplyScalar(1-.72*U_NIGHT.value);HEROS.meshes.push(...g.children.filter(o=>o.isMesh),...near.children,...far.children);
 }
 let gkW=null;const gkWater=()=>gkW=gkW||new THREE.MeshStandardMaterial({color:0x2f86ad,roughness:.22,envMapIntensity:.5,vertexColors:true,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
 function gkStation(key,name,D){GK[name]=D;D.lights=D.lamps.slice(0,7);DRAWN[key]={em:D.stacks.flatMap(([x,z,H,r,n])=>n?[-1,1].map(i=>[x,z+i*r*.46,H]):[[x,z,H]]),lights:D.lights,prepare:(s,parts)=>gkPrepare(s,parts,D)}}

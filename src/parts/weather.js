@@ -129,7 +129,8 @@ gl_FragColor = vec4( outgoingLight, diffuseColor.a );`);
  const fl=new THREE.PointLight(0xdfe8ff,0,40,1.6);scene.add(fl);
  const bm=new THREE.MeshBasicMaterial({color:0xf2f6ff,fog:false,transparent:true,opacity:0});
  WX.mesh=im;WX.mat=mat;WX.slots=slots;WX.pr=pr;WX.gm=gm;WX.flash=fl;WX.boltMat=bm;WX.bolt=null;WX.next=3;WX.strike=-1;
- waterPatch(M.sea);scene.traverse(o=>{if(o.isMesh&&o.material&&(o.material.isMeshStandardMaterial||o.material.isMeshBasicMaterial)&&o.material!==mat&&o.material!==bm&&o.material.fog!==false&&o.material.blending===THREE.NormalBlending)hfPatch(o.material)})}
+ waterPatch(M.sea);scene.traverse(o=>{if(o.isMesh&&o.material&&(o.material.isMeshStandardMaterial||o.material.isMeshBasicMaterial)&&o.material!==mat&&o.material!==bm&&o.material.fog!==false&&o.material.blending===THREE.NormalBlending)hfPatch(o.material)});
+ for(const[P]of PALS)P.forEach(hfPatch)}// paints that live in a paint table are on nothing in the scene yet, but the detailed models use them later
 WX.fill={value:1};WX.q=0;let wxFrame=0;
 const _wm=new THREE.Matrix4(),_wq=new THREE.Quaternion(),_wv=new THREE.Vector3(),_ws=new THREE.Vector3(),_wy=new THREE.Vector3(0,1,0),_wc=new THREE.Color(),_wz=new THREE.Matrix4().makeScale(0,0,0);
 let wxTime=0,wxLast=performance.now();const wxMQ=matchMedia('(prefers-reduced-motion: reduce)');let wxReduce=wxMQ.matches;wxMQ.addEventListener?.('change',e=>wxReduce=e.matches);

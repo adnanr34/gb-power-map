@@ -65,7 +65,7 @@ const CB_PAL={std:{ci:[0x1f9e8f,0x7fc35a,0xf2c14e,0xee7b3a,0xc8423a],ln:[0x5ad8f
 const SRC_PAL={std:Object.fromEntries(Object.keys(TYPES).map(k=>[k,TYPES[k].c])),cb:{off:'#48b4fa',on:'#a6d9ea',nuc:'#6e3fb7',gas:'#f18941',bio:'#746814',hyd:'#116e86',sol:'#f0ce35',ic:'#f54acb'}};
 function srcPal(){const P=SRC_PAL[CB?'cb':'std'];if(TYPES.nuc.c===P.nuc)return;const c=new THREE.Color();
  for(const k in P){TYPES[k].c=P[k];c.set(P[k]);TM[k].color.copy(c);SACC[k].color.copy(c);SACC[k].emissive.copy(c);SRING[k].color.copy(c).lerp(new THREE.Color(0x8c8c88),.3);const b=document.querySelector(`#types [data-t="${k}"]`);if(b)b.style.setProperty('--c',P[k])}
- tWindCol=TYPES.off.c;SITES.forEach(s=>{const l=labels.find(l=>l.site===s);if(l)l.el.style.setProperty('--c',TYPES[s.t].c)});
+ palSync();tWindCol=TYPES.off.c;SITES.forEach(s=>{const l=labels.find(l=>l.site===s);if(l)l.el.style.setProperty('--c',TYPES[s.t].c)});
  for(const[S,rest]of[[BEA.ms,''],[BEA.rm,1]])for(const k in S){S[k].material.map=pinTex(k,srcCol(k),rest);S[k].material.needsUpdate=true}
  buildSearch();if(R.byType)update();if(HIST.H)drawSpark();if(TOUR.i>=0){if(FX.cur.streams)tourStreams(true);if(FX.cur.glow.startsWith('route'))tourGlow(GLOWS.route(),FX.V.gw);if(!TOUR.ask&&(TOUR.i||TOUR.k)){TOUR.html='';tourText(true)}}LITE.dirty=true}
 let CB=false;try{CB=localStorage.getItem('gbmap.cb')==='1'}catch(e){}

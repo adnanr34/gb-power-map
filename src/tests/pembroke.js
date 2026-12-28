@@ -2,7 +2,7 @@
 // node pembroke.js [Staythorpe|Marchwood|Shoreham|Yarmouth|Coryton|Langage|Seabank|Didcot|Saltend|Barford]   the stations drawn by script; Pembroke if none is named
 const assert = require('node:assert/strict');
 const page = require('./page');
-const NAME = (process.argv[2] || 'Pembroke').replace(/^Yarmouth$/, 'Great Yarmouth').replace(/^Didcot$/, 'Didcot B').replace(/^Barford$/, 'Little Barford').replace(/^Connah$/, "Connah's Quay").replace(/^Severn$/, 'Severn Power');
+const NAME = (process.argv[2] || 'Pembroke').replace(/^Yarmouth$/, 'Great Yarmouth').replace(/^Didcot$/, 'Didcot B').replace(/^Barford$/, 'Little Barford').replace(/^Connah$/, "Connah's Quay").replace(/^Severn$/, 'Severn Power').replace(/^Keadby$/, 'Keadby 1 & 2').replace(/^Humber$/, 'South Humber, Immingham & Killingholme').replace(/^Burton$/, 'West Burton & Cottam').replace(/^Spalding$/, 'Spalding & Sutton Bridge').replace(/^Damhead$/, 'Damhead Creek & Medway').replace(/^Rye$/, 'Rye House & Enfield').replace(/^Rocksavage$/, 'Rocksavage & Carrington');
 // stacks as x, height and z (1000 high is 70 m), the width of the ground picture on low quality
 const WANT = {
  Pembroke: {stacks: [-660,-330,0,330,660].map(x => [x,1000,-610]), ground: 512},
@@ -19,7 +19,14 @@ const WANT = {
  Peterhead: {apart: true, stacks: [[400,1286,287],[400,1286,403]], ground: 640, sea: [[1500,-700],[1540,0],[1500,700]]},
  Grain: {apart: true, stacks: [-250,50,350].map(x => [x,1329,-480]), ground: 640, water: [[-600,1000],[600,1000]]},
  "Connah's Quay": {apart: true, stacks: [-285,-95,95,285].map(u => [Math.round(-30+u*Math.cos(.6)+270*Math.sin(.6)),1143,Math.round(-70-u*Math.sin(.6)+270*Math.cos(.6))]), ground: 640, water: [[-600,-1070],[600,-1070]]},
- 'Severn Power': {apart: true, stacks: [-195,195].map(v => [Math.round(-12-565*Math.cos(.4)+v*Math.sin(.4)),857,Math.round(-118+565*Math.sin(.4)+v*Math.cos(.4))]), ground: 640, water: [[-600,1000],[600,1000]]}
+ 'Severn Power': {apart: true, stacks: [-195,195].map(v => [Math.round(-12-565*Math.cos(.4)+v*Math.sin(.4)),857,Math.round(-118+565*Math.sin(.4)+v*Math.cos(.4))]), ground: 640, water: [[-600,1000],[600,1000]]},
+ 'Keadby 1 & 2': {apart: true, stacks: [[-250,1071,100],[330,857,35],[470,857,35],[170,671,-190]], ground: 640, water: [[-600,1000],[600,1000]]},
+ 'South Humber, Immingham & Killingholme': {apart: true, stacks: [[-310,1000,-500],[-310,1000,-250],[-310,1000,230],[430,1286,-486],[430,1286,-374],[790,1286,-430]], ground: 640},
+ 'West Burton & Cottam': {apart: true, stacks: [[-740,1000,-20],[-450,1000,-20],[-160,1000,-20],[520,1071,130],[330,571,30]], ground: 640, water: [[-600,1000],[600,1000]]},
+ 'Spalding & Sutton Bridge': {apart: true, stacks: [[-660,1114,-40],[-430,1114,-40],[190,1071,-330],[190,1071,-20]], ground: 640, water: [[-600,1000],[600,1000]]},
+ 'Damhead Creek & Medway': {apart: true, stacks: [[-640,1071,50],[-400,1071,50],[330,929,40],[620,929,40]], ground: 640},
+ 'Rye House & Enfield': {apart: true, stacks: [[-730,829,250],[-500,829,250],[-270,829,250],[330,929,40]], ground: 640, water: [[-600,1000],[600,1000]]},
+ 'Rocksavage & Carrington': {apart: true, stacks: [[-700,1000,-60],[-300,1000,-60],[290,1071,120],[600,1071,120]], ground: 640, water: [[-600,1000],[600,1000]]}
 }[NAME];
 
 (async () => {
@@ -155,7 +162,7 @@ const WANT = {
   }
   await p.evaluate(() => __W().setTod('night'));
   await p.waitForFunction(() => __W().nightGrp.gas_hero.visible);
-  assert.equal(await p.evaluate(() => __W().nightGrp.gas_hero.geometry.attributes.position.count), 41); // the red lights of every one: Pembroke has five chimneys, Staythorpe four, Seabank and Saltend three, Marchwood, Coryton and Little Barford two, Didcot B two with two flues each, Langage one with two flues, Shoreham and Great Yarmouth one
+  assert.equal(await p.evaluate(() => __W().nightGrp.gas_hero.geometry.attributes.position.count), 72); // the red lights of every one: Pembroke has five chimneys, Staythorpe four, Seabank and Saltend three, Marchwood, Coryton and Little Barford two, Didcot B two with two flues each, Langage one with two flues, Shoreham and Great Yarmouth one, Keadby four, the Humber three white ones, a wide one with two lights and one more, West Burton and Cottam five, Spalding and Sutton Bridge four, and four at each of the last three plots
   await p.click$('[data-t="gas"]');
   await p.waitForFunction(() => !__W().nightGrp.gas_hero.visible);
   assert.ok((await plumes()).every(e => !e.active));
