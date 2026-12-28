@@ -17,6 +17,7 @@ def rep(a, b):
 saved = "https://raw.githubusercontent.com/adnanr34/gb-power-map/data/live.json"
 open(out + '/live.json', 'wb').write(urllib.request.urlopen(saved, timeout=30).read())
 rep("SAVED_URL='" + saved + "'", "SAVED_URL='live.json'")
+rep('SMOOTH.resume=', 'window.__soft=()=>SMOOTH.scale;SMOOTH.resume=')
 # counts the time each frame spends making shaders, sending models and pictures, and in the page's own code
 i = t.index('<script')
 t = t[:i] + '''<script>{const G=window.__sp={shaders:0,uploads:0,code:0},P=WebGL2RenderingContext.prototype;
@@ -35,7 +36,7 @@ t = t[:i] + '''<div id="speedo" role="group" aria-label="Speed readout"><b id="s
 let soft=1;const zero=()=>{soft=1;$('spS').textContent='100%';worst=n=0;last=t0=performance.now()};
 // counting starts once the map has opened, and time spent away from the page doesn't count
 const tick=()=>{const t=performance.now();if(!on){if(!document.getElementById('loading')){on=true;setTimeout(zero,1500)}}else if(document.hidden)last=t;
- else{if(SMOOTH.scale<soft){soft=SMOOTH.scale;$('spS').textContent=Math.round(soft*100)+'%'}const d=t-last,g=window.__sp,p={shaders:g.shaders-was.shaders,uploads:g.uploads-was.uploads,code:g.code-was.code};if(d>worst){worst=d;p.waiting=Math.max(0,d-p.shaders-p.uploads-p.code);why=Object.entries(p).map(([k,v])=>k+' '+(v/1000).toFixed(2)).join('<br>')}last=t;n++;if(t-t0>1000){$('spF').textContent=Math.round(n*1000/(t-t0));$('spP').textContent=(worst/1000).toFixed(2)+' s';n=0;t0=t;$('spW').innerHTML=why}}was={...window.__sp};requestAnimationFrame(tick)};requestAnimationFrame(tick);
+ else{if(__soft()<soft){soft=__soft();$('spS').textContent=Math.round(soft*100)+'%'}const d=t-last,g=window.__sp,p={shaders:g.shaders-was.shaders,uploads:g.uploads-was.uploads,code:g.code-was.code};if(d>worst){worst=d;p.waiting=Math.max(0,d-p.shaders-p.uploads-p.code);why=Object.entries(p).map(([k,v])=>k+' '+(v/1000).toFixed(2)).join('<br>')}last=t;n++;if(t-t0>1000){$('spF').textContent=Math.round(n*1000/(t-t0));$('spP').textContent=(worst/1000).toFixed(2)+' s';n=0;t0=t;$('spW').innerHTML=why}}was={...window.__sp};requestAnimationFrame(tick)};requestAnimationFrame(tick);
 document.addEventListener('visibilitychange',()=>setTimeout(()=>{last=t0=performance.now();n=0},50));
 $('spR').onclick=()=>{zero();$('spP').textContent='–';$('spW').textContent=''}}</script>
 ''' + t[i:]
