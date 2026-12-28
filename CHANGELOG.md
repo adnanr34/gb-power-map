@@ -4,7 +4,7 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the main menu and About panel follows the latest numbered release.
 
-## v0.20.0-rc.7 · Four more gas stations, and clearer lines · pull request pending
+## v0.20.0-rc.7 · Four more gas stations, and clearer lines · 28 December 2026 · [PR 22](https://github.com/adnanr34/gb-power-map/pull/22)
 Stage 2 of [the infrastructure plan](PHASE5.md): the third group, from the pictures the owner approved on 27 December 2026. Sources, measurements and photograph credits are in [design/gas-group-3](design/gas-group-3/README.md). Contains OS data © Crown copyright and database right 2026.
 
 - **Peterhead** has its two concrete chimneys on the cliff, **Grain** three silver ones beside the gas terminal, **Connah's Quay** four white square towers by the Dee, and **Severn Power** green buildings with five silver steam pipes.
