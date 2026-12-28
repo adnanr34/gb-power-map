@@ -1,3 +1,9 @@
+# rc.10 testing branch verified
+
+Owner explicitly approved uploading this exact candidate to a separate testing branch only. [test/rc10-adaptive-selection](https://github.com/adnanr34/gb-power-map/tree/test/rc10-adaptive-selection) fetched back at 356b88fc9f9f03cbb6354d5484196bab25527482. HTML SHA-256 2db18765e3de05368f1ea0d20b6f7757386db16975ce4eacf4f8fec28b8e2097 matches the tested build. Main unchanged at 062ff0d56cc760460168e55ce2f1368f89878f6c. This supersedes only the previous restriction on this one branch upload. No other GitHub writes authorised. No PR, merge or publication. Release hold continues. Evidence records remain local.
+
+## Previous handover preserved in full
+
 # Combined release candidate · private testing only
 
 Release hold. Both rc.9 and rc.10 missed first-zoom limits and the standard model load timed out. Seven gas stations passed on B. Check the [technical results](README.md) before continuing.
