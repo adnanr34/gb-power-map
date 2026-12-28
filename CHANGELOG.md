@@ -4,6 +4,56 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the main menu and About panel follows the latest numbered release.
 
+## v0.20.0-rc.12 · Smoother on phones · 28 December 2026 · [PR 25](https://github.com/adnanr34/gb-power-map/pull/25)
+
+Built on rc.11. No feature, figure, station or journey step changes. At rest the map looks the same. The owner signed it off on 28 December 2026, without speed readings from a phone.
+
+- **Shadows are kept, not redrawn.** With clouds in the sky, every other frame redrew the shadow of everything on the map, about 1.5 million extra shapes, so frames came unevenly. Now only what moves (clouds and turning blades) is drawn again, 10 to 20 times a second.
+- **Nothing off screen is drawn close up.** Land, buildings, pylons, turbines and batteries outside the view are skipped.
+- **Less wasted work on the picture:** edges are smoothed once instead of twice, and the blur is skipped where there's nothing to blur.
+- **A safety net on Auto quality:** if the map moves at under about 50 frames a second, the 3D picture is drawn a little smaller (down to 70%) until it stops, then goes back to full sharpness. Labels and buttons stay sharp. High quality and the Illustrated style never do this.
+- **Shapes drawn a frame, with clouds, rc.11 and rc.12:** opening view 2.46 and 1.60 million; close to a station 3.10 and 0.84 million. The heaviest frames went from twice the work of the lightest to 1.1 times.
+- **Speed on a test computer that draws in software, not a phone:** close to a station a frame takes 231 to 240 ms, against 353 in rc.9 and 353 to 375 in rc.11, about a third less. At the opening view it's about level (462 to 500 ms against 500). The page's own work is about level with rc.11: dragging 12.5 ms against 11.8, zooming 16.4 against 15.7. Opening time is unchanged.
+- **Tests:** `smooth.js` counts the shapes, compares every dot with a full redraw in seven views (all three styles, and night), looks for smeared shadows and checks the safety net. A review found shadows smearing in the Illustrated style, the safety net switching itself off, and a sea floor fault in very old browsers. All three are fixed, and the first two have tests that failed before the fix.
+- **Checks:** 84 of 86 passed. Both failures are the journey text at 2.0 that scrolls by 24 pixels, which rc.9 has too. Close to a station a phone draws at most 0.65 million shapes at the places measured, 2.74 million with a full shadow redraw (limits 2.2 and 4.5). Page to download 1,460 KB (limit 1,500). No phone speed readings yet.
+- **Simulated visitors** (automated runs of everyday tasks on the main map and of the journey, plus a look at pictures; not real people). Screens and wording are the same as rc.11, so its remarks still stand:
+  - *Curious adult (phone, in full):* liked that labels stay crisp when the 3D picture softens, and that the soft picture is hard to tell from the sharp one. Confused by the same long pin lists (BritNed's holds 18). Would change: stations and towns before lines.
+  - *Student (laptop, in full):* liked that search, card and details all worked first time. Confused when a pin's first place is a power line. Would change: places before lines.
+  - *Energy-savvy (large screen, in full):* liked that replay and shadows still agree with the time of day. Confused by Drax at 0 MW without a reason. Would change: say on the card that it isn't running just now.
+  - *Keyboard and screen reader (desktop, in full):* liked that arrows, `+` and `/` work as before and focus comes back to the pin. Confused that a pin's menu opens with the close button focused. Would change: start on the first place.
+  - *Older phone (small, 2D map, in full):* liked that the 2D map is untouched. Confused that the replay button sits below the edge of the GB mix panel (the same in rc.9). Would change: move it up.
+  - *Colour-blind (laptop, in full):* liked that symbols and colours are unchanged in every style. Confused by the plain grey diamonds for lines. Would change: a small line symbol.
+
+## v0.20.0-rc.11 · Faster pins · Published as part of rc.12
+
+Built on rc.10, which wasn't published either. Nothing about the map, stations, figures or journey changes.
+
+- **Faster:** in rc.10 the pins made moving the map take 30 to 55% more work a frame than in rc.9. Most of that is won back. Each place keeps its own pin, and pins are grouped afresh about seven times a second while the map moves instead of on every frame. The replay slider is back to about rc.9's speed.
+- **Every nearby place is listed.** A pin's list stopped at six places and left the rest out without saying so. Now it holds them all and scrolls.
+- **Double-tapping a group zooms in,** as elsewhere on the map. It used to open a card for whichever place was under the finger.
+- **Replay from a place** shows the full controls with Play again.
+- **Keyboard:** `+` and `−` zoom after a card is closed, and `/` opens the main search.
+- **2D map:** a station's name no longer covers its own dot.
+- **Screen readers** no longer hear the card again at every step of the replay slider.
+- **The first-visit tip** sits clear of the bar, and says two fingers turn the map. It said "twist", which does nothing.
+- **Tests:** `pins.js` checks the pins' speed and all of the above. It fails on rc.10.
+- **Speed on a test computer, not a phone** (work per frame in ms for rc.9, rc.10 and rc.11): dragging 20, 28 and 21; zooming 25, 33 and 28; turning 25, 31 and 27; replay 27, 30 and 27; moving the 2D map 18, 25 and 23. With the computer slowed four times: dragging 55, 109 and 71; zooming 71, 112 and 86. The pins still cost something, so rc.11 isn't quite as fast as rc.9 while the map moves.
+- **Checks:** 79 of 82 passed on `ab6e3d4`. Two failures are the journey text at 2.0 that scrolls by 24 pixels, which rc.9 has too. The third was a slip in the new pin test, since corrected and passed three times in a row. Page to download 1,455 KB (limit 1,500). Not yet tried on a real phone.
+- **Known and left alone:** held sideways, some stations go over the triangle limit with shadows, as they do in rc.9. On a computer, the pins look up what's under the mouse on every movement. A tap on a substation beside a station can open the station.
+- **Simulated visitors** (automated runs of everyday tasks on the main map and of the journey, plus a look at pictures; not real people):
+  - *Curious adult (phone, in full):* liked that a pin lists everything near it, and that Play is there when starting the replay from a place. Confused by long lists: BritNed's pin holds 18 places, at least half of them power lines. They run nearest first, but nothing says so. Would change: put stations and towns before lines.
+  - *Student (laptop, in full):* liked choosing one place and getting its card at once. Confused when the first place offered was a power line (Didcot to Iver), when they had pointed at what looked like a town or station. Would change: the same, places before lines.
+  - *Energy-savvy (large screen, in full):* liked that "declared" and "estimated" outputs are told apart, and that no nearby line is left out any more. Confused by Drax showing 0 MW without a reason. Would change: say on the card that the station isn't running just now.
+  - *Keyboard and screen reader (desktop, in full):* liked that arrows move between pins, that the highlight is never lost while zooming, and that the replay no longer reads the card out at every step. Confused that typing W, A, S or D on a pin starts a search, though those keys move the map elsewhere. Would change: say how many places a list holds when it opens.
+  - *Older phone (small, 2D map, in full):* liked names that stay off their dots, and double-tap to zoom. Confused that the replay button is below the edge of the GB mix panel, so it takes a scroll to find (the same in rc.9). Would change: move it up.
+  - *Colour-blind (laptop, in full):* liked that pins carry a symbol as well as a colour, with the colour-blind setting on. Confused by the plain grey diamonds for lines, which look like buttons with nothing on them. Would change: a small line symbol.
+
+## v0.20.0-rc.10 · Adaptive Selection · Published as part of rc.12
+
+- Pins and dots respond to zoom. When several places are close together, choose from a nearby list with touch or keyboard.
+- Focus and Share appear on selection. In landscape on phones the card sits beside the compact replay controls. Changing replay time keeps the selection.
+- Import and export labels use the map palette and adjust their placement around controls.
+
 ## v0.20.0-rc.9 · Cables you can see · 28 December 2026 · [PR 24](https://github.com/adnanr34/gb-power-map/pull/24)
 
 Finishes roadmap items 42 (lines that join up) and 66 (cables that are easy to see).

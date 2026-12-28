@@ -53,7 +53,8 @@ function rpLabel(i){
  const H=HIST.H,t=new Date(H.t0+i*H.step);
  return t.toLocaleString('en-GB',{timeZone:'Europe/London',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' UK';
 }
-function rpSet(i,live){const H=HIST.H;if(!H)return;RP.i=clamp(i,0,H.n-1);const r=$('rpRange');r.value=RP.i;r.setAttribute('aria-valuetext',rpLabel(RP.i)+' time');
+function rpSet(i,live){const H=HIST.H;if(!H)return;$('card').setAttribute('aria-live',live?'polite':'off');// a selected place isn't read out again at every step
+ RP.i=clamp(i,0,H.n-1);const r=$('rpRange');r.value=RP.i;r.setAttribute('aria-valuetext',rpLabel(RP.i)+' time');
  VIEW=live?null:frameAt(H,RP.i);$('rpTime').textContent=live?readingTime():rpLabel(RP.i);$('rp').classList.toggle('past',!live);$('rpLive').disabled=!!live;
  if(!RP.raf)RP.raf=requestAnimationFrame(()=>{RP.raf=0;update();setMood();liveStatus();skyChip()})}
 function rpStop(){if(RP.play){clearInterval(RP.play);RP.play=null}$('rpPlay').innerHTML=ICO_PLAY;$('rpPlay').setAttribute('aria-label','Play the last 24 hours')}

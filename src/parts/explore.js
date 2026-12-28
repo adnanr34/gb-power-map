@@ -98,7 +98,12 @@ function siteSummary(){
    [values[1]?.textContent,label].filter(Boolean).join(' ');
   info+=' · '+fmt(s.mw)+' MW capacity';
  }
- $('siteLabel').innerHTML=`<div>${site?fuelBadge(s.t):''}<div><small>${esc(type)} · ${readingTime()}</small><h2>${esc(name)}</h2></div></div>${info?'<strong>'+esc(info)+'</strong>':''}`;
+ $('siteLabel').innerHTML=`<div>${site?fuelBadge(s.t):''}<div><small><span>${esc(type)}</span><span> · </span><span>${readingTime()}</span></small><h2>${esc(name)}</h2></div></div>${info?'<strong>'+esc(info)+'</strong>':''}`;
+ if(!tourOpen()){
+  for(const [id,label] of [['cardFly','Focus on '+name],['cardShare','Share '+name]]){
+   $(id).setAttribute('aria-label',label);$(id).title=label;
+  }
+ }
  $('siteDetails').textContent=$('card').classList.contains('reading')?'Back':site?'Site details':'Details';
  $('findNode').hidden=!(site&&NI[s.n]);
  if(site&&!tourOpen()){
@@ -132,8 +137,52 @@ function leaveSite(){
   tween={t:RM()?1:0,ft:controls.target.clone(),fp:camera.position.clone(),tt:saved.target,tp:saved.pos};
  }
 }
+// Keep the compact replay subject inside the uncovered map, including after rotation.
+let replayFitFrame=0;
+function queueReplayFit(){
+ cancelAnimationFrame(replayFitFrame);
+ if(!$('rp').hidden&&selected&&!tourOpen())replayFitFrame=requestAnimationFrame(fitReplaySite);
+}
+function fitReplaySite(){
+ const card=$('card'),line=selected?.a&&selected?.b;
+ const s=line?{x:(selected.a.x+selected.b.x)/2,z:(selected.a.z+selected.b.z)/2}:selected;
+ if(!s||s.x===undefined||tourOpen()||$('rp').hidden||!card.offsetWidth||card.classList.contains('reading'))return;
+ if(innerWidth>700&&innerHeight>500)return;
+ if(!LITE.on&&tween){queueReplayFit();return}
+ const side=getComputedStyle(card).getPropertyValue('--side-replay').trim()==='1';
+ const bar=$('bar').getBoundingClientRect();
+ const top=$('hud').getBoundingClientRect().bottom,bottom=side?bar.top:card.getBoundingClientRect().top;
+ const mid=side?bar.left+bar.width/2:innerWidth/2;
+ if(bottom<=top)return;
+ const height=line?2:selRing.position.y;
+ const [x,y]=tXY([s.x,height,s.z]);
+ const margin=Math.min(48,(bottom-top)/2);
+ const fitsX=side?Math.abs(x-mid)<=Math.max(24,bar.width/2-104):x>=20&&x<=innerWidth-20;
+ if(y>=top+margin&&y<=bottom-margin&&fitsX)return;
+ const aim=(top+bottom)/2;
+ if(LITE.on){
+  rememberMap();
+  LITE.V.x=s.x+(LITE.cv.clientWidth/2-mid)/LITE.V.s;LITE.V.z=s.z+(LITE.cv.clientHeight/2-aim)/LITE.V.s;
+  liteClamp();LITE.dirty=true;pinKey='';
+  return;
+ }
+ // Translate the camera and target equally. Intersect the desired screen ray
+ // with the plane of the selection ring so that angle and zoom stay fixed.
+ const ray=new THREE.Raycaster();
+ ray.setFromCamera({x:2*mid/innerWidth-1,y:1-2*aim/innerHeight},camera);
+ const hit=ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),-height),new THREE.Vector3());
+ if(!hit)return;
+ const target=controls.target.clone();
+ target.x=clamp(target.x+s.x-hit.x,-40,40);
+ target.z=clamp(target.z+s.z-hit.z,-75,65);
+ const delta=target.clone().sub(controls.target);
+ if(delta.lengthSq()<1e-8)return;
+ rememberMap();
+ tween={t:RM()?1:0,dur:.32,ft:controls.target.clone(),fp:camera.position.clone(),tt:target,tp:camera.position.clone().add(delta)};
+}
 function fitSelection(){
  if(!selected||tourOpen()||selected.x===undefined)return;
+ if(!$('rp').hidden&&(innerWidth<=700||innerHeight<=500)){queueReplayFit();return}
  if(LITE.on){
   const [,y]=liteS(selected.x,selected.z);
   if(y>$('card').getBoundingClientRect().top-24){
@@ -235,7 +284,12 @@ function buildExplorer(){
  const placeholder=()=>q.placeholder=innerWidth<355||matchMedia('(orientation: landscape) and (max-height: 500px)').matches||parseFloat(getComputedStyle(document.documentElement).fontSize)>20?'Search':mob()?'Town or station':'Find a town, station or substation';
  placeholder();addEventListener('resize',placeholder);
  q.addEventListener('focus',()=>{closeEnergy();for(const id of PANELS)if(!$(id).hidden)toggle(id,false)});
- const moved=()=>{beforeFocus=null};
+ addEventListener('resize',queueReplayFit);
+ if(window.ResizeObserver){
+  const ro=new ResizeObserver(queueReplayFit);
+  ro.observe($('card'));ro.observe($('hud'));
+ }
+ const moved=()=>{cancelAnimationFrame(replayFitFrame);beforeFocus=null};
  controls.addEventListener('start',moved);
  for(const event of ['pointerdown','wheel'])$('lite').addEventListener(event,moved);
  addEventListener('keydown',e=>{if(!e.target.matches('input,select')&&/^(Arrow.+|[wasd+_=\-])$/i.test(e.key))moved()});
@@ -246,16 +300,27 @@ function buildExplorer(){
  $('allFigures').onclick=()=>moreFigures($('moreTools').hidden);
  $('flows').onclick=()=>{closeEnergy(true);toggle('icpanel',true)};
  $('mixShare').onclick=share;
+ $('cardFly').addEventListener('click',()=>{
+  if(!$('card').classList.contains('reading')&&selected)queueReplayFit();
+ });
  $('siteDetails').onclick=()=>setReading(!$('card').classList.contains('reading'));
  $('findNode').onclick=()=>{rememberMap();const node=NI[selected.n];select({node});cardFly();$('siteDetails').focus()};
- $('close').onclick=()=>{select(null);$(LITE.on?'lite':'c').focus({preventScroll:true})};
+ $('close').onclick=()=>{
+  if(!$('rp').hidden&&!tourOpen()){expandReplay();return}
+  const from=keyOrigin&&pinObject(keyOrigin)===selected?keyOrigin:null;
+  keyOrigin=null;select(null);
+  if(!from){mapCanvas().focus({preventScroll:true});return}
+  requestAnimationFrame(()=>{pinKey='';drawPins();restorePin(from)});
+ };
  dialog.onclose=()=>{$('hud').append($('hudBody'));scenOpen(false);syncUI();$('menuBtn').focus()};
  $('scen').addEventListener('click',e=>{if(!dialog.open)return;$('hudBody').hidden=false;if(e.target.closest('button')?.dataset.s==='live')dialog.close()});
  const backLive=()=>{rpOpen(false);$('scen').querySelector('[data-s=live]').click()};
- $('quickReplay').onclick=()=>state.scen==='live'?rpOpen():backLive();
+ // The full controls, with Play: a selected place would shrink them to the slider. The map stays where it is.
+ const fullReplay=()=>{if($('rp').hidden&&selected&&!tourOpen()){beforeFocus=null;keyOrigin=null;select(null)}rpOpen(true)};
+ $('quickReplay').onclick=()=>state.scen!=='live'?backLive():$('rp').hidden?fullReplay():rpOpen(false);
  $('energyReplay').onclick=()=>{
   if(state.scen!=='live'){showScenarios();return}
-  closeEnergy();rpOpen(true);$('rpClose').focus();
+  closeEnergy();fullReplay();$($('rpClose').getClientRects().length?'rpClose':'fullReplay').focus();
  };
  $('goLive').onclick=async()=>{
   if(VIEW||state.scen!=='live'){backLive();closeEnergy(true);return}

@@ -19,7 +19,8 @@ function liteParts(){const out=[];
  for(const l of lines)for(const p of l.parts){if(!p.vis||!p.xz)continue;out.push({p,own:{line:l},w:LITE_KV[l.kv]||2,dir:l.flow>=0?1:-1,load:l.planned?0:Math.min(1,Math.abs(l.flow)/l.rating),planned:l.planned,sel:selected===l})}
  for(const c of cables){const s=c.site;if(!state.f[s.t])continue;for(const p of s.parts){if(!p.vis||!p.xz)continue;const sg=s.t==='ic'||s.t==='bat'||s.sub==='ps',f=sg?(s.out||0):Math.max(0,s.out||0);out.push({p,own:{site:s},w:1.5,dir:sg&&f<0?-1:1,load:Math.min(1,Math.abs(f)/(s.mw||1)),sel:selected===s})}}
  return out}
-function liteDraw(dt){const cv=LITE.cv,x=LITE.cx,dpr=Math.min(devicePixelRatio,2),W=cv.clientWidth,H=cv.clientHeight;
+function liteDraw(dt){LITE.labels=[];LITE.blocks=tourOpen()?[]:mapObstacles();
+ const cv=LITE.cv,x=LITE.cx,dpr=Math.min(devicePixelRatio,2),W=cv.clientWidth,H=cv.clientHeight;
  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
  x.setTransform(dpr,0,0,dpr,0,0);x.fillStyle='#9ccfe2';x.fillRect(0,0,W,H);const V=LITE.V;
  const[ox,oy]=liteS(HM.x0-HST/2,HM.z0-HST/2);x.imageSmoothingEnabled=true;x.drawImage(liteLand(),ox,oy,HW*HST*V.s,HH*HST*V.s);
@@ -49,7 +50,7 @@ function liteDraw(dt){const cv=LITE.cv,x=LITE.cx,dpr=Math.min(devicePixelRatio,2
   x.beginPath();x.arc(a,b,r,0,6.283);x.fillStyle=off?'rgba(255,255,255,.55)':'#fffdf6';x.fill();
   if(f>.005){x.beginPath();x.moveTo(a,b);x.arc(a,b,r,-Math.PI/2,-Math.PI/2+f*6.283);x.closePath();x.fillStyle=T.c;x.fill()}
   x.beginPath();x.arc(a,b,r,0,6.283);x.lineWidth=selected===s?3.5:1.6;x.strokeStyle=selected===s?'#ffcf3a':off?'#8a8f96':'rgba(30,40,40,.75)';if(off)x.setLineDash([3,2]);x.stroke();x.setLineDash([])}
- if(V.s>=14){x.font='600 11.5px Fredoka,Nunito,system-ui,sans-serif';const min=V.s>=30?0:V.s>=20?400:900;for(const s of S){if(s.mw<min||s.cl)continue;const[a,b]=liteS(s.x,s.z),r=liteR(s);if(a<0||b<0||a>W||b>H)continue;liteText(s.name,a+r+4,b,'#2d3a3a')}}
+ if(V.s>=14){x.font='600 11.5px Fredoka,Nunito,system-ui,sans-serif';const min=V.s>=30?0:V.s>=20?400:900;for(const s of S){if(s.mw<min||s.cl)continue;const[a,b]=liteS(s.x,s.z),r=liteR(s);if(a<0||b<0||a>W||b>H)continue;liteText(s.name,a+r+4,b,'#2d3a3a',2*r+8)}}
  if(selected&&selected.ci){const[a,b]=liteS(selected.x,selected.z);x.beginPath();x.arc(a,b,7,0,6.283);x.strokeStyle='#ffcf3a';x.lineWidth=3;x.stroke()}
  if(TOUR.i>=0)liteScene(x,W,H);
  LITE.dirty=false;LITE.drawn=performance.now()}
@@ -70,7 +71,17 @@ function liteTour([x,z,d,,,,fit,near]){const V=LITE.V,[a,b,c,e]=tourSpace(),w=in
 const P_=c=>P(c[1],c[2]);
 // the region tint, upscaled and softened once per carbon update so its edges don't show as steps
 function liteCI(){const k=ciPaint.k+'|'+(CI&&CI.t.length)+'|'+CB;if(LITE.ciK===k&&LITE.ciD===CI&&LITE.ciC)return LITE.ciC;LITE.ciD=CI;const c=LITE.ciC||document.createElement('canvas'),F=3;c.width=HW*F;c.height=HH*F;const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.filter='blur(2px)';x.imageSmoothingEnabled=true;x.drawImage(ciTex.image,0,0,c.width,c.height);x.filter='none';LITE.ciK=k;return LITE.ciC=c}
-function liteText(t,a,b,col){const x=LITE.cx;x.lineWidth=3.5;x.strokeStyle='rgba(255,253,246,.92)';x.strokeText(t,a,b);x.fillStyle=col;x.fillText(t,a,b)}
+// back: how far a name steps left past its own dot when there's no room on the right
+function liteText(t,a,b,col,back=12){const x=LITE.cx;
+ if(!tourOpen()){
+  const w=x.measureText(t).width;
+  const choices=[a,a-back-w];
+  const left=choices.find(u=>u>=4&&u+w<innerWidth-4&&b>=10&&b<innerHeight-10&&
+   !LITE.blocks.concat(LITE.labels).some(([l,y,r,h])=>u-3<r&&u+w+3>l&&b-9<h&&b+9>y));
+  if(left===undefined)return;
+  a=left;LITE.labels.push([a-3,b-9,a+w+3,b+9]);
+ }
+ x.lineWidth=3.5;x.strokeStyle='rgba(255,253,246,.92)';x.strokeText(t,a,b);x.fillStyle=col;x.fillText(t,a,b)}
 // what's under a point on screen: a station, then a line or cable, then a carbon region
 function litePick(sx,sy){let best=null,bd=1e9;
  for(const s of SITES){if(!state.f[s.t])continue;const[a,b]=liteS(s.x,s.z),d=Math.hypot(a-sx,b-sy),r=Math.max(liteR(s)+3,10);if(d<r&&d-liteR(s)<bd){bd=d-liteR(s);best={site:s}}}
@@ -91,7 +102,7 @@ function liteLoop(t){if(!LITE.on)return;requestAnimationFrame(liteLoop);tourTick
 function liteHome(){const w=innerWidth,h=innerHeight;if(TOUR.i>=0){if(TOUR.i>=0&&FX.V)liteTour(CAMS[FX.V.camK]());return}if(w>700||h<=500)return;
  const y0=$('hud').getBoundingClientRect().bottom+8,y1=$('bar').getBoundingClientRect().top-8,p=GBPTS.map(a=>P(...a)),X=p.map(q=>q[0]),Z=p.map(q=>q[1]),x0=Math.min(...X),x1=Math.max(...X),z0=Math.min(...Z),z1=Math.max(...Z);
  LITE.V.s=Math.min((w-20)/(x1-x0),(y1-y0)/(z1-z0));LITE.V.x=(x0+x1)/2;LITE.V.z=(z0+z1)/2-((y0+y1)/2-h/2)/LITE.V.s;liteClamp();LITE.dirty=true}
-function liteSet(on,save){on=!!on||NOGL;if(save)try{localStorage.setItem('gbmap.lite',on?'1':'0')}catch(e){}LITE_PREF=on;const t=$('liteT');if(t)t.checked=on;if(on===LITE.on)return;
+function liteSet(on,save){on=!!on||NOGL;mapTip(on);if(save)try{localStorage.setItem('gbmap.lite',on?'1':'0')}catch(e){}LITE_PREF=on;const t=$('liteT');if(t)t.checked=on;if(on===LITE.on)return;
  const fh=2*Math.tan(camera.fov*Math.PI/360),H=innerHeight;
  if(on){const d=camera.position.distanceTo(controls.target),far=(tween?tween.tp.distanceTo(tween.tt):d)>150;tween=null;LITE.V.x=controls.target.x;LITE.V.z=controls.target.z;LITE.V.s=H/(d*fh);liteClamp();
   LITE.on=true;LITE.cv.style.display='block';canvas.style.display='none';if(far)liteHome();$('labels').hidden=true;LITE.dirty=true;LITE.last=0;requestAnimationFrame(liteLoop);if(document.activeElement===canvas)LITE.cv.focus({preventScroll:true})}
@@ -107,7 +118,7 @@ function buildLite(){const cv=LITE.cv=$('lite');LITE.cx=cv.getContext('2d');
   if(LITE.ptr.size===2){const [o]=[...LITE.ptr.entries()].filter(([k])=>k!==e.pointerId),q=o[1],d0=Math.hypot(pr[0]-q[0],pr[1]-q[1]),d1=Math.hypot(e.clientX-q[0],e.clientY-q[1]);if(d0>0)liteZoom(d1/d0,(e.clientX+q[0])/2,(e.clientY+q[1])/2);LITE.moved+=99}
   else{const dx=e.clientX-pr[0],dy=e.clientY-pr[1];LITE.V.x-=dx/LITE.V.s;LITE.V.z-=dy/LITE.V.s;liteClamp();LITE.moved+=Math.abs(dx)+Math.abs(dy);LITE.dirty=true}
   LITE.ptr.set(e.pointerId,[e.clientX,e.clientY])});
- const up=e=>{if(!LITE.ptr.has(e.pointerId))return;LITE.ptr.delete(e.pointerId);if(LITE.ptr.size===0&&LITE.moved<6&&e.type==='pointerup'){const r=cv.getBoundingClientRect(),p=tourTap(e.clientX,e.clientY)?undefined:litePick(e.clientX-r.left,e.clientY-r.top);if(p!==undefined)select(p);LITE.dirty=true}};
+ const up=e=>{if(!LITE.ptr.has(e.pointerId))return;LITE.ptr.delete(e.pointerId);if(LITE.ptr.size===0&&LITE.moved<6&&e.type==='pointerup'){const r=cv.getBoundingClientRect(),p=tourTap(e.clientX,e.clientY)||adaptiveTap(e)?undefined:litePick(e.clientX-r.left,e.clientY-r.top);if(p!==undefined)select(p);LITE.dirty=true}};
  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
  cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect();liteZoom(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
  cv.addEventListener('dblclick',e=>{const r=cv.getBoundingClientRect();liteZoom(1.8,e.clientX-r.left,e.clientY-r.top)});

@@ -62,3 +62,13 @@ Read this before changing a station, its ground, the size of things, or the line
 - Anything drawn under the sea's surface is tinted by the water, whatever its colour. Undersea cables are lifted just clear of it, in the drawing only (`uEdge` 2 in `perf.js`).
 - A cable's dark edge is worked out from its own direction in `perf.js`, so it costs no shapes or drawing steps. A second, wider copy would double both. Use the path as drawn (after the lift), not the real one, or a stub at the shore turns solid black.
 - The journey dims the lines it isn't talking about by darkening them, so anything with a dark edge turns into a heavy black line there. `U_SLIM` brings back the slim look. Look at journey scenes 5 and 8 after changing lines.
+- Buttons laid over a moving map: make each once and keep it. Adding, removing, hiding with `display:none` or refilling one restyles hundreds of elements, so hide with `visibility`, move with `translate` and write only what changed (`putPin` in `ui.js`).
+- Never compare `innerHTML` with the text you set: the browser rewrites it (self-closing SVG tags), so it always looks different. Keep the text you set.
+- A `:has()` rule on something always on the page makes every change anywhere cost more. One such rule slowed the replay as much as the pins did.
+- To find what slows a frame, switch off one suspect at a time in a copy and time each. The first explanation (redrawn pictures) sounded right and was wrong.
+- Shadows of things that stand still are kept and reused (`smooth.js`). Anything that changes is noticed by its place, shape or count. If you change a shadow in another way (a new custom material, say), add it to the signature in `shadeSort`.
+- Big joined models are sorted north to south at start-up and only the strip in view is drawn, so don't rely on the order of their triangles after that, and don't replace their index.
+- Pylons, turbines and batteries are drawn through a stand-in holding only the ones in view. Change the real one (`instanceMatrix`, `count`), never the stand-in.
+- three.js r128 keeps its own note of which framebuffer is bound and doesn't know that `FRAMEBUFFER` also sets the reading side. Put it back by hand after a copy.
+- When a phone takes the graphics away and gives them back, three.js makes a new `shadowMap`, so anything wrapped round the old one must be wrapped again.
+- Heavy work on every other frame judders even when the average is fine. Look at the heaviest frames as well as the average.

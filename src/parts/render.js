@@ -5,7 +5,8 @@ let NOGL=(()=>{try{const c=document.createElement('canvas');return!(c.getContext
 const glStub=()=>({domElement:canvas,isStub:true,setPixelRatio(){},getPixelRatio:()=>1,setSize(){},render(){},setRenderTarget(){},setAnimationLoop(){},compile(){},dispose(){},
  shadowMap:{enabled:false,autoUpdate:false,needsUpdate:false,type:0},capabilities:{isWebGL2:false,getMaxAnisotropy:()=>1},extensions:{get:()=>null},getDrawingBufferSize:v=>v.set(innerWidth,innerHeight),
  info:{autoReset:true,reset(){},render:{calls:0,triangles:0,frame:0},memory:{geometries:0,textures:0},programs:[]}});
-let renderer;if(NOGL)renderer=glStub();else try{renderer=new THREE.WebGLRenderer({canvas,antialias:true})}catch(e){NOGL=true;renderer=glStub()}
+let renderer;if(NOGL)renderer=glStub();else // edges are smoothed in rtA below, so the page's own canvas needn't do it again (only very old browsers lack that)
+try{renderer=new THREE.WebGLRenderer({canvas,antialias:!window.WebGL2RenderingContext})}catch(e){NOGL=true;renderer=glStub()}
 const DPR=Math.min(devicePixelRatio,2);renderer.setPixelRatio(DPR);
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 const scene=new THREE.Scene();
@@ -23,11 +24,14 @@ if(!NOGL){const pm=new THREE.PMREMGenerator(renderer),es=new THREE.Scene(),g=new
  scene.environment=pm.fromScene(es,.02).texture;pm.dispose()}
 // tilt-shift: separable blur that grows towards the top and bottom edges, then a soft vignette and colour lift
 const rtA=new THREE.WebGLMultisampleRenderTarget(2,2),rtB=new THREE.WebGLRenderTarget(2,2);
-const tilt=new THREE.ShaderMaterial({uniforms:{t:{value:null},dir:{value:new THREE.Vector2(1,0)},res:{value:new THREE.Vector2(2,2)},amt:{value:7},fin:{value:0},sat:{value:1.1}},
+const tilt=new THREE.ShaderMaterial({uniforms:{t:{value:null},dir:{value:new THREE.Vector2(1,0)},res:{value:new THREE.Vector2(2,2)},sc:{value:new THREE.Vector2(1,1)},amt:{value:7},fin:{value:0},sat:{value:1.1}},
  vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',
- fragmentShader:`uniform sampler2D t;uniform vec2 dir,res;uniform float amt,fin,sat;varying vec2 vUv;
+ fragmentShader:`uniform sampler2D t;uniform vec2 dir,res,sc;uniform float amt,fin,sat;varying vec2 vUv;
+ // sc: the part of the picture in use, while a slow phone is moving
+ vec4 T(vec2 u){return texture2D(t,clamp(u*sc,.5/res,sc-.5/res));}
  void main(){float b=smoothstep(.1,.46,abs(vUv.y-.47))*amt;vec4 c=vec4(0.);float ws=0.;
-  for(int i=-6;i<=6;i++){float f=float(i),w=exp(-f*f/14.);c+=texture2D(t,vUv+dir*f*b/6./res)*w;ws+=w;}c/=ws;
+  if(b<.2)c=T(vUv);else{// nothing to blur here
+  for(int i=-6;i<=6;i++){float f=float(i),w=exp(-f*f/14.);c+=T(vUv+dir*f*b/6./res)*w;ws+=w;}c/=ws;}
   if(fin>.5){vec2 q=vUv-.5;c.rgb*=1.-dot(q,q)*.45;float l=dot(c.rgb,vec3(.299,.587,.114));c.rgb=mix(vec3(l),c.rgb,sat);}
   gl_FragColor=c;}`,depthTest:false,depthWrite:false});
 const postScene=new THREE.Scene(),postCam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),tilt));

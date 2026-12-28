@@ -53,6 +53,8 @@ Each script takes `width height tag`. It writes screenshots to `src/tests/out/` 
 | `joins.js` | Every line, cable and working site reaches its substation, lines end on the equipment, no substation is hidden inside a station, and no land covers a town's base (`node joins.js`; add `v` to list the substations that were moved; quick) |
 | `perf.js` | Triangles and draw calls against the speed budget in ROADMAP.md |
 | `zoom.js` | Phones first: `pause` (add `4` for a processor slowed four times) fails if a first zoom to a station or London stops the map, `swap` if a station flashes or vanishes while its detailed model takes over, `budget` if the phone speed budget in ROADMAP.md is passed (add names to measure other places). The pause runs time the page, so `run_all.js` runs them alone at the end; by hand, run nothing else at the same time |
+| `pins.js` | The selection pins: `speed` fails if they cost too much while the map moves (it times the page, so `run_all.js` runs it alone at the end), `works` checks that every nearby place is listed and can be tapped, double-tap, 2D names, Play in the replay, the keys and the first-visit tip (`node pins.js works live.json`) |
+| `smooth.js` | The map stays smooth on a phone: `work` counts the shapes drawn a frame with clouds out, and how uneven frames are; `same` (and `same styles`) compares every dot of the picture and the shadows with a full redraw, in all styles and by night, looks for smears while running and after the phone takes the graphics away; `glide` checks with made-up frame times that the picture softens only while the map moves too slowly |
 | `phone_preview.py` | Not a test: makes a private copy of the site in `out/preview/` with a small speed readout, for trying on a real phone. The published page never has it |
 | `replay_text.js` | Replay text and the no-data note |
 | `lite_map.js` | The 2D lite map |
@@ -85,3 +87,10 @@ Add to these at the end of a release: short, specific, one line each.
 - To test large browser text, use the DevTools call `Page.setFontSizes` (standard 32) before the page loads.
 - When a control changes how it shows something (the last Next button went from hidden to greyed out), search the tests for the old sign. Three tests waited for it for ever and looked merely slow.
 - Nothing is drawn unless a test asks for it, so positions aren't worked out either: call `updateMatrixWorld(true)` on the whole station before aiming a ray at it. A ray that misses everything looks like a pass, so also check that it hit something, and run a new check on the faulty version to see it fail.
+- Check a double-tap in 3D as well as in 2D, and on a pin's count as well as its middle: they run different code.
+- Hidden buttons stay in the page now, so pick pins by `visibility` as well as by class. A test that didn't failed now and then.
+- Compare speed as a ratio on the same computer (pins on against pins off), several turns each. A limit in milliseconds changes with the machine.
+- A count of shapes passes when nothing is drawn at all. Give it a lower limit too.
+- To compare two pictures of a moving map, stop the loop and freeze `performance.now`: the low-poly sea ripples by the clock.
+- Skipping the draw calls doesn't skip copies (`blitFramebuffer`), which software does very slowly. Leave both out, or neither, or a saving looks like a loss.
+- Run at least two frames the way the page does, in each art style, and read `getError`. Single frames drawn by the test hid smeared shadows in the Illustrated style.
