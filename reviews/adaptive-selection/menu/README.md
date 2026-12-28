@@ -1,6 +1,6 @@
 # Adaptive Selection · One list per numbered pin
 
-Codex · roadmap 41 and 64 · 27 December 2026. Owner approved only the menu refinement recommended after the [mobile visual review](../mobile-visual/README.md). It is complete in isolation. Await owner review. No remote writes or release permission.
+Codex · roadmap 41 and 64 · 27 December 2026. Owner approved only the menu refinement recommended after the [mobile visual review](../mobile-visual/README.md). It is complete in isolation. On 28 December 2026 the owner accepted this single-list menu as the new isolated prototype baseline in the review conversation. The accepted build at local evidence commit bac189f334dba835749b99ec6a489098dbdef406 matches the after hash in PLAN.md. No remote writes or release permission.
 
 [Plan](PLAN.md) frozen locally at 4f068c114eb47986631342cf012be8c03e1b58d8 · [Source](standalone.patch) · [Menu difference](change.diff) · [Checks](check.py) · [Handover](HANDOVER.md) · [Inventory](FILES.md) · [Checksums](SHA256SUMS)
 
@@ -19,4 +19,4 @@ In a scratch parent with an evidence clone named evidence, build the source twic
 
 Use the [rebuild instructions](../mobile-pilot/README.md#reproduce-in-isolation) from a sibling lab directory for assets. Copy check.py to lab/menu and put the before export's generated page there as before.html. From lab/menu run python -u check.py flat touch and python -u check.py map map with separate log files. Use Python 3.12 Playwright and system Chromium. Keep runs in fresh directories. Test Chromium was 156.0.8078.79. Browser instrumentation, participant logs and builds stay private.
 
-Recommendation for v0.20.0 is to retain this menu for owner testing. No acceptance or v1.0 readiness claim. Keep the narrow replay issue and crowded opening for separate decisions.
+Recommendation for v0.20.0 is to retain this menu for owner testing. Release acceptance and v1.0 readiness remain open. Keep the narrow replay issue and crowded opening for separate decisions.

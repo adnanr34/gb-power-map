@@ -1,6 +1,6 @@
 # Review evidence
 
-[Menu refinement](adaptive-selection/menu/README.md) · [Current handover](adaptive-selection/menu/HANDOVER.md)
+[Accepted prototype menu](adaptive-selection/menu/README.md) · [Current handover](adaptive-selection/menu/HANDOVER.md)
 
 [Mobile visual review](adaptive-selection/mobile-visual/README.md) · [Visual handover](adaptive-selection/mobile-visual/HANDOVER.md)
 

@@ -1,3 +1,9 @@
+# Adaptive Selection · Menu accepted as prototype baseline
+
+On 28 December 2026 the owner accepted the refined single-list menu in this session. This supersedes the pending menu review below. Preserve the candidate from local commit bac189f334dba835749b99ec6a489098dbdef406, including compact replay. Use [the report](README.md) and [the frozen plan](PLAN.md) for exact inputs. No new test or performance sign-off. The proposed next decision is whether to review a quieter pin hierarchy in isolation. Wait for explicit approval. No further refinement, integration, remote write or release authorised.
+
+## Previous handover preserved in full
+
 # What Powers the UK? · Menu decision implemented in isolation
 
 Owner explicitly approved the proposed menu refinement only. Codex implemented and verified it on rc.4, retaining compact replay. Read this folder's README.md and PLAN.md and verify SHA256SUMS. Use this folder's standalone.patch alone for this menu version. Never stack patches. The earlier instruction to wait before this particular menu change is superseded. Await owner assessment and explicit authority before further changes. No release approval. Preserve all prior scores and boundaries.

@@ -1,6 +1,6 @@
 # GB Power Map handover
 
-Adaptive Selection · [menu refinement](reviews/adaptive-selection/menu/README.md) · [current handover](reviews/adaptive-selection/menu/HANDOVER.md). Owner approved isolated menu change only. Await review. Desktop deferred. Claude published rc.6. No integration permission.
+Adaptive Selection · [menu refinement](reviews/adaptive-selection/menu/README.md) · [current handover](reviews/adaptive-selection/menu/HANDOVER.md). Owner accepted the refined menu as the isolated prototype baseline on 28 December 2026. Further changes require approval. Desktop deferred. Claude published rc.6. No integration permission.
 
 Follow the owner’s current task and [TEAM workflow](TEAM.md#release-workflow). Continue work in place when possible. The planning brief below applies only when planning. A handover grants no permission to edit, post, merge or publish.
 
