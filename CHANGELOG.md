@@ -15,6 +15,7 @@ Finishes roadmap items 42 (lines that join up) and 66 (cables that are easy to s
 - In the journey, cables keep their earlier slim look, so that they don't compete with the lines being talked about.
 - Power flows, stations, substations, pylons and towns are unchanged (compared one by one).
 - **Tests:** `joins.js` fails if a buried cable dips out of sight, and `colours.js` checks the edge and stripes with three kinds of colour blindness.
+- **Checks:** 80 of 80 passed on `4a630e5`. Page to download 1,444 KB (limit 1,500). The owner tried the private copy on a phone on 28 December 2026: the cables look clear and the longest pause was 0.09 s. The cables are signed off; nothing is merged or published. Still open for v0.20.0: 41 and 64 (pins and dots), five small faults, the slow-connection loading test, the six-visitor write-up and check C.
 
 ## v0.20.0-rc.8 · The last seven ordinary gas stations · 28 December 2026 · [PR 23](https://github.com/adnanr34/gb-power-map/pull/23)
 Stage 2 of [the infrastructure plan](PHASE5.md): the fourth and last group. The owner asked for it to be built overnight on 28 December 2026 without their input, and signed it off afterwards. Designs, sources, measurements and photograph credits are in [design/gas-group-4](design/gas-group-4/README.md). Contains OS data © Crown copyright and database right 2026.
