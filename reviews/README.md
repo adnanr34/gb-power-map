@@ -1,6 +1,6 @@
 # Review evidence
 
-[Owner phone confirmation](adaptive-selection/phone-confirmation/PLAN.md) · [Current handover](adaptive-selection/phone-confirmation/HANDOVER.md)
+[Owner phone findings](adaptive-selection/phone-confirmation/OBSERVATIONS.md) · [Current handover](adaptive-selection/phone-confirmation/HANDOVER.md)
 
 [Accepted replay framing](adaptive-selection/framing/README.md) · [Framing handover](adaptive-selection/framing/HANDOVER.md)
 

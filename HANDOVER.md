@@ -1,6 +1,6 @@
 # GB Power Map handover
 
-Adaptive Selection · [replay framing](reviews/adaptive-selection/framing/README.md) · [current handover](reviews/adaptive-selection/phone-confirmation/HANDOVER.md). Owner accepted replay framing, quieter pins, single-list menu and compact replay as the isolated prototype baseline. Owner phone confirmation authorised. Desktop deferred. Claude published rc.6. No integration permission.
+Adaptive Selection · [replay framing](reviews/adaptive-selection/framing/README.md) · [current handover](reviews/adaptive-selection/phone-confirmation/HANDOVER.md). Owner accepted replay framing, quieter pins, single-list menu and compact replay as the isolated prototype baseline. Owner phone walkthrough complete. Landscape replay refinement awaits approval. Desktop deferred. Claude published rc.6. No integration permission.
 
 Follow the owner’s current task and [TEAM workflow](TEAM.md#release-workflow). Continue work in place when possible. The planning brief below applies only when planning. A handover grants no permission to edit, post, merge or publish.
 

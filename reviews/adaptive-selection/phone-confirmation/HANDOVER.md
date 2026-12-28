@@ -1,3 +1,9 @@
+# Adaptive Selection · Owner phone walkthrough complete
+
+All three responses recorded in [observations](OBSERVATIONS.md) under the [frozen plan](PLAN.md). See [task reports](attempts.csv). This supersedes the wait for step 3. No new scores. The selection menu remains unconfirmed in this walkthrough. Portrait replay felt fine. Landscape leaves too little map. Seek one decision on an isolated landscape replay layout pass. No refinement authorised yet. Keep immediate Focus and Share and night import/export label styling separate and pending. No changes to accepted baseline, release authority or prior boundaries. Local records only. Preserve the full inherited handover below.
+
+## Previous handover preserved in full
+
 # Adaptive Selection · Owner phone confirmation authorised
 
 Only the [short phone walkthrough](PLAN.md) is authorised. See [steps 1 and 2](OBSERVATIONS.md) and [reported start](attempts.csv). Await step 3, compact replay. Focus and Share placement request recorded for review only. This supersedes the earlier pause for this check only. Use the [accepted prototype record](../framing/HANDOVER.md) for inherited relative links. All boundaries and the full protocol remain in force. Local evidence only. Never request files.
