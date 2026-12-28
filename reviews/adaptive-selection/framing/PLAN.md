@@ -1,0 +1,8 @@
+# Small-phone replay framing • 28 December 2026 • 41 and 64
+
+Owner approved only the isolated replay framing refinement after [pin acceptance](../pins/HANDOVER.md) at local 1391143b068730bd48f35af5b1349b1fca5ef83f. Codex. No production or remote writes. For each export use clean rc.4 0e6a9d040dddecfe9914c0f1b22d59edc8f5338b, apply exactly one standalone.patch from pins (A) or framing (B) and python src/tools/build.py. Hashes A, B and B patch below.
+a91a034192579c4aefe73662d8d7666c354503a3b6114371fd334850f2e11980  ../pins/index.html
+ee2487676ea1aeb6e42c33fa0ee97757509f98d4ccbfb7f5f7a95aba66eaaa00  index.html
+86b3b57da8e0f7e9753b4cd511b187001b121419621807f4785026d833d0a914  ../evidence/reviews/adaptive-selection/framing/standalone.patch
+
+Diagnostic regressions only, no scoring. Before then after per mode. Mobile Chromium UTC noon 19 Dec 2026, DPR 1 reduced motion, SwiftShader and disabled WebGL in parallel, local Three r128, saved 15:50 data, network feeds blocked. Use the same synthetic noon replay in physical/bridge.js and regular controls without study cues. Frame Midlands solar at distance 69 polar .75, then tap the projected site, using chooser if needed. 320×568 Close, 844×390 Escape, 390×844 Replay ↑, 448×803 rotate to 320 and landscape and back with card open. Step slider left to 11:55, verify time and focus, then compare camera/scale against preselection. Inspect renders, visible card, toolbar and site clearance, within-view zoom and angle, and unchanged large portrait. Additional candidate checks for normal motion, non-replay and manual control when possible. Stop after matrix. Retain errors and retries separately. All prior named cases and combinations excluded from fresh trials. No desktop or human validation.
