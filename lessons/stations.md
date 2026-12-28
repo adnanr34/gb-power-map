@@ -45,3 +45,9 @@ Read this before changing a station, its ground, the size of things, or the line
 - `requestAnimationFrame` work spread over frames must start its download before joining the queue, or one slow file holds up every other model. `zoom.js swap` stalls the downloads to check.
 - A 2D canvas is painted after the script has finished, so timing the script shows nothing and one frame can still stall. `paintAll()` sizes each batch from how long the last frames took; don't go back to a fixed number, which suits only the computer it was tuned on. Count what each stroke costs, too: one soft line (`shadowBlur`) across the ground can cost as much as hundreds of plain shapes, so it gets a frame to itself, or strips if it's very soft.
 - Redrawing shadows by the clock instead of by frame count made no visible difference on the owner's phone (27 December 2026), so it was dropped.
+- To test lines against a station, use `wires.js`: it follows each cable against the real model. A line's two cables share one id, so joining points by id alone draws a false cable straight through the buildings, which wrongly blamed Didcot B and Seabank.
+- A line that seems to touch a station may only pass in front of it. Look from straight above before moving anything.
+- Overhead lines go round a box the size of the ordinary plot. A layout with `wires` also keeps both cables outside its own fence (`wireOut` in `grid.js`).
+- Capacity sets a station's size, and size pushes its neighbours. When a capacity is corrected, `szMw` in `data.js` keeps the drawn size: without it, Grain's correction moved four other sites.
+- Before trimming a model to save memory, look at how its numbers are stored: the land's surface directions and colours and the stations' `kind` were full-size numbers, and packing them saved 6 MB unseen.
+- One run of a slowed zoom can differ by 60 ms from the next. Compare versions in turn, several times, before calling one slower.

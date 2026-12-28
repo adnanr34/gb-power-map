@@ -207,7 +207,7 @@ rep("if(state.tilt===undefined)state.tilt=true;", "if(state.tilt===undefined)sta
 rep("buildTV();buildLite();", "buildTV();buildLite();setStyle(state.style,true);")
 rep(" $('tilt').onchange=e=>{state.tilt=e.target.checked;snap()};", " $('tilt').onchange=e=>{state.tilt=e.target.checked;snap()};$('styleMode').onchange=e=>setStyle(e.target.value);")
 rep(" SITES.forEach(s=>{buildSite(s);"," declump();nodesOut();flattenSites();clearYards();SITES.forEach(s=>{buildSite(s);")
-rep("if(!s.n)s.n=nearestNode(s.x,s.z).id});", "if(!s.n)s.n=nearestNode(s.x,s.z).id});TERG.computeVertexNormals();")
+rep("if(!s.n)s.n=nearestNode(s.x,s.z).id});", "if(!s.n)s.n=nearestNode(s.x,s.z).id});TERG.computeVertexNormals();packNormals(TERG);")
 assert 'tiles.' not in t, 'hex tiles left'
 assert 'postScene' in t and 'PX=' not in t, 'leftover pixel code'
 rep("buildLineBatches();mergeByType();", "buildLineBatches();mergeByType();buildBatteries();buildHome();")

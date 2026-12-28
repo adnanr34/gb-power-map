@@ -224,3 +224,132 @@ gkStation('barford','Little Barford',{
   if(!lv){K.wall(-560,720,330,86,4,0,[[60,0xc9a878]]);K.add(K.skin([[56,-560,720,174,52,3],[62,-560,720,174,52,3],[96,-560,720,160,3,1]]),0xe6dfcf)}if(lv===1)for(const s of[-1,1])K.panes(-560,34,720+s*43.6,300,22,12,1,'z',s*4+50,s*.75);
   gkCars(K,lv,-560,800,8);gkTracks(K,lv,945,-1100,1100,3);
   gkRow(K,lv,[[790,-880],[790,880]],2.6,60,5200,.75);gkRow(K,lv,[[-990,-1000],[-1010,1000]],2.2,90,5600,.8);gkRow(K,lv,[[-760,860],[700,880]],1.6,40,5900,.7)}});
+
+// ---------- third group: measured in design/gas-group-3/README.md ----------
+const gkBetween=(P,v)=>{let i=1;while(i<P.length-1&&v>P[i][0])i++;const[a,b]=[P[i-1],P[i]];return a[1]+(b[1]-a[1])*clamp((v-a[0])/(b[0]-a[0]),0,1)};
+// tufts of reed: a few thin blades each, tapering up from the ground (or the water)
+const gkReeds=(K,n,x0,x1,z0,z1,cols,wet)=>{for(let i=0;i<n;i++){const R=siteRnd,x=x0+(x1-x0)*R(i+.13),z=z0+(z1-z0)*R(i+.57),y=wet?-26:Math.max(K.land(x,z),-30);for(let j=0;j<3;j++){const h=20+16*R(i+j*.31+.7),g=new THREE.ConeGeometry(6+3*R(i+j),h,4,1,true).rotateX((R(i+j*.7)-.5)*.35);K.add(g.translate(x+(j-1)*9,y+h*.45,z+(j%2)*8),cols[(i+j)%cols.length],-1)}}};
+// a point in a layout that stands at angle a round X, Z
+const gkSpin=(X,Z,a)=>(u,v)=>[X+u*Math.cos(a)+v*Math.sin(a),Z-u*Math.sin(a)+v*Math.cos(a)].map(Math.round);
+
+// Peterhead: on a grassy cliff over Sandford Bay. The tall chimney belonged to the first station and is no longer used; the gas turbines share the short one
+const PETC=[[-1130,300],[-640,210],[-320,110],[0,0],[320,10],[640,190],[960,400],[1130,520]],PETB=gkBands(0x8b8f8c,0xb3b4ab,0xc6c6bb);
+gkStation('peterhead','Peterhead',{
+ col:{pale:0xd2d2c8,mid:0xbcbdb4,trim:0xdedcd0,cream:0xddd8c4,roof:0xb9bab2,blue:0x7d8f98,blueD:0x55666f,blueL:0xa6b4ba,hood:0x9aa5a8},
+ Y:.48,pad:30,fade:460,shore:[880,1450,1,z=>gkBetween(PETC,z)],box:[-1290,1560,-1180,1140],fine:60,
+ edge:[[-960,-760],[520,-800],[640,-620],[850,-80],[850,320],[700,640],[440,820],[-960,800]],yard:[[-900,-700],[500,-740],[590,-600],[810,-70],[810,310],[670,620],[-900,740]],lawn:[[-820,-140,120,420]],
+ roads:[[44,[-1290,650],[-760,650],[640,650]],[38,[-740,650],[-740,-640],[520,-650],[770,-100],[770,330],[640,640]],[32,[-740,290],[150,290],[150,650]]],
+ paint(c,b){b.soft('rgba(122,150,74,.95)',30,()=>c.fillRect(880,-1100,330,2200));const R=siteRnd;for(let i=0;i<900;i++){const z=-1100+2200*R(i),x=1450-gkBetween(PETC,z)-20-150*R(i+.5);c.fillStyle=['rgba(214,176,150,.75)','rgba(176,142,122,.7)','rgba(226,200,170,.7)'][i%3];c.fillRect(x,z,16,12)}},
+ tall:[[-560,-60,108,64,2429,285]],stacks:[[400,345,1286,125,2]],trees:[[-930,-560],[-920,-240],[-930,120],[-930,500],[-560,730],[-200,740],[300,730]],
+ solids:[[-20,-420,820,250,340,0xc2c2b8],[-60,-100,560,340,320,0xbcbdb4],[440,60,390,220,250,0xc2c2b8],[630,330,130,170,225,0xc2c2b8],[-470,470,210,110,110],[-120,470,180,90,80]],
+ lamps:[[-700,-420,2],[-700,170,2],[-300,250,-1],[250,250,-1],[730,120,0],[-420,610,-1],[420,610,-1],[200,-690,3],[-500,-690,3]],
+ far(K){K.tube(400,0,345,125,125,820,0xaaa9a1,12,0,true);K.tube(400,820,345,127,127,410,0x303336,12);for(const s of[-1,1])K.tube(400,1230,345+s*57,52,52,56,0x303336,8);K.bar(-60,503,-100,430,375,270,0xc6c6bb);K.bar(156,502,-100,6,350,262,0xc9a348)},
+ draw(K,lv){const C=GKC,L=(...a)=>gkShed(K,lv,...a);
+  K.turn(-560,-60,0,()=>gkTaper(K,lv,108,64,2429,285));K.turn(400,345,0,()=>gkShaft(K,lv,125,1286,410,56,[0xaaa9a1,0xa3a29a]));
+  K.turn(-20,-420,0,()=>gkHall(K,lv,{w:820,d:250,h:340,rows:[[280,-1,-380,380,22],[120,-1,-380,380,22]],seed:3}));
+  // boiler house: a lower skirt, the great block, long vents on its roof and a mustard end wall
+  K.turn(-60,-100,0,()=>{if(!lv){K.wall(0,0,560,340,6,0,PETB(320));K.block(0,316,0,566,8,346,C.trim,2,6,3);K.wall(0,0,430,270,6,316,[[683,0xc6c6bb]]);K.block(0,679,0,436,11,276,C.trim,2,6,3);for(const x of[-108,108])K.block(x,688,0,180,34,120,C.low,0,4,3);
+    K.bar(216.5,502,0,5,350,262,0xc9a348,1);K.block(286,0,0,24,250,150,C.low,0,4,3);K.tube(0,722,0,5,3,150,C.steel,6)}
+   if(lv===1){for(const s of[-1,1]){for(const y of[440,565])K.bar(0,y,s*136,420,4,3,C.shade);for(const x of[-130,130])K.bar(x,398,s*137,90,52,4,C.ink);K.panes(0,240,s*170.6,500,22,18,1,'z',s*5+20,s*.65)}K.bar(-216,500,0,3,4,250,C.shade);K.bar(219.6,500,0,2,4,252,0xa98634);K.wash(0,40,176,500,240)}
+   if(lv===2)K.rail([[-210,690,-130],[210,690,-130],[210,690,130],[-210,690,130],[-210,690,-130]],14,C.yellow,60)});
+  if(!lv)K.block(-410,150,-60,150,110,90,C.low,0,8,4);
+  // three gas turbines and their boilers in one low hall, breathing in along the north side
+  K.turn(440,60,0,()=>{gkHall(K,lv,{w:390,d:220,h:250,rows:[[200,1,-180,-110,3]],seed:9});if(!lv)for(const x of[-120,0,120])K.block(x,246,10,84,50,130,C.low,0,5,3)});
+  for(const x of[320,440,560])K.turn(x,-105,Math.PI,()=>gkIntake(K,lv,{w:96,d:110,y:60,h:120,n:3}));
+  L(630,330,130,170,225,0xc2c2b8,C.roof,1);if(!lv)K.block(400,60,190,130,130,60,C.low,0,6,4);
+  for(const x of[-300,-60,180])K.turn(x,-592,0,()=>gkTrafo(K,lv,{w:80}));
+  for(const z of[250,420])K.turn(-835,z,0,()=>gkTank(K,lv,{r:58,h:66,col:0x8fb0bd}));
+  L(-470,470,210,110,110,C.pale,C.roof,3);gkOffice(K,lv,-120,470,180,90,2,C.cream);gkCars(K,lv,-120,570,9);gkCars(K,lv,330,570,6);
+  // the cooling water runs back into the bay
+  if(!lv){for(let i=0;i<9;i++){const x=900+i*62,z=-420,y=Math.max(K.land(x,z),K.sea);K.bar(x,y+6,z,64,14,44,C.conc);if(i>5)K.bar(x,K.sea+4,z,7,40,50,0x5b5349)}
+   for(let i=0;i<64;i++){const z=-900+1800*(i+siteRnd(i))/64,x=1420-gkBetween(PETC,z)-70*siteRnd(i+.4);K.bush(x,z,13+13*siteRnd(i+.7),i,[0xb59a8c,0x9d8b80,0xc4ab99])}}
+  if(!lv)for(let i=0;i<40;i++){const z=-800+1550*siteRnd(i),x=885-gkBetween(PETC,z)+190*siteRnd(i+.3);K.bush(x,z,8+8*siteRnd(i+.6),i,[0x7b9a48,0x8f8b5c,0xa0739a])}
+  gkRow(K,lv,[[-940,-700],[-940,560]],1.2,40,6100,.6);gkWood(K,lv,-620,740,240,40,8,6300,.55)}});
+
+// Grain: three units in a row on the marsh beside the Medway. The gas terminal next door takes some of their warmth
+gkStation('grain','Grain',{
+ col:{pale:0xe3e6e4,mid:0xc6cdcd,trim:0xeef0ed,cream:0xe6e4da,roof:0xc3c9c8,blue:0x9db3c1,blueD:0x6a8496,blueL:0xc3d2da,hood:0xb4c5cf},
+ Y:.5,box:[-1290,1290,-1180,1180],water:[[-1290,1290,900,1120]],
+ edge:[[-1165,-750],[-200,-750],[100,-660],[940,-660],[960,680],[-740,680],[-760,40],[-1165,40]],yard:[[-700,-660],[900,-660],[910,640],[-700,640]],lawn:[[-460,-420,150,180],[720,240,170,120]],
+ roads:[[44,[-1290,520],[-600,520],[860,520]],[38,[-620,520],[-620,-590],[590,-590],[590,520]],[32,[590,-590],[860,-590],[860,520]]],
+ paint(c,b){b.soft('rgba(150,136,98,.95)',30,()=>c.fillRect(-1290,800,2580,110));b.soft('rgba(176,158,96,.6)',60,()=>c.fillRect(-1250,-1100,480,300));b.rect('#b3ad9d',-985,-370,370,790)},
+ stacks:[[-250,-480,1329,60],[50,-480,1329,60],[350,-480,1329,60]],trees:[[-1200,300],[-1180,640],[-820,220],[-640,-690],[-250,-700],[1040,-100],[1080,300]],
+ solids:[[50,60,900,270,315],[-250,-260,170,270,410],[50,-260,170,270,410],[350,-260,170,270,410],[-985,-570,300,300,230,0xe9e4d4],[-985,-190,300,300,230,0xe9e4d4],[-460,390,170,90,90],[720,400,170,90,78],[720,-380,110,110,90]],
+ lamps:[[-570,-300,2],[-570,150,2],[-150,470,-1],[250,470,-1],[540,-100,0],[540,-420,0],[-100,-640,3],[820,60,0],[250,-640,3]],
+ far(K){K.bar(-250,40,770,130,80,70,0xa5583f);for(const x of[-250,50,350]){K.tube(x,0,-480,60,60,1329,0xd2d7d6,10,0,true);for(const y of[520,1290])K.tube(x,y,-480,78,78,9,0x8d989d,10)}},
+ draw(K,lv){const C=GKC,L=(...a)=>gkShed(K,lv,...a),B=gkBands(C.foot,0xcfd5d4,0xe6e9e6);
+  K.turn(50,60,0,()=>gkHall(K,lv,{w:900,d:270,h:315,rows:[[262,1,-420,420,24],[262,-1,-420,420,24]],seed:6}));
+  for(const x of[-250,50,350]){
+   K.turn(x,-260,0,()=>{if(!lv){K.wall(0,0,170,270,6,0,B(404));K.block(0,400,0,176,10,276,C.trim,2,6,3);K.block(-20,408,50,90,26,110,C.low,0,4,3);K.block(100,0,-60,34,360,70,C.mid,1,4,3);K.block(0,60,-150,96,210,60,C.low,0,6,4)}
+    if(lv===1){for(const y of[140,275])for(const s of[-1,1])K.bar(s*85.6,y,0,3,4,250,C.shade);for(let j=0;j<4;j++)K.tube(-60+j*36,410,-60,6,6,36,C.pipe,8);for(let j=0;j<6;j++)K.bar(117.6,40+j*55,-60,3,22,20,0x41606c,5.3+.1*(j%3));K.pipe([[-92,300,60],[-112,300,60],[-112,60,60],[-112,60,170]],8,C.pipe,18);K.wash(0,40,-140,150,170,Math.PI)}
+    if(lv===2)K.rail([[-82,410,-130],[82,410,-130],[82,410,130],[-82,410,130],[-82,410,-130]],14,C.yellow,46)});
+   K.turn(x,-480,0,()=>{gkStack(K,lv,0,0,60,1329,0);if(!lv)K.block(84,0,0,50,170,70,C.trim,1,4,3)});
+   K.turn(x,-20,0,()=>gkIntake(K,lv,{w:150,d:130,y:317,h:110,n:3}));K.turn(x,262,Math.PI,()=>gkTrafo(K,lv,{w:92}))}
+  if(!lv)for(const x of[-250,50,350])K.block(x,150,-105,90,110,50,C.low,0,6,4);
+  // two of the gas terminal's domed tanks
+  for(const z of[-570,-190])K.turn(-985,z,0,()=>{if(!lv){K.tube(0,0,0,152,152,34,0xb0534a,30,0,true);K.tube(0,34,0,152,152,110,0xe6e3d6,30,0,true);K.tube(0,140,0,155,155,7,0x5c6467,30,0,true);K.tube(0,0,0,150,150,146,0xd8d2c0,30);K.tube(0,146,0,122,122,70,0xd9c79e,28,0,true);K.add(new THREE.SphereGeometry(168,28,5,0,6.283,0,.812).translate(0,100,0),0xe8e3d2);K.block(0,262,0,46,20,30,C.steel,0,3,2)}
+   if(lv===1){K.pipe([[30,276,0],[90,276,0],[138,220,0],[165,150,0],[165,14,0]],7,C.pipe,14);for(let j=0;j<20;j++)K.bar(155*Math.cos(j*.314),70,155*Math.sin(j*.314),4,140,4,0xcfcabb,0,-j*.314)}if(lv===2)K.ring(0,160,0,150,1.6,C.yellow,30)});
+  if(lv===1)K.pipe([[-800,24,-380],[-660,24,-380],[-660,24,200],[-420,24,200]],10,C.metal,24);
+  // switchgear, stores, and the pump house by the channel
+  gkYard(K,lv,725,-60,180,330,2,3);L(-460,390,170,90,90,C.pale,C.roof,2);gkOffice(K,lv,720,400,170,90,2,C.cream);L(720,-380,110,110,90,C.mid,C.blueD,1);for(const[x,z]of[[675,-510],[780,-510]])K.turn(x,z,0,()=>gkTank(K,lv,{r:40,h:104}));
+  L(-250,770,130,70,80,C.brick,C.cream,1,-1);if(!lv){K.bar(-250,-10,770,150,32,90,C.conc);K.bar(-250,-10,868,90,30,100,C.conc)}
+  gkCars(K,lv,720,310,5);gkCars(K,lv,-460,470,5);if(!lv){gkReeds(K,70,-1200,1200,800,890,[0xb9a463,0x9c9a58,0xa8a066]);gkReeds(K,40,-1200,1200,1105,1165,[0xb9a463,0x9c9a58,0xa8a066]);gkReeds(K,24,-1200,-820,60,480,[0xb9a463,0x9c9a58,0xa8a066])}
+  gkRow(K,lv,[[1010,-560],[1030,560]],1,50,7100,.6);gkRow(K,lv,[[-680,-700],[-120,-720]],1,40,7300,.55)}});
+
+// Connah's Quay: four white towers on a pale green hall, four cooling rows behind, all at an angle to the River Dee
+const CONA=.6,CON=gkSpin(-30,-70,CONA),CONU=[-285,-95,95,285];
+gkStation('connah',"Connah's Quay",{
+ col:{pale:0xc3cfae,mid:0xa9b894,trim:0xeceeea,cream:0xe8e8de,roof:0xd9ddd6,blue:0x7fa08a,blueD:0x52705e,blueL:0xb4c9ba,foot:0x7a8a6e,hood:0xdfe3de},
+ Y:.55,wires:1,box:[-1290,1290,-1180,1140],water:[[-1290,1290,-1180,-960]],
+ edge:[[-900,-300],[-760,-480],[-160,-880],[560,-880],[860,-300],[900,460],[420,880],[-420,880],[-900,560]],
+ roads:[[44,[-1290,740],[-300,740],CON(-480,620)],[40,CON(-480,620),CON(470,620),CON(470,-600),CON(-480,-600),CON(-480,620)],[30,CON(470,40),CON(-420,40)]],
+ paint(c,b){b.soft('rgba(196,172,124,.95)',26,()=>c.fillRect(-1290,-960,2580,66));b.soft('rgba(134,152,96,.9)',40,()=>c.fillRect(-1290,-890,2580,60))},
+ stacks:CONU.map(u=>[...CON(u,270),1143,36]),trees:[[-1000,600],[-960,-40],[-560,800],[60,850],[760,620],[880,-120],[1060,300]],
+ solids:[[...CON(0,300),770,390,320,0xc3cfae,CONA],...[-275,-125,25,175].map(u=>[...CON(u,-265),112,540,130,0xa7a99e,CONA]),[...CON(350,-250),110,150,90,0,CONA],[...CON(350,-450),110,120,80,0,CONA],[-640,440,220,110,96],[-560,620,170,80,78],[470,-790,120,80,84]],
+ lamps:[[...CON(-430,300),2],[...CON(-150,575),-1],[...CON(180,575),-1],[...CON(425,350),0],[...CON(425,-120),0],[...CON(-100,20),-1],[-500,530,-1],[...CON(-430,-420),2],[...CON(200,-560),1]],
+ far(K){for(const u of CONU){const[x,z]=CON(u,270);K.turn(x,z,CONA,()=>{K.bar(0,640,0,100,640,100,0xeceeea);K.bar(0,380,0,155,130,150,0xeceeea)});K.tube(x,960,z,36,36,183,0xb9c1c2,10)}for(const u of[-275,-125,25,175])for(let i=0;i<9;i++){const[x,z]=CON(u,-265+(i-4)*60);K.tube(x,130,z,20,25,44,0xc6c4b8,8)}},
+ draw(K,lv){const C=GKC,L=(...a)=>gkShed(K,lv,...a);
+  K.turn(-30,-70,CONA,()=>{
+   // four bays under low curved roofs, a white tower on each
+   K.turn(0,300,0,()=>{if(!lv){K.wall(0,0,770,390,6,0,[[30,C.foot],[285,C.pale],[318,C.trim]]);K.block(0,316,0,776,8,396,C.trim,2,6,3)}
+    for(const u of CONU){if(!lv){K.barrel(u,320,-190,190,90,30,6,C.roof,C.trim);K.block(u,335,120,130,34,70,C.low,0,6,4)}K.turn(u,-30,0,()=>gkSquare(K,lv,100,330,1143));
+     if(lv===1){for(const s of[-1,1]){K.panes(u,236,s*195.8,150,20,6,1,'z',u+s,s*.7);K.bar(u-50,56,s*196,54,100,4,C.trim);for(let j=0;j<5;j++)K.bar(u-50,16+j*20,s*198.6,48,2.4,2,C.shade)}for(let j=0;j<4;j++)K.tube(u-60+j*40,372,120,6,6,26,C.pipe,8)}}
+    if(lv===1){for(const s of[-1,1]){K.panes(s*385.8,236,0,340,20,12,1,'x',s*9+40,s*.7);for(const u of[-190,0,190])K.bar(u,150,s*196,4,270,4,C.mid)}K.wash(0,40,201,720,240);K.wash(0,40,-201,720,200,Math.PI)}});
+   for(const u of CONU)K.turn(u,545,Math.PI,()=>gkTrafo(K,lv,{w:88}));
+   for(const u of[-275,-125,25,175])K.turn(u,-265,Math.PI/2,()=>gkFans(K,lv,{L:540,d:112,h:130,n:9,tub:48,body:0x5a5f58,frame:0xc6c4b8,fan:0xb0aea2}));
+   L(350,-250,110,150,90,C.pale,C.roof,1);L(350,-450,110,120,80,C.pale,C.roof,1);for(const v of[-100,0])K.turn(350,v-20,0,()=>gkTank(K,lv,{r:36,h:100}));
+   gkYard(K,lv,30,750,520,150,4,2);if(lv===1)for(const u of[-200,-50,100])K.pipe([[u,22,-20],[u,22,60],[u,22,104]],11,0x8fa39a,20)});
+  L(-640,440,220,110,96,C.pale,C.roof,2);gkOffice(K,lv,-560,620,170,80,2,C.cream);gkCars(K,lv,-650,540,6);L(470,-790,120,80,84,C.brick,C.cream,1);if(!lv)K.bar(470,-6,-900,70,26,150,C.conc);
+  if(!lv){gkReeds(K,56,-1200,1200,-930,-890,[0x9aa468,0xb0a468,0x7d8f52]);gkWood(K,lv,-800,120,80,200,8,8100,.6)}
+  gkRow(K,lv,[[-880,680],[-420,850],[380,850]],1.5,40,8300,.65);gkRow(K,lv,[[960,-200],[960,500]],1.2,40,8500,.65)}});
+
+// Severn Power: two sage-green units and a big raised cooler with five steam pipes, among the reedbeds of the Newport Wetlands
+const SEVA=.4,SEV=gkSpin(-12,-118,SEVA),SEVB=gkBands(0x5d6a5c,0x7f8f7c,0x8b9b87);
+gkStation('severn','Severn Power',{
+ col:{pale:0x8b9b87,mid:0x7f8f7c,trim:0xc9d0c6,cream:0xdfe2da,roof:0xaab5a8,blue:0x9db0a8,blueD:0x596b5e,blueL:0xc4d0c8,foot:0x5d6a5c,hood:0xe4e8e4},
+ Y:.8,bank:1,wires:1,box:[-1290,1290,-1180,1180],water:[[-1290,1290,905,1065]],
+ edge:[[-900,-260],[-760,-420],[380,-885],[540,-850],[900,30],[860,300],[-300,690],[-540,670]],
+ roads:[[42,[1290,430],[1000,330],SEV(610,440)],[38,SEV(610,440),SEV(610,-410),SEV(-710,-410),SEV(-710,440),SEV(600,440)],[30,SEV(-710,0),SEV(88,0),SEV(88,440)]],
+ paint(c,b){b.soft('rgba(196,164,96,.9)',34,()=>c.fillRect(-1290,770,2580,120));b.soft('rgba(186,158,96,.6)',60,()=>c.fillRect(-1230,300,420,500))},
+ stacks:[-195,195].map(v=>[...SEV(-565,v),857,56]),trees:[[-1040,0],[-980,-500],[-300,-820],[700,-760],[1000,-300],[1010,120],[-1000,560]],
+ solids:[...[-195,195].flatMap(v=>[[...SEV(-500,v),260,190,390,0x8b9b87,SEVA],[...SEV(-310,v),120,170,300,0x7f8f7c,SEVA],[...SEV(-95,v),300,160,205,0x8b9b87,SEVA]]),[...SEV(330,-40),420,560,340,0x82927e,SEVA],[...SEV(-420,-345),230,64,80,0,SEVA],[...SEV(430,365),170,70,76,0,SEVA],[...SEV(-330,520),160,84,78,0xdfe2da,SEVA]],
+ lamps:[[...SEV(-660,-100),2],[...SEV(-660,300),2],[...SEV(-300,395),-1],[...SEV(0,395),-1],[...SEV(565,100),0],[...SEV(565,-250),0],[...SEV(-200,45),1],[...SEV(-250,-365),1],[...SEV(300,395),-1]],
+ far(K){for(const v of[-195,195]){const[x,z]=SEV(-565,v);K.tube(x,380,z,56,56,477,0xd2d7d6,10,0,true);for(const y of[600,820])K.tube(x,y,z,74,74,8,0x8d989d,10)}for(let i=0;i<5;i++){const[x,z]=SEV(162+i*84,268);K.tube(x,0,z,25,25,345,0xd2d7d6,8)}},
+ draw(K,lv){const C=GKC,L=(...a)=>gkShed(K,lv,...a);
+  K.turn(-12,-118,SEVA,()=>{
+   for(const v of[-195,195]){
+    // boiler house, with the chimney at its far end
+    K.turn(-500,v,-Math.PI/2,()=>gkHouse(K,lv,{w:190,d:260,h:385,H:857,r:56,cz:65,bands:SEVB,trim:0x9dab99,seed:v}));
+    K.turn(-310,v,0,()=>{if(!lv){K.wall(0,0,120,170,5,0,SEVB(294));K.block(0,290,0,126,10,176,0x9dab99,2,5,3);K.block(0,298,-30,60,26,70,C.low,0,4,3)}if(lv===1)for(let j=0;j<3;j++)K.tube(-30+j*30,298,40,6,6,34,C.pipe,8)});
+    K.turn(-95,v,0,()=>{gkHall(K,lv,{w:300,d:160,h:200,rows:[[160,1,-130,130,9]],seed:v+9,rail:0});if(!lv)K.barrel(0,200,-70,70,140,16,5,C.roof,C.pale)});
+    // white air intake standing in front of the hall
+    K.turn(-190,v+(v>0?104:-104),v>0?0:Math.PI,()=>gkIntake(K,lv,{w:130,d:90,y:30,h:110,n:3}));K.turn(-20,v+(v>0?135:-135),v>0?Math.PI:0,()=>gkTrafo(K,lv,{w:84}))}
+   K.turn(330,-40,0,()=>gkCooler(K,lv,{w:420,d:560,h:190,nx:5,nz:8,wall:135,col:0x82927e,duct:25}));
+   if(!lv){for(const v of[-195,195])K.add(new THREE.CylinderGeometry(24,24,72,14,1,true).rotateZ(Math.PI/2).translate(86,150,v),C.metal);K.add(new THREE.CylinderGeometry(30,30,440,14).rotateZ(Math.PI/2).translate(330,44,298),C.metal)}
+   // white water tanks, stores
+   for(const[u,q,r]of[[190,372,42],[290,372,42]])K.turn(u,q,0,()=>gkTank(K,lv,{r,h:128,col:0xeeeee8}));L(430,365,170,70,76,C.mid,C.roof,2);L(-420,-345,230,64,80,C.mid,C.roof,3,-1);
+   if(lv===1)for(let j=0;j<3;j++)K.pipe([[-360,60+j*22,-60+j*10],[-120,60+j*22,-60+j*10],[96,60+j*22,-60+j*10]],7,C.pipe,14);
+   gkCars(K,lv,-450,372,8);gkOffice(K,lv,-330,520,160,84,2,C.cream);gkCars(K,lv,-160,520,5)});
+
+  if(!lv){gkReeds(K,96,-1220,1220,800,890,[0xc4a35f,0xb08f50,0xd0b272]);gkReeds(K,36,-1220,150,1075,1130,[0xc4a35f,0xb08f50,0xd0b272]);gkReeds(K,26,-700,-420,940,1010,[0xc4a35f,0xb08f50,0xd0b272],1);gkReeds(K,22,520,780,925,985,[0xc4a35f,0xb08f50,0xd0b272],1);gkReeds(K,40,-1220,-880,320,780,[0xc4a35f,0xb08f50,0x9c9a58])}
+  gkWood(K,lv,-960,-60,90,240,9,9100,.7);gkRow(K,lv,[[-860,-460],[340,-900]],1.4,50,9300,.65);gkRow(K,lv,[[640,-800],[980,0]],1.3,50,9500,.65)}});

@@ -2,7 +2,7 @@
 // node pembroke.js [Staythorpe|Marchwood|Shoreham|Yarmouth|Coryton|Langage|Seabank|Didcot|Saltend|Barford]   the stations drawn by script; Pembroke if none is named
 const assert = require('node:assert/strict');
 const page = require('./page');
-const NAME = (process.argv[2] || 'Pembroke').replace(/^Yarmouth$/, 'Great Yarmouth').replace(/^Didcot$/, 'Didcot B').replace(/^Barford$/, 'Little Barford');
+const NAME = (process.argv[2] || 'Pembroke').replace(/^Yarmouth$/, 'Great Yarmouth').replace(/^Didcot$/, 'Didcot B').replace(/^Barford$/, 'Little Barford').replace(/^Connah$/, "Connah's Quay").replace(/^Severn$/, 'Severn Power');
 // stacks as x, height and z (1000 high is 70 m), the width of the ground picture on low quality
 const WANT = {
  Pembroke: {stacks: [-660,-330,0,330,660].map(x => [x,1000,-610]), ground: 512},
@@ -15,7 +15,11 @@ const WANT = {
  Seabank: {apart: true, stacks: [[-13,929,112],[-13,929,-82],[-25,929,-560]], ground: 640},
  'Didcot B': {apart: true, stacks: [[-239,1214,-330],[-239,1214,-234],[499,1214,-146],[499,1214,-50]], ground: 640},
  Saltend: {apart: true, walled: true, stacks: [-248,32,312].map(x => [x,929,-292]), ground: 640, water: [[-810,-600],[-810,600]], sea: [[1350,-700],[1350,0],[1350,700]]},
- 'Little Barford': {apart: true, stacks: [[442,917,-630],[442,917,-350]], ground: 640, water: [[-1180,-600],[-1180,600]]}
+ 'Little Barford': {apart: true, stacks: [[442,917,-630],[442,917,-350]], ground: 640, water: [[-1180,-600],[-1180,600]]},
+ Peterhead: {apart: true, stacks: [[400,1286,287],[400,1286,403]], ground: 640, sea: [[1500,-700],[1540,0],[1500,700]]},
+ Grain: {apart: true, stacks: [-250,50,350].map(x => [x,1329,-480]), ground: 640, water: [[-600,1000],[600,1000]]},
+ "Connah's Quay": {apart: true, stacks: [-285,-95,95,285].map(u => [Math.round(-30+u*Math.cos(.6)+270*Math.sin(.6)),1143,Math.round(-70-u*Math.sin(.6)+270*Math.cos(.6))]), ground: 640, water: [[-600,-1070],[600,-1070]]},
+ 'Severn Power': {apart: true, stacks: [-195,195].map(v => [Math.round(-12-565*Math.cos(.4)+v*Math.sin(.4)),857,Math.round(-118+565*Math.sin(.4)+v*Math.cos(.4))]), ground: 640, water: [[-600,1000],[600,1000]]}
 }[NAME];
 
 (async () => {
@@ -142,7 +146,7 @@ const WANT = {
   }
   await p.evaluate(() => __W().setTod('night'));
   await p.waitForFunction(() => __W().nightGrp.gas_hero.visible);
-  assert.equal(await p.evaluate(() => __W().nightGrp.gas_hero.geometry.attributes.position.count), 29); // the red lights of every one: Pembroke has five chimneys, Staythorpe four, Seabank and Saltend three, Marchwood, Coryton and Little Barford two, Didcot B two with two flues each, Langage one with two flues, Shoreham and Great Yarmouth one
+  assert.equal(await p.evaluate(() => __W().nightGrp.gas_hero.geometry.attributes.position.count), 41); // the red lights of every one: Pembroke has five chimneys, Staythorpe four, Seabank and Saltend three, Marchwood, Coryton and Little Barford two, Didcot B two with two flues each, Langage one with two flues, Shoreham and Great Yarmouth one
   await p.click$('[data-t="gas"]');
   await p.waitForFunction(() => !__W().nightGrp.gas_hero.visible);
   assert.ok((await plumes()).every(e => !e.active));

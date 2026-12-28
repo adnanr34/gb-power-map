@@ -4,6 +4,16 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the main menu and About panel follows the latest numbered release.
 
+## v0.20.0-rc.7 · Four more gas stations, and clearer lines · pull request pending
+Stage 2 of [the infrastructure plan](PHASE5.md): the third group, from the pictures the owner approved on 27 December 2026. Sources, measurements and photograph credits are in [design/gas-group-3](design/gas-group-3/README.md). Contains OS data © Crown copyright and database right 2026.
+
+- **Peterhead** has its two concrete chimneys on the cliff, **Grain** three silver ones beside the gas terminal, **Connah's Quay** four white square towers by the Dee, and **Severn Power** green buildings with five silver steam pipes.
+- **Grain's capacity is corrected** from 1,275 MW to 1,404 MW ([DUKES 5.11, May 2026](https://www.gov.uk/government/statistics/electricity-chapter-5-digest-of-united-kingdom-energy-statistics-dukes)), so the map's gas total goes from 29.3 to 29.4 GW. Estimated outputs of gas stations in what-ifs shift slightly, because they are shared out by capacity. Grain is still drawn at its earlier size, so that nothing around it moves.
+- **Power lines pass outside the fence** at Connah's Quay and Severn Power. At Severn one cable crossed a corner of the yard. No cable touched a building there, before or after, but from a low angle a line can still pass in front of a station. Where lines connect, their lengths used for the power flows, and the flows themselves are unchanged. Seabank was looked at too: two cables cross a corner of its yard and touch nothing, so it was left as it is.
+- Each station's details, and the About panel, say what is estimated: the chimney heights at Connah's Quay (80 m) and Severn Power (60 m, a weak estimate), building heights, fan numbers, water and spacing. Peterhead's 170 m comes from a photographer's note.
+- **Phone speed:** the four stations took model memory from 103 to 109 MB in the standard test. Storing the land's shading and the stations' finishes in smaller numbers brings it back to 103 MB, with no visible change. Drawing steps with shadows in the opening view go from 687 to 705 (limit 720). The slowed zoom to Staythorpe, run six times on each version in turn, has a middle result of 164 ms, against 167 ms for v0.20.0-rc.6.
+- **Tests:** new `wires.js` fails if an overhead cable touches a redrawn gas station's real shapes, or comes inside the fence at the two sites above. `pembroke.js` covers the four new stations.
+
 ## v0.20.0-rc.6 · Smooth zooming on phones · 27 December 2026 · [PR 21](https://github.com/adnanr34/gb-power-map/pull/21)
 Speed only. The look at High quality, figures, power flows, station positions and the journey's words and order are unchanged. Times are from a test computer, with a phone-sized screen and the drawing itself left out.
 

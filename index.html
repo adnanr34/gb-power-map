@@ -1280,7 +1280,7 @@ document.body.classList.toggle('afterDark',startSky==='night'||startSky==='dusk'
   <p><span class="tag t-d">Declared</span> Many large stations show their own figure: the plan they’ve sent the grid operator for this moment, updated when the operator asks them to change. Plans can differ a little from what is actually metered. Batteries are shown the same way: each battery site from its own units, and the national battery figure in the bottom bar from every battery unit Elexon lists (about 145). Elexon’s fuel totals don’t separate batteries, so that figure is a sum of these plans.</p>
   <p><span class="tag t-e">Estimated</span> Other stations share their fuel’s national total in proportion to their size. Rooftop solar is estimated. Regional carbon intensity is NESO’s estimate and forecast, from the Carbon Intensity API. When that service has no national figure, the map shows its own, marked as an estimate: the live mix multiplied by the service’s published carbon factor for each fuel. Links to Norway, Belgium and Denmark are left out because it publishes no factor for them. Tested against 14 days of its past figures, the estimate was usually within about 30 g.</p>
   <p><span class="tag t-x">Modelled</span> Power flowing along each line, and the Scotland–England figure, come from a simplified model of the network, not from measurements.</p>
-  <p><span class="tag t-i">Illustrated</span> Station locations and sizes are approximate (about 2025). Hills are exaggerated about 20 times. Buildings and landmarks are miniatures, not to scale; the gas stations we have redrawn show their real chimneys (Little Barford’s height is an estimate), and on the others the number is a rough guide to size (about one per 420 MW). Smoke and steam grow and fade with each station’s output. Clouds, rain and wind follow current weather at about 25 places, from Open-Meteo, every 15 minutes. Turbines face that wind; how fast they spin follows each farm’s output.</p>
+  <p><span class="tag t-i">Illustrated</span> Station locations and sizes are approximate (about 2025). Hills are exaggerated about 20 times. Buildings and landmarks are miniatures, not to scale; the gas stations we have redrawn show their real chimneys (the heights at Little Barford, Connah’s Quay and Severn Power are estimates, and Peterhead’s tall one is from a photographer’s note), and on the others the number is a rough guide to size (about one per 420 MW). Smoke and steam grow and fade with each station’s output. Clouds, rain and wind follow current weather at about 25 places, from Open-Meteo, every 15 minutes. Turbines face that wind; how fast they spin follows each farm’s output.</p>
   <p>If the live data can’t be reached, the map shows saved figures instead (refreshed about every half hour) and says how old they are. The other scenarios are made-up situations you can adjust.</p></details>
  <details><summary>Glossary</summary>
   <dl>
@@ -1482,9 +1482,9 @@ const RAW=[
  ['on','South Wales valleys wind',-3.6,51.75,500,{n:'CILF',cl:1}],
  ['on','Cornwall & Devon wind',-4.6,50.55,250,{n:'LAND',cl:1}],
  ['gas','Pembroke',-4.99,51.685,2200,{note:'One of the largest gas-fired power stations in Europe.'}],
- ['gas','Peterhead',-1.8,57.48,1180,{}],
+ ['gas','Peterhead',-1.8,57.48,1180,{note:'The tall chimney (170 m, a height from a photographer’s note, not an official paper) is no longer used. The shorter one, with the steam, is 90 m. Building heights and chimney widths are estimates. Small details and spacing are illustrative.'}],
  ['gas','Staythorpe',-0.86,53.07,1770,{n:'WBUR'}],
- ['gas','Grain',0.71,51.44,1275,{}],
+ ['gas','Grain',0.71,51.44,1404,{szMw:1275,note:'The three chimneys are drawn to scale (93 m, from the permit). The two tanks stand for the whole gas terminal next door. Building heights, water, small details and spacing are illustrative.'}],
  ['gas','Damhead Creek & Medway',0.6,51.4,1500,{n:'KEMS'}],
  ['gas','Coryton',0.52,51.51,800,{n:'BARK'}],
  ['gas','Saltend',-0.24,53.73,1200,{n:'CREY',note:'Chimneys are drawn to scale (65 m). The sea wall, creek and boat are illustrative. Building heights, small details and spacing are illustrative.'}],
@@ -1494,11 +1494,11 @@ const RAW=[
  ['gas','Little Barford',-0.27,52.2,740,{note:'The chimney height (about 64 m, from a photo) and 12 fans in each cooling row are estimates. Building heights, small details and spacing are illustrative.'}],
  ['gas','Rye House & Enfield',-0.01,51.71,1160,{note:'Two gas stations in the Lea Valley north of London, shown as one.'}],
  ['gas','Great Yarmouth',1.73,52.58,420,{}],
- ['gas',"Connah's Quay",-3.08,53.23,1380,{n:'DEES',note:'Four-unit gas station on the Dee estuary.'}],
+ ['gas',"Connah's Quay",-3.08,53.23,1380,{n:'DEES',note:'Four-unit gas station on the Dee estuary. The chimney height (80 m), the 9 fans in each cooling row and the building heights are estimates. The water, small details and spacing are illustrative.'}],
  ['gas','Rocksavage & Carrington',-2.55,53.37,1690,{n:'STAL'}],
  ['gas','Didcot B',-1.27,51.62,1450,{n:'DIDC',note:'Chimneys are drawn to scale (85 m and 101 m). The 12 fans in each cooling row are an estimate. Building heights, small details and spacing are illustrative.'}],
  ['gas','Seabank',-2.68,51.54,1150,{n:'SEAB',note:'Chimneys are drawn to scale (65 m). Building heights, small details and spacing are illustrative.'}],
- ['gas','Severn Power',-2.97,51.55,850,{n:'CILF'}],
+ ['gas','Severn Power',-2.97,51.55,850,{n:'CILF',note:'The chimney height (60 m) is a weak estimate from photos, which suggest 45 to 65 m. The 40 fans under the cooling block and the building heights are estimates. The water, small details and spacing are illustrative.'}],
  ['gas','Spalding & Sutton Bridge',0.0,52.78,1710,{n:'WALP'}],
  ['gas','Marchwood',-1.45,50.89,900,{n:'NURS'}],
  ['gas','Shoreham',-0.25,50.83,420,{n:'BOLN'}],
@@ -1864,11 +1864,11 @@ function buildTerrain(){
  const RD=[1.5,6,24,96,480],RS=[4,16,64,64,64],rings=[];let rn=HW*HH;
  for(const s of RS){const R=[];for(let n=0;n<per.length;n+=s)R.push([n,rn++]);rings.push(R)}
  const NV=rn;
- const pos=new Float32Array(NV*3),uv=new Float32Array(NV*2),colA=new Float32Array(NV*3);
+ const pos=new Float32Array(NV*3),uv=new Float32Array(NV*2),colA=new Uint8Array(NV*3),LANDC=[128,148,102],SEAC=[61,128,163];
  for(let j=0;j<HH;j++)for(let i=0;i<HW;i++){const k=j*HW+i,x=HM.x0+i*HST,z=HM.z0+j*HST,y=HY[k];pos.set([x,y,z],k*3);uv.set([i/(HW-1),1-j/(HH-1)],k*2);
-  colA.set(HB[k]>=80?[.5,.58,.4]:[.24,.5,.64],k*3)}
+  colA.set(HB[k]>=80?LANDC:SEAC,k*3)}
  const cx=HM.x0+EX/2,cz=HM.z0+EZ/2;
- rings.forEach((R,q)=>R.forEach(([n,k])=>{const v=per[n],x=pos[v*3],z=pos[v*3+2],dx=x-cx,dz=z-cz,L=Math.hypot(dx,dz);pos.set([x+dx/L*RD[q],pos[v*3+1],z+dz/L*RD[q]],k*3);uv.set([uv[v*2],uv[v*2+1]],k*2);colA.set([.24,.5,.64],k*3)}));
+ rings.forEach((R,q)=>R.forEach(([n,k])=>{const v=per[n],x=pos[v*3],z=pos[v*3+2],dx=x-cx,dz=z-cz,L=Math.hypot(dx,dz);pos.set([x+dx/L*RD[q],pos[v*3+1],z+dz/L*RD[q]],k*3);uv.set([uv[v*2],uv[v*2+1]],k*2);colA.set(SEAC,k*3)}));
  const idx=new Uint32Array((HW-1)*(HH-1)*6+(per.length+2*rings.reduce((a,R)=>a+R.length,0)-rings[rings.length-1].length)*3);let p=0;
  for(let j=0;j<HH-1;j++)for(let i=0;i<HW-1;i++){const a=j*HW+i,b=a+1,c=a+HW,d=c+1;
   if((i+j)&1){idx[p++]=a;idx[p++]=c;idx[p++]=b;idx[p++]=b;idx[p++]=c;idx[p++]=d}else{idx[p++]=a;idx[p++]=c;idx[p++]=d;idx[p++]=a;idx[p++]=d;idx[p++]=b}}
@@ -1877,7 +1877,7 @@ function buildTerrain(){
   const turn=v=>{idx[p++]=v;idx[p++]=o1;idx[p++]=o0;turned=true};
   while(a<inn.length&&inn[a][0]<n1){const v=inn[a][1],w=inn[(a+1)%inn.length][1];if(!turned&&inn[a][0]>=mid)turn(v);idx[p++]=v;idx[p++]=w;idx[p++]=turned?o1:o0;a++}
   if(!turned)turn(inn[a%inn.length][1])});inn=R}
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2));g.setAttribute('color',new THREE.BufferAttribute(colA,3));g.setIndex(new THREE.BufferAttribute(idx,1));TERG=g;// its shading waits until the stations have shaped their ground (start)
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2));g.setAttribute('color',new THREE.BufferAttribute(colA,3,true));g.setIndex(new THREE.BufferAttribute(idx,1));TERG=g;// its shading waits until the stations have shaped their ground (start)
  // shown until the relief textures arrive
  const ter=new THREE.Mesh(g,toy(0xffffff,{vertexColors:true,roughness:.9,envMapIntensity:.1}));ter.receiveShadow=ter.castShadow=true;scene.add(ter);
  const ld=new THREE.TextureLoader(),aniso=renderer.capabilities.getMaxAnisotropy();let got=0;
@@ -2098,7 +2098,8 @@ function siteLayout(s,sc){const t=s.t;
  if(t==='bat'){const n=batN(s),cols=Math.ceil(Math.sqrt(n+1)),rows=Math.ceil((n+1)/cols);return{n:cols*rows-1,cols,rows,w:(cols*.46+.08)*sc,d:rows*.31*sc+.22*sc}}
  return null}
 // Hinkley Point C isn't making power yet, so its plot is a little smaller than its size on paper
-const siteScale=s=>Math.min(.4+Math.sqrt(s.mw)/34,1.6)*SIZE.site*(s.status==='closed'?SIZE.closed:1)*(s.name==='Hinkley Point C'?.86:1);
+// `szMw` keeps a station the size it was when its capacity is corrected, so that its neighbours stay where they are
+const sizeMw=s=>s.szMw||s.mw,siteScale=s=>Math.min(.4+Math.sqrt(sizeMw(s))/34,1.6)*SIZE.site*(s.status==='closed'?SIZE.closed:1)*(s.name==='Hinkley Point C'?.86:1);
 // starting point of each site: on the right kind of tile, and coastal plants slid inland
 function siteSpot(s){let[x,z]=P(s.lon,s.lat);const wantSea=s.t==='off',t=tileAt(x,z);
  if(!t||t.land===wantSea){const n=nearestTile(x,z,!wantSea);if(n){x=n.x;z=n.z}}
@@ -2129,10 +2130,10 @@ function declump(){const S=SITES.filter(s=>siteLayout(s,1)),reach=(s,m)=>{const 
   const far=S.map(s=>reach(s,.05));// plots only shrink during a pass
   for(let i=0;i<S.length;i++)for(let j=i+1;j<S.length;j++){const a=S[i],b=S[j],apart=Math.hypot(b.x0-a.x0,b.z0-a.z0);
    if(apart>8||apart>far[i]+far[j]||!polyHit(sitePoly(a,a.x0,a.z0,a.sc0,.05),sitePoly(b,b.x0,b.z0,b.sc0,.05)))continue;any=true;
-   const dx=b.x0-a.x0,dz=b.z0-a.z0,d=Math.hypot(dx,dz)||1e-3,ux=dx/d,uz=dz/d,st=.06,wa=b.mw/(a.mw+b.mw),wb=1-wa;
+   const dx=b.x0-a.x0,dz=b.z0-a.z0,d=Math.hypot(dx,dz)||1e-3,ux=dx/d,uz=dz/d,st=.06,wa=sizeMw(b)/(sizeMw(a)+sizeMw(b)),wb=1-wa;
    const ax=a.x0-ux*st*wa*2,az=a.z0-uz*st*wa*2,bx=b.x0+ux*st*wb*2,bz=b.z0+uz*st*wb*2,ma=ok(a,ax,az),mb=ok(b,bx,bz);
    if(ma){a.x0=ax;a.z0=az}if(mb){b.x0=bx;b.z0=bz}
-   if(!ma||!mb||it>120){const sm=a.mw<b.mw?a:b;if(sm.sc0>siteScale(sm)*.45)sm.sc0*=.97}}
+   if(!ma||!mb||it>120){const sm=sizeMw(a)<sizeMw(b)?a:b;if(sm.sc0>siteScale(sm)*.45)sm.sc0*=.97}}
   for(const s of S)for(const[cx,cz,cr]of cities){const dx=s.x0-cx,dz=s.z0-cz,d=Math.hypot(dx,dz)||1e-3,need=R(s)+cr*(s.t==='bat'?1:.5);if(d>=need)continue;
    const nx=s.x0+dx/d*.05,nz=s.z0+dz/d*.05;if(ok(s,nx,nz)){s.x0=nx;s.z0=nz;any=true}}
   // town plazas: push a plot out of any plaza it touches (or shrink it a little when it can't move)
@@ -2482,7 +2483,7 @@ function siteBrush(c,q){
 function siteMaterial(){
  const m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.74,envMapIntensity:.2});m.extensions={derivatives:true};
  m.onBeforeCompile=sh=>{sh.uniforms.uNt=U_NIGHT;
-  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute float kind;varying float vK;varying vec3 vL,vLn;').replace('#include <begin_vertex>','#include <begin_vertex>\nvK=kind;vL=position;vLn=normal;');
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute float kind;varying float vK;varying vec3 vL,vLn;').replace('#include <begin_vertex>','#include <begin_vertex>\nvK=kind/40.;vL=position;vLn=normal;');
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
 uniform float uNt;varying float vK;varying vec3 vL,vLn;float pk;
 float ph(vec2 p){return fract(sin(dot(p,vec2(12.99,78.23)))*43758.5453);}
@@ -2594,7 +2595,7 @@ function siteKit(land,solids){
     indices+=g.index?g.index.count:g.attributes.position.count;
    }
    const Index=n<65536?Uint16Array:Uint32Array,ix=new Index(indices);
-   const pos=new Float32Array(n*3),nor=new Float32Array(n*3),col=new Uint8Array(n*3),kind=new Float32Array(n);
+   const pos=new Float32Array(n*3),nor=new Float32Array(n*3),col=new Uint8Array(n*3),kind=new Uint8Array(n);// finishes go up to 6 in steps of 1/40
    let o=0,next=0,part=0;
    for(const[g,c,k]of list){
     if(!(++part&7))await stepRest();
@@ -2606,7 +2607,7 @@ function siteKit(land,solids){
      by=solids.filter(([bx,bz,w,d,h])=>{const dx=Math.max(bx-w/2-x1,x0-bx-w/2,0),dz=Math.max(bz-d/2-z1,z0-bz-d/2,0),dy=Math.max(y0-h,0);return dx*dx+dy*dy+dz*dz<=190.01**2})}
     if(g.index){for(const index of g.index.array)ix[next++]=o+index}
     else{for(let i=0;i<cnt;i++)ix[next++]=o+i}
-    pos.set(p,o*3);nor.set(m,o*3);kind.fill(Math.max(0,k),o,o+cnt);
+    pos.set(p,o*3);nor.set(m,o*3);kind.fill(Math.round(40*Math.max(0,k)),o,o+cnt);
     for(let i=0;i<cnt;i++){const j=i*3,x=p[j],y=p[j+1],z=p[j+2],nx=m[j],ny=m[j+1],nz=m[j+2];let a=1;
      if(k===-1)a=.76+.3*Math.max(-.6,ny);
      else if(k<4){a-=.26*(1-Math.max(0,ny))*Math.exp(-Math.max(0,y)/38);
@@ -3393,12 +3394,13 @@ function gkTank(K,lv,{r,h,col=0xe6e6df}){
  if(!lv){K.tube(0,0,0,r+5,r+5,8,C.conc,28);K.tube(0,8,0,r,r,h-8,col,30,0,true);for(const y of[h*.36,h*.68,h-2])K.tube(0,y,0,r+1.3,r+1.3,3,C.roof,30,0,true);K.add(new THREE.ConeGeometry(r+2,r*.2,30).translate(0,h+r*.1,0),C.cream)}
  if(lv===2){K.ring(0,h+13,0,r-2,1.3,C.yellow,26);for(let j=0;j<12;j++)K.bar((r-2)*Math.cos(j*.5236),h+6,(r-2)*Math.sin(j*.5236),1.8,15,1.8,C.yellow);const m=Math.round(h/5);for(let j=0;j<m;j++){const a=.4+j*(9/r);K.bar((r+5)*Math.cos(a),6+j*5,(r+5)*Math.sin(a),11,2,7,C.steel,0,-a)}}
 }
-function gkCooler(K,lv,{w,d,h,nx,nz}){
- const C=GKC,T=h+92,X=i=>(i/nx-.5)*(w-16),Z=j=>(j/nz-.5)*(d-16);
+function gkCooler(K,lv,{w,d,h,nx,nz,wall=92,col=GKC.pale,duct=0}){
+ const C=GKC,T=h+wall,X=i=>(i/nx-.5)*(w-16),Z=j=>(j/nz-.5)*(d-16);
  if(!lv){for(let i=0;i<=nx;i++)for(let j=0;j<=nz;j++)K.bar(X(i),h/2,Z(j),9,h,9,C.galv);K.bar(0,h-4,0,w,10,d,C.steel);
   // wind walls, then the slanting coolers with a steam pipe along each ridge
-  for(const s of[-1,1]){K.bar(s*(w/2-3),h+46,0,6,92,d,C.pale,1);K.bar(0,h+46,s*(d/2-3),w,92,6,C.pale,1);K.bar(s*(w/2-3),T,0,10,6,d+6,C.trim);K.bar(0,T,s*(d/2-3),w+6,6,10,C.trim)}
-  for(let i=0;i<nx;i++){const x=(i+.5)/nx*w-w/2,q=w/nx/2-3;for(const s of[-1,1])K.add(new THREE.BoxGeometry(5,96,d-18).rotateZ(s*Math.atan2(q,84)).translate(x+s*q/2,h+44,0),0x8e999d,2);K.add(new THREE.CylinderGeometry(9,9,d-14,10).rotateX(Math.PI/2).translate(x,h+92,0),C.metal)}}
+  for(const s of[-1,1]){K.bar(s*(w/2-3),h+wall/2,0,6,wall,d,col,1);K.bar(0,h+wall/2,s*(d/2-3),w,wall,6,col,1);K.bar(s*(w/2-3),T,0,10,6,d+6,C.trim);K.bar(0,T,s*(d/2-3),w+6,6,10,C.trim)}
+  for(let i=0;i<nx;i++){const x=(i+.5)/nx*w-w/2,q=w/nx/2-3;for(const s of[-1,1])K.add(new THREE.BoxGeometry(5,wall+4,d-18).rotateZ(s*Math.atan2(q,wall-8)).translate(x+s*q/2,h+wall/2-2,0),0x8e999d,2);const e=duct*.62||9;K.add(new THREE.CylinderGeometry(e,e,d-14,10).rotateX(Math.PI/2).translate(x,T,0),duct?0xe3dfc6:C.metal);
+   if(duct){const z=d/2+duct+8;K.tube(x,0,z,duct,duct,T,C.metal,14,0,true);K.add(new THREE.SphereGeometry(duct,14,6,0,6.283,0,1.571).translate(x,T,z),C.metal);K.add(new THREE.CylinderGeometry(duct*.8,duct*.8,duct*2,12,1,true).rotateX(Math.PI/2).translate(x,T-duct*.1,z-duct),C.metal);for(const y of[h*.5,h+wall*.4])K.tube(x,y,z,duct+2.5,duct+2.5,6,C.shade,14,0,true)}}}
  if(lv===1){for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){const x=(i+.5)/nx*w-w/2,z=(j+.5)/nz*d-d/2,r=Math.min(w/nx,d/nz)*.4;K.tube(x,h-26,z,r,r*.92,18,C.pale,14,0,true);K.add(new THREE.CircleGeometry(r*.9,14).rotateX(Math.PI/2).translate(x,h-24,z),0x2c3438)}
   const cross=(a,b)=>{K.rod([a[0],10,a[1]],[b[0],h-8,b[1]],2.6,C.steel,3);K.rod([b[0],10,b[1]],[a[0],h-8,a[1]],2.6,C.steel,3)};
   for(const e of[0,1]){for(let i=0;i<nx;i++)cross([X(i),Z(e*nz)],[X(i+1),Z(e*nz)]);for(let j=0;j<nz;j++)cross([X(e*nx),Z(j)],[X(e*nx),Z(j+1)])}}
@@ -3434,13 +3436,13 @@ function gkWood(K,lv,cx,cz,rx,rz,n,seed,s=1){const R=siteRnd;if(!lv)for(let t=se
 function gkRow(K,lv,P,per,wide,seed,s=1){if(!lv)for(let i=1;i<P.length;i++){const[a,b]=[P[i-1],P[i]],L=Math.hypot(b[0]-a[0],b[1]-a[1]),m=Math.round(L*per/100);for(let j=0;j<m;j++){const t=seed+i*97+j,f=(j+siteRnd(t))/m,o=(siteRnd(t+.3)-.5)*wide/L;gkTree(K,a[0]+(b[0]-a[0])*f-(b[1]-a[1])*o,a[1]+(b[1]-a[1])*f+(b[0]-a[0])*o,s,t)}}}
 
 // L long, d deep, h to the deck, n fans; body, frame and fan colours
-function gkFans(K,lv,{L,d,h=120,n,body=0x59646a,frame=0xb9b8ae,fan=0x8d9488}){
+function gkFans(K,lv,{L,d,h=120,n,body=0x59646a,frame=0xb9b8ae,fan=0x8d9488,tub=0}){
  const C=GKC,p=L/n,r=Math.min(p*.47,d*.42),X=i=>(i+.5)*p-L/2;
  if(!lv){K.bar(0,h*.09,0,L+8,h*.18,d+8,C.conc);K.bar(0,h*.52,0,L-6,h*.7,d-8,body);K.bar(0,h*.93,0,L+4,h*.14,d+4,frame);
-  for(let i=0;i<n;i++){K.tube(X(i),h,0,r,r*.95,h*.26,fan,14,0,true);K.tube(X(i),h*1.22,0,r*.98,r*.98,h*.05,frame,14,0,true);K.add(new THREE.CircleGeometry(r*.92,14).rotateX(-Math.PI/2).translate(X(i),h*1.12,0),0x20272b)}
+  for(let i=0;i<n;i++){if(tub){const e=r*.86;K.tube(X(i),h,0,e*.8,e,tub*.62,fan,14,0,true);K.tube(X(i),h+tub*.62,0,e*1.06,e*1.06,tub*.38,frame,14,0,true);K.add(new THREE.CircleGeometry(e,14).rotateX(-Math.PI/2).translate(X(i),h+tub*.8,0),0x20272b);continue}K.tube(X(i),h,0,r,r*.95,h*.26,fan,14,0,true);K.tube(X(i),h*1.22,0,r*.98,r*.98,h*.05,frame,14,0,true);K.add(new THREE.CircleGeometry(r*.92,14).rotateX(-Math.PI/2).translate(X(i),h*1.12,0),0x20272b)}
   for(let i=0;i<=n;i++)for(const s of[-1,1])K.bar(i*p-L/2,h*.52,s*(d/2-2),6,h*.7,6,frame)}
  if(lv===1){for(const s of[-1,1])for(let j=0;j<5;j++)K.bar(0,h*(.26+j*.13),s*(d/2-2.5),L-8,2.6,4,C.steel);
-  for(let i=0;i<n;i++){for(const a of[0,1.05,2.1])K.bar(X(i),h*1.2,0,r*1.75,2,r*.24,C.galv,0,a+i*.4);K.tube(X(i),h*1.18,0,r*.17,r*.14,7,C.shade,8)}}
+  for(let i=0;i<n;i++){const y=tub?h+tub*.86:h*1.2;for(const a of[0,1.05,2.1])K.bar(X(i),y,0,r*1.65,2,r*.24,C.galv,0,a+i*.4);K.tube(X(i),y-2,0,r*.17,r*.14,7,C.shade,8)}}
  if(lv===2){const a=L/2,b=d/2;K.rail([[-a,h,-b],[a,h,-b],[a,h,b],[-a,h,b],[-a,h,-b]],13,C.yellow,60);for(let j=0;j<10;j++)K.bar(a+14,h*(j+.5)/10,j*6-27,20,3,7,C.steel)}
 }
 // w across, d along, h to the eaves, T top of the funnel; chimney at 0, cz, radius r, top H.
@@ -3469,13 +3471,25 @@ function gkHouse(K,lv,{w,d,h,T=h,H,r,cz=0,bands,top='flat',kind='plain',trim=GKC
   if(kind==='plain')gkStack(K,2,0,cz,r,H,T-2);if(kind==='frame'){const m=T-2+(H-T+2)*.56-5,a=r*1.42;K.rail([[-a,m,cz-a],[a,m,cz-a],[a,m,cz+a],[-a,m,cz+a],[-a,m,cz-a]],15,C.yellow,30)}
   for(const s of[-5,5])K.bar(w*.42+s,h*.5,-d/2-7,2,h-30,2,C.steel);for(let j=0;j<h/20-2;j++)K.bar(w*.42,24+j*20,-d/2-7,10,1.8,2,C.steel)}
 }
-function gkShaft(K,lv,r,H){
- const C=GKC,B=H-74;
- if(!lv){K.tube(0,0,0,r*1.08,r*1.06,14,C.conc,28);for(let j=0;j<4;j++)K.tube(0,B*j/4,0,r,r,B/4+1,[0xb1a896,0xaaa18f][j%2],28,0,true);K.tube(0,B-10,0,r+2,r+2,10,0x9d9584,28,0,true);K.add(new THREE.CircleGeometry(r,28).rotateX(-Math.PI/2).translate(0,B,0),0x8f897b);
-  for(const s of[-1,1]){K.tube(0,B,s*r*.46,r*.42,r*.42,74,C.metal,18,0,true);K.add(new THREE.CircleGeometry(r*.41,18).rotateX(-Math.PI/2).translate(0,H-5,s*r*.46),0x171b1e)}}
- if(lv===1){for(let j=0;j<20;j++){const a=j/20*6.283;K.bar(r*Math.cos(a),B-104,r*Math.sin(a),4,20,9,0x2b2f30,0,-a)}for(const s of[-1,1])K.ring(0,H-30,s*r*.46,r*.42+1,2,C.shade,18);K.bar(0,34,r,40,62,6,C.trim);K.wash(0,20,r+6,r*1.6,260)}
+function gkShaft(K,lv,r,H,cap=0,pot=74,tone=[0xb1a896,0xaaa18f]){
+ const C=GKC,B=H-pot;
+ if(!lv){K.tube(0,0,0,r*1.08,r*1.06,14,C.conc,28);for(let j=0;j<4;j++)K.tube(0,B*j/4,0,r,r,B/4+1,tone[j%2],28,0,true);K.tube(0,B-10,0,r+2,r+2,10,0x9d9584,28,0,true);K.add(new THREE.CircleGeometry(r,28).rotateX(-Math.PI/2).translate(0,B,0),0x8f897b);
+  for(const s of[-1,1]){K.tube(0,B,s*r*.46,r*.42,r*.42,pot,cap?0x303336:C.metal,18,0,true);K.add(new THREE.CircleGeometry(r*.41,18).rotateX(-Math.PI/2).translate(0,H-5,s*r*.46),0x171b1e)}if(cap)K.tube(0,B-cap,0,r+1.4,r+1.4,cap+1,0x303336,28,0,true)}
+ if(lv===1){if(!cap)for(let j=0;j<20;j++){const a=j/20*6.283;K.bar(r*Math.cos(a),B-104,r*Math.sin(a),4,20,9,0x2b2f30,0,-a)}for(const s of[-1,1])K.ring(0,H-30,s*r*.46,r*.42+1,2,C.shade,18);K.bar(0,34,r,40,62,6,C.trim);K.wash(0,20,r+6,r*1.6,260)}
  if(lv===2){const P=[];for(let j=0;j<=16;j++)P.push([(r-5)*Math.cos(j*.3927),B,(r-5)*Math.sin(j*.3927)]);K.rail(P,14,C.yellow,40);for(let j=0;j<B/26;j++)K.bar(r+5,20+j*26,0,3,2,12,C.steel)}
 }
+// one tall tapering concrete chimney with a dark top: r at the foot, t at the top
+function gkTaper(K,lv,r,t,H,cap){const C=GKC,R=y=>t+(r-t)*(1-y/H)**1.6,n=7,B=H-cap;
+ if(!lv){for(let j=0;j<n;j++){const a=B*j/n,b=B*(j+1)/n;K.tube(0,a,0,R(a),R(b),b-a+1,[0xaeada5,0xa6a59d][j%2],24,0,true)}K.tube(0,B,0,R(B)+1,t+1,cap,0x34373a,24,0,true);K.ring(0,H-2,0,t-2,4,0x4a5054,24);K.add(new THREE.CircleGeometry(t-1,24).rotateX(-Math.PI/2).translate(0,H-8,0),0x171b1e)}
+ if(lv===1){K.bar(0,34,r-4,40,66,12,C.trim);K.wash(0,20,r+6,r*1.7,300)}
+ if(lv===2){for(const y of[B,B*.55]){const P=[];for(let j=0;j<=14;j++)P.push([(R(y)+12)*Math.cos(j*.4488),y,(R(y)+12)*Math.sin(j*.4488)]);K.rail(P,15,C.steel,44)}for(let j=0;j<H/32-3;j++)K.bar(R(30+j*32)+4,30+j*32,0,3,2,12,C.steel)}}
+// square chimney tower on a stepped foot, with a round metal top: w wide, from y (the roof) to H
+function gkSquare(K,lv,w,y,H){const C=GKC,h=H-y,a=y+h*.1,b=y+h*.2,t=H-h*.17,r=w*.36;
+ if(!lv){K.block(0,y-6,0,w*1.55,a-y+6,w*1.5,C.trim,1,6,5);K.add(K.skin([[a,0,0,w*.7,w*.68,5],[b,0,0,w*.56,w*.54,5]]),C.trim);K.wall(0,0,w,w,5,b-2,[[t,C.trim]]);K.block(0,t,0,w*1.12,9,w*1.12,C.shade,0,4,2);K.tube(0,t+8,0,r,r,H-t-8,C.metal,22,0,true);for(const f of[.4,1])K.tube(0,t+(H-t)*f-6,0,r+2,r+2,6,C.shade,22,0,true);K.add(new THREE.CircleGeometry(r-1,22).rotateX(-Math.PI/2).translate(0,H-4,0),0x171b1e);
+  // round louvre in each face
+  for(let q=0;q<4;q++)K.add(new THREE.CylinderGeometry(w*.17,w*.17,4,18).rotateX(Math.PI/2).translate(0,b+(t-b)*.24,w/2+1).rotateY(q*Math.PI/2),0x6d777a)}
+ if(lv===1)for(const s of[-1,1])for(let j=0;j<4;j++)K.bar(0,b+(t-b)*.24+(j-1.5)*w*.07,s*(w/2+3.6),w*.28,2.4,2,C.trim);
+ if(lv===2){const e=w*.55;K.rail([[-e,t+9,-e],[e,t+9,-e],[e,t+9,e],[-e,t+9,e],[-e,t+9,-e]],14,C.steel,30);for(let j=0;j<(t-y)/22;j++)K.bar(w*.3,y+10+j*22,w*.5+4,10,2,2,C.steel)}}
 function gkTracks(K,lv,x,z0,z1,n){const L=z1-z0,m=(z0+z1)/2,g=z=>K.land(x,z);
  for(let i=0;i<n;i++){const u=x+(i-(n-1)/2)*52;for(let z=z0;z<z1;z+=100){const y=Math.max(g(z+50),0);if(!lv){K.bar(u,y+4,z+50,44,10,101,0x8d867a);for(const s of[-1,1])K.bar(u+s*9,y+11,z+50,2.6,4,101,0x5c5550)}if(lv===1)for(let j=0;j<5;j++)K.bar(u,y+9.5,z+10+j*20,28,2,7,0xb5afa2)}}
  if(lv===1)for(let z=z0+60;z<z1;z+=270){const y=g(z),e=n*26+14;for(const s of[-1,1])K.bar(x+s*e,y+60,z,5,120,5,GKC.galv);K.bar(x,y+118,z,e*2,5,5,GKC.galv);if(z+270<z1)for(let i=0;i<n;i++)K.rod([x+(i-(n-1)/2)*52,y+100,z],[x+(i-(n-1)/2)*52,g(z+270)+100,z+270],.9,GKC.ink,3)}}
@@ -3525,7 +3539,8 @@ function gkSimple(D,g,x,z,sc,em){return gkTint(D,()=>{
  const s=new THREE.Shape(D.edge.map(([a,b])=>new THREE.Vector2(U(a),-U(b))));g.add(mesh(new THREE.ExtrudeGeometry(s,{depth:U(p+12),bevelEnabled:false}).rotateX(-Math.PI/2),SM.conc2,0,.0306-U(p+12),0,false));
  for(const[a,b,w,d,h,c,t]of D.solids){const o=mesh(rbox(U(w),U(h),U(d),U(8)),c?m(c):SM.clad,U(a),.03,U(b));o.rotation.y=t||0;g.add(o)}
  for(const[a,b,H,r,n]of D.stacks){stack(g,SM.white,U(a),.03,U(b),U(r),U(H),1,SACC.gas);for(let i=0;i<(n||1);i++)em(U(a),U(H)+.03,U(b),.35)}
- trees(g,D.trees.map(([a,b])=>[U(a),U(b)]),sc);return U(Math.max(...D.stacks.map(q=>q[2])))})}
+ for(const[a,b,r,t,H,c]of D.tall||[])g.add(mesh(cyl(U(t),U(r),U(H-c),16),SM.conc,U(a),.03,U(b)),mesh(cyl(U(t)+.001,U(t)+.001,U(c),16),SM.dark,U(a),.03+U(H-c),U(b)));
+ trees(g,D.trees.map(([a,b])=>[U(a),U(b)]),sc);return U(Math.max(...D.stacks.concat(D.tall||[]).map(q=>q[q.length>5?4:2])))})}
 const gkMat={};
 function gkPaint(D){
  const[x0,x1,z0,z1]=D.box,W=x1-x0,H=z1-z0,N=Q.lvl>=2?640:1280,q=N/W,cv=document.createElement('canvas'),R=siteRnd;cv.width=N;cv.height=Math.round(H*q);
@@ -3547,7 +3562,9 @@ function gkPaint(D){
 // from far away: the same outlines, without the parts nobody could see
 function gkFar(K,D){
  const C=GKC;for(const[x,z,w,d,h,c,a]of D.solids)K.turn(x,z,a||0,()=>K.bar(0,h/2,0,w,h,d,c||C.pale));
- for(const[x,z,H,r]of D.stacks){K.tube(x,0,z,r,r,H,C.metal,10,0,true);for(const y of[H-92,H-34])K.tube(x,y-6,z,r+17,r+17,8,C.shade,10)}
+ for(const[x,z,H,r]of D.stacks)if(!D.far){K.tube(x,0,z,r,r,H,C.metal,10,0,true);for(const y of[H-92,H-34])K.tube(x,y-6,z,r+17,r+17,8,C.shade,10)}
+ for(const[x,z,r,t,H,c]of D.tall||[]){K.tube(x,0,z,r,t,H-c,0xaaa9a1,10,0,true);K.tube(x,H-c,z,t+1,t+1,c,0x34373a,10)}
+ if(D.far)D.far(K);
  for(const[x,z,q]of D.wood)K.add(new THREE.IcosahedronGeometry(33*q,0).translate(x,K.land(x,z)+44*q,z),0x5d8a3c,-1);
 }
 async function gkPrepare(s,parts,D){
@@ -3558,7 +3575,7 @@ async function gkPrepare(s,parts,D){
  const layer=lv=>K=>gkTint(D,()=>{const T=K.tree;K.tree=(x,z,q,t)=>{if(clear(x,z))return;D.wood.push([x,z,q]);T(x,z,q,t)};D.draw(K,lv);if(lv===1)for(const[x,z,a]of D.lamps)K.lamp(x,z,a)});
  const p=sitePlace(s,gkSolid(D),[['buildings',24,layer(1),true],['equipment',14,layer(2),false]]),low=p.land,rise=gkRise(D),beach=gkBeach(D,f);p.land=(x,z)=>{const b=beach(x,z);return b===undefined?low(x,z)+rise(x,z):Math.max(low(x,z)+(D.shore[3]?26:0),p.sea+b)};
  await stepRest();const paint=gkPaint(D),painted=paintAll();await stepRest();
- const g=siteGroup(p,s.name+' site'),[x0,x1,z0,z1]=D.box,ground=new THREE.Mesh(siteSheet(p.land,x0,z0,x1-x0,z1-z0,D.fine||54,D.fine||50,3,y=>y<p.sea-(D.shore&&D.shore[3]?66:30)),paint);ground.receiveShadow=true;ground.renderOrder=-2;g.add(ground);
+ const g=siteGroup(p,s.name+' site'),[x0,x1,z0,z1]=D.box,ground=new THREE.Mesh(siteSheet(D.bank?(x,z)=>{const y=p.land(x,z);return y+clamp(-y*.5,0,8)}/* where a steep bank starts, the hillside would poke through */:p.land,x0,z0,x1-x0,z1-z0,D.fine||54,D.fine||50,3,y=>y<p.sea-(D.shore&&D.shore[3]?66:30)),paint);ground.receiveShadow=true;ground.renderOrder=-2;g.add(ground);
  for(const[a,b,c,e]of D.water||[]){const G=siteSheet(()=>p.sea+D.Y/f,a,c,b-a,e-c,24,24,4),P=G.attributes.position,A=[],L=Math.max(b-a,e-c);for(let i=0;i<P.count;i++){const t=b-a>e-c?(P.getX(i)-a)/L:(P.getZ(i)-c)/L;A.push(1,1,1,gkEase(clamp(Math.min(t,1-t)*7,0,1)))}G.setAttribute('color',new THREE.Float32BufferAttribute(A,4));const w=new THREE.Mesh(G,gkWater());w.receiveShadow=true;w.renderOrder=-1;w.name='water';g.add(w)}
  const near=new THREE.Group(),far=new THREE.Group();far.visible=false;g.add(near,far);await siteLayer(p,near,layer(0),true);await siteLayer(p,far,K=>gkTint(D,()=>gkFar(K,D)),true);await painted;p.swap=[near,far,34];if(D.water)p.tick=()=>gkWater().color.setHex(0x2f86ad).multiplyScalar(1-.72*U_NIGHT.value);HEROS.meshes.push(...g.children.filter(o=>o.isMesh),...near.children,...far.children);
 }
@@ -3985,6 +4002,135 @@ gkStation('barford','Little Barford',{
   if(!lv){K.wall(-560,720,330,86,4,0,[[60,0xc9a878]]);K.add(K.skin([[56,-560,720,174,52,3],[62,-560,720,174,52,3],[96,-560,720,160,3,1]]),0xe6dfcf)}if(lv===1)for(const s of[-1,1])K.panes(-560,34,720+s*43.6,300,22,12,1,'z',s*4+50,s*.75);
   gkCars(K,lv,-560,800,8);gkTracks(K,lv,945,-1100,1100,3);
   gkRow(K,lv,[[790,-880],[790,880]],2.6,60,5200,.75);gkRow(K,lv,[[-990,-1000],[-1010,1000]],2.2,90,5600,.8);gkRow(K,lv,[[-760,860],[700,880]],1.6,40,5900,.7)}});
+
+// ---------- third group: measured in design/gas-group-3/README.md ----------
+const gkBetween=(P,v)=>{let i=1;while(i<P.length-1&&v>P[i][0])i++;const[a,b]=[P[i-1],P[i]];return a[1]+(b[1]-a[1])*clamp((v-a[0])/(b[0]-a[0]),0,1)};
+// tufts of reed: a few thin blades each, tapering up from the ground (or the water)
+const gkReeds=(K,n,x0,x1,z0,z1,cols,wet)=>{for(let i=0;i<n;i++){const R=siteRnd,x=x0+(x1-x0)*R(i+.13),z=z0+(z1-z0)*R(i+.57),y=wet?-26:Math.max(K.land(x,z),-30);for(let j=0;j<3;j++){const h=20+16*R(i+j*.31+.7),g=new THREE.ConeGeometry(6+3*R(i+j),h,4,1,true).rotateX((R(i+j*.7)-.5)*.35);K.add(g.translate(x+(j-1)*9,y+h*.45,z+(j%2)*8),cols[(i+j)%cols.length],-1)}}};
+// a point in a layout that stands at angle a round X, Z
+const gkSpin=(X,Z,a)=>(u,v)=>[X+u*Math.cos(a)+v*Math.sin(a),Z-u*Math.sin(a)+v*Math.cos(a)].map(Math.round);
+
+// Peterhead: on a grassy cliff over Sandford Bay. The tall chimney belonged to the first station and is no longer used; the gas turbines share the short one
+const PETC=[[-1130,300],[-640,210],[-320,110],[0,0],[320,10],[640,190],[960,400],[1130,520]],PETB=gkBands(0x8b8f8c,0xb3b4ab,0xc6c6bb);
+gkStation('peterhead','Peterhead',{
+ col:{pale:0xd2d2c8,mid:0xbcbdb4,trim:0xdedcd0,cream:0xddd8c4,roof:0xb9bab2,blue:0x7d8f98,blueD:0x55666f,blueL:0xa6b4ba,hood:0x9aa5a8},
+ Y:.48,pad:30,fade:460,shore:[880,1450,1,z=>gkBetween(PETC,z)],box:[-1290,1560,-1180,1140],fine:60,
+ edge:[[-960,-760],[520,-800],[640,-620],[850,-80],[850,320],[700,640],[440,820],[-960,800]],yard:[[-900,-700],[500,-740],[590,-600],[810,-70],[810,310],[670,620],[-900,740]],lawn:[[-820,-140,120,420]],
+ roads:[[44,[-1290,650],[-760,650],[640,650]],[38,[-740,650],[-740,-640],[520,-650],[770,-100],[770,330],[640,640]],[32,[-740,290],[150,290],[150,650]]],
+ paint(c,b){b.soft('rgba(122,150,74,.95)',30,()=>c.fillRect(880,-1100,330,2200));const R=siteRnd;for(let i=0;i<900;i++){const z=-1100+2200*R(i),x=1450-gkBetween(PETC,z)-20-150*R(i+.5);c.fillStyle=['rgba(214,176,150,.75)','rgba(176,142,122,.7)','rgba(226,200,170,.7)'][i%3];c.fillRect(x,z,16,12)}},
+ tall:[[-560,-60,108,64,2429,285]],stacks:[[400,345,1286,125,2]],trees:[[-930,-560],[-920,-240],[-930,120],[-930,500],[-560,730],[-200,740],[300,730]],
+ solids:[[-20,-420,820,250,340,0xc2c2b8],[-60,-100,560,340,320,0xbcbdb4],[440,60,390,220,250,0xc2c2b8],[630,330,130,170,225,0xc2c2b8],[-470,470,210,110,110],[-120,470,180,90,80]],
+ lamps:[[-700,-420,2],[-700,170,2],[-300,250,-1],[250,250,-1],[730,120,0],[-420,610,-1],[420,610,-1],[200,-690,3],[-500,-690,3]],
+ far(K){K.tube(400,0,345,125,125,820,0xaaa9a1,12,0,true);K.tube(400,820,345,127,127,410,0x303336,12);for(const s of[-1,1])K.tube(400,1230,345+s*57,52,52,56,0x303336,8);K.bar(-60,503,-100,430,375,270,0xc6c6bb);K.bar(156,502,-100,6,350,262,0xc9a348)},
+ draw(K,lv){const C=GKC,L=(...a)=>gkShed(K,lv,...a);
+  K.turn(-560,-60,0,()=>gkTaper(K,lv,108,64,2429,285));K.turn(400,345,0,()=>gkShaft(K,lv,125,1286,410,56,[0xaaa9a1,0xa3a29a]));
+  K.turn(-20,-420,0,()=>gkHall(K,lv,{w:820,d:250,h:340,rows:[[280,-1,-380,380,22],[120,-1,-380,380,22]],seed:3}));
+  // boiler house: a lower skirt, the great block, long vents on its roof and a mustard end wall
+  K.turn(-60,-100,0,()=>{if(!lv){K.wall(0,0,560,340,6,0,PETB(320));K.block(0,316,0,566,8,346,C.trim,2,6,3);K.wall(0,0,430,270,6,316,[[683,0xc6c6bb]]);K.block(0,679,0,436,11,276,C.trim,2,6,3);for(const x of[-108,108])K.block(x,688,0,180,34,120,C.low,0,4,3);
+    K.bar(216.5,502,0,5,350,262,0xc9a348,1);K.block(286,0,0,24,250,150,C.low,0,4,3);K.tube(0,722,0,5,3,150,C.steel,6)}
+   if(lv===1){for(const s of[-1,1]){for(const y of[440,565])K.bar(0,y,s*136,420,4,3,C.shade);for(const x of[-130,130])K.bar(x,398,s*137,90,52,4,C.ink);K.panes(0,240,s*170.6,500,22,18,1,'z',s*5+20,s*.65)}K.bar(-216,500,0,3,4,250,C.shade);K.bar(219.6,500,0,2,4,252,0xa98634);K.wash(0,40,176,500,240)}
+   if(lv===2)K.rail([[-210,690,-130],[210,690,-130],[210,690,130],[-210,690,130],[-210,690,-130]],14,C.yellow,60)});
+  if(!lv)K.block(-410,150,-60,150,110,90,C.low,0,8,4);
+  // three gas turbines and their boilers in one low hall, breathing in along the north side
+  K.turn(440,60,0,()=>{gkHall(K,lv,{w:390,d:220,h:250,rows:[[200,1,-180,-110,3]],seed:9});if(!lv)for(const x of[-120,0,120])K.block(x,246,10,84,50,130,C.low,0,5,3)});
+  for(const x of[320,440,560])K.turn(x,-105,Math.PI,()=>gkIntake(K,lv,{w:96,d:110,y:60,h:120,n:3}));
+  L(630,330,130,170,225,0xc2c2b8,C.roof,1);if(!lv)K.block(400,60,190,130,130,60,C.low,0,6,4);
+  for(const x of[-300,-60,180])K.turn(x,-592,0,()=>gkTrafo(K,lv,{w:80}));
+  for(const z of[250,420])K.turn(-835,z,0,()=>gkTank(K,lv,{r:58,h:66,col:0x8fb0bd}));
+  L(-470,470,210,110,110,C.pale,C.roof,3);gkOffice(K,lv,-120,470,180,90,2,C.cream);gkCars(K,lv,-120,570,9);gkCars(K,lv,330,570,6);
+  // the cooling water runs back into the bay
+  if(!lv){for(let i=0;i<9;i++){const x=900+i*62,z=-420,y=Math.max(K.land(x,z),K.sea);K.bar(x,y+6,z,64,14,44,C.conc);if(i>5)K.bar(x,K.sea+4,z,7,40,50,0x5b5349)}
+   for(let i=0;i<64;i++){const z=-900+1800*(i+siteRnd(i))/64,x=1420-gkBetween(PETC,z)-70*siteRnd(i+.4);K.bush(x,z,13+13*siteRnd(i+.7),i,[0xb59a8c,0x9d8b80,0xc4ab99])}}
+  if(!lv)for(let i=0;i<40;i++){const z=-800+1550*siteRnd(i),x=885-gkBetween(PETC,z)+190*siteRnd(i+.3);K.bush(x,z,8+8*siteRnd(i+.6),i,[0x7b9a48,0x8f8b5c,0xa0739a])}
+  gkRow(K,lv,[[-940,-700],[-940,560]],1.2,40,6100,.6);gkWood(K,lv,-620,740,240,40,8,6300,.55)}});
+
+// Grain: three units in a row on the marsh beside the Medway. The gas terminal next door takes some of their warmth
+gkStation('grain','Grain',{
+ col:{pale:0xe3e6e4,mid:0xc6cdcd,trim:0xeef0ed,cream:0xe6e4da,roof:0xc3c9c8,blue:0x9db3c1,blueD:0x6a8496,blueL:0xc3d2da,hood:0xb4c5cf},
+ Y:.5,box:[-1290,1290,-1180,1180],water:[[-1290,1290,900,1120]],
+ edge:[[-1165,-750],[-200,-750],[100,-660],[940,-660],[960,680],[-740,680],[-760,40],[-1165,40]],yard:[[-700,-660],[900,-660],[910,640],[-700,640]],lawn:[[-460,-420,150,180],[720,240,170,120]],
+ roads:[[44,[-1290,520],[-600,520],[860,520]],[38,[-620,520],[-620,-590],[590,-590],[590,520]],[32,[590,-590],[860,-590],[860,520]]],
+ paint(c,b){b.soft('rgba(150,136,98,.95)',30,()=>c.fillRect(-1290,800,2580,110));b.soft('rgba(176,158,96,.6)',60,()=>c.fillRect(-1250,-1100,480,300));b.rect('#b3ad9d',-985,-370,370,790)},
+ stacks:[[-250,-480,1329,60],[50,-480,1329,60],[350,-480,1329,60]],trees:[[-1200,300],[-1180,640],[-820,220],[-640,-690],[-250,-700],[1040,-100],[1080,300]],
+ solids:[[50,60,900,270,315],[-250,-260,170,270,410],[50,-260,170,270,410],[350,-260,170,270,410],[-985,-570,300,300,230,0xe9e4d4],[-985,-190,300,300,230,0xe9e4d4],[-460,390,170,90,90],[720,400,170,90,78],[720,-380,110,110,90]],
+ lamps:[[-570,-300,2],[-570,150,2],[-150,470,-1],[250,470,-1],[540,-100,0],[540,-420,0],[-100,-640,3],[820,60,0],[250,-640,3]],
+ far(K){K.bar(-250,40,770,130,80,70,0xa5583f);for(const x of[-250,50,350]){K.tube(x,0,-480,60,60,1329,0xd2d7d6,10,0,true);for(const y of[520,1290])K.tube(x,y,-480,78,78,9,0x8d989d,10)}},
+ draw(K,lv){const C=GKC,L=(...a)=>gkShed(K,lv,...a),B=gkBands(C.foot,0xcfd5d4,0xe6e9e6);
+  K.turn(50,60,0,()=>gkHall(K,lv,{w:900,d:270,h:315,rows:[[262,1,-420,420,24],[262,-1,-420,420,24]],seed:6}));
+  for(const x of[-250,50,350]){
+   K.turn(x,-260,0,()=>{if(!lv){K.wall(0,0,170,270,6,0,B(404));K.block(0,400,0,176,10,276,C.trim,2,6,3);K.block(-20,408,50,90,26,110,C.low,0,4,3);K.block(100,0,-60,34,360,70,C.mid,1,4,3);K.block(0,60,-150,96,210,60,C.low,0,6,4)}
+    if(lv===1){for(const y of[140,275])for(const s of[-1,1])K.bar(s*85.6,y,0,3,4,250,C.shade);for(let j=0;j<4;j++)K.tube(-60+j*36,410,-60,6,6,36,C.pipe,8);for(let j=0;j<6;j++)K.bar(117.6,40+j*55,-60,3,22,20,0x41606c,5.3+.1*(j%3));K.pipe([[-92,300,60],[-112,300,60],[-112,60,60],[-112,60,170]],8,C.pipe,18);K.wash(0,40,-140,150,170,Math.PI)}
+    if(lv===2)K.rail([[-82,410,-130],[82,410,-130],[82,410,130],[-82,410,130],[-82,410,-130]],14,C.yellow,46)});
+   K.turn(x,-480,0,()=>{gkStack(K,lv,0,0,60,1329,0);if(!lv)K.block(84,0,0,50,170,70,C.trim,1,4,3)});
+   K.turn(x,-20,0,()=>gkIntake(K,lv,{w:150,d:130,y:317,h:110,n:3}));K.turn(x,262,Math.PI,()=>gkTrafo(K,lv,{w:92}))}
+  if(!lv)for(const x of[-250,50,350])K.block(x,150,-105,90,110,50,C.low,0,6,4);
+  // two of the gas terminal's domed tanks
+  for(const z of[-570,-190])K.turn(-985,z,0,()=>{if(!lv){K.tube(0,0,0,152,152,34,0xb0534a,30,0,true);K.tube(0,34,0,152,152,110,0xe6e3d6,30,0,true);K.tube(0,140,0,155,155,7,0x5c6467,30,0,true);K.tube(0,0,0,150,150,146,0xd8d2c0,30);K.tube(0,146,0,122,122,70,0xd9c79e,28,0,true);K.add(new THREE.SphereGeometry(168,28,5,0,6.283,0,.812).translate(0,100,0),0xe8e3d2);K.block(0,262,0,46,20,30,C.steel,0,3,2)}
+   if(lv===1){K.pipe([[30,276,0],[90,276,0],[138,220,0],[165,150,0],[165,14,0]],7,C.pipe,14);for(let j=0;j<20;j++)K.bar(155*Math.cos(j*.314),70,155*Math.sin(j*.314),4,140,4,0xcfcabb,0,-j*.314)}if(lv===2)K.ring(0,160,0,150,1.6,C.yellow,30)});
+  if(lv===1)K.pipe([[-800,24,-380],[-660,24,-380],[-660,24,200],[-420,24,200]],10,C.metal,24);
+  // switchgear, stores, and the pump house by the channel
+  gkYard(K,lv,725,-60,180,330,2,3);L(-460,390,170,90,90,C.pale,C.roof,2);gkOffice(K,lv,720,400,170,90,2,C.cream);L(720,-380,110,110,90,C.mid,C.blueD,1);for(const[x,z]of[[675,-510],[780,-510]])K.turn(x,z,0,()=>gkTank(K,lv,{r:40,h:104}));
+  L(-250,770,130,70,80,C.brick,C.cream,1,-1);if(!lv){K.bar(-250,-10,770,150,32,90,C.conc);K.bar(-250,-10,868,90,30,100,C.conc)}
+  gkCars(K,lv,720,310,5);gkCars(K,lv,-460,470,5);if(!lv){gkReeds(K,70,-1200,1200,800,890,[0xb9a463,0x9c9a58,0xa8a066]);gkReeds(K,40,-1200,1200,1105,1165,[0xb9a463,0x9c9a58,0xa8a066]);gkReeds(K,24,-1200,-820,60,480,[0xb9a463,0x9c9a58,0xa8a066])}
+  gkRow(K,lv,[[1010,-560],[1030,560]],1,50,7100,.6);gkRow(K,lv,[[-680,-700],[-120,-720]],1,40,7300,.55)}});
+
+// Connah's Quay: four white towers on a pale green hall, four cooling rows behind, all at an angle to the River Dee
+const CONA=.6,CON=gkSpin(-30,-70,CONA),CONU=[-285,-95,95,285];
+gkStation('connah',"Connah's Quay",{
+ col:{pale:0xc3cfae,mid:0xa9b894,trim:0xeceeea,cream:0xe8e8de,roof:0xd9ddd6,blue:0x7fa08a,blueD:0x52705e,blueL:0xb4c9ba,foot:0x7a8a6e,hood:0xdfe3de},
+ Y:.55,wires:1,box:[-1290,1290,-1180,1140],water:[[-1290,1290,-1180,-960]],
+ edge:[[-900,-300],[-760,-480],[-160,-880],[560,-880],[860,-300],[900,460],[420,880],[-420,880],[-900,560]],
+ roads:[[44,[-1290,740],[-300,740],CON(-480,620)],[40,CON(-480,620),CON(470,620),CON(470,-600),CON(-480,-600),CON(-480,620)],[30,CON(470,40),CON(-420,40)]],
+ paint(c,b){b.soft('rgba(196,172,124,.95)',26,()=>c.fillRect(-1290,-960,2580,66));b.soft('rgba(134,152,96,.9)',40,()=>c.fillRect(-1290,-890,2580,60))},
+ stacks:CONU.map(u=>[...CON(u,270),1143,36]),trees:[[-1000,600],[-960,-40],[-560,800],[60,850],[760,620],[880,-120],[1060,300]],
+ solids:[[...CON(0,300),770,390,320,0xc3cfae,CONA],...[-275,-125,25,175].map(u=>[...CON(u,-265),112,540,130,0xa7a99e,CONA]),[...CON(350,-250),110,150,90,0,CONA],[...CON(350,-450),110,120,80,0,CONA],[-640,440,220,110,96],[-560,620,170,80,78],[470,-790,120,80,84]],
+ lamps:[[...CON(-430,300),2],[...CON(-150,575),-1],[...CON(180,575),-1],[...CON(425,350),0],[...CON(425,-120),0],[...CON(-100,20),-1],[-500,530,-1],[...CON(-430,-420),2],[...CON(200,-560),1]],
+ far(K){for(const u of CONU){const[x,z]=CON(u,270);K.turn(x,z,CONA,()=>{K.bar(0,640,0,100,640,100,0xeceeea);K.bar(0,380,0,155,130,150,0xeceeea)});K.tube(x,960,z,36,36,183,0xb9c1c2,10)}for(const u of[-275,-125,25,175])for(let i=0;i<9;i++){const[x,z]=CON(u,-265+(i-4)*60);K.tube(x,130,z,20,25,44,0xc6c4b8,8)}},
+ draw(K,lv){const C=GKC,L=(...a)=>gkShed(K,lv,...a);
+  K.turn(-30,-70,CONA,()=>{
+   // four bays under low curved roofs, a white tower on each
+   K.turn(0,300,0,()=>{if(!lv){K.wall(0,0,770,390,6,0,[[30,C.foot],[285,C.pale],[318,C.trim]]);K.block(0,316,0,776,8,396,C.trim,2,6,3)}
+    for(const u of CONU){if(!lv){K.barrel(u,320,-190,190,90,30,6,C.roof,C.trim);K.block(u,335,120,130,34,70,C.low,0,6,4)}K.turn(u,-30,0,()=>gkSquare(K,lv,100,330,1143));
+     if(lv===1){for(const s of[-1,1]){K.panes(u,236,s*195.8,150,20,6,1,'z',u+s,s*.7);K.bar(u-50,56,s*196,54,100,4,C.trim);for(let j=0;j<5;j++)K.bar(u-50,16+j*20,s*198.6,48,2.4,2,C.shade)}for(let j=0;j<4;j++)K.tube(u-60+j*40,372,120,6,6,26,C.pipe,8)}}
+    if(lv===1){for(const s of[-1,1]){K.panes(s*385.8,236,0,340,20,12,1,'x',s*9+40,s*.7);for(const u of[-190,0,190])K.bar(u,150,s*196,4,270,4,C.mid)}K.wash(0,40,201,720,240);K.wash(0,40,-201,720,200,Math.PI)}});
+   for(const u of CONU)K.turn(u,545,Math.PI,()=>gkTrafo(K,lv,{w:88}));
+   for(const u of[-275,-125,25,175])K.turn(u,-265,Math.PI/2,()=>gkFans(K,lv,{L:540,d:112,h:130,n:9,tub:48,body:0x5a5f58,frame:0xc6c4b8,fan:0xb0aea2}));
+   L(350,-250,110,150,90,C.pale,C.roof,1);L(350,-450,110,120,80,C.pale,C.roof,1);for(const v of[-100,0])K.turn(350,v-20,0,()=>gkTank(K,lv,{r:36,h:100}));
+   gkYard(K,lv,30,750,520,150,4,2);if(lv===1)for(const u of[-200,-50,100])K.pipe([[u,22,-20],[u,22,60],[u,22,104]],11,0x8fa39a,20)});
+  L(-640,440,220,110,96,C.pale,C.roof,2);gkOffice(K,lv,-560,620,170,80,2,C.cream);gkCars(K,lv,-650,540,6);L(470,-790,120,80,84,C.brick,C.cream,1);if(!lv)K.bar(470,-6,-900,70,26,150,C.conc);
+  if(!lv){gkReeds(K,56,-1200,1200,-930,-890,[0x9aa468,0xb0a468,0x7d8f52]);gkWood(K,lv,-800,120,80,200,8,8100,.6)}
+  gkRow(K,lv,[[-880,680],[-420,850],[380,850]],1.5,40,8300,.65);gkRow(K,lv,[[960,-200],[960,500]],1.2,40,8500,.65)}});
+
+// Severn Power: two sage-green units and a big raised cooler with five steam pipes, among the reedbeds of the Newport Wetlands
+const SEVA=.4,SEV=gkSpin(-12,-118,SEVA),SEVB=gkBands(0x5d6a5c,0x7f8f7c,0x8b9b87);
+gkStation('severn','Severn Power',{
+ col:{pale:0x8b9b87,mid:0x7f8f7c,trim:0xc9d0c6,cream:0xdfe2da,roof:0xaab5a8,blue:0x9db0a8,blueD:0x596b5e,blueL:0xc4d0c8,foot:0x5d6a5c,hood:0xe4e8e4},
+ Y:.8,bank:1,wires:1,box:[-1290,1290,-1180,1180],water:[[-1290,1290,905,1065]],
+ edge:[[-900,-260],[-760,-420],[380,-885],[540,-850],[900,30],[860,300],[-300,690],[-540,670]],
+ roads:[[42,[1290,430],[1000,330],SEV(610,440)],[38,SEV(610,440),SEV(610,-410),SEV(-710,-410),SEV(-710,440),SEV(600,440)],[30,SEV(-710,0),SEV(88,0),SEV(88,440)]],
+ paint(c,b){b.soft('rgba(196,164,96,.9)',34,()=>c.fillRect(-1290,770,2580,120));b.soft('rgba(186,158,96,.6)',60,()=>c.fillRect(-1230,300,420,500))},
+ stacks:[-195,195].map(v=>[...SEV(-565,v),857,56]),trees:[[-1040,0],[-980,-500],[-300,-820],[700,-760],[1000,-300],[1010,120],[-1000,560]],
+ solids:[...[-195,195].flatMap(v=>[[...SEV(-500,v),260,190,390,0x8b9b87,SEVA],[...SEV(-310,v),120,170,300,0x7f8f7c,SEVA],[...SEV(-95,v),300,160,205,0x8b9b87,SEVA]]),[...SEV(330,-40),420,560,340,0x82927e,SEVA],[...SEV(-420,-345),230,64,80,0,SEVA],[...SEV(430,365),170,70,76,0,SEVA],[...SEV(-330,520),160,84,78,0xdfe2da,SEVA]],
+ lamps:[[...SEV(-660,-100),2],[...SEV(-660,300),2],[...SEV(-300,395),-1],[...SEV(0,395),-1],[...SEV(565,100),0],[...SEV(565,-250),0],[...SEV(-200,45),1],[...SEV(-250,-365),1],[...SEV(300,395),-1]],
+ far(K){for(const v of[-195,195]){const[x,z]=SEV(-565,v);K.tube(x,380,z,56,56,477,0xd2d7d6,10,0,true);for(const y of[600,820])K.tube(x,y,z,74,74,8,0x8d989d,10)}for(let i=0;i<5;i++){const[x,z]=SEV(162+i*84,268);K.tube(x,0,z,25,25,345,0xd2d7d6,8)}},
+ draw(K,lv){const C=GKC,L=(...a)=>gkShed(K,lv,...a);
+  K.turn(-12,-118,SEVA,()=>{
+   for(const v of[-195,195]){
+    // boiler house, with the chimney at its far end
+    K.turn(-500,v,-Math.PI/2,()=>gkHouse(K,lv,{w:190,d:260,h:385,H:857,r:56,cz:65,bands:SEVB,trim:0x9dab99,seed:v}));
+    K.turn(-310,v,0,()=>{if(!lv){K.wall(0,0,120,170,5,0,SEVB(294));K.block(0,290,0,126,10,176,0x9dab99,2,5,3);K.block(0,298,-30,60,26,70,C.low,0,4,3)}if(lv===1)for(let j=0;j<3;j++)K.tube(-30+j*30,298,40,6,6,34,C.pipe,8)});
+    K.turn(-95,v,0,()=>{gkHall(K,lv,{w:300,d:160,h:200,rows:[[160,1,-130,130,9]],seed:v+9,rail:0});if(!lv)K.barrel(0,200,-70,70,140,16,5,C.roof,C.pale)});
+    // white air intake standing in front of the hall
+    K.turn(-190,v+(v>0?104:-104),v>0?0:Math.PI,()=>gkIntake(K,lv,{w:130,d:90,y:30,h:110,n:3}));K.turn(-20,v+(v>0?135:-135),v>0?Math.PI:0,()=>gkTrafo(K,lv,{w:84}))}
+   K.turn(330,-40,0,()=>gkCooler(K,lv,{w:420,d:560,h:190,nx:5,nz:8,wall:135,col:0x82927e,duct:25}));
+   if(!lv){for(const v of[-195,195])K.add(new THREE.CylinderGeometry(24,24,72,14,1,true).rotateZ(Math.PI/2).translate(86,150,v),C.metal);K.add(new THREE.CylinderGeometry(30,30,440,14).rotateZ(Math.PI/2).translate(330,44,298),C.metal)}
+   // white water tanks, stores
+   for(const[u,q,r]of[[190,372,42],[290,372,42]])K.turn(u,q,0,()=>gkTank(K,lv,{r,h:128,col:0xeeeee8}));L(430,365,170,70,76,C.mid,C.roof,2);L(-420,-345,230,64,80,C.mid,C.roof,3,-1);
+   if(lv===1)for(let j=0;j<3;j++)K.pipe([[-360,60+j*22,-60+j*10],[-120,60+j*22,-60+j*10],[96,60+j*22,-60+j*10]],7,C.pipe,14);
+   gkCars(K,lv,-450,372,8);gkOffice(K,lv,-330,520,160,84,2,C.cream);gkCars(K,lv,-160,520,5)});
+
+  if(!lv){gkReeds(K,96,-1220,1220,800,890,[0xc4a35f,0xb08f50,0xd0b272]);gkReeds(K,36,-1220,150,1075,1130,[0xc4a35f,0xb08f50,0xd0b272]);gkReeds(K,26,-700,-420,940,1010,[0xc4a35f,0xb08f50,0xd0b272],1);gkReeds(K,22,520,780,925,985,[0xc4a35f,0xb08f50,0xd0b272],1);gkReeds(K,40,-1220,-880,320,780,[0xc4a35f,0xb08f50,0x9c9a58])}
+  gkWood(K,lv,-960,-60,90,240,9,9100,.7);gkRow(K,lv,[[-860,-460],[340,-900]],1.4,50,9300,.65);gkRow(K,lv,[[640,-800],[980,0]],1.3,50,9500,.65)}});
 /* wind turbine models made in Blender (tools/blender/turbines.py): gzip, base64 */
 const TURB_GZ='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';
 /* ---------- wind: Blender turbines that face the local wind and spin at their farm's real output; wind readout, compass and map arrows ---------- */
@@ -5880,7 +6026,7 @@ async function lmCity(name){const C=LMC[name];if(!C||C.state)return;C.state='loa
 // fetch a detailed city once the camera comes within reach of it
 function lmNear(){for(const n in LMC){const C=LMC[n];if(!C.state&&camera.position.distanceTo(new THREE.Vector3(C.x,C.y,C.z))<C.R+24)lmCity(n)}}
 // hero power stations: their own buildings stay in one small group per site, swapped for a detailed Blender model when the camera comes close
-const HERO={'Drax':'drax','Sizewell B':'sizewell','Hinkley Point C':'hinkley','Pembroke':'pembroke','Dinorwig':'dinorwig','Staythorpe':'staythorpe','Marchwood':'marchwood','Shoreham':'shoreham','Great Yarmouth':'yarmouth','Coryton':'coryton','Langage':'langage','Seabank':'seabank','Didcot B':'didcot','Saltend':'saltend','Little Barford':'barford'},HEROS={state:null,err:null,meshes:[],avi:{}};
+const HERO={'Drax':'drax','Sizewell B':'sizewell','Hinkley Point C':'hinkley','Pembroke':'pembroke','Dinorwig':'dinorwig','Staythorpe':'staythorpe','Marchwood':'marchwood','Shoreham':'shoreham','Great Yarmouth':'yarmouth','Coryton':'coryton','Langage':'langage','Seabank':'seabank','Didcot B':'didcot','Saltend':'saltend','Little Barford':'barford','Peterhead':'peterhead','Grain':'grain',"Connah's Quay":'connah','Severn Power':'severn'},HEROS={state:null,err:null,meshes:[],avi:{}};
 // the hero sites' own buildings join the normal per-type merge; we only note where they sit in it, so they can be flattened away later
 const HEROSET=new Map(),HERORANGES=[];
 function heroPrep(s){s.hero={key:HERO[s.name]};for(const c of s.group.children.slice(s.group.userData.n0||0))c.traverse(o=>{if(o.isMesh&&o.material!==hitMat)HEROSET.set(o,s)})}
@@ -5907,6 +6053,8 @@ async function heroShow(s,em,p,made){
  const none=new THREE.Matrix4().makeScale(0,0,0);for(const[im,i,o]of BLOB.hero)if(o===s){im.setMatrixAt(i,none);im.instanceMatrix.needsUpdate=true}
  let i=0;const A=HEROS.avi[s.t]=HEROS.avi[s.t]||[];
  for(const e of emitters){if(e.site!==s||!em.length)continue;const q=em[i++%em.length];e.local.set(q[0]*s.sc,q[1]*s.sc+.031,q[2]*s.sc);e.pos=s.group.localToWorld(e.local.clone());A.push([e.pos.x,e.pos.y+.08,e.pos.z,0xff2a1a,.2,(e.pos.x*.37)%1])}
+ // a tall chimney without steam still carries its red light
+ for(const[a,b,,,H]of GK[s.name]&&GK[s.name].tall||[]){const v=s.group.localToWorld(new THREE.Vector3(a*s.sc/1000,H*s.sc/1000+.031,b*s.sc/1000));A.push([v.x,v.y+.08,v.z,0xff2a1a,.2,.6])}
  nightPoints(s.t+'_hero',A);
  s.hero.state='detailed';renderer.shadowMap.needsUpdate=true}
 function heroWant(s){return s.hero.done=s.hero.done||(async()=>{let show;
@@ -6046,12 +6194,20 @@ function pushOut(pts,rs){for(const R of rs){let i=1;while(i<pts.length-1){if(!in
   if((R.x-(x0+x1)/2)*nx+(R.z-(z0+z1)/2)*nz>0){nx=-nx;nz=-nz}
   for(let k=i;k<j;k++){let t=0;while(t<5&&inRect(R,pts[k][0]+nx*t,pts[k][1]+nz*t))t+=.04;pts[k]=[pts[k][0]+nx*t,pts[k][1]+nz*t]}
   i=j}}return pts}
+// Some redrawn stations (`wires` in gassites.js) also keep both cables of a passing line outside their own fence, not only its middle outside a box
+let WY=null;const WIRE_GAP=.22*1.25*SIZE.pylon+.12;
+function wireYards(){return SITES.filter(s=>s.group&&GK[s.name]&&GK[s.name].wires).map(s=>{const f=s.sc/1000,a=s.group.rotation.y,c=Math.cos(a),q=Math.sin(a),E=GK[s.name].edge;
+ // how far outside the fence a point is (less than 0 inside)
+ return(x,z)=>{const dx=x-s.x,dz=z-s.z,[i,d]=gkEdge(E,(dx*c-dz*q)/f,(dx*q+dz*c)/f);return(i?-d:d)*f}})}
+// step points outwards, along the way that leaves the fence soonest, until the line has room
+function wireOut(pts,Y){for(const far of Y)for(let k=1;k<pts.length-1;k++)for(let n=0;n<60;n++){const[x,z]=pts[k],d=far(x,z);if(d>=WIRE_GAP)break;const e=.02,u=far(x+e,z)-far(x-e,z),v=far(x,z+e)-far(x,z-e),L=Math.hypot(u,v)||1;pts[k]=[x+u/L*.04,z+v/L*.04]}return pts}
 function ohPts(poly){if(!PR)PR=plotRects(.25);const[ax,az]=poly[0],[bx,bz]=poly[poly.length-1];
  const core=R=>({...R,hw:R.hw-R.m,hd:R.hd-R.m}),rs=PR.filter(R=>!inRect(core(R),ax,az)&&!inRect(core(R),bx,bz));let pts=resample(poly,.2);
- if(!rs.some(R=>pts.some(([x,z])=>inRect(R,x,z))))return resample(poly,2.4);
+ if(!WY)WY=wireYards();const near=far=>pts.some(([x,z])=>far(x,z)<WIRE_GAP);let Y=WY.filter(far=>far(ax,az)>WIRE_GAP&&far(bx,bz)>WIRE_GAP);
+ if(!rs.some(R=>pts.some(([x,z])=>inRect(R,x,z)))&&!Y.some(near))return resample(poly,2.4);
  for(let pass=0;pass<4;pass++){pushOut(pts,rs);for(let s=0;s<4;s++)pts=pts.map((p,k)=>k===0||k===pts.length-1?p:[(pts[k-1][0]+2*p[0]+pts[k+1][0])/4,(pts[k-1][1]+2*p[1]+pts[k+1][1])/4])}
- pushOut(pts,rs);
- const clear=(a,b)=>{for(let f=.1;f<1;f+=.1){const x=a[0]+(b[0]-a[0])*f,z=a[1]+(b[1]-a[1])*f;for(const R of rs)if(inRect(R,x,z))return false}return true};
+ pushOut(pts,rs);Y=Y.filter(near);if(Y.length)for(let n=0;n<3;n++){wireOut(pts,Y);pts=pts.map((p,k)=>k===0||k===pts.length-1?p:[(pts[k-1][0]+2*p[0]+pts[k+1][0])/4,(pts[k-1][1]+2*p[1]+pts[k+1][1])/4])}wireOut(pts,Y);
+ const clear=(a,b)=>{for(let f=.1;f<1;f+=.1){const x=a[0]+(b[0]-a[0])*f,z=a[1]+(b[1]-a[1])*f;for(const R of rs)if(inRect(R,x,z))return false;for(const far of Y)if(far(x,z)<WIRE_GAP-.03)return false}return true};
  const o=[pts[0]];let e=0;while(e<pts.length-1){let k=e+1;while(k+1<pts.length&&Math.hypot(pts[k+1][0]-pts[e][0],pts[k+1][1]-pts[e][1])<2.4&&clear(pts[e],pts[k+1]))k++;o.push(pts[k]);e=k}
  return o}
 
@@ -6729,7 +6885,7 @@ function buildLite(){const cv=LITE.cv=$('lite');LITE.cx=cv.getContext('2d');
 
 /* ---------- labels: few, zoom-aware, never overlapping ---------- */
 const labelsEl=$('labels'),labels=[];
-const APPVER='0.20.0-rc.6';   // the release number, shown in the menu and About; matches CHANGELOG.md
+const APPVER='0.20.0-rc.7';   // the release number, shown in the menu and About; matches CHANGELOG.md
 let LBLF=null,FOGX=0;   // when set (by the journey), decides which labels show
 function addLabel(text,cls,pos,prio,show){const el=document.createElement('div');el.className='lb '+cls;el.textContent=text;labelsEl.appendChild(el);const L={el,pos,prio,show,vis:false,w:0,h:0,text,cls};labels.push(L);return L}
 const v3=new THREE.Vector3(),placed=[];
@@ -7756,7 +7912,7 @@ function start(data){
  for(const c of CITIES){const[x,z]=P(c[1],c[2]);c.node=nearestNode(x,z).id}
  buildCities();plazaNodes();
  SITES.sort((a,b)=>(a.t==='on'||a.t==='sol')-(b.t==='on'||b.t==='sol'));
- declump();nodesOut();flattenSites();clearYards();SITES.forEach(s=>{buildSite(s);if(!s.n)s.n=nearestNode(s.x,s.z).id});TERG.computeVertexNormals();
+ declump();nodesOut();flattenSites();clearYards();SITES.forEach(s=>{buildSite(s);if(!s.n)s.n=nearestNode(s.x,s.z).id});TERG.computeVertexNormals();packNormals(TERG);
  buildTurbines();buildLines();buildNature(terr);buildBlobs(terr);buildLineBatches();mergeByType();buildBatteries();buildHome();
  for(const e of emitters){e.site.group.updateMatrixWorld(true);e.pos=e.site.group.localToWorld(e.local.clone());e.parts=[]}
  // labels

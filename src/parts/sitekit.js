@@ -93,7 +93,7 @@ function siteBrush(c,q){
 function siteMaterial(){
  const m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.74,envMapIntensity:.2});m.extensions={derivatives:true};
  m.onBeforeCompile=sh=>{sh.uniforms.uNt=U_NIGHT;
-  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute float kind;varying float vK;varying vec3 vL,vLn;').replace('#include <begin_vertex>','#include <begin_vertex>\nvK=kind;vL=position;vLn=normal;');
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute float kind;varying float vK;varying vec3 vL,vLn;').replace('#include <begin_vertex>','#include <begin_vertex>\nvK=kind/40.;vL=position;vLn=normal;');
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
 uniform float uNt;varying float vK;varying vec3 vL,vLn;float pk;
 float ph(vec2 p){return fract(sin(dot(p,vec2(12.99,78.23)))*43758.5453);}
@@ -205,7 +205,7 @@ function siteKit(land,solids){
     indices+=g.index?g.index.count:g.attributes.position.count;
    }
    const Index=n<65536?Uint16Array:Uint32Array,ix=new Index(indices);
-   const pos=new Float32Array(n*3),nor=new Float32Array(n*3),col=new Uint8Array(n*3),kind=new Float32Array(n);
+   const pos=new Float32Array(n*3),nor=new Float32Array(n*3),col=new Uint8Array(n*3),kind=new Uint8Array(n);// finishes go up to 6 in steps of 1/40
    let o=0,next=0,part=0;
    for(const[g,c,k]of list){
     if(!(++part&7))await stepRest();
@@ -217,7 +217,7 @@ function siteKit(land,solids){
      by=solids.filter(([bx,bz,w,d,h])=>{const dx=Math.max(bx-w/2-x1,x0-bx-w/2,0),dz=Math.max(bz-d/2-z1,z0-bz-d/2,0),dy=Math.max(y0-h,0);return dx*dx+dy*dy+dz*dz<=190.01**2})}
     if(g.index){for(const index of g.index.array)ix[next++]=o+index}
     else{for(let i=0;i<cnt;i++)ix[next++]=o+i}
-    pos.set(p,o*3);nor.set(m,o*3);kind.fill(Math.max(0,k),o,o+cnt);
+    pos.set(p,o*3);nor.set(m,o*3);kind.fill(Math.round(40*Math.max(0,k)),o,o+cnt);
     for(let i=0;i<cnt;i++){const j=i*3,x=p[j],y=p[j+1],z=p[j+2],nx=m[j],ny=m[j+1],nz=m[j+2];let a=1;
      if(k===-1)a=.76+.3*Math.max(-.6,ny);
      else if(k<4){a-=.26*(1-Math.max(0,ny))*Math.exp(-Math.max(0,y)/38);
