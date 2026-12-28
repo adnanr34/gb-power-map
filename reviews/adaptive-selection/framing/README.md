@@ -2,7 +2,7 @@
 
 28 December 2026 · Adaptive Selection · 41 and 64 · Isolated rc.4
 
-Recommend accepting B as the prototype baseline. Await owner decision. The miniature and its name now read together above the card. The camera moves only when the selection needs space. Card text and controls keep their size. Landscape still leaves a shallow strip of terrain and the narrow slider still has limited room for precise touch. A yellow dot can sit close to Birmingham in 2D. No changes to those elements.
+The owner accepted B as the isolated prototype baseline on 28 December 2026. All comparisons below retain the original A and B labels. The miniature and its name now read together above the card. The camera moves only when the selection needs space. Card text and controls keep their size. Landscape still leaves a shallow strip of terrain and the narrow slider still has limited room for precise touch. A yellow dot can sit close to Birmingham in 2D. No changes to those elements.
 
 |Midlands solar|Accepted A|Proposed B|Site centre above card in CSS pixels|
 |---|---|---|---|

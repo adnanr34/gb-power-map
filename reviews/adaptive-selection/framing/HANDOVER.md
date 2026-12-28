@@ -1,3 +1,11 @@
+# Adaptive Selection · Replay framing accepted
+
+On 28 December 2026 the owner explicitly accepted B from local evidence commit e50e72f02dee800dded9251c52087873ee7ef84e as the isolated prototype baseline. This supersedes the pending decision below. B includes the single-list menu, quieter pins, compact replay and replay framing. Use this folder’s standalone.patch alone on clean rc.4 as recorded in [the plan](PLAN.md). Retain A for comparison.
+
+No new physical results or change to the pilot scores. Desktop deferred and wider human validation outstanding. Pause here. No further refinements, integration, GitHub writes, PRs, merging or publication without separate explicit approval. Evidence and acceptance remain local. Preserve this entire handover and all inherited protocols and boundaries.
+
+## Previous handover preserved in full
+
 # Adaptive Selection · Replay framing proposed
 
 28 December 2026. Owner authorised this isolated pass only. This supersedes the wait to start replay framing. Await explicit acceptance of B as prototype baseline. Accepted A remains the quieter pins, single-list menu and confirmed compact replay at local 1391143b068730bd48f35af5b1349b1fca5ef83f. Read [report](README.md), [plan](PLAN.md), [method](METHOD.md) and verify this and prior SHA256SUMS. For B use only this standalone.patch on clean rc.4. Keep A available. Earlier relative references belong to their original folders starting with [pins](../pins/HANDOVER.md).
