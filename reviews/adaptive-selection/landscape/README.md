@@ -1,6 +1,6 @@
 # Landscape replay · Proposal for the isolated prototype
 
-Recommend the final side layout. The selected installation still has geographic context when details open. At 568px the earlier 3D view left London at the card edge. The proposal keeps London and Cambridge in sight below the site. The right side is partly covered and a peripheral label can still fall beneath the toolbar. Compact cards keep readable actions. Longer details scroll within the panel.
+On 28 December 2026 the owner accepted the final side layout as the isolated prototype baseline. A and B retain their original comparison labels. The selected installation still has geographic context when details open. At 568px the earlier 3D view left London at the card edge. The proposal keeps London and Cambridge in sight below the site. The right side is partly covered and a peripheral label can still fall beneath the toolbar. Compact cards keep readable actions. Longer details scroll within the panel.
 
 |View|Accepted A|Final proposal B|Clear height A → B|Slider width A → B|
 |---|---|---|---|---|

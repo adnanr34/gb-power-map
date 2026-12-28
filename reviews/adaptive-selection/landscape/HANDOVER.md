@@ -1,3 +1,11 @@
+# Adaptive Selection · Final landscape replay accepted
+
+On 28 December 2026 the owner accepted final B from local 78908d21501c8e197715d600e03f8674bcb579e4 as the isolated prototype baseline. This resolves the pending decision below. Use only [the final standalone patch](final/standalone.patch) on clean rc.4. The accepted version has the right-side card and the time above the slider on narrow landscape phones. Keep the first pass and A for comparison. The preview file matches the [final plan](final/PLAN.md).
+
+Acceptance adds no physical test results. Phone slider precision, rc.7 compatibility and wider validation remain outstanding. Desktop remains deferred. Preserve the pilot scores. Focus and Share on first selection and night import/export styling remain separate pending decisions. Wait for explicit approval before any further refinement. No integration, GitHub writes, PRs, merging or publication authorised. Retain this complete record and all inherited boundaries.
+
+## Previous handover preserved in full
+
 # Adaptive Selection · Landscape replay proposed
 
 The owner authorised the isolated landscape pass only. This supersedes the wait to begin it. Read [results](README.md), [method](METHOD.md) and both plans. Verify all SHA256SUMS. Await explicit owner acceptance of the final candidate. Accepted baseline A remains framing. For proposed B use only [final standalone](final/standalone.patch) on clean rc.4. The top-level landscape patch is an intermediate with an 80px track on the smallest test. Keep all records, earlier handovers and authority boundaries. Prior references start in [phone confirmation](../phone-confirmation/HANDOVER.md).
