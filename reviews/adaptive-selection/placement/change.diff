@@ -1,0 +1,69 @@
+diff --git a/src/template.html b/src/template.html
+index 2201b53..a7e0644 100644
+--- a/src/template.html
++++ b/src/template.html
+@@ -465,18 +465,63 @@ const APPVER='0.20.0-rc.4';   // the release number, shown in the menu and About
+ let LBLF=null,FOGX=0;   // when set (by the journey), decides which labels show
+ function addLabel(text,cls,pos,prio,show){const el=document.createElement('div');el.className='lb '+cls;el.textContent=text;labelsEl.appendChild(el);const L={el,pos,prio,show,vis:false,w:0,h:0,text,cls};labels.push(L);return L}
+ const v3=new THREE.Vector3(),placed=[];
++// Read control geometry when a sheet or viewport changes, not on each map frame.
++let coastBlocks=null,coastObserver;
++function offshoreControls(){
++ if(coastBlocks)return coastBlocks;
++ const controls=['hud','bar','magnify','hint','card'].map($).filter(Boolean);
++ if(!coastObserver&&window.ResizeObserver){
++  const invalidate=()=>{coastBlocks=null;pinKey=''};
++  coastObserver=new ResizeObserver(invalidate);
++  for(const e of controls)coastObserver.observe(e);
++  addEventListener('resize',invalidate);
++ }
++ const boxes=controls.map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.height)
++  .map(r=>[r.left-5,r.top-5,r.right+5,r.bottom+5]);
++ if(coastObserver)coastBlocks=boxes;
++ return boxes;
++}
++function coastHit(x,y,w,h,r){return x<r[2]&&x+w>r[0]&&y<r[3]&&y+h>r[1]}
++// Try nearby panel edges, including corners where zoom and the bottom bar meet.
++// Do not send a label across the map when a large sheet covers its cable.
++function moveOffshore(L,boxes,W,H){
++ const w=L.w+6,h=L.h+4,x=L.sx-Math.round(L.w/2)-3,y=L.sy-L.h-10;
++ const xs=[x],ys=[y];
++ for(const r of boxes){
++  xs.push(Math.floor(r[0]-w),Math.ceil(r[2]));
++  ys.push(Math.floor(r[1]-h),Math.ceil(r[3]));
++ }
++ let best=64*64+1,spot;
++ for(const a of xs)for(const b of ys){
++  const cost=(x-a)**2+(y-b)**2;
++  if(cost>=best||a<0||b<0||a+w>W||b+h>H||b>y+36)continue;
++  if(boxes.some(r=>coastHit(a,b,w,h,r))||placed.some(r=>coastHit(a,b,w,h,r)))continue;
++  best=cost;spot=[a,b,a+w,b+h];
++ }
++ if(!spot){hide(L);return}
++ placed.push(spot);
++ L.vis=true;L.el.style.display='block';
++ L.el.style.transform=`translate(${spot[0]+3}px,${spot[1]+2}px)`;
++}
+ function updateLabels(){const W=innerWidth,H=innerHeight,zoom=camera.position.distanceTo(controls.target);placed.length=0;
+  const tc=LBLF&&SAY.on?SAY.e.getBoundingClientRect():null,cand=[];for(const L of labels){const f=LBLF?LBLF(L,zoom):L.show(zoom);if(!f){hide(L);continue}v3.copy(L.pos).project(camera);if(v3.z>1||Math.abs(v3.x)>1.02||Math.abs(v3.y)>1.02){hide(L);continue}
+   L.sx=Math.round((v3.x+1)/2*W);L.sy=Math.round((1-v3.y)/2*H);L.force=f===2;cand.push(L)}
+  cand.sort((a,b)=>(b.force-a.force)||(b.prio-a.prio));
++ const blocks=!LBLF&&!tourOpen()&&(W<=700||H<=500)&&cand.some(L=>L.cls==='country')?offshoreControls():null;
++ const shift=[];
+  for(const L of cand){if(!L.w){L.el.style.display='block';L.w=L.el.offsetWidth;L.h=L.el.offsetHeight}
+   if(LBLF)L.sx=clamp(L.sx,Math.ceil(L.w/2)+8,Math.max(L.w/2+8,W-Math.ceil(L.w/2)-8));   // during the journey, labels near the edge slide in to stay readable
+   if(LBLF&&SAY.on&&SAY.hot){const h=SAY.hot,w=L.w/2;if(L.sx+w>h[0]-42&&L.sx-w<h[0]+42&&L.sy-4>h[1]-42&&L.sy-L.h-8<h[1]+42)L.sx=Math.round(L.sx<h[0]?h[0]-44-w:h[0]+44+w)}   // nor under the glowing spot: a name slides out beside it
+   if(tc&&tc.height&&L.sx+L.w/2>tc.left&&L.sx-L.w/2<tc.right&&L.sy-4>tc.top&&L.sy-L.h-8<tc.bottom){if(L.sy-L.h-8>tc.top+8){hide(L);continue}L.sy=Math.floor(tc.top)+2}   // just above the journey's pop-out, never half under it
+   const x0=L.sx-L.w/2-3,x1=L.sx+L.w/2+3,y0=L.sy-L.h-10,y1=L.sy-6;
+   if(!LBLF&&(x0<0||x1>W||y0<0||y1>H)){hide(L);continue}
++  if(blocks&&L.cls==='country'&&blocks.some(r=>coastHit(x0,y0,x1-x0,y1-y0,r))){
++   shift.push(L);continue;
++  }
+   if(!L.force&&placed.some(r=>x0<r[2]&&x1>r[0]&&y0<r[3]&&y1>r[1])){hide(L);continue}
+-  placed.push([x0,y0,x1,y1]);if(!L.vis){L.el.style.display='block';L.vis=true}L.el.style.transform=`translate(${L.sx-Math.round(L.w/2)}px,${L.sy-L.h-8}px)`}}
++  placed.push([x0,y0,x1,y1]);if(!L.vis){L.el.style.display='block';L.vis=true}L.el.style.transform=`translate(${L.sx-Math.round(L.w/2)}px,${L.sy-L.h-8}px)`}
++ for(const L of shift)moveOffshore(L,blocks,W,H);
++}
+ // during the journey a label fades away where it stood
+ const hide=L=>{if(LBLF&&!wxReduce){if(L.vis){L.vis=false;L.el.classList.add('bye');setTimeout(()=>{L.el.classList.remove('bye');if(!L.vis)L.el.style.display='none'},220)}else if(L.el.style.display!=='none'&&!L.el.classList.contains('bye'))L.el.style.display='none';return}
+  if(L.vis||L.el.style.display!=='none'){L.el.style.display='none';L.vis=false}};
