@@ -1,6 +1,6 @@
 # Offshore country labels · 41 and 64
 
-Recommend B as the next isolated prototype baseline. At 02:00 the previously white labels draw attention away from the lights. The proposed dark blue matches the city labels, with cooler lettering and a pink exchange symbol. At noon a pale sea-green background distinguishes the offshore readings from cream city labels. Idle readings are muted. The words sending and receiving carry direction from the named country's perspective. The exchange mark is bidirectional and unchanged.
+The owner accepted B as the isolated prototype baseline on 28 December 2026. The comparison retains the original A and B labels. At 02:00 the previously white labels draw attention away from the lights. The accepted dark blue matches the city labels, with cooler lettering and a pink exchange symbol. At noon a pale sea-green background distinguishes the offshore readings from cream city labels. Idle readings are muted. The words sending and receiving carry direction from the named country's perspective. The exchange mark is bidirectional and unchanged.
 
 |Mobile view|02:00 accepted|02:00 proposed|12:00 accepted|12:00 proposed|
 |---|---|---|---|---|

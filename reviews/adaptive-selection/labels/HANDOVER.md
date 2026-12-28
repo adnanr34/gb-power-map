@@ -1,3 +1,11 @@
+# Adaptive Selection · Offshore label styling accepted
+
+On 28 December 2026 the owner accepted B from local evidence commit 42f46611fa121a3013d7aa180d6621e1437ee15d. This supersedes the pending styling decision below. Use only [the standalone patch](standalone.patch) against clean rc.4. The private preview file matches the accepted build in [the plan](PLAN.md).
+
+Placement remains a separate issue. Zoom buttons can cover the Netherlands reading and the bottom bar can hide France. No placement change authorised. Preserve the earlier scores and all outstanding checks including physical readability, wider validation and deferred desktop work. No further refinement, integration, GitHub writes, PRs, merging or publication without separate explicit approval. Acceptance applies to the isolated prototype only. Retain this full handover and every inherited boundary.
+
+## Previous handover preserved in full
+
 # Adaptive Selection · Offshore label colours proposed
 
 Owner approved only the isolated visual pass after accepting all-card controls at 44625e0cf637b1974babbe86d80d1b6b4c13d069. This supersedes the wait to begin. The owner requested resumption after a pause. Both render runs had finished. The existing evidence was assessed and verified. Await acceptance of B. Read [report](README.md), [plan](PLAN.md) and [method](METHOD.md). Verify all SHA256SUMS. Only this folder's standalone.patch on clean rc.4 builds B. Never stack patches. A remains accepted. Keep earlier relative references in their original folders starting with [cards](../cards/HANDOVER.md).
