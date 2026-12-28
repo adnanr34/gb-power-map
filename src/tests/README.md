@@ -86,3 +86,6 @@ Add to these at the end of a release: short, specific, one line each.
 - To test large browser text, use the DevTools call `Page.setFontSizes` (standard 32) before the page loads.
 - When a control changes how it shows something (the last Next button went from hidden to greyed out), search the tests for the old sign. Three tests waited for it for ever and looked merely slow.
 - Nothing is drawn unless a test asks for it, so positions aren't worked out either: call `updateMatrixWorld(true)` on the whole station before aiming a ray at it. A ray that misses everything looks like a pass, so also check that it hit something, and run a new check on the faulty version to see it fail.
+- Check a double-tap in 3D as well as in 2D, and on a pin's count as well as its middle: they run different code.
+- Hidden buttons stay in the page now, so pick pins by `visibility` as well as by class. A test that didn't failed now and then.
+- Compare speed as a ratio on the same computer (pins on against pins off), several turns each. A limit in milliseconds changes with the machine.

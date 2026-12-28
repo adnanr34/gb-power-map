@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """A private copy of the site, for trying on a real phone, in src/tests/out/preview/. It adds a small readout: frames a second, the longest pause
 and what filled it. Run build_audit.sh first. The published index.html never contains any of this."""
-import os, shutil
+import os, shutil, urllib.request
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'))
 out = 'src/tests/out/preview'
 shutil.rmtree(out, ignore_errors=True)
@@ -13,6 +13,10 @@ def rep(a, b):
     global t
     assert t.count(a) == 1, (a, t.count(a))
     t = t.replace(a, b)
+# a private page can't reach other sites, so it carries a copy of the latest saved figures; without them the 24-hour replay is empty
+saved = "https://raw.githubusercontent.com/adnanr34/gb-power-map/data/live.json"
+open(out + '/live.json', 'wb').write(urllib.request.urlopen(saved, timeout=30).read())
+rep("SAVED_URL='" + saved + "'", "SAVED_URL='live.json'")
 # counts the time each frame spends making shaders, sending models and pictures, and in the page's own code
 i = t.index('<script')
 t = t[:i] + '''<script>{const G=window.__sp={shaders:0,uploads:0,code:0},P=WebGL2RenderingContext.prototype;

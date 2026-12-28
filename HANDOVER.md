@@ -23,6 +23,12 @@ Read [TEAM](TEAM.md), [ROADMAP](ROADMAP.md), [AGENTS](AGENTS.md), [CLAUDE](CLAUD
 - The owner waived independent review for this release. Older-phone speed remains unmeasured. Use the published model as the benchmark. Do not repeat the comparison or integration as a prerequisite to new work.
 - The [Phase 0 record](DECISIONS.md) is historical. The PR 5 description and issue 6 comment remain drafts only. Ask before posting.
 
+#### Pins and dots: v0.20.0-rc.11, waiting for the owner
+
+- **v0.20.0-rc.11** is on `claude/bold-lamport-x5syq8`. It is rc.10 (`test/rc10-adaptive-selection`, `356b88f`, left as it was) with the pins made faster and their faults fixed. Neither is published, and there is no pull request. **Wait for the owner's sign-off after trying it on a phone.**
+- The [changelog](CHANGELOG.md) has the timings, the checks and what was left alone. Two ideas from the simulated visitors need the owner's decision: stations and towns before lines in a pin's list, and a symbol on the line pins.
+- The notes below are the earlier record of the prototype.
+
 #### Combining point for the pins and dots
 
 - **v0.20.0-rc.9** ([PR 24](https://github.com/adnanr34/gb-power-map/pull/24)), with the new cables, is the base for combining ChatGPT's Adaptive Selection prototype (roadmap 41 and 64). **Wait for the owner's instruction before combining anything.**

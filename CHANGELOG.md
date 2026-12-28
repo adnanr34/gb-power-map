@@ -17,6 +17,16 @@ Built on rc.10, which wasn't published either. Nothing about the map, stations, 
 - **Screen readers** no longer hear the card again at every step of the replay slider.
 - **The first-visit tip** sits clear of the bar, and says two fingers turn the map. It said "twist", which does nothing.
 - **Tests:** `pins.js` checks the pins' speed and all of the above. It fails on rc.10.
+- **Speed on a test computer, not a phone** (work per frame in ms for rc.9, rc.10 and rc.11): dragging 20, 28 and 21; zooming 25, 33 and 28; turning 25, 31 and 27; replay 27, 30 and 27; moving the 2D map 18, 25 and 23. With the computer slowed four times: dragging 55, 109 and 71; zooming 71, 112 and 86. The pins still cost something, so rc.11 isn't quite as fast as rc.9 while the map moves.
+- **Checks:** 79 of 82 passed on `ab6e3d4`. Two failures are the journey text at 2.0 that scrolls by 24 pixels, which rc.9 has too. The third was a slip in the new pin test, since corrected and passed three times in a row. Page to download 1,455 KB (limit 1,500). Not yet tried on a real phone.
+- **Known and left alone:** held sideways, some stations go over the triangle limit with shadows, as they do in rc.9. On a computer, the pins look up what's under the mouse on every movement. A tap on a substation beside a station can open the station.
+- **Simulated visitors** (automated runs of everyday tasks on the main map and of the journey, plus a look at pictures; not real people):
+  - *Curious adult (phone, in full):* liked that a pin lists everything near it, and that Play is there when starting the replay from a place. Confused by long lists: BritNed's pin holds 18 places, at least half of them power lines. They run nearest first, but nothing says so. Would change: put stations and towns before lines.
+  - *Student (laptop, in full):* liked choosing one place and getting its card at once. Confused when the first place offered was a power line (Didcot to Iver), when they had pointed at what looked like a town or station. Would change: the same, places before lines.
+  - *Energy-savvy (large screen, in full):* liked that "declared" and "estimated" outputs are told apart, and that no nearby line is left out any more. Confused by Drax showing 0 MW without a reason. Would change: say on the card that the station isn't running just now.
+  - *Keyboard and screen reader (desktop, in full):* liked that arrows move between pins, that the highlight is never lost while zooming, and that the replay no longer reads the card out at every step. Confused that typing W, A, S or D on a pin starts a search, though those keys move the map elsewhere. Would change: say how many places a list holds when it opens.
+  - *Older phone (small, 2D map, in full):* liked names that stay off their dots, and double-tap to zoom. Confused that the replay button is below the edge of the GB mix panel, so it takes a scroll to find (the same in rc.9). Would change: move it up.
+  - *Colour-blind (laptop, in full):* liked that pins carry a symbol as well as a colour, with the colour-blind setting on. Confused by the plain grey diamonds for lines, which look like buttons with nothing on them. Would change: a small line symbol.
 
 ## v0.20.0-rc.10 · Adaptive Selection · Candidate pending approval and PR
 

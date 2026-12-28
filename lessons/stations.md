@@ -62,3 +62,7 @@ Read this before changing a station, its ground, the size of things, or the line
 - Anything drawn under the sea's surface is tinted by the water, whatever its colour. Undersea cables are lifted just clear of it, in the drawing only (`uEdge` 2 in `perf.js`).
 - A cable's dark edge is worked out from its own direction in `perf.js`, so it costs no shapes or drawing steps. A second, wider copy would double both. Use the path as drawn (after the lift), not the real one, or a stub at the shore turns solid black.
 - The journey dims the lines it isn't talking about by darkening them, so anything with a dark edge turns into a heavy black line there. `U_SLIM` brings back the slim look. Look at journey scenes 5 and 8 after changing lines.
+- Buttons laid over a moving map: make each once and keep it. Adding, removing, hiding with `display:none` or refilling one restyles hundreds of elements, so hide with `visibility`, move with `translate` and write only what changed (`putPin` in `ui.js`).
+- Never compare `innerHTML` with the text you set: the browser rewrites it (self-closing SVG tags), so it always looks different. Keep the text you set.
+- A `:has()` rule on something always on the page makes every change anywhere cost more. One such rule slowed the replay as much as the pins did.
+- To find what slows a frame, switch off one suspect at a time in a copy and time each. The first explanation (redrawn pictures) sounded right and was wrong.
