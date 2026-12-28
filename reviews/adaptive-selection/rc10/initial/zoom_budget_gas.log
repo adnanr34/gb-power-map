@@ -1,0 +1,12 @@
+ok   opening view: 1670k triangles, 3267k with shadows; 279 draw calls, 480 with shadows budget 1800 / 3500 / 420 / 720
+ok   close to Damhead: 1820k triangles, 3638k with shadows; 140 draw calls, 347 with shadows budget 2200 / 4500 / 420 / 720
+ok   close to Keadby: 1836k triangles, 3691k with shadows; 143 draw calls, 356 with shadows budget 2200 / 4500 / 420 / 720
+ok   close to Humber: 1871k triangles, 3749k with shadows; 155 draw calls, 393 with shadows budget 2200 / 4500 / 420 / 720
+ok   close to Burton: 1871k triangles, 3743k with shadows; 165 draw calls, 405 with shadows budget 2200 / 4500 / 420 / 720
+ok   close to Rye: 1841k triangles, 3690k with shadows; 162 draw calls, 400 with shadows budget 2200 / 4500 / 420 / 720
+ok   close to Rocksavage: 1788k triangles, 3635k with shadows; 140 draw calls, 384 with shadows budget 2200 / 4500 / 420 / 720
+ok   close to Spalding: 1883k triangles, 3769k with shadows; 148 draw calls, 394 with shadows budget 2200 / 4500 / 420 / 720
+page.waitForFunction: Target page, context or browser has been closed
+    at /workspace/combined/src/tests/zoom.js:50:52 {
+  log: []
+}

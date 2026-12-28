@@ -1,0 +1,9 @@
+ok   opening view: 1672k triangles, 3264k with shadows; 279 draw calls, 480 with shadows budget 1800 / 3500 / 420 / 720
+ok   close to Staythorpe: 1809k triangles, 3633k with shadows; 142 draw calls, 351 with shadows budget 2200 / 4500 / 420 / 720
+ok   close to Drax: 1894k triangles, 3822k with shadows; 174 draw calls, 410 with shadows budget 2200 / 4500 / 420 / 720
+ok   close to London: 2031k triangles, 4093k with shadows; 175 draw calls, 414 with shadows budget 2200 / 4500 / 420 / 720
+page.waitForFunction: Timeout 60000ms exceeded.
+    at /workspace/combined/src/tests/zoom.js:50:52 {
+  log: [],
+  name: 'TimeoutError'
+}

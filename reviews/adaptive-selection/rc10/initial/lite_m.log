@@ -1,0 +1,11 @@
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.waitForFunction: Timeout 150000ms exceeded.
+    at /workspace/combined/src/tests/lite_map.js:7:76 {
+  log: [],
+  name: 'TimeoutError'
+}
+
+Node.js v24.22.3

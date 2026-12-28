@@ -1,0 +1,4 @@
+FAIL first zoom to Staythorpe: longest pause 408 ms (limit 250) runs 775, 408, 624
+FAIL first zoom to Drax: longest pause 269 ms (limit 250) runs 269, 788, 413
+FAIL first zoom to London: longest pause 322 ms (limit 250) runs 363, 475, 322
+errors [] failures 3

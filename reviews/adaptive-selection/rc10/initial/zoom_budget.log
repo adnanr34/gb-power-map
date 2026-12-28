@@ -1,0 +1,8 @@
+ok   opening view: 1666k triangles, 3267k with shadows; 279 draw calls, 480 with shadows budget 1800 / 3500 / 420 / 720
+ok   close to Staythorpe: 1809k triangles, 3633k with shadows; 142 draw calls, 351 with shadows budget 2200 / 4500 / 420 / 720
+ok   close to Drax: 1826k triangles, 3666k with shadows; 142 draw calls, 351 with shadows budget 2200 / 4500 / 420 / 720
+ok   close to London: 1844k triangles, 4086k with shadows; 166 draw calls, 432 with shadows budget 2200 / 4500 / 420 / 720
+page.waitForFunction: Target page, context or browser has been closed
+    at /workspace/combined/src/tests/zoom.js:50:52 {
+  log: []
+}

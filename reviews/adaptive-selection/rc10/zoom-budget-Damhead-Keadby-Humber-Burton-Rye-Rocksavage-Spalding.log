@@ -1,0 +1,11 @@
+ok   opening view: 1676k triangles, 3269k with shadows; 279 draw calls, 480 with shadows budget 1800 / 3500 / 420 / 720
+ok   close to Damhead: 1909k triangles, 3729k with shadows; 150 draw calls, 359 with shadows budget 2200 / 4500 / 420 / 720
+ok   close to Keadby: 1916k triangles, 3775k with shadows; 154 draw calls, 373 with shadows budget 2200 / 4500 / 420 / 720
+ok   close to Humber: 1974k triangles, 3858k with shadows; 168 draw calls, 414 with shadows budget 2200 / 4500 / 420 / 720
+ok   close to Burton: 2081k triangles, 4023k with shadows; 178 draw calls, 428 with shadows budget 2200 / 4500 / 420 / 720
+ok   close to Rye: 1902k triangles, 4006k with shadows; 170 draw calls, 450 with shadows budget 2200 / 4500 / 420 / 720
+ok   close to Rocksavage: 1873k triangles, 3941k with shadows; 148 draw calls, 429 with shadows budget 2200 / 4500 / 420 / 720
+ok   close to Spalding: 2042k triangles, 4153k with shadows; 160 draw calls, 466 with shadows budget 2200 / 4500 / 420 / 720
+ok   models: 99 MB budget 115
+ok   to download before the map shows: 1454 KB budget 1500
+errors [] failures 0

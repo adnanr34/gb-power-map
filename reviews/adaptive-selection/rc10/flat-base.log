@@ -1,0 +1,8 @@
+A390r opening None 541 0 Live
+A390r before None 422 0 19 Dec, 12:00 UK
+A390r selected None 422 0 19 Dec, 12:00 UK
+Traceback (most recent call last):
+  File "/workspace/lab/rc10/matched.py", line 61, in run
+    assert v['title']==name
+           ^^^^^^^^^^^^^^^^
+AssertionError

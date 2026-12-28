@@ -1,6 +1,6 @@
 # GB Power Map handover
 
-Adaptive Selection · [rc.8 phone walkthrough](reviews/adaptive-selection/rc8-walkthrough/README.md) · [current handover](reviews/adaptive-selection/rc8-walkthrough/HANDOVER.md). Main and live verified at rc.8. Awaiting owner observations. Desktop deferred. No integration permission.
+Adaptive Selection · [rc.10 private candidate](reviews/adaptive-selection/rc10/README.md) · [current handover](reviews/adaptive-selection/rc10/HANDOVER.md). Built on published rc.9 for performance checks. No publication permission.
 
 Follow the owner’s current task and [TEAM workflow](TEAM.md#release-workflow). Continue work in place when possible. The planning brief below applies only when planning. A handover grants no permission to edit, post, merge or publish.
 

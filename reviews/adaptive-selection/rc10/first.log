@@ -1,0 +1,12 @@
+
+FAILED zoom_budget (120 s)  node zoom.js budget
+  ran out of time
+
+FAILED lite_m (201 s)  node lite_map.js 390 844 m
+  stopped with exit code 1
+  page.waitForFunction: Timeout 150000ms exceeded.
+
+FAILED zoom_budget_gas (200 s)  node zoom.js budget Damhead Keadby Humber Burton Rye Rocksavage Spalding
+  ran out of time
+
+1 of 4 checks passed in 4 min. Logs: src/tests/out/log/
