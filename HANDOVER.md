@@ -23,6 +23,13 @@ Read [TEAM](TEAM.md), [ROADMAP](ROADMAP.md), [AGENTS](AGENTS.md), [CLAUDE](CLAUD
 - The owner waived independent review for this release. Older-phone speed remains unmeasured. Use the published model as the benchmark. Do not repeat the comparison or integration as a prerequisite to new work.
 - The [Phase 0 record](DECISIONS.md) is historical. The PR 5 description and issue 6 comment remain drafts only. Ask before posting.
 
+#### Combining point for the pins and dots
+
+- **v0.20.0-rc.9** ([PR 24](https://github.com/adnanr34/gb-power-map/pull/24)), with the new cables, is the base for combining ChatGPT's Adaptive Selection prototype (roadmap 41 and 64). **Wait for the owner's instruction before combining anything.**
+- The prototype is on `docs/review-evidence` in `reviews/adaptive-selection`. Its latest whole version is `keyboard/standalone.patch`, made against rc.4. Don't stack the earlier patches. `mobile-pilot/replay.patch` was made for the test page only and needs reworking by hand.
+- It changes `explore.css`, `explore.js`, `head.html`, `lite.js`, `ui.js`, `template.html` and `build.py`. It doesn't touch the cable drawing in `perf.js`. Its own notes say to hold it back until it has been tried on real devices.
+- Still open for v0.20.0: 41, 64, five small faults, the slow-connection loading test and check C.
+
 ### Separate open work
 
 Check the current status before acting. Keep these tasks separate. An open issue alone does not require a new review or authorise work.
