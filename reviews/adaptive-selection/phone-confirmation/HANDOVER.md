@@ -1,6 +1,6 @@
 # Adaptive Selection · Owner phone confirmation authorised
 
-Only the [short phone walkthrough](PLAN.md) is authorised. See [step 1](OBSERVATIONS.md). Await step 2, selection in a dense group. This supersedes the earlier pause for this check only. Use the [accepted prototype record](../framing/HANDOVER.md) for inherited relative links. All boundaries and the full protocol remain in force. Local evidence only. Never request files.
+Only the [short phone walkthrough](PLAN.md) is authorised. See [steps 1 and 2](OBSERVATIONS.md) and [reported start](attempts.csv). Await step 3, compact replay. Focus and Share placement request recorded for review only. This supersedes the earlier pause for this check only. Use the [accepted prototype record](../framing/HANDOVER.md) for inherited relative links. All boundaries and the full protocol remain in force. Local evidence only. Never request files.
 
 ## Previous handover preserved in full
 
