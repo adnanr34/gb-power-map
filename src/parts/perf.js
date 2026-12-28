@@ -63,7 +63,7 @@ function buildLineBatches(){const P=allParts(),W=Math.max(2,P.length*2),flt=rend
    extensions:{derivatives:true},
    vertexShader:`attribute vec3 ctr,arm;attribute vec4 aI;uniform float uPix,uEdge,uSlim;varying vec2 vUv;varying vec3 vN,vC;varying float vId,vRep;
     // the same thickness on screen at every zoom; close up, an overhead line parts into two cables, one on each side of the pylons' arms
-    void main(){float d=distance(cameraPosition,ctr);float px=uEdge>0.?mix(max(aI.z*1.5,3.)*mix(1.8,1.25,smoothstep(45.,125.,d)),aI.z,uSlim):aI.z;float r=max(aI.y,d*uPix*px*.5);vec3 c=ctr+arm*(1.-smoothstep(16.,38.,d));vC=ctr;if(uEdge>1.)c.y=mix(max(c.y,.09)+r,c.y,uSlim);vUv=uv;vN=normal;vId=aI.x;vRep=aI.w;gl_Position=projectionMatrix*viewMatrix*vec4(c+normal*r,1.);}`,
+    void main(){float d=distance(cameraPosition,ctr);float px=uEdge>0.?mix(max(aI.z*1.5,3.)*mix(1.8,1.25,smoothstep(45.,125.,d)),aI.z,uSlim):aI.z;float r=max(aI.y,d*uPix*px*.5);vec3 c=ctr+arm*(1.-smoothstep(16.,38.,d));if(uEdge>1.)c.y=mix(max(c.y,.09)+r,c.y,uSlim);vC=c;vUv=uv;vN=normal;vId=aI.x;vRep=aI.w;gl_Position=projectionMatrix*viewMatrix*vec4(c+normal*r,1.);}`,
    fragmentShader:`uniform sampler2D uT;uniform float uW,uDash,uAmb,uEdge,uSlim;uniform vec3 uGlow;varying vec2 vUv;varying vec3 vN,vC;varying float vId,vRep;
     void main(){float id=floor(vId+.5);vec4 A=texture2D(uT,vec2((id*2.+.5)/uW,.5)),B=texture2D(uT,vec2((id*2.+1.5)/uW,.5));if(B.g<.5)discard;
      float x=vUv.x*vRep;vec3 cab=vec3(0.);float fat=uEdge>0.?1.-uSlim:0.;if(fat>0.){vec3 a=dFdx(vC),b=dFdy(vC),t=dot(a,a)>dot(b,b)?a:b,k=cross(t,cameraPosition-vC);float e=abs(dot(normalize(vN),k/max(length(k),1e-9))),w=max(fwidth(e),.02),lit=max(A.r,max(A.g,A.b)),am=mix(.8,1.,uAmb);
