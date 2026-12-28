@@ -7,6 +7,7 @@
    gkCooler   air-cooled condenser on legs, its fans under a raised deck            gkTwin    one chimney shared by two boilers
    gkShed, gkOffice, gkYard, gkCars, gkRow, gkWood, gkLamps   the smaller buildings and what stands round them
    gkFans    a low row of cooling cells, one round fan each, along x                gkShaft   round concrete chimney with two metal flues
+   gkFrame   boiler left open to the air inside a painted steel frame                gkVents   wall of upright louvres
    gkHouse   boiler house with a flat, funnel or front-funnel top and its chimney    gkTracks  a railway along z, with wires over it
  Below those: gkLand levels the ground when the map is built; gkStation turns a layout (gassites.js) into a station. */
 const GKC={hood:0x4797c4,foot:0x5b666b,low:0x9aa5a8,mid:0xc3c8c5,pale:0xdcddd6,trim:0xecebe2,roof:0xc4c8c4,cream:0xe2e0d4,ink:0x39444a,steel:0x9aa5a8,shade:0x8d989d,metal:0xd2d7d6,conc:0xbab6a9,yellow:0xd9ab3a,galv:0xb9c0be,pipe:0xc8ccc8,green:0x64876f,brick:0xa5553f,blue:0x3d8dbb,blueD:0x2c6b94,blueL:0x6db3d4};
@@ -53,10 +54,10 @@ function gkBoiler(K,lv,{w,d,h,H,r,s=1,seed=0}){
   for(const q of[-1,1])K.tube(q*(w/2-7),0,d/2+4,2.6,2.6,h-20,C.trim,6,0,true)}
 }
 // a steel chimney in courses, with ring platforms near the top; `foot` is where it leaves the roof below
-function gkStack(K,lv,x,z,r,H,foot=0){
+function gkStack(K,lv,x,z,r,H,foot=0,tones=[GKC.metal,0xdcdfdb,0xc9cfcf]){
  const C=GKC,at=[H-34,H-92,foot+(H-foot)*.36];
  if(!lv){K.tube(x,foot,z,r*1.32,r*1.2,18,C.shade,24);const n=Math.max(3,Math.round((H-foot-86)/62)),t=(H-86-foot)/n;
-  for(let j=0;j<n;j++){K.tube(x,foot+j*t,z,r,r,t+1,[C.metal,0xdcdfdb,0xc9cfcf][j%3],24,0,true);K.tube(x,foot+(j+1)*t-3,z,r+1.6,r+1.6,4,C.shade,24,0,true)}
+  for(let j=0;j<n;j++){K.tube(x,foot+j*t,z,r,r,t+1,tones[j%3],24,0,true);K.tube(x,foot+(j+1)*t-3,z,r+1.6,r+1.6,4,C.shade,24,0,true)}
   K.tube(x,H-86,z,r-.4,r-.4,78,0xa9b2b4,24,0,true);K.ring(x,H-7,z,r-1.6,4,0x4a5459,24);K.add(new THREE.CircleGeometry(r-2,24).rotateX(-Math.PI/2).translate(x,H-15,z),0x171b1e);
   for(const y of at){K.tube(x,y-5,z,r+19,r+19,5,C.shade,24);K.tube(x,y-16,z,r+2,r+15,11,C.steel,12,0,true)}}
  if(lv===2){for(const y of at){const P=[];for(let j=0;j<=14;j++){const a=j/14*6.2832;P.push([x+(r+17)*Math.cos(a),y,z+(r+17)*Math.sin(a)])}K.rail(P,15,C.yellow,40)}
@@ -143,7 +144,7 @@ function gkFans(K,lv,{L,d,h=120,n,body=0x59646a,frame=0xb9b8ae,fan=0x8d9488,tub=
 }
 // w across, d along, h to the eaves, T top of the funnel; chimney at 0, cz, radius r, top H.
 // top: 'flat', 'funnel' (over the whole roof) or 'front' (a funnel over the -z end, a barrel roof behind); kind: 'plain', 'bright' or 'frame'
-function gkHouse(K,lv,{w,d,h,T=h,H,r,cz=0,bands,top='flat',kind='plain',trim=GKC.trim,strip,seed=0}){
+function gkHouse(K,lv,{w,d,h,T=h,H,r,cz=0,bands,top='flat',kind='plain',trim=GKC.trim,strip,tone=[0xd9d8cd,0xe4e2d6],seed=0}){
  const C=GKC,q=top==='front'?w*.52:0,zf=-d/2+q;// q: half the depth of the front block
  if(!lv){
   if(q){K.wall(0,zf,w,q*2,6,0,bands(h));K.wall(0,q,w*.94,d-q*2,6,0,bands(h-16));K.barrel(0,h-18,zf+q-6,d/2+6,w*.47,34,7,trim,bands(h)[1][1])}
@@ -154,7 +155,7 @@ function gkHouse(K,lv,{w,d,h,T=h,H,r,cz=0,bands,top='flat',kind='plain',trim=GKC
   if(kind==='bright'){// polished sheets catch the light in strips
    for(let j=0;j<12;j++)K.add(new THREE.CylinderGeometry(r,r,H-f,2,1,true,j*.5236,.5236).translate(0,(H+f)/2,cz),[0xf3f5f3,0xb4bfc2,0xdfe5e4,0x8fa3a8][j%4]);
    K.tube(0,f,cz,r+2.5,r+2.5,(H-f)*.1,strip,24,0,true);K.tube(0,H-9,cz,r+2.5,r+2.5,9,strip,24,0,true);K.add(new THREE.CircleGeometry(r-1,24).rotateX(-Math.PI/2).translate(0,H-6,cz),0x171b1e)}
-  else if(kind==='frame'){const m=f+(H-f)*.56;K.tube(0,f,cz,r*.97,r*.97,m-f,0xd9d8cd,24,0,true);K.tube(0,m-4,cz,r+5,r+5,H-m+4,0xe4e2d6,24,0,true);K.add(new THREE.CircleGeometry(r+3,24).rotateX(-Math.PI/2).translate(0,H-6,cz),0x171b1e);
+  else if(kind==='frame'){const m=f+(H-f)*.56;K.tube(0,f,cz,r*.97,r*.97,m-f,tone[0],24,0,true);K.tube(0,m-4,cz,r+5,r+5,H-m+4,tone[1],24,0,true);K.add(new THREE.CircleGeometry(r+3,24).rotateX(-Math.PI/2).translate(0,H-6,cz),0x171b1e);
    K.block(0,m-14,cz,r*2.9,9,r*2.9,C.steel,0,16,2);for(const a of[-1,1])for(const b of[-1,1])K.bar(a*r*1.3,(f-26+m)/2,cz+b*r*1.3,6,m-f+26,6,C.steel)}
   else gkStack(K,0,0,cz,r,H,f)}
  if(lv===1){
@@ -167,11 +168,23 @@ function gkHouse(K,lv,{w,d,h,T=h,H,r,cz=0,bands,top='flat',kind='plain',trim=GKC
   if(kind==='plain')gkStack(K,2,0,cz,r,H,T-2);if(kind==='frame'){const m=T-2+(H-T+2)*.56-5,a=r*1.42;K.rail([[-a,m,cz-a],[a,m,cz-a],[a,m,cz+a],[-a,m,cz+a],[-a,m,cz-a]],15,C.yellow,30)}
   for(const s of[-5,5])K.bar(w*.42+s,h*.5,-d/2-7,2,h-30,2,C.steel);for(let j=0;j<h/20-2;j++)K.bar(w*.42,24+j*20,-d/2-7,10,1.8,2,C.steel)}
 }
-function gkShaft(K,lv,r,H,cap=0,pot=74,tone=[0xb1a896,0xaaa18f]){
- const C=GKC,B=H-pot,S=B-cap;// a dark top takes the shaft's place, so that the orange band (gkPrepare) stays outside it
+// w across, d along, h high: a pale casing with a painted frame of posts and beams round it, and drums and pipes on its roof
+function gkFrame(K,lv,{w,d,h,col,core=GKC.pale,nx=2,nz=3,ny=4,seed=0}){
+ const C=GKC,a=w/2,b=d/2,X=i=>(i/nx-.5)*w,Z=j=>(j/nz-.5)*d;
+ if(!lv){K.block(0,0,0,w-34,h-14,d-34,core,1,6,4);for(let i=0;i<=nx;i++)for(const s of[-1,1])K.bar(X(i),h/2+8,s*b,10,h+16,10,col);for(let j=1;j<nz;j++)for(const s of[-1,1])K.bar(s*a,h/2+8,Z(j),10,h+16,10,col);
+  for(let k=1;k<=ny;k++){const y=h*k/ny;for(const s of[-1,1]){K.bar(0,y,s*b,w,8,8,col);K.bar(s*a,y,0,8,8,d,col)}}K.bar(0,h-2,0,w+10,6,d+10,C.steel);
+  K.add(new THREE.CylinderGeometry(17,17,w*.8,14).rotateZ(Math.PI/2).translate(0,h+26,b*.45),C.metal);K.block(0,h,-b*.35,w*.55,34,d*.24,C.low,0,4,3)}
+ if(lv===1){for(let k=0;k<ny;k++){const y=h*k/ny+4,t=h*(k+1)/ny-4;for(let i=0;i<nx;i++)for(const s of[-1,1]){const f=(i+k)%2;K.rod([X(i+f),y,s*b],[X(i+1-f),t,s*b],2.6,col,4)}for(const s of[-1,1])for(let j=0;j<nz;j+=nz-1||1){const f=(j+k)%2;K.rod([s*a,y,Z(j+f)],[s*a,t,Z(j+1-f)],2.6,col,4)}}
+  for(let j=0;j<3;j++)K.pipe([[-a*.6+j*a*.6,h+24,b*.3],[-a*.6+j*a*.6,h+58,b*.1],[-a*.6+j*a*.6,h+58,-b*.4],[-a*.6+j*a*.6,h+20,-b*.6]],6,C.pipe,16);K.wash(0,30,-b-6,w*.9,170,Math.PI);K.wash(0,30,b+6,w*.9,170)}
+ if(lv===2)for(let k=1;k<=ny;k++){const y=h*k/ny+4;K.rail([[-a,y,-b],[a,y,-b],[a,y,b],[-a,y,b],[-a,y,-b]],14,C.yellow,44)}
+}
+// upright louvres along a wall, facing `face`: w long, from y, h high
+function gkVents(K,lv,x,y,z,w,h,face=1,col=GKC.shade){if(lv===1){K.bar(x,y+h/2,z+face,w,h,2,GKC.ink);const n=Math.round(w/14);for(let i=0;i<n;i++)K.bar(x+((i+.5)/n-.5)*w,y+h/2,z+face*3,5,h,4,col)}}
+function gkShaft(K,lv,r,H,cap=0,pot=74,tone=[0xb1a896,0xaaa18f],four=0){
+ const C=GKC,F=four?[[-1,-1],[1,-1],[-1,1],[1,1]].map(([a,b])=>[a*r*.4,b*r*.4]):[[0,-r*.46],[0,r*.46]],e=four?.34:.42,B=H-pot,S=B-cap;// a dark top takes the shaft's place, so that the orange band (gkPrepare) stays outside it
  if(!lv){K.tube(0,0,0,r*1.08,r*1.06,14,C.conc,28);for(let j=0;j<4;j++)K.tube(0,S*j/4,0,r,r,S/4+1,tone[j%2],28,0,true);K.tube(0,B-10,0,r+2,r+2,10,0x9d9584,28,0,true);K.add(new THREE.CircleGeometry(r,28).rotateX(-Math.PI/2).translate(0,B,0),0x8f897b);
-  for(const s of[-1,1]){K.tube(0,B,s*r*.46,r*.42,r*.42,pot,cap?0x303336:C.metal,18,0,true);K.add(new THREE.CircleGeometry(r*.41,18).rotateX(-Math.PI/2).translate(0,H-5,s*r*.46),0x171b1e)}if(cap)K.tube(0,S+1,0,r,r,cap-1,0x303336,28,0,true)}
- if(lv===1){if(!cap)for(let j=0;j<20;j++){const a=j/20*6.283;K.bar(r*Math.cos(a),B-104,r*Math.sin(a),4,20,9,0x2b2f30,0,-a)}for(const s of[-1,1])K.ring(0,H-30,s*r*.46,r*.42+1,2,C.shade,18);K.bar(0,34,r,40,62,6,C.trim);K.wash(0,20,r+6,r*1.6,260)}
+  for(const[x,z]of F){K.tube(x,B,z,r*e,r*e,pot,four?C.metal:cap?0x303336:C.metal,18,0,true);K.add(new THREE.CircleGeometry(r*(e-.01),18).rotateX(-Math.PI/2).translate(x,H-5,z),0x171b1e)}if(cap)K.tube(0,S+1,0,r,r,cap-1,0x303336,28,0,true)}
+ if(lv===1){if(!cap)for(let j=0;j<20;j++){const a=j/20*6.283;K.bar(r*Math.cos(a),B-104,r*Math.sin(a),4,20,9,0x2b2f30,0,-a)}for(const[x,z]of F)K.ring(x,H-30,z,r*e+1,2,C.shade,18);K.bar(0,34,r,40,62,6,C.trim);K.wash(0,20,r+6,r*1.6,260)}
  if(lv===2){const P=[];for(let j=0;j<=16;j++)P.push([(r-5)*Math.cos(j*.3927),B,(r-5)*Math.sin(j*.3927)]);K.rail(P,14,C.yellow,40);for(let j=0;j<B/26;j++)K.bar(r+5,20+j*26,0,3,2,12,C.steel)}
 }
 // one tall tapering concrete chimney with a dark top: r at the foot, t at the top

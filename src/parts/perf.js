@@ -33,12 +33,12 @@ function paintTable(paints){const f=paints[0],m=new THREE.MeshStandardMaterial({
 function palSync(){for(const[P,T,E]of PALS)P.forEach((m,i)=>{T[i].set(m.color.r,m.color.g,m.color.b,m.roughness);E[i]=m.envMapIntensity})}
 // every station of one type shares one mesh for the plain paints and one for each special material; the type toggles show or hide the whole group
 const TG={};
-function mergeByType(){const B={};
+function mergeByType(){const B={},seen={},page=(t,M)=>{const L=seen[t]=seen[t]||new Map();if(!L.has(M))L.set(M,L.size);return Math.floor(L.get(M)/PMAX)};// a table holds PMAX paints; more start another
  for(const s of SITES){s.group.updateMatrixWorld(true);s.group.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||Array.isArray(o.material)||o.material===hitMat||o.material.map||o.material.vertexColors||!o.visible||o.children.length||Object.keys(o.userData).length)return;
-  const M=o.material,k=s.t+'|'+(plainPaint(M)?'p'+M.metalness+M.flatShading:M.uuid)+'|'+o.castShadow+'|'+o.receiveShadow+'|'+o.renderOrder;(B[k]=B[k]||[]).push(o)})}
+  const M=o.material,k=s.t+'|'+(plainPaint(M)?'p'+page(s.t,M)+'_'+M.metalness+M.flatShading:M.uuid)+'|'+o.castShadow+'|'+o.receiveShadow+'|'+o.renderOrder;(B[k]=B[k]||[]).push(o)})}
  for(const k in B){const t=k.split('|')[0],list=B[k];if(!TG[t]){TG[t]=new THREE.Group();scene.add(TG[t])}const R=[];let off=0;for(const o of list){const c=shareCorners(o.geometry).attributes.position.count;if(typeof HEROSET!=='undefined'&&HEROSET.has(o))R.push([off,c,HEROSET.get(o)]);off+=c}
   const mm=mergeList(list);packNormals(mm.geometry);
-  if(k.split('|')[1][0]==='p'){const P=[...new Set(list.map(o=>o.material))].slice(0,PMAX),a=mm.geometry.attributes.normal.array;if(new Set(list.map(o=>o.material)).size>PMAX)throw new Error('too many paints');let v=0;
+  if(k.split('|')[1][0]==='p'){const P=[...new Set(list.map(o=>o.material))],a=mm.geometry.attributes.normal.array;let v=0;
    for(const o of list){const i=P.indexOf(o.material),c=shareCorners(o.geometry).attributes.position.count;for(let j=0;j<c;j++)a[v++*4+3]=i}
    const ib=new THREE.InterleavedBuffer(a,4);mm.geometry.setAttribute('normal',new THREE.InterleavedBufferAttribute(ib,3,0,true));mm.geometry.setAttribute('pal',new THREE.InterleavedBufferAttribute(ib,1,3,false));mm.material=paintTable(P)}for(const[a,c,s]of R)HERORANGES.push([mm,a,c,s]);for(const o of list)o.parent.remove(o);TG[t].add(mm)}palSync()}
 
