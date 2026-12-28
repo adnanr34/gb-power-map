@@ -1,0 +1,34 @@
+{
+ "title": "9/10 · Your street\n⌃",
+ "text": "Primary substation\n\nA substation not drawn here has cut it to 33,000 volts. This one makes it 11,000.\n\n400,000\n132,000\n33,000\n11,000\n230",
+ "box": [
+  8,
+  8,
+  370,
+  123.46875,
+  0
+ ],
+ "body": [
+  20,
+  26,
+  346,
+  97.46875,
+  0
+ ],
+ "action": "thot",
+ "target": [
+  557.5999755859375,
+  147.39999389648438,
+  64,
+  64,
+  0
+ ],
+ "cam": [
+  13.228319981585804,
+  1.3696190858752861,
+  28.852396698083425
+ ],
+ "lite": false,
+ "hero": "detailed",
+ "scroll": []
+}

@@ -1,0 +1,39 @@
+{
+ "title": "2/10 · The mix\n⌃",
+ "text": "Not quite: it’s gas right now\n\nWind is making 15%. Gas is making the most: 36%.\n\nThe moving lights are electricity from every source, heading for the example street. It’s a picture, not a route: it all joins one shared grid, so your kettle gets some of everything.\n\nThe glowing pin is West Burton & Cottam, a big gas power station.\n\nGas\nImports\nWind\nNuclear\nBiomass\nHydro\nIs it really a mix?",
+ "box": [
+  10,
+  366,
+  370,
+  352,
+  24
+ ],
+ "body": [
+  27,
+  394,
+  336,
+  335,
+  0
+ ],
+ "action": "thot",
+ "target": [
+  55.80000305175781,
+  107.39999389648438,
+  64,
+  64,
+  0
+ ],
+ "cam": [
+  5.452996238515636,
+  28.02437259610636,
+  69.57988678480555
+ ],
+ "lite": false,
+ "hero": "loading",
+ "scroll": [
+  [
+   "tsay",
+   24
+  ]
+ ]
+}

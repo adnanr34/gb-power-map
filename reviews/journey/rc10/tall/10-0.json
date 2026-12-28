@@ -1,0 +1,34 @@
+{
+ "title": "10/10 · Your answer\n⌃",
+ "text": "Click! It’s boiled\n\nYou guessed wind. The biggest source is gas: 36% right now.\n\nYour power came from all over Britain, through the big lines and substations to you.\n\nGas 36%\nImports 19%\nWind 15%\nNuclear 12%\nBiomass 9%\nHydro 6%\nWhat did that boil cost?",
+ "box": [
+  10,
+  426,
+  370,
+  344.046875,
+  0
+ ],
+ "body": [
+  27,
+  454,
+  336,
+  296.046875,
+  0
+ ],
+ "action": "tourGo",
+ "target": [
+  27,
+  704.046875,
+  336,
+  46,
+  0
+ ],
+ "cam": [
+  14.628328888383594,
+  0.526442193195369,
+  28.076375868416015
+ ],
+ "lite": false,
+ "hero": "detailed",
+ "scroll": []
+}

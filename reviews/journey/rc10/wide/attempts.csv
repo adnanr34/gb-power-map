@@ -1,0 +1,2 @@
+run_id,started_utc,attempt_id,cohort,participant_or_automation_id,platform,device,physical_or_emulated,browser,viewport,input,build_sha,build_order,task_id,zoom,state_ref,intended_id,visible_card_ids_in_order,wrong_card_ids,extra_taps_or_clicks,keys,recovery,abandoned,timed_out,elapsed_seconds,first_card_correct,eventual_success,evidence_path
+wide,2026-12-28,wide1,T,Codex,mobile,Chromium,emulated,156.0.8078.79,844x390,scripted DOM activation,356b88fc9f9f03cbb6354d5484196bab25527482,rc10,Journey illustrative route,,../wide.log,,[],[],,[],diagnostic,,,,,,../wide.log

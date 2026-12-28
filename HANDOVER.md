@@ -1,6 +1,8 @@
 # GB Power Map handover
 
-Adaptive Selection · [rc.10 private candidate](reviews/adaptive-selection/rc10/README.md) · [current handover](reviews/adaptive-selection/rc10/HANDOVER.md). Built on published rc.9 for performance checks. No publication permission.
+[Journey creative review](reviews/journey/rc10/README.md) · [Current handover](reviews/journey/rc10/HANDOVER.md). Creative review and planning only. Claude’s performance work remains separate.
+
+Adaptive Selection · [rc.10 private candidate](reviews/adaptive-selection/rc10/README.md) · [Adaptive Selection handover](reviews/adaptive-selection/rc10/HANDOVER.md). Built on published rc.9 for performance checks. No publication permission.
 
 Follow the owner’s current task and [TEAM workflow](TEAM.md#release-workflow). Continue work in place when possible. The planning brief below applies only when planning. A handover grants no permission to edit, post, merge or publish.
 

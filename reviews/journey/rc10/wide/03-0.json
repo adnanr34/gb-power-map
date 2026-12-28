@@ -1,0 +1,34 @@
+{
+ "title": "3/10 · Sources\n⌃",
+ "text": "Gas: 36% of your kettle\n\nIt can be turned up and down, so it often fills the gaps other sources leave. The bigger the pin, the more it’s making.\nThe biggest now: Pembroke, 1.7 GW, West Burton & Cottam, 1.6 GW and Spalding & Sutton Bridge, 1.6 GW.\n\nGas\n36%\nWind\n15%\nNuclear\n12%\nSolar\n0%\nHydro\n6%\nBiomass\n9%\nAbroad\n19%\nOther\n2%\n6 are resting (hollow pins)\nSee how it’s made\nHow much power is that altogether?",
+ "box": [
+  16,
+  8,
+  370,
+  283.5,
+  0
+ ],
+ "body": [
+  28,
+  26,
+  346,
+  261.5,
+  0
+ ],
+ "action": "tourGo",
+ "target": [
+  28,
+  195.5,
+  346,
+  44,
+  0
+ ],
+ "cam": [
+  4.858879647888076,
+  31.83753374035211,
+  66.45968266270341
+ ],
+ "lite": false,
+ "hero": "loading",
+ "scroll": []
+}

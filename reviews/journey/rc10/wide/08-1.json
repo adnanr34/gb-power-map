@@ -1,0 +1,34 @@
+{
+ "title": "8/10 · The route\n⌃",
+ "text": "About 285 miles, by way of Walham and Enderby. Walpole is the big substation nearest the example street. It’s an example: nobody’s power can be traced.\n\nWhy so many volts?",
+ "box": [
+  8,
+  8,
+  370,
+  145.875,
+  0
+ ],
+ "body": [
+  20,
+  28,
+  346,
+  121.875,
+  0
+ ],
+ "action": "thot",
+ "target": [
+  721,
+  132.1999969482422,
+  64,
+  64,
+  0
+ ],
+ "cam": [
+  -4.853126354121801,
+  34.84587253957869,
+  84.6623218770483
+ ],
+ "lite": false,
+ "hero": "detailed",
+ "scroll": []
+}

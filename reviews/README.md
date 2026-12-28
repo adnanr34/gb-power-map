@@ -1,6 +1,8 @@
 # Review evidence
 
-[rc.10 combined candidate](adaptive-selection/rc10/README.md) · [Current handover](adaptive-selection/rc10/HANDOVER.md)
+[Journey creative review](journey/rc10/README.md) · [Current handover](journey/rc10/HANDOVER.md)
+
+[rc.10 combined candidate](adaptive-selection/rc10/README.md) · [Adaptive Selection handover](adaptive-selection/rc10/HANDOVER.md)
 
 [rc.8 phone walkthrough](adaptive-selection/rc8-walkthrough/README.md) · [Walkthrough handover](adaptive-selection/rc8-walkthrough/HANDOVER.md)
 

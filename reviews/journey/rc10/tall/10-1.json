@@ -1,0 +1,34 @@
+{
+ "title": "10/10 · Your answer\n⌃",
+ "text": "What it cost\n\nYour boil cost about 3p, at the average capped price for October to December 2026.\n\nEach unit (kWh) now releases about 136 g of CO₂: typical for Britain.\n\nWhere next?\n\nGuess again\nReplay 24h\nWindy night\nExplore the map\nWhy doesn’t my bill change every half hour?",
+ "box": [
+  10,
+  416,
+  370,
+  354.234375,
+  0
+ ],
+ "body": [
+  27,
+  444,
+  336,
+  313.234375,
+  0
+ ],
+ "action": "tourGo",
+ "target": [
+  27,
+  660.234375,
+  336,
+  46,
+  0
+ ],
+ "cam": [
+  14.628328888383594,
+  0.526442193195369,
+  28.076375868416015
+ ],
+ "lite": false,
+ "hero": "detailed",
+ "scroll": []
+}

@@ -1,0 +1,34 @@
+{
+ "title": "4/10 · Generation\n⌃",
+ "text": "Inside: gas\n\nBurning gas spins one turbine. Its leftover heat makes steam to spin another.\n\nExample: at this setting, West Burton & Cottam could boil 592,000 kettles at once.\n\nOff\nHalf\nFull\nGas\nWind\nNuclear\nSolar\nHydro\nBiomass\nBurner: Gas burns here\nGas turbine: The hot gas spins this one\nBoiler: Leftover heat makes steam\nSteam turbine: That steam spins this one\nGenerator: Spinning magnets make electricity\nSee how it reaches you\nWhy do we still use gas?",
+ "box": [
+  8,
+  8,
+  370,
+  310.21875,
+  0
+ ],
+ "body": [
+  20,
+  26,
+  346,
+  288.21875,
+  0
+ ],
+ "action": "tourGo",
+ "target": [
+  20,
+  222.21875,
+  346,
+  44,
+  0
+ ],
+ "cam": [
+  8.621825921849593,
+  3.4529093641073434,
+  21.299963879268375
+ ],
+ "lite": false,
+ "hero": "detailed",
+ "scroll": []
+}

@@ -1,0 +1,34 @@
+{
+ "title": "7/10 · Balance\n⌃",
+ "text": "Everyone boils a kettle at once. Supply can’t keep up, so the beat slows.\n\n49.5\n50.5\n\n49.83 Hz\n\nSimplified example, not live\n\nHold to call for help\nWhat if it slowed too far?",
+ "box": [
+  10,
+  444,
+  370,
+  273.5,
+  0
+ ],
+ "body": [
+  27,
+  477,
+  336,
+  227.5,
+  0
+ ],
+ "action": "fqHold",
+ "target": [
+  27,
+  607.5,
+  336,
+  46,
+  0
+ ],
+ "cam": [
+  -14.888254470036074,
+  51.760473092762886,
+  100.89519793045115
+ ],
+ "lite": false,
+ "hero": "detailed",
+ "scroll": []
+}

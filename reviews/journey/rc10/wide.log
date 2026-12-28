@@ -1,0 +1,25 @@
+2026-12-28 15:34:08.866005+00:00 156.0.8078.79 844 390 5316f436cf219ee7eb55f83436046ba661a1efb76ff6d8cc540d796242690cf8
+[3, 1, 1, 2, 3, 1, 3, 2, 4, 2]
+01-0 townEx [] None
+01-1 thot [] None
+01-2 s-wind [] None
+02-0 thot [] loading
+03-0 tourGo [] loading
+04-0 thot [] detailed
+04-1 tourGo [] detailed
+05-0 thot [] detailed
+05-1 tourGo [] detailed
+05-2 tourGo [] detailed
+06-0 tourGo [['tsay', 15]] detailed
+07-0 tourGo [] detailed
+07-1 fqHold [] detailed
+07-2 tourGo [] detailed
+08-0 thot [] detailed
+08-1 thot [] detailed
+09-0 thot [] detailed
+09-1 thot [] detailed
+09-2 thot [] detailed
+09-3 thot [] detailed
+10-0 tourGo [] detailed
+10-1 tourGo [] detailed
+exit -1

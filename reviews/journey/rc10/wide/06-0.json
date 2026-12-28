@@ -1,0 +1,39 @@
+{
+ "title": "6/10 · A day\n⌃",
+ "text": "Drag through the last day. Gas swung between 1.9 and 12.5 GW to fill the gaps.\n\nPlay the day\nToday 15:55\n\nBoiling the kettle: Gas 36%, Imports 19%, Wind 15%\n\nTeatime\n3am\nBreakfast\nNoon\nNow put the kettle on, everyone\nWhy does gas go up and down?",
+ "box": [
+  8,
+  8,
+  370,
+  316,
+  15
+ ],
+ "body": [
+  20,
+  28,
+  346,
+  307.03125,
+  0
+ ],
+ "action": "tourGo",
+ "target": [
+  20,
+  245.03125,
+  346,
+  44,
+  0
+ ],
+ "cam": [
+  -1.6802906306816414,
+  59.30288138685613,
+  92.78196406648681
+ ],
+ "lite": false,
+ "hero": "detailed",
+ "scroll": [
+  [
+   "tsay",
+   15
+  ]
+ ]
+}

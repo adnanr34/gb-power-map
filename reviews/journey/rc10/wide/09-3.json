@@ -1,0 +1,34 @@
+{
+ "title": "9/10 · Your street\n⌃",
+ "text": "The meter\n\nThe power enters the house here, and the meter counts every unit.",
+ "box": [
+  8,
+  8,
+  370,
+  87.46875,
+  0
+ ],
+ "body": [
+  20,
+  26,
+  346,
+  62.46875,
+  0
+ ],
+ "action": "thot",
+ "target": [
+  569.9000244140625,
+  184.39999389648438,
+  64,
+  64,
+  0
+ ],
+ "cam": [
+  14.563017371607154,
+  0.5361277792551413,
+  28.102739722359203
+ ],
+ "lite": false,
+ "hero": "detailed",
+ "scroll": []
+}

@@ -1,0 +1,34 @@
+{
+ "title": "7/10 · Balance\n⌃",
+ "text": "Batteries jump in first, then water rushes through the pumped hydro stations. The beat recovers.\n\n49.5\n50.5\n\n50.00 Hz\n\nSimplified example, not live\n\nBatteries: First to act, within a second\nDinorwig: Pumped hydro: full power within seconds\nFollow the power home\nHow fast can they help?",
+ "box": [
+  8,
+  8,
+  370,
+  236.4375,
+  0
+ ],
+ "body": [
+  20,
+  28,
+  346,
+  212.4375,
+  0
+ ],
+ "action": "tourGo",
+ "target": [
+  20,
+  150.4375,
+  346,
+  44,
+  0
+ ],
+ "cam": [
+  -6.106655562788728,
+  31.827434028622566,
+  70.80087485258717
+ ],
+ "lite": false,
+ "hero": "detailed",
+ "scroll": []
+}

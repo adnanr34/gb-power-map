@@ -1,0 +1,34 @@
+{
+ "title": "1/10 · Your kettle\n⌃",
+ "text": "This is your kitchen. Tap the kettle to switch it on.\n\nWhat else is plugged in?\n\nFridge\nWasher\nTV\nPhone\nHow much power does a kettle need?",
+ "box": [
+  16,
+  24,
+  370,
+  175.234375,
+  0
+ ],
+ "body": [
+  28,
+  44,
+  346,
+  151.234375,
+  0
+ ],
+ "action": "thot",
+ "target": [
+  583.4000244140625,
+  162.60000610351562,
+  64,
+  64,
+  0
+ ],
+ "cam": [
+  14.600284475300553,
+  0.4949099569558421,
+  27.98571590496708
+ ],
+ "lite": false,
+ "hero": null,
+ "scroll": []
+}

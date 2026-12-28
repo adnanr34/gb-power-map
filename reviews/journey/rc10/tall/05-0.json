@@ -1,0 +1,34 @@
+{
+ "title": "5/10 · The grid\n⌃",
+ "text": "Most power is made far from homes. These high-voltage lines join every power station, so any of them can help boil your kettle.\n\nThe busiest right now (our estimate) runs from Ferrybridge to Drax.",
+ "box": [
+  10,
+  553,
+  370,
+  164.75,
+  0
+ ],
+ "body": [
+  27,
+  586,
+  336,
+  118.75,
+  0
+ ],
+ "action": "thot",
+ "target": [
+  163,
+  202.6999969482422,
+  64,
+  64.00001525878906,
+  0
+ ],
+ "cam": [
+  1.1370453466885584,
+  28.47048573899718,
+  58.566628063792564
+ ],
+ "lite": false,
+ "hero": "detailed",
+ "scroll": []
+}

@@ -1,0 +1,34 @@
+{
+ "title": "5/10 · The grid\n⌃",
+ "text": "Into and out of Britain\n\nUndersea cables join us to our neighbours. Right now they’re bringing in more than they send out.\n\nFrance is sending us 3.5 GW, about 10% of our power, through 2 cables.\n\nFrance\nsending\nDenmark\nsending\nNorway\nsending\nNetherlands\nsending\nBelgium\nsending\nIreland\ntaking\nN. Ireland\ntaking\nWatch a whole day\nWhy buy power from abroad?",
+ "box": [
+  10,
+  323,
+  370,
+  395.234375,
+  0
+ ],
+ "body": [
+  27,
+  351,
+  336,
+  354.234375,
+  0
+ ],
+ "action": "tourGo",
+ "target": [
+  27,
+  611.234375,
+  336,
+  46,
+  0
+ ],
+ "cam": [
+  8.127676477918465,
+  94.9333582001979,
+  113.30753157390373
+ ],
+ "lite": false,
+ "hero": "detailed",
+ "scroll": []
+}

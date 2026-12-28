@@ -1,0 +1,34 @@
+{
+ "title": "5/10 · The grid\n⌃",
+ "text": "Ferrybridge to Drax\n\nAbout 4.4 GW is flowing along this 400,000-volt line, from Drax to Ferrybridge, right now: enough for 1.5 million kettles (estimated).\n\nSee all the lines\nAnother line\nFollow the cables abroad\nWhy do we need such big lines?",
+ "box": [
+  10,
+  398,
+  370,
+  320.484375,
+  0
+ ],
+ "body": [
+  27,
+  426,
+  336,
+  279.484375,
+  0
+ ],
+ "action": "tourGo",
+ "target": [
+  27,
+  608.484375,
+  336,
+  46,
+  0
+ ],
+ "cam": [
+  6.528257730737254,
+  12.494479313898605,
+  28.054532587093668
+ ],
+ "lite": false,
+ "hero": "detailed",
+ "scroll": []
+}

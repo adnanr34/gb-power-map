@@ -1,0 +1,34 @@
+{
+ "title": "1/10 · Your kettle\n⌃",
+ "text": "Where’s your kettle?\n\nChoose a town and follow the power that boils your kettle.\n\nYour town or city\nSaved only in this browser.\nUse the example street\nDoes my town change the answer?",
+ "box": [
+  10,
+  431,
+  370,
+  338.671875,
+  0
+ ],
+ "body": [
+  27,
+  459,
+  336,
+  297.671875,
+  0
+ ],
+ "action": "townEx",
+ "target": [
+  27,
+  653.671875,
+  336,
+  46,
+  0
+ ],
+ "cam": [
+  14.628328888383594,
+  0.526442193195369,
+  28.076375868416015
+ ],
+ "lite": false,
+ "hero": null,
+ "scroll": []
+}

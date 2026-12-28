@@ -1,0 +1,34 @@
+{
+ "title": "8/10 · The route\n⌃",
+ "text": "Gas is making the most right now, so let’s ride home from Pembroke, its biggest gas power station.",
+ "box": [
+  10,
+  607,
+  370,
+  111.25,
+  0
+ ],
+ "body": [
+  27,
+  640,
+  336,
+  65.25,
+  0
+ ],
+ "action": "thot",
+ "target": [
+  163,
+  222,
+  64,
+  64,
+  0
+ ],
+ "cam": [
+  -22.499211170159732,
+  28.499584378247746,
+  79.21521320291279
+ ],
+ "lite": false,
+ "hero": "detailed",
+ "scroll": []
+}

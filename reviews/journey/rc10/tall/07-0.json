@@ -1,0 +1,34 @@
+{
+ "title": "7/10 · Balance\n⌃",
+ "text": "The grid beats 50 times a second. If it falls too far, some areas are cut off automatically to protect the rest, as in August 2019.\n\n49.5\n50.5\n\n50.00 Hz\n\nTypical value\n\nSwitch every kettle on\nWhat makes the beat change?",
+ "box": [
+  10,
+  423,
+  370,
+  295.25,
+  0
+ ],
+ "body": [
+  27,
+  456,
+  336,
+  249.25,
+  0
+ ],
+ "action": "tourGo",
+ "target": [
+  27,
+  608.25,
+  336,
+  46,
+  0
+ ],
+ "cam": [
+  -14.888254470036074,
+  51.760473092762886,
+  100.89519793045115
+ ],
+ "lite": false,
+ "hero": "detailed",
+ "scroll": []
+}

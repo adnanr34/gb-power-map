@@ -1,0 +1,34 @@
+{
+ "title": "4/10 · Generation\n⌃",
+ "text": "Inside: gas\n\nThis is West Burton & Cottam, the one you tapped. Here’s what’s inside.\n\nGas\nWind\nNuclear\nSolar\nHydro\nBiomass",
+ "box": [
+  16,
+  80,
+  370,
+  130.4375,
+  0
+ ],
+ "body": [
+  28,
+  98,
+  346,
+  104.4375,
+  0
+ ],
+ "action": "thot",
+ "target": [
+  481.5999755859375,
+  172.10000610351562,
+  64,
+  64,
+  0
+ ],
+ "cam": [
+  8.621825921849593,
+  3.4529093641073434,
+  21.299963879268375
+ ],
+ "lite": false,
+ "hero": "detailed",
+ "scroll": []
+}
