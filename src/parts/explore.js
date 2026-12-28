@@ -316,11 +316,11 @@ function buildExplorer(){
  $('scen').addEventListener('click',e=>{if(!dialog.open)return;$('hudBody').hidden=false;if(e.target.closest('button')?.dataset.s==='live')dialog.close()});
  const backLive=()=>{rpOpen(false);$('scen').querySelector('[data-s=live]').click()};
  // The full controls, with Play: a selected place would shrink them to the slider. The map stays where it is.
- const fullReplay=()=>{if(selected&&!tourOpen()){beforeFocus=null;keyOrigin=null;select(null)}rpOpen(true)};
+ const fullReplay=()=>{if($('rp').hidden&&selected&&!tourOpen()){beforeFocus=null;keyOrigin=null;select(null)}rpOpen(true)};
  $('quickReplay').onclick=()=>state.scen!=='live'?backLive():$('rp').hidden?fullReplay():rpOpen(false);
  $('energyReplay').onclick=()=>{
   if(state.scen!=='live'){showScenarios();return}
-  closeEnergy();fullReplay();$('rpClose').focus();
+  closeEnergy();fullReplay();$($('rpClose').getClientRects().length?'rpClose':'fullReplay').focus();
  };
  $('goLive').onclick=async()=>{
   if(VIEW||state.scen!=='live'){backLive();closeEnergy(true);return}

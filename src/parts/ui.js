@@ -408,6 +408,11 @@ function drawPins(now){
   const match=pinShown.find(el=>pinObject(el._pin)===pinObject(current));
   if(match){if(match!==document.activeElement)match.focus({preventScroll:true});showPin(match._pin)}
   else if(!selected)restorePin(current);
+  else{
+   // its place has joined a neighbour's pin, which takes over the highlight
+   const host=pinShown.find(el=>el._pin.items.some(q=>pinObject(q)===pinObject(current)));
+   (host||mapCanvas()).focus({preventScroll:true});if(host)showPin(host._pin);
+  }
  }
  if(document.activeElement===returnPin){
   const point=points.find(q=>pinObject(q)===pinObject(returnPin._pin));
@@ -474,14 +479,15 @@ function openPins(items,keyboard=false){
 }
 // The list opens under the finger. The click that follows this tap mustn't press a row,
 // and a quick second tap in the same spot is a double-tap: it closes the list and zooms, as it does elsewhere on the map.
-function guardMenu(e,t0){
+function guardMenu(e,t0,at){
  const abort=new AbortController(),opts={capture:true,signal:abort.signal},touch=e.pointerType==='touch';
  const stop=event=>{event.preventDefault();event.stopImmediatePropagation()};
  let twice=false;
  document.addEventListener('pointerdown',event=>{
   if(twice||performance.now()-t0>350||Math.hypot(event.clientX-e.clientX,event.clientY-e.clientY)>24){abort.abort();return}
   twice=true;stop(event);nearby.close();
-  mapCanvas().dispatchEvent(new MouseEvent('dblclick',{clientX:e.clientX,clientY:e.clientY}));
+  if(LITE.on)LITE.cv.dispatchEvent(new MouseEvent('dblclick',{clientX:e.clientX,clientY:e.clientY}));
+  else flyTo(at[0],at[2],Math.max(15,camera.position.distanceTo(controls.target)*.5));
  },opts);
  for(const k of ['click','dblclick'])document.addEventListener(k,event=>{
   if(!event.isTrusted||!event.detail||(!touch&&!twice))return;
@@ -493,7 +499,7 @@ function adaptiveTap(e){
  const items=pinChoices(e.clientX,e.clientY,e.pointerType!=='mouse');
  if(!items.length)return false;
  openPins(items);
- if(items.length>1)guardMenu(e,performance.now());
+ if(items.length>1)guardMenu(e,performance.now(),items[0].at);
  return true;
 }
 function setupPins(){
