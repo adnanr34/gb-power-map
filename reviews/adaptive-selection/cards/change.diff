@@ -1,0 +1,155 @@
+diff --git a/src/parts/explore.js b/src/parts/explore.js
+index d8626d2..e26e736 100644
+--- a/src/parts/explore.js
++++ b/src/parts/explore.js
+@@ -100,7 +100,7 @@ function siteSummary(){
+  }
+  $('siteLabel').innerHTML=`<div>${site?fuelBadge(s.t):''}<div><small>${esc(type)} · ${readingTime()}</small><h2>${esc(name)}</h2></div></div>${info?'<strong>'+esc(info)+'</strong>':''}`;
+  if(!tourOpen()){
+-  for(const [id,label] of [['cardFly',site?'Focus on '+name:'Fly to this'],['cardShare',site?'Share '+name:'Share a link to this']]){
++  for(const [id,label] of [['cardFly','Focus on '+name],['cardShare','Share '+name]]){
+    $(id).setAttribute('aria-label',label);$(id).title=label;
+   }
+  }
+@@ -144,7 +144,8 @@ function queueReplayFit(){
+  if(!$('rp').hidden&&selected&&!tourOpen())replayFitFrame=requestAnimationFrame(fitReplaySite);
+ }
+ function fitReplaySite(){
+- const card=$('card'),s=selected;
++ const card=$('card'),line=selected?.a&&selected?.b;
++ const s=line?{x:(selected.a.x+selected.b.x)/2,z:(selected.a.z+selected.b.z)/2}:selected;
+  if(!s||s.x===undefined||tourOpen()||$('rp').hidden||!card.offsetWidth||card.classList.contains('reading'))return;
+  if(innerWidth>700&&innerHeight>500)return;
+  if(!LITE.on&&tween){queueReplayFit();return}
+@@ -153,7 +154,7 @@ function fitReplaySite(){
+  const top=$('hud').getBoundingClientRect().bottom,bottom=side?bar.top:card.getBoundingClientRect().top;
+  const mid=side?bar.left+bar.width/2:innerWidth/2;
+  if(bottom<=top)return;
+- const height=selRing.position.y;
++ const height=line?2:selRing.position.y;
+  const [x,y]=tXY([s.x,height,s.z]);
+  const margin=Math.min(48,(bottom-top)/2);
+  const fitsX=side?Math.abs(x-mid)<=Math.max(24,bar.width/2-104):x>=20&&x<=innerWidth-20;
+@@ -300,7 +301,7 @@ function buildExplorer(){
+  $('flows').onclick=()=>{closeEnergy(true);toggle('icpanel',true)};
+  $('mixShare').onclick=share;
+  $('cardFly').addEventListener('click',()=>{
+-  if(!$('card').classList.contains('reading')&&selected?.t&&selected.mw!==undefined)queueReplayFit();
++  if(!$('card').classList.contains('reading')&&selected)queueReplayFit();
+  });
+  $('siteDetails').onclick=()=>setReading(!$('card').classList.contains('reading'));
+  $('findNode').onclick=()=>{rememberMap();const node=NI[selected.n];select({node});cardFly();$('siteDetails').focus()};
+diff --git a/src/parts/head.html b/src/parts/head.html
+index dfd7dfd..28f0e9a 100644
+--- a/src/parts/head.html
++++ b/src/parts/head.html
+@@ -483,31 +483,32 @@ body:not(.touring):has(#card:not([hidden])) #rp #fullReplay{display:block;grid-a
+  }
+  body:not(.touring):has(#card:not([hidden])) #rp #rpTime{text-align:center;line-height:16px}
+ }
+-/* Installation summaries reuse the detail controls in their original order. */
++/* Map summaries reuse the detail controls in their original order. */
+ @media (max-width:700px),(max-height:500px){
+- body:not(.touring) #card:not(.reading):has(#siteLabel .fuel) .tools :is(#cardShare,#cardFly):not([hidden]){
++ body:not(.touring) #card:not(.reading):has(#siteLabel) .tools :is(#cardShare,#cardFly):not([hidden]){
+   display:flex
+  }
+- body:not(.touring) #card:not(.reading):has(#siteLabel .fuel) .tools{z-index:1}
++ body:not(.touring) #card:not(.reading):has(#siteLabel) .tools{z-index:1}
+ }
+ @media (min-width:540px) and (max-height:500px){
+- body:not(.touring):has(#rp[hidden]) #card:not(.reading):has(#siteLabel .fuel) #siteSummary .bActions{margin:36px 0 0}
++ body:not(.touring):has(#rp[hidden]) #card:not(.reading):has(#siteLabel) #siteSummary .bActions{margin:36px 0 0}
+ }
+ @media (max-width:700px),(max-height:500px){
+- body:not(.touring) #card:not(.reading):has(#siteLabel .fuel){container:place-card / inline-size}
++ body:not(.touring) #card:not(.reading):has(#siteLabel){container:place-card / inline-size}
+ }
+ @container place-card (width < 510px){
+- body:not(.touring) #card:not(.reading):has(#siteLabel .fuel) #siteSummary #siteLabel>div{
+-  display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;padding:0;margin-top:-5px
++ body:not(.touring) #card:not(.reading):has(#siteLabel) #siteSummary #siteLabel>div{
++  display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;padding-right:0;margin-top:-5px
+  }
+- body:not(.touring) #card:not(.reading) #siteLabel .fuel+div{display:contents}
+- body:not(.touring) #card:not(.reading):has(#siteLabel .fuel) #siteLabel small{
++ body:not(.touring) #card:not(.reading):has(#siteLabel) #siteLabel>div>div{display:contents}
++ body:not(.touring) #card:not(.reading):has(#siteLabel) #siteLabel small{
+   grid-column:1/-1;grid-row:1;display:flex;align-items:center;
+-  min-height:36px;padding-right:132px;overflow-wrap:normal
++  min-height:36px;padding-right:132px;overflow-wrap:anywhere
+  }
+- body:not(.touring) #card:not(.reading) #siteLabel .fuel{grid-row:2}
+- body:not(.touring) #card:not(.reading) #siteLabel .fuel+div h2{grid-row:2}
+- body:not(.touring) #card:not(.reading):has(#siteLabel .fuel) #siteSummary .bActions{margin:10px 0 0}
++ body:not(.touring) #card:not(.reading):has(#siteLabel) #siteLabel .fuel{grid-row:2}
++ body:not(.touring) #card:not(.reading):has(#siteLabel) #siteLabel>div>div h2{grid-row:2}
++ body:not(.touring) #card:not(.reading):has(#siteLabel) #siteLabel>div>div:only-child h2{grid-column:1/-1}
++ body:not(.touring) #card:not(.reading):has(#siteLabel) #siteSummary .bActions{margin:10px 0 0}
+ }
+ </style></head>
+ <body>
+diff --git a/src/parts/share.js b/src/parts/share.js
+index 7c0af20..6affc39 100644
+--- a/src/parts/share.js
++++ b/src/parts/share.js
+@@ -2,9 +2,12 @@
+ const SHARE_BASE='https://adnanr34.github.io/gb-power-map/';
+ const shareBase=()=>/^https?:$/.test(location.protocol)&&!/(^|\.)claude\.(ai|site)$|claudeusercontent/.test(location.hostname)?location.origin+location.pathname:SHARE_BASE;
+ const r1=v=>Math.round(v*10)/10;
++// Endpoints and circuit details survive reordering of the line array.
++const routeKey=l=>[l.a.id,l.b.id,l.kv,l.mode,l.name||''].join(':');
+ function linkState(){const q=[],off=camera.position.clone().sub(controls.target),d=off.length();
+  q.push('v='+[r1(controls.target.x),r1(controls.target.z),r1(d),Math.round(Math.atan2(off.x,off.z)/DEG2),Math.round(Math.acos(clamp(off.y/d,-1,1))/DEG2)].join(','));
+- const S_=selected;if(S_){const k=S_.ci?'r:'+S_.id:S_.mw!==undefined&&S_.t?'s:'+S_.name:S_.kv===undefined&&S_.id&&NI[S_.id]===S_?'n:'+S_.id:S_.place?'p:'+S_.name:Array.isArray(S_)?'c:'+S_[0]:null;if(k)q.push('sel='+encodeURIComponent(k))}
++ const S_=selected;if(S_){const k=S_.a&&S_.b?'l:'+routeKey(S_):S_.ci?'r:'+S_.id:S_.mw!==undefined&&S_.t?'s:'+S_.name:S_.kv===undefined&&S_.id&&NI[S_.id]===S_?'n:'+S_.id:S_.place?'p:'+S_.name:Array.isArray(S_)?'c:'+S_[0]:null;if(k)q.push('sel='+encodeURIComponent(k))}
++ if(selected&&LITE.on)q.push('flat='+[LITE.V.x,LITE.V.z,LITE.V.s].map(v=>v.toFixed(3)).join(','));
+  if(state.scen!=='live')q.push('sc='+state.scen,'w='+state.wind,'d='+state.demand);else if(VIEW)q.push('t='+VIEW.at.slice(0,16)+'Z');
+  if(state.ci)q.push('ci=1');if(state.style&&state.style!=='mini')q.push('style='+state.style);if(typeof TV!=='undefined'&&TV.open)q.push('text=1');if(typeof LITE!=='undefined'&&LITE.on)q.push('lite=1');if(!state.heat)q.push('heat=0');
+  const hid=Object.keys(TYPES).filter(k=>!state.f[k]);if(hid.length)q.push('hide='+hid.join('.'));
+@@ -21,21 +24,28 @@ function linkView(o){if(!o)return false;let cam=false;
+   controls.target.set(clamp(x,-40,40),0,clamp(z,-75,65));camera.position.set(controls.target.x+D*Math.sin(p)*Math.sin(a),D*Math.cos(p),controls.target.z+D*Math.sin(p)*Math.cos(a));controls.update();tween=null;cam=true}
+  if(o.sel){const[k,...rest]=o.sel.split(':'),id=rest.join(':');let p=null;
+   if(k==='s'){const s=SITES.find(s=>s.name===id);if(s)p={site:s}}else if(k==='n'&&NI[id])p={node:NI[id]};
++  else if(k==='l'){const line=lines.find(l=>routeKey(l)===id);if(line)p={line}}
+   else if(k==='c'){const c=CITIES.find(c=>c[0]===id);if(c)p={city:Object.assign(c,{foot:1.1,y:groundY(c.x,c.z)})}}
+   else if(k==='p'){const c=PLACES.concat([DUBLIN]).find(c=>placeName(c)===id);if(c)p={city:placeObj(c)}}
+   else if(k==='r'&&CI_REG[+id]){const{cen}=ciGrid();if(cen[+id]){state.ci=true;syncCI();p={region:{ci:true,id:+id,name:CI_REG[+id],x:cen[+id][0],z:cen[+id][1],foot:1.6}}}}
+-  if(p){select(p);const o2=p.site||p.node||p.city||p.region;if(!cam&&o2.x!==undefined){controls.target.set(o2.x,0,o2.z);camera.position.set(o2.x+14,22,o2.z+16);controls.update();cam=true}}}
++  if(p){select(p);const o2=p.site||p.node||p.city||p.region;if(!cam&&p.line){cardFly();cam=true}else if(!cam&&o2.x!==undefined){controls.target.set(o2.x,0,o2.z);camera.position.set(o2.x+14,22,o2.z+16);controls.update();cam=true}}}
+  if(o.t&&state.scen==='live'){const T=Date.parse(o.t);if(isFinite(T)){rpOpen(true);let n=0;const w=setInterval(()=>{const H=HIST.H;if(!H&&++n<200)return;clearInterval(w);if(!H)return;
+    const i=Math.round((T-H.t0)/H.step);if(i>=0&&i<H.n)rpSet(i);else $('rpNote').textContent=`That link was for ${ukTime(new Date(T).toISOString(),true)} UK time, which is outside the 24 hours available here, so this shows live.`},300)}}
+  if(o.text==='1')setTimeout(()=>tvOpen(true),0);
+  if(o.lite){LITE_PREF=o.lite==='1';if(LITE.cv)liteSet(LITE_PREF)}
++ if(o.lite==='1'&&LITE.on&&o.flat){
++  const v=o.flat.split(',').map(Number);
++  if(v.length===3&&v.every(Number.isFinite)&&v[2]>0){
++   [LITE.V.x,LITE.V.z,LITE.V.s]=v;liteClamp();LITE.dirty=true;
++  }
++ }
+  return cam}
+ let linkLast='';
+ function linkSync(){const h=linkState();if(h===linkLast)return;linkLast=h;try{history.replaceState(null,'','#'+h)}catch(e){}}
+ function toast(msg,link){const t=$('toast');t.innerHTML='';const s=document.createElement('span');s.textContent=msg;t.append(s);
+  if(link){const i=document.createElement('input');i.value=link;i.readOnly=true;i.setAttribute('aria-label','Link to this view');t.append(i);setTimeout(()=>{i.focus();i.select()},50)}
+  t.hidden=false;clearTimeout(toast.k);toast.k=setTimeout(()=>t.hidden=true,link?9000:2600)}
+-async function share(){const url=shareBase()+'#'+linkState(),title='What Powers the UK?',text=selected&&selected.name?`${selected.name} · What Powers the UK?`:'Explore Great Britain’s electricity system';
++async function share(){const url=shareBase()+'#'+linkState(),title='What Powers the UK?',text=selected?`${$('siteLabel').querySelector('h2')?.textContent||selected.name||title} · What Powers the UK?`:'Explore Great Britain’s electricity system';
+  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title,text,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);toast('Link copied: it opens this exact view.')}catch(e){toast('Copy this link to share the view:',url)}}
+ function buildShare(){const bar=$('bar'),bh=()=>document.body.style.setProperty('--barH',(bar.hidden?0:bar.offsetHeight)+'px');if(window.ResizeObserver)new ResizeObserver(bh).observe(bar);bh();
+diff --git a/src/parts/ui.js b/src/parts/ui.js
+index 766d8e4..875f2ac 100644
+--- a/src/parts/ui.js
++++ b/src/parts/ui.js
+@@ -143,7 +143,9 @@ function cardUI(){let q=0;const go=()=>{cancelAnimationFrame(q);q=requestAnimati
+ function cardDeco(){siteSummary();placeCard();const c=$('card'),ct=c.querySelector('.ct');c.style.setProperty('--c',ct?ct.style.getPropertyValue('--c'):'');
+  const S_=selected;const T=S_&&S_.t&&S_.mw!==undefined&&TYPES[S_.t],i=T&&ct&&ct.querySelector('i');if(i){const b=document.createElement('span');b.className='badge';b.style.color=mixInk(T.c);b.innerHTML=MIXI(S_.t);i.replaceWith(b)}
+  $('cardFly').hidden=!S_||(S_.x===undefined&&!(S_.a&&S_.b))}
+-function cardFly(){const S_=selected;if(!S_)return;if(S_.mw!==undefined&&S_.t)focusStation(S_);else if(S_.x!==undefined)flyTo(S_.x,S_.z,14);else if(S_.a)flyTo((S_.a.x+S_.b.x)/2,(S_.a.z+S_.b.z)/2,Math.max(26,(S_.len||20)*1.1),.75)}
++function cardFly(){const S_=selected;if(!S_)return;
++ if(!tourOpen())rememberMap();
++ if(S_.mw!==undefined&&S_.t)focusStation(S_);else if(S_.x!==undefined)flyTo(S_.x,S_.z,14);else if(S_.a)flyTo((S_.a.x+S_.b.x)/2,(S_.a.z+S_.b.z)/2,Math.max(26,(S_.len||20)*1.1),.75)}
+ 
+ function mapTip(flat){
+  const touch=matchMedia('(pointer:coarse)').matches;
