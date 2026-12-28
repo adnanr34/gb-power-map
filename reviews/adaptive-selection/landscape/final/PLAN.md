@@ -1,0 +1,5 @@
+# Narrow landscape timeline adjustment
+
+First matrix at ac17310f3ca21fafa65d4327e0e0eb9b18f4a053 remains separate. Its 568px 2D turn showed a slider just 80px wide. Test time over track for 540–680px landscape only. No other visual change. Compare the original matched A checkpoints with a repeated candidate B in both modes from a dedicated landscape-final export. Use the preceding frozen plan and same order and setup. Add one touch on the range at 73 percent after Back then Home and ArrowRight for both turns. The short fixture may round touches to a discrete slot. Time after adjustment can therefore differ from the original plan. Check time continuity, touch response, keyboard, dismissal and portrait. Compare matched visuals only before that extra input. Retain both passes. Stop after this matrix. Unscored diagnostic only.
+d8f93b5ab582f2ef2739e717a0e096a3b9c516f2be8b1df7bdc26173ad70d576  /workspace/landscape-final/index.html
+52495c78116a8375d1a24a62c26339d936d06ca01e2148a220106188804fea11  standalone.patch
