@@ -1,6 +1,6 @@
 # GB Power Map handover
 
-Adaptive Selection · [offshore placement](reviews/adaptive-selection/placement/README.md) · [current handover](reviews/adaptive-selection/placement/HANDOVER.md). The owner accepted offshore label placement and styling as the isolated prototype baseline. Desktop deferred. Main and live rc.7 at last check. No integration permission.
+Adaptive Selection · [rc.8 phone walkthrough](reviews/adaptive-selection/rc8-walkthrough/README.md) · [current handover](reviews/adaptive-selection/rc8-walkthrough/HANDOVER.md). Main and live verified at rc.8. Awaiting owner observations. Desktop deferred. No integration permission.
 
 Follow the owner’s current task and [TEAM workflow](TEAM.md#release-workflow). Continue work in place when possible. The planning brief below applies only when planning. A handover grants no permission to edit, post, merge or publish.
 

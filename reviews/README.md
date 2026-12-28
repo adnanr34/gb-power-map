@@ -1,6 +1,8 @@
 # Review evidence
 
-[Accepted offshore label placement](adaptive-selection/placement/README.md) · [Current handover](adaptive-selection/placement/HANDOVER.md)
+[rc.8 phone walkthrough](adaptive-selection/rc8-walkthrough/README.md) · [Current handover](adaptive-selection/rc8-walkthrough/HANDOVER.md)
+
+[Accepted offshore label placement](adaptive-selection/placement/README.md) · [Placement handover](adaptive-selection/placement/HANDOVER.md)
 
 [Accepted offshore label colours](adaptive-selection/labels/README.md) · [Colour handover](adaptive-selection/labels/HANDOVER.md)
 
