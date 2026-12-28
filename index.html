@@ -67,8 +67,8 @@ details:not([open]) summary::after{transform:rotate(-90deg)}
 .sw{width:34px;height:10px;flex:none;position:relative}
 .sw.oh{background:linear-gradient(#b9bcb7,#b9bcb7) 0 3px/100% 2px no-repeat}
 .sw.oh::before,.sw.oh::after{content:"";position:absolute;bottom:0;width:3px;height:10px;border-radius:2px;background:#8a929a;left:3px}.sw.oh::after{left:auto;right:3px}
-.sw.ug{background:repeating-linear-gradient(90deg,#ffe9c4 0 6px,#33210f 6px 10px) 0 4px/100% 4px no-repeat,linear-gradient(#5f8f48,#5f8f48);border-radius:3px}
-.sw.ss{background:linear-gradient(#c9f7ff,#c9f7ff) 0 4px/100% 3px no-repeat,#3f9fb5;border-radius:3px}
+.sw.ug{background:repeating-linear-gradient(90deg,#ff9434 0 6px,#fff7db 6px 10px) 0 4px/100% 4px no-repeat,linear-gradient(#0d1f2e,#0d1f2e) 0 2px/100% 8px no-repeat,linear-gradient(#5f8f48,#5f8f48);border-radius:3px}
+.sw.ss{background:linear-gradient(#ffe873,#ffe873) 0 4px/100% 4px no-repeat,linear-gradient(#0d1f2e,#0d1f2e) 0 2px/100% 8px no-repeat,#3f9fb5;border-radius:3px}
 .note{font-size:var(--t-body);color:var(--mute);margin:6px 0}
 #help p{margin:0 0 8px;font-size:var(--t-body)}
 kbd{font:600 var(--t-cap) var(--round);background:#f1ecdd;border-radius:5px;padding:1px 6px}
@@ -2188,6 +2188,8 @@ function mergeByType(){const B={},seen={},page=(t,M)=>{const L=seen[t]=seen[t]||
 
 // lines: one mesh per cable style; each part's colour, flow pulse offset and visibility live in a small data texture
 let LB=null;
+// how far cables have gone back to their slim look: the journey dims the lines it isn't talking about, and a wide dark-edged cable would stand out instead
+const U_SLIM={value:0};
 function buildLineBatches(){const P=allParts(),W=Math.max(2,P.length*2),flt=renderer.capabilities.isWebGL2||!!renderer.extensions.get('OES_texture_float');
  const data=flt?new Float32Array(W*4):new Uint8Array(W*4),tex=new THREE.DataTexture(data,W,1,THREE.RGBAFormat,flt?THREE.FloatType:THREE.UnsignedByteType);
  tex.magFilter=tex.minFilter=THREE.NearestFilter;tex.generateMipmaps=false;P.forEach((p,i)=>{p.id=i;const L=p.h&&p.h.userData&&p.h.userData.line;p.hi=L&&L.kv===400&&!L.planned?1:0});
@@ -2199,19 +2201,24 @@ function buildLineBatches(){const P=allParts(),W=Math.max(2,P.length*2),flt=rend
    const ix=g.index.array;for(let i=0;i<ix.length;i++)idx[q+i]=ix[i]+v;v+=c;q+=ix.length;g.dispose();p.g=null}
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('normal',new THREE.BufferAttribute(nor,3));geo.setAttribute('uv',new THREE.BufferAttribute(uv,2));
   geo.setAttribute('ctr',new THREE.BufferAttribute(ctr,3));geo.setAttribute('aI',new THREE.BufferAttribute(aI,4));geo.setAttribute('arm',new THREE.BufferAttribute(arm,3));geo.setIndex(new THREE.BufferAttribute(idx,1));
-  const m=new THREE.ShaderMaterial({uniforms:{uPix:U_PIX,uAmb:U_AMB,uT:{value:tex},uW:{value:W},uDash:{value:STYLE[st].dash},uGlow:{value:new THREE.Color(STYLE[st].g)}},
-   vertexShader:`attribute vec3 ctr,arm;attribute vec4 aI;uniform float uPix;varying vec2 vUv;varying vec3 vN;varying float vId,vRep;
+  const m=new THREE.ShaderMaterial({uniforms:{uPix:U_PIX,uAmb:U_AMB,uT:{value:tex},uW:{value:W},uDash:{value:STYLE[st].dash},uEdge:{value:STYLE[st].edge||0},uSlim:U_SLIM,uGlow:{value:new THREE.Color(STYLE[st].g)}},
+   // buried and undersea cables (uEdge) are wider, with a dark edge down each side. The edge is worked out from the cable's own direction, so it adds no shapes and no drawing steps
+   // undersea ones (uEdge 2) are drawn just clear of the water, which would otherwise tint them; their real path (p.xz) stays where it was
+   extensions:{derivatives:true},
+   vertexShader:`attribute vec3 ctr,arm;attribute vec4 aI;uniform float uPix,uEdge,uSlim;varying vec2 vUv;varying vec3 vN,vC;varying float vId,vRep;
     // the same thickness on screen at every zoom; close up, an overhead line parts into two cables, one on each side of the pylons' arms
-    void main(){float d=distance(cameraPosition,ctr);float r=max(aI.y,d*uPix*aI.z*.5);vec3 c=ctr+arm*(1.-smoothstep(16.,38.,d));vUv=uv;vN=normal;vId=aI.x;vRep=aI.w;gl_Position=projectionMatrix*viewMatrix*vec4(c+normal*r,1.);}`,
-   fragmentShader:`uniform sampler2D uT;uniform float uW,uDash,uAmb;uniform vec3 uGlow;varying vec2 vUv;varying vec3 vN;varying float vId,vRep;
+    void main(){float d=distance(cameraPosition,ctr);float px=uEdge>0.?mix(max(aI.z*1.5,3.)*mix(1.8,1.25,smoothstep(45.,125.,d)),aI.z,uSlim):aI.z;float r=max(aI.y,d*uPix*px*.5);vec3 c=ctr+arm*(1.-smoothstep(16.,38.,d));vC=ctr;if(uEdge>1.)c.y=mix(max(c.y,.09)+r,c.y,uSlim);vUv=uv;vN=normal;vId=aI.x;vRep=aI.w;gl_Position=projectionMatrix*viewMatrix*vec4(c+normal*r,1.);}`,
+   fragmentShader:`uniform sampler2D uT;uniform float uW,uDash,uAmb,uEdge,uSlim;uniform vec3 uGlow;varying vec2 vUv;varying vec3 vN,vC;varying float vId,vRep;
     void main(){float id=floor(vId+.5);vec4 A=texture2D(uT,vec2((id*2.+.5)/uW,.5)),B=texture2D(uT,vec2((id*2.+1.5)/uW,.5));if(B.g<.5)discard;
-     float x=vUv.x*vRep;if(uDash>0.&&fract(x*3.)>.62){gl_FragColor=vec4(vec3(.2,.13,.08)*(.35+.65*uAmb),1.);return;}float s=fract(x*.5-B.r);float p=step(.78,s)*A.a;float l=.62+.38*max(dot(normalize(vN),normalize(vec3(-.4,.85,.5))),0.);float nt=1.-uAmb;
-     float hi=B.b;gl_FragColor=vec4(A.rgb*l*uAmb*(.85+.15*p)*(1.+.12*hi)+p*uGlow*(.55+nt)+uGlow*nt*.16+pow(max(vN.y,0.),8.)*.18*A.rgb*uAmb+hi*vec3(1.,.93,.75)*(.06+.12*nt),1.);}`});
+     float x=vUv.x*vRep;vec3 cab=vec3(0.);float fat=uEdge>0.?1.-uSlim:0.;if(fat>0.){vec3 a=dFdx(vC),b=dFdy(vC),t=dot(a,a)>dot(b,b)?a:b,k=cross(t,cameraPosition-vC);float e=abs(dot(normalize(vN),k/max(length(k),1e-9))),w=max(fwidth(e),.02),lit=max(A.r,max(A.g,A.b)),am=mix(.8,1.,uAmb);
+      vec3 col=uDash>0.&&fract(x*2.)>.58?vec3(1.,.97,.86)*lit:mix(A.rgb,vec3(1.),step(.78,fract(x*.5-B.r))*A.a*.85);cab=mix(col*am,vec3(.05,.12,.18)*mix(.5,1.,uAmb),smoothstep(.56-w,.56+w,e));}
+     if(uDash>0.&&fract(x*3.)>.62){gl_FragColor=vec4(mix(vec3(.2,.13,.08)*(.35+.65*uAmb),cab,fat),1.);return;}float s=fract(x*.5-B.r);float p=step(.78,s)*A.a;float l=.62+.38*max(dot(normalize(vN),normalize(vec3(-.4,.85,.5))),0.);float nt=1.-uAmb;
+     float hi=B.b;gl_FragColor=vec4(A.rgb*l*uAmb*(.85+.15*p)*(1.+.12*hi)+p*uGlow*(.55+nt)+uGlow*nt*.16+pow(max(vN.y,0.),8.)*.18*A.rgb*uAmb+hi*vec3(1.,.93,.75)*(.06+.12*nt),1.);gl_FragColor.rgb=mix(gl_FragColor.rgb,cab,fat);}`});
   const me=new THREE.Mesh(geo,m);me.frustumCulled=false;scene.add(me);mesh[st]=me}
  LB={P,data,tex,flt,mesh};syncLines()}
 // LHL.f, when set (by the guided tour), recolours lines: lit ones glow, the rest dim
 const LHL={f:null,a:1,still:false};   // still: no dots along the lines (the 50 Hz step shows a shared pulse instead)
-function syncLines(){if(!LB)return;const d=LB.data,k=LB.flt?1:255,H=LHL.f,e=LHL.a;
+function syncLines(){if(!LB)return;const d=LB.data,k=LB.flt?1:255,H=LHL.f,e=LHL.a;U_SLIM.value=H?e:0;
  for(const p of LB.P){const j=p.id*8;p.off-=Math.floor(p.off);const C=H?H(p):p.col,o=p.col;if(H&&e<1){d[j]=(o.r+(C.r-o.r)*e)*k;d[j+1]=(o.g+(C.g-o.g)*e)*k;d[j+2]=(o.b+(C.b-o.b)*e)*k}else{d[j]=C.r*k;d[j+1]=C.g*k;d[j+2]=C.b*k}d[j+3]=LHL.still?0:p.flow*k;d[j+4]=p.off*k;d[j+5]=p.vis?k:0;d[j+6]=p.hi*k}
  LB.tex.needsUpdate=true}
 
@@ -6534,7 +6541,7 @@ const lineMat=new THREE.ShaderMaterial({uniforms:{uAmb:U_AMB,uR:{value:.1},uPix:
   void main(){float d=distance(cameraPosition,ctr);float r=max(uR,d*uPix*uMin*.5);vUv=uv;vN=normal;gl_Position=projectionMatrix*viewMatrix*vec4(ctr+normal*r,1.);}`,
  fragmentShader:`uniform vec3 uCol,uGlow;uniform float uRep,uOff,uDash,uFlow,uDim,uAmb;varying vec2 vUv;varying vec3 vN;
   void main(){float x=vUv.x*uRep;if(uDash>0.&&fract(x*1.5)>.62)discard;float s=fract(x*.5-uOff);float p=step(.78,s)*uFlow;float l=.62+.38*max(dot(normalize(vN),normalize(vec3(-.4,.85,.5))),0.);float nt=1.-uAmb;gl_FragColor=vec4(uCol*l*uAmb*(uDim+(1.-uDim)*p)+p*uGlow*(.55+nt)+uGlow*nt*.16+pow(max(vN.y,0.),8.)*.18*uCol*uAmb,1.);}`});
-const STYLE={oh:{c:0xd3d6d1,g:0xffffff,dash:0},ug:{c:0xffe9c4,g:0xffc27a,dash:1},ss:{c:0xc9f7ff,g:0xb8f3ff,dash:0}};
+const STYLE={oh:{c:0xd3d6d1,g:0xffffff,dash:0},ug:{c:0xff9434,g:0xffc27a,dash:1,edge:1},ss:{c:0xffe873,g:0xfff3c0,dash:0,edge:2}};
 const lines=[],cables=[],pylons=[],lineHits=[];
 const resample=(poly,step)=>{const o=[];for(let i=0;i<poly.length-1;i++){const[x1,z1]=poly[i],[x2,z2]=poly[i+1],n=Math.max(1,Math.ceil(Math.hypot(x2-x1,z2-z1)/step));for(let k=0;k<n;k++)o.push([x1+(x2-x1)*k/n,z1+(z2-z1)*k/n])}o.push(poly[poly.length-1]);return o};
 function tubePart(pts,style,r,minPx,owner){if(style==='ss'){r*=.6;minPx*=1.6}if(style==='ug')minPx*=1.5;
@@ -6552,8 +6559,8 @@ function route(poly,mode,r,minPx,owner){
   const P3=[];pts.forEach(([x,z],i)=>{P3.push([x,ys[i],z]);if(isLand(x,z)&&!onPlot(x,z)){const[px,pz]=pts[Math.min(i+1,pts.length-1)],[qx,qz]=pts[Math.max(i-1,0)];pylons.push([x,groundY(x,z),z,ys[i]-groundY(x,z),r>.04,Math.atan2(px-qx,pz-qz)])}
    if(i<pts.length-1){const[x2,z2]=pts[i+1];P3.push([(x+x2)/2,(ys[i]+ys[i+1])/2-.22,(z+z2)/2])}});
   const T=tubePart(P3,'oh',r,minPx,owner);T.g.dispose();T.g=ohTube(pts,ys,r>.04);return[T]}
- const near=gkUnder.length&&resample(poly,.15).some(([x,z])=>gkUnder.some(f=>f(x,z))),pts=resample(poly,mode==='ug'||near?.15:.6),parts=[];let run=[],cur=null;
- const y=(x,z,land)=>land?Math.max(groundY(x,z),groundY(x+.07,z),groundY(x-.07,z),groundY(x,z+.07),groundY(x,z-.07))+(gkUnder.some(f=>f(x,z))?-.08:.04):Math.min(groundY(x,z)+.03,-.06);
+ const pts=resample(poly,.15),parts=[];let run=[],cur=null;
+ const y=(x,z,land)=>land?Math.max(0,groundY(x,z),groundY(x+.07,z),groundY(x-.07,z),groundY(x,z+.07),groundY(x,z-.07))+(gkUnder.some(f=>f(x,z))?-.08:.04):Math.min(groundY(x,z)+.03,-.06);
  pts.forEach(([x,z],i)=>{const land=mode==='ug'||isLand(x,z),st=land?'ug':'ss';
   if(cur&&st!==cur){run.push([x,y(x,z,cur==='ug'),z]);if(run.length>1)parts.push(tubePart(run,cur,r,minPx,owner));run=[]}
   cur=st;run.push([x,y(x,z,land),z])});
@@ -7138,7 +7145,7 @@ function buildLite(){const cv=LITE.cv=$('lite');LITE.cx=cv.getContext('2d');
 
 /* ---------- labels: few, zoom-aware, never overlapping ---------- */
 const labelsEl=$('labels'),labels=[];
-const APPVER='0.20.0-rc.8';   // the release number, shown in the menu and About; matches CHANGELOG.md
+const APPVER='0.20.0-rc.9';   // the release number, shown in the menu and About; matches CHANGELOG.md
 let LBLF=null,FOGX=0;   // when set (by the journey), decides which labels show
 function addLabel(text,cls,pos,prio,show){const el=document.createElement('div');el.className='lb '+cls;el.textContent=text;labelsEl.appendChild(el);const L={el,pos,prio,show,vis:false,w:0,h:0,text,cls};labels.push(L);return L}
 const v3=new THREE.Vector3(),placed=[];

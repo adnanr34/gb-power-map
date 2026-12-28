@@ -29,4 +29,9 @@ let zz;const set=on=>E(on=>{const c=document.getElementById('cbT');c.checked=on;
  await p.go(3,0,'sol');const s=await E(()=>[__W().MACH.site.cl,__W().MACH.site.out]),t=await txt();ok('an area’s solar farms aren’t called one site',!s[0]||/group/.test(t),t);
  // changing colours leaves a half-typed town alone
  await p.go(0,0);await E(()=>{document.getElementById('townQ').value='Shef'});await set(true);await p.waitForTimeout(200);ok('a half-typed town stays',await E(()=>document.getElementById('townQ').value)==='Shef');await set(false);
+ // cables stand out from their dark edge with each kind of colour blindness. Orange and yellow can look alike, so stripes, not colour, tell buried cables from undersea ones
+ {const Y=await E(()=>['ug','ss'].map(k=>{const s=__W().STYLE[k];return{c:'#'+s.c.toString(16).padStart(6,'0'),dash:s.dash,edge:s.edge}})),bad=[];if(!Y.every(s=>s.edge))bad.push('no dark edge');if(!Y[0].dash||Y[1].dash)bad.push('same pattern');
+  for(const n in M){const L=c=>lab(c,M[n]),far=(a,b)=>{const p=L(a),q=L(b);return Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2])};for(const s of Y)if(L(s.c)[0]-L('#0d1f2e')[0]<45)bad.push(n+' '+s.c+' on its edge');if(far(Y[0].c,'#fff7db')<20)bad.push(n+' stripes')}ok('cables stand out for colour-blind visitors',!bad.length,bad.join())}
+ // cables are wide on the main map and slim while the journey lights up lines, then wide again
+ {const U=()=>E(()=>__W().U_SLIM.value);await p.go(4);const a=await U();await E(()=>__W().tourEnd());await p.waitForTimeout(1500);const b=await U();ok('cables go slim for the journey and come back',lite||a===1&&b===0,a+' '+b)}
  ok('errors',!p.errs.length,p.errs.join('|'));console.log(T,'failures',p.fails());await p.end();process.exit(p.fails()?1:0)})();
