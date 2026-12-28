@@ -1,0 +1,73 @@
+diff --git a/src/parts/explore.js b/src/parts/explore.js
+index 4b5b327..d1201a3 100644
+--- a/src/parts/explore.js
++++ b/src/parts/explore.js
+@@ -143,23 +143,27 @@ function fitReplaySite(){
+  if(!s||s.x===undefined||tourOpen()||$('rp').hidden||!card.offsetWidth||card.classList.contains('reading'))return;
+  if(innerWidth>700&&innerHeight>500)return;
+  if(!LITE.on&&tween){queueReplayFit();return}
+- const top=$('hud').getBoundingClientRect().bottom,bottom=card.getBoundingClientRect().top;
++ const side=getComputedStyle(card).getPropertyValue('--side-replay').trim()==='1';
++ const bar=$('bar').getBoundingClientRect();
++ const top=$('hud').getBoundingClientRect().bottom,bottom=side?bar.top:card.getBoundingClientRect().top;
++ const mid=side?bar.left+bar.width/2:innerWidth/2;
+  if(bottom<=top)return;
+  const height=selRing.position.y;
+  const [x,y]=tXY([s.x,height,s.z]);
+  const margin=Math.min(48,(bottom-top)/2);
+- if(y>=top+margin&&y<=bottom-margin&&x>=20&&x<=innerWidth-20)return;
++ const fitsX=side?Math.abs(x-mid)<=Math.max(24,bar.width/2-104):x>=20&&x<=innerWidth-20;
++ if(y>=top+margin&&y<=bottom-margin&&fitsX)return;
+  const aim=(top+bottom)/2;
+  if(LITE.on){
+   rememberMap();
+-  LITE.V.x=s.x;LITE.V.z=s.z+(LITE.cv.clientHeight/2-aim)/LITE.V.s;
++  LITE.V.x=s.x+(LITE.cv.clientWidth/2-mid)/LITE.V.s;LITE.V.z=s.z+(LITE.cv.clientHeight/2-aim)/LITE.V.s;
+   liteClamp();LITE.dirty=true;pinKey='';
+   return;
+  }
+  // Translate the camera and target equally. Intersect the desired screen ray
+  // with the plane of the selection ring so that angle and zoom stay fixed.
+  const ray=new THREE.Raycaster();
+- ray.setFromCamera({x:0,y:1-2*aim/innerHeight},camera);
++ ray.setFromCamera({x:2*mid/innerWidth-1,y:1-2*aim/innerHeight},camera);
+  const hit=ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),-height),new THREE.Vector3());
+  if(!hit)return;
+  const target=controls.target.clone();
+diff --git a/src/parts/head.html b/src/parts/head.html
+index 5d5a301..657b9c7 100644
+--- a/src/parts/head.html
++++ b/src/parts/head.html
+@@ -451,6 +451,32 @@ body:not(.touring):has(#card:not([hidden])) #rp :is(#replayTitle,#rpPlay,#rpLive
+ body:not(.touring):has(#card:not([hidden])) #rp #rpTime{grid-area:time;font-size:13px;white-space:nowrap}
+ body:not(.touring):has(#card:not([hidden])) #rp #rpTrack{grid-area:track;min-width:0}
+ body:not(.touring):has(#card:not([hidden])) #rp #fullReplay{display:block;grid-area:more;background:#154640;color:white;font-weight:700;font-size:14px;border-radius:24px;height:44px;padding:0 12px}
++/* Short landscape replay: keep the timeline alongside the place card. */
++@media (orientation:landscape) and (min-width:540px) and (max-height:500px){
++ body:not(.touring):has(#rp:not([hidden])):has(#energy[hidden]):has(#card:not([hidden])){
++  --side:clamp(238px,33vw,292px);
++  --edge:max(10px,env(safe-area-inset-right));
++  --start:max(10px,env(safe-area-inset-left));
++  --rail:calc(var(--edge) + var(--side) + 10px);
++  --span:calc(100% - var(--rail) - var(--start))
++ }
++ body:not(.touring):has(#rp:not([hidden])):has(#energy[hidden]):has(#card:not([hidden])) #card{
++  --side-replay:1;left:auto;right:var(--edge);bottom:var(--gap);width:var(--side);
++  max-height:calc(100dvh - var(--gap) - max(12px,env(safe-area-inset-top)));padding:14px
++ }
++ body:not(.touring):has(#rp:not([hidden])):has(#energy[hidden]):has(#card:not([hidden])) #hud{
++  left:var(--start);right:var(--rail);width:min(430px,var(--span))
++ }
++ body:not(.touring):has(#card:not([hidden])) #bar:has(#rp:not([hidden])):has(#energy[hidden]){
++  left:var(--start);right:var(--rail);width:min(570px,var(--span));padding:6px 9px
++ }
++ body:not(.touring):has(#rp:not([hidden])) #card #siteSummary{display:block;min-height:0}
++ body:not(.touring):has(#rp:not([hidden])) #card #siteLabel>div{padding-right:28px}
++ body:not(.touring):has(#rp:not([hidden])) #card.reading #siteLabel>div{margin-top:30px;padding:0}
++ body:not(.touring):has(#rp:not([hidden])) #card #siteSummary .bActions{min-width:0;margin:12px 0 0;gap:6px;flex-wrap:wrap}
++ body:not(.touring):has(#rp:not([hidden])) #card .bActions button{padding:6px 9px;min-height:44px;font-size:.88rem}
++ body:not(.touring):has(#card:not([hidden])) #rp #rpTime{grid-area:time}
++}
+ </style></head>
+ <body>
+ <a href="#tv" class="skip" id="tvSkip">Skip to a text view of the data</a>

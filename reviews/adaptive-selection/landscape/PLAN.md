@@ -1,0 +1,8 @@
+# Landscape replay · 41 and 64 · frozen regression plan
+
+Owner authorised one isolated landscape replay pass after local 1ae8675165f78d0fd3d71d3ecd5eb24d85d78170. No other changes. Clean rc.4 0e6a9d040dddecfe9914c0f1b22d59edc8f5338b exports with one standalone patch each from framing (A) or landscape (B). Rebuild using python src/tools/build.py. A reproduced byte identically. SHA256 below.
+
+Unscored repeat diagnostic only. Use existing exposed Midlands solar scenario from the framing study, excluded from new trials. Same lab/replay/study, clock, replay fixture, layers, distance 69 polar .75 and capture method as [prior method](../framing/METHOD.md). Touch in emulated mobile Chromium with reduced motion at DPR 1. A then B in each mode. Run SwiftShader Low and WebGL disabled in parallel. Fresh output directories. 844×390 direct Escape. 320×568 and 390×844 select and rotate to landscape, details and back, ArrowRight then rotate back. ArrowLeft and Close or Replay ↑. Compare central clearance, lateral space, card, selected position, angle, zoom, readability, time and focus restoration. Record every start. Retain failures. Stop at matrix end. If a problem appears freeze corrections or additional diagnostics separately. No physical, timing, accuracy, release or desktop conclusions.
+ee2487676ea1aeb6e42c33fa0ee97757509f98d4ccbfb7f5f7a95aba66eaaa00  ../../framing/index.html
+79eaab6efc8c820d948f4e142bb20bf7cbaea30d37eb46052c7dca1bfece6188  ../../landscape/index.html
+ac35fa6211c68cffbdfb7512c154b56dbfc4ced351db38d7339daa6edee1febe  ../../evidence/reviews/adaptive-selection/landscape/standalone.patch
