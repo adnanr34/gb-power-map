@@ -359,7 +359,7 @@ gkStation('severn','Severn Power',{
 // Keadby: the old station east with its steel-framed chimneys, Keadby 2 west with one silver chimney, long cooling rows, and the canal in front
 gkStation('keadby','Keadby 1 & 2',{
  col:{pale:0xe4e4dc,mid:0xd6d7cf,trim:0xf0efe6,cream:0xe9e6d8,roof:0xc6cac8,blue:0x9fb0b8,blueD:0x5e6f78,blueL:0xc6d0d4,hood:0xb7c2c7},
- Y:.362,bank:1,wires:1,box:[-1290,1290,-1180,1180],water:[[-1020,1290,890,1050]],
+ Y:.362,bank:1,wires:1,facets:[-1000,1000,-900,880],box:[-1290,1290,-1180,1180],water:[[-1020,1290,890,1050]],
  edge:[[-960,-480],[-250,-520],[0,-810],[640,-810],[870,-560],[870,235],[700,262],[680,610],[-960,640]],
  roads:[[42,[-1290,560],[-840,560],[610,560]],[36,[-640,560],[-640,-400],[610,-400],[610,560]],[30,[-90,-400],[-90,560]]],
  paint(c,b){b.soft('rgba(120,140,72,.95)',30,()=>c.fillRect(-1290,770,2580,110));b.soft('rgba(150,136,96,.7)',50,()=>c.fillRect(-1250,-1120,2500,170))},
@@ -422,7 +422,7 @@ gkStation('humber','South Humber, Immingham & Killingholme',{
 const WBU=[-770,-480,-190];
 gkStation('westburton','West Burton & Cottam',{
  col:{pale:0xe2e5e4,mid:0xd2d7d7,trim:0xf0f1ee,cream:0xe6e4da,roof:0xc9cecd,blue:0x9fb6c2,blueD:0x5b7584,blueL:0xc4d2d9,hood:0xb2c3cc},
- Y:.5,bank:1,wires:1,box:[-1290,1290,-1180,1180],water:[[-1290,1290,950,1120]],
+ Y:.5,bank:1,wires:1,facets:[-1000,1000,-900,930],box:[-1290,1290,-1180,1180],water:[[-1290,1290,950,1120]],
  edge:[[-980,-720],[900,-720],[980,-560],[980,600],[-980,600]],lawn:[[60,-30,110,1080]],
  roads:[[42,[-1290,545],[-940,545],[920,545]],[34,[-930,545],[-930,-640],[-30,-640],[-30,545]],[34,[150,545],[150,-640],[910,-640],[910,545]]],
  paint(c,b){b.soft('rgba(118,144,72,.95)',30,()=>c.fillRect(-1290,810,2580,130));b.soft('rgba(206,186,84,.75)',50,()=>c.fillRect(-1250,-1130,1500,250))},
@@ -455,7 +455,7 @@ gkStation('westburton','West Burton & Cottam',{
 // Spalding's long white hall with two dark chimneys and a big raised cooler, and Sutton Bridge with its red-framed boilers beside the River Nene
 gkStation('spalding','Spalding & Sutton Bridge',{
  col:{pale:0xdfe5e8,mid:0xc2d0d6,trim:0xf0f1ee,cream:0xe8e2cf,roof:0xd9dddb,blue:0x84b2c4,blueD:0x487c92,blueL:0xb4d2dc,hood:0x8fbccd},
- Y:.42,bank:1,wires:1,box:[-1290,1290,-1180,1180],water:[[-1290,1290,950,1115]],
+ Y:.42,bank:1,wires:1,facets:[-1000,1000,-900,930],box:[-1290,1290,-1180,1180],water:[[-1290,1290,950,1115]],
  edge:[[-980,-800],[640,-800],[930,-520],[980,-300],[980,596],[-980,596]],lawn:[[-90,-60,110,1180]],
  roads:[[42,[-1290,545],[-940,545],[920,545]],[34,[-930,545],[-930,-740],[-180,-740],[-180,545]],[34,[0,545],[0,-740],[600,-740],[860,-500],[920,-260],[920,545]]],
  paint(c,b){b.soft('rgba(118,144,72,.95)',30,()=>c.fillRect(-1290,810,2580,130));b.soft('rgba(134,104,74,.75)',40,()=>c.fillRect(-1250,-1130,2500,190))},
@@ -479,12 +479,12 @@ gkStation('spalding','Spalding & Sutton Bridge',{
   if(!lv){gkReeds(K,50,-1200,1200,900,945,[0x8f9b58,0xb0a468,0x7d8f52]);gkReeds(K,36,-1200,1200,1120,1160,[0x8f9b58,0xb0a468,0x7d8f52])}
   gkRow(K,lv,[[-90,-690],[-90,470]],1.8,50,15100,.7);gkRow(K,lv,[[-1070,-660],[-1070,460]],1.2,50,15300,.65);gkRow(K,lv,[[1070,-560],[1070,520]],1.2,50,15500,.65);gkRow(K,lv,[[-880,700],[860,700]],1.1,60,15700,.55)}});
 
-// Damhead Creek's long hall, two silver boilers and dark grey cooler on legs, and Medway's grey hall with a slate foot behind its switchyard. The map turns this plot half round, so the low parts are on the -z side, which faces south
+// Damhead Creek's long hall, two silver boilers and dark grey cooler on legs, and Medway's grey hall with a slate foot behind its switchyard. `half` turns this plot round, so the low parts, on the -z side, face south
 gkStation('damhead','Damhead Creek & Medway',{
  col:{pale:0xd3d8d9,mid:0xbcc4c6,trim:0xe9ebea,cream:0xe6e4da,roof:0xc3c9ca,blue:0x8fa3b2,blueD:0x55697a,blueL:0xbccad4,hood:0xe6e9e8},
- Y:.48,bank:2,wires:1,box:[-1290,1290,-1180,1140],
- edge:[[-960,-700],[500,-700],[960,-620],[960,590],[-960,590]],lawn:[[0,-70,110,1100]],
- roads:[[42,[-1290,-630],[-900,-630],[480,-630],[890,-560]],[34,[-910,-630],[-910,535],[-90,535],[-90,-630]],[34,[90,-630],[90,535],[910,535],[910,-560]]],
+ Y:.48,half:1,bank:2,wires:1,box:[-1290,1290,-1180,1140],
+ edge:[[-960,-700],[960,-700],[960,590],[-960,590]],lawn:[[0,-70,110,1100]],
+ roads:[[42,[-1290,-630],[-900,-630],[900,-630]],[34,[-910,-630],[-910,535],[-90,535],[-90,-630]],[34,[90,-630],[90,535],[910,535],[910,-630]]],
  paint(c,b){b.soft('rgba(150,150,96,.7)',60,()=>c.fillRect(-1250,-1050,2500,190))},
  stacks:[[-640,50,1071,46],[-400,50,1071,46],[330,40,929,48],[620,40,929,48]],trees:[[-1050,-400],[-1050,200],[0,-450],[0,300],[1050,-300],[1050,300],[-500,-800]],
  solids:[[-510,300,680,200,300,0xd3d8d9],[-640,80,150,210,360,0xb9c2c5],[-400,80,150,210,360,0xb9c2c5],[-520,-330,500,400,330,0x5f676b],[480,310,640,200,340,0xd3d8d9],[330,70,170,220,330,0xe6e9e8],[620,70,170,220,330,0xe6e9e8],[820,-20,110,330,130,0xc9ccc6],[-190,-150,110,90,84],[190,-150,90,130,74]],
@@ -501,7 +501,7 @@ gkStation('damhead','Damhead Creek & Medway',{
   K.turn(480,310,0,()=>{if(!lv){K.wall(0,0,640,200,6,0,[[26,0x4f5f6d],[120,0x71828f],[336,0xdde1e1]]);K.block(0,332,0,646,9,206,C.trim,2,6,3)}if(lv===1){for(const s of[-1,1])K.panes(0,230,s*100.6,560,24,18,1,'z',111+s,s*.7);K.wash(0,30,106,580,230)}});
   for(const x of[330,620])K.turn(x,70,0,()=>{gkHouse(K,lv,{w:170,d:220,h:330,H:929,r:48,cz:-30,bands:M,seed:x+2100,tone:[0xdadfde,0xe7eae9]});if(lv===1)for(let i=0;i<8;i++)for(const s of[-1,1])K.bar(0,130+i*22,s*112,150,9,8,0xf0f2f1)});
   K.turn(820,-20,Math.PI/2,()=>gkFans(K,lv,{L:330,d:110,h:130,n:4,body:0x5c6467,frame:0xc9ccc6,fan:0xb3b7b2}));gkYard(K,lv,480,-300,620,250,5,2);for(const x of[380,560])K.turn(x,-110,Math.PI,()=>gkTrafo(K,lv,{w:88}));
-  gkOffice(K,lv,190,-150,90,130,2,C.cream);gkCars(K,lv,340,-560,8);for(const z of[-390,-310])K.turn(-190,z,0,()=>gkTank(K,lv,{r:30,h:90}));
+  gkOffice(K,lv,190,-150,90,130,2,C.cream);gkCars(K,lv,480,-560,8);for(const z of[-390,-310])K.turn(-190,z,0,()=>gkTank(K,lv,{r:30,h:90}));
   gkRow(K,lv,[[0,-590],[0,450]],1.8,50,16100,.7);gkRow(K,lv,[[-1050,-560],[-1050,460]],1.2,50,16300,.65);gkRow(K,lv,[[1050,-560],[1050,460]],1.2,50,16500,.65);gkRow(K,lv,[[-880,-790],[880,-790]],1.1,60,16700,.55)}});
 
 // The Lea Valley: Rye House's three silver chimneys on yellow frames above a cream hall, a white cooler with blue pipes, and Enfield's single chimney beside a two-tone block

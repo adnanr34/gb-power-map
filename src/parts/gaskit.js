@@ -231,7 +231,7 @@ function gkLand(g,x,z,sc,{Y,sea,out,fade,clear,keep,facets,apron}){
 // ---------- a station from its layout ----------
 // D (see gassites.js): col colours; Y height of the ground; pad how far the yard stands above it, inside `edge`; rise extra ground
 // such as a bank; shore [first, last, axis, step] where the beach runs down into the sea, and how far inland it steps along its length; water; box the painted sheet; yard, roads, paint; solids [x, z, w, d, h, colour, angle]; stacks [x, z, height, radius];
-// lights; and draw(K, lv), called once for each level of detail
+// half turns the plot half round; lights; and draw(K, lv), called once for each level of detail
 const GK={},gkUnder=[];// gkUnder: is a place inside one of these yards, or under its beach or water? Cables are out of sight there
 const gkTint=(D,f)=>{const was={...GKC};Object.assign(GKC,D.col);try{return f()}finally{Object.assign(GKC,was)}};
 // how far down the beach a place is, then its height above the sea there, or nothing where there is no beach
@@ -241,8 +241,9 @@ const gkBeach=(D,f)=>(x,z)=>{if(!D.shore)return;const[a,b,k]=D.shore,t=gkShoreAt
 const gkSolid=D=>D.solids.flatMap(([x,z,w,d,h,c,a])=>{if(!a)return[[x,z,w,d,h]];const q=Math.min(w,d),L=Math.max(w,d)-q,n=1+Math.ceil(L/q),[u,v]=w>d?[Math.cos(a),-Math.sin(a)]:[Math.sin(a),Math.cos(a)];return Array.from({length:n},(_,i)=>{const t=n>1?(i/(n-1)-.5)*L:0;return[x+u*t,z+v*t,q*.8,q*.8,h]})});
 const gkRise=D=>(x,z)=>{const[i,d]=gkEdge(D.edge,x,z);return(D.pad&&i?D.pad*Math.min(1,d/14):0)+(D.rise?D.rise(x,z,i,d):0)};
 function gkSimple(D,g,x,z,sc,em){return gkTint(D,()=>{
+ if(D.half)g.rotation.y+=Math.PI;
  const f=sc/1000,U=v=>v*f,p=D.pad||0,B=gkBeach(D,f),cut=gkBeach({...D,shore:D.shore&&D.shore.slice(0,3)},f)/* the land's points are coarse, so a step there would lower the yard */,m=c=>gkMat[c]=gkMat[c]||toy(c);
- gkLand(g,x,z,sc,{Y:D.Y,apron:.3,sea:(u,v)=>{if(D.water&&D.water.some(([a,b,c,e])=>u>a-200&&u<b+200&&v>c-200&&v<e+60))return D.Y-.02;const b=cut(u,v);if(b!==undefined&&(D.shore[2]?u:v)<1900)return Math.min(D.Y,b*f-p*f)-.05*clamp(((D.shore[2]?u:v)-D.shore[0])/250,0,1)},out:(u,v)=>Math.hypot(Math.max(0,Math.abs(u)-1080),Math.max(0,Math.abs(v)-980)),fade:D.fade||420,clear:(u,v)=>{const[i,d]=gkEdge(D.edge,u,v);return i||d<60||(B(u,v)!==undefined&&(D.shore[2]?u:v)<1700)||(D.water&&D.water.some(([a,b,c,e])=>u>a-50&&u<b+50&&v>c-50&&v<e+50))},keep:[-1200,1200,-1150,1100],facets:[-1000,1000,-900,900]});
+ gkLand(g,x,z,sc,{Y:D.Y,apron:.3,sea:(u,v)=>{if(D.water&&D.water.some(([a,b,c,e])=>u>a-200&&u<b+200&&v>c-200&&v<e+60))return D.Y-.02;const b=cut(u,v);if(b!==undefined&&(D.shore[2]?u:v)<1900)return Math.min(D.Y,b*f-p*f)-.05*clamp(((D.shore[2]?u:v)-D.shore[0])/250,0,1)},out:(u,v)=>Math.hypot(Math.max(0,Math.abs(u)-1080),Math.max(0,Math.abs(v)-980)),fade:D.fade||420,clear:(u,v)=>{const[i,d]=gkEdge(D.edge,u,v);return i||d<60||(B(u,v)!==undefined&&(D.shore[2]?u:v)<1700)||(D.water&&D.water.some(([a,b,c,e])=>u>a-50&&u<b+50&&v>c-50&&v<e+50))},keep:[-1200,1200,-1150,1100],facets:D.facets||[-1000,1000,-900,900]});
  const ca=Math.cos(g.rotation.y),sa=Math.sin(g.rotation.y);gkUnder.push((px,pz)=>{const a=(px-x)/f,b=(pz-z)/f,u=a*ca-b*sa,v=b*ca+a*sa;return gkEdge(D.edge,u,v)[0]||B(u,v)!==undefined&&gkShoreAt(D,u,v)<D.shore[1]||!!D.water&&D.water.some(([a,b,c,e])=>u>a&&u<b&&v>c-40&&v<e+1)});
  g.position.y=D.Y+U(p)-.0305;g.userData.n0=g.children.length;
  const s=new THREE.Shape(D.edge.map(([a,b])=>new THREE.Vector2(U(a),-U(b))));g.add(mesh(new THREE.ExtrudeGeometry(s,{depth:U(p+12),bevelEnabled:false}).rotateX(-Math.PI/2),SM.conc2,0,.0306-U(p+12),0,false));
@@ -250,7 +251,7 @@ function gkSimple(D,g,x,z,sc,em){return gkTint(D,()=>{
  for(const[a,b,H,r,n]of D.stacks){stack(g,SM.white,U(a),.03,U(b),U(r),U(H),1,SACC.gas);for(let i=0;i<(n||1);i++)em(U(a),U(H)+.03,U(b),.35)}
  for(const[a,b,r,t,H,c]of D.tall||[])g.add(mesh(cyl(U(t),U(r),U(H-c),16),SM.conc,U(a),.03,U(b)),mesh(cyl(U(t)+.001,U(t)+.001,U(c),16),SM.dark,U(a),.03+U(H-c),U(b)));
  trees(g,D.trees.map(([a,b])=>[U(a),U(b)]),sc);return U(Math.max(...D.stacks.concat(D.tall||[]).map(q=>q[q.length>5?4:2])))})}
-const gkMat={};
+const gkMat={};const GK_CAST=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false});
 function gkPaint(D){
  const[x0,x1,z0,z1]=D.box,W=x1-x0,H=z1-z0,N=Q.lvl>=2?640:1280,q=N/W,cv=document.createElement('canvas'),R=siteRnd;cv.width=N;cv.height=Math.round(H*q);
  const c=paintLater(cv);c.setTransform(q,0,0,q,-x0*q,-z0*q);c.lineCap=c.lineJoin='round';const b=siteBrush(c,q),Y=D.yard||D.edge,line=(P,w,col)=>{b.line(P,50);b.stroke(col,w)};
@@ -286,7 +287,10 @@ async function gkPrepare(s,parts,D){
  await stepRest();const paint=gkPaint(D),painted=paintAll();await stepRest();
  const g=siteGroup(p,s.name+' site'),[x0,x1,z0,z1]=D.box,ground=new THREE.Mesh(siteSheet(D.bank?(x,z)=>{const y=p.land(x,z),e=D.bank>1?Math.max(...[[48,0],[-48,0],[0,48],[0,-48]].map(([a,b])=>p.land(x+a,z+b))):y;return y+clamp(Math.max(-y*.5,e-y),0,D.bank>1?24:8)}/* where a steep bank starts, the hillside would poke through; 2 for a sharper one */:p.land,x0,z0,x1-x0,z1-z0,D.fine||54,D.fine||50,3,y=>y<p.sea-(D.shore&&D.shore[3]?66:30)),paint);ground.receiveShadow=true;ground.renderOrder=-2;g.add(ground);
  for(const[a,b,c,e]of D.water||[]){const G=siteSheet(()=>p.sea+D.Y/f,a,c,b-a,e-c,24,24,4),P=G.attributes.position,A=[],L=Math.max(b-a,e-c);for(let i=0;i<P.count;i++){const t=b-a>e-c?(P.getX(i)-a)/L:(P.getZ(i)-c)/L;A.push(1,1,1,gkEase(clamp(Math.min(t,1-t)*7,0,1)))}G.setAttribute('color',new THREE.Float32BufferAttribute(A,4));const w=new THREE.Mesh(G,gkWater());w.receiveShadow=true;w.renderOrder=-1;w.name='water';g.add(w)}
- const near=new THREE.Group(),far=new THREE.Group();far.visible=false;g.add(near,far);await siteLayer(p,near,layer(0),true);await siteLayer(p,far,K=>gkTint(D,()=>gkFar(K,D)),true);await painted;p.swap=[near,far,34];if(D.water)p.tick=()=>gkWater().color.setHex(0x2f86ad).multiplyScalar(1-.72*U_NIGHT.value);HEROS.meshes.push(...g.children.filter(o=>o.isMesh),...near.children,...far.children);
+ const near=new THREE.Group(),far=new THREE.Group();far.visible=false;g.add(near,far);await siteLayer(p,near,layer(0),true);await siteLayer(p,far,K=>gkTint(D,()=>gkFar(K,D)),true);
+ // a phone's shadow picture gives a whole station about 26 dots, too few to tell the detailed shapes from the plain copy, so the plain copy casts the shadow
+ if(innerWidth<700){const c=new THREE.Mesh(far.children[0].geometry,GK_CAST);c.castShadow=true;c.name='shadow';for(const o of[...near.children,...far.children])o.castShadow=false;g.add(c)}
+ await painted;p.swap=[near,far,34];if(D.water)p.tick=()=>gkWater().color.setHex(0x2f86ad).multiplyScalar(1-.72*U_NIGHT.value);HEROS.meshes.push(...g.children.filter(o=>o.isMesh),...near.children,...far.children);
 }
 let gkW=null;const gkWater=()=>gkW=gkW||new THREE.MeshStandardMaterial({color:0x2f86ad,roughness:.22,envMapIntensity:.5,vertexColors:true,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
 function gkStation(key,name,D){GK[name]=D;D.lights=D.lamps.slice(0,7);DRAWN[key]={em:D.stacks.flatMap(([x,z,H,r,n])=>n?[-1,1].map(i=>[x,z+i*r*.46,H]):[[x,z,H]]),lights:D.lights,prepare:(s,parts)=>gkPrepare(s,parts,D)}}

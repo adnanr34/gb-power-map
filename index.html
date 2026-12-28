@@ -1280,7 +1280,7 @@ document.body.classList.toggle('afterDark',startSky==='night'||startSky==='dusk'
   <p><span class="tag t-d">Declared</span> Many large stations show their own figure: the plan they’ve sent the grid operator for this moment, updated when the operator asks them to change. Plans can differ a little from what is actually metered. Batteries are shown the same way: each battery site from its own units, and the national battery figure in the bottom bar from every battery unit Elexon lists (about 145). Elexon’s fuel totals don’t separate batteries, so that figure is a sum of these plans.</p>
   <p><span class="tag t-e">Estimated</span> Other stations share their fuel’s national total in proportion to their size. Rooftop solar is estimated. Regional carbon intensity is NESO’s estimate and forecast, from the Carbon Intensity API. When that service has no national figure, the map shows its own, marked as an estimate: the live mix multiplied by the service’s published carbon factor for each fuel. Links to Norway, Belgium and Denmark are left out because it publishes no factor for them. Tested against 14 days of its past figures, the estimate was usually within about 30 g.</p>
   <p><span class="tag t-x">Modelled</span> Power flowing along each line, and the Scotland–England figure, come from a simplified model of the network, not from measurements.</p>
-  <p><span class="tag t-i">Illustrated</span> Station locations and sizes are approximate (about 2025). Hills are exaggerated about 20 times. Buildings and landmarks are miniatures, not to scale; the gas stations we have redrawn show their real chimneys (the heights at Little Barford, Connah’s Quay and Severn Power are estimates, and Peterhead’s tall one is from a photographer’s note), and on the others the number is a rough guide to size (about one per 420 MW). Smoke and steam grow and fade with each station’s output. Clouds, rain and wind follow current weather at about 25 places, from Open-Meteo, every 15 minutes. Turbines face that wind; how fast they spin follows each farm’s output.</p>
+  <p><span class="tag t-i">Illustrated</span> Station locations and sizes are approximate (about 2025). Hills are exaggerated about 20 times. Buildings and landmarks are miniatures, not to scale; the gas stations show their real chimneys. Where one entry stands for two or more gas stations, the best-known parts of each stand side by side, however far apart they really are. Chimney heights at Little Barford, Connah’s Quay, Severn Power, South Humber Bank, West Burton, Medway and Sutton Bridge are estimates, and Peterhead’s tall one is from a photographer’s note. Smoke and steam grow and fade with each station’s output. Clouds, rain and wind follow current weather at about 25 places, from Open-Meteo, every 15 minutes. Turbines face that wind; how fast they spin follows each farm’s output.</p>
   <p>If the live data can’t be reached, the map shows saved figures instead (refreshed about every half hour) and says how old they are. The other scenarios are made-up situations you can adjust.</p></details>
  <details><summary>Glossary</summary>
   <dl>
@@ -2458,6 +2458,7 @@ PAINT.most=2400;PAINT.least=300;PAINT.soft=300;
 // hand new models to the graphics chip one a frame while they're still out of sight: a stand-in that draws none of its triangles sends the
 // shapes, pictures and shaders over, so that nothing is left to do when the real one is shown
 async function stepWarm(roots){if(CEL.on)celFlag();if(LP.on)lpFlat(true);const out=[],L=[];for(const r of roots)r.traverse(o=>{if(o.isMesh)L.push(o)});
+ for(const{material:m}of L)if((m.isMeshStandardMaterial||m.isMeshBasicMaterial)&&m.fog!==false&&m.blending===THREE.NormalBlending)hfPatch(m);// the same low haze as everything round them, or they stand out in fog
  for(const o of L){const w=new THREE.Mesh(o.geometry,o.material);w.frustumCulled=false;w.castShadow=o.castShadow;w.receiveShadow=o.receiveShadow;w.renderOrder=o.renderOrder;w.userData.warm=1;o.geometry.setDrawRange(0,0);scene.add(w);out.push(w);await stepFrame()}
  await stepFrame();for(const w of out){scene.remove(w);w.geometry.setDrawRange(0,Infinity)}}
 
@@ -3561,7 +3562,7 @@ function gkLand(g,x,z,sc,{Y,sea,out,fade,clear,keep,facets,apron}){
 // ---------- a station from its layout ----------
 // D (see gassites.js): col colours; Y height of the ground; pad how far the yard stands above it, inside `edge`; rise extra ground
 // such as a bank; shore [first, last, axis, step] where the beach runs down into the sea, and how far inland it steps along its length; water; box the painted sheet; yard, roads, paint; solids [x, z, w, d, h, colour, angle]; stacks [x, z, height, radius];
-// lights; and draw(K, lv), called once for each level of detail
+// half turns the plot half round; lights; and draw(K, lv), called once for each level of detail
 const GK={},gkUnder=[];// gkUnder: is a place inside one of these yards, or under its beach or water? Cables are out of sight there
 const gkTint=(D,f)=>{const was={...GKC};Object.assign(GKC,D.col);try{return f()}finally{Object.assign(GKC,was)}};
 // how far down the beach a place is, then its height above the sea there, or nothing where there is no beach
@@ -3571,8 +3572,9 @@ const gkBeach=(D,f)=>(x,z)=>{if(!D.shore)return;const[a,b,k]=D.shore,t=gkShoreAt
 const gkSolid=D=>D.solids.flatMap(([x,z,w,d,h,c,a])=>{if(!a)return[[x,z,w,d,h]];const q=Math.min(w,d),L=Math.max(w,d)-q,n=1+Math.ceil(L/q),[u,v]=w>d?[Math.cos(a),-Math.sin(a)]:[Math.sin(a),Math.cos(a)];return Array.from({length:n},(_,i)=>{const t=n>1?(i/(n-1)-.5)*L:0;return[x+u*t,z+v*t,q*.8,q*.8,h]})});
 const gkRise=D=>(x,z)=>{const[i,d]=gkEdge(D.edge,x,z);return(D.pad&&i?D.pad*Math.min(1,d/14):0)+(D.rise?D.rise(x,z,i,d):0)};
 function gkSimple(D,g,x,z,sc,em){return gkTint(D,()=>{
+ if(D.half)g.rotation.y+=Math.PI;
  const f=sc/1000,U=v=>v*f,p=D.pad||0,B=gkBeach(D,f),cut=gkBeach({...D,shore:D.shore&&D.shore.slice(0,3)},f)/* the land's points are coarse, so a step there would lower the yard */,m=c=>gkMat[c]=gkMat[c]||toy(c);
- gkLand(g,x,z,sc,{Y:D.Y,apron:.3,sea:(u,v)=>{if(D.water&&D.water.some(([a,b,c,e])=>u>a-200&&u<b+200&&v>c-200&&v<e+60))return D.Y-.02;const b=cut(u,v);if(b!==undefined&&(D.shore[2]?u:v)<1900)return Math.min(D.Y,b*f-p*f)-.05*clamp(((D.shore[2]?u:v)-D.shore[0])/250,0,1)},out:(u,v)=>Math.hypot(Math.max(0,Math.abs(u)-1080),Math.max(0,Math.abs(v)-980)),fade:D.fade||420,clear:(u,v)=>{const[i,d]=gkEdge(D.edge,u,v);return i||d<60||(B(u,v)!==undefined&&(D.shore[2]?u:v)<1700)||(D.water&&D.water.some(([a,b,c,e])=>u>a-50&&u<b+50&&v>c-50&&v<e+50))},keep:[-1200,1200,-1150,1100],facets:[-1000,1000,-900,900]});
+ gkLand(g,x,z,sc,{Y:D.Y,apron:.3,sea:(u,v)=>{if(D.water&&D.water.some(([a,b,c,e])=>u>a-200&&u<b+200&&v>c-200&&v<e+60))return D.Y-.02;const b=cut(u,v);if(b!==undefined&&(D.shore[2]?u:v)<1900)return Math.min(D.Y,b*f-p*f)-.05*clamp(((D.shore[2]?u:v)-D.shore[0])/250,0,1)},out:(u,v)=>Math.hypot(Math.max(0,Math.abs(u)-1080),Math.max(0,Math.abs(v)-980)),fade:D.fade||420,clear:(u,v)=>{const[i,d]=gkEdge(D.edge,u,v);return i||d<60||(B(u,v)!==undefined&&(D.shore[2]?u:v)<1700)||(D.water&&D.water.some(([a,b,c,e])=>u>a-50&&u<b+50&&v>c-50&&v<e+50))},keep:[-1200,1200,-1150,1100],facets:D.facets||[-1000,1000,-900,900]});
  const ca=Math.cos(g.rotation.y),sa=Math.sin(g.rotation.y);gkUnder.push((px,pz)=>{const a=(px-x)/f,b=(pz-z)/f,u=a*ca-b*sa,v=b*ca+a*sa;return gkEdge(D.edge,u,v)[0]||B(u,v)!==undefined&&gkShoreAt(D,u,v)<D.shore[1]||!!D.water&&D.water.some(([a,b,c,e])=>u>a&&u<b&&v>c-40&&v<e+1)});
  g.position.y=D.Y+U(p)-.0305;g.userData.n0=g.children.length;
  const s=new THREE.Shape(D.edge.map(([a,b])=>new THREE.Vector2(U(a),-U(b))));g.add(mesh(new THREE.ExtrudeGeometry(s,{depth:U(p+12),bevelEnabled:false}).rotateX(-Math.PI/2),SM.conc2,0,.0306-U(p+12),0,false));
@@ -3580,7 +3582,7 @@ function gkSimple(D,g,x,z,sc,em){return gkTint(D,()=>{
  for(const[a,b,H,r,n]of D.stacks){stack(g,SM.white,U(a),.03,U(b),U(r),U(H),1,SACC.gas);for(let i=0;i<(n||1);i++)em(U(a),U(H)+.03,U(b),.35)}
  for(const[a,b,r,t,H,c]of D.tall||[])g.add(mesh(cyl(U(t),U(r),U(H-c),16),SM.conc,U(a),.03,U(b)),mesh(cyl(U(t)+.001,U(t)+.001,U(c),16),SM.dark,U(a),.03+U(H-c),U(b)));
  trees(g,D.trees.map(([a,b])=>[U(a),U(b)]),sc);return U(Math.max(...D.stacks.concat(D.tall||[]).map(q=>q[q.length>5?4:2])))})}
-const gkMat={};
+const gkMat={};const GK_CAST=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false});
 function gkPaint(D){
  const[x0,x1,z0,z1]=D.box,W=x1-x0,H=z1-z0,N=Q.lvl>=2?640:1280,q=N/W,cv=document.createElement('canvas'),R=siteRnd;cv.width=N;cv.height=Math.round(H*q);
  const c=paintLater(cv);c.setTransform(q,0,0,q,-x0*q,-z0*q);c.lineCap=c.lineJoin='round';const b=siteBrush(c,q),Y=D.yard||D.edge,line=(P,w,col)=>{b.line(P,50);b.stroke(col,w)};
@@ -3616,7 +3618,10 @@ async function gkPrepare(s,parts,D){
  await stepRest();const paint=gkPaint(D),painted=paintAll();await stepRest();
  const g=siteGroup(p,s.name+' site'),[x0,x1,z0,z1]=D.box,ground=new THREE.Mesh(siteSheet(D.bank?(x,z)=>{const y=p.land(x,z),e=D.bank>1?Math.max(...[[48,0],[-48,0],[0,48],[0,-48]].map(([a,b])=>p.land(x+a,z+b))):y;return y+clamp(Math.max(-y*.5,e-y),0,D.bank>1?24:8)}/* where a steep bank starts, the hillside would poke through; 2 for a sharper one */:p.land,x0,z0,x1-x0,z1-z0,D.fine||54,D.fine||50,3,y=>y<p.sea-(D.shore&&D.shore[3]?66:30)),paint);ground.receiveShadow=true;ground.renderOrder=-2;g.add(ground);
  for(const[a,b,c,e]of D.water||[]){const G=siteSheet(()=>p.sea+D.Y/f,a,c,b-a,e-c,24,24,4),P=G.attributes.position,A=[],L=Math.max(b-a,e-c);for(let i=0;i<P.count;i++){const t=b-a>e-c?(P.getX(i)-a)/L:(P.getZ(i)-c)/L;A.push(1,1,1,gkEase(clamp(Math.min(t,1-t)*7,0,1)))}G.setAttribute('color',new THREE.Float32BufferAttribute(A,4));const w=new THREE.Mesh(G,gkWater());w.receiveShadow=true;w.renderOrder=-1;w.name='water';g.add(w)}
- const near=new THREE.Group(),far=new THREE.Group();far.visible=false;g.add(near,far);await siteLayer(p,near,layer(0),true);await siteLayer(p,far,K=>gkTint(D,()=>gkFar(K,D)),true);await painted;p.swap=[near,far,34];if(D.water)p.tick=()=>gkWater().color.setHex(0x2f86ad).multiplyScalar(1-.72*U_NIGHT.value);HEROS.meshes.push(...g.children.filter(o=>o.isMesh),...near.children,...far.children);
+ const near=new THREE.Group(),far=new THREE.Group();far.visible=false;g.add(near,far);await siteLayer(p,near,layer(0),true);await siteLayer(p,far,K=>gkTint(D,()=>gkFar(K,D)),true);
+ // a phone's shadow picture gives a whole station about 26 dots, too few to tell the detailed shapes from the plain copy, so the plain copy casts the shadow
+ if(innerWidth<700){const c=new THREE.Mesh(far.children[0].geometry,GK_CAST);c.castShadow=true;c.name='shadow';for(const o of[...near.children,...far.children])o.castShadow=false;g.add(c)}
+ await painted;p.swap=[near,far,34];if(D.water)p.tick=()=>gkWater().color.setHex(0x2f86ad).multiplyScalar(1-.72*U_NIGHT.value);HEROS.meshes.push(...g.children.filter(o=>o.isMesh),...near.children,...far.children);
 }
 let gkW=null;const gkWater=()=>gkW=gkW||new THREE.MeshStandardMaterial({color:0x2f86ad,roughness:.22,envMapIntensity:.5,vertexColors:true,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
 function gkStation(key,name,D){GK[name]=D;D.lights=D.lamps.slice(0,7);DRAWN[key]={em:D.stacks.flatMap(([x,z,H,r,n])=>n?[-1,1].map(i=>[x,z+i*r*.46,H]):[[x,z,H]]),lights:D.lights,prepare:(s,parts)=>gkPrepare(s,parts,D)}}
@@ -4176,7 +4181,7 @@ gkStation('severn','Severn Power',{
 // Keadby: the old station east with its steel-framed chimneys, Keadby 2 west with one silver chimney, long cooling rows, and the canal in front
 gkStation('keadby','Keadby 1 & 2',{
  col:{pale:0xe4e4dc,mid:0xd6d7cf,trim:0xf0efe6,cream:0xe9e6d8,roof:0xc6cac8,blue:0x9fb0b8,blueD:0x5e6f78,blueL:0xc6d0d4,hood:0xb7c2c7},
- Y:.362,bank:1,wires:1,box:[-1290,1290,-1180,1180],water:[[-1020,1290,890,1050]],
+ Y:.362,bank:1,wires:1,facets:[-1000,1000,-900,880],box:[-1290,1290,-1180,1180],water:[[-1020,1290,890,1050]],
  edge:[[-960,-480],[-250,-520],[0,-810],[640,-810],[870,-560],[870,235],[700,262],[680,610],[-960,640]],
  roads:[[42,[-1290,560],[-840,560],[610,560]],[36,[-640,560],[-640,-400],[610,-400],[610,560]],[30,[-90,-400],[-90,560]]],
  paint(c,b){b.soft('rgba(120,140,72,.95)',30,()=>c.fillRect(-1290,770,2580,110));b.soft('rgba(150,136,96,.7)',50,()=>c.fillRect(-1250,-1120,2500,170))},
@@ -4239,7 +4244,7 @@ gkStation('humber','South Humber, Immingham & Killingholme',{
 const WBU=[-770,-480,-190];
 gkStation('westburton','West Burton & Cottam',{
  col:{pale:0xe2e5e4,mid:0xd2d7d7,trim:0xf0f1ee,cream:0xe6e4da,roof:0xc9cecd,blue:0x9fb6c2,blueD:0x5b7584,blueL:0xc4d2d9,hood:0xb2c3cc},
- Y:.5,bank:1,wires:1,box:[-1290,1290,-1180,1180],water:[[-1290,1290,950,1120]],
+ Y:.5,bank:1,wires:1,facets:[-1000,1000,-900,930],box:[-1290,1290,-1180,1180],water:[[-1290,1290,950,1120]],
  edge:[[-980,-720],[900,-720],[980,-560],[980,600],[-980,600]],lawn:[[60,-30,110,1080]],
  roads:[[42,[-1290,545],[-940,545],[920,545]],[34,[-930,545],[-930,-640],[-30,-640],[-30,545]],[34,[150,545],[150,-640],[910,-640],[910,545]]],
  paint(c,b){b.soft('rgba(118,144,72,.95)',30,()=>c.fillRect(-1290,810,2580,130));b.soft('rgba(206,186,84,.75)',50,()=>c.fillRect(-1250,-1130,1500,250))},
@@ -4272,7 +4277,7 @@ gkStation('westburton','West Burton & Cottam',{
 // Spalding's long white hall with two dark chimneys and a big raised cooler, and Sutton Bridge with its red-framed boilers beside the River Nene
 gkStation('spalding','Spalding & Sutton Bridge',{
  col:{pale:0xdfe5e8,mid:0xc2d0d6,trim:0xf0f1ee,cream:0xe8e2cf,roof:0xd9dddb,blue:0x84b2c4,blueD:0x487c92,blueL:0xb4d2dc,hood:0x8fbccd},
- Y:.42,bank:1,wires:1,box:[-1290,1290,-1180,1180],water:[[-1290,1290,950,1115]],
+ Y:.42,bank:1,wires:1,facets:[-1000,1000,-900,930],box:[-1290,1290,-1180,1180],water:[[-1290,1290,950,1115]],
  edge:[[-980,-800],[640,-800],[930,-520],[980,-300],[980,596],[-980,596]],lawn:[[-90,-60,110,1180]],
  roads:[[42,[-1290,545],[-940,545],[920,545]],[34,[-930,545],[-930,-740],[-180,-740],[-180,545]],[34,[0,545],[0,-740],[600,-740],[860,-500],[920,-260],[920,545]]],
  paint(c,b){b.soft('rgba(118,144,72,.95)',30,()=>c.fillRect(-1290,810,2580,130));b.soft('rgba(134,104,74,.75)',40,()=>c.fillRect(-1250,-1130,2500,190))},
@@ -4296,12 +4301,12 @@ gkStation('spalding','Spalding & Sutton Bridge',{
   if(!lv){gkReeds(K,50,-1200,1200,900,945,[0x8f9b58,0xb0a468,0x7d8f52]);gkReeds(K,36,-1200,1200,1120,1160,[0x8f9b58,0xb0a468,0x7d8f52])}
   gkRow(K,lv,[[-90,-690],[-90,470]],1.8,50,15100,.7);gkRow(K,lv,[[-1070,-660],[-1070,460]],1.2,50,15300,.65);gkRow(K,lv,[[1070,-560],[1070,520]],1.2,50,15500,.65);gkRow(K,lv,[[-880,700],[860,700]],1.1,60,15700,.55)}});
 
-// Damhead Creek's long hall, two silver boilers and dark grey cooler on legs, and Medway's grey hall with a slate foot behind its switchyard. The map turns this plot half round, so the low parts are on the -z side, which faces south
+// Damhead Creek's long hall, two silver boilers and dark grey cooler on legs, and Medway's grey hall with a slate foot behind its switchyard. `half` turns this plot round, so the low parts, on the -z side, face south
 gkStation('damhead','Damhead Creek & Medway',{
  col:{pale:0xd3d8d9,mid:0xbcc4c6,trim:0xe9ebea,cream:0xe6e4da,roof:0xc3c9ca,blue:0x8fa3b2,blueD:0x55697a,blueL:0xbccad4,hood:0xe6e9e8},
- Y:.48,bank:2,wires:1,box:[-1290,1290,-1180,1140],
- edge:[[-960,-700],[500,-700],[960,-620],[960,590],[-960,590]],lawn:[[0,-70,110,1100]],
- roads:[[42,[-1290,-630],[-900,-630],[480,-630],[890,-560]],[34,[-910,-630],[-910,535],[-90,535],[-90,-630]],[34,[90,-630],[90,535],[910,535],[910,-560]]],
+ Y:.48,half:1,bank:2,wires:1,box:[-1290,1290,-1180,1140],
+ edge:[[-960,-700],[960,-700],[960,590],[-960,590]],lawn:[[0,-70,110,1100]],
+ roads:[[42,[-1290,-630],[-900,-630],[900,-630]],[34,[-910,-630],[-910,535],[-90,535],[-90,-630]],[34,[90,-630],[90,535],[910,535],[910,-630]]],
  paint(c,b){b.soft('rgba(150,150,96,.7)',60,()=>c.fillRect(-1250,-1050,2500,190))},
  stacks:[[-640,50,1071,46],[-400,50,1071,46],[330,40,929,48],[620,40,929,48]],trees:[[-1050,-400],[-1050,200],[0,-450],[0,300],[1050,-300],[1050,300],[-500,-800]],
  solids:[[-510,300,680,200,300,0xd3d8d9],[-640,80,150,210,360,0xb9c2c5],[-400,80,150,210,360,0xb9c2c5],[-520,-330,500,400,330,0x5f676b],[480,310,640,200,340,0xd3d8d9],[330,70,170,220,330,0xe6e9e8],[620,70,170,220,330,0xe6e9e8],[820,-20,110,330,130,0xc9ccc6],[-190,-150,110,90,84],[190,-150,90,130,74]],
@@ -4318,7 +4323,7 @@ gkStation('damhead','Damhead Creek & Medway',{
   K.turn(480,310,0,()=>{if(!lv){K.wall(0,0,640,200,6,0,[[26,0x4f5f6d],[120,0x71828f],[336,0xdde1e1]]);K.block(0,332,0,646,9,206,C.trim,2,6,3)}if(lv===1){for(const s of[-1,1])K.panes(0,230,s*100.6,560,24,18,1,'z',111+s,s*.7);K.wash(0,30,106,580,230)}});
   for(const x of[330,620])K.turn(x,70,0,()=>{gkHouse(K,lv,{w:170,d:220,h:330,H:929,r:48,cz:-30,bands:M,seed:x+2100,tone:[0xdadfde,0xe7eae9]});if(lv===1)for(let i=0;i<8;i++)for(const s of[-1,1])K.bar(0,130+i*22,s*112,150,9,8,0xf0f2f1)});
   K.turn(820,-20,Math.PI/2,()=>gkFans(K,lv,{L:330,d:110,h:130,n:4,body:0x5c6467,frame:0xc9ccc6,fan:0xb3b7b2}));gkYard(K,lv,480,-300,620,250,5,2);for(const x of[380,560])K.turn(x,-110,Math.PI,()=>gkTrafo(K,lv,{w:88}));
-  gkOffice(K,lv,190,-150,90,130,2,C.cream);gkCars(K,lv,340,-560,8);for(const z of[-390,-310])K.turn(-190,z,0,()=>gkTank(K,lv,{r:30,h:90}));
+  gkOffice(K,lv,190,-150,90,130,2,C.cream);gkCars(K,lv,480,-560,8);for(const z of[-390,-310])K.turn(-190,z,0,()=>gkTank(K,lv,{r:30,h:90}));
   gkRow(K,lv,[[0,-590],[0,450]],1.8,50,16100,.7);gkRow(K,lv,[[-1050,-560],[-1050,460]],1.2,50,16300,.65);gkRow(K,lv,[[1050,-560],[1050,460]],1.2,50,16500,.65);gkRow(K,lv,[[-880,-790],[880,-790]],1.1,60,16700,.55)}});
 
 // The Lea Valley: Rye House's three silver chimneys on yellow frames above a cream hall, a white cooler with blue pipes, and Enfield's single chimney beside a two-tone block
@@ -7422,7 +7427,8 @@ gl_FragColor = vec4( outgoingLight, diffuseColor.a );`);
  const fl=new THREE.PointLight(0xdfe8ff,0,40,1.6);scene.add(fl);
  const bm=new THREE.MeshBasicMaterial({color:0xf2f6ff,fog:false,transparent:true,opacity:0});
  WX.mesh=im;WX.mat=mat;WX.slots=slots;WX.pr=pr;WX.gm=gm;WX.flash=fl;WX.boltMat=bm;WX.bolt=null;WX.next=3;WX.strike=-1;
- waterPatch(M.sea);scene.traverse(o=>{if(o.isMesh&&o.material&&(o.material.isMeshStandardMaterial||o.material.isMeshBasicMaterial)&&o.material!==mat&&o.material!==bm&&o.material.fog!==false&&o.material.blending===THREE.NormalBlending)hfPatch(o.material)})}
+ waterPatch(M.sea);scene.traverse(o=>{if(o.isMesh&&o.material&&(o.material.isMeshStandardMaterial||o.material.isMeshBasicMaterial)&&o.material!==mat&&o.material!==bm&&o.material.fog!==false&&o.material.blending===THREE.NormalBlending)hfPatch(o.material)});
+ for(const[P]of PALS)P.forEach(hfPatch)}// paints that live in a paint table are on nothing in the scene yet, but the detailed models use them later
 WX.fill={value:1};WX.q=0;let wxFrame=0;
 const _wm=new THREE.Matrix4(),_wq=new THREE.Quaternion(),_wv=new THREE.Vector3(),_ws=new THREE.Vector3(),_wy=new THREE.Vector3(0,1,0),_wc=new THREE.Color(),_wz=new THREE.Matrix4().makeScale(0,0,0);
 let wxTime=0,wxLast=performance.now();const wxMQ=matchMedia('(prefers-reduced-motion: reduce)');let wxReduce=wxMQ.matches;wxMQ.addEventListener?.('change',e=>wxReduce=e.matches);
