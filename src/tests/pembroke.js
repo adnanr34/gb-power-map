@@ -2,7 +2,7 @@
 // node pembroke.js [Staythorpe|Marchwood|Shoreham|Yarmouth|Coryton|Langage|Seabank|Didcot|Saltend|Barford]   the stations drawn by script; Pembroke if none is named
 const assert = require('node:assert/strict');
 const page = require('./page');
-const NAME = (process.argv[2] || 'Pembroke').replace(/^Yarmouth$/, 'Great Yarmouth').replace(/^Didcot$/, 'Didcot B').replace(/^Barford$/, 'Little Barford');
+const NAME = (process.argv[2] || 'Pembroke').replace(/^Yarmouth$/, 'Great Yarmouth').replace(/^Didcot$/, 'Didcot B').replace(/^Barford$/, 'Little Barford').replace(/^Connah$/, "Connah's Quay").replace(/^Severn$/, 'Severn Power');
 // stacks as x, height and z (1000 high is 70 m), the width of the ground picture on low quality
 const WANT = {
  Pembroke: {stacks: [-660,-330,0,330,660].map(x => [x,1000,-610]), ground: 512},
@@ -15,7 +15,11 @@ const WANT = {
  Seabank: {apart: true, stacks: [[-13,929,112],[-13,929,-82],[-25,929,-560]], ground: 640},
  'Didcot B': {apart: true, stacks: [[-239,1214,-330],[-239,1214,-234],[499,1214,-146],[499,1214,-50]], ground: 640},
  Saltend: {apart: true, walled: true, stacks: [-248,32,312].map(x => [x,929,-292]), ground: 640, water: [[-810,-600],[-810,600]], sea: [[1350,-700],[1350,0],[1350,700]]},
- 'Little Barford': {apart: true, stacks: [[442,917,-630],[442,917,-350]], ground: 640, water: [[-1180,-600],[-1180,600]]}
+ 'Little Barford': {apart: true, stacks: [[442,917,-630],[442,917,-350]], ground: 640, water: [[-1180,-600],[-1180,600]]},
+ Peterhead: {apart: true, stacks: [[400,1286,287],[400,1286,403]], ground: 640, sea: [[1500,-700],[1540,0],[1500,700]]},
+ Grain: {apart: true, stacks: [-250,50,350].map(x => [x,1329,-480]), ground: 640, water: [[-600,1000],[600,1000]]},
+ "Connah's Quay": {apart: true, stacks: [-285,-95,95,285].map(u => [Math.round(-30+u*Math.cos(.6)+270*Math.sin(.6)),1143,Math.round(-70-u*Math.sin(.6)+270*Math.cos(.6))]), ground: 640, water: [[-600,-1070],[600,-1070]]},
+ 'Severn Power': {apart: true, stacks: [-195,195].map(v => [Math.round(-12-565*Math.cos(.4)+v*Math.sin(.4)),857,Math.round(-118+565*Math.sin(.4)+v*Math.cos(.4))]), ground: 640, water: [[-600,1000],[600,1000]]}
 }[NAME];
 
 (async () => {
@@ -121,8 +125,15 @@ const WANT = {
     for (let x = -900; x <= 900; x += 150) for (let z = -700; z <= 700; z += 140) if (inside(x, z, D.yard)) yard.push(h([x, z]));
     for (const im of [w.HOUSES[0], w.TOWERS[0]]) for (let i = 0; i < im.count; i++) {im.getMatrixAt(i, m); if (!m.elements[0] && !m.elements[2]) continue; v.setFromMatrixPosition(m); const q = s.group.worldToLocal(v.clone()).multiplyScalar(1/f); if (inside(q.x, q.z)) homes.push([q.x|0, q.z|0])}
     const n = o => {let k = 0; o.traverse(c => {if (c.geometry) k += (c.geometry.index || c.geometry.attributes.position).count/3}); return k};
+    // nothing in the nearest model or the far copy covers the orange band, which shows that a chimney is burning gas: look in at it from 16 sides
+    let seenAt = 0; const hidden = [], ray = new THREE.Raycaster(), V = (x, y, z) => new v.constructor(x*f, y*f, z*f).applyMatrix4(s.group.matrixWorld);
+    g.updateMatrixWorld(true);
+    for (const [x, z, H, r] of D.stacks) for (let i = 0; i < 16; i++) for (const [k, G] of [['near', near], ['far', far]]) if ([H-135, H-119, H-103].every(y => {
+     const a = i*.3927+.1, o = V(x+(r+16)*Math.cos(a), y, z+(r+16)*Math.sin(a)), d = V(x, y, z).sub(o), L = d.length()/(r+16); ray.set(o, d.normalize());
+     const hit = ray.intersectObject(G, true)[0]; const from = hit ? r+16-hit.distance/L : 0; seenAt = Math.max(seenAt, from); return from > r+.8;
+    })) hidden.push(k+' '+[x, z, i].map(Math.round)); // a walkway or a tower's shoulder may cover part of its height
     // the dock or river lies on its bed; `solids` are the shapes that shade the ground and make the far copy
-    return {bump: [Math.min(...yard)-D.Y, Math.max(...yard)-D.Y], bed: (WANT.water||[]).map(q => h(q)-D.Y), sea: (WANT.sea||[]).map(h), homes, crossed, buried, clash, strayed, near: near.visible, far: far.visible, tri: [n(near), n(far)], all: w.TG.gas.children.filter(o => o.name.startsWith(NAME+':')).map(n)};
+    return {bump: [Math.min(...yard)-D.Y, Math.max(...yard)-D.Y], bed: (WANT.water||[]).map(q => h(q)-D.Y), sea: (WANT.sea||[]).map(h), homes, crossed, buried, clash, strayed, hidden, seenAt, near: near.visible, far: far.visible, tri: [n(near), n(far)], all: w.TG.gas.children.filter(o => o.name.startsWith(NAME+':')).map(n)};
    }, [NAME, WANT]);
    console.log(NAME + ' ' + JSON.stringify(site));
    assert.ok(site.bump[0] > -.03 && site.bump[1] < .01, 'the paved yard is level');
@@ -132,6 +143,8 @@ const WANT = {
    assert.deepEqual(site.crossed, [], 'no road runs through a building');
    assert.deepEqual(site.buried, [], 'every building stands inside the fence, clear of any bank');
    assert.deepEqual(site.clash, [], 'no building stands inside another');
+   assert.ok(site.seenAt > 10, 'the look at the orange band found the chimneys');
+   assert.deepEqual(site.hidden, [], 'the orange band shows on every chimney, near and far');
    assert.deepEqual(site.strayed, [], 'the roads stay level and inside the sea wall');
    assert.ok(site.near && !site.far && site.tri[1] < site.tri[0] / 6, 'the plain copy is much lighter');
    const shown = () => p.evaluate(NAME => __W().TG.gas.children.find(g => g.name === NAME+' site').children.filter(c => c.isGroup).map(c => c.visible), NAME);
@@ -142,7 +155,7 @@ const WANT = {
   }
   await p.evaluate(() => __W().setTod('night'));
   await p.waitForFunction(() => __W().nightGrp.gas_hero.visible);
-  assert.equal(await p.evaluate(() => __W().nightGrp.gas_hero.geometry.attributes.position.count), 29); // the red lights of every one: Pembroke has five chimneys, Staythorpe four, Seabank and Saltend three, Marchwood, Coryton and Little Barford two, Didcot B two with two flues each, Langage one with two flues, Shoreham and Great Yarmouth one
+  assert.equal(await p.evaluate(() => __W().nightGrp.gas_hero.geometry.attributes.position.count), 41); // the red lights of every one: Pembroke has five chimneys, Staythorpe four, Seabank and Saltend three, Marchwood, Coryton and Little Barford two, Didcot B two with two flues each, Langage one with two flues, Shoreham and Great Yarmouth one
   await p.click$('[data-t="gas"]');
   await p.waitForFunction(() => !__W().nightGrp.gas_hero.visible);
   assert.ok((await plumes()).every(e => !e.active));

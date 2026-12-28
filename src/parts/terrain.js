@@ -54,11 +54,11 @@ function buildTerrain(){
  const RD=[1.5,6,24,96,480],RS=[4,16,64,64,64],rings=[];let rn=HW*HH;
  for(const s of RS){const R=[];for(let n=0;n<per.length;n+=s)R.push([n,rn++]);rings.push(R)}
  const NV=rn;
- const pos=new Float32Array(NV*3),uv=new Float32Array(NV*2),colA=new Float32Array(NV*3);
+ const pos=new Float32Array(NV*3),uv=new Float32Array(NV*2),colA=new Uint8Array(NV*3),LANDC=[128,148,102],SEAC=[61,128,163];
  for(let j=0;j<HH;j++)for(let i=0;i<HW;i++){const k=j*HW+i,x=HM.x0+i*HST,z=HM.z0+j*HST,y=HY[k];pos.set([x,y,z],k*3);uv.set([i/(HW-1),1-j/(HH-1)],k*2);
-  colA.set(HB[k]>=80?[.5,.58,.4]:[.24,.5,.64],k*3)}
+  colA.set(HB[k]>=80?LANDC:SEAC,k*3)}
  const cx=HM.x0+EX/2,cz=HM.z0+EZ/2;
- rings.forEach((R,q)=>R.forEach(([n,k])=>{const v=per[n],x=pos[v*3],z=pos[v*3+2],dx=x-cx,dz=z-cz,L=Math.hypot(dx,dz);pos.set([x+dx/L*RD[q],pos[v*3+1],z+dz/L*RD[q]],k*3);uv.set([uv[v*2],uv[v*2+1]],k*2);colA.set([.24,.5,.64],k*3)}));
+ rings.forEach((R,q)=>R.forEach(([n,k])=>{const v=per[n],x=pos[v*3],z=pos[v*3+2],dx=x-cx,dz=z-cz,L=Math.hypot(dx,dz);pos.set([x+dx/L*RD[q],pos[v*3+1],z+dz/L*RD[q]],k*3);uv.set([uv[v*2],uv[v*2+1]],k*2);colA.set(SEAC,k*3)}));
  const idx=new Uint32Array((HW-1)*(HH-1)*6+(per.length+2*rings.reduce((a,R)=>a+R.length,0)-rings[rings.length-1].length)*3);let p=0;
  for(let j=0;j<HH-1;j++)for(let i=0;i<HW-1;i++){const a=j*HW+i,b=a+1,c=a+HW,d=c+1;
   if((i+j)&1){idx[p++]=a;idx[p++]=c;idx[p++]=b;idx[p++]=b;idx[p++]=c;idx[p++]=d}else{idx[p++]=a;idx[p++]=c;idx[p++]=d;idx[p++]=a;idx[p++]=d;idx[p++]=b}}
@@ -67,7 +67,7 @@ function buildTerrain(){
   const turn=v=>{idx[p++]=v;idx[p++]=o1;idx[p++]=o0;turned=true};
   while(a<inn.length&&inn[a][0]<n1){const v=inn[a][1],w=inn[(a+1)%inn.length][1];if(!turned&&inn[a][0]>=mid)turn(v);idx[p++]=v;idx[p++]=w;idx[p++]=turned?o1:o0;a++}
   if(!turned)turn(inn[a%inn.length][1])});inn=R}
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2));g.setAttribute('color',new THREE.BufferAttribute(colA,3));g.setIndex(new THREE.BufferAttribute(idx,1));TERG=g;// its shading waits until the stations have shaped their ground (start)
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('uv',new THREE.BufferAttribute(uv,2));g.setAttribute('color',new THREE.BufferAttribute(colA,3,true));g.setIndex(new THREE.BufferAttribute(idx,1));TERG=g;// its shading waits until the stations have shaped their ground (start)
  // shown until the relief textures arrive
  const ter=new THREE.Mesh(g,toy(0xffffff,{vertexColors:true,roughness:.9,envMapIntensity:.1}));ter.receiveShadow=ter.castShadow=true;scene.add(ter);
  const ld=new THREE.TextureLoader(),aniso=renderer.capabilities.getMaxAnisotropy();let got=0;

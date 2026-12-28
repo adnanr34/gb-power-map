@@ -145,7 +145,8 @@ function siteLayout(s,sc){const t=s.t;
  if(t==='bat'){const n=batN(s),cols=Math.ceil(Math.sqrt(n+1)),rows=Math.ceil((n+1)/cols);return{n:cols*rows-1,cols,rows,w:(cols*.46+.08)*sc,d:rows*.31*sc+.22*sc}}
  return null}
 // Hinkley Point C isn't making power yet, so its plot is a little smaller than its size on paper
-const siteScale=s=>Math.min(.4+Math.sqrt(s.mw)/34,1.6)*SIZE.site*(s.status==='closed'?SIZE.closed:1)*(s.name==='Hinkley Point C'?.86:1);
+// `szMw` keeps a station the size it was when its capacity is corrected, so that its neighbours stay where they are
+const sizeMw=s=>s.szMw||s.mw,siteScale=s=>Math.min(.4+Math.sqrt(sizeMw(s))/34,1.6)*SIZE.site*(s.status==='closed'?SIZE.closed:1)*(s.name==='Hinkley Point C'?.86:1);
 // starting point of each site: on the right kind of tile, and coastal plants slid inland
 function siteSpot(s){let[x,z]=P(s.lon,s.lat);const wantSea=s.t==='off',t=tileAt(x,z);
  if(!t||t.land===wantSea){const n=nearestTile(x,z,!wantSea);if(n){x=n.x;z=n.z}}
@@ -176,10 +177,10 @@ function declump(){const S=SITES.filter(s=>siteLayout(s,1)),reach=(s,m)=>{const 
   const far=S.map(s=>reach(s,.05));// plots only shrink during a pass
   for(let i=0;i<S.length;i++)for(let j=i+1;j<S.length;j++){const a=S[i],b=S[j],apart=Math.hypot(b.x0-a.x0,b.z0-a.z0);
    if(apart>8||apart>far[i]+far[j]||!polyHit(sitePoly(a,a.x0,a.z0,a.sc0,.05),sitePoly(b,b.x0,b.z0,b.sc0,.05)))continue;any=true;
-   const dx=b.x0-a.x0,dz=b.z0-a.z0,d=Math.hypot(dx,dz)||1e-3,ux=dx/d,uz=dz/d,st=.06,wa=b.mw/(a.mw+b.mw),wb=1-wa;
+   const dx=b.x0-a.x0,dz=b.z0-a.z0,d=Math.hypot(dx,dz)||1e-3,ux=dx/d,uz=dz/d,st=.06,wa=sizeMw(b)/(sizeMw(a)+sizeMw(b)),wb=1-wa;
    const ax=a.x0-ux*st*wa*2,az=a.z0-uz*st*wa*2,bx=b.x0+ux*st*wb*2,bz=b.z0+uz*st*wb*2,ma=ok(a,ax,az),mb=ok(b,bx,bz);
    if(ma){a.x0=ax;a.z0=az}if(mb){b.x0=bx;b.z0=bz}
-   if(!ma||!mb||it>120){const sm=a.mw<b.mw?a:b;if(sm.sc0>siteScale(sm)*.45)sm.sc0*=.97}}
+   if(!ma||!mb||it>120){const sm=sizeMw(a)<sizeMw(b)?a:b;if(sm.sc0>siteScale(sm)*.45)sm.sc0*=.97}}
   for(const s of S)for(const[cx,cz,cr]of cities){const dx=s.x0-cx,dz=s.z0-cz,d=Math.hypot(dx,dz)||1e-3,need=R(s)+cr*(s.t==='bat'?1:.5);if(d>=need)continue;
    const nx=s.x0+dx/d*.05,nz=s.z0+dz/d*.05;if(ok(s,nx,nz)){s.x0=nx;s.z0=nz;any=true}}
   // town plazas: push a plot out of any plaza it touches (or shrink it a little when it can't move)

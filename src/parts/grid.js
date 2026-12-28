@@ -41,12 +41,20 @@ function pushOut(pts,rs){for(const R of rs){let i=1;while(i<pts.length-1){if(!in
   if((R.x-(x0+x1)/2)*nx+(R.z-(z0+z1)/2)*nz>0){nx=-nx;nz=-nz}
   for(let k=i;k<j;k++){let t=0;while(t<5&&inRect(R,pts[k][0]+nx*t,pts[k][1]+nz*t))t+=.04;pts[k]=[pts[k][0]+nx*t,pts[k][1]+nz*t]}
   i=j}}return pts}
+// Some redrawn stations (`wires` in gassites.js) also keep both cables of a passing line outside their own fence, not only its middle outside a box
+let WY=null;const WIRE_GAP=.22*1.25*SIZE.pylon+.12;
+function wireYards(){return SITES.filter(s=>s.group&&GK[s.name]&&GK[s.name].wires).map(s=>{const f=s.sc/1000,a=s.group.rotation.y,c=Math.cos(a),q=Math.sin(a),E=GK[s.name].edge;
+ // how far outside the fence a point is (less than 0 inside)
+ return(x,z)=>{const dx=x-s.x,dz=z-s.z,[i,d]=gkEdge(E,(dx*c-dz*q)/f,(dx*q+dz*c)/f);return(i?-d:d)*f}})}
+// step points outwards, along the way that leaves the fence soonest, until the line has room
+function wireOut(pts,Y){for(const far of Y)for(let k=1;k<pts.length-1;k++)for(let n=0;n<60;n++){const[x,z]=pts[k],d=far(x,z);if(d>=WIRE_GAP)break;const e=.02,u=far(x+e,z)-far(x-e,z),v=far(x,z+e)-far(x,z-e),L=Math.hypot(u,v)||1;pts[k]=[x+u/L*.04,z+v/L*.04]}return pts}
 function ohPts(poly){if(!PR)PR=plotRects(.25);const[ax,az]=poly[0],[bx,bz]=poly[poly.length-1];
  const core=R=>({...R,hw:R.hw-R.m,hd:R.hd-R.m}),rs=PR.filter(R=>!inRect(core(R),ax,az)&&!inRect(core(R),bx,bz));let pts=resample(poly,.2);
- if(!rs.some(R=>pts.some(([x,z])=>inRect(R,x,z))))return resample(poly,2.4);
+ if(!WY)WY=wireYards();const near=far=>pts.some(([x,z])=>far(x,z)<WIRE_GAP);let Y=WY.filter(far=>far(ax,az)>WIRE_GAP&&far(bx,bz)>WIRE_GAP);
+ if(!rs.some(R=>pts.some(([x,z])=>inRect(R,x,z)))&&!Y.some(near))return resample(poly,2.4);
  for(let pass=0;pass<4;pass++){pushOut(pts,rs);for(let s=0;s<4;s++)pts=pts.map((p,k)=>k===0||k===pts.length-1?p:[(pts[k-1][0]+2*p[0]+pts[k+1][0])/4,(pts[k-1][1]+2*p[1]+pts[k+1][1])/4])}
- pushOut(pts,rs);
- const clear=(a,b)=>{for(let f=.1;f<1;f+=.1){const x=a[0]+(b[0]-a[0])*f,z=a[1]+(b[1]-a[1])*f;for(const R of rs)if(inRect(R,x,z))return false}return true};
+ pushOut(pts,rs);Y=Y.filter(near);if(Y.length)for(let n=0;n<3;n++){wireOut(pts,Y);pts=pts.map((p,k)=>k===0||k===pts.length-1?p:[(pts[k-1][0]+2*p[0]+pts[k+1][0])/4,(pts[k-1][1]+2*p[1]+pts[k+1][1])/4])}wireOut(pts,Y);
+ const clear=(a,b)=>{for(let f=.1;f<1;f+=.1){const x=a[0]+(b[0]-a[0])*f,z=a[1]+(b[1]-a[1])*f;for(const R of rs)if(inRect(R,x,z))return false;for(const far of Y)if(far(x,z)<WIRE_GAP-.03)return false}return true};
  const o=[pts[0]];let e=0;while(e<pts.length-1){let k=e+1;while(k+1<pts.length&&Math.hypot(pts[k+1][0]-pts[e][0],pts[k+1][1]-pts[e][1])<2.4&&clear(pts[e],pts[k+1]))k++;o.push(pts[k]);e=k}
  return o}
 

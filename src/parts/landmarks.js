@@ -544,7 +544,7 @@ async function lmCity(name){const C=LMC[name];if(!C||C.state)return;C.state='loa
 // fetch a detailed city once the camera comes within reach of it
 function lmNear(){for(const n in LMC){const C=LMC[n];if(!C.state&&camera.position.distanceTo(new THREE.Vector3(C.x,C.y,C.z))<C.R+24)lmCity(n)}}
 // hero power stations: their own buildings stay in one small group per site, swapped for a detailed Blender model when the camera comes close
-const HERO={'Drax':'drax','Sizewell B':'sizewell','Hinkley Point C':'hinkley','Pembroke':'pembroke','Dinorwig':'dinorwig','Staythorpe':'staythorpe','Marchwood':'marchwood','Shoreham':'shoreham','Great Yarmouth':'yarmouth','Coryton':'coryton','Langage':'langage','Seabank':'seabank','Didcot B':'didcot','Saltend':'saltend','Little Barford':'barford'},HEROS={state:null,err:null,meshes:[],avi:{}};
+const HERO={'Drax':'drax','Sizewell B':'sizewell','Hinkley Point C':'hinkley','Pembroke':'pembroke','Dinorwig':'dinorwig','Staythorpe':'staythorpe','Marchwood':'marchwood','Shoreham':'shoreham','Great Yarmouth':'yarmouth','Coryton':'coryton','Langage':'langage','Seabank':'seabank','Didcot B':'didcot','Saltend':'saltend','Little Barford':'barford','Peterhead':'peterhead','Grain':'grain',"Connah's Quay":'connah','Severn Power':'severn'},HEROS={state:null,err:null,meshes:[],avi:{}};
 // the hero sites' own buildings join the normal per-type merge; we only note where they sit in it, so they can be flattened away later
 const HEROSET=new Map(),HERORANGES=[];
 function heroPrep(s){s.hero={key:HERO[s.name]};for(const c of s.group.children.slice(s.group.userData.n0||0))c.traverse(o=>{if(o.isMesh&&o.material!==hitMat)HEROSET.set(o,s)})}
@@ -571,6 +571,8 @@ async function heroShow(s,em,p,made){
  const none=new THREE.Matrix4().makeScale(0,0,0);for(const[im,i,o]of BLOB.hero)if(o===s){im.setMatrixAt(i,none);im.instanceMatrix.needsUpdate=true}
  let i=0;const A=HEROS.avi[s.t]=HEROS.avi[s.t]||[];
  for(const e of emitters){if(e.site!==s||!em.length)continue;const q=em[i++%em.length];e.local.set(q[0]*s.sc,q[1]*s.sc+.031,q[2]*s.sc);e.pos=s.group.localToWorld(e.local.clone());A.push([e.pos.x,e.pos.y+.08,e.pos.z,0xff2a1a,.2,(e.pos.x*.37)%1])}
+ // a tall chimney without steam still carries its red light
+ for(const[a,b,,,H]of GK[s.name]&&GK[s.name].tall||[]){const v=s.group.localToWorld(new THREE.Vector3(a*s.sc/1000,H*s.sc/1000+.031,b*s.sc/1000));A.push([v.x,v.y+.08,v.z,0xff2a1a,.2,.6])}
  nightPoints(s.t+'_hero',A);
  s.hero.state='detailed';renderer.shadowMap.needsUpdate=true}
 function heroWant(s){return s.hero.done=s.hero.done||(async()=>{let show;

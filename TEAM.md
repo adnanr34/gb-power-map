@@ -122,6 +122,11 @@ The owner gets the result in the plain-English summary, with any changes to the 
 - The owner confirmed the published Pembroke map works. Physical-device benchmarking remains outstanding.
 - Keep routine testing and fixes with one builder. Reserve independent review for the risks above. The meetings below record earlier practice.
 
+### After v0.20.0-rc.7 (built 28 December 2026)
+
+- Two early readings that blamed a line or a zoom were wrong. Test the real shapes, and repeat a timing in turn with today's map, before calling something a fault.
+- See every new check fail on the faulty version first: one passed because it was looking at nothing.
+
 ### 24 December 2026 — Owner decisions and Phase 0 record
 
 - The owner selected Claude’s Model B blind as a visual benchmark only. PR 1 remains the published Pembroke baseline.

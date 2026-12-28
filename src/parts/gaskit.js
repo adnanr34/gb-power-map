@@ -90,12 +90,13 @@ function gkTank(K,lv,{r,h,col=0xe6e6df}){
  if(!lv){K.tube(0,0,0,r+5,r+5,8,C.conc,28);K.tube(0,8,0,r,r,h-8,col,30,0,true);for(const y of[h*.36,h*.68,h-2])K.tube(0,y,0,r+1.3,r+1.3,3,C.roof,30,0,true);K.add(new THREE.ConeGeometry(r+2,r*.2,30).translate(0,h+r*.1,0),C.cream)}
  if(lv===2){K.ring(0,h+13,0,r-2,1.3,C.yellow,26);for(let j=0;j<12;j++)K.bar((r-2)*Math.cos(j*.5236),h+6,(r-2)*Math.sin(j*.5236),1.8,15,1.8,C.yellow);const m=Math.round(h/5);for(let j=0;j<m;j++){const a=.4+j*(9/r);K.bar((r+5)*Math.cos(a),6+j*5,(r+5)*Math.sin(a),11,2,7,C.steel,0,-a)}}
 }
-function gkCooler(K,lv,{w,d,h,nx,nz}){
- const C=GKC,T=h+92,X=i=>(i/nx-.5)*(w-16),Z=j=>(j/nz-.5)*(d-16);
+function gkCooler(K,lv,{w,d,h,nx,nz,wall=92,col=GKC.pale,duct=0}){
+ const C=GKC,T=h+wall,X=i=>(i/nx-.5)*(w-16),Z=j=>(j/nz-.5)*(d-16);
  if(!lv){for(let i=0;i<=nx;i++)for(let j=0;j<=nz;j++)K.bar(X(i),h/2,Z(j),9,h,9,C.galv);K.bar(0,h-4,0,w,10,d,C.steel);
   // wind walls, then the slanting coolers with a steam pipe along each ridge
-  for(const s of[-1,1]){K.bar(s*(w/2-3),h+46,0,6,92,d,C.pale,1);K.bar(0,h+46,s*(d/2-3),w,92,6,C.pale,1);K.bar(s*(w/2-3),T,0,10,6,d+6,C.trim);K.bar(0,T,s*(d/2-3),w+6,6,10,C.trim)}
-  for(let i=0;i<nx;i++){const x=(i+.5)/nx*w-w/2,q=w/nx/2-3;for(const s of[-1,1])K.add(new THREE.BoxGeometry(5,96,d-18).rotateZ(s*Math.atan2(q,84)).translate(x+s*q/2,h+44,0),0x8e999d,2);K.add(new THREE.CylinderGeometry(9,9,d-14,10).rotateX(Math.PI/2).translate(x,h+92,0),C.metal)}}
+  for(const s of[-1,1]){K.bar(s*(w/2-3),h+wall/2,0,6,wall,d,col,1);K.bar(0,h+wall/2,s*(d/2-3),w,wall,6,col,1);K.bar(s*(w/2-3),T,0,10,6,d+6,C.trim);K.bar(0,T,s*(d/2-3),w+6,6,10,C.trim)}
+  for(let i=0;i<nx;i++){const x=(i+.5)/nx*w-w/2,q=w/nx/2-3;for(const s of[-1,1])K.add(new THREE.BoxGeometry(5,wall+4,d-18).rotateZ(s*Math.atan2(q,wall-8)).translate(x+s*q/2,h+wall/2-2,0),0x8e999d,2);const e=duct*.62||9;K.add(new THREE.CylinderGeometry(e,e,d-14,10).rotateX(Math.PI/2).translate(x,T,0),duct?0xe3dfc6:C.metal);
+   if(duct){const z=d/2+duct+8;K.tube(x,0,z,duct,duct,T,C.metal,14,0,true);K.add(new THREE.SphereGeometry(duct,14,6,0,6.283,0,1.571).translate(x,T,z),C.metal);K.add(new THREE.CylinderGeometry(duct*.8,duct*.8,duct*2,12,1,true).rotateX(Math.PI/2).translate(x,T-duct*.1,z-duct),C.metal);for(const y of[h*.5,h+wall*.4])K.tube(x,y,z,duct+2.5,duct+2.5,6,C.shade,14,0,true)}}}
  if(lv===1){for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){const x=(i+.5)/nx*w-w/2,z=(j+.5)/nz*d-d/2,r=Math.min(w/nx,d/nz)*.4;K.tube(x,h-26,z,r,r*.92,18,C.pale,14,0,true);K.add(new THREE.CircleGeometry(r*.9,14).rotateX(Math.PI/2).translate(x,h-24,z),0x2c3438)}
   const cross=(a,b)=>{K.rod([a[0],10,a[1]],[b[0],h-8,b[1]],2.6,C.steel,3);K.rod([b[0],10,b[1]],[a[0],h-8,a[1]],2.6,C.steel,3)};
   for(const e of[0,1]){for(let i=0;i<nx;i++)cross([X(i),Z(e*nz)],[X(i+1),Z(e*nz)]);for(let j=0;j<nz;j++)cross([X(e*nx),Z(j)],[X(e*nx),Z(j+1)])}}
@@ -131,13 +132,13 @@ function gkWood(K,lv,cx,cz,rx,rz,n,seed,s=1){const R=siteRnd;if(!lv)for(let t=se
 function gkRow(K,lv,P,per,wide,seed,s=1){if(!lv)for(let i=1;i<P.length;i++){const[a,b]=[P[i-1],P[i]],L=Math.hypot(b[0]-a[0],b[1]-a[1]),m=Math.round(L*per/100);for(let j=0;j<m;j++){const t=seed+i*97+j,f=(j+siteRnd(t))/m,o=(siteRnd(t+.3)-.5)*wide/L;gkTree(K,a[0]+(b[0]-a[0])*f-(b[1]-a[1])*o,a[1]+(b[1]-a[1])*f+(b[0]-a[0])*o,s,t)}}}
 
 // L long, d deep, h to the deck, n fans; body, frame and fan colours
-function gkFans(K,lv,{L,d,h=120,n,body=0x59646a,frame=0xb9b8ae,fan=0x8d9488}){
+function gkFans(K,lv,{L,d,h=120,n,body=0x59646a,frame=0xb9b8ae,fan=0x8d9488,tub=0}){
  const C=GKC,p=L/n,r=Math.min(p*.47,d*.42),X=i=>(i+.5)*p-L/2;
  if(!lv){K.bar(0,h*.09,0,L+8,h*.18,d+8,C.conc);K.bar(0,h*.52,0,L-6,h*.7,d-8,body);K.bar(0,h*.93,0,L+4,h*.14,d+4,frame);
-  for(let i=0;i<n;i++){K.tube(X(i),h,0,r,r*.95,h*.26,fan,14,0,true);K.tube(X(i),h*1.22,0,r*.98,r*.98,h*.05,frame,14,0,true);K.add(new THREE.CircleGeometry(r*.92,14).rotateX(-Math.PI/2).translate(X(i),h*1.12,0),0x20272b)}
+  for(let i=0;i<n;i++){if(tub){const e=r*.86;K.tube(X(i),h,0,e*.8,e,tub*.62,fan,14,0,true);K.tube(X(i),h+tub*.62,0,e*1.06,e*1.06,tub*.38,frame,14,0,true);K.add(new THREE.CircleGeometry(e,14).rotateX(-Math.PI/2).translate(X(i),h+tub*.8,0),0x20272b);continue}K.tube(X(i),h,0,r,r*.95,h*.26,fan,14,0,true);K.tube(X(i),h*1.22,0,r*.98,r*.98,h*.05,frame,14,0,true);K.add(new THREE.CircleGeometry(r*.92,14).rotateX(-Math.PI/2).translate(X(i),h*1.12,0),0x20272b)}
   for(let i=0;i<=n;i++)for(const s of[-1,1])K.bar(i*p-L/2,h*.52,s*(d/2-2),6,h*.7,6,frame)}
  if(lv===1){for(const s of[-1,1])for(let j=0;j<5;j++)K.bar(0,h*(.26+j*.13),s*(d/2-2.5),L-8,2.6,4,C.steel);
-  for(let i=0;i<n;i++){for(const a of[0,1.05,2.1])K.bar(X(i),h*1.2,0,r*1.75,2,r*.24,C.galv,0,a+i*.4);K.tube(X(i),h*1.18,0,r*.17,r*.14,7,C.shade,8)}}
+  for(let i=0;i<n;i++){const y=tub?h+tub*.86:h*1.2;for(const a of[0,1.05,2.1])K.bar(X(i),y,0,r*1.65,2,r*.24,C.galv,0,a+i*.4);K.tube(X(i),y-2,0,r*.17,r*.14,7,C.shade,8)}}
  if(lv===2){const a=L/2,b=d/2;K.rail([[-a,h,-b],[a,h,-b],[a,h,b],[-a,h,b],[-a,h,-b]],13,C.yellow,60);for(let j=0;j<10;j++)K.bar(a+14,h*(j+.5)/10,j*6-27,20,3,7,C.steel)}
 }
 // w across, d along, h to the eaves, T top of the funnel; chimney at 0, cz, radius r, top H.
@@ -166,13 +167,25 @@ function gkHouse(K,lv,{w,d,h,T=h,H,r,cz=0,bands,top='flat',kind='plain',trim=GKC
   if(kind==='plain')gkStack(K,2,0,cz,r,H,T-2);if(kind==='frame'){const m=T-2+(H-T+2)*.56-5,a=r*1.42;K.rail([[-a,m,cz-a],[a,m,cz-a],[a,m,cz+a],[-a,m,cz+a],[-a,m,cz-a]],15,C.yellow,30)}
   for(const s of[-5,5])K.bar(w*.42+s,h*.5,-d/2-7,2,h-30,2,C.steel);for(let j=0;j<h/20-2;j++)K.bar(w*.42,24+j*20,-d/2-7,10,1.8,2,C.steel)}
 }
-function gkShaft(K,lv,r,H){
- const C=GKC,B=H-74;
- if(!lv){K.tube(0,0,0,r*1.08,r*1.06,14,C.conc,28);for(let j=0;j<4;j++)K.tube(0,B*j/4,0,r,r,B/4+1,[0xb1a896,0xaaa18f][j%2],28,0,true);K.tube(0,B-10,0,r+2,r+2,10,0x9d9584,28,0,true);K.add(new THREE.CircleGeometry(r,28).rotateX(-Math.PI/2).translate(0,B,0),0x8f897b);
-  for(const s of[-1,1]){K.tube(0,B,s*r*.46,r*.42,r*.42,74,C.metal,18,0,true);K.add(new THREE.CircleGeometry(r*.41,18).rotateX(-Math.PI/2).translate(0,H-5,s*r*.46),0x171b1e)}}
- if(lv===1){for(let j=0;j<20;j++){const a=j/20*6.283;K.bar(r*Math.cos(a),B-104,r*Math.sin(a),4,20,9,0x2b2f30,0,-a)}for(const s of[-1,1])K.ring(0,H-30,s*r*.46,r*.42+1,2,C.shade,18);K.bar(0,34,r,40,62,6,C.trim);K.wash(0,20,r+6,r*1.6,260)}
+function gkShaft(K,lv,r,H,cap=0,pot=74,tone=[0xb1a896,0xaaa18f]){
+ const C=GKC,B=H-pot,S=B-cap;// a dark top takes the shaft's place, so that the orange band (gkPrepare) stays outside it
+ if(!lv){K.tube(0,0,0,r*1.08,r*1.06,14,C.conc,28);for(let j=0;j<4;j++)K.tube(0,S*j/4,0,r,r,S/4+1,tone[j%2],28,0,true);K.tube(0,B-10,0,r+2,r+2,10,0x9d9584,28,0,true);K.add(new THREE.CircleGeometry(r,28).rotateX(-Math.PI/2).translate(0,B,0),0x8f897b);
+  for(const s of[-1,1]){K.tube(0,B,s*r*.46,r*.42,r*.42,pot,cap?0x303336:C.metal,18,0,true);K.add(new THREE.CircleGeometry(r*.41,18).rotateX(-Math.PI/2).translate(0,H-5,s*r*.46),0x171b1e)}if(cap)K.tube(0,S+1,0,r,r,cap-1,0x303336,28,0,true)}
+ if(lv===1){if(!cap)for(let j=0;j<20;j++){const a=j/20*6.283;K.bar(r*Math.cos(a),B-104,r*Math.sin(a),4,20,9,0x2b2f30,0,-a)}for(const s of[-1,1])K.ring(0,H-30,s*r*.46,r*.42+1,2,C.shade,18);K.bar(0,34,r,40,62,6,C.trim);K.wash(0,20,r+6,r*1.6,260)}
  if(lv===2){const P=[];for(let j=0;j<=16;j++)P.push([(r-5)*Math.cos(j*.3927),B,(r-5)*Math.sin(j*.3927)]);K.rail(P,14,C.yellow,40);for(let j=0;j<B/26;j++)K.bar(r+5,20+j*26,0,3,2,12,C.steel)}
 }
+// one tall tapering concrete chimney with a dark top: r at the foot, t at the top
+function gkTaper(K,lv,r,t,H,cap){const C=GKC,R=y=>t+(r-t)*(1-y/H)**1.6,n=7,B=H-cap;
+ if(!lv){for(let j=0;j<n;j++){const a=B*j/n,b=B*(j+1)/n;K.tube(0,a,0,R(a),R(b),b-a+1,[0xaeada5,0xa6a59d][j%2],24,0,true)}K.tube(0,B,0,R(B)+1,t+1,cap,0x34373a,24,0,true);K.ring(0,H-2,0,t-2,4,0x4a5054,24);K.add(new THREE.CircleGeometry(t-1,24).rotateX(-Math.PI/2).translate(0,H-8,0),0x171b1e)}
+ if(lv===1){K.bar(0,34,r-4,40,66,12,C.trim);K.wash(0,20,r+6,r*1.7,300)}
+ if(lv===2){for(const y of[B,B*.55]){const P=[];for(let j=0;j<=14;j++)P.push([(R(y)+12)*Math.cos(j*.4488),y,(R(y)+12)*Math.sin(j*.4488)]);K.rail(P,15,C.steel,44)}for(let j=0;j<H/32-3;j++)K.bar(R(30+j*32)+4,30+j*32,0,3,2,12,C.steel)}}
+// square chimney tower on a stepped foot, with a round metal top: w wide, from y (the roof) to H
+function gkSquare(K,lv,w,y,H){const C=GKC,h=H-y,a=y+h*.1,b=y+h*.2,t=H-h*.17,r=w*.36;
+ if(!lv){K.block(0,y-6,0,w*1.55,a-y+6,w*1.5,C.trim,1,6,5);K.add(K.skin([[a,0,0,w*.7,w*.68,5],[b,0,0,w*.56,w*.54,5]]),C.trim);K.wall(0,0,w,w,5,b-2,[[t,C.trim]]);K.block(0,t,0,w*1.12,9,w*1.12,C.shade,0,4,2);K.tube(0,t+8,0,r,r,H-t-8,C.metal,22,0,true);for(const f of[.4,1])K.tube(0,t+(H-t)*f-6,0,r+2,r+2,6,C.shade,22,0,true);K.add(new THREE.CircleGeometry(r-1,22).rotateX(-Math.PI/2).translate(0,H-4,0),0x171b1e);
+  // round louvre in each face
+  for(let q=0;q<4;q++)K.add(new THREE.CylinderGeometry(w*.17,w*.17,4,18).rotateX(Math.PI/2).translate(0,b+(t-b)*.24,w/2+1).rotateY(q*Math.PI/2),0x6d777a)}
+ if(lv===1)for(const s of[-1,1])for(let j=0;j<4;j++)K.bar(0,b+(t-b)*.24+(j-1.5)*w*.07,s*(w/2+3.6),w*.28,2.4,2,C.trim);
+ if(lv===2){const e=w*.55;K.rail([[-e,t+9,-e],[e,t+9,-e],[e,t+9,e],[-e,t+9,e],[-e,t+9,-e]],14,C.steel,30);for(let j=0;j<(t-y)/22;j++)K.bar(w*.3,y+10+j*22,w*.5+4,10,2,2,C.steel)}}
 function gkTracks(K,lv,x,z0,z1,n){const L=z1-z0,m=(z0+z1)/2,g=z=>K.land(x,z);
  for(let i=0;i<n;i++){const u=x+(i-(n-1)/2)*52;for(let z=z0;z<z1;z+=100){const y=Math.max(g(z+50),0);if(!lv){K.bar(u,y+4,z+50,44,10,101,0x8d867a);for(const s of[-1,1])K.bar(u+s*9,y+11,z+50,2.6,4,101,0x5c5550)}if(lv===1)for(let j=0;j<5;j++)K.bar(u,y+9.5,z+10+j*20,28,2,7,0xb5afa2)}}
  if(lv===1)for(let z=z0+60;z<z1;z+=270){const y=g(z),e=n*26+14;for(const s of[-1,1])K.bar(x+s*e,y+60,z,5,120,5,GKC.galv);K.bar(x,y+118,z,e*2,5,5,GKC.galv);if(z+270<z1)for(let i=0;i<n;i++)K.rod([x+(i-(n-1)/2)*52,y+100,z],[x+(i-(n-1)/2)*52,g(z+270)+100,z+270],.9,GKC.ink,3)}}
@@ -222,7 +235,8 @@ function gkSimple(D,g,x,z,sc,em){return gkTint(D,()=>{
  const s=new THREE.Shape(D.edge.map(([a,b])=>new THREE.Vector2(U(a),-U(b))));g.add(mesh(new THREE.ExtrudeGeometry(s,{depth:U(p+12),bevelEnabled:false}).rotateX(-Math.PI/2),SM.conc2,0,.0306-U(p+12),0,false));
  for(const[a,b,w,d,h,c,t]of D.solids){const o=mesh(rbox(U(w),U(h),U(d),U(8)),c?m(c):SM.clad,U(a),.03,U(b));o.rotation.y=t||0;g.add(o)}
  for(const[a,b,H,r,n]of D.stacks){stack(g,SM.white,U(a),.03,U(b),U(r),U(H),1,SACC.gas);for(let i=0;i<(n||1);i++)em(U(a),U(H)+.03,U(b),.35)}
- trees(g,D.trees.map(([a,b])=>[U(a),U(b)]),sc);return U(Math.max(...D.stacks.map(q=>q[2])))})}
+ for(const[a,b,r,t,H,c]of D.tall||[])g.add(mesh(cyl(U(t),U(r),U(H-c),16),SM.conc,U(a),.03,U(b)),mesh(cyl(U(t)+.001,U(t)+.001,U(c),16),SM.dark,U(a),.03+U(H-c),U(b)));
+ trees(g,D.trees.map(([a,b])=>[U(a),U(b)]),sc);return U(Math.max(...D.stacks.concat(D.tall||[]).map(q=>q[q.length>5?4:2])))})}
 const gkMat={};
 function gkPaint(D){
  const[x0,x1,z0,z1]=D.box,W=x1-x0,H=z1-z0,N=Q.lvl>=2?640:1280,q=N/W,cv=document.createElement('canvas'),R=siteRnd;cv.width=N;cv.height=Math.round(H*q);
@@ -244,7 +258,9 @@ function gkPaint(D){
 // from far away: the same outlines, without the parts nobody could see
 function gkFar(K,D){
  const C=GKC;for(const[x,z,w,d,h,c,a]of D.solids)K.turn(x,z,a||0,()=>K.bar(0,h/2,0,w,h,d,c||C.pale));
- for(const[x,z,H,r]of D.stacks){K.tube(x,0,z,r,r,H,C.metal,10,0,true);for(const y of[H-92,H-34])K.tube(x,y-6,z,r+17,r+17,8,C.shade,10)}
+ for(const[x,z,H,r]of D.stacks)if(!D.far){K.tube(x,0,z,r,r,H,C.metal,10,0,true);for(const y of[H-92,H-34])K.tube(x,y-6,z,r+17,r+17,8,C.shade,10)}
+ for(const[x,z,r,t,H,c]of D.tall||[]){K.tube(x,0,z,r,t,H-c,0xaaa9a1,10,0,true);K.tube(x,H-c,z,t+1,t+1,c,0x34373a,10)}
+ if(D.far)D.far(K);
  for(const[x,z,q]of D.wood)K.add(new THREE.IcosahedronGeometry(33*q,0).translate(x,K.land(x,z)+44*q,z),0x5d8a3c,-1);
 }
 async function gkPrepare(s,parts,D){
@@ -255,7 +271,7 @@ async function gkPrepare(s,parts,D){
  const layer=lv=>K=>gkTint(D,()=>{const T=K.tree;K.tree=(x,z,q,t)=>{if(clear(x,z))return;D.wood.push([x,z,q]);T(x,z,q,t)};D.draw(K,lv);if(lv===1)for(const[x,z,a]of D.lamps)K.lamp(x,z,a)});
  const p=sitePlace(s,gkSolid(D),[['buildings',24,layer(1),true],['equipment',14,layer(2),false]]),low=p.land,rise=gkRise(D),beach=gkBeach(D,f);p.land=(x,z)=>{const b=beach(x,z);return b===undefined?low(x,z)+rise(x,z):Math.max(low(x,z)+(D.shore[3]?26:0),p.sea+b)};
  await stepRest();const paint=gkPaint(D),painted=paintAll();await stepRest();
- const g=siteGroup(p,s.name+' site'),[x0,x1,z0,z1]=D.box,ground=new THREE.Mesh(siteSheet(p.land,x0,z0,x1-x0,z1-z0,D.fine||54,D.fine||50,3,y=>y<p.sea-(D.shore&&D.shore[3]?66:30)),paint);ground.receiveShadow=true;ground.renderOrder=-2;g.add(ground);
+ const g=siteGroup(p,s.name+' site'),[x0,x1,z0,z1]=D.box,ground=new THREE.Mesh(siteSheet(D.bank?(x,z)=>{const y=p.land(x,z);return y+clamp(-y*.5,0,8)}/* where a steep bank starts, the hillside would poke through */:p.land,x0,z0,x1-x0,z1-z0,D.fine||54,D.fine||50,3,y=>y<p.sea-(D.shore&&D.shore[3]?66:30)),paint);ground.receiveShadow=true;ground.renderOrder=-2;g.add(ground);
  for(const[a,b,c,e]of D.water||[]){const G=siteSheet(()=>p.sea+D.Y/f,a,c,b-a,e-c,24,24,4),P=G.attributes.position,A=[],L=Math.max(b-a,e-c);for(let i=0;i<P.count;i++){const t=b-a>e-c?(P.getX(i)-a)/L:(P.getZ(i)-c)/L;A.push(1,1,1,gkEase(clamp(Math.min(t,1-t)*7,0,1)))}G.setAttribute('color',new THREE.Float32BufferAttribute(A,4));const w=new THREE.Mesh(G,gkWater());w.receiveShadow=true;w.renderOrder=-1;w.name='water';g.add(w)}
  const near=new THREE.Group(),far=new THREE.Group();far.visible=false;g.add(near,far);await siteLayer(p,near,layer(0),true);await siteLayer(p,far,K=>gkTint(D,()=>gkFar(K,D)),true);await painted;p.swap=[near,far,34];if(D.water)p.tick=()=>gkWater().color.setHex(0x2f86ad).multiplyScalar(1-.72*U_NIGHT.value);HEROS.meshes.push(...g.children.filter(o=>o.isMesh),...near.children,...far.children);
 }
