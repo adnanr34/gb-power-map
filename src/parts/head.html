@@ -441,7 +441,83 @@ button.gw{position:relative;padding:2px 0}button.gw::after{content:"";position:a
 :is(#about,#wlAboutBody) .t-m{background:#277b5b}:is(#about,#wlAboutBody) .t-d{background:#2f6f9a}:is(#about,#wlAboutBody) .t-e{background:#8a5a12}:is(#about,#wlAboutBody) .t-x{background:#6b4f8f}:is(#about,#wlAboutBody) .t-i{background:#5f6d69}
 .aboutopen{width:100%;margin:2px 0 10px;font:600 var(--t-body) var(--round);min-height:38px;border-radius:12px}
 </style>
-</head>
+<style>
+#fullReplay{display:none}
+body:not(.touring):has(#card:not([hidden])) #bar:has(#rp:not([hidden])):has(#energy[hidden]){padding:6px 10px}
+body:not(.touring):has(#rp:not([hidden])) #card{bottom:calc(var(--gap) + 66px);max-height:calc(100dvh - 170px)}
+body:not(.touring):has(#card:not([hidden])) #rp:not([hidden]){
+ display:grid;grid-template-columns:auto minmax(40px,1fr) auto;grid-template-areas:"time track more";gap:8px;align-items:center}
+body:not(.touring):has(#card:not([hidden])) #rp :is(#replayTitle,#rpPlay,#rpLive,#rpClose,#rpNote,#replayMix){display:none!important}
+body:not(.touring):has(#card:not([hidden])) #rp #rpTime{grid-area:time;font-size:13px;white-space:nowrap}
+body:not(.touring):has(#card:not([hidden])) #rp #rpTrack{grid-area:track;min-width:0}
+body:not(.touring):has(#card:not([hidden])) #rp #fullReplay{display:block;grid-area:more;background:#154640;color:white;font-weight:700;font-size:14px;border-radius:24px;height:44px;padding:0 12px}
+/* Short landscape replay: keep the timeline alongside the place card. */
+@media (orientation:landscape) and (min-width:540px) and (max-height:500px){
+ body:not(.touring):has(#rp:not([hidden])):has(#energy[hidden]):has(#card:not([hidden])){
+  --side:clamp(238px,33vw,292px);
+  --edge:max(10px,env(safe-area-inset-right));
+  --start:max(10px,env(safe-area-inset-left));
+  --rail:calc(var(--edge) + var(--side) + 10px);
+  --span:calc(100% - var(--rail) - var(--start))
+ }
+ body:not(.touring):has(#rp:not([hidden])):has(#energy[hidden]):has(#card:not([hidden])) #card{
+  --side-replay:1;left:auto;right:var(--edge);bottom:var(--gap);width:var(--side);
+  max-height:calc(100dvh - var(--gap) - max(12px,env(safe-area-inset-top)));padding:14px
+ }
+ body:not(.touring):has(#rp:not([hidden])):has(#energy[hidden]):has(#card:not([hidden])) #hud{
+  left:var(--start);right:var(--rail);width:min(430px,var(--span))
+ }
+ body:not(.touring):has(#card:not([hidden])) #bar:has(#rp:not([hidden])):has(#energy[hidden]){
+  left:var(--start);right:var(--rail);width:min(570px,var(--span));padding:6px 9px
+ }
+ body:not(.touring):has(#rp:not([hidden])) #card #siteSummary{display:block;min-height:0}
+ body:not(.touring):has(#rp:not([hidden])) #card #siteLabel>div{padding-right:28px}
+ body:not(.touring):has(#rp:not([hidden])) #card.reading #siteLabel>div{margin-top:30px;padding:0}
+ body:not(.touring):has(#rp:not([hidden])) #card #siteSummary .bActions{min-width:0;margin:12px 0 0;gap:6px;flex-wrap:wrap}
+ body:not(.touring):has(#rp:not([hidden])) #card .bActions button{padding:6px 9px;min-height:44px;font-size:.88rem}
+}
+@media (orientation:landscape) and (min-width:540px) and (max-width:680px) and (max-height:500px){
+ body:not(.touring):has(#card:not([hidden])) #rp:not([hidden]){
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-areas:"time more" "track more";gap:2px 8px
+ }
+ body:not(.touring):has(#card:not([hidden])) #rp #rpTime{text-align:center;line-height:16px}
+}
+/* Map summaries reuse the detail controls in their original order. */
+@media (max-width:700px),(max-height:500px){
+ body:not(.touring) #card:not(.reading):has(#siteLabel) .tools :is(#cardShare,#cardFly):not([hidden]){
+  display:flex
+ }
+ body:not(.touring) #card:not(.reading):has(#siteLabel) .tools{z-index:1}
+}
+@media (min-width:540px) and (max-height:500px){
+ body:not(.touring):has(#rp[hidden]) #card:not(.reading):has(#siteLabel) #siteSummary .bActions{margin:36px 0 0}
+}
+@media (max-width:700px),(max-height:500px){
+ body:not(.touring) #card:not(.reading):has(#siteLabel){container:place-card / inline-size}
+}
+@container place-card (width < 510px){
+ body:not(.touring) #card:not(.reading):has(#siteLabel) #siteSummary #siteLabel>div{
+  display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;padding-right:0;margin-top:-5px
+ }
+ body:not(.touring) #card:not(.reading):has(#siteLabel) #siteLabel>div>div{display:contents}
+ body:not(.touring) #card:not(.reading):has(#siteLabel) #siteLabel small{
+  grid-column:1/-1;grid-row:1;display:block;align-content:center;
+  min-height:36px;padding-right:132px;overflow-wrap:anywhere
+ }
+ body:not(.touring) #card:not(.reading):has(#siteLabel) #siteLabel .fuel{grid-row:2}
+ body:not(.touring) #card:not(.reading):has(#siteLabel) #siteLabel>div>div h2{grid-row:2}
+ body:not(.touring) #card:not(.reading):has(#siteLabel) #siteLabel>div>div:only-child h2{grid-column:1/-1}
+ body:not(.touring) #card:not(.reading):has(#siteLabel) #siteSummary .bActions{margin:10px 0 0}
+}
+@container place-card (width < 240px){
+ body:not(.touring) #card:not(.reading):has(#siteLabel) #siteLabel>div>div:only-child small{
+  display:flex;flex-direction:column-reverse;align-items:stretch;padding:0
+ }
+ #siteLabel>div>div:only-child small span:nth-child(2){display:none}
+ #siteLabel>div>div:only-child small span:last-child{display:grid;align-items:center;min-height:36px;padding-right:132px}
+}
+</style></head>
 <body>
 <a href="#tv" class="skip" id="tvSkip">Skip to a text view of the data</a>
 <main id="map" aria-label="Map"><canvas id="c" tabindex="0" role="img" aria-label="3D map of the GB electricity system. Use the arrow keys to pan, plus and minus to zoom, or search for a station."></canvas>
@@ -595,6 +671,7 @@ document.body.classList.toggle('afterDark',startSky==='night'||startSky==='dusk'
  <div class="head"><h2 id="setH">Settings</h2><button class="icon" data-close="settings" aria-label="Close">×</button></div>
  <div id="setBody">
   <h3>Map and accessibility</h3>
+  <label class="tg"><span class="nm">Selection pins<small style="display:block">Group nearby places as you zoom out</small></span><input type="checkbox" class="switch" id="pinToggle" checked></label>
   <label class="tg"><span class="nm">2D map (lite)<small style="display:block">A flat view for slower devices</small></span><input type="checkbox" class="switch" id="liteT"></label>
   <p class="note" id="liteWhy" hidden>This browser can’t show the 3D map (WebGL is unavailable or turned off), so the 2D map is always on.</p>
   <button id="tvBtn" class="tvopen">Open data tables</button>
@@ -758,7 +835,7 @@ document.body.classList.toggle('afterDark',startSky==='night'||startSky==='dusk'
  <div class="bNew" id="moreTools" hidden><button id="flows">Imports and exports</button><button id="mixShare">Share view</button><div id="extraStats"></div><p id="moreNote"></p></div>
  <section id="mixMore" hidden aria-labelledby="mixH"></section>
  <section id="rp" hidden aria-label="Replay the last 24 hours">
-  <strong class="bNew" id="replayTitle">24-hour replay</strong>
+  <button id="fullReplay" aria-label="Return to full replay controls">Replay ↑</button><strong class="bNew" id="replayTitle">24-hour replay</strong>
   <button id="rpPlay" class="rpc" aria-label="Play the last 24 hours" disabled></button>
   <div id="rpTrack"><canvas id="rpSpark" aria-hidden="true"></canvas><input id="rpRange" type="range" min="0" max="287" step="1" value="287" disabled aria-label="Replay time"></div>
   <span id="rpTime" aria-live="off">Live</span>

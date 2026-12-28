@@ -498,7 +498,7 @@ body:not(.touring) #bar{
 }
 body:not(.touring) #bar:has(#energy[hidden]):has(#rp[hidden]){overflow:visible}
 body:not(.touring):has(#card:not([hidden])) #bar:has(#energy[hidden]):has(#rp[hidden]),
-body:not(.touring):has(#energy:not([hidden]),#rp:not([hidden])) #card,
+body:not(.touring):has(#energy:not([hidden])) #card,
 body:not(.touring):has(#rp:not([hidden]),#energy:not([hidden])) #dock,
 body:not(.touring):has(#results:not([hidden]),#hamMenu:not([hidden])) :is(#card,#magnify),
 body:not(.touring) #bar:not(.allData) #mixMore{display:none}
@@ -623,6 +623,17 @@ body:not(.touring) #card.reading #findNode{margin-top:6px}
 body:not(.touring) #card.reading #cardBody{margin-top:6px}
 body:not(.touring) #card.reading .tools{z-index:1}
 body.afterDark:not(.touring) .lb.city{color:#fff9e7;background:#102d37}
+/* Offshore flows use the map's sky state. Preserve the label footprint. */
+body:not(.touring) .lb.country{
+ background:#d0eae6;color:#153936;--c:#883e68;
+ box-shadow:inset 0 0 0 1px #15393624,0 1px 3px #092c3530
+}
+body:not(.touring) .lb.country.idle{color:#425f62;--c:#536c6f}
+body.afterDark:not(.touring) .lb.country{
+ background:#102d37;color:#d7e8e7;--c:#f4abcd;
+ box-shadow:inset 0 0 0 1px #91c3c43d,0 1px 3px #00182040
+}
+body.afterDark:not(.touring) .lb.country.idle{color:#aac2c5;--c:#96b3b8}
 #dock .fuel-off:first-child,#brand .fuel-off{background:#80d6d0;color:#153936}
 #glance>.fuel-off:first-child,#brand .fuel-off{position:relative}
 #glance>.fuel-off:first-child::before,#brand .fuel-off::before{content:'';position:absolute;right:13%;top:16%;width:26%;height:26%;border-radius:100%;background:#ffcb61}
@@ -690,6 +701,65 @@ body:not(.touring) #bar:has(#rp:not([hidden])):has(#energy:not([hidden])){paddin
  #card:not(.reading) #siteSummary .bActions{margin:0 32px 0 0;min-width:0;gap:6px;flex-wrap:wrap}
  #card:not(.reading) .bActions button{padding:6px 10px;font-size:.87rem}
 }
+#pinLayer{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#pinLayer .ap{position:absolute;display:grid;place-items:center;padding:0;border:0;width:44px;height:44px;transform:translate(-50%,-50%);background:none;color:white}
+.ap .fuel,.ap .spot{width:var(--size);box-shadow:0 0 0 2px #122b40,0 2px 6px #00182e88}
+.ap .spot{height:var(--size);background:var(--tone);border-radius:50%}
+.ap .wire{transform:rotate(45deg);border-radius:2px}
+.ap b{position:absolute;left:57%;bottom:56%;border-radius:10px;background:#102638;color:white;font:700 10px/15px system-ui;min-width:15px;padding:0 2px}
+/* The badge keeps its original hit rectangle even when drawn as a small ellipsis. */
+#pinLayer.overview .ap:not(.hot):not(:focus-visible) b{
+ background:transparent;color:transparent;box-shadow:none;text-shadow:none
+}
+#pinLayer.overview .ap:not(.hot):not(:focus-visible) b::after{
+ content:'';position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);
+ width:13px;height:8px;border-radius:5px;background:
+ radial-gradient(circle at 3px 4px,#fffaea 1px,transparent 1.3px),
+ radial-gradient(circle at 6.5px 4px,#fffaea 1px,transparent 1.3px),
+ radial-gradient(circle at 10px 4px,#fffaea 1px,transparent 1.3px) #102638
+}
+#pinLayer.overview .ap:not(.hot):not(:focus-visible) :is(.fuel,.spot){
+ box-shadow:0 0 0 1.5px #122b40,0 1px 3px #00182e66
+}
+@media(forced-colors:active){
+ #pinLayer.overview .ap:not(.hot):not(:focus-visible) b{background:Canvas;color:CanvasText}
+ #pinLayer.overview .ap:not(.hot):not(:focus-visible) b::after{display:none}
+}
+.ap.hot,.ap:focus-visible{scale:1.18;transform-origin:0 0;filter:drop-shadow(0 0 3px white)}
+#nearby{background:#102638;color:#fff;border:1px solid #ffffff45;border-radius:18px;padding:12px;width:min(320px,82vw);max-height:70dvh;overflow:hidden;font:16px system-ui}
+#nearby::backdrop{background:#06192c40}
+#nearby button{display:flex;align-items:center;text-align:left;gap:12px;width:100%;min-height:48px;color:inherit;background:none;border:0;border-top:1px solid #ffffff25;font:600 14px system-ui}
+#nearby button:hover,#nearby button:focus-visible{background:#284760}
+#nearby small{display:block;color:#c6d6e2;font-weight:400}
+#nearby i{width:12px;height:12px;flex:none;background:var(--tone);border-radius:50%}
+#nearby header{display:flex;align-items:center;justify-content:space-between;padding-left:6px}
+#nearby header button{width:44px;justify-content:center;font-size:22px;border:0}
+#nearby[open]{display:flex;flex-direction:column}
+#nearby header,#nearby .scrollHint{flex:none}
+#nearby strong span{display:inline-block;background:#284760;border-radius:16px;padding:2px 8px;font-size:14px;color:#ffda79}
+#nearby .places{overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#ffda79 #102638}
+#nearby .places button{padding:7px 6px;overflow-wrap:anywhere}
+#nearby .places button:focus-visible{outline:2px solid #ffda79;outline-offset:-3px}
+#nearby .scrollHint{padding-top:8px;border-top:1px solid #ffffff30;text-align:center;color:#ffda79;font:600 14px system-ui}
+#pinCue{position:fixed;z-index:50;pointer-events:none;max-width:min(250px,80vw);padding:7px 11px;background:#102638;color:#fff;border-radius:10px;font:600 13px/1.3 system-ui;box-shadow:0 2px 8px #0004}
+#hint{left:10px;right:auto;bottom:calc(var(--barH,64px) + 16px);padding:4px 6px 4px 10px;gap:6px;font-size:13px;line-height:1.25;max-width:min(340px,calc(100vw - 88px))}
+#hint #hintOk{min-height:40px;padding:5px 9px}
+@media(max-height:500px) and (orientation:landscape){#hint{max-width:158px;bottom:12px}}
+#keyName,#keyRing{position:fixed;z-index:500;pointer-events:none}
+#keyName{top:68px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;overflow-wrap:anywhere;border-radius:12px;background:#102638;color:white;box-shadow:0 0 0 3px #ffce66;padding:9px 12px;font:bold 15px/1.25 system-ui}
+#keyName::after{content:'Arrows move · Type to find';display:block;font:12px system-ui;color:#ffda85;margin-top:3px}
+#keyName.below{top:48%}
+#keyRing{width:32px;height:32px;transform:translate(-50%,-50%);border-radius:50%;border:3px solid #ffce66;box-shadow:0 0 0 2px #102638,inset 0 0 0 2px #102638}
+#keyReturn{position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none;padding:0}
+#pinFind{width:min(390px,90vw);max-height:85dvh;box-sizing:border-box;padding:16px;border:0;border-radius:18px;background:#102638;color:white;font:16px system-ui}
+#pinFind::backdrop{background:#08192799}
+#pinFind header{display:flex;align-items:center;justify-content:space-between;font-weight:bold}
+#pinFind button,#pinFind input{font:inherit;min-height:44px;border:0;padding:8px;background:transparent;color:white;text-align:left}
+#pinFind input,#pinFind section button{display:block;width:100%;box-sizing:border-box}
+#pinFind input{background:white;color:#102638;border-radius:8px}
+#pinFind section{max-height:42dvh;overflow:auto;padding:4px}
+#pinFind button:focus-visible,#pinFind input:focus-visible{outline:3px solid #ffd374;outline-offset:-2px}
+#pinFind p{font-size:13px;color:#e0ebed;margin:8px 0}
 /* The same sun position drives the illustration, welcome menu and map. */
 #loading{
  display:flex;flex-direction:column;align-items:center;justify-content:safe center;overflow:auto;
@@ -1060,7 +1130,83 @@ body.touring :is(#tour,#tsay,#chapters) button:focus-visible{outline:3px solid v
 }
 @media(min-width:701px) and (max-height:500px){#tsay .tgo{margin:2px 0}}
 </style>
-</head>
+<style>
+#fullReplay{display:none}
+body:not(.touring):has(#card:not([hidden])) #bar:has(#rp:not([hidden])):has(#energy[hidden]){padding:6px 10px}
+body:not(.touring):has(#rp:not([hidden])) #card{bottom:calc(var(--gap) + 66px);max-height:calc(100dvh - 170px)}
+body:not(.touring):has(#card:not([hidden])) #rp:not([hidden]){
+ display:grid;grid-template-columns:auto minmax(40px,1fr) auto;grid-template-areas:"time track more";gap:8px;align-items:center}
+body:not(.touring):has(#card:not([hidden])) #rp :is(#replayTitle,#rpPlay,#rpLive,#rpClose,#rpNote,#replayMix){display:none!important}
+body:not(.touring):has(#card:not([hidden])) #rp #rpTime{grid-area:time;font-size:13px;white-space:nowrap}
+body:not(.touring):has(#card:not([hidden])) #rp #rpTrack{grid-area:track;min-width:0}
+body:not(.touring):has(#card:not([hidden])) #rp #fullReplay{display:block;grid-area:more;background:#154640;color:white;font-weight:700;font-size:14px;border-radius:24px;height:44px;padding:0 12px}
+/* Short landscape replay: keep the timeline alongside the place card. */
+@media (orientation:landscape) and (min-width:540px) and (max-height:500px){
+ body:not(.touring):has(#rp:not([hidden])):has(#energy[hidden]):has(#card:not([hidden])){
+  --side:clamp(238px,33vw,292px);
+  --edge:max(10px,env(safe-area-inset-right));
+  --start:max(10px,env(safe-area-inset-left));
+  --rail:calc(var(--edge) + var(--side) + 10px);
+  --span:calc(100% - var(--rail) - var(--start))
+ }
+ body:not(.touring):has(#rp:not([hidden])):has(#energy[hidden]):has(#card:not([hidden])) #card{
+  --side-replay:1;left:auto;right:var(--edge);bottom:var(--gap);width:var(--side);
+  max-height:calc(100dvh - var(--gap) - max(12px,env(safe-area-inset-top)));padding:14px
+ }
+ body:not(.touring):has(#rp:not([hidden])):has(#energy[hidden]):has(#card:not([hidden])) #hud{
+  left:var(--start);right:var(--rail);width:min(430px,var(--span))
+ }
+ body:not(.touring):has(#card:not([hidden])) #bar:has(#rp:not([hidden])):has(#energy[hidden]){
+  left:var(--start);right:var(--rail);width:min(570px,var(--span));padding:6px 9px
+ }
+ body:not(.touring):has(#rp:not([hidden])) #card #siteSummary{display:block;min-height:0}
+ body:not(.touring):has(#rp:not([hidden])) #card #siteLabel>div{padding-right:28px}
+ body:not(.touring):has(#rp:not([hidden])) #card.reading #siteLabel>div{margin-top:30px;padding:0}
+ body:not(.touring):has(#rp:not([hidden])) #card #siteSummary .bActions{min-width:0;margin:12px 0 0;gap:6px;flex-wrap:wrap}
+ body:not(.touring):has(#rp:not([hidden])) #card .bActions button{padding:6px 9px;min-height:44px;font-size:.88rem}
+}
+@media (orientation:landscape) and (min-width:540px) and (max-width:680px) and (max-height:500px){
+ body:not(.touring):has(#card:not([hidden])) #rp:not([hidden]){
+  grid-template-columns:minmax(0,1fr) auto;
+  grid-template-areas:"time more" "track more";gap:2px 8px
+ }
+ body:not(.touring):has(#card:not([hidden])) #rp #rpTime{text-align:center;line-height:16px}
+}
+/* Map summaries reuse the detail controls in their original order. */
+@media (max-width:700px),(max-height:500px){
+ body:not(.touring) #card:not(.reading):has(#siteLabel) .tools :is(#cardShare,#cardFly):not([hidden]){
+  display:flex
+ }
+ body:not(.touring) #card:not(.reading):has(#siteLabel) .tools{z-index:1}
+}
+@media (min-width:540px) and (max-height:500px){
+ body:not(.touring):has(#rp[hidden]) #card:not(.reading):has(#siteLabel) #siteSummary .bActions{margin:36px 0 0}
+}
+@media (max-width:700px),(max-height:500px){
+ body:not(.touring) #card:not(.reading):has(#siteLabel){container:place-card / inline-size}
+}
+@container place-card (width < 510px){
+ body:not(.touring) #card:not(.reading):has(#siteLabel) #siteSummary #siteLabel>div{
+  display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;padding-right:0;margin-top:-5px
+ }
+ body:not(.touring) #card:not(.reading):has(#siteLabel) #siteLabel>div>div{display:contents}
+ body:not(.touring) #card:not(.reading):has(#siteLabel) #siteLabel small{
+  grid-column:1/-1;grid-row:1;display:block;align-content:center;
+  min-height:36px;padding-right:132px;overflow-wrap:anywhere
+ }
+ body:not(.touring) #card:not(.reading):has(#siteLabel) #siteLabel .fuel{grid-row:2}
+ body:not(.touring) #card:not(.reading):has(#siteLabel) #siteLabel>div>div h2{grid-row:2}
+ body:not(.touring) #card:not(.reading):has(#siteLabel) #siteLabel>div>div:only-child h2{grid-column:1/-1}
+ body:not(.touring) #card:not(.reading):has(#siteLabel) #siteSummary .bActions{margin:10px 0 0}
+}
+@container place-card (width < 240px){
+ body:not(.touring) #card:not(.reading):has(#siteLabel) #siteLabel>div>div:only-child small{
+  display:flex;flex-direction:column-reverse;align-items:stretch;padding:0
+ }
+ #siteLabel>div>div:only-child small span:nth-child(2){display:none}
+ #siteLabel>div>div:only-child small span:last-child{display:grid;align-items:center;min-height:36px;padding-right:132px}
+}
+</style></head>
 <body>
 <a href="#tv" class="skip" id="tvSkip">Skip to a text view of the data</a>
 <main id="map" aria-label="Map"><canvas id="c" tabindex="0" role="img" aria-label="3D map of the GB electricity system. Use the arrow keys to pan, plus and minus to zoom, or search for a station."></canvas>
@@ -1214,6 +1360,7 @@ document.body.classList.toggle('afterDark',startSky==='night'||startSky==='dusk'
  <div class="head"><h2 id="setH">Settings</h2><button class="icon" data-close="settings" aria-label="Close">×</button></div>
  <div id="setBody">
   <h3>Map and accessibility</h3>
+  <label class="tg"><span class="nm">Selection pins<small style="display:block">Group nearby places as you zoom out</small></span><input type="checkbox" class="switch" id="pinToggle" checked></label>
   <label class="tg"><span class="nm">2D map (lite)<small style="display:block">A flat view for slower devices</small></span><input type="checkbox" class="switch" id="liteT"></label>
   <p class="note" id="liteWhy" hidden>This browser can’t show the 3D map (WebGL is unavailable or turned off), so the 2D map is always on.</p>
   <button id="tvBtn" class="tvopen">Open data tables</button>
@@ -1377,7 +1524,7 @@ document.body.classList.toggle('afterDark',startSky==='night'||startSky==='dusk'
  <div class="bNew" id="moreTools" hidden><button id="flows">Imports and exports</button><button id="mixShare">Share view</button><div id="extraStats"></div><p id="moreNote"></p></div>
  <section id="mixMore" hidden aria-labelledby="mixH"></section>
  <section id="rp" hidden aria-label="Replay the last 24 hours">
-  <strong class="bNew" id="replayTitle">24-hour replay</strong>
+  <button id="fullReplay" aria-label="Return to full replay controls">Replay ↑</button><strong class="bNew" id="replayTitle">24-hour replay</strong>
   <button id="rpPlay" class="rpc" aria-label="Play the last 24 hours" disabled></button>
   <div id="rpTrack"><canvas id="rpSpark" aria-hidden="true"></canvas><input id="rpRange" type="range" min="0" max="287" step="1" value="287" disabled aria-label="Replay time"></div>
   <span id="rpTime" aria-live="off">Live</span>
@@ -6917,9 +7064,12 @@ function buildCI(){$('ciT').onchange=e=>setCI(e.target.checked);
 const SHARE_BASE='https://adnanr34.github.io/gb-power-map/';
 const shareBase=()=>/^https?:$/.test(location.protocol)&&!/(^|\.)claude\.(ai|site)$|claudeusercontent/.test(location.hostname)?location.origin+location.pathname:SHARE_BASE;
 const r1=v=>Math.round(v*10)/10;
+// Endpoints and circuit details survive reordering of the line array.
+const routeKey=l=>[l.a.id,l.b.id,l.kv,l.mode,l.name||''].join(':');
 function linkState(){const q=[],off=camera.position.clone().sub(controls.target),d=off.length();
  q.push('v='+[r1(controls.target.x),r1(controls.target.z),r1(d),Math.round(Math.atan2(off.x,off.z)/DEG2),Math.round(Math.acos(clamp(off.y/d,-1,1))/DEG2)].join(','));
- const S_=selected;if(S_){const k=S_.ci?'r:'+S_.id:S_.mw!==undefined&&S_.t?'s:'+S_.name:S_.kv===undefined&&S_.id&&NI[S_.id]===S_?'n:'+S_.id:S_.place?'p:'+S_.name:Array.isArray(S_)?'c:'+S_[0]:null;if(k)q.push('sel='+encodeURIComponent(k))}
+ const S_=selected;if(S_){const k=S_.a&&S_.b?'l:'+routeKey(S_):S_.ci?'r:'+S_.id:S_.mw!==undefined&&S_.t?'s:'+S_.name:S_.kv===undefined&&S_.id&&NI[S_.id]===S_?'n:'+S_.id:S_.place?'p:'+S_.name:Array.isArray(S_)?'c:'+S_[0]:null;if(k)q.push('sel='+encodeURIComponent(k))}
+ if(selected&&LITE.on)q.push('flat='+[LITE.V.x,LITE.V.z,LITE.V.s].map(v=>v.toFixed(3)).join(','));
  if(state.scen!=='live')q.push('sc='+state.scen,'w='+state.wind,'d='+state.demand);else if(VIEW)q.push('t='+VIEW.at.slice(0,16)+'Z');
  if(state.ci)q.push('ci=1');if(state.style&&state.style!=='mini')q.push('style='+state.style);if(typeof TV!=='undefined'&&TV.open)q.push('text=1');if(typeof LITE!=='undefined'&&LITE.on)q.push('lite=1');if(!state.heat)q.push('heat=0');
  const hid=Object.keys(TYPES).filter(k=>!state.f[k]);if(hid.length)q.push('hide='+hid.join('.'));
@@ -6936,21 +7086,28 @@ function linkView(o){if(!o)return false;let cam=false;
   controls.target.set(clamp(x,-40,40),0,clamp(z,-75,65));camera.position.set(controls.target.x+D*Math.sin(p)*Math.sin(a),D*Math.cos(p),controls.target.z+D*Math.sin(p)*Math.cos(a));controls.update();tween=null;cam=true}
  if(o.sel){const[k,...rest]=o.sel.split(':'),id=rest.join(':');let p=null;
   if(k==='s'){const s=SITES.find(s=>s.name===id);if(s)p={site:s}}else if(k==='n'&&NI[id])p={node:NI[id]};
+  else if(k==='l'){const line=lines.find(l=>routeKey(l)===id);if(line)p={line}}
   else if(k==='c'){const c=CITIES.find(c=>c[0]===id);if(c)p={city:Object.assign(c,{foot:1.1,y:groundY(c.x,c.z)})}}
   else if(k==='p'){const c=PLACES.concat([DUBLIN]).find(c=>placeName(c)===id);if(c)p={city:placeObj(c)}}
   else if(k==='r'&&CI_REG[+id]){const{cen}=ciGrid();if(cen[+id]){state.ci=true;syncCI();p={region:{ci:true,id:+id,name:CI_REG[+id],x:cen[+id][0],z:cen[+id][1],foot:1.6}}}}
-  if(p){select(p);const o2=p.site||p.node||p.city||p.region;if(!cam&&o2.x!==undefined){controls.target.set(o2.x,0,o2.z);camera.position.set(o2.x+14,22,o2.z+16);controls.update();cam=true}}}
+  if(p){select(p);const o2=p.site||p.node||p.city||p.region;if(!cam&&p.line){cardFly();cam=true}else if(!cam&&o2.x!==undefined){controls.target.set(o2.x,0,o2.z);camera.position.set(o2.x+14,22,o2.z+16);controls.update();cam=true}}}
  if(o.t&&state.scen==='live'){const T=Date.parse(o.t);if(isFinite(T)){rpOpen(true);let n=0;const w=setInterval(()=>{const H=HIST.H;if(!H&&++n<200)return;clearInterval(w);if(!H)return;
    const i=Math.round((T-H.t0)/H.step);if(i>=0&&i<H.n)rpSet(i);else $('rpNote').textContent=`That link was for ${ukTime(new Date(T).toISOString(),true)} UK time, which is outside the 24 hours available here, so this shows live.`},300)}}
  if(o.text==='1')setTimeout(()=>tvOpen(true),0);
  if(o.lite){LITE_PREF=o.lite==='1';if(LITE.cv)liteSet(LITE_PREF)}
+ if(o.lite==='1'&&LITE.on&&o.flat){
+  const v=o.flat.split(',').map(Number);
+  if(v.length===3&&v.every(Number.isFinite)&&v[2]>0){
+   [LITE.V.x,LITE.V.z,LITE.V.s]=v;liteClamp();LITE.dirty=true;
+  }
+ }
  return cam}
 let linkLast='';
 function linkSync(){const h=linkState();if(h===linkLast)return;linkLast=h;try{history.replaceState(null,'','#'+h)}catch(e){}}
 function toast(msg,link){const t=$('toast');t.innerHTML='';const s=document.createElement('span');s.textContent=msg;t.append(s);
  if(link){const i=document.createElement('input');i.value=link;i.readOnly=true;i.setAttribute('aria-label','Link to this view');t.append(i);setTimeout(()=>{i.focus();i.select()},50)}
  t.hidden=false;clearTimeout(toast.k);toast.k=setTimeout(()=>t.hidden=true,link?9000:2600)}
-async function share(){const url=shareBase()+'#'+linkState(),title='What Powers the UK?',text=selected&&selected.name?`${selected.name} · What Powers the UK?`:'Explore Great Britain’s electricity system';
+async function share(){const url=shareBase()+'#'+linkState(),title='What Powers the UK?',text=selected?`${$('siteLabel').querySelector('h2')?.textContent||selected.name||title} · What Powers the UK?`:'Explore Great Britain’s electricity system';
  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title,text,url});return}catch(e){if(e&&e.name==='AbortError')return}}
  try{await navigator.clipboard.writeText(url);toast('Link copied: it opens this exact view.')}catch(e){toast('Copy this link to share the view:',url)}}
 function buildShare(){const bar=$('bar'),bh=()=>document.body.style.setProperty('--barH',(bar.hidden?0:bar.offsetHeight)+'px');if(window.ResizeObserver)new ResizeObserver(bh).observe(bar);bh();
@@ -7046,7 +7203,8 @@ function liteParts(){const out=[];
  for(const l of lines)for(const p of l.parts){if(!p.vis||!p.xz)continue;out.push({p,own:{line:l},w:LITE_KV[l.kv]||2,dir:l.flow>=0?1:-1,load:l.planned?0:Math.min(1,Math.abs(l.flow)/l.rating),planned:l.planned,sel:selected===l})}
  for(const c of cables){const s=c.site;if(!state.f[s.t])continue;for(const p of s.parts){if(!p.vis||!p.xz)continue;const sg=s.t==='ic'||s.t==='bat'||s.sub==='ps',f=sg?(s.out||0):Math.max(0,s.out||0);out.push({p,own:{site:s},w:1.5,dir:sg&&f<0?-1:1,load:Math.min(1,Math.abs(f)/(s.mw||1)),sel:selected===s})}}
  return out}
-function liteDraw(dt){const cv=LITE.cv,x=LITE.cx,dpr=Math.min(devicePixelRatio,2),W=cv.clientWidth,H=cv.clientHeight;
+function liteDraw(dt){LITE.labels=[];LITE.blocks=tourOpen()?[]:mapObstacles();
+ const cv=LITE.cv,x=LITE.cx,dpr=Math.min(devicePixelRatio,2),W=cv.clientWidth,H=cv.clientHeight;
  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
  x.setTransform(dpr,0,0,dpr,0,0);x.fillStyle='#9ccfe2';x.fillRect(0,0,W,H);const V=LITE.V;
  const[ox,oy]=liteS(HM.x0-HST/2,HM.z0-HST/2);x.imageSmoothingEnabled=true;x.drawImage(liteLand(),ox,oy,HW*HST*V.s,HH*HST*V.s);
@@ -7097,7 +7255,16 @@ function liteTour([x,z,d,,,,fit,near]){const V=LITE.V,[a,b,c,e]=tourSpace(),w=in
 const P_=c=>P(c[1],c[2]);
 // the region tint, upscaled and softened once per carbon update so its edges don't show as steps
 function liteCI(){const k=ciPaint.k+'|'+(CI&&CI.t.length)+'|'+CB;if(LITE.ciK===k&&LITE.ciD===CI&&LITE.ciC)return LITE.ciC;LITE.ciD=CI;const c=LITE.ciC||document.createElement('canvas'),F=3;c.width=HW*F;c.height=HH*F;const x=c.getContext('2d');x.clearRect(0,0,c.width,c.height);x.filter='blur(2px)';x.imageSmoothingEnabled=true;x.drawImage(ciTex.image,0,0,c.width,c.height);x.filter='none';LITE.ciK=k;return LITE.ciC=c}
-function liteText(t,a,b,col){const x=LITE.cx;x.lineWidth=3.5;x.strokeStyle='rgba(255,253,246,.92)';x.strokeText(t,a,b);x.fillStyle=col;x.fillText(t,a,b)}
+function liteText(t,a,b,col){const x=LITE.cx;
+ if(!tourOpen()){
+  const w=x.measureText(t).width;
+  const choices=[a,a-12-w];
+  const left=choices.find(u=>u>=4&&u+w<innerWidth-4&&b>=10&&b<innerHeight-10&&
+   !LITE.blocks.concat(LITE.labels).some(([l,y,r,h])=>u-3<r&&u+w+3>l&&b-9<h&&b+9>y));
+  if(left===undefined)return;
+  a=left;LITE.labels.push([a-3,b-9,a+w+3,b+9]);
+ }
+ x.lineWidth=3.5;x.strokeStyle='rgba(255,253,246,.92)';x.strokeText(t,a,b);x.fillStyle=col;x.fillText(t,a,b)}
 // what's under a point on screen: a station, then a line or cable, then a carbon region
 function litePick(sx,sy){let best=null,bd=1e9;
  for(const s of SITES){if(!state.f[s.t])continue;const[a,b]=liteS(s.x,s.z),d=Math.hypot(a-sx,b-sy),r=Math.max(liteR(s)+3,10);if(d<r&&d-liteR(s)<bd){bd=d-liteR(s);best={site:s}}}
@@ -7118,7 +7285,7 @@ function liteLoop(t){if(!LITE.on)return;requestAnimationFrame(liteLoop);tourTick
 function liteHome(){const w=innerWidth,h=innerHeight;if(TOUR.i>=0){if(TOUR.i>=0&&FX.V)liteTour(CAMS[FX.V.camK]());return}if(w>700||h<=500)return;
  const y0=$('hud').getBoundingClientRect().bottom+8,y1=$('bar').getBoundingClientRect().top-8,p=GBPTS.map(a=>P(...a)),X=p.map(q=>q[0]),Z=p.map(q=>q[1]),x0=Math.min(...X),x1=Math.max(...X),z0=Math.min(...Z),z1=Math.max(...Z);
  LITE.V.s=Math.min((w-20)/(x1-x0),(y1-y0)/(z1-z0));LITE.V.x=(x0+x1)/2;LITE.V.z=(z0+z1)/2-((y0+y1)/2-h/2)/LITE.V.s;liteClamp();LITE.dirty=true}
-function liteSet(on,save){on=!!on||NOGL;if(save)try{localStorage.setItem('gbmap.lite',on?'1':'0')}catch(e){}LITE_PREF=on;const t=$('liteT');if(t)t.checked=on;if(on===LITE.on)return;
+function liteSet(on,save){on=!!on||NOGL;mapTip(on);if(save)try{localStorage.setItem('gbmap.lite',on?'1':'0')}catch(e){}LITE_PREF=on;const t=$('liteT');if(t)t.checked=on;if(on===LITE.on)return;
  const fh=2*Math.tan(camera.fov*Math.PI/360),H=innerHeight;
  if(on){const d=camera.position.distanceTo(controls.target),far=(tween?tween.tp.distanceTo(tween.tt):d)>150;tween=null;LITE.V.x=controls.target.x;LITE.V.z=controls.target.z;LITE.V.s=H/(d*fh);liteClamp();
   LITE.on=true;LITE.cv.style.display='block';canvas.style.display='none';if(far)liteHome();$('labels').hidden=true;LITE.dirty=true;LITE.last=0;requestAnimationFrame(liteLoop);if(document.activeElement===canvas)LITE.cv.focus({preventScroll:true})}
@@ -7134,7 +7301,7 @@ function buildLite(){const cv=LITE.cv=$('lite');LITE.cx=cv.getContext('2d');
   if(LITE.ptr.size===2){const [o]=[...LITE.ptr.entries()].filter(([k])=>k!==e.pointerId),q=o[1],d0=Math.hypot(pr[0]-q[0],pr[1]-q[1]),d1=Math.hypot(e.clientX-q[0],e.clientY-q[1]);if(d0>0)liteZoom(d1/d0,(e.clientX+q[0])/2,(e.clientY+q[1])/2);LITE.moved+=99}
   else{const dx=e.clientX-pr[0],dy=e.clientY-pr[1];LITE.V.x-=dx/LITE.V.s;LITE.V.z-=dy/LITE.V.s;liteClamp();LITE.moved+=Math.abs(dx)+Math.abs(dy);LITE.dirty=true}
   LITE.ptr.set(e.pointerId,[e.clientX,e.clientY])});
- const up=e=>{if(!LITE.ptr.has(e.pointerId))return;LITE.ptr.delete(e.pointerId);if(LITE.ptr.size===0&&LITE.moved<6&&e.type==='pointerup'){const r=cv.getBoundingClientRect(),p=tourTap(e.clientX,e.clientY)?undefined:litePick(e.clientX-r.left,e.clientY-r.top);if(p!==undefined)select(p);LITE.dirty=true}};
+ const up=e=>{if(!LITE.ptr.has(e.pointerId))return;LITE.ptr.delete(e.pointerId);if(LITE.ptr.size===0&&LITE.moved<6&&e.type==='pointerup'){const r=cv.getBoundingClientRect(),p=tourTap(e.clientX,e.clientY)||adaptiveTap(e)?undefined:litePick(e.clientX-r.left,e.clientY-r.top);if(p!==undefined)select(p);LITE.dirty=true}};
  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
  cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect();liteZoom(Math.exp(-e.deltaY*.0015),e.clientX-r.left,e.clientY-r.top)},{passive:false});
  cv.addEventListener('dblclick',e=>{const r=cv.getBoundingClientRect();liteZoom(1.8,e.clientX-r.left,e.clientY-r.top)});
@@ -7145,22 +7312,67 @@ function buildLite(){const cv=LITE.cv=$('lite');LITE.cx=cv.getContext('2d');
 
 /* ---------- labels: few, zoom-aware, never overlapping ---------- */
 const labelsEl=$('labels'),labels=[];
-const APPVER='0.20.0-rc.9';   // the release number, shown in the menu and About; matches CHANGELOG.md
+const APPVER='0.20.0-rc.10';   // the release number, shown in the menu and About; matches CHANGELOG.md
 let LBLF=null,FOGX=0;   // when set (by the journey), decides which labels show
 function addLabel(text,cls,pos,prio,show){const el=document.createElement('div');el.className='lb '+cls;el.textContent=text;labelsEl.appendChild(el);const L={el,pos,prio,show,vis:false,w:0,h:0,text,cls};labels.push(L);return L}
 const v3=new THREE.Vector3(),placed=[];
+// Read control geometry when a sheet or viewport changes, not on each map frame.
+let coastBlocks=null,coastObserver;
+function offshoreControls(){
+ if(coastBlocks)return coastBlocks;
+ const controls=['hud','bar','magnify','hint','card'].map($).filter(Boolean);
+ if(!coastObserver&&window.ResizeObserver){
+  const invalidate=()=>{coastBlocks=null;pinKey=''};
+  coastObserver=new ResizeObserver(invalidate);
+  for(const e of controls)coastObserver.observe(e);
+  addEventListener('resize',invalidate);
+ }
+ const boxes=controls.map(e=>e.getBoundingClientRect()).filter(r=>r.width&&r.height)
+  .map(r=>[r.left-5,r.top-5,r.right+5,r.bottom+5]);
+ if(coastObserver)coastBlocks=boxes;
+ return boxes;
+}
+function coastHit(x,y,w,h,r){return x<r[2]&&x+w>r[0]&&y<r[3]&&y+h>r[1]}
+// Try nearby panel edges, including corners where zoom and the bottom bar meet.
+// Do not send a label across the map when a large sheet covers its cable.
+function moveOffshore(L,boxes,W,H){
+ const w=L.w+6,h=L.h+4,x=L.sx-Math.round(L.w/2)-3,y=L.sy-L.h-10;
+ const xs=[x],ys=[y];
+ for(const r of boxes){
+  xs.push(Math.floor(r[0]-w),Math.ceil(r[2]));
+  ys.push(Math.floor(r[1]-h),Math.ceil(r[3]));
+ }
+ let best=64*64+1,spot;
+ for(const a of xs)for(const b of ys){
+  const cost=(x-a)**2+(y-b)**2;
+  if(cost>=best||a<0||b<0||a+w>W||b+h>H||b>y+36)continue;
+  if(boxes.some(r=>coastHit(a,b,w,h,r))||placed.some(r=>coastHit(a,b,w,h,r)))continue;
+  best=cost;spot=[a,b,a+w,b+h];
+ }
+ if(!spot){hide(L);return}
+ placed.push(spot);
+ L.vis=true;L.el.style.display='block';
+ L.el.style.transform=`translate(${spot[0]+3}px,${spot[1]+2}px)`;
+}
 function updateLabels(){const W=innerWidth,H=innerHeight,zoom=camera.position.distanceTo(controls.target);placed.length=0;
  const tc=LBLF&&SAY.on?SAY.e.getBoundingClientRect():null,cand=[];for(const L of labels){const f=LBLF?LBLF(L,zoom):L.show(zoom);if(!f){hide(L);continue}v3.copy(L.pos).project(camera);if(v3.z>1||Math.abs(v3.x)>1.02||Math.abs(v3.y)>1.02){hide(L);continue}
   L.sx=Math.round((v3.x+1)/2*W);L.sy=Math.round((1-v3.y)/2*H);L.force=f===2;cand.push(L)}
  cand.sort((a,b)=>(b.force-a.force)||(b.prio-a.prio));
+ const blocks=!LBLF&&!tourOpen()&&(W<=700||H<=500)&&cand.some(L=>L.cls==='country')?offshoreControls():null;
+ const shift=[];
  for(const L of cand){if(!L.w){L.el.style.display='block';L.w=L.el.offsetWidth;L.h=L.el.offsetHeight}
   if(LBLF)L.sx=clamp(L.sx,Math.ceil(L.w/2)+8,Math.max(L.w/2+8,W-Math.ceil(L.w/2)-8));   // during the journey, labels near the edge slide in to stay readable
   if(LBLF&&SAY.on&&SAY.hot){const h=SAY.hot,w=L.w/2;if(L.sx+w>h[0]-42&&L.sx-w<h[0]+42&&L.sy-4>h[1]-42&&L.sy-L.h-8<h[1]+42)L.sx=Math.round(L.sx<h[0]?h[0]-44-w:h[0]+44+w)}   // nor under the glowing spot: a name slides out beside it
   if(tc&&tc.height&&L.sx+L.w/2>tc.left&&L.sx-L.w/2<tc.right&&L.sy-4>tc.top&&L.sy-L.h-8<tc.bottom){if(L.sy-L.h-8>tc.top+8){hide(L);continue}L.sy=Math.floor(tc.top)+2}   // just above the journey's pop-out, never half under it
   const x0=L.sx-L.w/2-3,x1=L.sx+L.w/2+3,y0=L.sy-L.h-10,y1=L.sy-6;
   if(!LBLF&&(x0<0||x1>W||y0<0||y1>H)){hide(L);continue}
+  if(blocks&&L.cls==='country'&&blocks.some(r=>coastHit(x0,y0,x1-x0,y1-y0,r))){
+   shift.push(L);continue;
+  }
   if(!L.force&&placed.some(r=>x0<r[2]&&x1>r[0]&&y0<r[3]&&y1>r[1])){hide(L);continue}
-  placed.push([x0,y0,x1,y1]);if(!L.vis){L.el.style.display='block';L.vis=true}L.el.style.transform=`translate(${L.sx-Math.round(L.w/2)}px,${L.sy-L.h-8}px)`}}
+  placed.push([x0,y0,x1,y1]);if(!L.vis){L.el.style.display='block';L.vis=true}L.el.style.transform=`translate(${L.sx-Math.round(L.w/2)}px,${L.sy-L.h-8}px)`}
+ for(const L of shift)moveOffshore(L,blocks,W,H);
+}
 // during the journey a label fades away where it stood
 const hide=L=>{if(LBLF&&!wxReduce){if(L.vis){L.vis=false;L.el.classList.add('bye');setTimeout(()=>{L.el.classList.remove('bye');if(!L.vis)L.el.style.display='none'},220)}else if(L.el.style.display!=='none'&&!L.el.classList.contains('bye'))L.el.style.display='none';return}
  if(L.vis||L.el.style.display!=='none'){L.el.style.display='none';L.vis=false}};
@@ -7183,13 +7395,20 @@ function pick(cx,cy,near=8){const r=canvas.getBoundingClientRect();mouse.set((cx
 const selRing=new THREE.Mesh(new THREE.RingGeometry(.9,1,48),new THREE.MeshBasicMaterial({color:0xffcf3a,side:THREE.DoubleSide,depthTest:false}));selRing.rotation.x=-Math.PI/2;selRing.visible=false;selRing.renderOrder=5;scene.add(selRing);
 let down=null;
 canvas.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];if(!rideSkip())tween=null});
-canvas.addEventListener('pointerup',e=>{if(!down)return;const moved=Math.hypot(e.clientX-down[0],e.clientY-down[1]);down=null;if(moved>6||tourTap(e.clientX,e.clientY))return;select(pick(e.clientX,e.clientY,e.pointerType==='mouse'?8:24))});
+canvas.addEventListener('pointerup',e=>{if(!down)return;const moved=Math.hypot(e.clientX-down[0],e.clientY-down[1]);down=null;if(moved>6||tourTap(e.clientX,e.clientY))return;adaptiveTap(e)||select(pick(e.clientX,e.clientY,e.pointerType==='mouse'?8:24))});
 canvas.addEventListener('dblclick',e=>{const p=pick(e.clientX,e.clientY);const o=p&&(p.site||p.node);if(o)flyTo(o.x,o.z,15)});
-let lastMove=0;canvas.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons)return;const now=performance.now();if(now-lastMove<60)return;lastMove=now;const p=pick(e.clientX,e.clientY);hovered=p?(p.site||p.node||p.line):null;canvas.style.cursor=p?'pointer':''});
+let lastMove=0;canvas.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons)return;const now=performance.now();if(now-lastMove<60&&!$('pinToggle').checked)return;lastMove=now;const p=pinChoices(e.clientX,e.clientY,false)[0]?.data||pick(e.clientX,e.clientY);hovered=p?(p.site||p.node||p.line||p.city):null;canvas.style.cursor=p?'pointer':''});
 function select(p){if(!tourOpen()){closeEnergy();setReading(false);if(!p)leaveSite()}if(TOUR.i>=0&&(mob()||innerHeight<=500)){tourFact(p);p=null}selected=p?(p.site||p.node||p.line||p.city||p.region):null;
  if(selected&&selected.x!==undefined){selRing.visible=true;const r=(selected.foot||.8)+.25;selRing.scale.set(r,r,r);selRing.position.set(selected.x,(selected.group?selected.group.position.y:(selected.y??groundY(selected.x,selected.z)))+.14,selected.z)}else selRing.visible=false;
+ if(selected&&!$('rp').hidden&&!tourOpen())rpStop();
  renderCard();if(p)fitSelection()}
-$('close').onclick=()=>select(null);
+function expandReplay(){keyOrigin=null;select(null);$('rpRange').focus()}
+$('fullReplay').onclick=expandReplay;
+$('close').onclick=()=>$('rp').hidden?select(null):expandReplay();
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!e.defaultPrevented&&!$('rp').hidden&&selected&&!tourOpen()&&!document.querySelector('dialog[open]')&&$('fullReplay').getClientRects().length&&($('card').contains(e.target)||$('rp').contains(e.target)||e.target===canvas||e.target===LITE.cv||e.target===document.body)){
+ e.preventDefault();e.stopImmediatePropagation();expandReplay()}
+},true);
 const stName={build:'Under construction',part:'Partly operating, still commissioning',closed:'Closed'};
 const modeName={oh:'Overhead line',ug:'Underground cable',dc:'Subsea HVDC link'};
 // a word that opens its glossary entry in a small pop-out
@@ -7686,12 +7905,17 @@ function cardUI(){let q=0;const go=()=>{cancelAnimationFrame(q);q=requestAnimati
 function cardDeco(){siteSummary();placeCard();const c=$('card'),ct=c.querySelector('.ct');c.style.setProperty('--c',ct?ct.style.getPropertyValue('--c'):'');
  const S_=selected;const T=S_&&S_.t&&S_.mw!==undefined&&TYPES[S_.t],i=T&&ct&&ct.querySelector('i');if(i){const b=document.createElement('span');b.className='badge';b.style.color=mixInk(T.c);b.innerHTML=MIXI(S_.t);i.replaceWith(b)}
  $('cardFly').hidden=!S_||(S_.x===undefined&&!(S_.a&&S_.b))}
-function cardFly(){const S_=selected;if(!S_)return;if(S_.mw!==undefined&&S_.t)focusStation(S_);else if(S_.x!==undefined)flyTo(S_.x,S_.z,14);else if(S_.a)flyTo((S_.a.x+S_.b.x)/2,(S_.a.z+S_.b.z)/2,Math.max(26,(S_.len||20)*1.1),.75)}
+function cardFly(){const S_=selected;if(!S_)return;
+ if(!tourOpen())rememberMap();
+ if(S_.mw!==undefined&&S_.t)focusStation(S_);else if(S_.x!==undefined)flyTo(S_.x,S_.z,14);else if(S_.a)flyTo((S_.a.x+S_.b.x)/2,(S_.a.z+S_.b.z)/2,Math.max(26,(S_.len||20)*1.1),.75)}
 
+function mapTip(flat){
+ const touch=matchMedia('(pointer:coarse)').matches;
+ $('hintTx').textContent='Drag to pan · '+(touch?'Pinch':'Scroll')+' to zoom'+(flat?'':touch?' · Twist to rotate':' · Right-drag to rotate');
+}
 let hintT=0,hintUp=null;
 function hint(){if(tourOpen())return;clearTimeout(hintT);let seen=null;try{seen=localStorage.getItem('gbmap.hint')}catch(e){}if(seen)return;
- const touch=matchMedia('(pointer:coarse)').matches;
- $('hintTx').innerHTML=touch?'<b>Drag</b> to move, <b>pinch</b> to zoom, <b>two fingers</b> to rotate. Tap anything for details.':'<b>Drag</b> to move, <b>scroll</b> to zoom, <b>right-drag</b> to rotate. Click anything for details.';
+ mapTip(LITE.on);
  const h=$('hint'),done=()=>{if(h.hidden)return;h.hidden=true;try{localStorage.setItem('gbmap.hint','1')}catch(e){}};h.hidden=false;$('hintOk').onclick=done;
  if(hintUp)canvas.removeEventListener('pointerup',hintUp);let n=0;const f=hintUp=()=>{if(++n>=4){setTimeout(done,1200);canvas.removeEventListener('pointerup',f)}};canvas.addEventListener('pointerup',f);hintT=setTimeout(done,45e3)}
 
@@ -7757,7 +7981,7 @@ function hamUI(){const b=$('menuBtn'),m=$('hamMenu'),items=()=>[...m.querySelect
 function searchClear(){$('hud').classList.remove('srch');$('qBtn').setAttribute('aria-expanded',false)}
 function searchToggle(o){const h=$('hud'),b=$('qBtn');o=o??!h.classList.contains('srch');h.classList.toggle('srch',o);b.setAttribute('aria-expanded',o);if(o)$('q').focus();else if(document.activeElement===$('q'))b.focus()}
 function scenOpen(o){$('scen').hidden=!o;$('scenBtn').setAttribute('aria-expanded',o)}
-function buildUI(){cardUI();buildExplorer();buildControlIcons();
+function buildUI(){setupPins();cardUI();buildExplorer();buildControlIcons();
  // the big focus frame round the map (and the ring on the menu's first button) is for keyboard users: hidden while someone is using touch or a mouse
  {const b=document.body.classList;b.toggle('ptr',matchMedia('(pointer:coarse)').matches);addEventListener('pointerdown',()=>b.add('ptr'),true);addEventListener('keydown',()=>b.remove('ptr'),true)}
  document.querySelectorAll('.cyr').forEach(e=>e.textContent=new Date().getFullYear()); // Elexon's licence asks for the year in its credit
@@ -7831,6 +8055,299 @@ function openingView(){
  if($('welcome').hidden||LITE.on)return homeView();
  frameOpening();
  portraitOpening.addEventListener('change',frameOpening);
+}
+
+// Explore only. Keep the canvases in charge of gestures, including pinch and drag.
+let pinLayer,nearby,groups=[],points=[],pinKey='',pinTime=0;
+// Reserve space for controls before placing labels or markers.
+function mapObstacles(){
+ return [...document.querySelectorAll('#hud,#bar,#magnify button,#hint,#card,#rp,#settings,#layers,#qbox,#menuBtn,#nearer,#further')]
+  .map(el=>el.getBoundingClientRect()).filter(r=>r.width&&r.height)
+  .map(r=>[r.left-4,r.top-4,r.right+4,r.bottom+4]);
+}
+const retired=p=>p.data.site?.status==='closed'?1:0;
+function pinPoints(){
+ const out=[];
+ function add(data,name,kind,color,x,y,z,priority,size){
+  const [a,b,ok]=tXY([x,y,z]);
+  if(ok&&a>=0&&b>=0&&a<innerWidth&&b<innerHeight)
+   out.push({data,name,kind,color,x:a,y:b,priority,size});
+ }
+ for(const s of SITES)if(state.f[s.t]){
+  const v=Math.abs(s.out||0);
+  add({site:s},s.name,TYPES[s.t].name,TYPES[s.t].c,s.x,(s.group?.position.y||0)+.2,s.z,v,15+Math.min(9,Math.sqrt(v)/4));
+ }
+ for(const c of CITIES)if(state.labels!=='off')
+  add({city:c},c[0],'City','#f2c14e',c.x,groundY(c.x,c.z)+.2,c.z,c[3]*130,12);
+ for(const l of lines){
+  const p=l.parts.filter(p=>p.vis&&p.xz).sort((a,b)=>b.xz.length-a.xz.length)[0];
+  if(!p)continue;
+  const [x,z]=p.xz[Math.floor(p.xz.length/2)];
+  add({line:l},lnName(l),l.kv==='HVDC'?'HVDC link':l.kv+' kV line','#'+STYLE[p.style].c.toString(16).padStart(6,'0'),x,groundY(x,z)+.2,z,80,11);
+ }
+ return out.sort((a,b)=>retired(a)-retired(b)||b.priority-a.priority);
+}
+function pinDistance(p,x,y){return Math.hypot(p.x-x,p.y-y)}
+function drawPins(){
+ if(!pinLayer)return;
+ const active=!TV.open&&$('pinToggle').checked&&!tourOpen()&&$('welcome').hidden;
+ const key=[active,LITE.on,innerWidth,innerHeight,...(LITE.on?Object.values(LITE.V):camera.matrixWorld.elements)].join(',');
+ if(key===pinKey&&performance.now()-pinTime<450)return;
+ pinTime=performance.now();pinKey=key;
+ points=active?pinPoints():[];groups=[];
+ const coarse=matchMedia('(pointer:coarse)').matches;
+ const zoom=LITE.on?800/LITE.V.s:camera.position.distanceTo(controls.target);
+ // Use the same distance in both projections. Leave selection geometry alone.
+ const distance=LITE.on?innerHeight/(2*LITE.V.s*Math.tan(camera.fov*Math.PI/360)):zoom;
+ pinLayer.classList.toggle('overview',distance>=55);
+ const spacing=(coarse?41:35)+clamp((zoom-45)/12,0,4);
+ // Keep the miniature's existing labels clear. A covered object remains
+ // selectable by proximity even when it cannot host a visible marker.
+ const exclusions=mapObstacles().concat(LITE.on?LITE.labels||[]:placed);
+ const covered=p=>p.x<15||p.y<19||p.x>innerWidth-20||p.y>innerHeight-15||
+  (exclusions.some(([l,t,r,b])=>p.x+20>l&&p.x-15<r&&p.y+15>t&&p.y-19<b));
+ const deferred=[];
+ for(const p of points){
+  if(covered(p)){deferred.push(p);continue}
+  let best,d=spacing;
+  for(const g of groups){const r=pinDistance(g,p.x,p.y);if(r<d){best=g;d=r}}
+  if(best){if(best.items.length<6)best.items.push(p);}else groups.push({...p,items:[p]});
+ }
+ for(const p of deferred){
+  let best,d=spacing;
+  for(const g of groups){const r=pinDistance(g,p.x,p.y);if(r<d){best=g;d=r}}
+  if(best&&best.items.length<6)best.items.push(p);
+
+ }
+ for(const g of groups)g.items.sort((a,b)=>retired(a)-retired(b)||pinDistance(a,g.x,g.y)-pinDistance(b,g.x,g.y));
+ const stops=groups;
+ const current=pinLayer.contains(document.activeElement)?document.activeElement._pin:null;
+ stops.forEach((g,i)=>{
+  let b=pinLayer.children[i];
+  if(!b){
+   b=document.createElement('button');b.className='ap';
+
+   pinLayer.append(b);
+  }
+  b._pin=g;
+  b.onclick=()=>openPins(g.items,true);
+
+  b.tabIndex=i===0?0:-1;
+  b.style.left=g.x+'px';b.style.top=g.y+'px';
+  b.style.setProperty('--size',g.size+'px');b.style.setProperty('--tone',g.color);
+  const n=g.items.length,s=g.data.site;
+  const html=(s?fuelBadge(s.t):'<span class="spot '+(g.data.line?'wire':'')+'"></span>')+(n>1?'<b>'+n+'</b>':'');
+  if(b.innerHTML!==html)b.innerHTML=html;
+  b.style.opacity=s&&!s.out&&n===1?'.7':'1';
+  b.setAttribute('aria-label',g.name+(n>1?', '+n+' nearby. Choose a place':'')+'. Arrows move between groups. Type to find a place or line.');
+ });
+ while(pinLayer.children.length>stops.length)pinLayer.lastChild.remove();
+ if(current&&!nearby.open){
+  const match=[...pinLayer.children].find(el=>pinObject(el._pin)===pinObject(current));
+  if(match){if(match!==document.activeElement)match.focus({preventScroll:true});showPin(match._pin)}
+  else if(!selected)restorePin(current);
+ }
+ if(document.activeElement===returnPin){
+  const point=points.find(q=>pinObject(q)===pinObject(returnPin._pin));
+  if(point){returnPin._pin=point;showPin(point)}else mapCanvas().focus({preventScroll:true});
+ }
+
+}
+function pinChoices(x,y,touch){
+ drawPins();
+ // Hit the painted symbol or its count before searching nearby objects.
+ // Other map taps still reach objects that have no marker.
+ for(const button of pinLayer.children){
+  const g=button._pin;
+  if(g.items.length<2 || pinDistance(g,x,y)>32)continue;
+  const badge=button.querySelector('b').getBoundingClientRect();
+  if(pinDistance(g,x,y)<=g.size/2+2 ||
+     (x>=badge.left-2&&x<=badge.right+2&&y>=badge.top-2&&y<=badge.bottom+2))return g.items;
+ }
+ const radius=touch?24:14;
+ const rank=list=>list.map(p=>[p,pinDistance(p,x,y)]).filter(a=>a[1]<=radius).sort((a,b)=>a[1]-b[1]);
+ const nearest=rank(points);
+ if(!nearest.length)return [];
+ const [,d]=nearest[0];
+ // A precise hit on an isolated object needs no confirmation. For
+ // less precise gestures keep competitors within the uncertainty band.
+ const margin=touch?6:2.5;
+ const limit=Math.max(d+margin,touch?12:6);
+ const candidates=nearest.filter(a=>a[1]<=limit).map(a=>a[0]);
+ // Include working neighbours when a closed site is within the hit band.
+ if(candidates.some(retired))for(const [p] of nearest)
+  if(p.data.site&&!retired(p))candidates.push(p);
+ return [...new Set(candidates)].sort((a,b)=>retired(a)-retired(b));
+}
+function cityChoices(c,e){
+ const list=pinChoices(e.clientX,e.clientY,e.pointerType==='touch');
+ const city=points.find(p=>p.data.city===c);
+ if(!city||!list.length)return [];
+ return [...new Set([...list,city])].sort((a,b)=>retired(a)-retired(b));
+}
+function openPins(items,keyboard=false){
+ function choose(p){if(keyboard)keyboardCard(p);else select(p.data)}
+ if(items.length===1){choose(items[0]);return}
+ nearby.innerHTML='<header><strong>Choose a place <span></span></strong><button aria-label="Close">×</button></header><div class="places"></div><div class="scrollHint" hidden></div>';
+ nearby.querySelector('strong span').textContent=items.length;
+ nearby.querySelector('button').onclick=()=>nearby.close();
+ const list=nearby.querySelector('.places'),hint=nearby.querySelector('.scrollHint');
+ for(const p of items){
+  const b=document.createElement('button');
+  b.innerHTML=(p.data.site?fuelBadge(p.data.site.t):'<i style="--tone:'+p.color+'"></i>')+'<span>'+esc(p.name)+'<small>'+esc(p.kind)+(retired(p)?' · Closed':'')+'</small></span>';
+  b.onclick=()=>{nearby.close();choose(p)};
+  list.append(b);
+ }
+ function updateHint(){
+  const end=list.scrollHeight-list.clientHeight;
+  hint.hidden=end<=1;
+  hint.textContent=list.scrollTop>=end-1?'↑ Scroll back':'Scroll for more ↓';
+ }
+ const observer=new ResizeObserver(updateHint);
+ nearby.addEventListener('close',()=>observer.disconnect(),{once:true});
+ list.onscroll=updateHint;
+ nearby.showModal();
+ observer.observe(list);
+ updateHint();
+}
+function adaptiveTap(e){
+ const items=pinChoices(e.clientX,e.clientY,e.pointerType!=='mouse');
+ if(!items.length)return false;
+ // A compatibility click from this tap can land on a newly opened row.
+ if(e.pointerType==="touch"&&items.length>1){
+  const abort=new AbortController(),opts={capture:true,signal:abort.signal};
+  document.addEventListener("pointerdown",()=>abort.abort(),opts);
+  document.addEventListener("click",event=>{
+   if(event.detail){event.preventDefault();event.stopImmediatePropagation()}
+   abort.abort();
+  },opts);
+  setTimeout(()=>abort.abort(),650);
+ }
+ openPins(items);return true;
+}
+function setupPins(){
+ pinLayer=document.createElement('div');pinLayer.id='pinLayer';
+ $('labels').before(pinLayer);
+ nearby=document.createElement('dialog');nearby.id='nearby';nearby.setAttribute('aria-label','Choose a place');document.body.append(nearby);
+ nearby.onkeydown=e=>e.stopPropagation();
+ nearby.onpointerdown=e=>{if(e.target===nearby)nearby.close()};
+ const t=$('pinToggle');
+ try{t.checked=localStorage.getItem('gbmap.pins')!=='0'}catch{}
+ t.onchange=()=>{drawPins();try{localStorage.setItem('gbmap.pins',t.checked?'1':'0')}catch{}};
+ setupMapKeys();
+ let hot;
+ const cue=document.createElement('div');cue.id='pinCue';cue.hidden=true;document.body.appendChild(cue);
+ function clearCue(){hot?.classList.remove('hot');cue.hidden=true}
+ addEventListener('pointermove',e=>{
+  clearCue();
+  if(e.pointerType!=='mouse'||e.buttons||!$('pinToggle').checked||tourOpen())return;
+  const c=e.target._pinCity;
+  if(!c&&![canvas,$('lite')].includes(e.target))return;
+  const list=c?cityChoices(c,e):pinChoices(e.clientX,e.clientY,false);
+  if(!list.length)return;
+  hot=pinLayer.children[groups.findIndex(g=>g.items.includes(list[0]))];
+  hot?.classList.add('hot');
+  cue.textContent=(list.length>1?'Choose · ':'')+list[0].name+(list.length>1?' +'+(list.length-1):'');
+  cue.hidden=false;
+  cue.style.left=clamp(e.clientX+12,6,innerWidth-cue.offsetWidth-6)+'px';
+  cue.style.top=(e.clientY>75?e.clientY-cue.offsetHeight-13:e.clientY+16)+'px';
+ });
+ for(const k of ['pointerdown','keydown','wheel','blur','resize'])addEventListener(k,clearCue,true);
+ document.addEventListener('mouseleave',clearCue);
+ function frame(){requestAnimationFrame(frame);drawPins()}
+ requestAnimationFrame(frame);
+}
+
+// A single map tab stop, directional group navigation and direct lookup.
+let keyOrigin=null,returnPin,pinName,pinRing;
+const mapCanvas=()=>LITE.on?LITE.cv:canvas;
+const pinObject=p=>p.data.site||p.data.city||p.data.line;
+function keyboardCard(p){
+ keyOrigin=p;select(p.data);
+ if(!$('card').hidden)$('close').focus({preventScroll:true});
+}
+function restorePin(p){
+ const q=points.find(a=>pinObject(a)===pinObject(p));
+ if(!q||!$('pinToggle').checked){mapCanvas().focus({preventScroll:true});return}
+ returnPin.hidden=false;returnPin._pin=q;
+ returnPin.setAttribute('aria-label',q.name+'. Enter reopens card. Arrows browse groups. Type to find.');
+ returnPin.focus({preventScroll:true});showPin(q);
+}
+function showPin(p){
+ if(!p)return;
+ pinName.textContent=p.name+(p.items?.length>1?' · '+p.items.length+' choices':'');
+ pinRing.style.left=p.x+'px';pinRing.style.top=p.y+'px';
+ pinName.classList.toggle('below',p.y<110);
+ pinName.hidden=pinRing.hidden=false;
+}
+function setupMapKeys(){
+ pinName=document.createElement('div');pinName.id='keyName';
+ pinRing=document.createElement('div');pinRing.id='keyRing';
+ returnPin=document.createElement('button');returnPin.id='keyReturn';returnPin.tabIndex=-1;returnPin.hidden=true;
+ returnPin.onclick=()=>{if(returnPin._pin)keyboardCard(returnPin._pin)};
+ // Keep the invoking control available while the modal owns focus.
+ function retireReturn(){
+  if(document.activeElement!==returnPin&&!find.open){
+   returnPin.hidden=true;returnPin._pin=null;
+  }
+ }
+ returnPin.onblur=()=>requestAnimationFrame(retireReturn);
+ pinLayer.after(returnPin);
+ document.body.append(pinName,pinRing);pinName.hidden=pinRing.hidden=true;
+ const find=document.createElement('dialog');find.id='pinFind';
+ find.setAttribute('aria-label','Find on this map');
+ find.innerHTML='<header><label for="pinQuery">Find on this map</label><button aria-label="Close">×</button></header><input id="pinQuery" type="search" placeholder="Source, city or line" autocomplete="off"><p role="status"></p><section></section>';
+ document.body.append(find);
+ const input=find.querySelector('input'),list=find.querySelector('section');
+ find.querySelector('button').onclick=()=>find.close();
+ find.onclose=retireReturn;
+ function results(){
+  const term=input.value.trim().toLowerCase();
+  const matches=points.filter(p=>p.name.toLowerCase().includes(term))
+   .sort((a,b)=>retired(a)-retired(b)||Number(b.name.toLowerCase()===term)-Number(a.name.toLowerCase()===term)||a.name.localeCompare(b.name));
+  list.replaceChildren();
+  find.querySelector('p').textContent=matches.length?matches.length+' in view · Enter opens first result':'No matches in view';
+  for(const p of matches){
+   const b=document.createElement('button');
+   b.textContent=p.name+' · '+p.kind+(retired(p)?' · Closed':'');
+   b.onclick=()=>{find.close();keyboardCard(p)};
+   list.append(b);
+  }
+ }
+ input.oninput=results;
+ find.onkeydown=e=>{
+  e.stopPropagation();
+  if(e.isComposing)return;
+  if(e.key==='Escape'){e.preventDefault();find.close();return}
+  if(e.key==='Enter'&&e.target===input){e.preventDefault();list.firstChild?.click();return}
+  if(['ArrowDown','ArrowUp'].includes(e.key)){
+   e.preventDefault();
+   (e.key==='ArrowDown'?(e.target===input?list.firstChild:e.target.nextElementSibling):e.target===input?list.lastChild:e.target.previousElementSibling||input)?.focus();
+  }
+ };
+ function move(e){
+  if(e.ctrlKey||e.altKey||e.metaKey||e.isComposing||!$('pinToggle').checked||tourOpen()||!points.length)return;
+  const p=e.target._pin;
+  if(e.key==='/'||(p&&e.key.length===1&&e.key!==' ')){
+   e.preventDefault();e.stopPropagation();input.value=e.key==='/'?'':e.key;
+   results();find.showModal();input.focus();return;
+  }
+  if(!p||!e.key.startsWith('Arrow'))return;
+  e.preventDefault();e.stopPropagation();
+  const horizontal=/Right|Left/.test(e.key),sign=/Left|Up/.test(e.key)?-1:1;
+  const options=[...pinLayer.children].filter(b=>b!==e.target);
+  function cost(b){
+   const dx=b._pin.x-p.x,dy=b._pin.y-p.y;
+   const forward=sign*(horizontal?dx:dy),side=Math.abs(horizontal?dy:dx);
+   return (forward>1?forward:10000+forward)+side*2;
+  }
+  options.sort((a,b)=>cost(a)-cost(b))[0]?.focus({preventScroll:true});
+ }
+ for(const el of [pinLayer,returnPin,canvas,$('lite')]){
+  el.addEventListener('keydown',move);
+  el.addEventListener('focusin',e=>{if(e.target._pin)showPin(e.target._pin)});
+  el.addEventListener('focusout',()=>{pinName.hidden=pinRing.hidden=true});
+ }
 }
 
 // Exploration uses the existing map, fuel symbols, data and sheet controls.
@@ -7933,7 +8450,12 @@ function siteSummary(){
    [values[1]?.textContent,label].filter(Boolean).join(' ');
   info+=' · '+fmt(s.mw)+' MW capacity';
  }
- $('siteLabel').innerHTML=`<div>${site?fuelBadge(s.t):''}<div><small>${esc(type)} · ${readingTime()}</small><h2>${esc(name)}</h2></div></div>${info?'<strong>'+esc(info)+'</strong>':''}`;
+ $('siteLabel').innerHTML=`<div>${site?fuelBadge(s.t):''}<div><small><span>${esc(type)}</span><span> · </span><span>${readingTime()}</span></small><h2>${esc(name)}</h2></div></div>${info?'<strong>'+esc(info)+'</strong>':''}`;
+ if(!tourOpen()){
+  for(const [id,label] of [['cardFly','Focus on '+name],['cardShare','Share '+name]]){
+   $(id).setAttribute('aria-label',label);$(id).title=label;
+  }
+ }
  $('siteDetails').textContent=$('card').classList.contains('reading')?'Back':site?'Site details':'Details';
  $('findNode').hidden=!(site&&NI[s.n]);
  if(site&&!tourOpen()){
@@ -7967,8 +8489,52 @@ function leaveSite(){
   tween={t:RM()?1:0,ft:controls.target.clone(),fp:camera.position.clone(),tt:saved.target,tp:saved.pos};
  }
 }
+// Keep the compact replay subject inside the uncovered map, including after rotation.
+let replayFitFrame=0;
+function queueReplayFit(){
+ cancelAnimationFrame(replayFitFrame);
+ if(!$('rp').hidden&&selected&&!tourOpen())replayFitFrame=requestAnimationFrame(fitReplaySite);
+}
+function fitReplaySite(){
+ const card=$('card'),line=selected?.a&&selected?.b;
+ const s=line?{x:(selected.a.x+selected.b.x)/2,z:(selected.a.z+selected.b.z)/2}:selected;
+ if(!s||s.x===undefined||tourOpen()||$('rp').hidden||!card.offsetWidth||card.classList.contains('reading'))return;
+ if(innerWidth>700&&innerHeight>500)return;
+ if(!LITE.on&&tween){queueReplayFit();return}
+ const side=getComputedStyle(card).getPropertyValue('--side-replay').trim()==='1';
+ const bar=$('bar').getBoundingClientRect();
+ const top=$('hud').getBoundingClientRect().bottom,bottom=side?bar.top:card.getBoundingClientRect().top;
+ const mid=side?bar.left+bar.width/2:innerWidth/2;
+ if(bottom<=top)return;
+ const height=line?2:selRing.position.y;
+ const [x,y]=tXY([s.x,height,s.z]);
+ const margin=Math.min(48,(bottom-top)/2);
+ const fitsX=side?Math.abs(x-mid)<=Math.max(24,bar.width/2-104):x>=20&&x<=innerWidth-20;
+ if(y>=top+margin&&y<=bottom-margin&&fitsX)return;
+ const aim=(top+bottom)/2;
+ if(LITE.on){
+  rememberMap();
+  LITE.V.x=s.x+(LITE.cv.clientWidth/2-mid)/LITE.V.s;LITE.V.z=s.z+(LITE.cv.clientHeight/2-aim)/LITE.V.s;
+  liteClamp();LITE.dirty=true;pinKey='';
+  return;
+ }
+ // Translate the camera and target equally. Intersect the desired screen ray
+ // with the plane of the selection ring so that angle and zoom stay fixed.
+ const ray=new THREE.Raycaster();
+ ray.setFromCamera({x:2*mid/innerWidth-1,y:1-2*aim/innerHeight},camera);
+ const hit=ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),-height),new THREE.Vector3());
+ if(!hit)return;
+ const target=controls.target.clone();
+ target.x=clamp(target.x+s.x-hit.x,-40,40);
+ target.z=clamp(target.z+s.z-hit.z,-75,65);
+ const delta=target.clone().sub(controls.target);
+ if(delta.lengthSq()<1e-8)return;
+ rememberMap();
+ tween={t:RM()?1:0,dur:.32,ft:controls.target.clone(),fp:camera.position.clone(),tt:target,tp:camera.position.clone().add(delta)};
+}
 function fitSelection(){
  if(!selected||tourOpen()||selected.x===undefined)return;
+ if(!$('rp').hidden&&(innerWidth<=700||innerHeight<=500)){queueReplayFit();return}
  if(LITE.on){
   const [,y]=liteS(selected.x,selected.z);
   if(y>$('card').getBoundingClientRect().top-24){
@@ -8070,7 +8636,12 @@ function buildExplorer(){
  const placeholder=()=>q.placeholder=innerWidth<355||matchMedia('(orientation: landscape) and (max-height: 500px)').matches||parseFloat(getComputedStyle(document.documentElement).fontSize)>20?'Search':mob()?'Town or station':'Find a town, station or substation';
  placeholder();addEventListener('resize',placeholder);
  q.addEventListener('focus',()=>{closeEnergy();for(const id of PANELS)if(!$(id).hidden)toggle(id,false)});
- const moved=()=>{beforeFocus=null};
+ addEventListener('resize',queueReplayFit);
+ if(window.ResizeObserver){
+  const ro=new ResizeObserver(queueReplayFit);
+  ro.observe($('card'));ro.observe($('hud'));
+ }
+ const moved=()=>{cancelAnimationFrame(replayFitFrame);beforeFocus=null};
  controls.addEventListener('start',moved);
  for(const event of ['pointerdown','wheel'])$('lite').addEventListener(event,moved);
  addEventListener('keydown',e=>{if(!e.target.matches('input,select')&&/^(Arrow.+|[wasd+_=\-])$/i.test(e.key))moved()});
@@ -8081,9 +8652,18 @@ function buildExplorer(){
  $('allFigures').onclick=()=>moreFigures($('moreTools').hidden);
  $('flows').onclick=()=>{closeEnergy(true);toggle('icpanel',true)};
  $('mixShare').onclick=share;
+ $('cardFly').addEventListener('click',()=>{
+  if(!$('card').classList.contains('reading')&&selected)queueReplayFit();
+ });
  $('siteDetails').onclick=()=>setReading(!$('card').classList.contains('reading'));
  $('findNode').onclick=()=>{rememberMap();const node=NI[selected.n];select({node});cardFly();$('siteDetails').focus()};
- $('close').onclick=()=>{select(null);$(LITE.on?'lite':'c').focus({preventScroll:true})};
+ $('close').onclick=()=>{
+  if(!$('rp').hidden&&!tourOpen()){expandReplay();return}
+  const from=keyOrigin&&pinObject(keyOrigin)===selected?keyOrigin:null;
+  keyOrigin=null;select(null);
+  if(!from){mapCanvas().focus({preventScroll:true});return}
+  requestAnimationFrame(()=>{pinKey='';drawPins();restorePin(from)});
+ };
  dialog.onclose=()=>{$('hud').append($('hudBody'));scenOpen(false);syncUI();$('menuBtn').focus()};
  $('scen').addEventListener('click',e=>{if(!dialog.open)return;$('hudBody').hidden=false;if(e.target.closest('button')?.dataset.s==='live')dialog.close()});
  const backLive=()=>{rpOpen(false);$('scen').querySelector('[data-s=live]').click()};
@@ -8178,7 +8758,10 @@ function start(data){
  for(const e of emitters){e.site.group.updateMatrixWorld(true);e.pos=e.site.group.localToWorld(e.local.clone());e.parts=[]}
  // labels
  const show=(fn)=>z=>state.labels==='off'?0:fn(z);
- for(const c of CITIES){const w=c[3];const L=addLabel(c[0],'city',new THREE.Vector3(c.x,c.top,c.z),100+w*10,z=>selected===c?2:state.labels==='off'?0:w>=(z>120?2:z>80?1:z>50?.55:state.labels==='all'?0:.3)?1:0);L.el.onclick=()=>select({city:Object.assign(c,{foot:1.1,y:groundY(c.x,c.z)})})}
+ for(const c of CITIES){const w=c[3];const L=addLabel(c[0],'city',new THREE.Vector3(c.x,c.top,c.z),100+w*10,z=>selected===c?2:state.labels==='off'?0:w>=(z>120?2:z>80?1:z>50?.55:state.labels==='all'?0:.3)?1:0);L.el._pinCity=c;L.el.onclick=e=>{
+   const list=e.detail?cityChoices(c,e):[];
+   if(list.length)openPins(list);else select({city:Object.assign(c,{foot:1.1,y:groundY(c.x,c.z)})});
+  }}
  for(const c of XTOWNS){const w=c[3];const L=addLabel(c[0],'city',new THREE.Vector3(c.x,c.top,c.z),100+w*10,z=>state.labels==='off'?0:w>=(z>120?2:z>80?1:z>50?.55:state.labels==='all'?0:.3)?1:0);L.el.onclick=()=>placeGo([c[0],c[1],c[2],c[0]==='Dublin'?2:1],false)}
  for(const s of SITES){const L=addLabel(s.name,'site',new THREE.Vector3(s.x,s.top+.4,s.z),s.mw/100,z=>{if(!state.f[s.t])return 0;if(selected===s||hovered===s)return 2;if(state.labels==='off')return 0;return(state.labels==='all'?(z<70&&s.mw>=800||z<38):(z<38&&s.mw>=1200||z<20))?1:0});L.site=s;L.el.style.setProperty('--c',TYPES[s.t].c)}
  for(const L of icByCountry())IMEX.lbl.push([L,addLabel(L[0].country,'country',new THREE.Vector3(L.reduce((a,s)=>a+s.cx,0)/L.length,.5,L.reduce((a,s)=>a+s.cz,0)/L.length),90,show(z=>state.f.ic&&z<170?1:0))]);icLabels();

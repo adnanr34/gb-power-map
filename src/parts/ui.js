@@ -143,12 +143,17 @@ function cardUI(){let q=0;const go=()=>{cancelAnimationFrame(q);q=requestAnimati
 function cardDeco(){siteSummary();placeCard();const c=$('card'),ct=c.querySelector('.ct');c.style.setProperty('--c',ct?ct.style.getPropertyValue('--c'):'');
  const S_=selected;const T=S_&&S_.t&&S_.mw!==undefined&&TYPES[S_.t],i=T&&ct&&ct.querySelector('i');if(i){const b=document.createElement('span');b.className='badge';b.style.color=mixInk(T.c);b.innerHTML=MIXI(S_.t);i.replaceWith(b)}
  $('cardFly').hidden=!S_||(S_.x===undefined&&!(S_.a&&S_.b))}
-function cardFly(){const S_=selected;if(!S_)return;if(S_.mw!==undefined&&S_.t)focusStation(S_);else if(S_.x!==undefined)flyTo(S_.x,S_.z,14);else if(S_.a)flyTo((S_.a.x+S_.b.x)/2,(S_.a.z+S_.b.z)/2,Math.max(26,(S_.len||20)*1.1),.75)}
+function cardFly(){const S_=selected;if(!S_)return;
+ if(!tourOpen())rememberMap();
+ if(S_.mw!==undefined&&S_.t)focusStation(S_);else if(S_.x!==undefined)flyTo(S_.x,S_.z,14);else if(S_.a)flyTo((S_.a.x+S_.b.x)/2,(S_.a.z+S_.b.z)/2,Math.max(26,(S_.len||20)*1.1),.75)}
 
+function mapTip(flat){
+ const touch=matchMedia('(pointer:coarse)').matches;
+ $('hintTx').textContent='Drag to pan · '+(touch?'Pinch':'Scroll')+' to zoom'+(flat?'':touch?' · Twist to rotate':' · Right-drag to rotate');
+}
 let hintT=0,hintUp=null;
 function hint(){if(tourOpen())return;clearTimeout(hintT);let seen=null;try{seen=localStorage.getItem('gbmap.hint')}catch(e){}if(seen)return;
- const touch=matchMedia('(pointer:coarse)').matches;
- $('hintTx').innerHTML=touch?'<b>Drag</b> to move, <b>pinch</b> to zoom, <b>two fingers</b> to rotate. Tap anything for details.':'<b>Drag</b> to move, <b>scroll</b> to zoom, <b>right-drag</b> to rotate. Click anything for details.';
+ mapTip(LITE.on);
  const h=$('hint'),done=()=>{if(h.hidden)return;h.hidden=true;try{localStorage.setItem('gbmap.hint','1')}catch(e){}};h.hidden=false;$('hintOk').onclick=done;
  if(hintUp)canvas.removeEventListener('pointerup',hintUp);let n=0;const f=hintUp=()=>{if(++n>=4){setTimeout(done,1200);canvas.removeEventListener('pointerup',f)}};canvas.addEventListener('pointerup',f);hintT=setTimeout(done,45e3)}
 
@@ -214,7 +219,7 @@ function hamUI(){const b=$('menuBtn'),m=$('hamMenu'),items=()=>[...m.querySelect
 function searchClear(){$('hud').classList.remove('srch');$('qBtn').setAttribute('aria-expanded',false)}
 function searchToggle(o){const h=$('hud'),b=$('qBtn');o=o??!h.classList.contains('srch');h.classList.toggle('srch',o);b.setAttribute('aria-expanded',o);if(o)$('q').focus();else if(document.activeElement===$('q'))b.focus()}
 function scenOpen(o){$('scen').hidden=!o;$('scenBtn').setAttribute('aria-expanded',o)}
-function buildUI(){cardUI();buildExplorer();buildControlIcons();
+function buildUI(){setupPins();cardUI();buildExplorer();buildControlIcons();
  // the big focus frame round the map (and the ring on the menu's first button) is for keyboard users: hidden while someone is using touch or a mouse
  {const b=document.body.classList;b.toggle('ptr',matchMedia('(pointer:coarse)').matches);addEventListener('pointerdown',()=>b.add('ptr'),true);addEventListener('keydown',()=>b.remove('ptr'),true)}
  document.querySelectorAll('.cyr').forEach(e=>e.textContent=new Date().getFullYear()); // Elexon's licence asks for the year in its credit
@@ -288,4 +293,297 @@ function openingView(){
  if($('welcome').hidden||LITE.on)return homeView();
  frameOpening();
  portraitOpening.addEventListener('change',frameOpening);
+}
+
+// Explore only. Keep the canvases in charge of gestures, including pinch and drag.
+let pinLayer,nearby,groups=[],points=[],pinKey='',pinTime=0;
+// Reserve space for controls before placing labels or markers.
+function mapObstacles(){
+ return [...document.querySelectorAll('#hud,#bar,#magnify button,#hint,#card,#rp,#settings,#layers,#qbox,#menuBtn,#nearer,#further')]
+  .map(el=>el.getBoundingClientRect()).filter(r=>r.width&&r.height)
+  .map(r=>[r.left-4,r.top-4,r.right+4,r.bottom+4]);
+}
+const retired=p=>p.data.site?.status==='closed'?1:0;
+function pinPoints(){
+ const out=[];
+ function add(data,name,kind,color,x,y,z,priority,size){
+  const [a,b,ok]=tXY([x,y,z]);
+  if(ok&&a>=0&&b>=0&&a<innerWidth&&b<innerHeight)
+   out.push({data,name,kind,color,x:a,y:b,priority,size});
+ }
+ for(const s of SITES)if(state.f[s.t]){
+  const v=Math.abs(s.out||0);
+  add({site:s},s.name,TYPES[s.t].name,TYPES[s.t].c,s.x,(s.group?.position.y||0)+.2,s.z,v,15+Math.min(9,Math.sqrt(v)/4));
+ }
+ for(const c of CITIES)if(state.labels!=='off')
+  add({city:c},c[0],'City','#f2c14e',c.x,groundY(c.x,c.z)+.2,c.z,c[3]*130,12);
+ for(const l of lines){
+  const p=l.parts.filter(p=>p.vis&&p.xz).sort((a,b)=>b.xz.length-a.xz.length)[0];
+  if(!p)continue;
+  const [x,z]=p.xz[Math.floor(p.xz.length/2)];
+  add({line:l},lnName(l),l.kv==='HVDC'?'HVDC link':l.kv+' kV line','#'+STYLE[p.style].c.toString(16).padStart(6,'0'),x,groundY(x,z)+.2,z,80,11);
+ }
+ return out.sort((a,b)=>retired(a)-retired(b)||b.priority-a.priority);
+}
+function pinDistance(p,x,y){return Math.hypot(p.x-x,p.y-y)}
+function drawPins(){
+ if(!pinLayer)return;
+ const active=!TV.open&&$('pinToggle').checked&&!tourOpen()&&$('welcome').hidden;
+ const key=[active,LITE.on,innerWidth,innerHeight,...(LITE.on?Object.values(LITE.V):camera.matrixWorld.elements)].join(',');
+ if(key===pinKey&&performance.now()-pinTime<450)return;
+ pinTime=performance.now();pinKey=key;
+ points=active?pinPoints():[];groups=[];
+ const coarse=matchMedia('(pointer:coarse)').matches;
+ const zoom=LITE.on?800/LITE.V.s:camera.position.distanceTo(controls.target);
+ // Use the same distance in both projections. Leave selection geometry alone.
+ const distance=LITE.on?innerHeight/(2*LITE.V.s*Math.tan(camera.fov*Math.PI/360)):zoom;
+ pinLayer.classList.toggle('overview',distance>=55);
+ const spacing=(coarse?41:35)+clamp((zoom-45)/12,0,4);
+ // Keep the miniature's existing labels clear. A covered object remains
+ // selectable by proximity even when it cannot host a visible marker.
+ const exclusions=mapObstacles().concat(LITE.on?LITE.labels||[]:placed);
+ const covered=p=>p.x<15||p.y<19||p.x>innerWidth-20||p.y>innerHeight-15||
+  (exclusions.some(([l,t,r,b])=>p.x+20>l&&p.x-15<r&&p.y+15>t&&p.y-19<b));
+ const deferred=[];
+ for(const p of points){
+  if(covered(p)){deferred.push(p);continue}
+  let best,d=spacing;
+  for(const g of groups){const r=pinDistance(g,p.x,p.y);if(r<d){best=g;d=r}}
+  if(best){if(best.items.length<6)best.items.push(p);}else groups.push({...p,items:[p]});
+ }
+ for(const p of deferred){
+  let best,d=spacing;
+  for(const g of groups){const r=pinDistance(g,p.x,p.y);if(r<d){best=g;d=r}}
+  if(best&&best.items.length<6)best.items.push(p);
+
+ }
+ for(const g of groups)g.items.sort((a,b)=>retired(a)-retired(b)||pinDistance(a,g.x,g.y)-pinDistance(b,g.x,g.y));
+ const stops=groups;
+ const current=pinLayer.contains(document.activeElement)?document.activeElement._pin:null;
+ stops.forEach((g,i)=>{
+  let b=pinLayer.children[i];
+  if(!b){
+   b=document.createElement('button');b.className='ap';
+
+   pinLayer.append(b);
+  }
+  b._pin=g;
+  b.onclick=()=>openPins(g.items,true);
+
+  b.tabIndex=i===0?0:-1;
+  b.style.left=g.x+'px';b.style.top=g.y+'px';
+  b.style.setProperty('--size',g.size+'px');b.style.setProperty('--tone',g.color);
+  const n=g.items.length,s=g.data.site;
+  const html=(s?fuelBadge(s.t):'<span class="spot '+(g.data.line?'wire':'')+'"></span>')+(n>1?'<b>'+n+'</b>':'');
+  if(b.innerHTML!==html)b.innerHTML=html;
+  b.style.opacity=s&&!s.out&&n===1?'.7':'1';
+  b.setAttribute('aria-label',g.name+(n>1?', '+n+' nearby. Choose a place':'')+'. Arrows move between groups. Type to find a place or line.');
+ });
+ while(pinLayer.children.length>stops.length)pinLayer.lastChild.remove();
+ if(current&&!nearby.open){
+  const match=[...pinLayer.children].find(el=>pinObject(el._pin)===pinObject(current));
+  if(match){if(match!==document.activeElement)match.focus({preventScroll:true});showPin(match._pin)}
+  else if(!selected)restorePin(current);
+ }
+ if(document.activeElement===returnPin){
+  const point=points.find(q=>pinObject(q)===pinObject(returnPin._pin));
+  if(point){returnPin._pin=point;showPin(point)}else mapCanvas().focus({preventScroll:true});
+ }
+
+}
+function pinChoices(x,y,touch){
+ drawPins();
+ // Hit the painted symbol or its count before searching nearby objects.
+ // Other map taps still reach objects that have no marker.
+ for(const button of pinLayer.children){
+  const g=button._pin;
+  if(g.items.length<2 || pinDistance(g,x,y)>32)continue;
+  const badge=button.querySelector('b').getBoundingClientRect();
+  if(pinDistance(g,x,y)<=g.size/2+2 ||
+     (x>=badge.left-2&&x<=badge.right+2&&y>=badge.top-2&&y<=badge.bottom+2))return g.items;
+ }
+ const radius=touch?24:14;
+ const rank=list=>list.map(p=>[p,pinDistance(p,x,y)]).filter(a=>a[1]<=radius).sort((a,b)=>a[1]-b[1]);
+ const nearest=rank(points);
+ if(!nearest.length)return [];
+ const [,d]=nearest[0];
+ // A precise hit on an isolated object needs no confirmation. For
+ // less precise gestures keep competitors within the uncertainty band.
+ const margin=touch?6:2.5;
+ const limit=Math.max(d+margin,touch?12:6);
+ const candidates=nearest.filter(a=>a[1]<=limit).map(a=>a[0]);
+ // Include working neighbours when a closed site is within the hit band.
+ if(candidates.some(retired))for(const [p] of nearest)
+  if(p.data.site&&!retired(p))candidates.push(p);
+ return [...new Set(candidates)].sort((a,b)=>retired(a)-retired(b));
+}
+function cityChoices(c,e){
+ const list=pinChoices(e.clientX,e.clientY,e.pointerType==='touch');
+ const city=points.find(p=>p.data.city===c);
+ if(!city||!list.length)return [];
+ return [...new Set([...list,city])].sort((a,b)=>retired(a)-retired(b));
+}
+function openPins(items,keyboard=false){
+ function choose(p){if(keyboard)keyboardCard(p);else select(p.data)}
+ if(items.length===1){choose(items[0]);return}
+ nearby.innerHTML='<header><strong>Choose a place <span></span></strong><button aria-label="Close">×</button></header><div class="places"></div><div class="scrollHint" hidden></div>';
+ nearby.querySelector('strong span').textContent=items.length;
+ nearby.querySelector('button').onclick=()=>nearby.close();
+ const list=nearby.querySelector('.places'),hint=nearby.querySelector('.scrollHint');
+ for(const p of items){
+  const b=document.createElement('button');
+  b.innerHTML=(p.data.site?fuelBadge(p.data.site.t):'<i style="--tone:'+p.color+'"></i>')+'<span>'+esc(p.name)+'<small>'+esc(p.kind)+(retired(p)?' · Closed':'')+'</small></span>';
+  b.onclick=()=>{nearby.close();choose(p)};
+  list.append(b);
+ }
+ function updateHint(){
+  const end=list.scrollHeight-list.clientHeight;
+  hint.hidden=end<=1;
+  hint.textContent=list.scrollTop>=end-1?'↑ Scroll back':'Scroll for more ↓';
+ }
+ const observer=new ResizeObserver(updateHint);
+ nearby.addEventListener('close',()=>observer.disconnect(),{once:true});
+ list.onscroll=updateHint;
+ nearby.showModal();
+ observer.observe(list);
+ updateHint();
+}
+function adaptiveTap(e){
+ const items=pinChoices(e.clientX,e.clientY,e.pointerType!=='mouse');
+ if(!items.length)return false;
+ // A compatibility click from this tap can land on a newly opened row.
+ if(e.pointerType==="touch"&&items.length>1){
+  const abort=new AbortController(),opts={capture:true,signal:abort.signal};
+  document.addEventListener("pointerdown",()=>abort.abort(),opts);
+  document.addEventListener("click",event=>{
+   if(event.detail){event.preventDefault();event.stopImmediatePropagation()}
+   abort.abort();
+  },opts);
+  setTimeout(()=>abort.abort(),650);
+ }
+ openPins(items);return true;
+}
+function setupPins(){
+ pinLayer=document.createElement('div');pinLayer.id='pinLayer';
+ $('labels').before(pinLayer);
+ nearby=document.createElement('dialog');nearby.id='nearby';nearby.setAttribute('aria-label','Choose a place');document.body.append(nearby);
+ nearby.onkeydown=e=>e.stopPropagation();
+ nearby.onpointerdown=e=>{if(e.target===nearby)nearby.close()};
+ const t=$('pinToggle');
+ try{t.checked=localStorage.getItem('gbmap.pins')!=='0'}catch{}
+ t.onchange=()=>{drawPins();try{localStorage.setItem('gbmap.pins',t.checked?'1':'0')}catch{}};
+ setupMapKeys();
+ let hot;
+ const cue=document.createElement('div');cue.id='pinCue';cue.hidden=true;document.body.appendChild(cue);
+ function clearCue(){hot?.classList.remove('hot');cue.hidden=true}
+ addEventListener('pointermove',e=>{
+  clearCue();
+  if(e.pointerType!=='mouse'||e.buttons||!$('pinToggle').checked||tourOpen())return;
+  const c=e.target._pinCity;
+  if(!c&&![canvas,$('lite')].includes(e.target))return;
+  const list=c?cityChoices(c,e):pinChoices(e.clientX,e.clientY,false);
+  if(!list.length)return;
+  hot=pinLayer.children[groups.findIndex(g=>g.items.includes(list[0]))];
+  hot?.classList.add('hot');
+  cue.textContent=(list.length>1?'Choose · ':'')+list[0].name+(list.length>1?' +'+(list.length-1):'');
+  cue.hidden=false;
+  cue.style.left=clamp(e.clientX+12,6,innerWidth-cue.offsetWidth-6)+'px';
+  cue.style.top=(e.clientY>75?e.clientY-cue.offsetHeight-13:e.clientY+16)+'px';
+ });
+ for(const k of ['pointerdown','keydown','wheel','blur','resize'])addEventListener(k,clearCue,true);
+ document.addEventListener('mouseleave',clearCue);
+ function frame(){requestAnimationFrame(frame);drawPins()}
+ requestAnimationFrame(frame);
+}
+
+// A single map tab stop, directional group navigation and direct lookup.
+let keyOrigin=null,returnPin,pinName,pinRing;
+const mapCanvas=()=>LITE.on?LITE.cv:canvas;
+const pinObject=p=>p.data.site||p.data.city||p.data.line;
+function keyboardCard(p){
+ keyOrigin=p;select(p.data);
+ if(!$('card').hidden)$('close').focus({preventScroll:true});
+}
+function restorePin(p){
+ const q=points.find(a=>pinObject(a)===pinObject(p));
+ if(!q||!$('pinToggle').checked){mapCanvas().focus({preventScroll:true});return}
+ returnPin.hidden=false;returnPin._pin=q;
+ returnPin.setAttribute('aria-label',q.name+'. Enter reopens card. Arrows browse groups. Type to find.');
+ returnPin.focus({preventScroll:true});showPin(q);
+}
+function showPin(p){
+ if(!p)return;
+ pinName.textContent=p.name+(p.items?.length>1?' · '+p.items.length+' choices':'');
+ pinRing.style.left=p.x+'px';pinRing.style.top=p.y+'px';
+ pinName.classList.toggle('below',p.y<110);
+ pinName.hidden=pinRing.hidden=false;
+}
+function setupMapKeys(){
+ pinName=document.createElement('div');pinName.id='keyName';
+ pinRing=document.createElement('div');pinRing.id='keyRing';
+ returnPin=document.createElement('button');returnPin.id='keyReturn';returnPin.tabIndex=-1;returnPin.hidden=true;
+ returnPin.onclick=()=>{if(returnPin._pin)keyboardCard(returnPin._pin)};
+ // Keep the invoking control available while the modal owns focus.
+ function retireReturn(){
+  if(document.activeElement!==returnPin&&!find.open){
+   returnPin.hidden=true;returnPin._pin=null;
+  }
+ }
+ returnPin.onblur=()=>requestAnimationFrame(retireReturn);
+ pinLayer.after(returnPin);
+ document.body.append(pinName,pinRing);pinName.hidden=pinRing.hidden=true;
+ const find=document.createElement('dialog');find.id='pinFind';
+ find.setAttribute('aria-label','Find on this map');
+ find.innerHTML='<header><label for="pinQuery">Find on this map</label><button aria-label="Close">×</button></header><input id="pinQuery" type="search" placeholder="Source, city or line" autocomplete="off"><p role="status"></p><section></section>';
+ document.body.append(find);
+ const input=find.querySelector('input'),list=find.querySelector('section');
+ find.querySelector('button').onclick=()=>find.close();
+ find.onclose=retireReturn;
+ function results(){
+  const term=input.value.trim().toLowerCase();
+  const matches=points.filter(p=>p.name.toLowerCase().includes(term))
+   .sort((a,b)=>retired(a)-retired(b)||Number(b.name.toLowerCase()===term)-Number(a.name.toLowerCase()===term)||a.name.localeCompare(b.name));
+  list.replaceChildren();
+  find.querySelector('p').textContent=matches.length?matches.length+' in view · Enter opens first result':'No matches in view';
+  for(const p of matches){
+   const b=document.createElement('button');
+   b.textContent=p.name+' · '+p.kind+(retired(p)?' · Closed':'');
+   b.onclick=()=>{find.close();keyboardCard(p)};
+   list.append(b);
+  }
+ }
+ input.oninput=results;
+ find.onkeydown=e=>{
+  e.stopPropagation();
+  if(e.isComposing)return;
+  if(e.key==='Escape'){e.preventDefault();find.close();return}
+  if(e.key==='Enter'&&e.target===input){e.preventDefault();list.firstChild?.click();return}
+  if(['ArrowDown','ArrowUp'].includes(e.key)){
+   e.preventDefault();
+   (e.key==='ArrowDown'?(e.target===input?list.firstChild:e.target.nextElementSibling):e.target===input?list.lastChild:e.target.previousElementSibling||input)?.focus();
+  }
+ };
+ function move(e){
+  if(e.ctrlKey||e.altKey||e.metaKey||e.isComposing||!$('pinToggle').checked||tourOpen()||!points.length)return;
+  const p=e.target._pin;
+  if(e.key==='/'||(p&&e.key.length===1&&e.key!==' ')){
+   e.preventDefault();e.stopPropagation();input.value=e.key==='/'?'':e.key;
+   results();find.showModal();input.focus();return;
+  }
+  if(!p||!e.key.startsWith('Arrow'))return;
+  e.preventDefault();e.stopPropagation();
+  const horizontal=/Right|Left/.test(e.key),sign=/Left|Up/.test(e.key)?-1:1;
+  const options=[...pinLayer.children].filter(b=>b!==e.target);
+  function cost(b){
+   const dx=b._pin.x-p.x,dy=b._pin.y-p.y;
+   const forward=sign*(horizontal?dx:dy),side=Math.abs(horizontal?dy:dx);
+   return (forward>1?forward:10000+forward)+side*2;
+  }
+  options.sort((a,b)=>cost(a)-cost(b))[0]?.focus({preventScroll:true});
+ }
+ for(const el of [pinLayer,returnPin,canvas,$('lite')]){
+  el.addEventListener('keydown',move);
+  el.addEventListener('focusin',e=>{if(e.target._pin)showPin(e.target._pin)});
+  el.addEventListener('focusout',()=>{pinName.hidden=pinRing.hidden=true});
+ }
 }

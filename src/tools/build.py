@@ -21,7 +21,7 @@ import re
 for pat in [r"const pip=\(x,z,poly\).*\n", r"const onLand=.*\n", r"const elev=.*\n"]:
     t, n = re.subn(pat, '', t, count=1)
 t = t.replace('/*DATA*/', part('hmap.js') + part('data.js') + part('placenames.js')).replace('/*LIVE*/', part('bmu.js') + part('live.js') + part('replay.js') + part('carbon.js') + part('share.js') + part('textview.js') + part('lite.js'))
-t = part('head.html').replace('</style>', part('explore.css') + part('opening.css') + part('controls.css') + part('journey.css') + '</style>') + t[t.index('<script src="https://cdnjs'):]
+t = part('head.html').replace('</style>', part('explore.css') + part('opening.css') + part('controls.css') + part('journey.css') + '</style>',1) + t[t.index('<script src="https://cdnjs'):]
 swap('/* ---------- renderer', '/* ---------- hex terrain', part('render.js') + part('cel.js') + part('lowpoly.js') + part('sky.js'))
 swap('/* ---------- hex terrain', '/* ---------- station models', part('terrain.js'))
 
@@ -107,8 +107,8 @@ rep("sp.position.set(e.pos.x+t*.8*e.sz,e.pos.y+t*2.2*e.sz,e.pos.z-t*.4);const s=
 rep("pylons.mesh.visible=!!state.lf.oh&&zoom<75;", "pylons.mesh.visible=!!state.lf.oh&&zoom<90;")
 rep("new THREE.RingGeometry(.92,1,6),new THREE.MeshBasicMaterial({color:0xf2c14e,", "new THREE.RingGeometry(.9,1,48),new THREE.MeshBasicMaterial({color:0xffcf3a,")
 rep("selRing.rotation.x=-Math.PI/2;selRing.rotation.z=Math.PI/2;", "selRing.rotation.x=-Math.PI/2;")
-rep("L.el.onclick=()=>select({city:Object.assign(c,{foot:1.1,y:groundY(c.x,c.z)})})}",
-    "L.el.onclick=()=>select({city:Object.assign(c,{foot:1.1,y:groundY(c.x,c.z)})})}\n for(const c of XTOWNS){const w=c[3];const L=addLabel(c[0],'city',new THREE.Vector3(c.x,c.top,c.z),100+w*10,z=>state.labels==='off'?0:w>=(z>120?2:z>80?1:z>50?.55:state.labels==='all'?0:.3)?1:0);L.el.onclick=()=>placeGo([c[0],c[1],c[2],c[0]==='Dublin'?2:1],false)}")
+rep("else select({city:Object.assign(c,{foot:1.1,y:groundY(c.x,c.z)})});\n  }}",
+    "else select({city:Object.assign(c,{foot:1.1,y:groundY(c.x,c.z)})});\n  }}\n for(const c of XTOWNS){const w=c[3];const L=addLabel(c[0],'city',new THREE.Vector3(c.x,c.top,c.z),100+w*10,z=>state.labels==='off'?0:w>=(z>120?2:z>80?1:z>50?.55:state.labels==='all'?0:.3)?1:0);L.el.onclick=()=>placeGo([c[0],c[1],c[2],c[0]==='Dublin'?2:1],false)}")
 rep("if(mode==='oh'){const pts=resample(poly,2.4)", "if(mode==='oh'){const pts=ohPts(poly)")
 rep(" buildCities();\n", " buildCities();plazaNodes();\n")
 # grid equipment: fine silver conductors, lattice pylons, cables on the ground and sea floor, substation compounds

@@ -4,6 +4,12 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the main menu and About panel follows the latest numbered release.
 
+## v0.20.0-rc.10 · Adaptive Selection · Candidate pending approval and PR
+
+- Pins and dots respond to zoom. When several places are close together, choose from a nearby list with touch or keyboard.
+- Focus and Share appear on selection. In landscape on phones the card sits beside the compact replay controls. Changing replay time keeps the selection.
+- Import and export labels use the map palette and adjust their placement around controls.
+
 ## v0.20.0-rc.9 · Cables you can see · 28 December 2026 · [PR 24](https://github.com/adnanr34/gb-power-map/pull/24)
 
 Finishes roadmap items 42 (lines that join up) and 66 (cables that are easy to see).

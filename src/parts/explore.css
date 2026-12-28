@@ -56,7 +56,7 @@ body:not(.touring) #bar{
 }
 body:not(.touring) #bar:has(#energy[hidden]):has(#rp[hidden]){overflow:visible}
 body:not(.touring):has(#card:not([hidden])) #bar:has(#energy[hidden]):has(#rp[hidden]),
-body:not(.touring):has(#energy:not([hidden]),#rp:not([hidden])) #card,
+body:not(.touring):has(#energy:not([hidden])) #card,
 body:not(.touring):has(#rp:not([hidden]),#energy:not([hidden])) #dock,
 body:not(.touring):has(#results:not([hidden]),#hamMenu:not([hidden])) :is(#card,#magnify),
 body:not(.touring) #bar:not(.allData) #mixMore{display:none}
@@ -181,6 +181,17 @@ body:not(.touring) #card.reading #findNode{margin-top:6px}
 body:not(.touring) #card.reading #cardBody{margin-top:6px}
 body:not(.touring) #card.reading .tools{z-index:1}
 body.afterDark:not(.touring) .lb.city{color:#fff9e7;background:#102d37}
+/* Offshore flows use the map's sky state. Preserve the label footprint. */
+body:not(.touring) .lb.country{
+ background:#d0eae6;color:#153936;--c:#883e68;
+ box-shadow:inset 0 0 0 1px #15393624,0 1px 3px #092c3530
+}
+body:not(.touring) .lb.country.idle{color:#425f62;--c:#536c6f}
+body.afterDark:not(.touring) .lb.country{
+ background:#102d37;color:#d7e8e7;--c:#f4abcd;
+ box-shadow:inset 0 0 0 1px #91c3c43d,0 1px 3px #00182040
+}
+body.afterDark:not(.touring) .lb.country.idle{color:#aac2c5;--c:#96b3b8}
 #dock .fuel-off:first-child,#brand .fuel-off{background:#80d6d0;color:#153936}
 #glance>.fuel-off:first-child,#brand .fuel-off{position:relative}
 #glance>.fuel-off:first-child::before,#brand .fuel-off::before{content:'';position:absolute;right:13%;top:16%;width:26%;height:26%;border-radius:100%;background:#ffcb61}
@@ -248,3 +259,62 @@ body:not(.touring) #bar:has(#rp:not([hidden])):has(#energy:not([hidden])){paddin
  #card:not(.reading) #siteSummary .bActions{margin:0 32px 0 0;min-width:0;gap:6px;flex-wrap:wrap}
  #card:not(.reading) .bActions button{padding:6px 10px;font-size:.87rem}
 }
+#pinLayer{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#pinLayer .ap{position:absolute;display:grid;place-items:center;padding:0;border:0;width:44px;height:44px;transform:translate(-50%,-50%);background:none;color:white}
+.ap .fuel,.ap .spot{width:var(--size);box-shadow:0 0 0 2px #122b40,0 2px 6px #00182e88}
+.ap .spot{height:var(--size);background:var(--tone);border-radius:50%}
+.ap .wire{transform:rotate(45deg);border-radius:2px}
+.ap b{position:absolute;left:57%;bottom:56%;border-radius:10px;background:#102638;color:white;font:700 10px/15px system-ui;min-width:15px;padding:0 2px}
+/* The badge keeps its original hit rectangle even when drawn as a small ellipsis. */
+#pinLayer.overview .ap:not(.hot):not(:focus-visible) b{
+ background:transparent;color:transparent;box-shadow:none;text-shadow:none
+}
+#pinLayer.overview .ap:not(.hot):not(:focus-visible) b::after{
+ content:'';position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);
+ width:13px;height:8px;border-radius:5px;background:
+ radial-gradient(circle at 3px 4px,#fffaea 1px,transparent 1.3px),
+ radial-gradient(circle at 6.5px 4px,#fffaea 1px,transparent 1.3px),
+ radial-gradient(circle at 10px 4px,#fffaea 1px,transparent 1.3px) #102638
+}
+#pinLayer.overview .ap:not(.hot):not(:focus-visible) :is(.fuel,.spot){
+ box-shadow:0 0 0 1.5px #122b40,0 1px 3px #00182e66
+}
+@media(forced-colors:active){
+ #pinLayer.overview .ap:not(.hot):not(:focus-visible) b{background:Canvas;color:CanvasText}
+ #pinLayer.overview .ap:not(.hot):not(:focus-visible) b::after{display:none}
+}
+.ap.hot,.ap:focus-visible{scale:1.18;transform-origin:0 0;filter:drop-shadow(0 0 3px white)}
+#nearby{background:#102638;color:#fff;border:1px solid #ffffff45;border-radius:18px;padding:12px;width:min(320px,82vw);max-height:70dvh;overflow:hidden;font:16px system-ui}
+#nearby::backdrop{background:#06192c40}
+#nearby button{display:flex;align-items:center;text-align:left;gap:12px;width:100%;min-height:48px;color:inherit;background:none;border:0;border-top:1px solid #ffffff25;font:600 14px system-ui}
+#nearby button:hover,#nearby button:focus-visible{background:#284760}
+#nearby small{display:block;color:#c6d6e2;font-weight:400}
+#nearby i{width:12px;height:12px;flex:none;background:var(--tone);border-radius:50%}
+#nearby header{display:flex;align-items:center;justify-content:space-between;padding-left:6px}
+#nearby header button{width:44px;justify-content:center;font-size:22px;border:0}
+#nearby[open]{display:flex;flex-direction:column}
+#nearby header,#nearby .scrollHint{flex:none}
+#nearby strong span{display:inline-block;background:#284760;border-radius:16px;padding:2px 8px;font-size:14px;color:#ffda79}
+#nearby .places{overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#ffda79 #102638}
+#nearby .places button{padding:7px 6px;overflow-wrap:anywhere}
+#nearby .places button:focus-visible{outline:2px solid #ffda79;outline-offset:-3px}
+#nearby .scrollHint{padding-top:8px;border-top:1px solid #ffffff30;text-align:center;color:#ffda79;font:600 14px system-ui}
+#pinCue{position:fixed;z-index:50;pointer-events:none;max-width:min(250px,80vw);padding:7px 11px;background:#102638;color:#fff;border-radius:10px;font:600 13px/1.3 system-ui;box-shadow:0 2px 8px #0004}
+#hint{left:10px;right:auto;bottom:calc(var(--barH,64px) + 16px);padding:4px 6px 4px 10px;gap:6px;font-size:13px;line-height:1.25;max-width:min(340px,calc(100vw - 88px))}
+#hint #hintOk{min-height:40px;padding:5px 9px}
+@media(max-height:500px) and (orientation:landscape){#hint{max-width:158px;bottom:12px}}
+#keyName,#keyRing{position:fixed;z-index:500;pointer-events:none}
+#keyName{top:68px;left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;overflow-wrap:anywhere;border-radius:12px;background:#102638;color:white;box-shadow:0 0 0 3px #ffce66;padding:9px 12px;font:bold 15px/1.25 system-ui}
+#keyName::after{content:'Arrows move · Type to find';display:block;font:12px system-ui;color:#ffda85;margin-top:3px}
+#keyName.below{top:48%}
+#keyRing{width:32px;height:32px;transform:translate(-50%,-50%);border-radius:50%;border:3px solid #ffce66;box-shadow:0 0 0 2px #102638,inset 0 0 0 2px #102638}
+#keyReturn{position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none;padding:0}
+#pinFind{width:min(390px,90vw);max-height:85dvh;box-sizing:border-box;padding:16px;border:0;border-radius:18px;background:#102638;color:white;font:16px system-ui}
+#pinFind::backdrop{background:#08192799}
+#pinFind header{display:flex;align-items:center;justify-content:space-between;font-weight:bold}
+#pinFind button,#pinFind input{font:inherit;min-height:44px;border:0;padding:8px;background:transparent;color:white;text-align:left}
+#pinFind input,#pinFind section button{display:block;width:100%;box-sizing:border-box}
+#pinFind input{background:white;color:#102638;border-radius:8px}
+#pinFind section{max-height:42dvh;overflow:auto;padding:4px}
+#pinFind button:focus-visible,#pinFind input:focus-visible{outline:3px solid #ffd374;outline-offset:-2px}
+#pinFind p{font-size:13px;color:#e0ebed;margin:8px 0}
