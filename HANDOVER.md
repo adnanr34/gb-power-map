@@ -1,6 +1,6 @@
 # GB Power Map handover
 
-Adaptive Selection · [all mobile card controls](reviews/adaptive-selection/cards/README.md) · [current handover](reviews/adaptive-selection/cards/HANDOVER.md). Landscape replay is accepted. All-card Focus and Share await acceptance. Desktop deferred. Main and live rc.7. No integration permission.
+Adaptive Selection · [all mobile card controls](reviews/adaptive-selection/cards/README.md) · [current handover](reviews/adaptive-selection/cards/HANDOVER.md). The owner accepted immediate Focus and Share across all mobile selection cards as the isolated prototype baseline. Desktop deferred. Main and live rc.7. No integration permission.
 
 Follow the owner’s current task and [TEAM workflow](TEAM.md#release-workflow). Continue work in place when possible. The planning brief below applies only when planning. A handover grants no permission to edit, post, merge or publish.
 

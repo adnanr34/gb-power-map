@@ -1,6 +1,6 @@
 # Review evidence
 
-[All mobile card controls](adaptive-selection/cards/README.md) · [Current handover](adaptive-selection/cards/HANDOVER.md)
+[Accepted mobile card controls](adaptive-selection/cards/README.md) · [Current handover](adaptive-selection/cards/HANDOVER.md)
 
 [Proposed immediate Focus and Share](adaptive-selection/actions/README.md) · [Station pass handover](adaptive-selection/actions/HANDOVER.md)
 

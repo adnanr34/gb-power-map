@@ -1,3 +1,11 @@
+# Adaptive Selection · Immediate Focus and Share accepted across mobile cards
+
+On 28 December 2026 the owner accepted final B from local evidence commit 66dd52255a14b534e7b11c0fb61f44015b71da0a. This resolves the pending decision below. The new isolated baseline includes all mobile map selection summaries, line identity in shared links, 2D view restoration and the accepted landscape and portrait work. Use only [the final standalone patch](final/standalone.patch) on clean rc.4. The private preview file matches the [final plan](final/PLAN.md).
+
+No new physical results or pilot score changes. Native sharing, physical landscape slider precision, wider human validation and rc.7 compatibility remain outstanding. Desktop deferred. Nighttime import/export label styling awaits a separate decision. Pause here. No further refinement, production integration, GitHub writes, PRs, merging or publication without separate explicit approval. Prototype acceptance never authorises integration. Evidence remains local. Preserve all inherited protocols and boundaries in full.
+
+## Previous handover preserved in full
+
 # Adaptive Selection · All mobile map summaries proposed
 
 Owner expanded the isolated request to all top cards including cities and power lines. This supersedes the request for a decision on the station-only pass. Neither proposal has been accepted. Landscape remains the accepted baseline at local cc2907a0d53eb9dcd7f94bb7874c243247e88c75. Await the owner's decision on final B. Read [report](README.md), [method](METHOD.md), both plans and verify manifests. Use only [final standalone](final/standalone.patch) against clean rc.4. Do not stack. Earlier handovers start in [actions](../actions/HANDOVER.md).

@@ -1,6 +1,6 @@
 # All mobile selection summaries · 41 and 64
 
-Recommend final B as the prototype baseline. Share, Focus and Close stay in the same order when moving from a station to a city or circuit. The first card keeps the selected name prominent. Manchester uses 13 more CSS pixels in portrait. The Norton to Hartlepool card saves 34px because both endpoint names now fit together below the tools. The [first narrow render](flat/Bugselected.jpg) split the word underground. The [final card](final-flat/Bugselected.jpg) puts the time next to the icons and uses a full line for the cable type.
+The owner accepted final B as the isolated prototype baseline on 28 December 2026. Share, Focus and Close stay in the same order when moving from a station to a city or circuit. The first card keeps the selected name prominent. Manchester uses 13 more CSS pixels in portrait. The Norton to Hartlepool card saves 34px because both endpoint names now fit together below the tools. The [first narrow render](flat/Bugselected.jpg) split the word underground. The [final card](final-flat/Bugselected.jpg) puts the time next to the icons and uses a full line for the cable type.
 
 |Card|Earlier station-only pass|Proposed|
 |---|---|---|
