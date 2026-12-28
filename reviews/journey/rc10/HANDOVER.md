@@ -1,3 +1,11 @@
+# Session transfer · Concept A approved
+
+The owner agreed that the first action is switching on the kettle before town entry or any question. This resolves the outstanding decision below. Continue as Product Development Lead and Creative Director with a written, mobile-first opening storyboard only. Preserve the kitchen opening and ending. Show the tap, immediate visible response and discovery of Britain's shared grid. Include portrait and landscape framing, reduced motion and 2D. Later placement of town choice and guessing remains a proposal. Give one independent recommendation and one decision at a time in plain English. No implementation, new renders or publication.
+
+Read [review](README.md) and [plan](PLAN.md) at local review commit 438fd6d. Both orientations completed 22 steps each. Check current sign-off, guidance, main, live, open issues, PRs and Claude’s progress directly on GitHub. Verify available evidence checksums. Never request attachments or transfers. If this workspace is unavailable, use the remote rc.10 source as the reviewed reference and disclose unavailable local records. GitHub at transfer still has main 062ff0d, test/rc10-adaptive-selection 356b88f and docs/review-evidence 745a8be. No new remote evidence approval. Preserve all instructions below subject to later owner decisions. Claude owns performance and Phases 5 and 6. Release hold continues.
+
+## Previous handover preserved in full
+
 # Journey creative planning · 28 December 2026
 
 The owner agreed to prioritise v0.20.0 completion and v1.0 readiness, then explicitly unpaused Cinematic Journey for creative review and planning only. This supersedes earlier pause wording for that scope alone. No implementation, new concept renders, development or integration authorised. Preserve the ten existing chapters as the control. Read [review](README.md) and [method](PLAN.md). Next decision is whether to plan the switch-first opening. Do not assume approval. Keep the kitchen opening and ending. A creative redesign has not been made a v1.0 requirement.

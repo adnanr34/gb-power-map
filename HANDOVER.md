@@ -1,6 +1,6 @@
 # GB Power Map handover
 
-[Journey creative review](reviews/journey/rc10/README.md) · [Current handover](reviews/journey/rc10/HANDOVER.md). Creative review and planning only. Claude’s performance work remains separate.
+[Journey creative review](reviews/journey/rc10/README.md) · [Current handover](reviews/journey/rc10/HANDOVER.md). Switch-first opening approved. Next is a written mobile storyboard only. Claude’s performance work remains separate.
 
 Adaptive Selection · [rc.10 private candidate](reviews/adaptive-selection/rc10/README.md) · [Adaptive Selection handover](reviews/adaptive-selection/rc10/HANDOVER.md). Built on published rc.9 for performance checks. No publication permission.
 
