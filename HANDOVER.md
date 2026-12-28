@@ -1,6 +1,6 @@
 # GB Power Map handover
 
-Adaptive Selection · [pin hierarchy](reviews/adaptive-selection/pins/README.md) · [current handover](reviews/adaptive-selection/pins/HANDOVER.md). Owner accepted the quieter pins and single-list menu as the prototype baseline. Replay framing awaits separate approval. Desktop deferred. Claude published rc.6. No integration permission.
+Adaptive Selection · [replay framing](reviews/adaptive-selection/framing/README.md) · [current handover](reviews/adaptive-selection/framing/HANDOVER.md). Owner accepted the quieter pins and single-list menu. Replay framing is proposed and awaiting acceptance. Desktop deferred. Claude published rc.6. No integration permission.
 
 Follow the owner’s current task and [TEAM workflow](TEAM.md#release-workflow). Continue work in place when possible. The planning brief below applies only when planning. A handover grants no permission to edit, post, merge or publish.
 

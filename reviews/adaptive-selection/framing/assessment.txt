@@ -1,0 +1,76 @@
+flat
+A320 selected site y 284 above card -9.5 below hud 222 gap 10.0 zoom change 0.0 angles 0.0 pan 0.0
+A320 step site y 284 above card -9.5 below hud 222 gap 10.0 zoom change 0.0 angles 0.0 pan 0.0
+A320 closed lite 19 Dec, 11:55 UK camera error 0.0
+A390 selected site y 422 above card 177.6 below hud 360 gap 10.0 zoom change 0.0 angles 0.0 pan 0.0
+A390 step site y 422 above card 177.6 below hud 360 gap 10.0 zoom change 0.0 angles 0.0 pan 0.0
+A390 closed rpRange 19 Dec, 11:55 UK camera error 0.0
+A448 selected site y 401.5 above card 157.1 below hud 339.5 gap 10.0 zoom change 0.0 angles 0.0 pan 0.0
+A448 turn320 site y 284 above card -9.5 below hud 222 gap 10.0 zoom change 0.0 angles 0.0 pan 0.0
+A448 turn844 site y 195 above card 28 below hud 133 gap 10 zoom change 0.0 angles 0.0 pan 0.0
+A448 turn448 site y 401.5 above card 157.1 below hud 339.5 gap 10.0 zoom change 0.0 angles 0.0 pan 0.0
+A448 step site y 401.5 above card 157.1 below hud 339.5 gap 10.0 zoom change 0.0 angles 0.0 pan 0.0
+A448 closed rpRange 19 Dec, 11:55 UK camera error 0.0
+A844 selected site y 195 above card 28 below hud 133 gap 10 zoom change 0.0 angles 0.0 pan 0.0
+A844 step site y 195 above card 28 below hud 133 gap 10 zoom change 0.0 angles 0.0 pan 0.0
+A844 closed rpRange 19 Dec, 11:55 UK camera error 0.0
+B320 selected site y 168.3 above card 106.3 below hud 106.3 gap 10.0 zoom change 0.0 angles 0.0 pan 8.596127
+B320 step site y 168.3 above card 106.3 below hud 106.3 gap 10.0 zoom change 0.0 angles 0.0 pan 8.596127
+B320 closed rpRange 19 Dec, 11:55 UK camera error 0.0
+B390 selected site y 422 above card 177.6 below hud 360 gap 10.0 zoom change 0.0 angles 0.0 pan 0.0
+B390 step site y 422 above card 177.6 below hud 360 gap 10.0 zoom change 0.0 angles 0.0 pan 0.0
+B390 closed rpRange 19 Dec, 11:55 UK camera error 0.0
+B448 selected site y 401.5 above card 157.1 below hud 339.5 gap 10.0 zoom change 0.0 angles 0.0 pan 0.0
+B448 turn320 site y 168.3 above card 106.3 below hud 106.3 gap 10.0 zoom change 0.0 angles 0.0 pan 6.080449
+B448 turn844 site y 142.5 above card 80.5 below hud 80.5 gap 10 zoom change 0.0 angles 0.0 pan 2.758429
+B448 turn448 site y 349.0 above card 209.6 below hud 287.0 gap 10.0 zoom change 0.0 angles 0.0 pan 2.758429
+B448 step site y 349.0 above card 209.6 below hud 287.0 gap 10.0 zoom change 0.0 angles 0.0 pan 2.758429
+B448 closed rpRange 19 Dec, 11:55 UK camera error 0.0
+B844 selected site y 142.5 above card 80.5 below hud 80.5 gap 10 zoom change 0.0 angles 0.0 pan 5.679535
+B844 step site y 142.5 above card 80.5 below hud 80.5 gap 10 zoom change 0.0 angles 0.0 pan 5.679535
+B844 closed rpRange 19 Dec, 11:55 UK camera error 0.0
+map
+A320 selected site y 277.9 above card -3.3 below hud 215.9 gap 10.0 zoom change 0 angles 0.0 pan 0.0
+A320 step site y 277.9 above card -3.3 below hud 215.9 gap 10.0 zoom change 0 angles 0.0 pan 0.0
+A320 closed c 19 Dec, 11:55 UK camera error 0.0
+A390 selected site y 412.9 above card 186.7 below hud 350.9 gap 10.0 zoom change 0 angles 0.0 pan 0.0
+A390 step site y 412.9 above card 186.7 below hud 350.9 gap 10.0 zoom change 0 angles 0.0 pan 0.0
+A390 closed rpRange 19 Dec, 11:55 UK camera error 0.0
+A448 selected site y 392.8 above card 165.8 below hud 330.8 gap 10.0 zoom change 0 angles 0.0 pan 0.0
+A448 turn320 site y 277.9 above card -3.3 below hud 215.9 gap 10.0 zoom change 0 angles 0.0 pan 0.0
+A448 turn844 site y 190.8 above card 32.2 below hud 128.8 gap 10 zoom change 0 angles 0.0 pan 0.0
+A448 turn448 site y 392.8 above card 165.8 below hud 330.8 gap 10.0 zoom change 0 angles 0.0 pan 0.0
+A448 step site y 392.8 above card 165.8 below hud 330.8 gap 10.0 zoom change 0 angles 0.0 pan 0.0
+A448 closed rpRange 19 Dec, 11:55 UK camera error 0.0
+A844 selected site y 190.8 above card 32.2 below hud 128.8 gap 10 zoom change 0 angles 0.0 pan 0.0
+A844 step site y 190.8 above card 32.2 below hud 128.8 gap 10 zoom change 0 angles 0.0 pan 0.0
+A844 closed rpRange 19 Dec, 11:55 UK camera error 0.0
+B320 selected site y 168.3 above card 106.3 below hud 106.3 gap 10.0 zoom change 0 angles 0.0 pan 17.674908
+B320 step site y 168.3 above card 106.3 below hud 106.3 gap 10.0 zoom change 0 angles 0.0 pan 17.674908
+B320 closed rpRange 19 Dec, 11:55 UK camera error 0.0
+B390 selected site y 412.9 above card 186.7 below hud 350.9 gap 10.0 zoom change 0 angles 0.0 pan 0.0
+B390 step site y 412.9 above card 186.7 below hud 350.9 gap 10.0 zoom change 0 angles 0.0 pan 0.0
+B390 closed rpRange 19 Dec, 11:55 UK camera error 0.0
+B448 selected site y 392.8 above card 165.8 below hud 330.8 gap 10.0 zoom change 0 angles 0.0 pan 0.0
+B448 turn320 site y 168.3 above card 106.3 below hud 106.3 gap 10.0 zoom change 0 angles 0.0 pan 17.674908
+B448 turn844 site y 115.5 above card 107.5 below hud 53.5 gap 10 zoom change 0 angles 0.0 pan 17.674908
+B448 turn448 site y 237.9 above card 320.7 below hud 175.9 gap 10.0 zoom change 0 angles 0.0 pan 17.674908
+B448 step site y 237.9 above card 320.7 below hud 175.9 gap 10.0 zoom change 0 angles 0.0 pan 17.674908
+B448 closed rpRange 19 Dec, 11:55 UK camera error 0.0
+B844 selected site y 142.5 above card 80.5 below hud 80.5 gap 10 zoom change 0 angles 0.0 pan 10.858679
+B844 step site y 142.5 above card 80.5 below hud 80.5 gap 10 zoom change 0 angles 0.0 pan 10.858679
+B844 closed rpRange 19 Dec, 11:55 UK camera error 0.0
+extra-flat
+Bmotion selected site y 172.3 above card 102.3 below hud 110.3 gap 10.0 zoom change 0.0 angles 0.0 pan 8.299009
+Bmotion closed rpRange 19 Dec, 12:00 UK camera error 0.0
+Bordinary selected site y 284 above card 56.5 below hud 222 gap -556.0 zoom change 0.0 angles 0.0 pan 0.0
+Bordinary closed lite Live camera error 0.0
+Bpan selected site y 170.3 above card 104.2 below hud 108.3 gap 10.0 zoom change 0.0 angles 0.0 pan 8.444324
+Bpan closed rpRange 19 Dec, 12:00 UK camera error 0.0
+extra-map
+Bmotion selected site y 172.3 above card 102.3 below hud 110.3 gap 10.0 zoom change 0 angles 0.0 pan 16.952869
+Bmotion closed rpRange 19 Dec, 12:00 UK camera error 0.0
+Bordinary selected site y 277.9 above card 62.7 below hud 215.9 gap -556.0 zoom change 0 angles 0.0 pan 0.0
+Bordinary closed c Live camera error 0.0
+Bpan selected site y 172.3 above card 102.3 below hud 110.3 gap 10.0 zoom change 0 angles 0.0 pan 16.952869
+Bpan closed rpRange 19 Dec, 12:00 UK camera error 3e-06

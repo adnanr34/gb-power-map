@@ -1,6 +1,8 @@
 # Review evidence
 
-[Accepted pin hierarchy](adaptive-selection/pins/README.md) · [Current handover](adaptive-selection/pins/HANDOVER.md)
+[Proposed replay framing](adaptive-selection/framing/README.md) · [Current handover](adaptive-selection/framing/HANDOVER.md)
+
+[Accepted pin hierarchy](adaptive-selection/pins/README.md) · [Pin handover](adaptive-selection/pins/HANDOVER.md)
 
 [Accepted prototype menu](adaptive-selection/menu/README.md) · [Menu handover](adaptive-selection/menu/HANDOVER.md)
 

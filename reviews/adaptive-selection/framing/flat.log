@@ -1,0 +1,38 @@
+A320 before None 284 0 19 Dec, 12:00 UK
+A320 selected Midlands solar 284 275 19 Dec, 12:00 UK
+A320 step Midlands solar 284 275 19 Dec, 11:55 UK rpRange
+A320 restored None 284 0 19 Dec, 11:55 UK lite
+A844 before None 195 0 19 Dec, 12:00 UK
+A844 selected Midlands solar 195 223 19 Dec, 12:00 UK
+A844 step Midlands solar 195 223 19 Dec, 11:55 UK rpRange
+A844 restored None 195 0 19 Dec, 11:55 UK rpRange
+A390 before None 422 0 19 Dec, 12:00 UK
+A390 selected Midlands solar 422 600 19 Dec, 12:00 UK
+A390 step Midlands solar 422 600 19 Dec, 11:55 UK rpRange
+A390 restored None 422 0 19 Dec, 11:55 UK rpRange
+A448 before None 402 0 19 Dec, 12:00 UK
+A448 selected Midlands solar 402 559 19 Dec, 12:00 UK lite
+A448 turn320 Midlands solar 284 275 19 Dec, 12:00 UK lite
+A448 turn844 Midlands solar 195 223 19 Dec, 12:00 UK lite
+A448 turn448 Midlands solar 402 559 19 Dec, 12:00 UK lite
+A448 step Midlands solar 402 559 19 Dec, 11:55 UK rpRange
+A448 restored None 402 0 19 Dec, 11:55 UK rpRange
+B320 before None 284 0 19 Dec, 12:00 UK
+B320 selected Midlands solar 168 275 19 Dec, 12:00 UK
+B320 step Midlands solar 168 275 19 Dec, 11:55 UK rpRange
+B320 restored None 284 0 19 Dec, 11:55 UK rpRange
+B844 before None 195 0 19 Dec, 12:00 UK
+B844 selected Midlands solar 143 223 19 Dec, 12:00 UK
+B844 step Midlands solar 143 223 19 Dec, 11:55 UK rpRange
+B844 restored None 195 0 19 Dec, 11:55 UK rpRange
+B390 before None 422 0 19 Dec, 12:00 UK
+B390 selected Midlands solar 422 600 19 Dec, 12:00 UK
+B390 step Midlands solar 422 600 19 Dec, 11:55 UK rpRange
+B390 restored None 422 0 19 Dec, 11:55 UK rpRange
+B448 before None 402 0 19 Dec, 12:00 UK
+B448 selected Midlands solar 402 559 19 Dec, 12:00 UK lite
+B448 turn320 Midlands solar 168 275 19 Dec, 12:00 UK lite
+B448 turn844 Midlands solar 143 223 19 Dec, 12:00 UK lite
+B448 turn448 Midlands solar 349 559 19 Dec, 12:00 UK lite
+B448 step Midlands solar 349 559 19 Dec, 11:55 UK rpRange
+B448 restored None 402 0 19 Dec, 11:55 UK rpRange
