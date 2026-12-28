@@ -1,0 +1,65 @@
+flat2 B320r
+selected site 160 168 card [12, 273, 296, 217, 0, 0] A height 215 zoom 13.46 tools [('cardShare', 44, True), ('cardFly', 44, True), ('close', 44, True)]
+turn site 160 153 card [320, 99, 238, 209, 0, 0] A height 213 zoom 13.46 tools [('cardShare', 44, True), ('cardFly', 44, True), ('close', 44, True)]
+focus site 160 153 card [320, 99, 238, 209, 0, 0] A height - zoom 37.38 tools [('cardShare', 44, True), ('cardFly', 44, True), ('close', 44, True)] cardFly
+share [{'title': 'What Powers the UK?', 'text': 'Midlands solar · What Powers the UK?', 'url': 'http://localhost/map.html#v=-1,-6,116.8,0,36&sel=s%3AMidlands%20solar&t=2026-12-19T12:00Z&lite=1'}]
+details site 160 153 card [320, 12, 238, 296, 0, 87] A height - zoom 37.38 tools [('cardShare', 44, True), ('cardFly', 44, True), ('close', 44, True)] siteDetails
+back site 160 153 card [320, 99, 238, 209, 0, 0] A height - zoom 37.38 tools [('cardShare', 44, True), ('cardFly', 44, True), ('close', 44, True)] siteDetails
+portrait site 160 168 card [12, 273, 296, 217, 0, 0] A height - zoom 37.38 tools [('cardShare', 44, True), ('cardFly', 44, True), ('close', 44, True)] siteDetails
+restored rpRange 19 Dec, 11:55 UK camera difference 0.0
+flat2 B390l
+selected site 195 422 card [12, 637, 366, 195, 0, 0] A height 166 zoom 20.0 tools [('cardShare', 44, True), ('cardFly', 44, True), ('close', 44, True)] lite
+focus site 195 422 card [12, 637, 366, 195, 0, 0] A height - zoom 90 tools [('cardShare', 44, True), ('cardFly', 44, True), ('close', 44, True)] cardFly
+share [{'title': 'What Powers the UK?', 'text': 'Hartlepool · What Powers the UK?', 'url': 'http://localhost/map.html#v=-1,-6,116.8,0,36&sel=s%3AHartlepool&lite=1'}]
+details site 195 422 card [12, 509, 366, 323, 0, 0] A height - zoom 90 tools [('cardShare', 44, True), ('cardFly', 44, True), ('close', 44, True)] siteDetails
+back site 195 422 card [12, 637, 366, 195, 0, 0] A height - zoom 90 tools [('cardShare', 44, True), ('cardFly', 44, True), ('close', 44, True)] siteDetails
+restored lite Live camera difference 0.0
+flat2 B390r
+selected site 195 422 card [12, 571, 366, 195, 0, 0] A height 166 zoom 20.0 tools [('cardShare', 44, True), ('cardFly', 44, True), ('close', 44, True)]
+turn site 422 195 card [555, 196, 279, 182, 0, 0] A height 151 zoom 20.0 tools [('cardShare', 44, True), ('cardFly', 44, True), ('close', 44, True)]
+focus site 422 195 card [555, 196, 279, 182, 0, 0] A height - zoom 45.56 tools [('cardShare', 44, True), ('cardFly', 44, True), ('close', 44, True)] cardFly
+share [{'title': 'What Powers the UK?', 'text': 'Midlands solar · What Powers the UK?', 'url': 'http://localhost/map.html#v=-1,-6,116.8,0,36&sel=s%3AMidlands%20solar&t=2026-12-19T12:00Z&lite=1'}]
+details site 422 195 card [555, 42, 279, 336, 0, 0] A height - zoom 45.56 tools [('cardShare', 44, True), ('cardFly', 44, True), ('close', 44, True)] siteDetails
+back site 422 195 card [555, 196, 279, 182, 0, 0] A height - zoom 45.56 tools [('cardShare', 44, True), ('cardFly', 44, True), ('close', 44, True)] siteDetails
+portrait site 195 422 card [12, 571, 366, 195, 0, 0] A height - zoom 45.56 tools [('cardShare', 44, True), ('cardFly', 44, True), ('close', 44, True)] siteDetails
+restored rpRange 19 Dec, 11:55 UK camera difference 0.0
+flat2 B568l
+selected site 284 160 card [12, 207, 544, 101, 0, 0] A height 89 zoom 7.58 tools [('cardShare', 44, True), ('cardFly', 44, True), ('close', 44, True)]
+focus site 284 160 card [12, 207, 544, 101, 0, 0] A height - zoom 37.38 tools [('cardShare', 44, True), ('cardFly', 44, True), ('close', 44, True)] cardFly
+share [{'title': 'What Powers the UK?', 'text': 'Hartlepool · What Powers the UK?', 'url': 'http://localhost/map.html#v=-1,-6,116.8,0,36&sel=s%3AHartlepool&lite=1'}]
+details site 284 160 card [12, 88, 544, 220, 0, 103] A height - zoom 37.38 tools [('cardShare', 44, True), ('cardFly', 44, True), ('close', 44, True)] siteDetails
+back site 284 160 card [12, 207, 544, 101, 0, 0] A height - zoom 37.38 tools [('cardShare', 44, True), ('cardFly', 44, True), ('close', 44, True)] siteDetails
+restored lite Saved 15:50 camera difference 0.0
+map2 B320r
+selected site 160 168 card [12, 273, 296, 217, 0, 0] A height 215 zoom 69 tools [('cardShare', 44, True), ('cardFly', 44, True), ('close', 44, True)]
+turn site 160 153 card [320, 99, 238, 209, 0, 0] A height 213 zoom 69 tools [('cardShare', 44, True), ('cardFly', 44, True), ('close', 44, True)]
+focus site 160 153 card [320, 99, 238, 209, 0, 0] A height - zoom 14.0 tools [('cardShare', 44, True), ('cardFly', 44, True), ('close', 44, True)] cardFly
+share [{'title': 'What Powers the UK?', 'text': 'Midlands solar · What Powers the UK?', 'url': 'http://localhost/map.html#v=19.1,18.8,69,43,43&sel=s%3AMidlands%20solar&t=2026-12-19T12:00Z'}]
+details site 160 153 card [320, 12, 238, 296, 0, 87] A height - zoom 14.0 tools [('cardShare', 44, True), ('cardFly', 44, True), ('close', 44, True)] siteDetails
+back site 160 153 card [320, 99, 238, 209, 0, 0] A height - zoom 14.0 tools [('cardShare', 44, True), ('cardFly', 44, True), ('close', 44, True)] siteDetails
+portrait site 160 168 card [12, 273, 296, 217, 0, 0] A height - zoom 14.0 tools [('cardShare', 44, True), ('cardFly', 44, True), ('close', 44, True)] siteDetails
+restored rpRange 19 Dec, 11:55 UK camera difference 0.0
+map2 B390l
+selected site 195 413 card [12, 637, 366, 195, 0, 0] A height 166 zoom 69 tools [('cardShare', 44, True), ('cardFly', 44, True), ('close', 44, True)] labels
+focus site 195 372 card [12, 637, 366, 195, 0, 0] A height - zoom 14 tools [('cardShare', 44, True), ('cardFly', 44, True), ('close', 44, True)] cardFly
+share [{'title': 'What Powers the UK?', 'text': 'Hartlepool · What Powers the UK?', 'url': 'http://localhost/map.html#v=6.7,4.7,69,43,43&sel=s%3AHartlepool'}]
+details site 195 372 card [12, 509, 366, 323, 0, 0] A height - zoom 14 tools [('cardShare', 44, True), ('cardFly', 44, True), ('close', 44, True)] siteDetails
+back site 195 372 card [12, 637, 366, 195, 0, 0] A height - zoom 14 tools [('cardShare', 44, True), ('cardFly', 44, True), ('close', 44, True)] siteDetails
+restored c Live camera difference 0.0
+map2 B390r
+selected site 195 413 card [12, 571, 366, 195, 0, 0] A height 166 zoom 69 tools [('cardShare', 44, True), ('cardFly', 44, True), ('close', 44, True)]
+turn site 422 191 card [555, 196, 279, 182, 0, 0] A height 151 zoom 69 tools [('cardShare', 44, True), ('cardFly', 44, True), ('close', 44, True)]
+focus site 422 171 card [555, 196, 279, 182, 0, 0] A height - zoom 14.0 tools [('cardShare', 44, True), ('cardFly', 44, True), ('close', 44, True)] cardFly
+share [{'title': 'What Powers the UK?', 'text': 'Midlands solar · What Powers the UK?', 'url': 'http://localhost/map.html#v=6.7,29.5,69,43,43&sel=s%3AMidlands%20solar&t=2026-12-19T12:00Z'}]
+details site 422 171 card [555, 42, 279, 336, 0, 0] A height - zoom 14.0 tools [('cardShare', 44, True), ('cardFly', 44, True), ('close', 44, True)] siteDetails
+back site 422 171 card [555, 196, 279, 182, 0, 0] A height - zoom 14.0 tools [('cardShare', 44, True), ('cardFly', 44, True), ('close', 44, True)] siteDetails
+portrait site 195 369 card [12, 571, 366, 195, 0, 0] A height - zoom 14.0 tools [('cardShare', 44, True), ('cardFly', 44, True), ('close', 44, True)] siteDetails
+restored rpRange 19 Dec, 11:55 UK camera difference 0.0
+map2 B568l
+selected site 284 157 card [12, 207, 544, 101, 0, 0] A height 89 zoom 69 tools [('cardShare', 44, True), ('cardFly', 44, True), ('close', 44, True)]
+focus site 284 141 card [12, 207, 544, 101, 0, 0] A height - zoom 14 tools [('cardShare', 44, True), ('cardFly', 44, True), ('close', 44, True)] cardFly
+share [{'title': 'What Powers the UK?', 'text': 'Hartlepool · What Powers the UK?', 'url': 'http://localhost/map.html#v=6.7,4.7,69,43,43&sel=s%3AHartlepool'}]
+details site 284 141 card [12, 88, 544, 220, 0, 103] A height - zoom 14 tools [('cardShare', 44, True), ('cardFly', 44, True), ('close', 44, True)] siteDetails
+back site 284 141 card [12, 207, 544, 101, 0, 0] A height - zoom 14 tools [('cardShare', 44, True), ('cardFly', 44, True), ('close', 44, True)] siteDetails
+restored c Saved 15:50 camera difference 0.0
+exceptions []

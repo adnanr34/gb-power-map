@@ -1,0 +1,392 @@
+{
+ "utc": "2026-12-28T02:17:02.069123+00:00",
+ "before": {
+  "viewport": [
+   390,
+   844
+  ],
+  "lite": true,
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "site": [
+   195,
+   422,
+   true
+  ],
+  "cam": [
+   6.657873277145702,
+   4.7367573781778205,
+   20.004345000004452
+  ],
+  "zoom": 20.004345000004452,
+  "angle": null,
+  "title": null,
+  "focus": "",
+  "time": "Live",
+  "controls": [
+   12,
+   762,
+   366,
+   70,
+   0,
+   0
+  ],
+  "hud": [
+   12,
+   12,
+   366,
+   50,
+   0,
+   0
+  ],
+  "card": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "slider": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "detailsButton": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "close": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "expand": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "menu": false,
+  "sent": [],
+  "tools": [
+   [
+    "cardShare",
+    "Share a link to this",
+    0,
+    0,
+    0,
+    0,
+    false
+   ],
+   [
+    "cardFly",
+    "Fly to this",
+    0,
+    0,
+    0,
+    0,
+    false
+   ],
+   [
+    "close",
+    "Close",
+    0,
+    0,
+    0,
+    0,
+    false
+   ]
+  ],
+  "heading": null,
+  "reading": false
+ },
+ "selected": {
+  "viewport": [
+   390,
+   844
+  ],
+  "lite": true,
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "site": [
+   195,
+   422,
+   true
+  ],
+  "cam": [
+   6.657873277145702,
+   4.7367573781778205,
+   20.004345000004452
+  ],
+  "zoom": 20.004345000004452,
+  "angle": null,
+  "title": "Hartlepool",
+  "focus": "lite",
+  "time": "Live",
+  "controls": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "hud": [
+   12,
+   12,
+   366,
+   50,
+   0,
+   0
+  ],
+  "card": [
+   12,
+   665.625,
+   366,
+   166.375,
+   0,
+   0
+  ],
+  "slider": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "detailsButton": [
+   184.890625,
+   770,
+   175.109375,
+   44,
+   0,
+   0
+  ],
+  "close": [
+   331,
+   667.625,
+   44,
+   44,
+   0,
+   0
+  ],
+  "expand": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "menu": false,
+  "sent": [],
+  "tools": [
+   [
+    "cardShare",
+    "Share a link to this",
+    0,
+    0,
+    0,
+    0,
+    false
+   ],
+   [
+    "cardFly",
+    "Fly to this",
+    0,
+    0,
+    0,
+    0,
+    false
+   ],
+   [
+    "close",
+    "Close",
+    331,
+    667.625,
+    44,
+    44,
+    true
+   ]
+  ],
+  "heading": [
+   82,
+   703.921875,
+   148.375,
+   27.265625,
+   0,
+   3
+  ],
+  "reading": false
+ },
+ "restored": {
+  "viewport": [
+   390,
+   844
+  ],
+  "lite": true,
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": null,
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "site": [
+   195,
+   422,
+   true
+  ],
+  "cam": [
+   6.657873277145702,
+   4.7367573781778205,
+   20.004345000004452
+  ],
+  "zoom": 20.004345000004452,
+  "angle": null,
+  "title": null,
+  "focus": "lite",
+  "time": "Live",
+  "controls": [
+   12,
+   762,
+   366,
+   70,
+   0,
+   0
+  ],
+  "hud": [
+   12,
+   12,
+   366,
+   50,
+   0,
+   0
+  ],
+  "card": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "slider": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "detailsButton": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "close": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "expand": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "menu": false,
+  "sent": [],
+  "tools": [
+   [
+    "cardShare",
+    "Share a link to this",
+    0,
+    0,
+    0,
+    0,
+    false
+   ],
+   [
+    "cardFly",
+    "Fly to this",
+    0,
+    0,
+    0,
+    0,
+    false
+   ],
+   [
+    "close",
+    "Close",
+    0,
+    0,
+    0,
+    0,
+    false
+   ]
+  ],
+  "heading": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "reading": false
+ }
+}

@@ -1,0 +1,42 @@
+A390l before None 413 0 Live c
+A390l selected Hartlepool 413 666 Live labels
+A390l restored None 413 0 Live c
+A320r before None 278 0 19 Dec, 12:00 UK
+A320r selected Midlands solar 168 275 19 Dec, 12:00 UK
+A320r turn Midlands solar 153 95 19 Dec, 12:00 UK
+A320r restored None 157 0 19 Dec, 12:00 UK rpRange
+A390r before None 413 0 19 Dec, 12:00 UK
+A390r selected Midlands solar 413 600 19 Dec, 12:00 UK
+A390r turn Midlands solar 191 227 19 Dec, 12:00 UK
+A390r restored None 191 0 19 Dec, 12:00 UK rpRange
+A568l before None 157 0 Saved 15:50 openEnergy
+A568l selected Hartlepool 157 219 Saved 15:50
+A568l restored None 157 0 Saved 15:50 c
+B390l before None 413 0 Live c
+B390l selected Hartlepool 413 637 Live labels
+B390l focus Hartlepool 372 637 Live cardFly
+B390l details Hartlepool 372 509 Live siteDetails
+B390l back Hartlepool 372 637 Live siteDetails
+B390l restored None 413 0 Live c
+B320r before None 278 0 19 Dec, 12:00 UK
+B320r selected Midlands solar 168 273 19 Dec, 12:00 UK
+B320r turn Midlands solar 153 99 19 Dec, 12:00 UK
+B320r focus Midlands solar 153 99 19 Dec, 12:00 UK cardFly
+B320r details Midlands solar 153 12 19 Dec, 12:00 UK siteDetails
+B320r back Midlands solar 153 99 19 Dec, 12:00 UK siteDetails
+B320r portrait Midlands solar 168 273 19 Dec, 12:00 UK siteDetails
+B320r restored None 278 0 19 Dec, 11:55 UK rpRange
+B390r before None 413 0 19 Dec, 12:00 UK
+B390r selected Midlands solar 413 571 19 Dec, 12:00 UK
+B390r turn Midlands solar 191 196 19 Dec, 12:00 UK
+B390r focus Midlands solar 171 196 19 Dec, 12:00 UK cardFly
+B390r details Midlands solar 171 42 19 Dec, 12:00 UK siteDetails
+B390r back Midlands solar 171 196 19 Dec, 12:00 UK siteDetails
+B390r portrait Midlands solar 369 571 19 Dec, 12:00 UK siteDetails
+B390r restored None 413 0 19 Dec, 11:55 UK rpRange
+B568l before None 157 0 Saved 15:50 openEnergy
+B568l selected Hartlepool 157 207 Saved 15:50
+B568l focus Hartlepool 141 207 Saved 15:50 cardFly
+B568l details Hartlepool 141 88 Saved 15:50 siteDetails
+B568l back Hartlepool 141 207 Saved 15:50 siteDetails
+B568l restored None 157 0 Saved 15:50 c

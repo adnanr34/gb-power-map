@@ -1,0 +1,1089 @@
+{
+ "utc": "2026-12-28T02:17:41.200732+00:00",
+ "before": {
+  "viewport": [
+   320,
+   568
+  ],
+  "lite": true,
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": "2026-12-19T12:00:00Z",
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "site": [
+   160,
+   284,
+   true
+  ],
+  "cam": [
+   6.704305533932838,
+   29.499799999999983,
+   13.462639763036172
+  ],
+  "zoom": 13.462639763036172,
+  "angle": null,
+  "title": null,
+  "focus": "",
+  "time": "19 Dec, 12:00 UK",
+  "controls": [
+   12,
+   361.890625,
+   296,
+   194.109375,
+   0,
+   0
+  ],
+  "hud": [
+   12,
+   12,
+   296,
+   50,
+   0,
+   0
+  ],
+  "card": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "slider": [
+   75,
+   444.890625,
+   139.328125,
+   34,
+   0,
+   0
+  ],
+  "detailsButton": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "close": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "expand": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "menu": false,
+  "sent": [],
+  "tools": [
+   [
+    "cardShare",
+    "Share Hartlepool",
+    0,
+    0,
+    0,
+    0,
+    false
+   ],
+   [
+    "cardFly",
+    "Focus on Hartlepool",
+    0,
+    0,
+    0,
+    0,
+    false
+   ],
+   [
+    "close",
+    "Close",
+    0,
+    0,
+    0,
+    0,
+    false
+   ]
+  ],
+  "heading": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "reading": false
+ },
+ "selected": {
+  "viewport": [
+   320,
+   568
+  ],
+  "lite": true,
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": "2026-12-19T12:00:00Z",
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "site": [
+   160,
+   167.6875,
+   true
+  ],
+  "cam": [
+   6.704305533932838,
+   38.139450324697414,
+   13.462639763036172
+  ],
+  "zoom": 13.462639763036172,
+  "angle": null,
+  "title": "Midlands solar",
+  "focus": "",
+  "time": "19 Dec, 12:00 UK",
+  "controls": [
+   12,
+   500,
+   296,
+   56,
+   0,
+   0
+  ],
+  "hud": [
+   12,
+   12,
+   296,
+   50,
+   0,
+   0
+  ],
+  "card": [
+   12,
+   273.375,
+   296,
+   216.625,
+   0,
+   0
+  ],
+  "slider": [
+   134.625,
+   511,
+   73.65625,
+   34,
+   0,
+   0
+  ],
+  "detailsButton": [
+   149.890625,
+   428,
+   140.109375,
+   44,
+   0,
+   0
+  ],
+  "close": [
+   261,
+   275.375,
+   44,
+   44,
+   0,
+   0
+  ],
+  "expand": [
+   216.28125,
+   506,
+   81.71875,
+   44,
+   0,
+   0
+  ],
+  "menu": false,
+  "sent": [],
+  "tools": [
+   [
+    "cardShare",
+    "Share Midlands solar",
+    165,
+    275.375,
+    44,
+    44,
+    true
+   ],
+   [
+    "cardFly",
+    "Focus on Midlands solar",
+    213,
+    275.375,
+    44,
+    44,
+    true
+   ],
+   [
+    "close",
+    "Close",
+    261,
+    275.375,
+    44,
+    44,
+    true
+   ]
+  ],
+  "heading": [
+   82,
+   332.734375,
+   208,
+   27.265625,
+   0,
+   3
+  ],
+  "reading": false
+ },
+ "turn": {
+  "viewport": [
+   568,
+   320
+  ],
+  "lite": true,
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": "2026-12-19T12:00:00Z",
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "site": [
+   160,
+   153,
+   true
+  ],
+  "cam": [
+   15.914980571116988,
+   30.019757461776507,
+   13.462639763036172
+  ],
+  "zoom": 13.462639763036172,
+  "angle": null,
+  "title": "Midlands solar",
+  "focus": "",
+  "time": "19 Dec, 12:00 UK",
+  "controls": [
+   10,
+   244,
+   300,
+   64,
+   0,
+   0
+  ],
+  "hud": [
+   10,
+   12,
+   300,
+   50,
+   0,
+   0
+  ],
+  "card": [
+   320,
+   98.859375,
+   238,
+   209.140625,
+   0,
+   0
+  ],
+  "slider": [
+   19,
+   268,
+   192.28125,
+   34,
+   0,
+   0
+  ],
+  "detailsButton": [
+   428,
+   250,
+   116,
+   44,
+   0,
+   0
+  ],
+  "close": [
+   511,
+   100.859375,
+   44,
+   44,
+   0,
+   0
+  ],
+  "expand": [
+   219.28125,
+   254,
+   81.71875,
+   44,
+   0,
+   0
+  ],
+  "menu": false,
+  "sent": [],
+  "tools": [
+   [
+    "cardShare",
+    "Share Midlands solar",
+    415,
+    100.859375,
+    44,
+    44,
+    true
+   ],
+   [
+    "cardFly",
+    "Focus on Midlands solar",
+    463,
+    100.859375,
+    44,
+    44,
+    true
+   ],
+   [
+    "close",
+    "Close",
+    511,
+    100.859375,
+    44,
+    44,
+    true
+   ]
+  ],
+  "heading": [
+   386,
+   164.328125,
+   158,
+   22.53125,
+   0,
+   2
+  ],
+  "reading": false
+ },
+ "focus": {
+  "viewport": [
+   568,
+   320
+  ],
+  "lite": true,
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": "2026-12-19T12:00:00Z",
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "site": [
+   160,
+   153,
+   true
+  ],
+  "cam": [
+   10.021483427759303,
+   29.687060042393412,
+   37.38117278267589
+  ],
+  "zoom": 37.38117278267589,
+  "angle": null,
+  "title": "Midlands solar",
+  "focus": "cardFly",
+  "time": "19 Dec, 12:00 UK",
+  "controls": [
+   10,
+   244,
+   300,
+   64,
+   0,
+   0
+  ],
+  "hud": [
+   10,
+   12,
+   300,
+   50,
+   0,
+   0
+  ],
+  "card": [
+   320,
+   98.859375,
+   238,
+   209.140625,
+   0,
+   0
+  ],
+  "slider": [
+   19,
+   268,
+   192.28125,
+   34,
+   0,
+   0
+  ],
+  "detailsButton": [
+   428,
+   250,
+   116,
+   44,
+   0,
+   0
+  ],
+  "close": [
+   511,
+   100.859375,
+   44,
+   44,
+   0,
+   0
+  ],
+  "expand": [
+   219.28125,
+   254,
+   81.71875,
+   44,
+   0,
+   0
+  ],
+  "menu": false,
+  "sent": [
+   {
+    "title": "What Powers the UK?",
+    "text": "Midlands solar \u00b7 What Powers the UK?",
+    "url": "http://localhost/map.html#v=-1,-6,116.8,0,36&sel=s%3AMidlands%20solar&t=2026-12-19T12:00Z&lite=1"
+   }
+  ],
+  "tools": [
+   [
+    "cardShare",
+    "Share Midlands solar",
+    415,
+    100.859375,
+    44,
+    44,
+    true
+   ],
+   [
+    "cardFly",
+    "Focus on Midlands solar",
+    463,
+    100.859375,
+    44,
+    44,
+    true
+   ],
+   [
+    "close",
+    "Close",
+    511,
+    100.859375,
+    44,
+    44,
+    true
+   ]
+  ],
+  "heading": [
+   386,
+   164.328125,
+   158,
+   22.53125,
+   0,
+   2
+  ],
+  "reading": false
+ },
+ "details": {
+  "viewport": [
+   568,
+   320
+  ],
+  "lite": true,
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": "2026-12-19T12:00:00Z",
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "site": [
+   160,
+   153,
+   true
+  ],
+  "cam": [
+   10.021483427759303,
+   29.687060042393412,
+   37.38117278267589
+  ],
+  "zoom": 37.38117278267589,
+  "angle": null,
+  "title": "Midlands solar",
+  "focus": "siteDetails",
+  "time": "19 Dec, 12:00 UK",
+  "controls": [
+   10,
+   244,
+   300,
+   64,
+   0,
+   0
+  ],
+  "hud": [
+   10,
+   12,
+   300,
+   50,
+   0,
+   0
+  ],
+  "card": [
+   320,
+   12,
+   238,
+   296,
+   0,
+   87
+  ],
+  "slider": [
+   19,
+   268,
+   192.28125,
+   34,
+   0,
+   0
+  ],
+  "detailsButton": [
+   449.8125,
+   142.828125,
+   94.1875,
+   44,
+   0,
+   0
+  ],
+  "close": [
+   511,
+   14,
+   44,
+   44,
+   0,
+   0
+  ],
+  "expand": [
+   219.28125,
+   254,
+   81.71875,
+   44,
+   0,
+   0
+  ],
+  "menu": false,
+  "sent": [
+   {
+    "title": "What Powers the UK?",
+    "text": "Midlands solar \u00b7 What Powers the UK?",
+    "url": "http://localhost/map.html#v=-1,-6,116.8,0,36&sel=s%3AMidlands%20solar&t=2026-12-19T12:00Z&lite=1"
+   }
+  ],
+  "tools": [
+   [
+    "cardShare",
+    "Share Midlands solar",
+    415,
+    14,
+    44,
+    44,
+    true
+   ],
+   [
+    "cardFly",
+    "Focus on Midlands solar",
+    463,
+    14,
+    44,
+    44,
+    true
+   ],
+   [
+    "close",
+    "Close",
+    511,
+    14,
+    44,
+    44,
+    true
+   ]
+  ],
+  "heading": [
+   386,
+   76.296875,
+   158,
+   54.53125,
+   0,
+   2
+  ],
+  "reading": true
+ },
+ "back": {
+  "viewport": [
+   568,
+   320
+  ],
+  "lite": true,
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": "2026-12-19T12:00:00Z",
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "site": [
+   160,
+   153,
+   true
+  ],
+  "cam": [
+   10.021483427759303,
+   29.687060042393412,
+   37.38117278267589
+  ],
+  "zoom": 37.38117278267589,
+  "angle": null,
+  "title": "Midlands solar",
+  "focus": "siteDetails",
+  "time": "19 Dec, 12:00 UK",
+  "controls": [
+   10,
+   244,
+   300,
+   64,
+   0,
+   0
+  ],
+  "hud": [
+   10,
+   12,
+   300,
+   50,
+   0,
+   0
+  ],
+  "card": [
+   320,
+   98.859375,
+   238,
+   209.140625,
+   0,
+   0
+  ],
+  "slider": [
+   19,
+   268,
+   192.28125,
+   34,
+   0,
+   0
+  ],
+  "detailsButton": [
+   428,
+   250,
+   116,
+   44,
+   0,
+   0
+  ],
+  "close": [
+   511,
+   100.859375,
+   44,
+   44,
+   0,
+   0
+  ],
+  "expand": [
+   219.28125,
+   254,
+   81.71875,
+   44,
+   0,
+   0
+  ],
+  "menu": false,
+  "sent": [
+   {
+    "title": "What Powers the UK?",
+    "text": "Midlands solar \u00b7 What Powers the UK?",
+    "url": "http://localhost/map.html#v=-1,-6,116.8,0,36&sel=s%3AMidlands%20solar&t=2026-12-19T12:00Z&lite=1"
+   }
+  ],
+  "tools": [
+   [
+    "cardShare",
+    "Share Midlands solar",
+    415,
+    100.859375,
+    44,
+    44,
+    true
+   ],
+   [
+    "cardFly",
+    "Focus on Midlands solar",
+    463,
+    100.859375,
+    44,
+    44,
+    true
+   ],
+   [
+    "close",
+    "Close",
+    511,
+    100.859375,
+    44,
+    44,
+    true
+   ]
+  ],
+  "heading": [
+   386,
+   164.328125,
+   158,
+   22.53125,
+   0,
+   2
+  ],
+  "reading": false
+ },
+ "portrait": {
+  "viewport": [
+   320,
+   568
+  ],
+  "lite": true,
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": "2026-12-19T12:00:00Z",
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "site": [
+   160,
+   167.68749999999991,
+   true
+  ],
+  "cam": [
+   6.704305533932838,
+   32.61132624012652,
+   37.38117278267589
+  ],
+  "zoom": 37.38117278267589,
+  "angle": null,
+  "title": "Midlands solar",
+  "focus": "siteDetails",
+  "time": "19 Dec, 12:00 UK",
+  "controls": [
+   12,
+   500,
+   296,
+   56,
+   0,
+   0
+  ],
+  "hud": [
+   12,
+   12,
+   296,
+   50,
+   0,
+   0
+  ],
+  "card": [
+   12,
+   273.375,
+   296,
+   216.625,
+   0,
+   0
+  ],
+  "slider": [
+   134.625,
+   511,
+   73.65625,
+   34,
+   0,
+   0
+  ],
+  "detailsButton": [
+   149.890625,
+   428,
+   140.109375,
+   44,
+   0,
+   0
+  ],
+  "close": [
+   261,
+   275.375,
+   44,
+   44,
+   0,
+   0
+  ],
+  "expand": [
+   216.28125,
+   506,
+   81.71875,
+   44,
+   0,
+   0
+  ],
+  "menu": false,
+  "sent": [
+   {
+    "title": "What Powers the UK?",
+    "text": "Midlands solar \u00b7 What Powers the UK?",
+    "url": "http://localhost/map.html#v=-1,-6,116.8,0,36&sel=s%3AMidlands%20solar&t=2026-12-19T12:00Z&lite=1"
+   }
+  ],
+  "tools": [
+   [
+    "cardShare",
+    "Share Midlands solar",
+    165,
+    275.375,
+    44,
+    44,
+    true
+   ],
+   [
+    "cardFly",
+    "Focus on Midlands solar",
+    213,
+    275.375,
+    44,
+    44,
+    true
+   ],
+   [
+    "close",
+    "Close",
+    261,
+    275.375,
+    44,
+    44,
+    true
+   ]
+  ],
+  "heading": [
+   82,
+   332.734375,
+   208,
+   27.265625,
+   0,
+   3
+  ],
+  "reading": false
+ },
+ "restored": {
+  "viewport": [
+   320,
+   568
+  ],
+  "lite": true,
+  "snapshot": "2026-12-19T15:50:00Z",
+  "clock": "2026-12-19T11:55:00Z",
+  "layers": {
+   "off": 1,
+   "on": 1,
+   "nuc": 1,
+   "gas": 1,
+   "bio": 1,
+   "hyd": 1,
+   "sol": 1,
+   "bat": 1,
+   "ic": 1,
+   "coal": 1
+  },
+  "site": [
+   160,
+   284,
+   true
+  ],
+  "cam": [
+   6.704305533932838,
+   29.499799999999983,
+   13.462639763036172
+  ],
+  "zoom": 13.462639763036172,
+  "angle": null,
+  "title": null,
+  "focus": "rpRange",
+  "time": "19 Dec, 11:55 UK",
+  "controls": [
+   12,
+   361.890625,
+   296,
+   194.109375,
+   0,
+   0
+  ],
+  "hud": [
+   12,
+   12,
+   296,
+   50,
+   0,
+   0
+  ],
+  "card": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "slider": [
+   75,
+   444.890625,
+   139.328125,
+   34,
+   0,
+   0
+  ],
+  "detailsButton": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "close": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "expand": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "menu": false,
+  "sent": [
+   {
+    "title": "What Powers the UK?",
+    "text": "Midlands solar \u00b7 What Powers the UK?",
+    "url": "http://localhost/map.html#v=-1,-6,116.8,0,36&sel=s%3AMidlands%20solar&t=2026-12-19T12:00Z&lite=1"
+   }
+  ],
+  "tools": [
+   [
+    "cardShare",
+    "Share Midlands solar",
+    0,
+    0,
+    0,
+    0,
+    false
+   ],
+   [
+    "cardFly",
+    "Focus on Midlands solar",
+    0,
+    0,
+    0,
+    0,
+    false
+   ],
+   [
+    "close",
+    "Close",
+    0,
+    0,
+    0,
+    0,
+    false
+   ]
+  ],
+  "heading": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "reading": false
+ }
+}

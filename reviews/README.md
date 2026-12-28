@@ -1,6 +1,8 @@
 # Review evidence
 
-[Accepted landscape replay](adaptive-selection/landscape/README.md) · [Current handover](adaptive-selection/landscape/HANDOVER.md)
+[Proposed immediate Focus and Share](adaptive-selection/actions/README.md) · [Current handover](adaptive-selection/actions/HANDOVER.md)
+
+[Accepted landscape replay](adaptive-selection/landscape/README.md) · [Landscape handover](adaptive-selection/landscape/HANDOVER.md)
 
 [Owner phone findings](adaptive-selection/phone-confirmation/OBSERVATIONS.md) · [Phone handover](adaptive-selection/phone-confirmation/HANDOVER.md)
 
