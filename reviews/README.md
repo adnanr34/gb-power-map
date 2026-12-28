@@ -1,6 +1,8 @@
 # Review evidence
 
-[Accepted offshore label colours](adaptive-selection/labels/README.md) · [Current handover](adaptive-selection/labels/HANDOVER.md)
+[Proposed offshore label placement](adaptive-selection/placement/README.md) · [Current handover](adaptive-selection/placement/HANDOVER.md)
+
+[Accepted offshore label colours](adaptive-selection/labels/README.md) · [Colour handover](adaptive-selection/labels/HANDOVER.md)
 
 [Accepted mobile card controls](adaptive-selection/cards/README.md) · [Card handover](adaptive-selection/cards/HANDOVER.md)
 

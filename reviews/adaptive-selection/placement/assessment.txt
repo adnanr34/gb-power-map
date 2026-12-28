@@ -1,0 +1,24 @@
+opening02 controls or country collisions [] to [] other labels changed False
+east02 controls or country collisions [('Belgium', 'bar'), ('Netherlands', 'magnify')] to [] other labels changed False
+  Belgium [184, 759] to [142, 733] 49.4
+  Netherlands [167, 663] to [167, 627] 36.0
+east12 controls or country collisions [('Belgium', 'bar'), ('Netherlands', 'magnify')] to [] other labels changed False
+  Belgium [184, 759] to [142, 733] 49.4
+  Netherlands [167, 663] to [167, 627] 36.0
+west02 controls or country collisions [] to [] other labels changed False
+channel02 controls or country collisions [('France', 'bar')] to [] other labels changed False
+  France [370, 307] to [370, 279] 28.0
+channel12 controls or country collisions [('France', 'bar')] to [] other labels changed False
+  France [370, 307] to [370, 279] 28.0
+card02 controls or country collisions [] to [] other labels changed False
+turn02 controls or country collisions [] to [] other labels changed False
+back02 controls or country collisions [] to [] other labels changed False
+closed02 controls or country collisions [('Belgium', 'bar'), ('Netherlands', 'magnify')] to [] other labels changed False
+  Belgium [184, 759] to [142, 733] 49.4
+  Netherlands [167, 663] to [167, 627] 36.0
+idle02 controls or country collisions [('Belgium', 'bar'), ('Netherlands', 'magnify')] to [] other labels changed False
+  Belgium [218, 759] to [211, 733] 26.9
+  Netherlands [202, 663] to [186, 663] 16.0
+total intersections [10, 0] max move 49.4
+east02 closed02 same positions True
+card02 back02 same positions True

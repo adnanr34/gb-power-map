@@ -1,6 +1,6 @@
 # GB Power Map handover
 
-Adaptive Selection · [offshore labels](reviews/adaptive-selection/labels/README.md) · [current handover](reviews/adaptive-selection/labels/HANDOVER.md). The owner accepted the daytime and nighttime offshore label colours as the isolated prototype baseline. Placement remains open. Desktop deferred. Main and live rc.7 at last check. No integration permission.
+Adaptive Selection · [offshore placement](reviews/adaptive-selection/placement/README.md) · [current handover](reviews/adaptive-selection/placement/HANDOVER.md). Colours accepted. Placement awaits acceptance. Desktop deferred. Main and live rc.7 at last check. No integration permission.
 
 Follow the owner’s current task and [TEAM workflow](TEAM.md#release-workflow). Continue work in place when possible. The planning brief below applies only when planning. A handover grants no permission to edit, post, merge or publish.
 

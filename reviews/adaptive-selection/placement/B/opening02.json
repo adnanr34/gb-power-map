@@ -1,0 +1,215 @@
+{
+ "blocks": [
+  [
+   "hud",
+   12,
+   12,
+   424,
+   50,
+   "visible"
+  ],
+  [
+   "bar",
+   12,
+   721,
+   424,
+   70,
+   "visible"
+  ],
+  [
+   "magnify",
+   388,
+   615,
+   48,
+   92,
+   "visible"
+  ],
+  [
+   "hint",
+   0,
+   0,
+   0,
+   0,
+   "visible"
+  ],
+  [
+   "card",
+   0,
+   0,
+   0,
+   0,
+   "visible"
+  ]
+ ],
+ "title": null,
+ "cam": [
+  97.1230715744995,
+  84.31573614360379,
+  114.06621232761073,
+  15,
+  0,
+  26
+ ],
+ "el": -52.58425614167209,
+ "night": true,
+ "snapshot": "2026-12-19T15:50:00Z",
+ "clock": "2026-12-19T02:00:00.000Z",
+ "viewport": [
+  448,
+  803
+ ],
+ "layers": {
+  "off": 1,
+  "on": 1,
+  "nuc": 1,
+  "gas": 1,
+  "bio": 1,
+  "hyd": 1,
+  "sol": 1,
+  "bat": 1,
+  "ic": 1,
+  "coal": 1
+ },
+ "labels": [
+  {
+   "name": "France",
+   "value": 3491,
+   "text": "France: sending 3.5 GW",
+   "title": "IFA & ElecLink, IFA2: Britain is importing",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "visible": false,
+   "fg": "rgb(215, 232, 231)",
+   "bg": "rgb(16, 45, 55)",
+   "icon": "rgb(244, 171, 205)",
+   "glyph": "\"\u21c4\" / \"\"",
+   "idle": false
+  },
+  {
+   "name": "Belgium",
+   "value": 997,
+   "text": "Belgium: sending 1.0 GW",
+   "title": "Nemo Link: Britain is importing",
+   "rect": [
+    164,
+    506,
+    180.375,
+    22
+   ],
+   "visible": true,
+   "fg": "rgb(215, 232, 231)",
+   "bg": "rgb(16, 45, 55)",
+   "icon": "rgb(244, 171, 205)",
+   "glyph": "\"\u21c4\" / \"\"",
+   "idle": false
+  },
+  {
+   "name": "Netherlands",
+   "value": 1058,
+   "text": "Netherlands: sending 1.1 GW",
+   "title": "BritNed: Britain is importing",
+   "rect": [
+    200,
+    472,
+    205.46875,
+    22
+   ],
+   "visible": true,
+   "fg": "rgb(215, 232, 231)",
+   "bg": "rgb(16, 45, 55)",
+   "icon": "rgb(244, 171, 205)",
+   "glyph": "\"\u21c4\" / \"\"",
+   "idle": false
+  },
+  {
+   "name": "Denmark",
+   "value": 1423,
+   "text": "Denmark: sending 1.4 GW",
+   "title": "Viking Link: Britain is importing",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "visible": false,
+   "fg": "rgb(215, 232, 231)",
+   "bg": "rgb(16, 45, 55)",
+   "icon": "rgb(244, 171, 205)",
+   "glyph": "\"\u21c4\" / \"\"",
+   "idle": false
+  },
+  {
+   "name": "Norway",
+   "value": 1099,
+   "text": "Norway: sending 1.1 GW",
+   "title": "North Sea Link: Britain is importing",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "visible": false,
+   "fg": "rgb(215, 232, 231)",
+   "bg": "rgb(16, 45, 55)",
+   "icon": "rgb(244, 171, 205)",
+   "glyph": "\"\u21c4\" / \"\"",
+   "idle": false
+  },
+  {
+   "name": "Ireland",
+   "value": -988,
+   "text": "Ireland: receiving 1.0 GW",
+   "title": "East\u2013West, Greenlink: Britain is exporting",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "visible": false,
+   "fg": "rgb(215, 232, 231)",
+   "bg": "rgb(16, 45, 55)",
+   "icon": "rgb(244, 171, 205)",
+   "glyph": "\"\u21c4\" / \"\"",
+   "idle": false
+  },
+  {
+   "name": "Northern Ireland",
+   "value": -450,
+   "text": "Northern Ireland: receiving 0.5 GW",
+   "title": "Moyle: Britain is exporting",
+   "rect": [
+    27,
+    192,
+    240.78125,
+    22
+   ],
+   "visible": true,
+   "fg": "rgb(215, 232, 231)",
+   "bg": "rgb(16, 45, 55)",
+   "icon": "rgb(244, 171, 205)",
+   "glyph": "\"\u21c4\" / \"\"",
+   "idle": false
+  }
+ ],
+ "other": [
+  [
+   "London",
+   "translate(99px, 412px)"
+  ],
+  [
+   "Birmingham",
+   "translate(82px, 331px)"
+  ],
+  [
+   "Manchester",
+   "translate(138px, 288px)"
+  ]
+ ]
+}

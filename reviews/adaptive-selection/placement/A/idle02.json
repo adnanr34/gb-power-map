@@ -1,0 +1,202 @@
+{
+ "blocks": [
+  [
+   "hud",
+   12,
+   12,
+   366,
+   50,
+   "visible"
+  ],
+  [
+   "bar",
+   12,
+   762,
+   366,
+   70,
+   "visible"
+  ],
+  [
+   "magnify",
+   330,
+   656,
+   48,
+   92,
+   "visible"
+  ],
+  [
+   "hint",
+   0,
+   0,
+   0,
+   0,
+   "visible"
+  ],
+  [
+   "card",
+   0,
+   0,
+   0,
+   0,
+   "visible"
+  ]
+ ],
+ "title": null,
+ "cam": [
+  27.774980069150324,
+  90.84910662219698,
+  79.41403797694485,
+  27.774980069150324,
+  0,
+  8.905599999999968
+ ],
+ "el": -52.58425614167209,
+ "night": true,
+ "snapshot": "2026-12-19T15:50:00Z",
+ "clock": "2026-12-19T02:00:00.000Z",
+ "viewport": [
+  390,
+  844
+ ],
+ "layers": {
+  "off": 1,
+  "on": 1,
+  "nuc": 1,
+  "gas": 1,
+  "bio": 1,
+  "hyd": 1,
+  "sol": 1,
+  "bat": 1,
+  "ic": 1,
+  "coal": 1
+ },
+ "labels": [
+  {
+   "name": "France",
+   "value": 0,
+   "text": "France: idle",
+   "title": "IFA & ElecLink, IFA2: no power flowing",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "visible": false,
+   "fg": "rgb(170, 194, 197)",
+   "bg": "rgb(16, 45, 55)",
+   "icon": "rgb(150, 179, 184)",
+   "glyph": "\"\u21c4\" / \"\"",
+   "idle": true
+  },
+  {
+   "name": "Belgium",
+   "value": 0,
+   "text": "Belgium: idle",
+   "title": "Nemo Link: no power flowing",
+   "rect": [
+    218,
+    759,
+    111.03125,
+    22
+   ],
+   "visible": true,
+   "fg": "rgb(170, 194, 197)",
+   "bg": "rgb(16, 45, 55)",
+   "icon": "rgb(150, 179, 184)",
+   "glyph": "\"\u21c4\" / \"\"",
+   "idle": true
+  },
+  {
+   "name": "Netherlands",
+   "value": 0,
+   "text": "Netherlands: idle",
+   "title": "BritNed: no power flowing",
+   "rect": [
+    202,
+    663,
+    136.125,
+    22
+   ],
+   "visible": true,
+   "fg": "rgb(170, 194, 197)",
+   "bg": "rgb(16, 45, 55)",
+   "icon": "rgb(150, 179, 184)",
+   "glyph": "\"\u21c4\" / \"\"",
+   "idle": true
+  },
+  {
+   "name": "Denmark",
+   "value": 0,
+   "text": "Denmark: idle",
+   "title": "Viking Link: no power flowing",
+   "rect": [
+    201,
+    388,
+    117.0625,
+    22
+   ],
+   "visible": true,
+   "fg": "rgb(170, 194, 197)",
+   "bg": "rgb(16, 45, 55)",
+   "icon": "rgb(150, 179, 184)",
+   "glyph": "\"\u21c4\" / \"\"",
+   "idle": true
+  },
+  {
+   "name": "Norway",
+   "value": 0,
+   "text": "Norway: idle",
+   "title": "North Sea Link: no power flowing",
+   "rect": [
+    199,
+    191,
+    108.265625,
+    22
+   ],
+   "visible": true,
+   "fg": "rgb(170, 194, 197)",
+   "bg": "rgb(16, 45, 55)",
+   "icon": "rgb(150, 179, 184)",
+   "glyph": "\"\u21c4\" / \"\"",
+   "idle": true
+  },
+  {
+   "name": "Ireland",
+   "value": 0,
+   "text": "Ireland: idle",
+   "title": "East\u2013West, Greenlink: no power flowing",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "visible": false,
+   "fg": "rgb(170, 194, 197)",
+   "bg": "rgb(16, 45, 55)",
+   "icon": "rgb(150, 179, 184)",
+   "glyph": "\"\u21c4\" / \"\"",
+   "idle": true
+  },
+  {
+   "name": "Northern Ireland",
+   "value": 0,
+   "text": "Northern Ireland: idle",
+   "title": "Moyle: no power flowing",
+   "rect": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "visible": false,
+   "fg": "rgb(170, 194, 197)",
+   "bg": "rgb(16, 45, 55)",
+   "icon": "rgb(150, 179, 184)",
+   "glyph": "\"\u21c4\" / \"\"",
+   "idle": true
+  }
+ ],
+ "other": []
+}
