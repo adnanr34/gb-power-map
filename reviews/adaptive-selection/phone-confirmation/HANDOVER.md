@@ -1,6 +1,6 @@
 # Adaptive Selection · Owner phone confirmation authorised
 
-Only the [short phone walkthrough](PLAN.md) is authorised. Await the owner's first observation. No new results yet. This supersedes the earlier pause for this check only. Use the [accepted prototype record](../framing/HANDOVER.md) for inherited relative links. All boundaries and the full protocol remain in force. Local evidence only. Never request files.
+Only the [short phone walkthrough](PLAN.md) is authorised. See [step 1](OBSERVATIONS.md). Await step 2, selection in a dense group. This supersedes the earlier pause for this check only. Use the [accepted prototype record](../framing/HANDOVER.md) for inherited relative links. All boundaries and the full protocol remain in force. Local evidence only. Never request files.
 
 ## Previous handover preserved in full
 
