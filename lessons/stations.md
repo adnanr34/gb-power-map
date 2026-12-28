@@ -59,3 +59,6 @@ Read this before changing a station, its ground, the size of things, or the line
 - A phone's shadow picture gives a whole station about 26 dots, so on phones the plain far copy casts the shadow for the detailed one. It saves 150 to 350 thousand triangles and can't be seen.
 - Ordinary models share paint tables of at most 56 colours each (`PMAX` in `perf.js`), to stay well inside the limits phones set. A new kind of model with more colours gets a second table by itself.
 - Measure the phone budget at every station that changed (`zoom.js budget Name`), not only the usual three.
+- Anything drawn under the sea's surface is tinted by the water, whatever its colour. Undersea cables are lifted just clear of it, in the drawing only (`uEdge` 2 in `perf.js`).
+- A cable's dark edge is worked out from its own direction in `perf.js`, so it costs no shapes or drawing steps. A second, wider copy would double both. Use the path as drawn (after the lift), not the real one, or a stub at the shore turns solid black.
+- The journey dims the lines it isn't talking about by darkening them, so anything with a dark edge turns into a heavy black line there. `U_SLIM` brings back the slim look. Look at journey scenes 5 and 8 after changing lines.

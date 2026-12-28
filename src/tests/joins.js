@@ -1,5 +1,5 @@
 // Everything joins up: node joins.js   (skips 3D drawing, so it's quick)
-// Fails if a line, cable or working site stops short of its substation, if a line hangs above one, if a substation is hidden inside a station, or if land covers part of a town's base.
+// Fails if a line, cable or working site stops short of its substation, if a line hangs above one, if a substation is hidden inside a station, if a buried cable dips out of sight, or if land covers part of a town's base.
 const page=require('./page');(async()=>{const p=await page(1280,800);
  const r=await p.evaluate(()=>{const w=__W(),D=(a,b,c,d)=>Math.hypot(a-c,b-d),bad=[],n0={lines:0,sites:0};
   const ends=q=>[q.xz[0],q.xz[q.xz.length-1]];
@@ -14,6 +14,10 @@ const page=require('./page');(async()=>{const p=await page(1280,800);
   const G=w.LB().mesh.oh.geometry.attributes.ctr,H=new Map();for(let i=0;i<G.count;i++){const x=G.getX(i),y=G.getY(i),z=G.getZ(i);for(const n of w.nodeList)if(D(x,z,n.x,n.z)<.26*w.SIZE.sub){const g=y-w.subY(n);H.set(n,Math.min(H.get(n)??9,Math.abs(g-.29*w.SIZE.sub)))}}
   const tops=new Set(w.lines.filter(l=>l.mode==='oh').flatMap(l=>[l.a,l.b]));for(const n of tops)if(!((H.get(n)??9)<.03))bad.push(`${n.name}: a line ends ${(H.get(n)??9).toFixed(2)} from its gantry`);
   for(const n of w.nodeList)for(const s of w.SITES){if(s.x0===undefined||!w.siteLayout(s,1))continue;const Q=w.sitePoly(s,s.x,s.z,s.sc),k=Q.map(([a,b],i)=>{const[c,d]=Q[(i+1)%4];return Math.sign((c-a)*(n.z-b)-(d-b)*(n.x-a))});if(Math.abs(k.reduce((a,b)=>a+b))===4)bad.push(`${n.name} substation is inside ${s.name}`)}
+  // buried cables stay above the ground and the water right up to the shore, except in a redrawn gas station's yard, where they're hidden on purpose
+  {const g=w.LB().mesh.ug.geometry,c=g.attributes.ctr.array,I=g.attributes.aI.array,P=w.LB().P,low=new Map(),near=(x,z)=>[[0,0],[.2,0],[-.2,0],[0,.2],[0,-.2]].some(([a,b])=>w.gkUnder.some(f=>f(x+a,z+b)));let seen=0;
+   for(let i=0;i<c.length/3;i++){const x=c[i*3],y=c[i*3+1],z=c[i*3+2];if(near(x,z))continue;seen++;if(y<Math.max(0,w.groundY(x,z))-.005)low.set(I[i*4],(low.get(I[i*4])||0)+1)}
+   if(seen<5e3)bad.push('only '+seen+' cable points were looked at');for(const[id,n]of low){const u=P[id].h.userData;bad.push(`${u.site?u.site.name:u.line.name||u.line.a.name+' to '+u.line.b.name}: its buried cable dips out of sight (${n} points)`)}}
   // towns: no land over a town's round base
   for(const q of w.PLAZAS){let n=0;for(let i=0;i<400;i++){const f=Math.sqrt((i+.5)/400)*.98*q.R,a=i*2.39996;if(w.siteLand(q.x+Math.cos(a)*f,q.z+Math.sin(a)*f)>q.y+.06*q.R)n++}
    if(n){const c=w.CITIES.reduce((b,c)=>D(c.x,c.z,q.x,q.z)<D(b.x,b.z,q.x,q.z)?c:b);bad.push(`${c[0]}: land covers ${Math.round(n/4)}% of its base`)}}

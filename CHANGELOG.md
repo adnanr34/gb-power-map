@@ -4,6 +4,27 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the main menu and About panel follows the latest numbered release.
 
+## v0.20.0-rc.9 · Cables you can see · 28 December 2026 · [PR 24](https://github.com/adnanr34/gb-power-map/pull/24)
+
+Finishes roadmap items 42 (lines that join up) and 66 (cables that are easy to see).
+
+- **Undersea cables** are pale yellow with a dark edge, and thicker. They were thin, pale lines on pale water. They're drawn just clear of the surface, because the water tinted them. That's for show: the real ones lie on or under the sea bed.
+- **Buried cables** are orange and white stripes with a dark edge. They were dark dashes on dark grass.
+- Both stay bright at night and work in all three art styles and on the 2D map. Stripes, not colour, tell buried from undersea, so colour-blind visitors can too. The Layers panel's key matches.
+- **Fixed:** 17 stretches of buried cable dipped out of sight near a shore, so the cable seemed to stop short. They now reach the water. Cables under a redrawn gas station's yard are still hidden on purpose.
+- In the journey, cables keep their earlier slim look, so that they don't compete with the lines being talked about.
+- Power flows, stations, substations, pylons and towns are unchanged (compared one by one).
+- **Tests:** `joins.js` fails if a buried cable dips out of sight, and `colours.js` checks the edge and stripes with three kinds of colour blindness.
+- **Checks:** 80 of 80 passed on `4a630e5`. Page to download 1,444 KB (limit 1,500). The owner tried the private copy on a phone on 28 December 2026: the cables look clear and the longest pause was 0.09 s. The owner signed off the cables and asked for them to be published. Still open for v0.20.0: 41 and 64 (pins and dots), five small faults, the slow-connection loading test, the six-visitor write-up and check C.
+
+- **Simulated visitors** (six automated runs of the journey, plus a look at pictures of the main map; not real people):
+  - *Colour-blind (in full, laptop, simulated red-green):* liked cables that stand out from land and sea in 3D and 2D. Confused by buried stripes that look yellow and white from far off, close to the undersea colour. Would change: name the cable type when a line is pointed at.
+  - *Curious adult (phone):* liked seeing where the sea cables go. Might take the white moving dashes on a sea cable for stripes. Would like the key closer to the map.
+  - *Student (laptop):* liked that the journey reads as before. The key sits in the Lines tab of Layers, which takes two presses to find.
+  - *Energy-savvy (large screen):* figures and flows unchanged. Would point out that cables are drawn on the water, though the real ones lie on or under the sea bed.
+  - *Keyboard and screen reader (desktop):* no change to names, order or focus. The new look adds nothing for them.
+  - *Older phone (small, 2D map):* the new colours show in 2D and the page is 1 KB bigger. The slow-connection loading test is still to be done.
+
 ## v0.20.0-rc.8 · The last seven ordinary gas stations · 28 December 2026 · [PR 23](https://github.com/adnanr34/gb-power-map/pull/23)
 Stage 2 of [the infrastructure plan](PHASE5.md): the fourth and last group. The owner asked for it to be built overnight on 28 December 2026 without their input, and signed it off afterwards. Designs, sources, measurements and photograph credits are in [design/gas-group-4](design/gas-group-4/README.md). Contains OS data © Crown copyright and database right 2026.
 
