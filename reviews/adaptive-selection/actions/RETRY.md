@@ -1,0 +1,1 @@
+The original probe read the title before any selection, when no heading exists. Preserve initial setup errors and repeat both modes with retry.py, allowing a missing heading before selection. Same plan and unchanged builds. Use flat2 and map2.
