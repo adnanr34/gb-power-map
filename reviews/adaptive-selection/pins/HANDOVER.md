@@ -1,3 +1,11 @@
+# Adaptive Selection · Quieter pins accepted
+
+On 28 December 2026 the owner accepted the quieter pin hierarchy as the isolated prototype baseline, including the accepted menu and compact replay. This supersedes the pending decision below. Use the [accepted evidence](README.md) at local commit 01fe295eaf5bbf8ea6d622d7d6db8cd2f4862928. The preview matched the candidate hash in PLAN.md. No new physical results or release sign-off.
+
+Next decision pending. Seek explicit approval before refining small-phone replay framing to keep the selected site visible above the card. No other refinements, integration, GitHub writes, PRs, merging or publication authorised. Preserve all prior records and boundaries.
+
+## Previous handover preserved in full
+
 # Adaptive Selection · Pin hierarchy proposed
 
 The owner authorised the isolated hierarchy pass after accepting the menu. This supersedes the previous wait to start that pass. Await an explicit decision on accepting this proposal as the prototype baseline. No further changes yet. Read [README](README.md), [PLAN](PLAN.md), [METHOD](METHOD.md) and verify SHA256SUMS and inherited checksums. The accepted menu remains at local 8fd4b7dde483f8e381c116cf5e26f62568447c25. For the proposal use only this folder's standalone.patch against clean rc.4, never stack patches. Keep the previous version available. Preserve pilot results, outstanding checks and all authority limits.

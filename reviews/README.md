@@ -1,6 +1,6 @@
 # Review evidence
 
-[Proposed pin hierarchy](adaptive-selection/pins/README.md) · [Current handover](adaptive-selection/pins/HANDOVER.md)
+[Accepted pin hierarchy](adaptive-selection/pins/README.md) · [Current handover](adaptive-selection/pins/HANDOVER.md)
 
 [Accepted prototype menu](adaptive-selection/menu/README.md) · [Menu handover](adaptive-selection/menu/HANDOVER.md)
 

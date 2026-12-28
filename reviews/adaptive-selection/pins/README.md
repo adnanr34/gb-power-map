@@ -1,6 +1,6 @@
 # Adaptive Selection · A quieter first view
 
-28 December 2026 · Codex · roadmap 41 and 64 · Owner approved an isolated hierarchy pass only. The [single-list menu](../menu/README.md) remains the accepted baseline. Await a decision on the proposed pins. No integration authority.
+28 December 2026 · Codex · roadmap 41 and 64 · On 28 December 2026 the owner accepted the quieter pins with the [single-list menu](../menu/README.md) and compact replay as the isolated prototype baseline in the review conversation. No integration authority.
 
 [Method](METHOD.md) · [Frozen plan](PLAN.md) · [Menu-to-pin difference](change.diff) · [Full candidate](standalone.patch) · [Handover](HANDOVER.md) · [All files](FILES.md) · [Checksums](SHA256SUMS)
 
@@ -16,4 +16,4 @@ The [320px fallback](flat/B320map.jpg) shows why reducing the prominence of the 
 
 At 112, the five views retained matching positions, tap rectangles, membership and accessible names. Selecting the centre, the count area and Space gave identical names in the same order. The first, fourth and sixth choices opened all 15 intended cards in each version. Enter opened the last row in each group and Escape returned focus to that choice. The landscape list scrolled and the open menu survived rotation. The Preston point still offered both choices, the Heysham to Penwortham line opened and the compact Midlands solar card appeared at noon. Hams Hall battery and Lincolnshire solar retained subdued styling where visible. The tiny dots remove the quick count at a distance. The miniature gains more attention without reducing the number of places on offer.
 
-Recommend accepting the visual hierarchy as the next isolated baseline for v0.20.0, pending owner judgement. Retain the previous menu version for comparison. No release recommendation for v1.0. The narrow replay framing issue, dense 2D labels, hardware accessibility, desktop and compatibility with current main remain open. Wider human validation is outstanding and optional under TEAM.md. Preserve the [personal pilot](../mobile-pilot/README.md), first 11/14 to 13/14, eventual 13/14 on each, original replay failure and separate physical confirmation. No rescoring.
+Accepted candidate recorded at local commit 01fe295eaf5bbf8ea6d622d7d6db8cd2f4862928. Retain the previous menu version for comparison. No release recommendation for v1.0. The narrow replay framing issue, dense 2D labels, hardware accessibility, desktop and compatibility with current main remain open. Wider human validation is outstanding and optional under TEAM.md. Preserve the [personal pilot](../mobile-pilot/README.md), first 11/14 to 13/14, eventual 13/14 on each, original replay failure and separate physical confirmation. No rescoring.
