@@ -1,3 +1,11 @@
+# New session · What Powers the UK?
+
+The owner approved this one evidence and handover upload to docs/review-evidence. This supersedes the earlier local-only status for this upload. Use this branch at the verified transfer commit. Read the [Journey review](README.md), [plan](PLAN.md), [file index](FILES.md) and [rc.10 performance evidence](../../adaptive-selection/rc10/README.md). Earlier relative links belong to the review directory where each older handover originated. The [evidence index](../../README.md) links those directories. Verify SHA256SUMS from each manifest's own directory. The comparison gallery can be rebuilt offline with python3 gallery.py in reviews/journey/rc10.
+
+Concept A is approved. Continue directly with the written opening storyboard as described below. No further remote writes, application changes, renders, integration or publication authorised. Carry this entire record forward.
+
+## Previous handover preserved in full
+
 # Session transfer · Concept A approved
 
 The owner agreed that the first action is switching on the kettle before town entry or any question. This resolves the outstanding decision below. Continue as Product Development Lead and Creative Director with a written, mobile-first opening storyboard only. Preserve the kitchen opening and ending. Show the tap, immediate visible response and discovery of Britain's shared grid. Include portrait and landscape framing, reduced motion and 2D. Later placement of town choice and guessing remains a proposal. Give one independent recommendation and one decision at a time in plain English. No implementation, new renders or publication.
