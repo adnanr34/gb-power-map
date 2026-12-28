@@ -75,3 +75,20 @@ Building outlines are from OS OpenMap Local, October 2026. Contains OS data © C
 - **Carrington's colours and building shapes are estimates.** Its outline shows two matching units and a long cooling row, but no open close-up photograph was found.
 - Building heights, chimney widths, fan numbers, Medway's cooling row, tanks, small sheds, transformers, pipes, trees, cars, and the shape of the canal and rivers.
 - The orange band on each chimney is the map's colour for gas.
+
+## Checks and phone speed
+All 80 automatic checks passed on 28 December 2026. Phone-size measurements, in thousands of triangles with shadows (limit 4,500): Damhead Creek & Medway 3,995, Keadby 4,040, South Humber 4,093, West Burton & Cottam 4,244, Rye House & Enfield 4,124, Rocksavage & Carrington 4,003, Spalding & Sutton Bridge 4,238. Models take 103 MB after visiting all seven (limit 115). Slowed zoom, three runs of each version in turn, middle result, v0.20.0-rc.7 then rc.8: Staythorpe 166 and 163 ms, South Humber 132 and 113, Spalding & Sutton Bridge 120 and 141 (limit 250).
+
+## Six simulated visitors
+These are played by the assistant and can't replace real people. Each went through the whole journey, then searched for one of the new stations.
+
+| Visitor | Tried | Liked | Confused by | Would change |
+|---|---|---|---|---|
+| Adult, phone | "Medway" | The station was the first result, and the view landed right on it. The two halves are easy to tell apart | "0 MW declared" beside a station with its lights on. The gas stations weren't running that night | Say "not running right now" in place of "0 MW declared" |
+| Student, laptop | "Cottam" | West Burton and Cottam's new shapes stand out from the old coal towers | The first result is the closed coal station. The working gas one is third, under a joint name | Put working stations above closed ones in search |
+| Energy-savvy, large screen | "Immingham" | Capacities match DUKES, and the notes say which heights are estimates | The town comes first, so the first card isn't the power station. Killingholme is in the name but not drawn, which the note explains | List the separate capacities of the stations in each pair |
+| Keyboard only, laptop | "Sutton Bridge" | Typing and Enter were enough to get there | Which half is Sutton Bridge, until the note says "white chimneys on red frames" | Nothing about the station |
+| Older phone, 2D map | "Rye House" | The 2D map works as before, with the corrected capacity | The 2D map gives no hint that the station has a new look | Nothing needed for this release |
+| Colour-blind, laptop | "Carrington" | The stations differ by shape, so colour isn't needed to tell them apart | At night the two pale halves look alike | Nothing: by day they are distinct, and the hedge separates them |
+
+The three suggestions about search order, "0 MW declared" and separate capacities concern the shared interface and were there before, so they are left for the owner to decide.
