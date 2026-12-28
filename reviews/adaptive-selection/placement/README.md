@@ -1,6 +1,6 @@
 # Mobile offshore label placement · 41 and 64
 
-Recommend B as the isolated prototype baseline. The Netherlands value clears the zoom buttons. Belgium now sits just above the lower bar, and France is readable over the Channel. Leaving clear labels in place keeps the initial composition familiar.
+The owner accepted B as the isolated prototype baseline on 28 December 2026. The comparisons retain their original A and B labels. The Netherlands value clears the zoom buttons. Belgium now sits just above the lower bar, and France is readable over the Channel. Leaving clear labels in place keeps the initial composition familiar.
 
 |View|Accepted|Proposed|Movement in CSS pixels|
 |---|---|---|---|

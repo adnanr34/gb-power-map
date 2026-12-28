@@ -1,3 +1,11 @@
+# Adaptive Selection · Offshore label placement accepted
+
+On 28 December 2026 the owner accepted B from local evidence commit edd698a38e3abe58a7d6130be59c4e82c4b29e2a as the isolated prototype baseline. This resolves the pending decision below. Use only [the standalone patch](standalone.patch) on clean rc.4. The private preview file matches B in [the plan](PLAN.md).
+
+No new physical observations or pilot score changes. Physical checks of the latest mobile refinements, wider validation and compatibility with current main remain outstanding. Desktop deferred. Pause here. No further refinement, integration, GitHub writes, PRs, merging or publication without separate explicit approval. Prototype acceptance never grants integration. Preserve the entire inherited record and boundaries. Local evidence remains unsynced.
+
+## Previous handover preserved in full
+
 # Adaptive Selection · Offshore placement proposed
 
 The owner approved the isolated placement pass after accepting offshore colours at 70ca20ca3397febef917393aa2bb7a85b8e30970. This supersedes the wait to begin. Await explicit acceptance of B. A remains the accepted baseline. Read [report](README.md), [method](METHOD.md) and [plan](PLAN.md). Verify all manifests. Use only this standalone.patch on clean rc.4 for B. Earlier references begin in [labels](../labels/HANDOVER.md).
