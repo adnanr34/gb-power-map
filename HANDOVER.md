@@ -23,23 +23,11 @@ Read [TEAM](TEAM.md), [ROADMAP](ROADMAP.md), [AGENTS](AGENTS.md), [CLAUDE](CLAUD
 - The owner waived independent review for this release. Older-phone speed remains unmeasured. Use the published model as the benchmark. Do not repeat the comparison or integration as a prerequisite to new work.
 - The [Phase 0 record](DECISIONS.md) is historical. The PR 5 description and issue 6 comment remain drafts only. Ask before posting.
 
-#### Smoother on phones: v0.20.0-rc.12, waiting for the owner
+#### Pins, dots and smoother phones: v0.20.0-rc.12
 
-- **v0.20.0-rc.12** is on `claude/bold-lamport-x5syq8`. It is rc.11 (below) with less to draw: kept shadows, nothing off screen, and a softer picture only while a slow phone moves. It all lives in `src/parts/smooth.js`. It isn't published and there is no pull request. **Wait for the owner's sign-off after trying it on the Pixel 8 Pro and Galaxy S23 Ultra.** Signing off rc.12 covers rc.10 and rc.11 too, because it contains them.
-- On a test computer the gain is close up. Only the phones can show the real frame rate, and whether the picture ever softens.
-
-#### Pins and dots: v0.20.0-rc.11, included in rc.12
-
-- **v0.20.0-rc.11** is on `claude/bold-lamport-x5syq8`. It is rc.10 (`test/rc10-adaptive-selection`, `356b88f`, left as it was) with the pins made faster and their faults fixed. Neither is published, and there is no pull request. **Wait for the owner's sign-off after trying it on a phone.**
-- The [changelog](CHANGELOG.md) has the timings, the checks and what was left alone. Two ideas from the simulated visitors need the owner's decision: stations and towns before lines in a pin's list, and a symbol on the line pins.
-- The notes below are the earlier record of the prototype.
-
-#### Combining point for the pins and dots
-
-- **v0.20.0-rc.9** ([PR 24](https://github.com/adnanr34/gb-power-map/pull/24)), with the new cables, is the base for combining ChatGPT's Adaptive Selection prototype (roadmap 41 and 64). **Wait for the owner's instruction before combining anything.**
-- The prototype is on `docs/review-evidence` in `reviews/adaptive-selection`. Its latest whole version is `keyboard/standalone.patch`, made against rc.4. Don't stack the earlier patches. `mobile-pilot/replay.patch` was made for the test page only and needs reworking by hand.
-- It changes `explore.css`, `explore.js`, `head.html`, `lite.js`, `ui.js`, `template.html` and `build.py`. It doesn't touch the cable drawing in `perf.js`. Its own notes say to hold it back until it has been tried on real devices.
-- Still open for v0.20.0: 41, 64, five small faults, the slow-connection loading test and check C.
+- **v0.20.0-rc.12** ([PR 25](https://github.com/adnanr34/gb-power-map/pull/25)) combines the pins and dots (rc.10), their fixes (rc.11) and the drawing savings in `src/parts/smooth.js`. The owner signed it off on 28 December 2026, without speed readings from the Pixel 8 Pro or Galaxy S23 Ultra.
+- The [changelog](CHANGELOG.md) has the timings and checks. Close to a station a frame takes about a third less time on a test computer; the opening view is about level.
+- Still open for v0.20.0: pins sized by output (41), the order of places in a pin's list and a symbol for lines (64, both the owner's choice), five small faults, the slow-connection loading test, and check C.
 
 ### Separate open work
 

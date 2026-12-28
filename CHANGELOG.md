@@ -4,9 +4,9 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the main menu and About panel follows the latest numbered release.
 
-## v0.20.0-rc.12 · Smoother on phones · Candidate, not published
+## v0.20.0-rc.12 · Smoother on phones · 28 December 2026 · [PR 25](https://github.com/adnanr34/gb-power-map/pull/25)
 
-Built on rc.11. No feature, figure, station or journey step changes. At rest the map looks the same.
+Built on rc.11. No feature, figure, station or journey step changes. At rest the map looks the same. The owner signed it off on 28 December 2026, without speed readings from a phone.
 
 - **Shadows are kept, not redrawn.** With clouds in the sky, every other frame redrew the shadow of everything on the map, about 1.5 million extra shapes, so frames came unevenly. Now only what moves (clouds and turning blades) is drawn again, 10 to 20 times a second.
 - **Nothing off screen is drawn close up.** Land, buildings, pylons, turbines and batteries outside the view are skipped.
@@ -15,7 +15,7 @@ Built on rc.11. No feature, figure, station or journey step changes. At rest the
 - **Shapes drawn a frame, with clouds, rc.11 and rc.12:** opening view 2.46 and 1.60 million; close to a station 3.10 and 0.84 million. The heaviest frames went from twice the work of the lightest to 1.1 times.
 - **Speed on a test computer that draws in software, not a phone:** close to a station a frame takes 231 to 240 ms, against 353 in rc.9 and 353 to 375 in rc.11, about a third less. At the opening view it's about level (462 to 500 ms against 500). The page's own work is about level with rc.11: dragging 12.5 ms against 11.8, zooming 16.4 against 15.7. Opening time is unchanged.
 - **Tests:** `smooth.js` counts the shapes, compares every dot with a full redraw in seven views (all three styles, and night), looks for smeared shadows and checks the safety net. A review found shadows smearing in the Illustrated style, the safety net switching itself off, and a sea floor fault in very old browsers. All three are fixed, and the first two have tests that failed before the fix.
-- **Checks:** 84 of 86 passed. Both failures are the journey text at 2.0 that scrolls by 24 pixels, which rc.9 has too. Close to a station a phone draws at most 0.65 million shapes at the places measured, 2.74 million with a full shadow redraw (limits 2.2 and 4.5). Page to download 1,460 KB (limit 1,500). Not yet tried on a real phone.
+- **Checks:** 84 of 86 passed. Both failures are the journey text at 2.0 that scrolls by 24 pixels, which rc.9 has too. Close to a station a phone draws at most 0.65 million shapes at the places measured, 2.74 million with a full shadow redraw (limits 2.2 and 4.5). Page to download 1,460 KB (limit 1,500). No phone speed readings yet.
 - **Simulated visitors** (automated runs of everyday tasks on the main map and of the journey, plus a look at pictures; not real people). Screens and wording are the same as rc.11, so its remarks still stand:
   - *Curious adult (phone, in full):* liked that labels stay crisp when the 3D picture softens, and that the soft picture is hard to tell from the sharp one. Confused by the same long pin lists (BritNed's holds 18). Would change: stations and towns before lines.
   - *Student (laptop, in full):* liked that search, card and details all worked first time. Confused when a pin's first place is a power line. Would change: places before lines.
@@ -24,7 +24,7 @@ Built on rc.11. No feature, figure, station or journey step changes. At rest the
   - *Older phone (small, 2D map, in full):* liked that the 2D map is untouched. Confused that the replay button sits below the edge of the GB mix panel (the same in rc.9). Would change: move it up.
   - *Colour-blind (laptop, in full):* liked that symbols and colours are unchanged in every style. Confused by the plain grey diamonds for lines. Would change: a small line symbol.
 
-## v0.20.0-rc.11 · Faster pins · Candidate, not published
+## v0.20.0-rc.11 · Faster pins · Published as part of rc.12
 
 Built on rc.10, which wasn't published either. Nothing about the map, stations, figures or journey changes.
 
@@ -48,7 +48,7 @@ Built on rc.10, which wasn't published either. Nothing about the map, stations, 
   - *Older phone (small, 2D map, in full):* liked names that stay off their dots, and double-tap to zoom. Confused that the replay button is below the edge of the GB mix panel, so it takes a scroll to find (the same in rc.9). Would change: move it up.
   - *Colour-blind (laptop, in full):* liked that pins carry a symbol as well as a colour, with the colour-blind setting on. Confused by the plain grey diamonds for lines, which look like buttons with nothing on them. Would change: a small line symbol.
 
-## v0.20.0-rc.10 · Adaptive Selection · Candidate pending approval and PR
+## v0.20.0-rc.10 · Adaptive Selection · Published as part of rc.12
 
 - Pins and dots respond to zoom. When several places are close together, choose from a nearby list with touch or keyboard.
 - Focus and Share appear on selection. In landscape on phones the card sits beside the compact replay controls. Changing replay time keeps the selection.
