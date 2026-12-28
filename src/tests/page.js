@@ -9,7 +9,7 @@ module.exports=async(W,H,o={})=>{const b=await chromium.launch({args:['--use-gl=
  for(const[g,f]of[['three.min.js','build/three.min.js'],['OrbitControls.js','examples/js/controls/OrbitControls.js']])await p.route('**/'+g,r=>r.fulfill({body:fs.readFileSync(__dirname+'/node_modules/three/'+f)+(g==='three.min.js'&&!o.draw?NODRAW:''),contentType:'text/javascript'}));
  for(const h of['data.elexon.co.uk','api.open-meteo.com','api.carbonintensity.org.uk'])await p.route('**/'+h+'/**',r=>r.abort());
  await p.route('**/raw.githubusercontent.com/**',r=>o.live?r.fulfill({body:fs.readFileSync(o.live),contentType:'application/json',headers:{'access-control-allow-origin':'*'}}):r.abort());
- await p.goto('http://127.0.0.1:8765/audit.html',{timeout:90000});await p.waitForFunction(()=>!document.getElementById('loading'),null,{timeout:120000});
+ await p.goto('http://127.0.0.1:'+(process.env.PORT||8765)+'/audit.html',{timeout:90000});await p.waitForFunction(()=>!document.getElementById('loading'),null,{timeout:120000});
  await p.evaluate(o=>{if(!o.draw)__W().renderer.render=()=>{};if(o.lite){const c=document.getElementById('liteT');c.checked=true;c.dispatchEvent(new Event('change'))}document.getElementById('wlGo').click()},o);
  // the pop-out is showing and nothing is moving
  // (and the reading time is treated as over, so labels open; pass slow to leave the clock alone)

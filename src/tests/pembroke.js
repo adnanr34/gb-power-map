@@ -2,7 +2,7 @@
 // node pembroke.js [Staythorpe|Marchwood|Shoreham|Yarmouth|Coryton|Langage|Seabank|Didcot|Saltend|Barford]   the stations drawn by script; Pembroke if none is named
 const assert = require('node:assert/strict');
 const page = require('./page');
-const NAME = (process.argv[2] || 'Pembroke').replace(/^Yarmouth$/, 'Great Yarmouth').replace(/^Didcot$/, 'Didcot B').replace(/^Barford$/, 'Little Barford').replace(/^Connah$/, "Connah's Quay").replace(/^Severn$/, 'Severn Power').replace(/^Keadby$/, 'Keadby 1 & 2').replace(/^Humber$/, 'South Humber, Immingham & Killingholme').replace(/^Burton$/, 'West Burton & Cottam').replace(/^Spalding$/, 'Spalding & Sutton Bridge');
+const NAME = (process.argv[2] || 'Pembroke').replace(/^Yarmouth$/, 'Great Yarmouth').replace(/^Didcot$/, 'Didcot B').replace(/^Barford$/, 'Little Barford').replace(/^Connah$/, "Connah's Quay").replace(/^Severn$/, 'Severn Power').replace(/^Keadby$/, 'Keadby 1 & 2').replace(/^Humber$/, 'South Humber, Immingham & Killingholme').replace(/^Burton$/, 'West Burton & Cottam').replace(/^Spalding$/, 'Spalding & Sutton Bridge').replace(/^Damhead$/, 'Damhead Creek & Medway').replace(/^Rye$/, 'Rye House & Enfield').replace(/^Rocksavage$/, 'Rocksavage & Carrington');
 // stacks as x, height and z (1000 high is 70 m), the width of the ground picture on low quality
 const WANT = {
  Pembroke: {stacks: [-660,-330,0,330,660].map(x => [x,1000,-610]), ground: 512},
@@ -23,7 +23,10 @@ const WANT = {
  'Keadby 1 & 2': {apart: true, stacks: [[-250,1071,100],[330,857,35],[470,857,35],[170,671,-190]], ground: 640, water: [[-600,1000],[600,1000]]},
  'South Humber, Immingham & Killingholme': {apart: true, stacks: [[-310,1000,-500],[-310,1000,-250],[-310,1000,230],[430,1286,-486],[430,1286,-374],[790,1286,-430]], ground: 640},
  'West Burton & Cottam': {apart: true, stacks: [[-740,1000,-20],[-450,1000,-20],[-160,1000,-20],[520,1071,130],[330,571,30]], ground: 640, water: [[-600,1000],[600,1000]]},
- 'Spalding & Sutton Bridge': {apart: true, stacks: [[-660,1114,-40],[-430,1114,-40],[190,1071,-330],[190,1071,-20]], ground: 640, water: [[-600,1000],[600,1000]]}
+ 'Spalding & Sutton Bridge': {apart: true, stacks: [[-660,1114,-40],[-430,1114,-40],[190,1071,-330],[190,1071,-20]], ground: 640, water: [[-600,1000],[600,1000]]},
+ 'Damhead Creek & Medway': {apart: true, stacks: [[-640,1071,50],[-400,1071,50],[330,929,40],[620,929,40]], ground: 640},
+ 'Rye House & Enfield': {apart: true, stacks: [[-730,829,250],[-500,829,250],[-270,829,250],[330,929,40]], ground: 640, water: [[-600,1000],[600,1000]]},
+ 'Rocksavage & Carrington': {apart: true, stacks: [[-700,1000,-60],[-300,1000,-60],[290,1071,120],[600,1071,120]], ground: 640, water: [[-600,1000],[600,1000]]}
 }[NAME];
 
 (async () => {
@@ -159,7 +162,7 @@ const WANT = {
   }
   await p.evaluate(() => __W().setTod('night'));
   await p.waitForFunction(() => __W().nightGrp.gas_hero.visible);
-  assert.equal(await p.evaluate(() => __W().nightGrp.gas_hero.geometry.attributes.position.count), 60); // the red lights of every one: Pembroke has five chimneys, Staythorpe four, Seabank and Saltend three, Marchwood, Coryton and Little Barford two, Didcot B two with two flues each, Langage one with two flues, Shoreham and Great Yarmouth one, Keadby four, the Humber three white ones, a wide one with two lights and one more, West Burton and Cottam five, Spalding and Sutton Bridge four
+  assert.equal(await p.evaluate(() => __W().nightGrp.gas_hero.geometry.attributes.position.count), 72); // the red lights of every one: Pembroke has five chimneys, Staythorpe four, Seabank and Saltend three, Marchwood, Coryton and Little Barford two, Didcot B two with two flues each, Langage one with two flues, Shoreham and Great Yarmouth one, Keadby four, the Humber three white ones, a wide one with two lights and one more, West Burton and Cottam five, Spalding and Sutton Bridge four, and four at each of the last three plots
   await p.click$('[data-t="gas"]');
   await p.waitForFunction(() => !__W().nightGrp.gas_hero.visible);
   assert.ok((await plumes()).every(e => !e.active));
