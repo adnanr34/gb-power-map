@@ -1,0 +1,63 @@
+diff --git a/src/parts/explore.js b/src/parts/explore.js
+index d1201a3..d8626d2 100644
+--- a/src/parts/explore.js
++++ b/src/parts/explore.js
+@@ -99,6 +99,11 @@ function siteSummary(){
+   info+=' · '+fmt(s.mw)+' MW capacity';
+  }
+  $('siteLabel').innerHTML=`<div>${site?fuelBadge(s.t):''}<div><small>${esc(type)} · ${readingTime()}</small><h2>${esc(name)}</h2></div></div>${info?'<strong>'+esc(info)+'</strong>':''}`;
++ if(!tourOpen()){
++  for(const [id,label] of [['cardFly',site?'Focus on '+name:'Fly to this'],['cardShare',site?'Share '+name:'Share a link to this']]){
++   $(id).setAttribute('aria-label',label);$(id).title=label;
++  }
++ }
+  $('siteDetails').textContent=$('card').classList.contains('reading')?'Back':site?'Site details':'Details';
+  $('findNode').hidden=!(site&&NI[s.n]);
+  if(site&&!tourOpen()){
+@@ -294,6 +299,9 @@ function buildExplorer(){
+  $('allFigures').onclick=()=>moreFigures($('moreTools').hidden);
+  $('flows').onclick=()=>{closeEnergy(true);toggle('icpanel',true)};
+  $('mixShare').onclick=share;
++ $('cardFly').addEventListener('click',()=>{
++  if(!$('card').classList.contains('reading')&&selected?.t&&selected.mw!==undefined)queueReplayFit();
++ });
+  $('siteDetails').onclick=()=>setReading(!$('card').classList.contains('reading'));
+  $('findNode').onclick=()=>{rememberMap();const node=NI[selected.n];select({node});cardFly();$('siteDetails').focus()};
+  $('close').onclick=()=>{
+diff --git a/src/parts/head.html b/src/parts/head.html
+index bb25d1a..dfd7dfd 100644
+--- a/src/parts/head.html
++++ b/src/parts/head.html
+@@ -483,6 +483,32 @@ body:not(.touring):has(#card:not([hidden])) #rp #fullReplay{display:block;grid-a
+  }
+  body:not(.touring):has(#card:not([hidden])) #rp #rpTime{text-align:center;line-height:16px}
+ }
++/* Installation summaries reuse the detail controls in their original order. */
++@media (max-width:700px),(max-height:500px){
++ body:not(.touring) #card:not(.reading):has(#siteLabel .fuel) .tools :is(#cardShare,#cardFly):not([hidden]){
++  display:flex
++ }
++ body:not(.touring) #card:not(.reading):has(#siteLabel .fuel) .tools{z-index:1}
++}
++@media (min-width:540px) and (max-height:500px){
++ body:not(.touring):has(#rp[hidden]) #card:not(.reading):has(#siteLabel .fuel) #siteSummary .bActions{margin:36px 0 0}
++}
++@media (max-width:700px),(max-height:500px){
++ body:not(.touring) #card:not(.reading):has(#siteLabel .fuel){container:place-card / inline-size}
++}
++@container place-card (width < 510px){
++ body:not(.touring) #card:not(.reading):has(#siteLabel .fuel) #siteSummary #siteLabel>div{
++  display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;padding:0;margin-top:-5px
++ }
++ body:not(.touring) #card:not(.reading) #siteLabel .fuel+div{display:contents}
++ body:not(.touring) #card:not(.reading):has(#siteLabel .fuel) #siteLabel small{
++  grid-column:1/-1;grid-row:1;display:flex;align-items:center;
++  min-height:36px;padding-right:132px;overflow-wrap:normal
++ }
++ body:not(.touring) #card:not(.reading) #siteLabel .fuel{grid-row:2}
++ body:not(.touring) #card:not(.reading) #siteLabel .fuel+div h2{grid-row:2}
++ body:not(.touring) #card:not(.reading):has(#siteLabel .fuel) #siteSummary .bActions{margin:10px 0 0}
++}
+ </style></head>
+ <body>
+ <a href="#tv" class="skip" id="tvSkip">Skip to a text view of the data</a>
