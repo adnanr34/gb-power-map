@@ -122,6 +122,12 @@ The owner gets the result in the plain-English summary, with any changes to the 
 - The owner confirmed the published Pembroke map works. Physical-device benchmarking remains outstanding.
 - Keep routine testing and fixes with one builder. Reserve independent review for the risks above. The meetings below record earlier practice.
 
+### After v0.20.0-rc.8 (built 28 December 2026, overnight)
+
+- Checking the first four stations in full before starting the last three kept faults small and easy to trace.
+- Measuring only the usual three places hid two new stations over the phone limit. Measure every place that changed.
+- The code review and a look in fog each found a fault that every test had passed.
+
 ### After v0.20.0-rc.7 (built 28 December 2026)
 
 - Two early readings that blamed a line or a zoom were wrong. Test the real shapes, and repeat a timing in turn with today's map, before calling something a fault.

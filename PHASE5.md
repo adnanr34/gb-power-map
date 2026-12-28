@@ -44,7 +44,7 @@ Roadmap items 42 and 66. The v1.0 goal needs both.
 **Done when:** the test finds no gaps, and the owner can follow a line from any working station to the grid. The map must not feel crowded again: compare it with v0.19.3 from the same camera positions.
 
 ### Stage 2. The gas family (after v1.0)
-- **Done so far:** Marchwood, then a first group of four, built from layouts in `gassites.js`. A [second group of four](design/gas-group-2/README.md) followed in v0.20.0-rc.5, and a [third](design/gas-group-3/README.md) followed in v0.20.0-rc.7. The other 7 ordinary stations remain: Damhead Creek & Medway, Keadby, South Humber, West Burton & Cottam, Rye House & Enfield, Rocksavage & Carrington, and Spalding & Sutton Bridge. Most of them stand for more than one real station, so agree what to draw first.
+- **Done so far:** Marchwood, then a first group of four, built from layouts in `gassites.js`. A [second group of four](design/gas-group-2/README.md) followed in v0.20.0-rc.5, and a [third](design/gas-group-3/README.md) followed in v0.20.0-rc.7. The [last seven](design/gas-group-4/README.md) are built for v0.20.0-rc.8, two stations side by side on each plot, and wait for the owner's sign-off. That completes the ordinary gas stations.
 - Build a kit from what Pembroke and Staythorpe taught us, with about three layouts for large, medium and small stations.
 - Pilot one ordinary station, then apply the kit to the remaining 20.
 - Include the "more solid, less like plastic" trial (item 112) in the pilot, shown as before-and-after pictures.

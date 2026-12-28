@@ -4,6 +4,18 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the main menu and About panel follows the latest numbered release.
 
+## v0.20.0-rc.8 · The last seven ordinary gas stations · not yet published
+Stage 2 of [the infrastructure plan](PHASE5.md): the fourth and last group. The owner asked for it to be built overnight on 28 December 2026 without their input, so they had not seen the pictures first. Designs, sources, measurements and photograph credits are in [design/gas-group-4](design/gas-group-4/README.md). Contains OS data © Crown copyright and database right 2026.
+
+- **Damhead Creek & Medway, Keadby 1 & 2, South Humber, West Burton & Cottam, Rye House & Enfield, Rocksavage & Carrington, and Spalding & Sutton Bridge** now look like the real places. Each of these stands for two or more real stations, so two are drawn side by side with a hedge between them, and the details say so. Killingholme is counted in South Humber's capacity but isn't drawn.
+- **Capacities corrected** to [DUKES 5.11, May 2026](https://www.gov.uk/government/statistics/electricity-chapter-5-digest-of-united-kingdom-energy-statistics-dukes): Damhead Creek & Medway 1,500 to 1,560 MW, Keadby 1,600 to 1,572, South Humber 3,200 to 3,570, West Burton & Cottam 1,775 to 1,777, Rye House & Enfield 1,160 to 1,123, Rocksavage & Carrington 1,690 to 1,694, Spalding & Sutton Bridge 1,710 to 2,068, and Seabank 1,150 to 1,205. The map's gas total goes from 29.4 to 30.2 GW. All are drawn at their earlier size, so nothing around them moves. Estimated outputs of gas stations in what-ifs shift slightly, because they are shared out by capacity.
+- **Immingham's newest unit** (T_HUMR-4) is now included in South Humber's live output.
+- Positions, sizes, houses, connections and the flows on all 110 lines are the same as in v0.20.0-rc.7 (compared one by one). No cable touches a building or comes inside a fence at any of the seven.
+- **Estimated:** chimney heights at South Humber Bank (70 m), West Burton (70 m), Sutton Bridge (75 m) and Medway (65 m, weak); Carrington's colours and shapes, as no open photograph was found; building heights, fan numbers, water and spacing. The station details and the About panel say so.
+- **Phone speed:** ordinary models are now drawn in fewer steps and stored in about half the memory, with no visible change. The opening view takes SPEEDTEXT
+- **Fixed:** in fog, rain and snow the detailed gas stations stood out clear while everything round them was hazy. The transformer yards at Drax and Sizewell B had the same fault. All now share the haze.
+- **Tests:** `pembroke.js` and `wires.js` cover the seven, and `zoom.js budget` can be given places by name; the full check now measures all seven at phone size.
+
 ## v0.20.0-rc.7 · Four more gas stations, and clearer lines · 28 December 2026 · [PR 22](https://github.com/adnanr34/gb-power-map/pull/22)
 Stage 2 of [the infrastructure plan](PHASE5.md): the third group, from the pictures the owner approved on 27 December 2026. Sources, measurements and photograph credits are in [design/gas-group-3](design/gas-group-3/README.md). Contains OS data © Crown copyright and database right 2026.
 

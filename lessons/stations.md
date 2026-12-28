@@ -52,3 +52,10 @@ Read this before changing a station, its ground, the size of things, or the line
 - Before trimming a model to save memory, look at how its numbers are stored: the land's surface directions and colours and the stations' `kind` were full-size numbers, and packing them saved 6 MB unseen.
 - One run of a slowed zoom can differ by 60 ms from the next. Compare versions in turn, several times, before calling one slower.
 - The orange gas band sits only 1.6 outside a chimney. Paint a dark top at the chimney's own width, never wider, or it hides the band, and check the far-away copy too.
+- Look at a new station in fog as well as by day and night. The haze is added to materials found in the scene when the map starts, so a material made later must be given it (`hfPatch` in `stepWarm`), or the station stands out clear.
+- When a layout replaces a shared model, check which way the old one faced: `HERO`'s half turn no longer applies, and `half:1` in the layout puts it back. Damhead Creek was first drawn back to front.
+- A yard must be level, and land beside a substation or town is not levelled for it: set `Y` near the neighbours' ground (`groundY`), or the yard floats or sinks at that side.
+- Green slivers through a plot's edge mean the land rises faster than the sheet: `bank:2` lifts the sheet there.
+- A phone's shadow picture gives a whole station about 26 dots, so on phones the plain far copy casts the shadow for the detailed one. It saves 150 to 350 thousand triangles and can't be seen.
+- Ordinary models share paint tables of at most 56 colours each (`PMAX` in `perf.js`), to stay well inside the limits phones set. A new kind of model with more colours gets a second table by itself.
+- Measure the phone budget at every station that changed (`zoom.js budget Name`), not only the usual three.
