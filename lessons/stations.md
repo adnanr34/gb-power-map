@@ -51,3 +51,4 @@ Read this before changing a station, its ground, the size of things, or the line
 - Capacity sets a station's size, and size pushes its neighbours. When a capacity is corrected, `szMw` in `data.js` keeps the drawn size: without it, Grain's correction moved four other sites.
 - Before trimming a model to save memory, look at how its numbers are stored: the land's surface directions and colours and the stations' `kind` were full-size numbers, and packing them saved 6 MB unseen.
 - One run of a slowed zoom can differ by 60 ms from the next. Compare versions in turn, several times, before calling one slower.
+- The orange gas band sits only 1.6 outside a chimney. Paint a dark top at the chimney's own width, never wider, or it hides the band, and check the far-away copy too.

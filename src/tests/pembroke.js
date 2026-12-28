@@ -125,8 +125,15 @@ const WANT = {
     for (let x = -900; x <= 900; x += 150) for (let z = -700; z <= 700; z += 140) if (inside(x, z, D.yard)) yard.push(h([x, z]));
     for (const im of [w.HOUSES[0], w.TOWERS[0]]) for (let i = 0; i < im.count; i++) {im.getMatrixAt(i, m); if (!m.elements[0] && !m.elements[2]) continue; v.setFromMatrixPosition(m); const q = s.group.worldToLocal(v.clone()).multiplyScalar(1/f); if (inside(q.x, q.z)) homes.push([q.x|0, q.z|0])}
     const n = o => {let k = 0; o.traverse(c => {if (c.geometry) k += (c.geometry.index || c.geometry.attributes.position).count/3}); return k};
+    // nothing in the nearest model or the far copy covers the orange band, which shows that a chimney is burning gas: look in at it from 16 sides
+    let seenAt = 0; const hidden = [], ray = new THREE.Raycaster(), V = (x, y, z) => new v.constructor(x*f, y*f, z*f).applyMatrix4(s.group.matrixWorld);
+    g.updateMatrixWorld(true);
+    for (const [x, z, H, r] of D.stacks) for (const y of [H-135, H-119, H-103]) for (let i = 0; i < 16; i++) for (const [k, G] of [['near', near], ['far', far]]) {
+     const a = i*.3927+.1, o = V(x+(r+16)*Math.cos(a), y, z+(r+16)*Math.sin(a)), d = V(x, y, z).sub(o), L = d.length()/(r+16); ray.set(o, d.normalize());
+     const hit = ray.intersectObject(G, true)[0]; const from = hit ? r+16-hit.distance/L : 0; seenAt = Math.max(seenAt, from); if (from > r+1.2) hidden.push(k+' '+[x, y, i].map(Math.round))
+    }
     // the dock or river lies on its bed; `solids` are the shapes that shade the ground and make the far copy
-    return {bump: [Math.min(...yard)-D.Y, Math.max(...yard)-D.Y], bed: (WANT.water||[]).map(q => h(q)-D.Y), sea: (WANT.sea||[]).map(h), homes, crossed, buried, clash, strayed, near: near.visible, far: far.visible, tri: [n(near), n(far)], all: w.TG.gas.children.filter(o => o.name.startsWith(NAME+':')).map(n)};
+    return {bump: [Math.min(...yard)-D.Y, Math.max(...yard)-D.Y], bed: (WANT.water||[]).map(q => h(q)-D.Y), sea: (WANT.sea||[]).map(h), homes, crossed, buried, clash, strayed, hidden, seenAt, near: near.visible, far: far.visible, tri: [n(near), n(far)], all: w.TG.gas.children.filter(o => o.name.startsWith(NAME+':')).map(n)};
    }, [NAME, WANT]);
    console.log(NAME + ' ' + JSON.stringify(site));
    assert.ok(site.bump[0] > -.03 && site.bump[1] < .01, 'the paved yard is level');
@@ -136,6 +143,8 @@ const WANT = {
    assert.deepEqual(site.crossed, [], 'no road runs through a building');
    assert.deepEqual(site.buried, [], 'every building stands inside the fence, clear of any bank');
    assert.deepEqual(site.clash, [], 'no building stands inside another');
+   assert.ok(site.seenAt > 10, 'the look at the orange band found the chimneys');
+   assert.deepEqual(site.hidden, [], 'the orange band shows on every chimney, near and far');
    assert.deepEqual(site.strayed, [], 'the roads stay level and inside the sea wall');
    assert.ok(site.near && !site.far && site.tri[1] < site.tri[0] / 6, 'the plain copy is much lighter');
    const shown = () => p.evaluate(NAME => __W().TG.gas.children.find(g => g.name === NAME+' site').children.filter(c => c.isGroup).map(c => c.visible), NAME);
