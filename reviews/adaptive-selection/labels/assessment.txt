@@ -1,0 +1,43 @@
+opening02 camera 0.0 other labels identical True
+  Belgium: sending 1.0 GW [164, 506, 180.375, 22]
+  Netherlands: sending 1.1 GW [200, 472, 205.46875, 22]
+  Northern Ireland: receiving 0.5 GW [27, 192, 240.78125, 22]
+opening12 camera 0.0 other labels identical True
+  Belgium: sending 1.0 GW [164, 506, 180.375, 22]
+  Netherlands: sending 1.1 GW [200, 472, 205.46875, 22]
+  Northern Ireland: receiving 0.5 GW [27, 192, 240.78125, 22]
+east02 camera 0.0 other labels identical True
+  Belgium: sending 1.0 GW [184, 759, 180.375, 22]
+  Netherlands: sending 1.1 GW [167, 663, 205.46875, 22]
+  Denmark: sending 1.4 GW [167, 388, 186.421875, 22]
+  Norway: sending 1.1 GW [164, 191, 177.625, 22]
+east12 camera 0.0 other labels identical True
+  Belgium: sending 1.0 GW [184, 759, 180.375, 22]
+  Netherlands: sending 1.1 GW [167, 663, 205.46875, 22]
+  Denmark: sending 1.4 GW [167, 388, 186.421875, 22]
+  Norway: sending 1.1 GW [164, 191, 177.625, 22]
+west02 camera 0.0 other labels identical True
+  Ireland: receiving 1.0 GW [22, 341, 181.5, 22]
+west12 camera 0.0 other labels identical True
+  Ireland: receiving 1.0 GW [22, 341, 181.5, 22]
+channel02 camera 0.0 other labels identical True
+  France: sending 3.5 GW [370, 307, 170.828125, 22]
+  Netherlands: sending 1.1 GW [488, 128, 205.46875, 22]
+channel12 camera 0.0 other labels identical True
+  France: sending 3.5 GW [370, 307, 170.828125, 22]
+  Netherlands: sending 1.1 GW [488, 128, 205.46875, 22]
+idle02 camera 0.0 other labels identical True
+  Belgium: idle [218, 759, 111.03125, 22]
+  Netherlands: idle [202, 663, 136.125, 22]
+  Denmark: idle [201, 388, 117.0625, 22]
+  Norway: idle [199, 191, 108.265625, 22]
+idle12 camera 0.0 other labels identical True
+  Belgium: idle [218, 759, 111.03125, 22]
+  Netherlands: idle [202, 663, 136.125, 22]
+  Denmark: idle [201, 388, 117.0625, 22]
+  Norway: idle [199, 191, 108.265625, 22]
+flows ['idle', 'receiving', 'sending']
+time, state, text, symbol ('02', 'active', 11.42, 7.95)
+time, state, text, symbol ('02', 'idle', 7.73, 6.5)
+time, state, text, symbol ('12', 'active', 9.93, 5.65)
+time, state, text, symbol ('12', 'idle', 5.45, 4.43)
