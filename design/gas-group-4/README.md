@@ -1,6 +1,6 @@
 # Gas stations, fourth and last group: designs and measurements
 
-Damhead Creek & Medway, Keadby 1 & 2, South Humber, West Burton & Cottam, Rye House & Enfield, Rocksavage & Carrington, and Spalding & Sutton Bridge. **Status: built for v0.20.0-rc.8.** On 28 December 2026 the owner asked for this work to run overnight without their input, so the design choices below were made without them. They have not yet seen or approved the pictures.
+Damhead Creek & Medway, Keadby 1 & 2, South Humber, West Burton & Cottam, Rye House & Enfield, Rocksavage & Carrington, and Spalding & Sutton Bridge. **Status: built for v0.20.0-rc.8.** On 28 December 2026 the owner asked for this work to run overnight without their input, so the design choices below were made without them. They signed the result off later that day.
 
 ![The seven designs](sheet.jpg)
 
