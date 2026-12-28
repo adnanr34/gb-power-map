@@ -128,10 +128,10 @@ const WANT = {
     // nothing in the nearest model or the far copy covers the orange band, which shows that a chimney is burning gas: look in at it from 16 sides
     let seenAt = 0; const hidden = [], ray = new THREE.Raycaster(), V = (x, y, z) => new v.constructor(x*f, y*f, z*f).applyMatrix4(s.group.matrixWorld);
     g.updateMatrixWorld(true);
-    for (const [x, z, H, r] of D.stacks) for (const y of [H-135, H-119, H-103]) for (let i = 0; i < 16; i++) for (const [k, G] of [['near', near], ['far', far]]) {
+    for (const [x, z, H, r] of D.stacks) for (let i = 0; i < 16; i++) for (const [k, G] of [['near', near], ['far', far]]) if ([H-135, H-119, H-103].every(y => {
      const a = i*.3927+.1, o = V(x+(r+16)*Math.cos(a), y, z+(r+16)*Math.sin(a)), d = V(x, y, z).sub(o), L = d.length()/(r+16); ray.set(o, d.normalize());
-     const hit = ray.intersectObject(G, true)[0]; const from = hit ? r+16-hit.distance/L : 0; seenAt = Math.max(seenAt, from); if (from > r+1.2) hidden.push(k+' '+[x, y, i].map(Math.round))
-    }
+     const hit = ray.intersectObject(G, true)[0]; const from = hit ? r+16-hit.distance/L : 0; seenAt = Math.max(seenAt, from); return from > r+.8;
+    })) hidden.push(k+' '+[x, z, i].map(Math.round)); // a walkway or a tower's shoulder may cover part of its height
     // the dock or river lies on its bed; `solids` are the shapes that shade the ground and make the far copy
     return {bump: [Math.min(...yard)-D.Y, Math.max(...yard)-D.Y], bed: (WANT.water||[]).map(q => h(q)-D.Y), sea: (WANT.sea||[]).map(h), homes, crossed, buried, clash, strayed, hidden, seenAt, near: near.visible, far: far.visible, tri: [n(near), n(far)], all: w.TG.gas.children.filter(o => o.name.startsWith(NAME+':')).map(n)};
    }, [NAME, WANT]);
