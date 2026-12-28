@@ -1,0 +1,118 @@
+flat A320 selected clear 212.5 site 160 168 card [12, 275, 296, 215, 0, 0] slider 74 time 19 Dec, 12:00 UK
+flat A320 turn568 clear 91 site 284 108 card [12, 153, 544, 89, 0, 0] slider 322 time 19 Dec, 12:00 UK
+flat A320 details clear 30 site 284 108 card [12, 92, 544, 150, 0, 173] slider 322 time 19 Dec, 12:00 UK
+flat A320 back clear 91 site 284 108 card [12, 153, 544, 89, 0, 0] slider 322 time 19 Dec, 12:00 UK
+flat A320 adjust clear 91 site 284 108 card [12, 153, 544, 89, 0, 0] slider 322 time 19 Dec, 12:05 UK
+flat A320 turn320 clear 212.5 site 160 168 card [12, 275, 296, 215, 0, 0] slider 74 time 19 Dec, 12:05 UK
+flat A320 step clear 212.5 site 160 168 card [12, 275, 296, 215, 0, 0] slider 74 time 19 Dec, 12:00 UK
+A320 restored rpRange 0.0 19 Dec, 12:00 UK
+flat A390 selected clear 537.6 site 195 422 card [12, 600, 366, 166, 0, 0] slider 144 time 19 Dec, 12:00 UK
+flat A390 turn844 clear 161 site 422 143 card [71, 223, 702, 89, 0, 0] slider 348 time 19 Dec, 12:00 UK
+flat A390 details clear 30 site 422 143 card [71, 92, 702, 220, 0, 69] slider 348 time 19 Dec, 12:00 UK
+flat A390 back clear 161 site 422 143 card [71, 223, 702, 89, 0, 0] slider 348 time 19 Dec, 12:00 UK
+flat A390 adjust clear 161 site 422 143 card [71, 223, 702, 89, 0, 0] slider 348 time 19 Dec, 12:05 UK
+flat A390 turn390 clear 537.6 site 195 370 card [12, 600, 366, 166, 0, 0] slider 144 time 19 Dec, 12:05 UK
+flat A390 step clear 537.6 site 195 370 card [12, 600, 366, 166, 0, 0] slider 144 time 19 Dec, 12:00 UK
+A390 restored rpRange 0.0 19 Dec, 12:00 UK
+flat A844 selected clear 161 site 422 143 card [71, 223, 702, 89, 0, 0] slider 348 time 19 Dec, 12:00 UK
+flat A844 step clear 161 site 422 143 card [71, 223, 702, 89, 0, 0] slider 348 time 19 Dec, 11:55 UK
+A844 restored rpRange 0.0 19 Dec, 11:55 UK
+flat B320 selected clear 212.5 site 160 168 card [12, 275, 296, 215, 0, 0] slider 74 time 19 Dec, 12:00 UK
+flat B320 turn568 clear 190 site 160 157 card [320, 95, 238, 213, 0, 0] slider 80 time 19 Dec, 12:00 UK
+flat B320 details clear 190 site 160 157 card [320, 12, 238, 296, 0, 87] slider 80 time 19 Dec, 12:00 UK
+flat B320 back clear 190 site 160 157 card [320, 95, 238, 213, 0, 0] slider 80 time 19 Dec, 12:00 UK
+flat B320 adjust clear 190 site 160 157 card [320, 95, 238, 213, 0, 0] slider 80 time 19 Dec, 12:05 UK
+flat B320 turn320 clear 212.5 site 160 168 card [12, 275, 296, 215, 0, 0] slider 74 time 19 Dec, 12:05 UK
+flat B320 step clear 212.5 site 160 168 card [12, 275, 296, 215, 0, 0] slider 74 time 19 Dec, 12:00 UK
+B320 restored rpRange 0.0 19 Dec, 12:00 UK
+flat B390 selected clear 537.6 site 195 422 card [12, 600, 366, 166, 0, 0] slider 144 time 19 Dec, 12:00 UK
+flat B390 turn844 clear 260 site 422 195 card [555, 227, 279, 151, 0, 0] slider 315 time 19 Dec, 12:00 UK
+flat B390 details clear 260 site 422 195 card [555, 42, 279, 336, 0, 0] slider 315 time 19 Dec, 12:00 UK
+flat B390 back clear 260 site 422 195 card [555, 227, 279, 151, 0, 0] slider 315 time 19 Dec, 12:00 UK
+flat B390 adjust clear 260 site 422 195 card [555, 227, 279, 151, 0, 0] slider 315 time 19 Dec, 12:05 UK
+flat B390 turn390 clear 537.6 site 195 422 card [12, 600, 366, 166, 0, 0] slider 144 time 19 Dec, 12:05 UK
+flat B390 step clear 537.6 site 195 422 card [12, 600, 366, 166, 0, 0] slider 144 time 19 Dec, 12:00 UK
+B390 restored rpRange 0.0 19 Dec, 12:00 UK
+flat B844 selected clear 260 site 422 195 card [555, 227, 279, 151, 0, 0] slider 315 time 19 Dec, 12:00 UK
+flat B844 step clear 260 site 422 195 card [555, 227, 279, 151, 0, 0] slider 315 time 19 Dec, 11:55 UK
+B844 restored rpRange 0.0 19 Dec, 11:55 UK
+map A320 selected clear 212.5 site 160 168 card [12, 275, 296, 215, 0, 0] slider 74 time 19 Dec, 12:00 UK
+map A320 turn568 clear 91 site 284 108 card [12, 153, 544, 89, 0, 0] slider 322 time 19 Dec, 12:00 UK
+map A320 details clear 30 site 284 108 card [12, 92, 544, 150, 0, 173] slider 322 time 19 Dec, 12:00 UK
+map A320 back clear 91 site 284 108 card [12, 153, 544, 89, 0, 0] slider 322 time 19 Dec, 12:00 UK
+map A320 adjust clear 91 site 284 108 card [12, 153, 544, 89, 0, 0] slider 322 time 19 Dec, 12:05 UK
+map A320 turn320 clear 212.5 site 160 191 card [12, 275, 296, 215, 0, 0] slider 74 time 19 Dec, 12:05 UK
+map A320 step clear 212.5 site 160 191 card [12, 275, 296, 215, 0, 0] slider 74 time 19 Dec, 12:00 UK
+A320 restored rpRange 0.0 19 Dec, 12:00 UK
+map A390 selected clear 537.6 site 195 413 card [12, 600, 366, 166, 0, 0] slider 144 time 19 Dec, 12:00 UK
+map A390 turn844 clear 161 site 422 143 card [71, 223, 702, 89, 0, 0] slider 348 time 19 Dec, 12:00 UK
+map A390 details clear 30 site 422 143 card [71, 92, 702, 220, 0, 69] slider 348 time 19 Dec, 12:00 UK
+map A390 back clear 161 site 422 143 card [71, 223, 702, 89, 0, 0] slider 348 time 19 Dec, 12:00 UK
+map A390 adjust clear 161 site 422 143 card [71, 223, 702, 89, 0, 0] slider 348 time 19 Dec, 12:05 UK
+map A390 turn390 clear 537.6 site 195 308 card [12, 600, 366, 166, 0, 0] slider 144 time 19 Dec, 12:05 UK
+map A390 step clear 537.6 site 195 308 card [12, 600, 366, 166, 0, 0] slider 144 time 19 Dec, 12:00 UK
+A390 restored rpRange 0.0 19 Dec, 12:00 UK
+map A844 selected clear 161 site 422 143 card [71, 223, 702, 89, 0, 0] slider 348 time 19 Dec, 12:00 UK
+map A844 step clear 161 site 422 143 card [71, 223, 702, 89, 0, 0] slider 348 time 19 Dec, 11:55 UK
+A844 restored rpRange 0.0 19 Dec, 11:55 UK
+map B320 selected clear 212.5 site 160 168 card [12, 275, 296, 215, 0, 0] slider 74 time 19 Dec, 12:00 UK
+map B320 turn568 clear 190 site 160 157 card [320, 95, 238, 213, 0, 0] slider 80 time 19 Dec, 12:00 UK
+map B320 details clear 190 site 160 157 card [320, 12, 238, 296, 0, 87] slider 80 time 19 Dec, 12:00 UK
+map B320 back clear 190 site 160 157 card [320, 95, 238, 213, 0, 0] slider 80 time 19 Dec, 12:00 UK
+map B320 adjust clear 190 site 160 157 card [320, 95, 238, 213, 0, 0] slider 80 time 19 Dec, 12:05 UK
+map B320 turn320 clear 212.5 site 160 168 card [12, 275, 296, 215, 0, 0] slider 74 time 19 Dec, 12:05 UK
+map B320 step clear 212.5 site 160 168 card [12, 275, 296, 215, 0, 0] slider 74 time 19 Dec, 12:00 UK
+B320 restored rpRange 0.0 19 Dec, 12:00 UK
+map B390 selected clear 537.6 site 195 413 card [12, 600, 366, 166, 0, 0] slider 144 time 19 Dec, 12:00 UK
+map B390 turn844 clear 260 site 422 191 card [555, 227, 279, 151, 0, 0] slider 315 time 19 Dec, 12:00 UK
+map B390 details clear 260 site 422 191 card [555, 42, 279, 336, 0, 0] slider 315 time 19 Dec, 12:00 UK
+map B390 back clear 260 site 422 191 card [555, 227, 279, 151, 0, 0] slider 315 time 19 Dec, 12:00 UK
+map B390 adjust clear 260 site 422 191 card [555, 227, 279, 151, 0, 0] slider 315 time 19 Dec, 12:05 UK
+map B390 turn390 clear 537.6 site 195 413 card [12, 600, 366, 166, 0, 0] slider 144 time 19 Dec, 12:05 UK
+map B390 step clear 537.6 site 195 413 card [12, 600, 366, 166, 0, 0] slider 144 time 19 Dec, 12:00 UK
+B390 restored rpRange 0.0 19 Dec, 12:00 UK
+map B844 selected clear 260 site 422 191 card [555, 227, 279, 151, 0, 0] slider 315 time 19 Dec, 12:00 UK
+map B844 step clear 260 site 422 191 card [555, 227, 279, 151, 0, 0] slider 315 time 19 Dec, 11:55 UK
+B844 restored rpRange 0.0 19 Dec, 11:55 UK
+narrow-flat B320 selected clear 212.5 site 160 168 card [12, 275, 296, 215, 0, 0] slider 74 time 19 Dec, 12:00 UK
+narrow-flat B320 turn568 clear 182 site 160 153 card [320, 95, 238, 213, 0, 0] slider 192 time 19 Dec, 12:00 UK
+narrow-flat B320 details clear 182 site 160 153 card [320, 12, 238, 296, 0, 87] slider 192 time 19 Dec, 12:00 UK
+narrow-flat B320 back clear 182 site 160 153 card [320, 95, 238, 213, 0, 0] slider 192 time 19 Dec, 12:00 UK
+narrow-flat B320 touch clear 182 site 160 153 card [320, 95, 238, 213, 0, 0] slider 192 time 19 Dec, 12:00 UK
+narrow-flat B320 adjust clear 182 site 160 153 card [320, 95, 238, 213, 0, 0] slider 192 time 19 Dec, 12:00 UK
+narrow-flat B320 turn320 clear 212.5 site 160 168 card [12, 275, 296, 215, 0, 0] slider 74 time 19 Dec, 12:00 UK
+narrow-flat B320 step clear 212.5 site 160 168 card [12, 275, 296, 215, 0, 0] slider 74 time 19 Dec, 11:55 UK
+B320 restored rpRange 0.0 19 Dec, 11:55 UK
+narrow-flat B390 selected clear 537.6 site 195 422 card [12, 600, 366, 166, 0, 0] slider 144 time 19 Dec, 12:00 UK
+narrow-flat B390 turn844 clear 260 site 422 195 card [555, 227, 279, 151, 0, 0] slider 315 time 19 Dec, 12:00 UK
+narrow-flat B390 details clear 260 site 422 195 card [555, 42, 279, 336, 0, 0] slider 315 time 19 Dec, 12:00 UK
+narrow-flat B390 back clear 260 site 422 195 card [555, 227, 279, 151, 0, 0] slider 315 time 19 Dec, 12:00 UK
+narrow-flat B390 touch clear 260 site 422 195 card [555, 227, 279, 151, 0, 0] slider 315 time 19 Dec, 12:00 UK
+narrow-flat B390 adjust clear 260 site 422 195 card [555, 227, 279, 151, 0, 0] slider 315 time 19 Dec, 12:00 UK
+narrow-flat B390 turn390 clear 537.6 site 195 422 card [12, 600, 366, 166, 0, 0] slider 144 time 19 Dec, 12:00 UK
+narrow-flat B390 step clear 537.6 site 195 422 card [12, 600, 366, 166, 0, 0] slider 144 time 19 Dec, 11:55 UK
+B390 restored rpRange 0.0 19 Dec, 11:55 UK
+narrow-flat B844 selected clear 260 site 422 195 card [555, 227, 279, 151, 0, 0] slider 315 time 19 Dec, 12:00 UK
+narrow-flat B844 step clear 260 site 422 195 card [555, 227, 279, 151, 0, 0] slider 315 time 19 Dec, 11:55 UK
+B844 restored rpRange 0.0 19 Dec, 11:55 UK
+narrow-map B320 selected clear 212.5 site 160 168 card [12, 275, 296, 215, 0, 0] slider 74 time 19 Dec, 12:00 UK
+narrow-map B320 turn568 clear 182 site 160 153 card [320, 95, 238, 213, 0, 0] slider 192 time 19 Dec, 12:00 UK
+narrow-map B320 details clear 182 site 160 153 card [320, 12, 238, 296, 0, 87] slider 192 time 19 Dec, 12:00 UK
+narrow-map B320 back clear 182 site 160 153 card [320, 95, 238, 213, 0, 0] slider 192 time 19 Dec, 12:00 UK
+narrow-map B320 touch clear 182 site 160 153 card [320, 95, 238, 213, 0, 0] slider 192 time 19 Dec, 12:00 UK
+narrow-map B320 adjust clear 182 site 160 153 card [320, 95, 238, 213, 0, 0] slider 192 time 19 Dec, 12:00 UK
+narrow-map B320 turn320 clear 212.5 site 160 168 card [12, 275, 296, 215, 0, 0] slider 74 time 19 Dec, 12:00 UK
+narrow-map B320 step clear 212.5 site 160 168 card [12, 275, 296, 215, 0, 0] slider 74 time 19 Dec, 11:55 UK
+B320 restored rpRange 0.0 19 Dec, 11:55 UK
+narrow-map B390 selected clear 537.6 site 195 413 card [12, 600, 366, 166, 0, 0] slider 144 time 19 Dec, 12:00 UK
+narrow-map B390 turn844 clear 260 site 422 191 card [555, 227, 279, 151, 0, 0] slider 315 time 19 Dec, 12:00 UK
+narrow-map B390 details clear 260 site 422 191 card [555, 42, 279, 336, 0, 0] slider 315 time 19 Dec, 12:00 UK
+narrow-map B390 back clear 260 site 422 191 card [555, 227, 279, 151, 0, 0] slider 315 time 19 Dec, 12:00 UK
+narrow-map B390 touch clear 260 site 422 191 card [555, 227, 279, 151, 0, 0] slider 315 time 19 Dec, 12:00 UK
+narrow-map B390 adjust clear 260 site 422 191 card [555, 227, 279, 151, 0, 0] slider 315 time 19 Dec, 12:00 UK
+narrow-map B390 turn390 clear 537.6 site 195 413 card [12, 600, 366, 166, 0, 0] slider 144 time 19 Dec, 12:00 UK
+narrow-map B390 step clear 537.6 site 195 413 card [12, 600, 366, 166, 0, 0] slider 144 time 19 Dec, 11:55 UK
+B390 restored rpRange 0.0 19 Dec, 11:55 UK
+narrow-map B844 selected clear 260 site 422 191 card [555, 227, 279, 151, 0, 0] slider 315 time 19 Dec, 12:00 UK
+narrow-map B844 step clear 260 site 422 191 card [555, 227, 279, 151, 0, 0] slider 315 time 19 Dec, 11:55 UK
+B844 restored rpRange 0.0 19 Dec, 11:55 UK
