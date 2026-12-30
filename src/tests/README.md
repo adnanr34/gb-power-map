@@ -104,3 +104,4 @@ Add to these at the end of a release: short, specific, one line each.
 - Turning drawing off while something loads leaves new models without a position. If a test does that, draw once before measuring, and don't trust a picture made from the first frame.
 - Test wording twice: with figures from ten minutes ago and from three hours ago. "Right now" was wrong only in the second case.
 - `const` names are shared by all the parts: a second `tNow` stopped the whole page from loading. Search for a name before adding it.
+- When a check fails only on some days, compare the national totals with the stations' own figures before blaming the check. `colours` was right: gas was running and no gas station said so.
