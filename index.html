@@ -707,7 +707,8 @@ body:not(.touring) #bar:has(#rp:not([hidden])):has(#energy:not([hidden])){paddin
 }
 #pinLayer{position:fixed;inset:0;pointer-events:none;overflow:hidden}
 /* placed with translate, which needs no new layout */
-#pinLayer .ap{position:absolute;left:0;top:0;display:grid;place-items:center;padding:0;border:0;width:44px;height:44px;transform:translate(-50%,-50%);background:none;color:white}
+/* painted once and then slid about, in place of being painted again on every frame of a drag */
+#pinLayer .ap{will-change:translate;position:absolute;left:0;top:0;display:grid;place-items:center;padding:0;border:0;width:44px;height:44px;transform:translate(-50%,-50%);background:none;color:white}
 .ap .fuel,.ap .spot{width:var(--size);box-shadow:0 0 0 2px #122b40,0 2px 6px #00182e88}
 .ap .spot{height:var(--size);background:var(--tone);border-radius:50%}
 .ap .fuel.idle{background:#f3eedf;color:var(--fuel);filter:saturate(.75);box-shadow:0 0 0 2px var(--fuel),0 1px 4px #00182e66}
@@ -8495,7 +8496,9 @@ function drawPins(now){
  // While the map moves, pins slide with their places and are grouped afresh about seven times a second.
  // A tap (now), a keyboard user's highlighted pin and anything that resets pinKey get the new groups at once.
  if(!now&&active&&pinKey&&since<140&&groups.length&&pinRing.hidden&&pinKey.startsWith([active,LITE.on,innerWidth,innerHeight].join(','))){
-  groups.forEach((g,i)=>{[g.x,g.y]=tXY(g.at);movePin(pinShown[i],g)});
+  // work out every place first, then move them all: reading the page between moves makes the browser restyle it for each pin
+  for(const g of groups)[g.x,g.y]=tXY(g.at);
+  groups.forEach((g,i)=>movePin(pinShown[i],g));
   return;
  }
  pinTime=performance.now();pinKey=key;

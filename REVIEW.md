@@ -41,6 +41,10 @@ Scenes 3 and 6 passed. The owner couldn't find the Breakfast button, which is pr
 
 Dragging upright is the weak point, and slower after exploring. The cause isn't known. Upright draws slightly fewer shapes than sideways, so the shape count alone doesn't explain it. Upright was also tried first each time. Compare with the v0.20.1 copy on the same phone before calling it new.
 
+**Second round, same day, opening map dragged upright.** v0.20.1: 30 frames a second, 0.11 s, softened to 70%, then 30, 0.12 s, 100%. v1.0.0: 26, 0.13 s, 70%, then 30, 0.12 s, 70%. So the slowness was already in v0.20.1, and softening the picture hardly helps.
+
+**What was found.** Shapes, shadows and page code are nearly the same upright and sideways. The pins aren't: upright shows 57 pin parts against 21. Each pin's move made the browser recheck styles (19 times a frame) and paint the pin again. On the test computer rechecks fell to 2 and painting from 4.6 to 1.2 ms a frame. This is the likely cause, not yet confirmed on a phone. The build that holds the fix is newer than the one qualified above, so A, B and C must be repeated before release.
+
 **Open before any release:**
 
 1. The [team rule](TEAM.md#when-to-seek-a-second-opinion) asks for an independent review of changes to electricity calculations. v0.20.1's station data fix had none. None was found on GitHub on 30 December 2026.

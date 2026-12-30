@@ -364,7 +364,9 @@ function drawPins(now){
  // While the map moves, pins slide with their places and are grouped afresh about seven times a second.
  // A tap (now), a keyboard user's highlighted pin and anything that resets pinKey get the new groups at once.
  if(!now&&active&&pinKey&&since<140&&groups.length&&pinRing.hidden&&pinKey.startsWith([active,LITE.on,innerWidth,innerHeight].join(','))){
-  groups.forEach((g,i)=>{[g.x,g.y]=tXY(g.at);movePin(pinShown[i],g)});
+  // work out every place first, then move them all: reading the page between moves makes the browser restyle it for each pin
+  for(const g of groups)[g.x,g.y]=tXY(g.at);
+  groups.forEach((g,i)=>movePin(pinShown[i],g));
   return;
  }
  pinTime=performance.now();pinKey=key;
