@@ -8,7 +8,7 @@ Application commit `e147b6e8a390bb9dbb9b61d86906c1d16411c62e` on `claude/funny-d
 
 | Area | Result and limits |
 | --- | --- |
-| A | **102 of 103 checks passed on this build, in one run.** The miss is `outline_cost`: working out Drax's gold outline took 30.1 ms against a limit of 30 (30.1, 24.3 and 33.9 on three fresh pages). That code hasn't changed since v0.20.1, which averaged 27 ms measured the same day on the same computer against 29 for this version. The limit wasn't raised. Within the passes, 11 drawing counts are over a landscape limit (below). They're recorded exceptions with their own ceilings and still print `OVER`. |
+| A | **102 of 103 checks passed on this build, in one run.** The miss is `outline_cost`: working out Drax's gold outline took 30.1 ms against a limit of 30 (30.1, 24.3 and 33.9 on three fresh pages). The code that outlines stations hasn't changed since v0.20.1 (one line for towns has). v0.20.1 averaged 27 ms measured the same day on the same computer against 29 for this version. The limit wasn't raised. Within the passes, 11 drawing counts are over a landscape limit (below). They're recorded exceptions with their own ceilings and still print `OVER`. |
 | B | All six simulated visitors finished the whole journey with no page errors. [Write-ups](CHANGELOG.md). |
 | C | Speed compared with v0.20.1 below. No faults from the automated accessibility audits of the menus, settings and journey at phone and desktop sizes. No screen reader was used. |
 | Pixel 8 Pro | Dragging upright by finger: 53 frames a second, longest pause 0.09 s, no blur noticed. Measured on `fbd3311`. The only change since is the journey's colour key. |
