@@ -130,9 +130,10 @@ The owner gets the result in the plain-English summary, with any changes to the 
 - **The case against:** v0.20.1 already works. Answer: its journey cards overflowed on some days, its day slider could land on the wrong time, and the opening view grew heavier with every place visited.
 - Both journey faults came from words whose length changes with the day. They're fixed at the cause and repeatable from saved figures.
 - The landscape reading of 1.83 million was a measuring mistake. A larger one had been missed: the opening view after exploring reached 2.10 million upright. It's now 1.84, still over the limit of 1.80.
-- The v0.20.1 station data fix had no independent review. ChatGPT's review is awaited, and no release is recommended before it.
-- Reading what the simulated colour-blind visitor was shown led to a bigger fault: solar reads 0% on winter mornings, when it's really up to about 10% of supply. It's on the published map too. It changes a calculation, so it was reported and not changed.
-- Next: the owner's phone readings, the data review including solar, then the owner's decision on publishing.
+- The v0.20.1 station data fix went out with no independent review. ChatGPT's came the same day: it confirmed the fix and found two serious faults beside it, both now fixed. Get the second opinion before publishing, not after.
+- Reading what the simulated colour-blind visitor was shown led to a bigger fault: solar read 0% on winter mornings, when it's really up to about 10% of supply. The owner asked for it to be fixed in this candidate.
+- The pins were called the likely cause of slow dragging from test-computer figures. The owner's phone showed otherwise. Name a cause only once leaving it out has fixed the fault.
+- Next: an independent check of the later data changes, the owner's phone readings, then the owner's decision on publishing.
 
 ### v0.20.1 (30 December 2026)
 

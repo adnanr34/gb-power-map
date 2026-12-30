@@ -119,3 +119,5 @@ Add to these at the end of a release: short, specific, one line each.
 - Test phones at their real widths: a Galaxy S23 Ultra is 384 across, between the 360 and 390 most checks use, and scene 2 overflowed most there.
 - Look at real pictures after changing a border or padding by even 2 pixels: "Breakfast" split into "Breakfas / t", and 99 of 100 checks passed over it. The journey checks now look for split words.
 - Test a page left open for an hour with no connection, by moving its clock on. Wording that was right when drawn goes out of date by itself.
+- Count what's drawn by night as well as by day. Every reading before 30 December 2026 was taken in daylight and missed 48 steps.
+- A tap on "empty" map can land on a pin, depending on the day's figures. Close whatever it opens before going on.

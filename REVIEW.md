@@ -43,14 +43,47 @@ Dragging upright is the weak point, and slower after exploring. The cause isn't 
 
 **Second round, same day, opening map dragged upright.** v0.20.1: 30 frames a second, 0.11 s, softened to 70%, then 30, 0.12 s, 100%. v1.0.0: 26, 0.13 s, 70%, then 30, 0.12 s, 70%. So the slowness was already in v0.20.1, and softening the picture hardly helps.
 
-**What was found.** Shapes, shadows and page code are nearly the same upright and sideways. The pins aren't: upright shows 57 pin parts against 21. Each pin's move made the browser recheck styles (19 times a frame) and paint the pin again. On the test computer rechecks fell to 2 and painting from 4.6 to 1.2 ms a frame. This is the likely cause, not yet confirmed on a phone. The build that holds the fix is newer than the one qualified above, so A, B and C must be repeated before release.
+**What was found.** An earlier note here called the pins the likely cause. **That was wrong.** The pins did make the browser do needless work, and that fix stays, but leaving things out one at a time on the owner's phone showed something else:
+
+| Dragging upright by itself, phone screen 448 x 998 | Frames a second |
+| --- | --- |
+| As it is (twice) | 47, 46 |
+| No pins / pins the old way | 47 / 47 |
+| No pins or names | 48 |
+| Shadows held still | 47 |
+| No blur | 49 |
+| Half the dots across and down | **59** |
+| Empty map | 60 |
+
+So the time goes on the number of dots drawn, not on shapes, shadows, pins or page code. The map already draws fewer dots while a slow phone moves it, but one long hitch could spoil its average, and it went back to full sharpness after ten moves. It now ignores the longest frame of each ten, softens a phone at once and holds that while it's needed. `smooth.js glide` checks this with made-up frame times. **Not yet confirmed on a phone.**
+
+### Independent electricity review
+
+ChatGPT's read-only review of 30 December 2026 is on `docs/review-evidence` at [bebe69d](https://github.com/adnanr34/gb-power-map/blob/bebe69d/reviews/product/v100/README.md). Its checksums match. It covers v0.20.1's station data fix, which it confirms, and an earlier candidate. Each finding was checked against the code before anything was changed. Its verdict was to hold publication until these are settled. It hasn't seen the fixes or the new solar method.
+
+| Finding | Confirmed? | Outcome in this candidate |
+| --- | --- | --- |
+| **Essential.** One refused request for grid instructions makes running stations read as stopped | Yes, live and in the replay | Fixed. The request is tried again, then those stations are shown as estimates or as having no figure. The snapshot script already dropped all station figures on any failure. It now tries again first |
+| **Essential.** The text view calls declared plans "Measured" | Yes | Fixed. It says "Declared", and names units that sent nothing. A station with an unreported unit no longer reads "Not running" |
+| Saved replay ends on a figure up to 25 minutes old | Yes | Fixed. The saved file gets one more reading at its end. In-between steps say they're filled in |
+| Station cards give the national figures' time | Yes | Fixed. They give their own |
+| Closing the journey on its last card resets the visitor's settings | Yes, by design | Changed. X and Escape put everything back. "Replay 24h" and "Windy night" still set up the map they need |
+| "56% of your kettle" implies too much precision | Yes, scene 3 | Changed to "of Britain's power", also in scene 6 |
+| France counted as two cables, not three links | Yes | Fixed: "3 links" |
+| Scene 2 scrolls 13 pixels after a window shrinks to 320 wide | Yes | Fixed. The shorter words now appear when the screen gets small |
+| Saved figures 58 minutes old called "right now" in the journey | Yes | Changed. Anything 20 minutes old or more gives its time, the same limit as "Live" |
+| Order numbers over a million, shared end times, gaps at the start of a day | Possible, not seen in data | Tightened in both the page and the script |
+| Pin help, focus on the first place, why the ride starts elsewhere | Suggestions | Left for later |
+
+### After dark
+
+Running the suite at dusk showed that night lights added 48 drawing steps to every view, on v0.20.1 too. All earlier readings of the opening view had been taken by day. The lights are now drawn together, and the picture is the same on every dot. After exploring, the night view fell from 760 to 714 steps upright and from 796 to 748 sideways. `frames.js` now measures by day and by night. The limits haven't changed.
 
 **Open before any release:**
 
-1. The [team rule](TEAM.md#when-to-seek-a-second-opinion) asks for an independent review of changes to electricity calculations. v0.20.1's station data fix had none. None was found on GitHub on 30 December 2026.
-2. Solar reads zero on winter mornings, on the published map as well. [Evidence and proposed remedy](DATA_SOURCES.md#review-follow-ups--30-december-2026).
-3. Upright dragging, at 30 to 40 frames a second on the owner's phone. Find the cause. Readings from the second phone are still to come.
-4. The opening view after exploring, which is over its limit. At 30 frames a second upright, accepting it as it stands isn't recommended.
+1. **An independent check of what changed after ChatGPT's review:** the solar method, the handling of failed requests and South Humber Bank's new unit name. The [team rule](TEAM.md#when-to-seek-a-second-opinion) asks for one, because these change electricity calculations.
+2. **Phone readings** of upright dragging on this build, from the Pixel 8 Pro and the Galaxy S23 Ultra.
+3. **The opening view after exploring** is still about 2% over its limit upright (1.84 million against 1.80) and 9% sideways. The owner decides whether to accept it for v1.0.0.
 
 Any change to the app makes a new candidate and repeats A, B and C.
 

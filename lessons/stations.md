@@ -84,3 +84,5 @@ Read this before changing a station, its ground, the size of things, or the line
 - A frame-time average over ten frames is spoiled by one hitch. `glide` leaves the longest one out, and ignores the first frames after changing the picture's size.
 - A failed request isn't an empty answer. `.catch(()=>[])` turned "couldn't ask" into "no instructions", and running stations read as stopped. Give missing figures their own state.
 - Before trusting a source for live use, compare what it said at the time (old copies of `live.json`) with the truth. Read afterwards, NESO's solar share looked right; as served, it was often zero.
+- Things that only add light (lamps, glows) can all be drawn in one go: their order doesn't matter, so the picture is the same.
+- Elexon's unit names change. A unit that sends nothing for weeks may have a new name (`T_SHBA-1` became `T_SHBA-3`): look for another with the same owner and capacity.

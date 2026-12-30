@@ -54,13 +54,15 @@ The owner tried the private candidate on a Pixel 8 Pro and approved publication.
 
 #### v1.0.0 private candidate · 30 December 2026 · not published
 
-Built on `claude/funny-dijkstra-aigkk5` from main `5fef071`. The owner set the scope: final stabilisation, no new features, no publication without separate approval. Application commit `8f84021bafdd88654f48aeb4e2c09176dc81c9fd`, page SHA-256 `8e9a3bb9626bbfa1e846338e585cef48fd7ebf3a1e623bb59b8671459e544d20`. [Results](REVIEW.md), [changes](CHANGELOG.md).
+Built on `claude/funny-dijkstra-aigkk5` from main `5fef071`. The owner set the scope: final stabilisation, no new features, no publication without separate approval. Application commit `00d7034f9cf878589d029beb2ddb3c9aeef754d1`, page SHA-256 `6ee6aeaf2a81d76a73138a30eec59cae5f7d17c891a4a4156075c3fbb71a2720`. It replaces `8f84021`, which was qualified earlier the same day. [Results](REVIEW.md), [changes](CHANGELOG.md).
 
 - Both journey faults above are fixed, with the figures that caused them kept in `src/tests/fixtures/`.
 - The landscape opening is 1.66 million triangles, within the limit. The 1.83 million reading included the moving clouds' shadows. The opening view after visiting places is over the limit and stays open work.
 - A snapshot made after the v0.20.1 release used the corrected code. Page and snapshot agree on every unit.
-- **Before publication:** ChatGPT's independent review of the station data correction, which v0.20.1 went out without; a decision on the solar fault in [the source register](DATA_SOURCES.md#review-follow-ups--30-december-2026); the owner's readings from the Pixel 8 Pro and Galaxy S23 Ultra; and the owner's explicit approval of the exact commit.
-- Changing the app after this, including for solar, makes a new candidate: run A, all six B walkthroughs and C on it again.
+- ChatGPT's review of v0.20.1's station data arrived the same day. Its findings are fixed or answered in [the review](REVIEW.md#independent-electricity-review). Solar on winter mornings is fixed too.
+- **Before publication:** an independent check of those later data changes; the owner's drag readings from the Pixel 8 Pro and Galaxy S23 Ultra; the owner's decision on the view after exploring, which is slightly over its limit; and the owner's explicit approval of the exact commit.
+- The saved copy of the figures (`tools/snapshot.py`) uses main's code, so its half of the fixes only takes effect after a merge. Check the first one made afterwards.
+- Changing the app after this makes a new candidate: run A, all six B walkthroughs and C on it again.
 - This file and PHASE5.md were once emptied by a script that opened them for writing before reading them. PR 29 restored them. Check file sizes after every merge.
 
 ### Separate open work
