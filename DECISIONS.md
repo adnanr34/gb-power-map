@@ -2,11 +2,17 @@
 
 Record outcome, reason, scope, evidence and open questions here. Use the issue for work in progress.
 
-## Current workflow after v0.19.1
+## Current workflow
 
 The owner wants to avoid repeated review cycles and acting as a messenger. [TEAM](TEAM.md#release-workflow) governs current work. One builder handles routine checks, fixes and verification. Use independent review for high-risk changes or at the owner’s request. Preserve the emergency exception, quality checks and owner control of design, development and publication.
 
-[PR 8](https://github.com/adnanr34/gb-power-map/pull/8) published the integrated Model B at Pembroke. The owner verified it. Claude Code leads infrastructure and landscape, with Staythorpe proposed first. ChatGPT leads interface design. No fleet-wide rollout follows from this assignment.
+## 30 December 2026 — Release order and creative scope
+
+- The owner accepted Phase 1 and published v0.20.0 after choosing places before lines, distinct line and cable symbols and output-sized pins. [Publication evidence](REVIEW.md) records the deployment and open questions.
+- A selected place could lose its mark close up. The owner chose a thin gold outline with a dark edge, keeping original colours and the rest of the map visible. Plan item 116 for v0.20.1, then qualify v1.0 on a single candidate. Keep new model families and major features after v1.0.
+- The owner approved Concept A, The Switch, and all 20 opening decisions. Creative planning is active. The [written plan](CREATIVE.md) distinguishes the approved direction from proposed chapter treatments, asset experiments and the requested weather revision. No authority to produce renders or implement these features follows from this entry.
+- [PR 8](https://github.com/adnanr34/gb-power-map/pull/8) published the integrated Pembroke model. Staythorpe and the ordinary gas rollout subsequently shipped under separate approvals. Nuclear remains the next proposed family.
+- The owner retains release authority. Historical trial, evidence transfer and release permissions applied only to their original scope.
 
 The records below describe earlier decisions. The former mandatory handover and repeat-review rules are superseded.
 

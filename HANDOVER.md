@@ -4,7 +4,11 @@ Follow the owner’s current task and [TEAM workflow](TEAM.md#release-workflow).
 
 ## Next Session Brief
 
-**Phase 1 accepted · What Powers the UK? · v0.20.0-rc.2**
+**30 December 2026 · What Powers the UK? · v0.20.0 published**
+
+Start from [the verified release](https://github.com/adnanr34/gb-power-map/commit/fa2075b5485ff2164904fd6aafe6077a3cd059b4). The owner approved the sequence **v0.20.1 outline → stabilisation and qualification → v1.0.0**. No newer published candidate was found at this check. Check for private work before duplicating it. A prepared prompt does not establish that work started.
+
+Read the [review and open checks](REVIEW.md), [decisions](DECISIONS.md) and [creative plan](CREATIVE.md). The [evidence protocol](https://github.com/adnanr34/gb-power-map/blob/f102cf726c98d426607425ac6457c0fffe3201b2/reviews/README.md) and [entire inherited handover](https://github.com/adnanr34/gb-power-map/blob/f102cf726c98d426607425ac6457c0fffe3201b2/reviews/journey/rc10/HANDOVER.md) remain part of every transfer. Follow newer decisions for current work. Retrieve records directly and keep private evidence private.
 
 Act as Product Development Lead and Creative Director. Use plain English with the Product Owner. Challenge assumptions and explain your recommendation. The goal is an explorable miniature electricity system where the map remains central.
 
@@ -34,7 +38,7 @@ Read [TEAM](TEAM.md), [ROADMAP](ROADMAP.md), [AGENTS](AGENTS.md), [CLAUDE](CLAUD
 - **v0.20.0** ([PR 26](https://github.com/adnanr34/gb-power-map/pull/26)) is built on rc.12. The owner signed it off on 30 December 2026 after trying it on a phone. The owner chose the three pin designs from mock-ups: places before lines, a pylon and joined dots for lines and cables, and pins 14 to 34 dots wide by live output.
 - The five small faults, named here because no earlier record did: the search list ran off short, wide screens; closed stations came above working ones in search; a station at rest read "0 MW declared"; paired stations didn't list each capacity; and journey scenes 2 and 6 could scroll on a phone.
 - The slow-connection test found three more, all fixed: a fonts service that never answers left the page blank; if the 3D software failed, the loading screen stayed for ever; and if Elexon never answered, the map kept its built-in figures. The [changelog](CHANGELOG.md) has the results.
-- **Next: v0.20.1**, a gold outline round whatever is selected ([ROADMAP](ROADMAP.md) item 116). The owner asked for it to be planned. It isn't started. Then v1.0.0.
+- **Next: v0.20.1**, a gold outline round whatever is selected ([ROADMAP](ROADMAP.md) item 116). The owner asked for it to be planned. No implementation was visible in the checked remote branches. Then qualify v1.0.0.
 
 ### Separate open work
 
@@ -44,16 +48,17 @@ Check the current status before acting. Keep these tasks separate. An open issue
 | --- | --- | --- |
 | [6 · Model B comparison](https://github.com/adnanr34/gb-power-map/issues/6) | ChatGPT | Selection complete. Preserve the result and any remaining evidence gaps. |
 | [2 · Interface](https://github.com/adnanr34/gb-power-map/issues/2) | ChatGPT | Phase 1 accepted. Retain the agreed design. |
-| [3 · Pembroke](https://github.com/adnanr34/gb-power-map/issues/3) | Claude Code | Independent read-only review of PR 1, risks and missing evidence |
+| [3 · Pembroke](https://github.com/adnanr34/gb-power-map/issues/3) | Claude Code | Historical PR 1 request. Preserve the later release-specific waiver and remaining evidence gaps. |
 | [4 · Future Network](https://github.com/adnanr34/gb-power-map/issues/4) | ChatGPT | Two sourced project examples for Claude to check |
 
 The owner chose Claude’s **Model B** blind as the visual benchmark only. Preserve `claude/amazing-brown-rpsb8z` at [edd8070](https://github.com/adnanr34/gb-power-map/commit/edd8070d52b9401c6ad28e55cdb64ae0eea517ae). Its saved index shows PR 1. Only a later authorised review may rebuild it from source in isolation using `python3 src/tools/build.py`. Follow [current branch rules](DECISIONS.md), ignore historical push instructions and never edit index.html by hand.
 
 ### Current responsibilities
 
-- **Claude Code leads phases 5 and 6**, infrastructure, landscape and environment, from the latest main. Staythorpe (v0.19.2), smaller models (v0.19.3), grid connections (v0.19.4) and Marchwood on its waterfront (v0.19.5) are published. Shoreham, Great Yarmouth, Coryton and Langage follow in v0.20.0-rc.3 ([PR 18](https://github.com/adnanr34/gb-power-map/pull/18)); Seabank, Didcot B, Saltend and Little Barford follow in v0.20.0-rc.5 ([PR 20](https://github.com/adnanr34/gb-power-map/pull/20)); Peterhead, Grain, Connah's Quay and Severn Power follow in v0.20.0-rc.7 ([PR 22](https://github.com/adnanr34/gb-power-map/pull/22)), signed off by the owner on a Pixel 8 Pro on 28 December 2026 and not yet tried on the Galaxy S23 Ultra. The last 7 ordinary gas stations follow in v0.20.0-rc.8 ([PR 23](https://github.com/adnanr34/gb-power-map/pull/23)), signed off by the owner on 28 December 2026 and not yet tried on a real phone. Smooth zooming on phones follows in v0.20.0-rc.6 ([PR 21](https://github.com/adnanr34/gb-power-map/pull/21)), signed off by the owner on a Pixel 8 Pro on 27 December 2026 and not yet tried on the Galaxy S23 Ultra. Two journey texts scroll slightly with some data, in the live version too (see the changelog). Seabank's capacity is corrected to 1,205 MW in v0.20.0-rc.8. Its phone budget has room again in drawing steps, but the page to download is 1,443 of 1,500 KB. **Phone speed comes first** ([budget](ROADMAP.md), A3), and new stations must fit it. Small-screen, panel and accessibility fixes to the shared interface follow in v0.20.0-rc.4 ([PR 19](https://github.com/adnanr34/gb-power-map/pull/19)), which lists them for ChatGPT. [PHASE5](PHASE5.md) gives the order. Avoid unrelated interface changes, tell the owner about any change that affects the shared interface or camera, and get approval before publishing.
-- **ChatGPT leads the interface and journey.** Treat 80% map visibility as an aim. Preserve accessibility, search, selection, live controls and 2D. Keep changes separate from Claude’s model work.
-- Protect the existing v1.0 commitments. Outside feedback is optional for all releases. Prioritise the owner’s experience, address observed obstacles, aim for at least 90% correct taps and clicks and verify connected, visible lines. Run the scheduled v0.20.0 audit. Preserve the six simulated perspectives, the backlog and checks A–C.
+- **Claude Code** leads performance, architecture, data integration and [Phases 5 and 6](PHASE5.md). Grid connections, the ordinary gas family and zoom improvements shipped. Claude is the proposed builder for item 116.
+- **ChatGPT** leads product coordination, interface, selection experience, storytelling, Journey, weather requirements and Future Network research. Review readiness independently without changing the candidate. Keep the selected subject visible and treat 80% map visibility as an aim.
+- **Owner** decides scope, design, acceptance and publication. Agree changes to shared camera, selection, assets and rendering with one builder. Keep release approval separate.
+- Protect the [v1.0 commitments](TEAM.md#v10). Check C passed for v0.20.0 and is next due on the v1.0 candidate alongside A and all six B walkthroughs. Outside participation remains optional.
 
 ### Planning deliverable and stopping point
 
@@ -68,9 +73,7 @@ Check the Ofgem update due by 31 March 2027 and pending battery and station sour
 ### Journey creative discussion
 
 ```text
-Act as my Product Development Lead and Creative Director for What Powers the UK? (https://github.com/adnanr34/gb-power-map). Phase 1 was published in PR #15 and I accepted it. Claude leads infrastructure and landscape.
-
-Start with a short creative discussion about Your Power’s Journey. How could switching on a kettle lead to one delightful discovery about Britain’s shared grid? Keep the kitchen opening and ending. Give me two brief ideas in plain English, recommend one and end with one decision. Use tools only where needed. No renders, code, GitHub posts or publication yet.
+Continue planning The Switch for https://github.com/adnanr34/gb-power-map. Read the latest HANDOVER.md, CREATIVE.md and REVIEW.md, then recover the full inherited evidence at docs/review-evidence starting from f102cf726c98d426607425ac6457c0fffe3201b2. Verify newer decisions, manifests, main and live directly. Preserve the approved opening, proposed chapter treatments and outstanding checks. Assess on-demand loading against the current phone budget. Planning only. No builds, renders, changes or posting.
 ```
 
 ### Reusable planning prompt
