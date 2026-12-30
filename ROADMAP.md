@@ -1,10 +1,10 @@
 # Roadmap
 
-## Current priorities after v0.20.0
+## Current priorities after v0.20.1
 
 The owner approved this sequence on 30 December 2026. See [decisions](DECISIONS.md), [handover](HANDOVER.md), [release evidence and outstanding checks](REVIEW.md) and [approval rules](TEAM.md#release-workflow). The detailed earlier briefs preserve their original scope and test requirements. Later dated outcomes supersede their scheduling instructions.
 
-1. **See what you picked.** Item 116 is next. Preserve the accepted Phase 1 interface and published Adaptive Selection. Items 41, 42, 64 and 66 shipped. The owner chose the outline. No further layout competition is needed.
+1. **Stabilise the published map.** Items 41, 42, 64, 66 and 116 shipped. Preserve the accepted interface and Adaptive Selection. Address the two data-dependent Journey failures, review landscape rendering and check grid instruction coverage. See the [handover](HANDOVER.md) for reproduction details.
 2. **Qualify v1.0.** Resolve confirmed barriers to access, correct data interpretation or selection. Repeat checks A, B and C on the same final version. Keep the [80% exploration aim](DESIGN_SYSTEM.md), 90% selection goal and connected-line tests. [Panel feedback](PANEL.md) and outside participation are optional. Keep the six simulated visitors.
 3. **Cinematic Journey.** Planning may continue. After v1.0, assess the approved opening and on-demand assets first. Retain today's Journey until an accepted replacement is ready. See the [creative plan](CREATIVE.md).
 4. **Infrastructure and landscape.** [Stages 1 and 2](PHASE5.md) shipped. Nuclear is the next proposed family after v1.0, then hydro with landscape work. Keep Model B as the visual benchmark. Coordinate weather geography and item 43 before increasing density or seasonal effects.
@@ -476,7 +476,7 @@ The detailed briefs below include historical delivery records. Use the release p
    - [x] 66. (built in v0.20.0-rc.9) Underground and subsea cables are hard to see: make them brighter and thicker in all three art styles, by day and night, and check them for colour-blind visitors
 
    **v0.20.1: See what you picked** (an improvement; owner's request, 2026-12-30, after trying v0.20.0). Testing: A in full with extra focus on speed; B in full for the curious-adult, older-phone, keyboard and colour-blind visitors, a quick look for the others. **Suggested model: Opus** (a new drawing step over every kind of model). Published on 2026-12-30 ([PR 28](https://github.com/adnanr34/gb-power-map/pull/28)). The [changelog](CHANGELOG.md) has what was built, its cost and its checks. It also fixes running stations that read "Not running" (owner's go-ahead, 2026-12-30). The notes below are the plan as approved.
-   - [x] 116. A gold outline round whatever is selected, in place of the yellow ring. Today the ring disappears close up, and a selected line has no highlight at all, only its MW label. The owner was shown three options as pictures (outline, outline with a gold tint, outline with the rest of the map dimmed) and asked for the outline.
+   - [x] 116. A gold outline round whatever is selected, in place of the yellow ring. Before v0.20.1 the ring disappeared close up and selected lines showed only an MW label. The owner was shown three options as pictures (outline, outline with a gold tint, outline with the rest of the map dimmed) and asked for the outline.
       - Look: a thin gold line with a faint dark edge round the main buildings, which keep their own colours. Leave out low clutter such as trees, pipework and yard gantries. It must also show for closed stations, in all three art styles, by day and night, and for colour-blind visitors
       - Covers stations, wind farms, solar, batteries, interconnectors, substations, lines and cables. Towns need a mark of their own, and the 2D map a matching style
       - How the trial did it: on selection, copy the chosen model's triangles once out of the joined station meshes (by the footprint in `siteLayout`, only from its own type's meshes). Each frame, draw them flat into a small mask, then draw the edge of that mask over the finished picture, only in the part of the screen the model covers

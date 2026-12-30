@@ -2,7 +2,25 @@
 
 [Live map](https://adnanr34.github.io/gb-power-map/) · [Release notes](CHANGELOG.md) · [Decisions](DECISIONS.md) · [Next work](ROADMAP.md)
 
+## v0.20.1 · See what you picked
+
+[PR 28](https://github.com/adnanr34/gb-power-map/pull/28) merged at [3d5c80c6713727a3b31af6ffc3331d40a157cd6f](https://github.com/adnanr34/gb-power-map/commit/3d5c80c6713727a3b31af6ffc3331d40a157cd6f) on 30 December 2026. [Pages run 52730979357](https://github.com/adnanr34/gb-power-map/actions/runs/52730979357) succeeded. Both the live homepage and cache-busted HTML matched the merged file. SHA-256 `f2f0dad8d1b630add24f61790f2386dc195c1d20e9cc13da27588ead8113720a`.
+
+The following results come from the release report. The documentation review did not rerun the application suite.
+
+| Area | Result and limits |
+| --- | --- |
+| Selection | Gold outlines shipped in 3D and 2D. With pins off, substation hits improved from 471/664 to 639/664 across 83 sites and eight directions. Buildings obscured the other 25. This is separate from the earlier pin study. |
+| Data | Old readings received timestamps. A longer lookup caught more grid instructions. In the 08:10 example mapped gas rose from 537 to 2,925 MW against 3,120 MW nationally. National totals did not change. [Snapshot and independent verification](DATA_SOURCES.md) remain follow-ups. |
+| Test computer | Software rendering measured first-zoom pauses of 57 ms and 115 ms with fourfold slowdown. Models used 108 MB. Initial download was 1,471 KB. Portrait opening geometry was 1.62 million triangles, 3.21 million including shadows. Landscape opening reached 1.83 million against the portrait reference of 1.80 million. |
+| Owner phone | Pixel 8 Pro reported 60 FPS and a 220 ms longest pause. Actions were unspecified. No Galaxy S23 Ultra result. |
+| Qualification | A passed 90/92. After a heading edit the affected subset passed 30/32 with the same failures. All six B perspectives ran in full. C is next due for v1.0. |
+
+**Next:** [resolve the Journey layout and slider failures](HANDOVER.md), review the landscape opening and verify the data changes before final A–C qualification. No independent review of the station data correction was reported in PR 28.
+
 ## Published baseline
+
+### v0.20.0 · Historical comparison
 
 | Record | Verified reference |
 | --- | --- |
@@ -12,7 +30,7 @@
 | Deployment | [Pages success](https://github.com/adnanr34/gb-power-map/actions/runs/52657852307), 01:51 UTC. No formal GitHub Release or tag found. |
 | Live HTML SHA-256 | `97a0e79001dccdf7a13121cbf5958bdd9fd4017edafc09f031d4c9339a1c7a7b` |
 
-The owner signed off and authorised publication. The review compared the homepage and cache-busted HTML with the merge. All three model binaries, three terrain assets and the thumbnail matched. The release was still live at the documentation check. Issues 2, 3, 4 and 6 remained open with no open PRs. See [handover](HANDOVER.md) for their dispositions. No later release branch was visible.
+The owner signed off and authorised publication. The review compared the homepage and cache-busted HTML with the merge. All three model binaries, three terrain assets and the thumbnail matched. These observations predate PR 28. Issues 2, 3, 4 and 6 remained open with no open PRs. See [handover](HANDOVER.md) for their dispositions. No later release branch was visible.
 
 ## What the evidence establishes
 
@@ -22,7 +40,9 @@ The owner signed off and authorised publication. The review compared the homepag
 - **Test computer.** Opening geometry measured 1.62 million triangles, 3.21 million with shadows, and 280 ordinary draw calls. Close views measured up to 0.71 and 2.75 million triangles respectively. Pins took 1.30–1.34 times the page work with pins off. Initial download was 1,462 KB against 1,500 KB. First visits took 2.3 s on 4G, 6.6 s on slow 4G, 20.5 s on 3G and 11.3 s on slow 4G with fourfold CPU slowdown. Repeat visit took 1.4 s.
 - **Independent observation.** Chrome lacked WebGL. The 2D map showed saved figures before live readings arrived. Keadby’s chooser showed four generation entries before six lines and focused Close. This check gives no new 3D, physical-phone or assistive-technology performance evidence.
 
-## Open checks for the next candidate
+## Checks raised at v0.20.0
+
+This register preserves the earlier review. The v0.20.1 results above supersede the original status of the outline, stale labels, substation selection and performance measurements.
 
 | Check | Evidence and action |
 | --- | --- |
@@ -33,10 +53,10 @@ The owner signed off and authorised publication. The review compared the homepag
 | Access | Check focus return, long choosers, text view, 2D, reduced motion, tablet layouts and restored settings. Record actual screen-reader use separately if available. |
 | Later refinements | Consider pin help, focus on the first place, grouping towns, Ratcliffe search order, paired capacities on the short card and clearer pale pins. Simulated suggestions alone do not add releases. |
 
-After item 116 and stabilisation, qualify one exact v1.0 candidate under [A–C](ROADMAP.md). Run all six B perspectives in full. Keep the final [team gate](TEAM.md#v10) open until then. Outside recruitment is optional. Preserve separate owner acceptance and publication approval.
+After stabilisation, qualify one exact v1.0 candidate under [A–C](ROADMAP.md). Run all six B perspectives in full. Keep the final [team gate](TEAM.md#v10) open until then. Outside recruitment is optional. Preserve separate owner acceptance and publication approval.
 
 ## Evidence inheritance
 
-Start from [the protocol](https://github.com/adnanr34/gb-power-map/blob/f102cf726c98d426607425ac6457c0fffe3201b2/reviews/README.md) and [full chained handover](https://github.com/adnanr34/gb-power-map/blob/f102cf726c98d426607425ac6457c0fffe3201b2/reviews/journey/rc10/HANDOVER.md) on `docs/review-evidence`. Check newer branch records first. The 20 review manifests passed for 2,036 entries from their respective directories. Separate rc.4, rc.9 and rc.10 manifests passed for 108, 8 and 8 files on their matching exports.
+Start from the [v0.20.0 handover](https://github.com/adnanr34/gb-power-map/blob/92a7ff6509235d071c5b92f076bc465e32afc12e/reviews/product/v020/HANDOVER.md), [the protocol](https://github.com/adnanr34/gb-power-map/blob/f102cf726c98d426607425ac6457c0fffe3201b2/reviews/README.md) and [full chained handover](https://github.com/adnanr34/gb-power-map/blob/f102cf726c98d426607425ac6457c0fffe3201b2/reviews/journey/rc10/HANDOVER.md) on `docs/review-evidence`. Check newer branch records first. The 20 review manifests passed for 2,036 entries from their respective directories. Separate rc.4, rc.9 and rc.10 manifests passed for 108, 8 and 8 files on their matching exports.
 
 The [rc.10 comparison](https://github.com/adnanr34/gb-power-map/blob/f102cf726c98d426607425ac6457c0fffe3201b2/reviews/adaptive-selection/rc10/README.md) retains both builds’ model timeouts and missed first-zoom limits. Later release checks supersede the hold. The original cause remains unverified. The [existing Journey review](https://github.com/adnanr34/gb-power-map/blob/f102cf726c98d426607425ac6457c0fffe3201b2/reviews/journey/rc10/README.md) covered one 22-step scripted route per orientation under reduced motion. See [later creative decisions](CREATIVE.md).

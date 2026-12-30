@@ -4,7 +4,9 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the main menu and About panel follows the latest numbered release.
 
-## v0.20.1 · See what you picked · 30 December 2026 · [PR 28](https://github.com/adnanr34/gb-power-map/pull/28)
+## v0.20.1 · See what you picked · 30 December 2026 · [PR 28](https://github.com/adnanr34/gb-power-map/pull/28) · [3d5c80c](https://github.com/adnanr34/gb-power-map/commit/3d5c80c6713727a3b31af6ffc3331d40a157cd6f)
+
+[Pages deployment](https://github.com/adnanr34/gb-power-map/actions/runs/52730979357) succeeded. See [verification and open checks](REVIEW.md).
 
 Built on v0.20.0. No station position, capacity, interface layout or journey step changes. How power flows are worked out doesn't change, but some stations' live outputs do, because of the fix below. The owner chose the look from pictures (a thin gold outline, no tint, nothing dimmed), tried a private copy on a Pixel 8 Pro and approved publication on 30 December 2026.
 
