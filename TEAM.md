@@ -84,13 +84,15 @@ If it's hard to tell, ask: "Would we tell a visitor about it as something new to
 **No more than two improvements follow a formal release.** After that, move on, and put what's left on the list. Wrong figures, a broken page or something a visitor can't use take priority under the same workflow and don't count towards the two.
 
 ## v1.0
+
+The owner approved item 116 followed by final qualification on 30 December 2026. Keep one builder for the outline. Claude leads the rendering work and ChatGPT reviews the experience. ChatGPT leads weather requirements with Claude responsible for environmental rendering. See [the review](REVIEW.md) for evidence limits. Preserve the [creative plan](CREATIVE.md) outside this release.
 > A first-time visitor can follow electricity to their own kettle, explore the map and trust the figures, on a phone or a computer.
 
 It's ready when:
 - [x] the journey is finished, from the kitchen and back to it (v0.19.0)
-- [x] people can select what they meant to: at least 90% of taps and clicks right (it was 63% of taps on v0.17.1; on v0.20.0, none of 92 taps and 109 clicks was wrong) (v0.20.0)
+- [x] people can select what they meant to: at least 90% of taps and clicks right (it was 63% of taps on v0.17.1; on v0.20.0, all 92 simulated taps and 109 clicks reached the target or offered it in a list) (v0.20.0)
 - [x] lines and cables join up and can be seen (v0.20.0)
-- [ ] checks A, B and C all pass on the same version
+- [ ] checks A, all six B walkthroughs and C all pass on the same final v1.0 candidate
 
 ## The start meeting (before any building)
 Read this file, ROADMAP.md, the lessons CLAUDE.md points to for this work, and anything the owner or real visitors have said since. Then:
@@ -122,9 +124,9 @@ The owner gets the result in the plain-English summary, with any changes to the 
 - The owner confirmed the published Pembroke map works. Physical-device benchmarking remains outstanding.
 - Keep routine testing and fixes with one builder. Reserve independent review for the risks above. The meetings below record earlier practice.
 
-### v0.20.1 candidate (30 December 2026)
+### v0.20.1 (30 December 2026)
 
-- **Goal:** whatever you select is clearly marked, close up and from far out (item 116). The owner chose the look and authorised a private build. Publishing needs their separate yes.
+- **Goal:** whatever you select is clearly marked, close up and from far out (item 116). The owner chose the look and authorised a private build. They tried it on a Pixel 8 Pro and approved publishing the same day.
 - Four suspected faults were tested on v0.20.0 before anything was changed. Three were real and are fixed in the candidate: old figures called "right now" in the journey and on cards, and a tap on a substation opening the station beside it. The fourth, shadow budgets sideways, no longer happens at stations.
 - A failing colour check led to a fault in the live data: most grid instructions are missed, so some running stations read "Not running". It's in v0.20.0 too. The owner asked for it to be fixed in this candidate, and it is.
 - Next: the owner's review, then v1.0.0 with checks A, B and C on one version.

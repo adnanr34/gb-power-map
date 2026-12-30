@@ -1,5 +1,7 @@
 # Panel study: what should the journey be?
 
+**Historical study.** Use the prompts below for optional feedback. [Current testing rules](TEAM.md#release-workflow) make recruitment optional for every release. Keep the six [simulated walkthroughs](ROADMAP.md) separate. See the [approved opening](CREATIVE.md) for later decisions.
+
 Done on 2026-12-22, on v0.18.0, before building v0.18.1.
 
 **These are simulated people, not real ones.** Claude made them up and played each part. Nobody was interviewed, so don't quote them as research or read the numbers as survey results. What is real: everything under "What the map did" was tried on the actual page (phone and desktop, real figures from 16:45 that day). What they think and want is an informed guess, to be checked with real people using the sheet at the end.

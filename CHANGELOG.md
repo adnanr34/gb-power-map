@@ -1,12 +1,12 @@
 # Changelog
 
-Each release of the GB power map is listed here, newest first. Version numbers follow the pattern **major.minor.patch**: the middle number goes up for each batch of new features, the last for small fixes. Each heading gives the commit the release was made at, so any past version can be looked at again on GitHub.
+Each release of the GB power map is listed here, newest first. Version numbers follow the pattern **major.minor.patch**: the middle number goes up for each batch of new features, the last for small fixes. Links identify published merges where available. Some candidates shipped together in a later release.
 
 The version shown in the main menu and About panel follows the latest numbered release.
 
-## v0.20.1 · See what you picked · private candidate, built 30 December 2026, not published
+## v0.20.1 · See what you picked · 30 December 2026 · [PR 28](https://github.com/adnanr34/gb-power-map/pull/28)
 
-Built on v0.20.0. No station position, capacity, interface layout or journey step changes. How power flows are worked out doesn't change, but some stations' live outputs do, because of the fix below. The owner chose the look from pictures (a thin gold outline, no tint, nothing dimmed) and authorised a private build.
+Built on v0.20.0. No station position, capacity, interface layout or journey step changes. How power flows are worked out doesn't change, but some stations' live outputs do, because of the fix below. The owner chose the look from pictures (a thin gold outline, no tint, nothing dimmed), tried a private copy on a Pixel 8 Pro and approved publication on 30 December 2026.
 
 - **Whatever you select has a gold outline** with a thin dark edge, in place of the yellow ring that vanished close up. It works for stations of every kind (closed and unfinished ones too), wind farms, solar, batteries, interconnectors, substations, lines, cables, towns and searched places, in all three art styles, by day and night. The thing keeps its own colours.
 - **It follows what's really drawn.** Turbine blades and their outline turn together. Lines and cables are outlined along their route, and an interconnector together with its cable. When a detailed station replaces the plain one, the outline changes with it. Trees, fences, pipes, cranes and yard equipment are left out.
@@ -15,10 +15,11 @@ Built on v0.20.0. No station position, capacity, interface layout or journey ste
 - **Fixed: old figures called "right now".** When the live service can't be reached, the map shows saved figures. If they were an hour old or more, the top card already said "was", but the journey still said "right now", and cards said "Not running right now", "Output now", "Flow now" and "Demand now". They now give the time, such as "at 14:30".
 - **Fixed: a tap on a substation could open the station beside it.** With the pins off, tapping each of the 83 substations from eight sides picked the right one 471 times in 664 on v0.20.0, and never at Kergord or Neilston. It's now 639. In the other 25 a neighbouring building stands in front.
 - **What the outline costs** (phone-sized picture, test computer): nothing until something is selected. Then 4 to 21 more drawing steps and 1,000 to 35,000 more shapes a frame while the view moves, and one step when it's still. Selecting takes 21 ms at most, on top of the card. It uses about 2.4 MB of working pictures.
-- **Speed limits, all met:** the opening view (1.62 million shapes, 3.21 with every shadow redrawn), close up (at most 0.64 and 2.80) and models (108 MB) are the same as v0.20.0. The page to download is 1,471 KB, 9 more (limit 1,500). The longest pause on a first zoom is 57 ms (limit 100), and 115 ms with the processor slowed four times (limit 250). These are from a test computer that draws in software. No phone readings yet.
+- **Speed limits, all met:** the opening view (1.62 million shapes, 3.21 with every shadow redrawn), close up (at most 0.64 and 2.80) and models (108 MB) are the same as v0.20.0. The page to download is 1,471 KB, 9 more (limit 1,500). The longest pause on a first zoom is 57 ms (limit 100), and 115 ms with the processor slowed four times (limit 250). These are from a test computer that draws in software.
+- **On the owner's Pixel 8 Pro:** 60 frames a second, with a longest pause of 0.22 seconds. The owner didn't say which actions these cover. Not yet tried on the Galaxy S23 Ultra.
 - **Known and left alone:** with a phone held sideways, the opening view draws 1.83 million shapes against a limit of 1.80, as v0.20.0 does. No station measured goes over its limit sideways any more.
-- **Fixed: some running stations showed "Not running".** When a station runs only because the grid tells it to, Elexon lists that as an instruction. The map asked for instructions in a two-minute window, but Elexon returns only those that start inside it, so most were missed. It now looks back two hours; the longest instruction found on three sample days lasted 88 minutes. At 08:10 on 30 December gas was making 3,120 MW: the old way found 537 MW at the gas stations, the new way 2,925. The start of the 24-hour replay is fixed too, and so is a rounding slip that could keep the older of two instructions accepted in the same minute. The national totals were always right and don't change. It downloads about 50 KB more every five minutes while live. The saved figures (`tools/snapshot.py`) get the fix when this is published.
-- **Checks:** 90 of 92 passed on the full run. The two failures are journey faults that v0.20.0 has too, on days with today's mix of sources (below). One heading changed after that run, so every check that reads the journey or the cards was run again: 30 of 32 passed, with the same two failures. No accessibility faults and no page errors. The outline also stayed on through every what-if, a replay and a turned screen at phone, tablet and desktop sizes, and Escape clears it. Real phones not tried yet.
+- **Fixed: some running stations showed "Not running".** When a station runs only because the grid tells it to, Elexon lists that as an instruction. The map asked for instructions in a two-minute window, but Elexon returns only those that start inside it, so most were missed. It now looks back two hours; the longest instruction found on three sample days lasted 88 minutes. At 08:10 on 30 December gas was making 3,120 MW: the old way found 537 MW at the gas stations, the new way 2,925. The start of the 24-hour replay is fixed too, and so is a rounding slip that could keep the older of two instructions accepted in the same minute. The national totals were always right and don't change. It downloads about 50 KB more every five minutes while live. The saved figures (`tools/snapshot.py`) have the same fix, from the first half-hourly run after publication.
+- **Checks:** 90 of 92 passed on the full run. The two failures are journey faults that v0.20.0 has too, on days with today's mix of sources (below). One heading changed after that run, so every check that reads the journey or the cards was run again: 30 of 32 passed, with the same two failures. No accessibility faults and no page errors. The outline also stayed on through every what-if, a replay and a turned screen at phone, tablet and desktop sizes, and Escape clears it.
 - **Found, not changed (in v0.20.0 too):** when six sources each make 1% or more, scene 2 of the journey scrolls by 11 pixels on a 390-pixel-wide phone, and scene 6 held sideways has almost no room to spare. On a computer, the day slider can shift sideways while it's being dragged, so the clock lands on a different time.
 - **Simulated visitors** (automated runs of the whole journey plus a look at the outline; not real people):
   - *Curious adult (phone, in full):* liked that Drax stands out at once and stays marked close up, and finished the journey in 790 words. Confused by a gold ring round a town, when a station's line hugs its buildings. Would change: a line in the help.
@@ -28,7 +29,9 @@ Built on v0.20.0. No station position, capacity, interface layout or journey ste
   - *Older phone (small, 2D map, in full):* liked that towns and substations are now marked on the 2D map. Confused that old figures carry a date in the journey, which makes some sentences longer. Would change: say it once at the start.
   - *Colour-blind (laptop, in full):* liked that the mark is a shape with a dark edge, so it doesn't rely on gold. Confused near undersea cables, which are yellow too. Would change: a slightly wider line round cables.
 
-## v0.20.0 · Easy to explore · 30 December 2026 · [PR 26](https://github.com/adnanr34/gb-power-map/pull/26)
+## v0.20.0 · Easy to explore · 30 December 2026 · [PR 26](https://github.com/adnanr34/gb-power-map/pull/26) · [fa2075b](https://github.com/adnanr34/gb-power-map/commit/fa2075b5485ff2164904fd6aafe6077a3cd059b4)
+
+[Pages run 52657852307](https://github.com/adnanr34/gb-power-map/actions/runs/52657852307) succeeded. [Deployment checks and evidence limits](REVIEW.md).
 
 Built on rc.12. No power flow, station position, capacity or journey word or step changes. The owner chose the three pin designs from mock-ups and signed the release off on 30 December 2026.
 
@@ -51,7 +54,7 @@ Built on rc.12. No power flow, station position, capacity or journey word or ste
   - *Older phone (small, 2D map, in full):* liked that the 2D map has the same sizes, symbols and order, and that saved figures show their time. Confused by towns mixed in with stations in a list of 19. Would change: group towns together.
   - *Colour-blind (laptop, in full):* liked that lines are told apart by shape, and that pale pins differ by brightness, not only colour. Confused that a small pin and a pale one can look alike from far out. Would change: a thicker ring on pale pins.
 
-## v0.20.0-rc.12 · Smoother on phones · 28 December 2026 · [PR 25](https://github.com/adnanr34/gb-power-map/pull/25)
+## v0.20.0-rc.12 · Smoother on phones · 28 December 2026 · [PR 25](https://github.com/adnanr34/gb-power-map/pull/25) · [39261f3](https://github.com/adnanr34/gb-power-map/commit/39261f30466f4dfa036d549722e2b0f5107cbf1d)
 
 Built on rc.11. No feature, figure, station or journey step changes. At rest the map looks the same. The owner signed it off on 28 December 2026, without speed readings from a phone.
 
@@ -101,7 +104,7 @@ Built on rc.10, which wasn't published either. Nothing about the map, stations, 
 - Focus and Share appear on selection. In landscape on phones the card sits beside the compact replay controls. Changing replay time keeps the selection.
 - Import and export labels use the map palette and adjust their placement around controls.
 
-## v0.20.0-rc.9 · Cables you can see · 28 December 2026 · [PR 24](https://github.com/adnanr34/gb-power-map/pull/24)
+## v0.20.0-rc.9 · Cables you can see · 28 December 2026 · [PR 24](https://github.com/adnanr34/gb-power-map/pull/24) · [062ff0d](https://github.com/adnanr34/gb-power-map/commit/062ff0d56cc760460168e55ce2f1368f89878f6c)
 
 Finishes roadmap items 42 (lines that join up) and 66 (cables that are easy to see).
 
@@ -122,7 +125,7 @@ Finishes roadmap items 42 (lines that join up) and 66 (cables that are easy to s
   - *Keyboard and screen reader (desktop):* no change to names, order or focus. The new look adds nothing for them.
   - *Older phone (small, 2D map):* the new colours show in 2D and the page is 1 KB bigger. The slow-connection loading test is still to be done.
 
-## v0.20.0-rc.8 · The last seven ordinary gas stations · 28 December 2026 · [PR 23](https://github.com/adnanr34/gb-power-map/pull/23)
+## v0.20.0-rc.8 · The last seven ordinary gas stations · 28 December 2026 · [PR 23](https://github.com/adnanr34/gb-power-map/pull/23) · [a9968d5](https://github.com/adnanr34/gb-power-map/commit/a9968d55dedad7104744387a67ad739c4d92dea3)
 Stage 2 of [the infrastructure plan](PHASE5.md): the fourth and last group. The owner asked for it to be built overnight on 28 December 2026 without their input, and signed it off afterwards. Designs, sources, measurements and photograph credits are in [design/gas-group-4](design/gas-group-4/README.md). Contains OS data © Crown copyright and database right 2026.
 
 - **Damhead Creek & Medway, Keadby 1 & 2, South Humber, West Burton & Cottam, Rye House & Enfield, Rocksavage & Carrington, and Spalding & Sutton Bridge** now look like the real places. Each of these stands for two or more real stations, so two are drawn side by side with a hedge between them, and the details say so. Killingholme is counted in South Humber's capacity but isn't drawn.
@@ -134,7 +137,7 @@ Stage 2 of [the infrastructure plan](PHASE5.md): the fourth and last group. The 
 - **Fixed:** in fog, rain and snow the detailed gas stations stood out clear while everything round them was hazy. The transformer yards at Drax and Sizewell B had the same fault. All now share the haze.
 - **Tests:** `pembroke.js` and `wires.js` cover the seven, and `zoom.js budget` can be given places by name; the full check now measures all seven at phone size.
 
-## v0.20.0-rc.7 · Four more gas stations, and clearer lines · 28 December 2026 · [PR 22](https://github.com/adnanr34/gb-power-map/pull/22)
+## v0.20.0-rc.7 · Four more gas stations, and clearer lines · 28 December 2026 · [PR 22](https://github.com/adnanr34/gb-power-map/pull/22) · [9773bb8](https://github.com/adnanr34/gb-power-map/commit/9773bb81ff52fbf11394c0687c73ee3eccc3da83)
 Stage 2 of [the infrastructure plan](PHASE5.md): the third group, from the pictures the owner approved on 27 December 2026. Sources, measurements and photograph credits are in [design/gas-group-3](design/gas-group-3/README.md). Contains OS data © Crown copyright and database right 2026.
 
 - **Peterhead** has its two concrete chimneys on the cliff, **Grain** three silver ones beside the gas terminal, **Connah's Quay** four white square towers by the Dee, and **Severn Power** green buildings with five silver steam pipes.
@@ -144,7 +147,7 @@ Stage 2 of [the infrastructure plan](PHASE5.md): the third group, from the pictu
 - **Phone speed:** the four stations took model memory from 103 to 109 MB in the standard test. Storing the land's shading and the stations' finishes in smaller numbers brings it back to 103 MB (113 MB after visiting all four, limit 115), with no visible change. Drawing steps with shadows in the opening view go from 687 to 705 (limit 720). The slowed zoom to Staythorpe, run six times on each version in turn, has a middle result of 164 ms, against 167 ms for v0.20.0-rc.6. On the owner's Pixel 8 Pro the longest pause was 0.16 s at Peterhead, 0.09 s at Grain, 0.16 s at Connah's Quay and 0.11 s at Severn Power. Not yet tried on the Galaxy S23 Ultra.
 - **Tests:** new `wires.js` fails if an overhead cable touches a redrawn gas station's real shapes, or comes inside the fence at the two sites above. `pembroke.js` covers the four new stations and fails if anything hides a chimney's orange gas band, near or far: the review found Peterhead's hidden from far away, and it was fixed before release.
 
-## v0.20.0-rc.6 · Smooth zooming on phones · 27 December 2026 · [PR 21](https://github.com/adnanr34/gb-power-map/pull/21)
+## v0.20.0-rc.6 · Smooth zooming on phones · 27 December 2026 · [PR 21](https://github.com/adnanr34/gb-power-map/pull/21) · [8602cb2](https://github.com/adnanr34/gb-power-map/commit/8602cb25116b9507984babcd43265638d6cc200c)
 Speed only. The look at High quality, figures, power flows, station positions and the journey's words and order are unchanged. Times are from a test computer, with a phone-sized screen and the drawing itself left out.
 
 - **The first zoom no longer stops the map.** It used to build all 15 detailed stations at once, a pause of about 1.8 seconds. Now only stations near where you're heading are built, a few thousandths of a second in each frame, and the longest pause is 0.05 to 0.07 seconds. The plain model stays until its replacement is ready, which then fades in over a third of a second. London and Glasgow do the same.
@@ -154,7 +157,7 @@ Speed only. The look at High quality, figures, power flows, station positions an
 - **Tests:** `zoom.js` fails if a first zoom pauses the map, if a station flashes or vanishes while it changes, or if the new phone speed budget in ROADMAP.md is passed.
 - **Known:** with the data of 27 December, two journey texts are slightly too long for their box, which scrolls: scene 2 by 24 pixels on an upright phone and scene 6 by 15 pixels on its side. v0.20.0-rc.5 does the same, so three journey checks fail with that data; the other 64 of 67 pass.
 
-## v0.20.0-rc.5 · Four more gas stations · 27 December 2026 · [PR 20](https://github.com/adnanr34/gb-power-map/pull/20)
+## v0.20.0-rc.5 · Four more gas stations · 27 December 2026 · [PR 20](https://github.com/adnanr34/gb-power-map/pull/20) · [39a2c46](https://github.com/adnanr34/gb-power-map/commit/39a2c4607f393bc68936930977b769bec6a4fe08)
 Stage 2 of [the infrastructure plan](PHASE5.md): the second group, from the pictures the owner approved on 26 December 2026.
 
 - Seabank, Didcot B, Saltend and Little Barford are redrawn from the site plans in their environmental permits (EPR/BV3006IN/V005, EPR/YP3930LZ/V011, EPR/QP3539LE/V012 and EPR/AP3630LG/V006), Ordnance Survey building outlines and photographs. Contains OS data © Crown copyright and database right 2026.
@@ -164,7 +167,7 @@ Stage 2 of [the infrastructure plan](PHASE5.md): the second group, from the pict
 - Capacities and power flows are unchanged and no other site has moved.
 - **Tests:** `pembroke.js` covers all four, and now fails if one building stands inside another or a road leaves a walled yard.
 
-## v0.20.0-rc.4 · Small screens and first steps · 26 December 2026 · [PR 19](https://github.com/adnanr34/gb-power-map/pull/19)
+## v0.20.0-rc.4 · Small screens and first steps · 26 December 2026 · [PR 19](https://github.com/adnanr34/gb-power-map/pull/19) · [0e6a9d0](https://github.com/adnanr34/gb-power-map/commit/0e6a9d040dddecfe9914c0f1b22d59edc8f5338b)
 Fixes for faults the test kit found after the Phase 1 redesign.
 
 - **Journey on small phones and phones held sideways:** every card fits without scrolling, with the same words. On "Your street" the last voltage step and the question were hidden. "Your answer" is no longer cut short.
@@ -173,7 +176,7 @@ Fixes for faults the test kit found after the Phase 1 redesign.
 - **Screen readers and voice control:** the chapter button's name matches its words, and the Settings headings are in order.
 - **Tests:** four were waiting for a Next button that is now greyed out instead of hidden, so three never finished. They and the panel tests now follow the redesign. The checks for overlaps, cut-off text and accessibility are as strict as before.
 
-## v0.20.0-rc.3 · Four gas stations by water and field · 26 December 2026 · [PR 18](https://github.com/adnanr34/gb-power-map/pull/18)
+## v0.20.0-rc.3 · Four gas stations by water and field · 26 December 2026 · [PR 18](https://github.com/adnanr34/gb-power-map/pull/18) · [e2c7fa2](https://github.com/adnanr34/gb-power-map/commit/e2c7fa2ef972a5cb0a499e624683114efa483cde)
 Stage 2 of [the infrastructure plan](PHASE5.md): the first group after Marchwood.
 
 - Shoreham, Great Yarmouth, Coryton and Langage are redrawn in Marchwood's style, arranged as on the site plans in their environmental permits (EPR/DP3433DM/V003, EPR/KP3531US/V008, EPR/EP3833LY/V003 and EPR/AP3633BL/V006).
@@ -185,9 +188,9 @@ Stage 2 of [the infrastructure plan](PHASE5.md): the first group after Marchwood
 - Plymouth's round base shows in full. The ground raised for Langage covered about half of it, on the live map too. A test now checks every town's base.
 - A buried cable that crosses one of these yards is hidden there. The About panel says which gas stations show their real chimneys.
 
-## v0.20.0-rc.2 · What Powers the UK? · Phase 1 candidate
+## v0.20.0-rc.2 · What Powers the UK? · Phase 1 candidate · [2d23776](https://github.com/adnanr34/gb-power-map/commit/2d237760015c7ca9e68a7b8fe3163734cf5d85e5)
 
-Candidate for [PR #15](https://github.com/adnanr34/gb-power-map/pull/15). Includes the Marchwood release from v0.19.5. Publication pending.
+Published through [PR #15](https://github.com/adnanr34/gb-power-map/pull/15) with Marchwood from v0.19.5. The owner accepted Phase 1.
 
 - Explore a larger map with compact search and controls. Open the electricity mix or a station card for more detail. Swipe cards on mobile or use the buttons and keyboard.
 - Follow the existing ten Journey chapters using an illustrated guide and fold the story away to see the map.
@@ -214,7 +217,7 @@ Stage 1 of [the infrastructure plan](PHASE5.md).
 - Corrected: Severn Power feeds the grid in south Wales. The map had it joining at Seabank, across the Severn.
 - New test, `joins.js`, fails if a line, cable or site is ever left unconnected.
 
-## v0.19.3 · Room to breathe · 25 December 2026
+## v0.19.3 · Room to breathe · 25 December 2026 · [0ae5122](https://github.com/adnanr34/gb-power-map/commit/0ae51227998f440dc7c6559207f87da7b826bc61)
 
 The map was crowded, so the models are smaller and more of the country shows between them.
 - **Smaller models:** power stations, battery sites, cable stations, towns, houses and pylons are about a third smaller. Wind turbines and solar farms are a quarter smaller, and substations a fifth.

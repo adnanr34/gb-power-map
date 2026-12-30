@@ -1,5 +1,7 @@
 # GB power grid map: instructions for Claude Code
 
+See [the handover](HANDOVER.md), [release evidence](REVIEW.md) and [creative decisions](CREATIVE.md) before using an older brief. Carry the [review protocol](https://github.com/adnanr34/gb-power-map/blob/f102cf726c98d426607425ac6457c0fffe3201b2/reviews/README.md) forward for evidence work. Verify newer records directly.
+
 An explorable 3D map of Great Britain's electricity system, with live Elexon data.
 It's a single-file three.js (r128) app served by GitHub Pages:
 https://adnanr34.github.io/gb-power-map/
@@ -27,7 +29,7 @@ Start with [HANDOVER.md](HANDOVER.md), the relevant issue and [TEAM.md](TEAM.md)
 - `tools/snapshot.py` and `.github/workflows/snapshot.yml`: the free scheduled data snapshot.
 - `TEAM.md`: the development team's roles, what counts as a release, the v1.0 goal, and the start and end meetings. Follow it for every release.
 - `ROADMAP.md`: the plan, and how every update is checked (sections A, B and C). Read it before starting work.
-- `CHANGELOG.md`: one entry per release, linked to its commit.
+- `CHANGELOG.md`: published merges and candidate history.
 - `PANEL.md`: the simulated panel study behind v0.18.1, with questions for real people.
 
 ## Build
@@ -37,7 +39,7 @@ python3 src/tools/build.py          # writes index.html
 
 ## Test
 ```
-node src/tests/run_all.js            # every check: about 15 minutes, run it in the background
+node src/tests/run_all.js            # every check: see src/tests/README.md for timing
 node src/tests/run_all.js joins pem  # only the checks whose names contain these words
 ```
 It builds the map, runs the tests three at a time and prints only the failures. During development run the checks a change affects, then all of them once on the finished version. Don't read the logs of checks that passed, except the six visitors' for check B.

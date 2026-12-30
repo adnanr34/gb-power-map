@@ -1,5 +1,7 @@
 # Design checks for the miniature map
 
+For [item 116](ROADMAP.md), the owner chose a thin gold outline with a faint dark edge. Keep original materials, avoid dimming the map and preserve Journey highlights. Check moving blades, model changes, actual cable routes, towns, closed sites and a matching 2D mark. The [Journey and weather brief](CREATIVE.md) records future direction.
+
 Use these as starting points for trials. The owner chooses the final layouts.
 
 ## Screen space
