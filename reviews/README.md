@@ -1,5 +1,7 @@
 # Review evidence
 
+**30 December 2026 · Independent v1.0 review** — [Engineering brief](product/v100/BRIEF.md) · [Report](product/v100/README.md) · [Evidence](product/v100/EVIDENCE.md) · [Handover](product/v100/HANDOVER.md). Continue qualification. Two essential data issues remain at review time. Earlier instructions below are historical.
+
 [30 December 2026 · v0.20.0 review and next steps](product/v020/README.md). Item 116 precedes v1.0 qualification. The Switch opening is approved. Earlier candidate holds and planning prompts below are historical.
 
 [Journey creative review](journey/rc10/README.md) · [Historical rc.10 handover](journey/rc10/HANDOVER.md)

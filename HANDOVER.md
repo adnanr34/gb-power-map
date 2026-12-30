@@ -1,5 +1,7 @@
 # GB Power Map handover
 
+**30 December 2026 · Independent v1.0 review** — [Engineering brief](reviews/product/v100/BRIEF.md) · [Report](reviews/product/v100/README.md) · [Evidence](reviews/product/v100/EVIDENCE.md) · [Handover](reviews/product/v100/HANDOVER.md). Continue qualification. Two essential data issues remain at review time. Earlier instructions below are historical.
+
 [30 December 2026 · v0.20.0 review and next steps](reviews/product/v020/HANDOVER.md). Item 116 precedes v1.0 qualification. The Switch opening is approved. Earlier candidate holds and planning prompts below are historical.
 
 [Journey creative review](reviews/journey/rc10/README.md) · [Historical rc.10 handover](reviews/journey/rc10/HANDOVER.md). Switch-first opening approved. Next is a written mobile storyboard only. Claude’s performance work remains separate.
