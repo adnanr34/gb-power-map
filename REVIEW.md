@@ -4,23 +4,23 @@
 
 ## v1.0.0 · Private candidate, not published
 
-Application commit `8f84021bafdd88654f48aeb4e2c09176dc81c9fd` on `claude/funny-dijkstra-aigkk5`, built from main `5fef071c1c080990ebb9ea0340ffbe8bbb251995`. `index.html` SHA-256 `8e9a3bb9626bbfa1e846338e585cef48fd7ebf3a1e623bb59b8671459e544d20`. A clean rebuild matched byte for byte. Later commits on the branch change records only. All results are from a test computer that draws in software. Simulated visitors aren't people, and no phone reading has been received for this build.
+Application commit `00d7034f9cf878589d029beb2ddb3c9aeef754d1` on `claude/funny-dijkstra-aigkk5`, built from main `5fef071c1c080990ebb9ea0340ffbe8bbb251995`. `index.html` SHA-256 `6ee6aeaf2a81d76a73138a30eec59cae5f7d17c891a4a4156075c3fbb71a2720`. A clean rebuild matched byte for byte. Later commits on the branch change records only. All results are from a test computer that draws in software. Simulated visitors aren't people. No phone reading has been received for this build.
 
 | Area | Result and limits |
 | --- | --- |
-| A | 102 of 102 checks passed on this build. Three of them, all `frames.js`, contain ten readings over a landscape limit. An earlier run failed on this. The ten are now recorded as known exceptions, each with its own ceiling, and still print `OVER`. The limits did not change. |
+| A | 103 of 103 checks passed on this build, in one run. Within them, 11 drawing counts are over a landscape limit (below). They're recorded exceptions with their own ceilings and still print `OVER`. The limits and ceilings didn't change. The run before this one, on `702d2e4`, failed six checks. Four led to changes in the app, one was a fault in the test, and one (the outline's 30 ms limit) was missed once and passed alone and in the full run. |
 | B | All six simulated visitors finished the whole journey with no page errors. [Write-ups](CHANGELOG.md). |
-| C | Speed compared with v0.20.1 below. No accessibility faults from the automated audits of the menus, settings and journey at phone and desktop sizes. No screen reader was used. |
+| C | Speed compared with v0.20.1 below. No faults from the automated accessibility audits of the menus, settings and journey at phone and desktop sizes. No screen reader was used. |
 | Journey | Scene 2 has 23 pixels to spare at 390 wide and 43 at 412. Scene 6 sideways has 22. On v0.20.1 the first scrolled by 11 and the last had 1 to spare. Dragging the day slider no longer moves it. |
 | Opening view | Upright 1.61 to 1.62 million triangles, sideways 1.66. With every shadow, 3.19 and 3.24. In rain, snow, storm and fog at most 1.75. All within 1.80 and 3.50, in all three art styles. |
-| After exploring | **Over the limit.** Upright 1.84 million (2.10 before), 3.57 with shadows. Sideways 1.95 (2.13 before), 3.68 with shadows, 746 draw calls against 720. |
-| Flying in, sideways | **Slightly over the limit** for a moment: 2.23 and 2.24 million against 2.20 on the way to Hornsea and London, with 746 and 748 draw calls. |
+| After exploring | **Over the limit.** Upright 1.84 million (2.10 before), 3.57 with shadows. Sideways 1.95 (2.13 before), 3.68 with shadows, 748 draw calls against 720. |
+| Flying in, sideways | **Slightly over the limit** for a moment: 2.23 and 2.24 million against 2.20 on the way to Hornsea and London, with 748 and 750 draw calls. |
 | Close views | At most 0.83 million, 3.38 with shadows. Models at most 110 MB of 115. |
-| First zoom | Longest pause 75 ms (limit 100). Slowed four times, 230 ms (limit 250). |
-| First visit | Download 1,472 KB of 1,500 (v0.20.1: 1,471). Opening times match v0.20.1 within normal variation, measured one after the other: 4G 7 s, slow 4G 10 s, slow 4G with a slowed processor 15 s, 3G 19 s. Absolute times are slower than the v0.20.0 record, which used a different setup. |
-| Station data | At 11:43 UTC the page and the snapshot script agreed on all 349 units and all 16,752 replay values. Over 24 hours the mapped gas stations were 89 to 253 MW below the national gas figure. The two are different measurements and need not match. The first snapshots after publication used the corrected code. |
+| First zoom | Longest pause 66 ms (limit 100). Slowed four times, 188 ms (limit 250). |
+| First visit | Download 1,475 KB of 1,500 (v0.20.1: 1,471). Opening times match v0.20.1 within normal variation: 4G 7 s, slow 4G 10 s, slow 4G with a slowed processor 17 s, 3G 19 s. |
+| Station data | At 14:55 UTC the page and the snapshot script again agreed on all 16,752 replay values and on 346 of 349 live units. The other three differed by 1 MW, being read two seconds apart. At 11:43 UTC the page and the snapshot script agreed on all 349 units and all 16,752 replay values. Over 24 hours the mapped gas stations were 89 to 253 MW below the national gas figure. The two are different measurements and need not match. The first snapshots after publication used the corrected code. |
 
-### Owner's readings on this build · 30 December 2026
+### Owner's readings on the earlier build, `8f84021` · 30 December 2026
 
 One phone, not named. The softest-picture figures were not sent. Each figure is one reading.
 
@@ -64,7 +64,7 @@ ChatGPT's read-only review of 30 December 2026 is on `docs/review-evidence` at [
 | Finding | Confirmed? | Outcome in this candidate |
 | --- | --- | --- |
 | **Essential.** One refused request for grid instructions makes running stations read as stopped | Yes, live and in the replay | Fixed. The request is tried again, then those stations are shown as estimates or as having no figure. The snapshot script already dropped all station figures on any failure. It now tries again first |
-| **Essential.** The text view calls declared plans "Measured" | Yes | Fixed. It says "Declared", and names units that sent nothing. A station with an unreported unit no longer reads "Not running" |
+| **Essential.** The text view calls declared plans "Measured" | Yes | Fixed. It says "Declared", and names units that sent nothing. A station with an unreported unit reads "No output reported", not "Not running" |
 | Saved replay ends on a figure up to 25 minutes old | Yes | Fixed. The saved file gets one more reading at its end. In-between steps say they're filled in |
 | Station cards give the national figures' time | Yes | Fixed. They give their own |
 | Closing the journey on its last card resets the visitor's settings | Yes, by design | Changed. X and Escape put everything back. "Replay 24h" and "Windy night" still set up the map they need |
