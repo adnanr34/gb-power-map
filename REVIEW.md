@@ -55,7 +55,7 @@ Dragging upright is the weak point, and slower after exploring. The cause isn't 
 | Half the dots across and down | **59** |
 | Empty map | 60 |
 
-So the time goes on the number of dots drawn, not on shapes, shadows, pins or page code. The map already draws fewer dots while a slow phone moves it, but one long hitch could spoil its average, and it went back to full sharpness after ten moves. It now ignores the longest frame of each ten, softens a phone at once and holds that while it's needed. `smooth.js glide` checks this with made-up frame times. **Not yet confirmed on a phone.**
+So the time goes on the number of dots drawn, not on shapes, shadows, pins or page code. The map already draws fewer dots while a slow phone moves it, but one long hitch could spoil its average, and it went back to full sharpness after ten moves. It now ignores the longest frame of each ten, softens a phone at once and holds that while it's needed. `smooth.js glide` checks this with made-up frame times. The third and fourth rounds below show what happened on the phone.
 
 **Third round, on `00d7034`, same screen size (448 x 998).** The phone slowed down during the test: the same sharp picture gave 41 frames a second first and 30 last.
 
@@ -67,7 +67,19 @@ So the time goes on the number of dots drawn, not on shapes, shadows, pins or pa
 | Half the dots | 47 | 75 ms |
 | Empty map | 89 | 58 ms |
 
-Then dragging by finger: 36 frames a second, softened 0% of the time, longest pause 0.25 s. **So the fix in `00d7034` didn't work on the phone.** The likely reason: the map goes sharp for a moment to check that softening helps, and one comparison, spoiled by the phone's own drift, switched softening off for ten drags. `smooth.js glide` now repeats that with made-up frame times and fails on `00d7034`. The map now compares with the soft picture before and after, and gives up only after two failures running. Fewer dots help less than in the round before (47 against 59), so some of the cost lies elsewhere. The next preview also tries a quarter of the dots. **Not yet confirmed on a phone.** This changes the app, so `00d7034` is no longer the candidate and A, B and C must be repeated once the phone readings settle it.
+Then dragging by finger: 36 frames a second, softened 0% of the time, longest pause 0.25 s. **So the fix in `00d7034` didn't work on the phone.** The likely reason: the map goes sharp for a moment to check that softening helps, and one comparison, spoiled by the phone's own drift, switched softening off for ten drags. `smooth.js glide` now repeats that with made-up frame times and fails on `00d7034`. The map now compares with the soft picture before and after, and gives up only after two failures running. Fewer dots help less than in the round before (47 against 59), so some of the cost lies elsewhere. The next preview also tries a quarter of the dots. This changes the app, so `00d7034` is no longer the candidate and A, B and C must be repeated once the phone readings settle it.
+
+**Fourth round, on `fbd3311`, same screen size. Confirmed on the phone.** Dragging by finger: **53 frames a second, longest pause 0.09 s, softened 83% of the time** (36, 0.25 s and 0% the round before). The owner said the picture didn't look blurry.
+
+| By itself | Frames a second | Longest pause |
+| --- | --- | --- |
+| Always sharp, four times | 42, 42, 42, 40 | 75 to 92 ms |
+| Auto, as visitors get | 55 | 75 ms |
+| Half the dots | 56 | 58 ms |
+| A quarter of the dots | 70 | 67 ms |
+| Empty map | 112 | 33 ms |
+
+Softening further would be faster, but 53 already passes the 50 the map aims for, so sharpness was kept. The owner didn't name the phone. Nothing has been received from the Galaxy S23 Ultra.
 
 ### Independent electricity review
 
@@ -94,7 +106,7 @@ Running the suite at dusk showed that night lights added 48 drawing steps to eve
 **Open before any release:**
 
 1. **An independent check of what changed after ChatGPT's review:** the solar method, the handling of failed requests and South Humber Bank's new unit name. The [team rule](TEAM.md#when-to-seek-a-second-opinion) asks for one, because these change electricity calculations.
-2. **Phone readings** of upright dragging on this build, from the Pixel 8 Pro and the Galaxy S23 Ultra.
+2. **Phone readings from the Galaxy S23 Ultra.** Dragging is confirmed on the owner's other phone (fourth round above).
 3. **The opening view after exploring** is still about 2% over its limit upright (1.84 million against 1.80) and 9% sideways. The owner decides whether to accept it for v1.0.0.
 
 Any change to the app makes a new candidate and repeats A, B and C.
