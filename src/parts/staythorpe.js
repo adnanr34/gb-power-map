@@ -356,6 +356,12 @@ function staythorpeEquipment(K){
  for(let i=0;i<40;i++){const x=-650+180*rnd(i),z=-478+26*rnd(i+.5);K.add(new THREE.IcosahedronGeometry(1.8+1.8*rnd(i+.2),0).translate(x,4.5,z),[0xe3c75c,0xe9e4d2,0xc77f8e,0x7f9f4e][i%4])}
 }
 
+// the copy for a distance: the same buildings in the same places, with the trees, bushes and hedges as single plain shapes
+function staythorpeFar(K){
+ const leaf=(x,z,r,y,c)=>K.add(new THREE.IcosahedronGeometry(r,0).translate(x,K.land(x,z)+y,z),c,-1);
+ K.tree=(x,z,q)=>leaf(x,z,33*q,44*q,0x5d8a3c);K.willow=(x,z,q)=>leaf(x,z,36*q,40*q,0x8aa458);K.bush=(x,z,r)=>K.add(new THREE.OctahedronGeometry(r*1.15,0).translate(x,K.land(x,z)+r*.3,z),0x5c8439,-1);
+ staythorpeShell(K);
+}
 async function prepareStaythorpe(s,parts){
  // only the coloured chimney bands go through the shared mesh, so they keep the colour the visitor sees for gas
  const bands=merge(STAY.stacks.map(([x,z])=>new THREE.CylinderGeometry(35.6,35.6,78,24).translate(x,948,z)));bands.scale(.001,.001,.001);parts.push(['fuel',bands]);
@@ -363,6 +369,6 @@ async function prepareStaythorpe(s,parts){
  p.tick=()=>{STAYT.value=RM()?0:performance.now()/1e3%3600};
  await stepRest();const paint=staythorpePaint(),painted=paintAll();await stepRest();
  const g=siteGroup(p,'Staythorpe site'),G=STAYG,ground=new THREE.Mesh(siteSheet(p.land,G.x,G.z,G.w,G.d,66,53,3),paint);ground.receiveShadow=true;ground.renderOrder=-2;
- await stepRest();const water=staythorpeRiver(p.land);water.renderOrder=-1;g.add(ground,water);await siteLayer(p,g,staythorpeShell,true);await painted;HEROS.meshes.push(...g.children);
+ await stepRest();const water=staythorpeRiver(p.land);water.renderOrder=-1;const near=new THREE.Group(),far=new THREE.Group();far.visible=false;g.add(ground,water,near,far);await siteLayer(p,near,staythorpeShell,true);await siteLayer(p,far,staythorpeFar,true);await painted;p.swap=[near,far,34];HEROS.meshes.push(ground,water,...near.children,...far.children);
 }
 DRAWN.staythorpe={stacks:STAY.stacks,lights:STAY.lights,prepare:prepareStaythorpe};

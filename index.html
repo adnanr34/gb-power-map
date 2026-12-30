@@ -2668,7 +2668,7 @@ function olNode(n){_olM.compose(new THREE.Vector3(n.x,subY(n),n.z),new THREE.Qua
 const olKind=s=>s.group?'site':s.a&&s.b?'line':s.kv!==undefined||nodeList.includes(s)?'node':'town';
 // whatever this says, the shapes are asked for again when it changes
 function olKey(s){const k=olKind(s);if(k==='site')return[s.hero&&s.hero.state,(sitePlaces.find(p=>p.s===s)||{groups:[]}).groups.map(g=>g.children.reduce((a,c)=>a*2+c.visible,+g.visible)),s.t==='bat'&&BATS.meshes[0]&&BATS.meshes[0].id,!!(turbMesh[s.t]&&turbMesh[s.t].d),(s.parts||[]).map(p=>+p.vis)].join();
- return k==='line'?s.parts.map(p=>+p.vis).join():k==='town'?lmMesh.length+','+(lmMesh.length?lmMesh[lmMesh.length-1].id:0):k}
+ return k==='line'?s.parts.map(p=>+p.vis).join():k==='town'?lmMesh.length+','+Object.values(LMC).map(C=>!!C.plain&&C.meshes[0].visible):k}
 function olShapes(s){olClear();const k=olKind(s);if(k==='site')olSite(s);else if(k==='line')olLines(s.parts);else if(k==='node')olNode(s);else olTown(s);
  // from far off a small thing is a speck, so it gets a circle that the outline grows out of
  if(k!=='line'){const g=new THREE.CircleGeometry(1,32);g.own=true;OL.dot=olAdd(g,OL.mats.flat)}}
@@ -3790,6 +3790,12 @@ function staythorpeEquipment(K){
  for(let i=0;i<40;i++){const x=-650+180*rnd(i),z=-478+26*rnd(i+.5);K.add(new THREE.IcosahedronGeometry(1.8+1.8*rnd(i+.2),0).translate(x,4.5,z),[0xe3c75c,0xe9e4d2,0xc77f8e,0x7f9f4e][i%4])}
 }
 
+// the copy for a distance: the same buildings in the same places, with the trees, bushes and hedges as single plain shapes
+function staythorpeFar(K){
+ const leaf=(x,z,r,y,c)=>K.add(new THREE.IcosahedronGeometry(r,0).translate(x,K.land(x,z)+y,z),c,-1);
+ K.tree=(x,z,q)=>leaf(x,z,33*q,44*q,0x5d8a3c);K.willow=(x,z,q)=>leaf(x,z,36*q,40*q,0x8aa458);K.bush=(x,z,r)=>K.add(new THREE.OctahedronGeometry(r*1.15,0).translate(x,K.land(x,z)+r*.3,z),0x5c8439,-1);
+ staythorpeShell(K);
+}
 async function prepareStaythorpe(s,parts){
  // only the coloured chimney bands go through the shared mesh, so they keep the colour the visitor sees for gas
  const bands=merge(STAY.stacks.map(([x,z])=>new THREE.CylinderGeometry(35.6,35.6,78,24).translate(x,948,z)));bands.scale(.001,.001,.001);parts.push(['fuel',bands]);
@@ -3797,7 +3803,7 @@ async function prepareStaythorpe(s,parts){
  p.tick=()=>{STAYT.value=RM()?0:performance.now()/1e3%3600};
  await stepRest();const paint=staythorpePaint(),painted=paintAll();await stepRest();
  const g=siteGroup(p,'Staythorpe site'),G=STAYG,ground=new THREE.Mesh(siteSheet(p.land,G.x,G.z,G.w,G.d,66,53,3),paint);ground.receiveShadow=true;ground.renderOrder=-2;
- await stepRest();const water=staythorpeRiver(p.land);water.renderOrder=-1;g.add(ground,water);await siteLayer(p,g,staythorpeShell,true);await painted;HEROS.meshes.push(...g.children);
+ await stepRest();const water=staythorpeRiver(p.land);water.renderOrder=-1;const near=new THREE.Group(),far=new THREE.Group();far.visible=false;g.add(ground,water,near,far);await siteLayer(p,near,staythorpeShell,true);await siteLayer(p,far,staythorpeFar,true);await painted;p.swap=[near,far,34];HEROS.meshes.push(ground,water,...near.children,...far.children);
 }
 DRAWN.staythorpe={stacks:STAY.stacks,lights:STAY.lights,prepare:prepareStaythorpe};
 /* ---------- the gas family: parts shared by gas stations that are drawn by script ----------
@@ -4091,7 +4097,7 @@ async function gkPrepare(s,parts,D){
  for(const[a,b,c,e]of D.water||[]){const G=siteSheet(()=>p.sea+D.Y/f,a,c,b-a,e-c,24,24,4),P=G.attributes.position,A=[],L=Math.max(b-a,e-c);for(let i=0;i<P.count;i++){const t=b-a>e-c?(P.getX(i)-a)/L:(P.getZ(i)-c)/L;A.push(1,1,1,gkEase(clamp(Math.min(t,1-t)*7,0,1)))}G.setAttribute('color',new THREE.Float32BufferAttribute(A,4));const w=new THREE.Mesh(G,gkWater());w.receiveShadow=true;w.renderOrder=-1;w.name='water';g.add(w)}
  const near=new THREE.Group(),far=new THREE.Group();far.visible=false;g.add(near,far);await siteLayer(p,near,layer(0),true);await siteLayer(p,far,K=>gkTint(D,()=>gkFar(K,D)),true);
  // a phone's shadow picture gives a whole station about 26 dots, too few to tell the detailed shapes from the plain copy, so the plain copy casts the shadow
- if(innerWidth<700){const c=new THREE.Mesh(far.children[0].geometry,GK_CAST);c.castShadow=true;c.name='shadow';for(const o of[...near.children,...far.children])o.castShadow=false;g.add(c)}
+ if(innerWidth<700){const c=new THREE.Mesh(far.children[0].geometry,GK_CAST);c.castShadow=true;c.name='shadow';for(const o of near.children)o.castShadow=false;near.add(c)}/* from far away the plain copy is on show, and casts its own */
  await painted;p.swap=[near,far,34];if(D.water)p.tick=()=>gkWater().color.setHex(0x2f86ad).multiplyScalar(1-.72*U_NIGHT.value);HEROS.meshes.push(...g.children.filter(o=>o.isMesh),...near.children,...far.children);
 }
 let gkW=null;const gkWater=()=>gkW=gkW||new THREE.MeshStandardMaterial({color:0x2f86ad,roughness:.22,envMapIntensity:.5,vertexColors:true,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
@@ -6750,12 +6756,14 @@ async function lmCity(name){const C=LMC[name];if(!C||C.state)return;C.state='loa
    car=new THREE.BufferGeometry();car.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));car.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));car.setAttribute('color',new THREE.Float32BufferAttribute(col,3))}
   await stepWarm(fresh)});
  if(!ok){C.state='simple';C.err=HEROS.err;return}
- // everything is ready: fade it in over the simple city, which then goes
+ // everything is ready: fade it in over the simple city, which then hides until the camera is far away again (lmNear)
  for(const m of fresh){scene.add(m);lmMesh.push(m)}renderer.shadowMap.needsUpdate=true;await stepFade(fresh);
- for(const m of C.meshes){scene.remove(m);m.geometry.dispose();const i=lmMesh.indexOf(m);if(i>=0)lmMesh.splice(i,1)}C.meshes=fresh;
+ for(const m of C.meshes)m.visible=false;C.plain=C.meshes;C.meshes=fresh;
  if(car)C.cars.geometry=car;renderer.shadowMap.needsUpdate=true;C.state='detailed'}
-// fetch a detailed city once the camera comes within reach of it
-function lmNear(){for(const n in LMC){const C=LMC[n];if(!C.state&&camera.position.distanceTo(new THREE.Vector3(C.x,C.y,C.z))<C.R+24)lmCity(n)}}
+// fetch a detailed city once the camera comes within reach of it, and show the simple one from far away
+function lmNear(){for(const n in LMC){const C=LMC[n],d=camera.position.distanceTo(new THREE.Vector3(C.x,C.y,C.z)),reach=C.R+24;if(!C.state&&d<reach)lmCity(n);
+ // from far away the simple city comes back, as on first opening, so that places already visited don't add up. The gap stops it flickering
+ if(C.plain){const near=C.meshes[0].visible,show=d<reach+(near?10:4);if(show!==near){for(const m of C.meshes)m.visible=show;for(const m of C.plain)m.visible=!show;renderer.shadowMap.needsUpdate=true}}}}
 // hero power stations: their own buildings stay in one small group per site, swapped for a detailed Blender model when the camera comes close
 const HERO={'Drax':'drax','Sizewell B':'sizewell','Hinkley Point C':'hinkley','Pembroke':'pembroke','Dinorwig':'dinorwig','Staythorpe':'staythorpe','Marchwood':'marchwood','Shoreham':'shoreham','Great Yarmouth':'yarmouth','Coryton':'coryton','Langage':'langage','Seabank':'seabank','Didcot B':'didcot','Saltend':'saltend','Little Barford':'barford','Peterhead':'peterhead','Grain':'grain',"Connah's Quay":'connah','Severn Power':'severn','Keadby 1 & 2':'keadby','South Humber, Immingham & Killingholme':'humber','West Burton & Cottam':'westburton','Spalding & Sutton Bridge':'spalding','Damhead Creek & Medway':'damhead','Rye House & Enfield':'ryehouse','Rocksavage & Carrington':'rocksavage'},HEROS={state:null,err:null,meshes:[],avi:{}};
 // the hero sites' own buildings join the normal per-type merge; we only note where they sit in it, so they can be flattened away later
@@ -7661,7 +7669,7 @@ function buildLite(){const cv=LITE.cv=$('lite');LITE.cx=cv.getContext('2d');
 
 /* ---------- labels: few, zoom-aware, never overlapping ---------- */
 const labelsEl=$('labels'),labels=[];
-const APPVER='0.20.1';   // the release number, shown in the menu and About; matches CHANGELOG.md
+const APPVER='1.0.0';   // the release number, shown in the menu and About; matches CHANGELOG.md
 let LBLF=null,FOGX=0;   // when set (by the journey), decides which labels show
 function addLabel(text,cls,pos,prio,show){const el=document.createElement('div');el.className='lb '+cls;el.textContent=text;labelsEl.appendChild(el);const L={el,pos,prio,show,vis:false,w:0,h:0,text,cls};labels.push(L);return L}
 const v3=new THREE.Vector3(),placed=[];

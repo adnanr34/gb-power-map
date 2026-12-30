@@ -108,7 +108,7 @@ function olNode(n){_olM.compose(new THREE.Vector3(n.x,subY(n),n.z),new THREE.Qua
 const olKind=s=>s.group?'site':s.a&&s.b?'line':s.kv!==undefined||nodeList.includes(s)?'node':'town';
 // whatever this says, the shapes are asked for again when it changes
 function olKey(s){const k=olKind(s);if(k==='site')return[s.hero&&s.hero.state,(sitePlaces.find(p=>p.s===s)||{groups:[]}).groups.map(g=>g.children.reduce((a,c)=>a*2+c.visible,+g.visible)),s.t==='bat'&&BATS.meshes[0]&&BATS.meshes[0].id,!!(turbMesh[s.t]&&turbMesh[s.t].d),(s.parts||[]).map(p=>+p.vis)].join();
- return k==='line'?s.parts.map(p=>+p.vis).join():k==='town'?lmMesh.length+','+(lmMesh.length?lmMesh[lmMesh.length-1].id:0):k}
+ return k==='line'?s.parts.map(p=>+p.vis).join():k==='town'?lmMesh.length+','+Object.values(LMC).map(C=>!!C.plain&&C.meshes[0].visible):k}
 function olShapes(s){olClear();const k=olKind(s);if(k==='site')olSite(s);else if(k==='line')olLines(s.parts);else if(k==='node')olNode(s);else olTown(s);
  // from far off a small thing is a speck, so it gets a circle that the outline grows out of
  if(k!=='line'){const g=new THREE.CircleGeometry(1,32);g.own=true;OL.dot=olAdd(g,OL.mats.flat)}}
