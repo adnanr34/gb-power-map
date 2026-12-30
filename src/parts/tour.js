@@ -194,7 +194,7 @@ const TOUR_STEPS=[
     act:{label:'Switch the kettle on',at:ketAt,ic2:()=>`<svg viewBox="0 0 26 26"><g fill="currentColor" stroke="currentColor">${KETTLE}</g></svg>`},
     ask:['How much power does a kettle need?',()=>`<p>About 3,000 watts while it boils. That’s around ten times what a typical home uses on average.</p><p>It needs all of it the moment you press the switch. So somewhere, right then, something has to be making that much more electricity.</p>`]},
    {t:()=>`It’s on. So what’s boiling it? Tap the source you think is making the most electricity ${tWhen()}.`,v:()=>srcBtns('guess'),at:ketAt,go:null,ask:null}]},
- {h:'It comes from everywhere',camK:'flow',streams:true,fill:true,low:()=>tTight()?288:350,g:['power','grid'],
+ {h:'It comes from everywhere',camK:'flow',streams:true,fill:true,/* room for the longest names with every source making something: fits.js */low:()=>tTight()?288:innerWidth<388?392:376,g:['power','grid'],
   B:[{at:()=>{const[x,z]=tourTo();return[x,Math.max(0,groundY(x,z)),z]},
     hd:()=>{const k=tTopK(),g=TOUR.guess&&TOUR.guess!=='none'?TOUR.guess:null,/* earlier figures: the step before gave the time, and the date too would make a phone's card scroll */p=isPast(),w=p?'':' '+tWhen(),n=srcName(k);return`<img src="${srcImg(k)}" alt="">${g===k?`You’re right: ${p?'it was':'it’s'} ${n}${w}`:g?`Not quite: ${p?'it was':'it’s'} ${n}${w}`:`${p?'It was':'It’s'} mostly ${n}${w}`.replace('mostly ',srcP(k)>50?'mostly ':'')}`},
     t:()=>{const{k,s}=tPin(),g=TOUR.guess&&TOUR.guess!=='none'&&TOUR.guess!==k?TOUR.guess:null,of=tNI()?'Britain’s':'our';
@@ -544,7 +544,7 @@ function dayBegin(){const H=dayBest();if(!H){if(DAY.st!=='loading')DAY.st='none'
 function dayShow(i){const H=DAY.H;DAY.i=clamp(Math.round(i),0,H.n-1);VIEW=DAY.v=frameAt(H,DAY.i);update();setMood();dayCard()}
 // the visitor used 24h, Live or a what-if meanwhile: their choice stands
 const dayTaken=()=>VIEW!==DAY.v||state.scen!=='live';
-function dayStop(){if(!DAY.on)return;DAY.on=DAY.run=false;DAY.H=null;const mine=VIEW===DAY.v;if(mine)VIEW=DAY.prev;if(mine&&state.scen==='live')state.scen=DAY.scen;if(TPM.saved)state.tod='day';update();setMood()}
+function dayStop(){if(!DAY.on)return;DAY.on=DAY.run=DAY.hold=false;DAY.H=null;const mine=VIEW===DAY.v;if(mine)VIEW=DAY.prev;if(mine&&state.scen==='live')state.scen=DAY.scen;if(TPM.saved)state.tod='day';update();setMood()}
 function dayTick(dt){if(!DAY.on||!DAY.H||FX.q)return;
  // dragging: the clock keeps up with the finger, and the map follows a few times a second
  if(DAY.want!=null){DAY.acc+=dt;if(DAY.acc>=.14){DAY.acc=0;const i=DAY.want;DAY.want=null;dayShow(i)}return}
@@ -561,7 +561,10 @@ const dayClock=()=>{const t=new Date(DAY.H.t0+DAY.i*DAY.H.step),d=t.toDateString
 function vDay(){if(DAY.on&&!DAY.H)return'';const K=[['nuc','Nuclear'],['bio','Biomass'],['hyd','Hydro'],['off','Wind'],['sol','Solar'],['gas','Gas'],['ic','Imports']];
  return`<div class="tvis tday"><div class="tdayr"><button type="button" id="dayBtn"></button><b id="dayT" aria-hidden="true"></b></div><p class="tdaym" id="dayM"></p><div class="tdayc"><canvas id="dayC" role="img" aria-label="Chart of the last day: how much each source made, stacked"></canvas><input type="range" id="dayR" min="0" max="${DAY.H?DAY.H.n-1:1}" step="1" aria-label="Time of day"></div><div class="tseg tstop" role="group" aria-label="Jump to a time">${dayStops().map(([n,i],j)=>`<button type="button" id="st-${j}" data-stop="${i}">${n}</button>`).join('')}</div><ul class="tkey tpins">${K.map(([k,n])=>`<li><img src="${k==='off'?pinImg('wind',tWindCol):pinImg(k,(META[k]||TYPES[k]).c)}" alt="" width="16" height="20">${n}</li>`).join('')}</ul></div>`}
 function dayCard(){const b=$('dayBtn');if(!b||!DAY.H)return;const w=DAY.run?'Pause':DAY.done||DAY.i>=DAY.H.n-1?'Play the day':'Carry on';if(b.dataset.w!==w){b.dataset.w=w;b.innerHTML=(DAY.run?ICO_PAUSE:ICO_PLAY)+`<span>${w}</span>`;b.setAttribute('aria-label',DAY.run?'Pause the day':w==='Carry on'?'Carry on with the day':w)}
- $('dayT').textContent=dayClock();{const x=$('dayR');if(+x.value!==DAY.i)x.value=DAY.i;if(DAY.want==null){const T=tMix().filter(m=>m.k!=='oth').slice(0,3),w=T.map(m=>`${m.n} ${Math.round(m.p*100)}%`).join(', ');$('dayM').innerHTML=`Boiling the kettle: <b>${w}</b>`;x.setAttribute('aria-valuetext',`${dayClock()}. ${w}`)}for(const b of document.querySelectorAll('[data-stop]'))b.setAttribute('aria-pressed',Math.abs(b.dataset.stop-DAY.i)<=1)}const c=$('dayC');if(c.dataset.w!==String(c.offsetWidth)&&c.offsetWidth){c.dataset.w=c.offsetWidth;drawSpark(c,DAY.H)}}
+ $('dayT').textContent=dayClock();{const x=$('dayR');if(+x.value!==DAY.i)x.value=DAY.i;if(DAY.want==null){const T=tMix().filter(m=>m.k!=='oth').slice(0,3),w=T.map(m=>`${m.n} ${Math.round(m.p*100)}%`).join(', ');$('dayM').innerHTML=dayWords(w);x.setAttribute('aria-valuetext',`${dayClock()}. ${w}`)}for(const b of document.querySelectorAll('[data-stop]'))b.setAttribute('aria-pressed',Math.abs(b.dataset.stop-DAY.i)<=1)}const c=$('dayC'),cw=c.offsetWidth+document.fonts.status;if(c.dataset.w!==cw&&c.offsetWidth){c.dataset.w=cw;dayRoom();drawSpark(c,DAY.H)}}
+// the sentence above the slider always has room for its longest words, so the slider can't move under a finger as the sources change
+const dayWords=w=>`<span class="tboil">Boiling the kettle: </span><b>${w}</b>`;
+function dayRoom(){const m=$('dayM'),h=m.innerHTML;m.style.minHeight='';m.innerHTML=dayWords('Nuclear 38%, Biomass 28%, Imports 28%');const n=m.offsetHeight;m.innerHTML=h;m.style.minHeight=n+'px'}
 
 /* ---------- scene 1: the kettle ---------- */
 const KET={m:null,st:null,a:0,to:0};
@@ -758,7 +761,7 @@ function sayTick(dt){const B=tBeat();if(!B)return;
  const z=a||hot||(!LITE.on&&(tKit()||FX.V&&FX.V.camK==='gb')?tXY(atHome(...KETP)()):null);if(!SAY.on&&z){const d=SAY.z?Math.hypot(z[0]-SAY.z[0],z[1]-SAY.z[1]):9;SAY.z=[z[0],z[1]];if(d>.4)return}
  // work out the place again only if something changed or something now sits on it
  const r=SAY.p&&[SAY.p[0],SAY.p[1],SAY.p[0]+w,SAY.p[1]+h],K=[w,h,innerWidth,innerHeight,low,BEA.sel].join();
- if(!SAY.p||SAY.K!==K||sayRects().some(b=>rHit(r,b,2))){SAY.w=w;SAY.h=h;SAY.K=K;const model=FX.V.mach&&innerWidth>=900&&!tourLow();
+ if(!SAY.p||!DAY.hold&&(SAY.K!==K||sayRects().some(b=>rHit(r,b,2)))){SAY.w=w;SAY.h=h;SAY.K=K;const model=FX.V.mach&&innerWidth>=900&&!tourLow();
   SAY.p=dock?[(innerWidth-w)/2,low-h-8]:model?[16,Math.max(12,(low-h)/2)]:sayPlace(a&&a[2]?a:null,hot&&hot[2]?hot:null);SAY.e.style.transform=`translate(${SAY.p[0]}px,${SAY.p[1]}px)`}
  if(!SAY.on){sayShow(true);if(TOUR.i&&tKit())ketGlow(false);if(SAY.new&&!RM()){SAY.new=false}SAY.new=false;if(SAY.focus){SAY.focus=false;const f=SAY.fid&&(/^c-/.test(SAY.fid)?SAY.e.querySelector('[data-cty][aria-pressed=true]'):$(SAY.fid));(f||SAY.e).focus({preventScroll:true});SAY.fid=''}}
  // the line to what it's about
@@ -797,6 +800,8 @@ function tourUI(){const last=()=>TOUR.i===TOUR_STEPS.length-1&&TOUR.k===TOUR_STE
   if(b.id==='tourMore'){TOUR.more=!TOUR.more;tourText(true);{const r=SAY.r,d=SAY.rd;sayNew();SAY.r=r;SAY.rd=d}SAY.e.scrollTop=0}else if(b.id==='tourGo')tourAct();else if(b.id==='dayBtn')dayToggle();else if(b.dataset.stop)dayDrag(+b.dataset.stop,1);else if(b.id==='fqHold')HOLD.go=true;else if(b.dataset.nx)tourOn(b.dataset.nx);
   else if(b.dataset.guess){TOUR.guess=b.dataset.guess;tourNext()}else if(b.dataset.app)appPick(b.dataset.app);else if(b.dataset.src)srcPick(b.dataset.src);else if(b.dataset.lv)machSet(+b.dataset.lv);else if(b.dataset.mk){if(b.dataset.mk!==TOUR.mk){TOUR.srcS=null;TOUR.src=b.dataset.mk;machPick(b.dataset.mk);tourBeat(0,true);SAY.focus=true}}else if(b.id==='lnNext')lnNext();else if(b.id==='lnAll')lnFar(TOUR.lnFar?0:1);else if(b.dataset.cty)ctryPick(b.dataset.cty);
   else if(b.id==='townBtn'){TOUR.ask=1;tourText(true);sayNew();$('townQ').focus({preventScroll:true})}else if(b.dataset.town!==undefined)townSet(TPLACES().find(p=>p[0]===b.dataset.town)||null)});
+ // while the slider is held, its card stays where it is
+ $('tourBody').addEventListener('pointerdown',e=>{if(e.target.id==='dayR')DAY.hold=true});for(const n of['pointerup','pointercancel','blur'])addEventListener(n,()=>{DAY.hold=false});
  $('tourBody').addEventListener('input',e=>{if(e.target.id==='townQ')townFind(e.target.value);else if(e.target.id==='dayR')dayDrag(+e.target.value)});
  // the hold: a long press must not open the phone's own menu
  $('tourBody').addEventListener('pointerdown',e=>{if(e.target.closest('#fqHold'))HOLD.go=HOLD.held=true});for(const n of['pointerup','pointercancel'])addEventListener(n,()=>{HOLD.held=false});$('tourBody').addEventListener('contextmenu',e=>{if(e.target.closest('#fqHold'))e.preventDefault()});
