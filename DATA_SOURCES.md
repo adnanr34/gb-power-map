@@ -22,9 +22,15 @@ This partial register identifies inputs and assumptions. Checks on 24 December 2
 | Cleaner hours | [NESO Carbon Intensity API sample](https://api.carbonintensity.org.uk/intensity/2026-12-24T12:00Z/fw24h) returned separate forecast and actual fields. The app uses the forward 24-hour forecast in g CO₂/kWh. It omits the advice in replay, scenarios or with insufficient data. | [Endpoint](src/parts/carbon.js), [fcLoad and fcSay](src/parts/ride.js) |
 | Kitchen comparisons | [Household Electricity Survey](https://www.gov.uk/government/publications/household-electricity-survey), England 2010–11, Intertek R66141. The report supports the fridge-freezer average of 427 kWh/year. Washer and TV comparisons are rounded examples from the code, pending individual cross-checks. A 3 kW kettle running two minutes uses 0.1 kWh. Phone charging is an estimate based on 19 Wh plus losses. | [APPL and assumptions](src/parts/home.js) |
 
+## Review follow-ups · 30 December 2026
+
+- Compare direct, saved and embedded readings when opening a station and Journey chapters 1–3. [Live source selection](src/parts/live.js) distinguishes these cases. [Journey wording](src/parts/tour.js) in `tWhen()` and [station status](src/template.html) in `offNow` can say “right now” in live mode even with fallback data. Confirm on the candidate with the feed unavailable, then check recovery. Preserve separate replay times and simulation labels.
+- The v0.20.0 [site list](src/parts/data.js) adds individual capacities for paired sites using DUKES 5.11. The existing totals were retained. Verify each site's status and publication year separately. A declaration, a modelled output and a metered reading carry different meanings.
+- [Weather](src/parts/weather.js) samples 25 locations on a 15-minute refresh schedule. Record observation times separately from fetch times and the electricity replay clock. See [item 43](CREATIVE.md#weather-and-landscape) for the requested revision.
+
 ## Future Network research
 
-Start with [issue 4](https://github.com/adnanr34/gb-power-map/issues/4). No future projects or dates have been verified for this feature yet.
+Start with [issue 4](https://github.com/adnanr34/gb-power-map/issues/4). Eastern Green Link 1 and Hinkley Point C are suggested research examples. Their existing map entries do not verify future dates or status for the timeline. No future projects or dates have been verified for this feature yet.
 
 For each record capture project name, promoter, technology, region, capacity and units, stated status, delivery window, source title and URL, publication date, date checked, location precision, conflicting evidence and reviewer. Distinguish power (MW) from stored energy (MWh).
 

@@ -1,5 +1,7 @@
 # Gas stations, third group: designs and measurements
 
+**30 December 2026 update.** Published through [PR 22](https://github.com/adnanr34/gb-power-map/pull/22). The rc.7 review found two cables crossing a corner of Seabank’s yard without touching equipment. The route was retained. See [release notes](../../CHANGELOG.md). The original design and test record follows.
+
 Peterhead, Grain, Connah's Quay and Severn Power. **Status: the owner approved the pictures on 27 December 2026,** with two changes to make when they are built in: bend the drawn power lines around Connah's Quay and Severn Power, and correct Grain's capacity from 1,275 MW to 1,404 MW. **Built in for v0.20.0-rc.7,** where the measurements below were repeated: see the [changelog](../../CHANGELOG.md).
 
 ![The four designs](sheet.jpg)

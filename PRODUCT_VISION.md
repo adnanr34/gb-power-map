@@ -1,5 +1,7 @@
 # GB Power Map
 
+The published product is **What Powers the UK?** Its electricity data covers Great Britain. [The v1.0 goal](TEAM.md#v10) protects the current Journey. The [proposed successor](CREATIVE.md) and wider experiments follow v1.0.
+
 Let people explore a living miniature of Great Britain's electricity system, follow electricity home and discover how the system might change.
 
 Design first for a curious visitor on a phone. A student should be able to explain what they saw, and an electricity professional should be able to check where the figures came from.

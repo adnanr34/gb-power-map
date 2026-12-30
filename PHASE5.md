@@ -1,6 +1,6 @@
 # Phase 5 plan: infrastructure
 
-Status: **approved by the owner on 25 December 2026, starting with stage 1.** Stage 1 was published as v0.19.4. The owner brought stage 2 forward, ahead of v1.0, and chose the Marchwood design from pictures. The owner was sent a private version of the pilot, then approved it for publication as v0.19.5. The other gas stations still need their own go-ahead. The first group of four (Shoreham, Great Yarmouth, Coryton and Langage) was approved from pictures and is published: it's live in v0.20.0-rc.4. Designs for a second group (Seabank, Didcot B, Saltend and Little Barford) were approved from pictures on 26 December 2026 and are built in v0.20.0-rc.5, signed off by the owner on 27 December 2026 and published in [PR 20](https://github.com/adnanr34/gb-power-map/pull/20): see [design/gas-group-2](design/gas-group-2/README.md). Each later stage still needs the owner's go-ahead, and each release needs explicit permission to publish, as [TEAM.md](TEAM.md) says.
+**30 December 2026 · Stages 1 and 2 delivered.** The owner approved the plan on 25 December and brought gas forward. Connections shipped in v0.19.4 with shore and visibility work completed in rc.9. The owner chose Marchwood for the v0.19.5 pilot. The fourth gas group shipped in rc.8. See the [release log](CHANGELOG.md) for approvals and tests. Stage 3 follows v1.0 subject to the [release workflow](TEAM.md).
 
 ## The goal
 Every piece of Britain's electricity system on the map looks like what it is, sits in its landscape and visibly joins the grid.
@@ -10,7 +10,7 @@ Someone should be able to look at a station and say what kind it is without read
 ## Where we are
 | | On the map | Drawn to the Pembroke standard |
 |---|---|---|
-| Gas | 22 | 11: Pembroke, Staythorpe, Marchwood, Shoreham, Great Yarmouth, Coryton, Langage, Seabank, Didcot B, Saltend, Little Barford |
+| Gas | 22 | All 22 entries covered by the family rollout, including grouped sites. See stage 2 for the sequence. |
 | Nuclear | 5 | none; Sizewell B and Hinkley Point C have their own earlier models |
 | Biomass | 2 | none; Drax has its own earlier model |
 | Hydro and pumped storage | 12 | none; Dinorwig has its own earlier model |
@@ -21,7 +21,9 @@ Someone should be able to look at a station and say what kind it is without read
 | Solar farms | 8 | none |
 | Closed coal | 6 | none |
 
-Measured on v0.19.3:
+### Before stage 1
+
+Historical observations on v0.19.3, retained for regression comparisons
 - All 104 overhead lines start and finish at a substation.
 - **78 working sites have no link drawn to the grid:** every gas, nuclear, biomass, hydro, battery, onshore wind and solar site. Only offshore wind farms and undersea links have a cable.
 - From some angles, lines end in the air above a substation and don't meet its equipment.
@@ -34,7 +36,7 @@ Measured on v0.19.3:
 
 ## The stages
 
-### Stage 1. Everything joins up (recommended next, before v1.0)
+### Stage 1. Everything joins up (delivered, original brief)
 Roadmap items 42 and 66. The v1.0 goal needs both.
 - Draw a short connection from each of the 78 sites to its substation. Wind and solar entries that stand for many farms get one line, described as illustrative.
 - Bring line ends down onto the substation's equipment, and give substations a clearer shape.
@@ -43,11 +45,10 @@ Roadmap items 42 and 66. The v1.0 goal needs both.
 
 **Done when:** the test finds no gaps, and the owner can follow a line from any working station to the grid. The map must not feel crowded again: compare it with v0.19.3 from the same camera positions.
 
-### Stage 2. The gas family (after v1.0)
+### Stage 2. The gas family (delivered before v1.0)
 - **Done so far:** Marchwood, then a first group of four, built from layouts in `gassites.js`. A [second group of four](design/gas-group-2/README.md) followed in v0.20.0-rc.5, and a [third](design/gas-group-3/README.md) followed in v0.20.0-rc.7. The [last seven](design/gas-group-4/README.md) followed in v0.20.0-rc.8, two stations side by side on each plot. That completes the ordinary gas stations.
-- Build a kit from what Pembroke and Staythorpe taught us, with about three layouts for large, medium and small stations.
-- Pilot one ordinary station, then apply the kit to the remaining 20.
-- Include the "more solid, less like plastic" trial (item 112) in the pilot, shown as before-and-after pictures.
+- Pembroke, Staythorpe and Marchwood were followed by groups of 4, 4, 4 and 7. The first group shipped in [PR 18](https://github.com/adnanr34/gb-power-map/pull/18). The last seven entries represent clusters. Keep the individual capacity explanations and illustrative boundaries.
+- The original plan proposed a large, medium and small kit. Review the delivered layouts against item 112’s material comparison before calling that separate trial complete. No repeat rollout is scheduled.
 
 **Why second:** it's the largest family of station models, and the two best models already belong to it.
 
@@ -86,9 +87,8 @@ Agreed with the owner on 26 December 2026, after Langage's ground covered part o
 6. **Publish:** only after the owner says so. Then check the live site and record the lessons.
 
 ## Limits to hold
-These are proposals for the owner to approve with the plan.
-- **Usual map view:** stays at about 2.0 million triangles. A family that adds more must save it elsewhere.
-- **Page size:** no more than about 40 KB (compressed) added per family.
+The [current A3 phone limits](ROADMAP.md) govern every family. The original 2 million triangle estimate and 40 KB compressed allowance per family predate those limits. At v0.20.0 the measured initial download was 1,462 of 1,500 KB. Check the combined download, memory, draw calls, shadows, model swap and first zoom before rollout.
+
 - **Detail:** loads only when someone flies close, and is lighter on phones.
 - **Size:** follows capacity, never live output. Only steam, turbines, lights and flow follow live data.
 - **Always protected:** the journey, search, selecting, accessibility, the 2D map, fuel colours and night lights.
@@ -96,8 +96,8 @@ These are proposals for the owner to approve with the plan.
 ## What could go wrong
 | Risk | What we do |
 |---|---|
-| Phones slow down | The owner tries private versions on a Google Pixel 8 Pro and a Samsung Galaxy S23 Ultra. Older phones won't be checked |
-| 78 new connections bring the clutter back | Keep them short and thin, and hide them when zoomed out if needed |
+| Phones slow down | Record hardware and timings separately. The latest release has one phone report. A second phone and physical older-phone results are missing. |
+| Connections crowd the map | Keep them short and thin, and hide them when zoomed out if needed |
 | A connection looks like a surveyed route | Say in the station's details that it is illustrative |
 | Stations in a family all look the same | Vary the layout, size and direction, and draw the famous ones individually |
 | Work clashes with ChatGPT's interface work | See below |
@@ -105,10 +105,8 @@ These are proposals for the owner to approve with the plan.
 ## Who does what
 - **Claude Code:** everything drawn on the map in this plan, and its tests.
 - **ChatGPT:** the interface and the journey, including pins and selecting (items 41 and 64).
-- **Shared:** v0.20.0 currently holds both stage 1 and the selecting work. This plan suggests two separate releases, so neither waits for the other.
-- **Not in this plan:** wider landscape, vegetation, weather and seasons (Phase 6), and future projects (issue 4).
+- **Shared:** protect selection, item 116, line joins and camera transitions as models change. Coordinate hydro with [Phase 6](CREATIVE.md#weather-and-landscape). Future projects remain separate under issue 4.
 
-## The owner's decisions
-1. Approve stage 1 as the next piece of work.
-2. Keep stages 2 to 6 after v1.0, as the roadmap says, or bring one forward.
-3. At each stage: approve the look, the private version and publishing.
+## Remaining owner decisions
+
+For each later family agree the look, private pilot and rollout. Obtain explicit publication permission for each exact candidate. Preserve the final stage 7 scale comparison.

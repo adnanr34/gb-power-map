@@ -1,5 +1,7 @@
 # Gas stations, fourth and last group: designs and measurements
 
+**30 December 2026 update.** Published through [PR 23](https://github.com/adnanr34/gb-power-map/pull/23). This completed the ordinary gas rollout. v0.20.0 added individual capacities for paired sites while retaining their totals. See [release notes](../../CHANGELOG.md). The original design and test record follows.
+
 Damhead Creek & Medway, Keadby 1 & 2, South Humber, West Burton & Cottam, Rye House & Enfield, Rocksavage & Carrington, and Spalding & Sutton Bridge. **Status: built for v0.20.0-rc.8.** On 28 December 2026 the owner asked for this work to run overnight without their input, so the design choices below were made without them. They signed the result off later that day.
 
 ![The seven designs](sheet.jpg)

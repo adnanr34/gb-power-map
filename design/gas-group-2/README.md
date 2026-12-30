@@ -1,5 +1,7 @@
 # Gas stations, second group: designs and measurements
 
+**30 December 2026 update.** Published through [PR 20](https://github.com/adnanr34/gb-power-map/pull/20). Seabank’s capacity was subsequently corrected to 1,205 MW in rc.8. Check C was completed on the final v0.20.0 release. See [release notes](../../CHANGELOG.md). The original design and test record follows.
+
 Seabank, Didcot B, Saltend and Little Barford. **Status: the owner approved the pictures on 26 December 2026,** including Didcot B's round chimneys and Little Barford's estimated 64 m height. They are built into the map in v0.20.0-rc.5 ([PR 20](https://github.com/adnanr34/gb-power-map/pull/20), signed off by the owner on 27 December 2026): the parts are in `src/parts/gaskit.js` and the layouts in `src/parts/gassites.js`.
 
 ![The four designs](sheet.jpg)
