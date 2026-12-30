@@ -9,7 +9,7 @@ const {chromium}=require('playwright');const fs=require('fs'),path=require('path
 const BUDGET={opening:[1800,3500,420,720],station:[2200,4500,420,720],models:115,download:1500};
 const COUNT=()=>{const g=window.__gl={d:0,t:0},P=WebGL2RenderingContext.prototype;for(const n of['drawElements','drawArrays','drawElementsInstanced','drawArraysInstanced'])P[n]=function(...a){g.d++;if(a[0]===4)g.t+=(n.startsWith('drawE')?a[1]:a[2])/3*(n.endsWith('Instanced')?a[a.length-1]:1)}};
 let fails=0;const ok=(n,c,x='')=>{if(!c)fails++;console.log(c?'ok  ':'FAIL',n,x)},errs=[];
-async function open(b){const p=await(await b.newContext({viewport:{width:448,height:900},deviceScaleFactor:3,isMobile:true,hasTouch:true})).newPage();p.on('pageerror',e=>errs.push(e.message));
+async function open(b){const p=await(await b.newContext({viewport:process.env.SIDE?{width:900,height:448}:{width:448,height:900},deviceScaleFactor:3,isMobile:true,hasTouch:true})).newPage();p.on('pageerror',e=>errs.push(e.message));
  await p.addInitScript(()=>{localStorage.setItem('gbmap.liteAsked','1');localStorage.setItem('gbmap.hint','1')});await p.addInitScript(COUNT);
  for(const[g,f]of[['three.min.js','build/three.min.js'],['OrbitControls.js','examples/js/controls/OrbitControls.js']])await p.route('**/'+g,r=>r.fulfill({body:fs.readFileSync(__dirname+'/node_modules/three/'+f),contentType:'text/javascript'}));
  for(const h of['data.elexon.co.uk','api.open-meteo.com','api.carbonintensity.org.uk','raw.githubusercontent.com','fonts.googleapis.com','fonts.gstatic.com'])await p.route('**/'+h+'/**',r=>r.abort());

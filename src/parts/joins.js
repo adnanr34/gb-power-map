@@ -22,7 +22,7 @@ function joinStart(s,n){const near=L=>L.reduce((b,p)=>Math.hypot(p[0]-n.x,p[1]-n
 function joinGantry(s,x,z,yaw){const y=Math.max(groundY(x,z),s.group.position.y+.02),P=[],k=SIZE.sub;
  for(const u of[-.13,.13])P.push(new THREE.BoxGeometry(.018,.3,.018).translate(u,.14,0),new THREE.BoxGeometry(.03,.02,.03).translate(u,.01,0));
  P.push(new THREE.BoxGeometry(.3,.018,.018).translate(0,.29,0),new THREE.BoxGeometry(.28,.008,.008).translate(0,.25,0));
- const g=merge(P);s.group.updateMatrixWorld(true);const o=mesh(g,SM.steel,0,0,0);o.position.copy(s.group.worldToLocal(new THREE.Vector3(x,y,z)));o.rotation.y=yaw-s.group.rotation.y;o.scale.setScalar(k);s.group.add(o);
+ const g=merge(P);s.group.updateMatrixWorld(true);const o=mesh(g,SM.steel,0,0,0);o.position.copy(s.group.worldToLocal(new THREE.Vector3(x,y,z)));o.rotation.y=yaw-s.group.rotation.y;o.scale.setScalar(k);o.name='gantry';s.group.add(o);
  JOIN_Y.set(jKey(x,z),y+SUB_H)}
 function joinSites(){for(const s of SITES){if(s.parts||s.status==='closed')continue;const n=NI[s.n],[x,z]=joinStart(s,n),own={site:s,join:1};
  if(JOIN_OH.has(s.t)){joinGantry(s,x,z,Math.atan2(n.x-x,n.z-z));s.parts=route([[x,z],[n.x,n.z]],'oh',.03,2,own);s.parts.forEach(p=>p.col.setHex(0xfff0c8))}

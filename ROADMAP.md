@@ -63,7 +63,7 @@ The team in `TEAM.md` looks after this plan: it says what counts as a release, h
 |---|---|---|
 | **v0.19.1 published** | Pembroke Model B | Shared gas changes excluded. See [release evidence](HANDOVER.md#verified-starting-point). |
 | **v0.20.0 Easy to explore** (published 2026-12-30) | Select what you meant to, and see every line | 41, 64, 66, 42, a loading test on a slow connection, and any reported obstacles |
-| **v0.20.1 See what you picked** (next) | Whatever you select is clearly marked, close up and from far out | 116 |
+| **v0.20.1 See what you picked** (built, waiting for the owner; not published) | Whatever you select is clearly marked, close up and from far out | 116 |
 | **v1.0.0** | The v1.0 goal in `TEAM.md` is met | Nothing new: checks A, B and C all pass on one version |
 
 ### After v1.0
@@ -470,8 +470,8 @@ Check C was done for v0.20.0 and is next due with v1.0.0.
    - Dropped after the design review: 65, the trial of labels that expand into the details
    - [x] 66. (built in v0.20.0-rc.9) Underground and subsea cables are hard to see: make them brighter and thicker in all three art styles, by day and night, and check them for colour-blind visitors
 
-   **v0.20.1: See what you picked** (an improvement; owner's request, 2026-12-30, after trying v0.20.0). Testing: A in full with extra focus on speed; B in full for the curious-adult, older-phone, keyboard and colour-blind visitors, a quick look for the others. **Suggested model: Opus** (a new drawing step over every kind of model). Planned at the owner's request; not started.
-   - [ ] 116. A gold outline round whatever is selected, in place of the yellow ring. Today the ring disappears close up, and a selected line has no highlight at all, only its MW label. The owner was shown three options as pictures (outline, outline with a gold tint, outline with the rest of the map dimmed) and asked for the outline.
+   **v0.20.1: See what you picked** (an improvement; owner's request, 2026-12-30, after trying v0.20.0). Testing: A in full with extra focus on speed; B in full for the curious-adult, older-phone, keyboard and colour-blind visitors, a quick look for the others. **Suggested model: Opus** (a new drawing step over every kind of model). Built as a private candidate on 2026-12-30; not published. The [changelog](CHANGELOG.md) has what was built, its cost and its checks. The notes below are the plan as approved.
+   - [ ] 116. (built in the v0.20.1 candidate; tick when published) A gold outline round whatever is selected, in place of the yellow ring. Today the ring disappears close up, and a selected line has no highlight at all, only its MW label. The owner was shown three options as pictures (outline, outline with a gold tint, outline with the rest of the map dimmed) and asked for the outline.
       - Look: a thin gold line with a faint dark edge round the main buildings, which keep their own colours. Leave out low clutter such as trees, pipework and yard gantries. It must also show for closed stations, in all three art styles, by day and night, and for colour-blind visitors
       - Covers stations, wind farms, solar, batteries, interconnectors, substations, lines and cables. Towns need a mark of their own, and the 2D map a matching style
       - How the trial did it: on selection, copy the chosen model's triangles once out of the joined station meshes (by the footprint in `siteLayout`, only from its own type's meshes). Each frame, draw them flat into a small mask, then draw the edge of that mask over the finished picture, only in the part of the screen the model covers

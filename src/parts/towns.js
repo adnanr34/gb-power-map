@@ -17,7 +17,7 @@ function buildCities(){const H=[],T=[];
    const rot=grid+(rnd()<.8?0:Math.PI/2)+(rnd()-.5)*.15;
    if(w>=1.5&&i<n*.22){const h=Z*(.5+rnd()*.6*Math.min(w/3,1.6))*.55;T.push([px,t.top,pz,Z*(.17+rnd()*.05),h,Z*(.15+rnd()*.04),rot])}
    else{const hw=Z*(.14+rnd()*.06),h=Z*(.22+rnd()*.12)*.6;H.push([px,t.top,pz,hw,h,Z*(.13+rnd()*.04),rot,i])}}
-  occ(x,z,r0+sp*.8*Math.sqrt(n)+.2*Z);c.x=x;c.z=z;c.top=Math.max(groundY(x,z)+(.55+Math.min(w,4)*.3)*Z,y0+.5*R/.5)}
+  occ(x,z,r0+sp*.8*Math.sqrt(n)+.2*Z);c.x=x;c.z=z;c.r=r0+sp*.8*Math.sqrt(n);c.top=Math.max(groundY(x,z)+(.55+Math.min(w,4)*.3)*Z,y0+.5*R/.5)}
  finishPlazas();
  const gable=new THREE.ExtrudeGeometry(new THREE.Shape([new THREE.Vector2(-.58,0),new THREE.Vector2(.58,0),new THREE.Vector2(0,.5)]),{depth:1.1,bevelEnabled:false}).translate(0,0,-.55);
  const I=(g,mt,n,sh=true)=>{const im=new THREE.InstancedMesh(g,mt,n);im.castShadow=sh;im.receiveShadow=true;scene.add(im);return im};

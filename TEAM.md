@@ -122,6 +122,12 @@ The owner gets the result in the plain-English summary, with any changes to the 
 - The owner confirmed the published Pembroke map works. Physical-device benchmarking remains outstanding.
 - Keep routine testing and fixes with one builder. Reserve independent review for the risks above. The meetings below record earlier practice.
 
+### v0.20.1 candidate (30 December 2026)
+
+- **Goal:** whatever you select is clearly marked, close up and from far out (item 116). The owner chose the look and authorised a private build. Publishing needs their separate yes.
+- Four suspected faults were tested on v0.20.0 before anything was changed. Three were real and are fixed in the candidate: old figures called "right now" in the journey and on cards, and a tap on a substation opening the station beside it. The fourth, shadow budgets sideways, no longer happens at stations.
+- Next: the owner's review, then v1.0.0 with checks A, B and C on one version.
+
 ### After v0.20.0 (30 December 2026)
 
 - It met its goal: none of 201 taps and clicks picked the wrong place, and lines now have symbols of their own.

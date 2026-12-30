@@ -1,6 +1,6 @@
 # Phase 5 plan: infrastructure
 
-Status: **approved by the owner on 25 December 2026, starting with stage 1.** Stage 1 was published as v0.19.4. The owner brought stage 2 forward, ahead of v1.0, and chose the Marchwood design from pictures. The owner was sent a private version of the pilot, then approved it for publication as v0.19.5. The other gas stations still need their own go-ahead. The first group of four (Shoreham, Great Yarmouth, Coryton and Langage) was approved from pictures and is published: it's live in v0.20.0-rc.4. Designs for a second group (Seabank, Didcot B, Saltend and Little Barford) were approved from pictures on 26 December 2026 and are built in v0.20.0-rc.5, signed off by the owner on 27 December 2026 and published in [PR 20](https://github.com/adnanr34/gb-power-map/pull/20): see [design/gas-group-2](design/gas-group-2/README.md). Each later stage still needs the owner's go-ahead, and each release needs explicit permission to publish, as [TEAM.md](TEAM.md) says.
+Status: **approved by the owner on 25 December 2026, starting with stage 1.** Stage 1 was published as v0.19.4. The owner brought stage 2 forward, ahead of v1.0, and chose the Marchwood design from pictures. The owner was sent a private version of the pilot, then approved it for publication as v0.19.5. The first group of four (Shoreham, Great Yarmouth, Coryton and Langage) was approved from pictures and is published: it's live in v0.20.0-rc.4. Designs for a second group (Seabank, Didcot B, Saltend and Little Barford) were approved from pictures on 26 December 2026 and are built in v0.20.0-rc.5, signed off by the owner on 27 December 2026 and published in [PR 20](https://github.com/adnanr34/gb-power-map/pull/20): see [design/gas-group-2](design/gas-group-2/README.md). Two more groups followed, in v0.20.0-rc.7 and rc.8, so **all the ordinary gas stations are redrawn and live in v0.20.0**. Stages 3 to 7 haven't started and stay after v1.0. Each later stage still needs the owner's go-ahead, and each release needs explicit permission to publish, as [TEAM.md](TEAM.md) says.
 
 ## The goal
 Every piece of Britain's electricity system on the map looks like what it is, sits in its landscape and visibly joins the grid.
@@ -34,7 +34,7 @@ Measured on v0.19.3:
 
 ## The stages
 
-### Stage 1. Everything joins up (recommended next, before v1.0)
+### Stage 1. Everything joins up (done: v0.19.4 and v0.20.0)
 Roadmap items 42 and 66. The v1.0 goal needs both.
 - Draw a short connection from each of the 78 sites to its substation. Wind and solar entries that stand for many farms get one line, described as illustrative.
 - Bring line ends down onto the substation's equipment, and give substations a clearer shape.
@@ -43,7 +43,7 @@ Roadmap items 42 and 66. The v1.0 goal needs both.
 
 **Done when:** the test finds no gaps, and the owner can follow a line from any working station to the grid. The map must not feel crowded again: compare it with v0.19.3 from the same camera positions.
 
-### Stage 2. The gas family (after v1.0)
+### Stage 2. The gas family (done: v0.19.5 to v0.20.0-rc.8)
 - **Done so far:** Marchwood, then a first group of four, built from layouts in `gassites.js`. A [second group of four](design/gas-group-2/README.md) followed in v0.20.0-rc.5, and a [third](design/gas-group-3/README.md) followed in v0.20.0-rc.7. The [last seven](design/gas-group-4/README.md) followed in v0.20.0-rc.8, two stations side by side on each plot. That completes the ordinary gas stations.
 - Build a kit from what Pembroke and Staythorpe taught us, with about three layouts for large, medium and small stations.
 - Pilot one ordinary station, then apply the kit to the remaining 20.
@@ -105,7 +105,7 @@ These are proposals for the owner to approve with the plan.
 ## Who does what
 - **Claude Code:** everything drawn on the map in this plan, and its tests.
 - **ChatGPT:** the interface and the journey, including pins and selecting (items 41 and 64).
-- **Shared:** v0.20.0 currently holds both stage 1 and the selecting work. This plan suggests two separate releases, so neither waits for the other.
+- **Shared:** stage 1 went out in v0.19.4 and the selecting work (41 and 64) in v0.20.0.
 - **Not in this plan:** wider landscape, vegetation, weather and seasons (Phase 6), and future projects (issue 4).
 
 ## The owner's decisions

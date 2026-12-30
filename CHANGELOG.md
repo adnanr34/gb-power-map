@@ -4,6 +4,21 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the main menu and About panel follows the latest numbered release.
 
+## v0.20.1 · See what you picked · private candidate, built 30 December 2026, not published
+
+Built on v0.20.0. No power flow, station position, capacity, interface layout or journey step changes. The owner chose the look from pictures (a thin gold outline, no tint, nothing dimmed) and authorised a private build.
+
+- **Whatever you select has a gold outline** with a thin dark edge, in place of the yellow ring that vanished close up. It works for stations of every kind (closed and unfinished ones too), wind farms, solar, batteries, interconnectors, substations, lines, cables, towns and searched places, in all three art styles, by day and night. The thing keeps its own colours.
+- **It follows what's really drawn.** Turbine blades and their outline turn together. Lines and cables are outlined along their route, and an interconnector together with its cable. When a detailed station replaces the plain one, the outline changes with it. Trees, fences, pipes, cranes and yard equipment are left out.
+- **From far away** a wind farm has one line round the whole farm, and small things have a small circle that the outline grows out of as you get closer.
+- **The 2D map matches:** the same gold line and dark edge. Towns, substations and searched places are marked there for the first time.
+- **Fixed: old figures called "right now".** When the live service can't be reached, the map shows saved figures. If they were an hour old or more, the top card already said "was", but the journey still said "right now", and cards said "Not running right now", "Output now", "Flow now" and "Demand now". They now give the time, such as "at 14:30".
+- **Fixed: a tap on a substation could open the station beside it.** With the pins off, tapping each of the 83 substations from eight sides picked the right one 471 times in 664 on v0.20.0, and never at Kergord or Neilston. It's now 639. In the other 25 a neighbouring building stands in front.
+- **What the outline costs** (phone-sized picture, test computer): nothing until something is selected. Then 4 to 21 more drawing steps and 1,000 to 35,000 more shapes a frame while the view moves, and one step when it's still. Selecting takes 16 ms at most, on top of the card. It uses about 2.4 MB of working pictures.
+- **Speed limits, all met:** the opening view (1.62 million shapes, 1.80 with shadows), close up (at most 0.64 and 2.80) and models (108 MB) are the same as v0.20.0. The page to download is 1,471 KB, 9 more (limit 1,500). The longest pause on a first zoom is 57 ms (limit 100), and 105 ms with the processor slowed four times (limit 250). These are from a test computer that draws in software. No phone readings yet.
+- **Known and left alone:** with a phone held sideways, the opening view draws 1.83 million shapes against a limit of 1.80, as v0.20.0 does. No station measured goes over its limit sideways any more.
+- **Checks:** the full run and the six simulated visitors are still to be recorded here.
+
 ## v0.20.0 · Easy to explore · 30 December 2026 · [PR 26](https://github.com/adnanr34/gb-power-map/pull/26)
 
 Built on rc.12. No power flow, station position, capacity or journey word or step changes. The owner chose the three pin designs from mock-ups and signed the release off on 30 December 2026.

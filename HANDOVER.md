@@ -4,7 +4,7 @@ Follow the owner’s current task and [TEAM workflow](TEAM.md#release-workflow).
 
 ## Next Session Brief
 
-**Phase 1 accepted · What Powers the UK? · v0.20.0-rc.2**
+**What Powers the UK? · v0.20.0 is live · v0.20.1 is a private candidate · next formal release v1.0.0**
 
 Act as Product Development Lead and Creative Director. Use plain English with the Product Owner. Challenge assumptions and explain your recommendation. The goal is an explorable miniature electricity system where the map remains central.
 
@@ -34,7 +34,8 @@ Read [TEAM](TEAM.md), [ROADMAP](ROADMAP.md), [AGENTS](AGENTS.md), [CLAUDE](CLAUD
 - **v0.20.0** ([PR 26](https://github.com/adnanr34/gb-power-map/pull/26)) is built on rc.12. The owner signed it off on 30 December 2026 after trying it on a phone. The owner chose the three pin designs from mock-ups: places before lines, a pylon and joined dots for lines and cables, and pins 14 to 34 dots wide by live output.
 - The five small faults, named here because no earlier record did: the search list ran off short, wide screens; closed stations came above working ones in search; a station at rest read "0 MW declared"; paired stations didn't list each capacity; and journey scenes 2 and 6 could scroll on a phone.
 - The slow-connection test found three more, all fixed: a fonts service that never answers left the page blank; if the 3D software failed, the loading screen stayed for ever; and if Elexon never answered, the map kept its built-in figures. The [changelog](CHANGELOG.md) has the results.
-- **Next: v0.20.1**, a gold outline round whatever is selected ([ROADMAP](ROADMAP.md) item 116). The owner asked for it to be planned. It isn't started. Then v1.0.0.
+- **Next: v0.20.1**, a gold outline round whatever is selected ([ROADMAP](ROADMAP.md) item 116). The owner authorised building and testing it privately on 30 December 2026. It's a local candidate waiting for the owner's review: nothing is pushed, merged or published. After it comes a final check-over, then v1.0.0, with checks A, B and C on one version. Larger work waits until after v1.0.
+- **Known and left for the owner:** held sideways, the opening view draws 1.83 million shapes on v0.20.0 and v0.20.1 alike (limit 1.80, set for a phone held upright). No station goes over its limit held sideways any more.
 
 ### Separate open work
 
@@ -53,7 +54,7 @@ The owner chose Claude’s **Model B** blind as the visual benchmark only. Prese
 
 - **Claude Code leads phases 5 and 6**, infrastructure, landscape and environment, from the latest main. Staythorpe (v0.19.2), smaller models (v0.19.3), grid connections (v0.19.4) and Marchwood on its waterfront (v0.19.5) are published. Shoreham, Great Yarmouth, Coryton and Langage follow in v0.20.0-rc.3 ([PR 18](https://github.com/adnanr34/gb-power-map/pull/18)); Seabank, Didcot B, Saltend and Little Barford follow in v0.20.0-rc.5 ([PR 20](https://github.com/adnanr34/gb-power-map/pull/20)); Peterhead, Grain, Connah's Quay and Severn Power follow in v0.20.0-rc.7 ([PR 22](https://github.com/adnanr34/gb-power-map/pull/22)), signed off by the owner on a Pixel 8 Pro on 28 December 2026 and not yet tried on the Galaxy S23 Ultra. The last 7 ordinary gas stations follow in v0.20.0-rc.8 ([PR 23](https://github.com/adnanr34/gb-power-map/pull/23)), signed off by the owner on 28 December 2026 and not yet tried on a real phone. Smooth zooming on phones follows in v0.20.0-rc.6 ([PR 21](https://github.com/adnanr34/gb-power-map/pull/21)), signed off by the owner on a Pixel 8 Pro on 27 December 2026 and not yet tried on the Galaxy S23 Ultra. Two journey texts scroll slightly with some data, in the live version too (see the changelog). Seabank's capacity is corrected to 1,205 MW in v0.20.0-rc.8. Its phone budget has room again in drawing steps, but the page to download is 1,443 of 1,500 KB. **Phone speed comes first** ([budget](ROADMAP.md), A3), and new stations must fit it. Small-screen, panel and accessibility fixes to the shared interface follow in v0.20.0-rc.4 ([PR 19](https://github.com/adnanr34/gb-power-map/pull/19)), which lists them for ChatGPT. [PHASE5](PHASE5.md) gives the order. Avoid unrelated interface changes, tell the owner about any change that affects the shared interface or camera, and get approval before publishing.
 - **ChatGPT leads the interface and journey.** Treat 80% map visibility as an aim. Preserve accessibility, search, selection, live controls and 2D. Keep changes separate from Claude’s model work.
-- Protect the existing v1.0 commitments. Outside feedback is optional for all releases. Prioritise the owner’s experience, address observed obstacles, aim for at least 90% correct taps and clicks and verify connected, visible lines. Run the scheduled v0.20.0 audit. Preserve the six simulated perspectives, the backlog and checks A–C.
+- Protect the existing v1.0 commitments. Outside feedback is optional for all releases. Prioritise the owner’s experience, address observed obstacles, aim for at least 90% correct taps and clicks and verify connected, visible lines. The v0.20.0 audit (check C) is done; the next is due with v1.0.0. Preserve the six simulated perspectives, the backlog and checks A–C.
 
 ### Planning deliverable and stopping point
 

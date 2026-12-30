@@ -50,9 +50,14 @@ function liveDispatch(){
  state.demand=Math.round(R.demand/500)/2;
 }
 const ukTime=(iso,date)=>new Date(iso).toLocaleString('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',...(date?{day:'numeric',month:'short'}:{})});
+// Are the figures on the map from an earlier time? Either a replay, or saved ones an hour old or more. Then nothing may say "now"
+const isPast=()=>state.scen==='live'&&!!(VIEW||LIVE&&(Date.now()-new Date(LIVE.at))/6e4>=60);
+// 14:30, or 14:30 on 28 December when it isn't today
+const dataAt=()=>{const at=(VIEW||LIVE).at,D=t=>new Date(t).toLocaleDateString('en-GB',{timeZone:'Europe/London',day:'numeric',month:'long'});return ukTime(at)+(VIEW||D(at)===D(Date.now())?'':' on '+D(at))};
+const asOf=w=>isPast()?`${w} at ${dataAt()}`:w+' now';
 // the top card's one live sentence: "At 21:15, wind is supplying 37% of Britain's power."
 function headline(top,pc){const s=`<b>${top}</b>`,tail=` ${pc}% of Britain’s power.`;if(state.scen!=='live')return`${esc(SCEN[state.scen].label)}: ${s} supplies${tail}`;
- const at=(VIEW||LIVE).at,today=new Date(at).toDateString()===new Date().toDateString(),old=VIEW||(Date.now()-new Date(at))/6e4>=60;
+ const at=(VIEW||LIVE).at,today=new Date(at).toDateString()===new Date().toDateString(),old=isPast();
  return`${today?`At ${ukTime(at)}`:`On ${new Date(at).toLocaleDateString('en-GB',{timeZone:'Europe/London',day:'numeric',month:'long'})} at ${ukTime(at)}`}, ${s} ${old?'was':'is'} supplying${tail}`}
 // the line under it only appears when there's something to say: a replay, or figures that aren't live
 function liveStatus(){const el=$('live');if(state.scen!=='live'){el.hidden=true;return}el.hidden=false;

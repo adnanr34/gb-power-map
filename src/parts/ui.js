@@ -516,6 +516,8 @@ function guardMenu(e,t0,at){
 function adaptiveTap(e){
  const items=pinChoices(e.clientX,e.clientY,e.pointerType!=='mouse');
  if(!items.length)return false;
+ // a tap on a substation's own yard, clear of the painted pins, is for the substation
+ if(!LITE.on&&!groups.some(g=>pinDistance(g,e.clientX,e.clientY)<=g.size/2+4)&&pick(e.clientX,e.clientY,0)?.node)return false;
  openPins(items);
  if(items.length>1)guardMenu(e,performance.now(),items[0].at);
  return true;

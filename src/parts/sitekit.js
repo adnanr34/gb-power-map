@@ -197,7 +197,7 @@ function siteKit(land,solids){
   async bake(){
    // make the shapes that were only noted down (see `later`), in their order
    later=false;const asked=list.splice(0);
-   for(const e of asked){if(e[0]){list.push(e);continue}const a=list.length;e[1]();for(const m of e.turns)for(let i=a;i<list.length;i++)list[i][0].applyMatrix4(m);if(performance.now()>=STEP.end)await stepRest()}
+   for(const e of asked){if(e[0]){list.push(e);continue}const a=list.length;e[1]();if(e.small)for(let i=a;i<list.length;i++)list[i][3]=1;for(const m of e.turns)for(let i=a;i<list.length;i++)list[i][0].applyMatrix4(m);if(performance.now()>=STEP.end)await stepRest()}
    // Keep shared vertices within each part. Separate parts retain their own
    // normals, colours and paint finishes even where their edges coincide.
    let n=0,indices=0;
@@ -207,17 +207,20 @@ function siteKit(land,solids){
    }
    const Index=n<65536?Uint16Array:Uint32Array,ix=new Index(indices);
    const pos=new Float32Array(n*3),nor=new Float32Array(n*3),col=new Uint8Array(n*3),kind=new Uint8Array(n);// finishes go up to 6 in steps of 1/40
-   let o=0,next=0,part=0;
-   for(const[g,c,k]of list){
+   let o=0,next=0,part=0;const main=[];
+   for(const[g,c,k,small]of list){
+    const from=next;
     if(!(++part&7))await stepRest();
     const p=g.attributes.position.array,m=g.attributes.normal.array,cnt=p.length/3;
     const tint=.985+.03*siteRnd(next*.01);
     // only the shapes within reach of this part (190) can shade it
-    let by=solids;
-    if(k>=0&&k<4){let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9,y0=1e9;for(let i=0;i<p.length;i+=3){if(p[i]<x0)x0=p[i];if(p[i]>x1)x1=p[i];if(p[i+1]<y0)y0=p[i+1];if(p[i+2]<z0)z0=p[i+2];if(p[i+2]>z1)z1=p[i+2]}
-     by=solids.filter(([bx,bz,w,d,h])=>{const dx=Math.max(bx-w/2-x1,x0-bx-w/2,0),dz=Math.max(bz-d/2-z1,z0-bz-d/2,0),dy=Math.max(y0-h,0);return dx*dx+dy*dy+dz*dz<=190.01**2})}
+    let by=solids,big=false;
+    if(k>=0){let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9,y0=1e9,y1=-1e9;for(let i=0;i<p.length;i+=3){if(p[i]<x0)x0=p[i];if(p[i]>x1)x1=p[i];if(p[i+1]<y0)y0=p[i+1];if(p[i+1]>y1)y1=p[i+1];if(p[i+2]<z0)z0=p[i+2];if(p[i+2]>z1)z1=p[i+2]}
+     big=!small&&olMain((x1-x0)/1e3,(y1-y0)/1e3,(z1-z0)/1e3,y1/1e3);
+     if(k<4)by=solids.filter(([bx,bz,w,d,h])=>{const dx=Math.max(bx-w/2-x1,x0-bx-w/2,0),dz=Math.max(bz-d/2-z1,z0-bz-d/2,0),dy=Math.max(y0-h,0);return dx*dx+dy*dy+dz*dz<=190.01**2})}
     if(g.index){for(const index of g.index.array)ix[next++]=o+index}
     else{for(let i=0;i<cnt;i++)ix[next++]=o+i}
+    if(big){if(main[main.length-1]===from)main[main.length-1]=next;else main.push(from,next)}
     pos.set(p,o*3);nor.set(m,o*3);kind.fill(Math.round(40*Math.max(0,k)),o,o+cnt);
     for(let i=0;i<cnt;i++){const j=i*3,x=p[j],y=p[j+1],z=p[j+2],nx=m[j],ny=m[j+1],nz=m[j+2];let a=1;
      if(k===-1)a=.76+.3*Math.max(-.6,ny);
@@ -228,11 +231,12 @@ function siteKit(land,solids){
      col[base+1]=Math.min(255,shade*c.g);
      col[base+2]=Math.min(255,shade*c.b)}
     o+=cnt}
-   const G=new T.BufferGeometry();G.setIndex(new T.BufferAttribute(ix,1));G.setAttribute('position',new T.BufferAttribute(pos,3));G.setAttribute('normal',new T.BufferAttribute(nor,3));G.setAttribute('color',new T.BufferAttribute(col,3,true));G.setAttribute('kind',new T.BufferAttribute(kind,1));return G},
+   const G=new T.BufferGeometry();G.setIndex(new T.BufferAttribute(ix,1));G.setAttribute('position',new T.BufferAttribute(pos,3));G.setAttribute('normal',new T.BufferAttribute(nor,3));G.setAttribute('color',new T.BufferAttribute(col,3,true));G.setAttribute('kind',new T.BufferAttribute(kind,1));G.userData.main=main;return G},
   bakeGlow(){const p=[],k=[];for(const[a,b]of glow){for(const v of a)p.push(v);for(const v of b)k.push(v)}const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(p,3));G.setAttribute('color',new T.Float32BufferAttribute(k,3));return G}
  };
  // a station has thousands of shapes, so asking for one only notes it down; bake() makes them a few at a time. These therefore return nothing
- let later=true;for(const n of['block','wall','bar','duct','tube','rod','pipe','ring','rail','barrel','panes','person','car','fence','lorry','willow','hedge','tree','bush']){const f=K[n];K[n]=(...a)=>{if(!later)return f(...a);const e=[null,()=>f(...a)];e.turns=[];list.push(e)}}
+ const SMALL=new Set(['rod','pipe','ring','rail','person','car','fence','lorry','willow','hedge','tree','bush']);// too slight for the outline round a selected station (outline.js)
+ let later=true;for(const n of['block','wall','bar','duct','tube','rod','pipe','ring','rail','barrel','panes','person','car','fence','lorry','willow','hedge','tree','bush']){const f=K[n];K[n]=(...a)=>{if(!later)return f(...a);const e=[null,()=>f(...a)];e.turns=[];e.small=SMALL.has(n);list.push(e)}}
  return K;
 }
 

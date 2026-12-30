@@ -105,8 +105,6 @@ rep("renderer.setRenderTarget(rt);renderer.render(scene,camera);renderer.setRend
 rep("sp.position.set(e.pos.x+t*.8*e.sz,e.pos.y+t*2.2*e.sz,e.pos.z-t*.4);const s=(.3+t*1.1)*e.sz;sp.scale.set(s,s,s);sp.material.opacity=a*(1-t)*.75;",
     "sp.position.set(e.pos.x+t*.7*e.sz,e.pos.y+t*2*e.sz,e.pos.z-t*.3);const s=(.35+t*1.2)*e.sz;sp.scale.set(s,s,s);sp.material.opacity=a*(1-t)*.9;")
 rep("pylons.mesh.visible=!!state.lf.oh&&zoom<75;", "pylons.mesh.visible=!!state.lf.oh&&zoom<90;")
-rep("new THREE.RingGeometry(.92,1,6),new THREE.MeshBasicMaterial({color:0xf2c14e,", "new THREE.RingGeometry(.9,1,48),new THREE.MeshBasicMaterial({color:0xffcf3a,")
-rep("selRing.rotation.x=-Math.PI/2;selRing.rotation.z=Math.PI/2;", "selRing.rotation.x=-Math.PI/2;")
 rep("else select({city:Object.assign(c,{foot:1.1,y:groundY(c.x,c.z)})});\n  }}",
     "else select({city:Object.assign(c,{foot:1.1,y:groundY(c.x,c.z)})});\n  }}\n for(const c of XTOWNS){const w=c[3];const L=addLabel(c[0],'city',new THREE.Vector3(c.x,c.top,c.z),100+w*10,z=>state.labels==='off'?0:w>=(z>120?2:z>80?1:z>50?.55:state.labels==='all'?0:.3)?1:0);L.el.onclick=()=>placeGo([c[0],c[1],c[2],c[0]==='Dublin'?2:1],false)}")
 rep("if(mode==='oh'){const pts=resample(poly,2.4)", "if(mode==='oh'){const pts=ohPts(poly)")
@@ -154,7 +152,7 @@ rep(" $('tilt').onchange=e=>{state.tilt=e.target.checked;snap()};", " $('tilt').
 rep("$('tilt').checked=state.tilt;", "$('tilt').checked=state.tilt;$('todMode').value=state.tod;$('wxMode').value=state.wx;")
 # performance: merge each station's static parts per material, skip drawing invisible hit targets and faded steam
 rep("hitMat=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false});", "hitMat=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false,visible:false});")
-rep("function buildSite(s){", part('perf.js')+part('smooth.js')+"function buildSite(s){")
+rep("function buildSite(s){", part('perf.js')+part('smooth.js')+part('outline.js')+"function buildSite(s){")
 rep("addEventListener('resize',resize);resize();", "addEventListener('resize',resize);resize();renderer.shadowMap.autoUpdate=false;")
 rep("renderer.setAnimationLoop(()=>{const dt=Math.min(.05,clock.getDelta());time+=dt;frame++;", "renderer.setAnimationLoop(()=>{const dt=Math.min(.05,clock.getDelta());if(TV.open||LITE.on)return;time+=dt;frame++;shadeTick();")
 rep("else if(S_.city){const c_=S_.city;", "else if(CITIES.includes(S_)){const c_=S_;")
@@ -191,7 +189,7 @@ rep("(S_.t==='ic'?'<p class=\"mute\">Live flow on this link from Elexon.</p>':`<
 # full mix from the stats bar
 rep(" const windP=(bt.off+bt.on)/gen*100,ic=R.ic;", " renderMix();const windP=(bt.off+bt.on)/gen*100,ic=R.ic;")
 rep("if(state.scen!=='live'){el.hidden=true;return}", "if(state.scen!=='live'){el.hidden=true;$('liveDot').className='';return}")
-rep('<div class="kv"><span>Output now</span>','<div class="kv"><span>${VIEW?\'Output at \'+ukTime(VIEW.at):\'Output now\'}</span>')
+rep('<div class="kv"><span>Output now</span>','<div class="kv"><span>${asOf(\'Output\')}</span>')
 rep("function syncUI(){","function syncUI(){if(typeof rpSync==='function')rpSync();")
 rep("const ls=ray.intersectObjects(lineHits.filter(h=>h.visible),false);return ls.length?ls[0].object.userData:null}","const ls=ray.intersectObjects(lineHits.filter(h=>h.visible),false);return ls.length?ls[0].object.userData:ciPick()}")
 rep("selected=p?(p.site||p.node||p.line||p.city):null","selected=p?(p.site||p.node||p.line||p.city||p.region):null")
@@ -213,7 +211,7 @@ assert 'postScene' in t and 'PX=' not in t, 'leftover pixel code'
 rep("buildLineBatches();mergeByType();", "buildLineBatches();mergeByType();buildBatteries();buildHome();")
 # saved shadows, nothing drawn off screen and a steady pace while moving (smooth.js)
 a = t.index("  if(CEL.on){celRender()}else if(state.tilt"); b = t.index("  updateLabels()});", a)
-t = t[:a] + "  glide();if(CEL.on)celRender();else drawMap();\n" + t[b:]
+t = t[:a] + "  glide();if(CEL.on)celRender();else drawMap();outline();\n" + t[b:]
 rep("renderer.setAnimationLoop(()=>{const dt=", "shadeSetup();bandsBuild();\n renderer.setAnimationLoop(SMOOTH.loop=()=>{const dt=")
 open('../index.html', 'w').write(t)
 print('ok', len(t))
