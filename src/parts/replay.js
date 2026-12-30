@@ -5,15 +5,23 @@ function sunElUTC(d){const doy=(d-Date.UTC(d.getUTCFullYear(),0,0))/864e5,dc=23.
  eq=9.87*Math.sin(2*B)-7.53*Math.cos(B)-1.5*Math.sin(B),H=(d.getUTCHours()+d.getUTCMinutes()/60+eq/60-2.5/15-12)*15*DEG2;
  return Math.asin(Math.sin(la)*Math.sin(dc)+Math.cos(la)*Math.cos(dc)*Math.cos(H))/DEG2}
 const sunK=d=>Math.sin(Math.max(sunElUTC(d),0)*DEG2);
-// Elexon's solar figure lags by a few hours: carry the last one forward scaled by how high the sun is now
-function solarEst(L){const s=Math.max(0,+L.solar||0);if(!L.solarAt||!L.at)return s;const a=new Date(Date.parse(L.solarAt)+15*60e3),b=new Date(L.at);
- if(b-a<20*60e3)return s;const ka=sunK(a);return ka>.03?Math.round(s*Math.min(3,sunK(b)/ka)):0}
+// Elexon's solar figure arrives about three hours late, so until then it's estimated from two things: the last reading, scaled by how high the sun
+// has climbed since, and yesterday at the same time. The lower the sun was at the last reading, the less that reading says about now.
+// a: readings [[ms at the middle of the half-hour, MW]...], oldest first. Tried on nine fortnights of 2026 (DATA_SOURCES.md)
+const SUN_BACK=28*36e5;
+function sunAt(a,t){if(!a||!a.length)return null;const L=a[a.length-1];
+ const at=t=>{if(t<=a[0][0])return a[0][1];let k=0;while(a[k+1][0]<t)k++;const[x0,y0]=a[k],[x1,y1]=a[k+1];return y0+(y1-y0)*(t-x0)/(x1-x0)};
+ if(a.length>1?t<=L[0]:t-L[0]<12e5)return Math.max(0,a.length>1?at(t):L[1]);
+ const d=t-864e5,ka=sunK(new Date(L[0])),c=ka>0?L[1]*Math.min(3,sunK(new Date(t))/ka):0;if(a.length<2||d<a[0][0]-36e5||d>L[0])return Math.round(ka>.03?c:0);
+ const w=clamp(Math.max(ka/.3,1-(t-L[0])/36e5),0,1);return Math.round(Math.max(0,w*c+(1-w)*at(d)))}
+function solarEst(L){const s=Math.max(0,+L.solar||0);if(!L.solarAt&&!L.sun||!L.at||L.replay)return s;
+ const a=L.sun?.length?L.sun:L.hist?.ws?.solar?.length?L.hist.ws.solar:L.solarAt?[[Date.parse(L.solarAt)+9e5,s]]:null;return sunAt(a,Date.parse(L.at))??s}
 // compact history: {t0,step,f:{fuel:[...]},ws:{off|on|solar:[[ms,q]...]},u:{t0,step,ids,v:[[...]...]}|null}
 function histFuel(rows,t0,t1){const step=3e5,N=Math.floor((t1-t0)/step)+1,f={};
  for(const r of rows){const i=Math.round((Date.parse(r.startTime)-t0)/step);if(i<0||i>=N)continue;(f[r.fuelType]=f[r.fuelType]||Array(N).fill(null))[i]=+r.generation}
  // drop steps no fuel reached (not yet published), then fill gaps from the step before
  let n=N;while(n>0&&!Object.values(f).some(a=>a[n-1]!=null))n--;
- for(const k in f){const a=f[k].slice(0,n);for(let i=0;i<n;i++)if(a[i]==null)a[i]=i?a[i-1]:0;f[k]=a}
+ for(const k in f){const a=f[k].slice(0,n),z=a.find(v=>v!=null)??0;for(let i=0;i<n;i++)if(a[i]==null)a[i]=i?a[i-1]:z;f[k]=a}
  return{t0,step,f,n}}
 function histWS(rows){const ws={off:[],on:[],solar:[]},K={'Wind Offshore':'off','Wind Onshore':'on','Solar':'solar'};
  for(const r of rows||[]){const k=K[r.psrType];if(k)ws[k].push([Date.parse(r.startTime)+9e5,+r.quantity])}
@@ -21,32 +29,31 @@ function histWS(rows){const ws={off:[],on:[],solar:[]},K={'Wind Offshore':'off',
 function histUnits(pn,bo,t0,n,step){const by={},add=(r,k)=>{const u=by[r.bmUnit]||(by[r.bmUnit]={p:[],b:[]});u[k].push([Date.parse(r.timeFrom),Date.parse(r.timeTo),r.levelFrom,r.levelTo,orderKey(r)])};
  for(const r of pn)add(r,'p');for(const r of bo)add(r,'b');
  const lv=(s,t)=>t>=s[0]&&t<=s[1]?s[2]+(s[3]-s[2])*(s[1]>s[0]?(t-s[0])/(s[1]-s[0]):0):null,ids=Object.keys(by),v=[];
- for(let i=0;i<n;i++){const t=t0+i*step,row=[];for(const id of ids){const U=by[id];let x=null,kk=-1;
-   for(const s of U.p){const y=lv(s,t);if(y!=null){x=y;break}}
+ for(let i=0;i<n;i++){const t=t0+i*step,row=[];for(const id of ids){const U=by[id];let x=null,kk=-1,pf=-1;
+   for(const s of U.p){const y=lv(s,t);if(y!=null&&s[0]>pf){x=y;pf=s[0]}}
    for(const s of U.b){if(s[4]<=kk)continue;const y=lv(s,t);if(y!=null){x=y;kk=s[4]}}
    row.push(x==null?null:Math.round(x))}v.push(row)}
  return{t0,step,ids,v}}
 async function fetchHist(onNat){const j=r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()},iso=d=>new Date(d).toISOString().slice(0,16)+'Z';
  const t1=Math.floor(Date.now()/3e5)*3e5,t0=t1-24*36e5;
  const[fi,ws]=await Promise.all([fetch(`${API}/datasets/FUELINST/stream?publishDateTimeFrom=${iso(t0)}&publishDateTimeTo=${iso(t1+3e5)}`).then(j),
-  fetch(`${API}/generation/actual/per-type/wind-and-solar?from=${iso(t0-36e5)}&to=${iso(t1)}&format=json`).then(j).then(d=>d.data).catch(()=>[])]);
+  fetch(`${API}/generation/actual/per-type/wind-and-solar?from=${iso(t0-4*36e5)}&to=${iso(t1)}&format=json`).then(j).then(d=>d.data).catch(()=>[])]);
  const F=histFuel(fi,t0,t1);if(F.n<12)throw new Error('no history');
  const H={t0,step:F.step,f:F.f,n:F.n,ws:histWS(ws),u:null};onNat(H);
  // unit-level history (a few MB): physical notifications plus National Grid acceptances, sampled every 5 minutes
  // (instructions from before the day began can still be in force when it starts)
- try{const ids=[...new Set(Object.values(BMU).flat())];
-  const get=(ds,back=0)=>Promise.all([...Array(Math.ceil(ids.length/70))].map((_,i)=>fetch(`${API}/datasets/${ds}/stream?from=${iso(t0-back)}&to=${iso(t1+3e5)}&${ids.slice(i*70,i*70+70).map(u=>'bmUnit='+encodeURIComponent(u)).join('&')}`).then(j))).then(a=>a.flat());
-  const[pn,bo]=await Promise.all([get('PN'),get('BOALF',ORDERS_BACK).catch(()=>[])]);H.u=histUnits(pn,bo,t0,H.n,H.step)}catch(e){}
+ try{const{pn,bo,off}=await unitRows((ds,q)=>fetch(`${API}/datasets/${ds}/stream?from=${iso(t0-(ds==='PN'?0:ORDERS_BACK))}&to=${iso(t1+3e5)}&${q}`).then(j));H.u={...histUnits(pn,bo,t0,H.n,H.step),off}}catch(e){}
  return H}
 // the map's data at history step i, in the same shape as a live snapshot
 function frameAt(H,i){i=clamp(i,0,H.n-1);const t=H.t0+i*H.step,fuel={};for(const k in H.f)fuel[k]=H.f[k][i];
- const ip=(a,sun)=>{if(!a||!a.length)return null;if(t<=a[0][0])return a[0][1];const L=a[a.length-1];
-  if(t>=L[0]){if(!sun)return L[1];const ka=sunK(new Date(L[0]));return ka>.03?Math.round(L[1]*Math.min(3,sunK(new Date(t))/ka)):0}
+ const ip=a=>{if(!a||!a.length)return null;if(t<=a[0][0])return a[0][1];const L=a[a.length-1];if(t>=L[0])return L[1];
   let k=0;while(a[k+1][0]<t)k++;const[x0,y0]=a[k],[x1,y1]=a[k+1];return y0+(y1-y0)*(t-x0)/(x1-x0)};
- let units=null;const U=H.u;if(U&&U.v.length){const f=clamp((t-U.t0)/U.step,0,U.v.length-1),a=Math.floor(f),b=Math.min(a+1,U.v.length-1),w=f-a;units={};
-  U.ids.forEach((id,k)=>{const x=U.v[a][k],y=U.v[b][k];if(x!=null||y!=null)units[id]=Math.round(x==null?y:y==null?x:x+(y-x)*w)})}
+ // station figures: every five minutes when fetched here; half-hourly in the saved copy, plus one at its very end (U.end), with the steps between worked out.
+ // Past the last figure it's held, and says its own time. A unit that sent nothing at the nearer figure has none here either
+ let units=null,ut=t,filled=false;const U=H.u;if(U&&U.v.length){const n=U.v.length,m=U.end?n-1:n,a=clamp(Math.floor((t-U.t0)/U.step),0,m-1),b=a+1<m?a+1:n-1,ta=U.t0+a*U.step,tb=b===a?ta:b<m?ta+U.step:U.end,w=tb>ta?clamp((t-ta)/(tb-ta),0,1):0;
+  units={};if(t>=tb)ut=tb;filled=w>0&&w<1;U.ids.forEach((id,k)=>{const x=U.v[a][k],y=U.v[b][k],v=x==null||y==null?w<.5?x:y:x+(y-x)*w;if(v!=null)units[id]=Math.round(v)})}
  const at=new Date(t).toISOString().slice(0,19)+'Z';
- return{at,fuel,off:ip(H.ws.off),on:ip(H.ws.on),solar:ip(H.ws.solar,true),solarAt:at,units,unitsAt:units?at:null,src:'Elexon BMRS',replay:true}}
+ return{at,fuel,off:ip(H.ws.off),on:ip(H.ws.on),solar:sunAt(H.ws.solar,t),solarAt:at,units,unitsOff:U&&U.off,filled,unitsAt:units?new Date(ut).toISOString().slice(0,19)+'Z':null,src:'Elexon BMRS',replay:true}}
 
 /* replay bar */
 const RP={i:0,play:null,raf:0};
@@ -66,7 +73,7 @@ function rpReady(H,src){HIST.H=H;HIST.src=src;HIST.st=H.u?'full':'nat';const r=$
  drawSpark();if(VIEW)rpSet(Math.min(RP.i,H.n-1));else{RP.i=H.n-1;r.value=RP.i;$('rpTime').textContent=readingTime()}rpNote()}
 function rpNote(){const H=HIST.H,el=$('rpNote');if(!H){el.textContent=HIST.st==='loading'?'Loading the last 24 hours from Elexon…':'History isn\u2019t available right now.';return}
  const end=rpLabel(H.n-1);
- el.textContent=(HIST.src==='direct'?'Last 24 hours':'Saved history ending '+end)+(H.u?'':HIST.st==='nat'?' \u00b7 loading station detail\u2026':' \u00b7 national totals only')}
+ el.textContent=(HIST.src==='direct'?'Last 24 hours':'Saved history ending '+end)+(H.u?H.u.step>H.step?' \u00b7 station figures are half-hourly, filled in between':'':HIST.st==='nat'?' \u00b7 loading station detail\u2026':' \u00b7 national totals only')}
 async function rpOpen(o){o=o??$('rp').hidden;$('rp').hidden=!o;$('rpBtn').setAttribute('aria-expanded',o);$('rpBtn').classList.toggle('on',o);
  if(!o){rpStop();if(VIEW)rpSet(RP.i,true);return}
  if(!state.ui.bar){state.ui.bar=true;syncUI()}

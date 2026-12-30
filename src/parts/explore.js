@@ -5,13 +5,13 @@ function fuelBadge(k){
  const art=base?MIXI(k).replace('</svg>',`<path d="${base}" fill="none" stroke-width="1.7"/></svg>`):MIXI(k);
  return `<span aria-hidden="true" class="fuel fuel-${k}" style="--fuel:${META[k].c};--pen:${mixInk(META[k].c)}">${art}</span>`;
 }
-function readingTime(){
+function readingTime(s){
  if(state.scen!=='live')return 'Simulation';
  const d=VIEW||LIVE;
  if(!d)return 'Loading';
  const date=t=>new Date(t).toLocaleDateString('en-GB',{timeZone:'Europe/London'});
- const status=VIEW?'Replay':liveSrc!=='direct'?'Saved':Date.now()-Date.parse(d.at)>1200000?'Latest':'Live';
- return status+' '+ukTime(d.at,date(d.at)!==date(Date.now()));
+ const status=VIEW?'Replay':liveSrc!=='direct'?'Saved':Date.now()-Date.parse(d.at)>=NOW_FOR?'Latest':'Live';
+ const at=figAt(s);return status+' '+ukTime(at,date(at)!==date(Date.now()));
 }
 function renderDock(){
  if(!R.byType)return;
@@ -99,7 +99,7 @@ function siteSummary(){
   info=offNow(s)||info;
   info+=' · '+fmt(s.mw)+' MW capacity';
  }
- $('siteLabel').innerHTML=`<div>${site?fuelBadge(s.t):''}<div><small><span>${esc(type)}</span><span> · </span><span>${readingTime()}</span></small><h2>${esc(name)}</h2></div></div>${info?'<strong>'+esc(info)+'</strong>':''}`;
+ $('siteLabel').innerHTML=`<div>${site?fuelBadge(s.t):''}<div><small><span>${esc(type)}</span><span> · </span><span>${readingTime(site?s:null)}</span></small><h2>${esc(name)}</h2></div></div>${info?'<strong>'+esc(info)+'</strong>':''}`;
  if(!tourOpen()){
   for(const [id,label] of [['cardFly','Focus on '+name],['cardShare','Share '+name]]){
    $(id).setAttribute('aria-label',label);$(id).title=label;

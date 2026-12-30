@@ -2,9 +2,9 @@
 const TV_OFF=s=>s.status==='closed'||s.status==='build';
 const TV={open:false,sort:'out',dir:-1,type:'all',q:'',last:null,t:0};
 const TV_SRC=s=>{if(s.status==='closed')return'Closed';if(s.status==='build')return'Under construction';if(state.scen!=='live')return'Scenario estimate';
- if(s.t==='ic')return'Live link flow';if(s.units)return`Measured (${s.units[0]} of ${s.units[1]} units running)`;return'Estimated'};
+ if(s.t==='ic')return'Live link flow';if(s.units){const[a,n,r]=s.units;return`Declared (${a} of ${n} units running${r<n?`, ${n-r} not reported`:''})`}return noFig(s)?'No figure just now':s.miss?'Estimated (its own figure didn’t arrive)':'Estimated'};
 const TV_SUB=s=>s.sub==='ps'?'Pumped storage':s.t==='ic'?'Interconnector':TYPES[s.t].name;
-function tvOut(s){if(s.status==='closed'||s.status==='build')return'None';const o=s.out||0;
+function tvOut(s){if(s.status==='closed'||s.status==='build')return'None';if(noFig(s))return'No figure';const o=s.out||0;
  if(s.t==='ic')return o>=0?`${fmt(o)} MW in`:`${fmt(-o)} MW out`;if(s.sub==='ps'&&o<0)return`${fmt(-o)} MW pumping`;return`${fmt(o)} MW`}
 function tvOpen(on,from){on=!!on;if(on===TV.open)return;TV.open=on;const el=$('tv');el.hidden=!on;
  // the rest of the page is inert while the text view is open, so keyboard and screen readers stay inside it
@@ -51,7 +51,7 @@ function tvRender(full){if(!TV.open||!R.byType)return;
   <div class="tvwrap" id="tvStW" role="region" aria-labelledby="tvStH" tabindex="0"><table id="tvSt">
    <thead><tr>${[['name','Name',''],['type','Type',''],['mw','Capacity','n'],['out','Output','n'],['pct','Of capacity','n'],['src','Source','']].map(([k,l,c])=>`<th scope="col" class="${c}" aria-sort="${TV.sort===k?(TV.dir>0?'ascending':'descending'):'none'}"><button data-sort="${k}">${l}<span aria-hidden="true">${TV.sort===k?(TV.dir>0?' ▲':' ▼'):''}</span></button></th>`).join('')}</tr></thead>
    <tbody id="tvStB"></tbody></table></div>
-  <p class="mute">Measured outputs come from Elexon unit data (each unit’s declared output for the half-hour, updated with any National Grid instruction). Estimated sites share the national total for their fuel by capacity. Line flows on the map come from a simplified model.</p>
+  <p class="mute">Declared outputs are each unit’s own plan for this moment, sent to the grid operator and updated with any instruction it gives, from Elexon. They aren’t meter readings. A unit that isn’t reported may or may not be running. Estimated sites get a share worked out from the national total for their fuel or from similar stations. The national totals above are measured, except solar, which is estimated. Line flows on the map come from a simplified model.</p>
   <p class="mute">Contains BMRS data © Elexon Limited copyright and database right ${new Date().getFullYear()} (<a href="https://www.elexon.co.uk/bsc/data/balancing-mechanism-reporting-agent/copyright-licence-bmrs-data/" target="_blank" rel="noopener">licence</a>). Carbon intensity from the Carbon Intensity API (NESO, CC BY 4.0).</p>`;
   $('tvType').onchange=e=>{TV.type=e.target.value;tvRows()};$('tvQ').oninput=e=>{TV.q=e.target.value;tvRows()};
   $('tvSt').querySelector('thead').onclick=e=>{const b=e.target.closest('[data-sort]');if(!b)return;const k=b.dataset.sort;TV.dir=TV.sort===k?-TV.dir:(k==='name'||k==='type'||k==='src'?1:-1);TV.sort=k;tvRender(true);const nb=$('tvSt').querySelector(`[data-sort="${k}"]`);nb&&nb.focus()}}

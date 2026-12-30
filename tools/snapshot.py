@@ -1,8 +1,11 @@
 """Fetch the latest GB generation snapshot from Elexon BMRS and print it as JSON
 in the shape the map's live mode reads (same logic as fetchLive() in index.html)."""
-import json, urllib.request, datetime as dt
+import json, time, urllib.request, datetime as dt
 API = "https://data.elexon.co.uk/bmrs/api/v1"
-get = lambda p: json.load(urllib.request.urlopen(API + p, timeout=30))
+def get(p):
+    # one more try: a single failed request would otherwise cost every station its figure
+    try: return json.load(urllib.request.urlopen(API + p, timeout=30))
+    except Exception: time.sleep(2); return json.load(urllib.request.urlopen(API + p, timeout=30))
 rows = get("/datasets/FUELINST?format=json")["data"]
 at = max(r["startTime"] for r in rows)
 fuel = {r["fuelType"]: r["generation"] for r in rows if r["startTime"] == at}
@@ -39,11 +42,12 @@ def lvl(r):
     a, b = P(r["timeFrom"]), P(r["timeTo"])
     if not a <= now <= b: return None
     return r["levelFrom"] + (r["levelTo"] - r["levelFrom"]) * ((now - a) / (b - a) if b > a else 0)
-units, acc = {}, {}
+units, acc, pf = {}, {}, {}
+# if any of these requests fails there are no station figures at all: without its instructions a running station would look stopped
 try:
     for r in stream("PN"):
-        v = lvl(r)
-        if v is not None: units[r["bmUnit"]] = v
+        v = lvl(r); f0 = P(r["timeFrom"])
+        if v is not None and f0 >= pf.get(r["bmUnit"], f0): units[r["bmUnit"]] = v; pf[r["bmUnit"]] = f0
     for r in stream("BOALF", BACK):
         v = lvl(r)
         if v is None: continue
@@ -64,13 +68,13 @@ def history():
     n = N
     while n > 0 and not any(a[n - 1] is not None for a in f.values()): n -= 1
     for k in f:
-        a = f[k][:n]
+        a = f[k][:n]; z = next((x for x in a if x is not None), 0)
         for i in range(n):
-            if a[i] is None: a[i] = a[i - 1] if i else 0
+            if a[i] is None: a[i] = a[i - 1] if i else z
         f[k] = a
     ws = {"off": [], "on": [], "solar": []}; K = {"Wind Offshore": "off", "Wind Onshore": "on", "Solar": "solar"}
     try:
-        for r in get(f"/generation/actual/per-type/wind-and-solar?from={iso(di(t0 - 3600000))}&to={iso(di(t1))}&format=json")["data"]:
+        for r in get(f"/generation/actual/per-type/wind-and-solar?from={iso(di(t0 - 4 * 3600000))}&to={iso(di(t1))}&format=json")["data"]:
             if r["psrType"] in K: ws[K[r["psrType"]]].append([ms(r["startTime"]) + 900000, r["quantity"]])
     except Exception: pass
     for k in ws: ws[k].sort()
@@ -89,17 +93,19 @@ def history():
             if not sg[0] <= t <= sg[1]: return None
             return sg[2] + (sg[3] - sg[2]) * ((t - sg[0]) / (sg[1] - sg[0]) if sg[1] > sg[0] else 0)
         uids = sorted(by); step = 1800000; v = []
-        for i in range(0, (n - 1) * 300000 // step + 1):
-            t = t0 + i * step; row = []
+        # half-hourly, and one more at the very end, so the last moments aren't up to 25 minutes old
+        T = [t0 + i * step for i in range((n - 1) * 300000 // step + 1)]; end = t0 + (n - 1) * 300000
+        for t in T + ([end] if end > T[-1] else []):
+            row = []
             for x in uids:
-                val = next((y for y in (lv(sg, t) for sg in by[x]["p"]) if y is not None), None); kk = None
+                val = max(((sg[0], y) for sg in by[x]["p"] for y in [lv(sg, t)] if y is not None), default=(0, None))[1]; kk = None
                 for sg in by[x]["b"]:
                     if kk is not None and sg[4] <= kk: continue
                     y = lv(sg, t)
                     if y is not None: val, kk = y, sg[4]
                 row.append(None if val is None else round(val))
             v.append(row)
-        u = {"t0": t0, "step": step, "ids": uids, "v": v}
+        u = {"t0": t0, "step": step, "ids": uids, "v": v, **({"end": end} if end > T[-1] else {})}
     except Exception: pass
     return {"t0": t0, "step": 300000, "f": f, "n": n, "ws": ws, "u": u}
 # carbon intensity: national and regional, half-hourly over the last 24 hours (same shape as ciBuild() in the page)

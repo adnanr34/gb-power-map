@@ -51,7 +51,7 @@ t = t[:a] + sm + t[b:]
 a = t.index('const towerGeo='); b = t.index('const _m=new THREE.Matrix4()')
 t = t[:a] + part('stations.js') + part('sitekit.js') + part('pembroke.js') + part('staythorpe.js') + part('gaskit.js') + part('marchwood.js') + part('gassites.js') + part('turbines.js') + part('wind.js') + part('batteries.js') + part('battery.js') + part('imex.js') + part('street.js') + part('home.js') + part('machine.js') + part('tour.js') + part('ride.js') + t[b:]
 rep("else if(s.t==='ic')s.out=s.mw*ic/icCap;", "else if(s.t==='ic')s.out=s.mw*ic/icCap;else if(s.t==='bat')s.out=s.mw*(sc.bat||0);")
-rep("if(S_.sub==='ps'&&out<0)outTxt=`${fmt(-out)} MW pumping uphill`;", "if(S_.sub==='ps'&&out<0)outTxt=`${fmt(-out)} MW pumping uphill`;if(S_.t==='bat')outTxt=Math.abs(out)<1?'Idle':out>0?`${fmt(out)} MW discharging`:`${fmt(-out)} MW charging`;")
+rep("if(S_.sub==='ps'&&out<0)outTxt=`${fmt(-out)} MW pumping uphill`;", "if(S_.sub==='ps'&&out<0)outTxt=`${fmt(-out)} MW pumping uphill`;if(S_.t==='bat'&&!noFig(S_))outTxt=Math.abs(out)<1?'Idle':out>0?`${fmt(out)} MW discharging`:`${fmt(-out)} MW charging`;")
 t, n = re.subn(r"function spinTurbines\(time,speed\)\{.*\n.*\n", '', t, count=1); assert n == 1
 rep("spinTurbines(time,(state.wind/100)*4.5)}else if(frame===1)spinTurbines(0,0);", "}spinTurbines(time,anim);")
 rep("${S_.note?`<p>${esc(S_.note)}</p>`:''}", "${S_.t==='off'||S_.t==='on'?windCard(S_):''}${S_.note?`<p>${esc(S_.note)}</p>`:''}${S_.t==='bat'?batCard(S_):''}")
@@ -185,11 +185,11 @@ rep("el.className=fresh?'on':'';", "el.className=fresh?'on':'';$('liveDot').clas
 rep("tod:'auto',wx:'off',", "tod:'auto',wx:'live',")
 # station cards: say where live output comes from
 rep("(S_.t==='ic'?'<p class=\"mute\">Live flow on this link from Elexon.</p>':`<p class=\"mute\">Live national ${esc(T.name.toLowerCase())} output, shared across sites by capacity.</p>`)",
- "(S_.t==='ic'?'<p class=\"mute\">Live flow on this link from Elexon.</p>':S_.units?`<div class=\"kv\"><span>Units running</span><b>${S_.units[0]} of ${S_.units[1]}</b></div><p class=\"mute\">Live from Elexon unit data: each unit's declared output for this half-hour, updated with any National Grid instruction in force.</p>`:S_.status==='build'||S_.status==='closed'?'':`<p class=\"mute\">Estimated: no unit-level data for ${S_.cl||S_.t==='sol'?'these sites':'this station'}, so ${S_.t==='sol'?'it gets a share of the live national solar output by capacity':`it's shown running at the average rate of ${esc(T.name.toLowerCase())} stations that have it`}.</p>`)")
+ "(S_.t==='ic'?'<p class=\"mute\">Live flow on this link from Elexon.</p>':S_.units?`<div class=\"kv\"><span>Units running</span><b>${unitWords(S_)}</b></div><p class=\"mute\">Live from Elexon unit data: each unit's declared output for this half-hour, updated with any National Grid instruction in force.${VIEW&&VIEW.filled?' Here it’s worked out from the half-hourly figures either side.':''}</p>`:noFig(S_)?`<p class=\"mute\">Elexon’s figure for this site hasn’t arrived, so the map can’t say whether it’s running. It tries again every five minutes.</p>`:S_.miss?`<p class=\"mute\">Estimated: this station’s own figure hasn’t arrived from Elexon, so it gets a share of what the other ${esc(T.name.toLowerCase())} stations leave of the national total.</p>`:S_.status==='build'||S_.status==='closed'?'':`<p class=\"mute\">Estimated: no unit-level data for ${S_.cl||S_.t==='sol'?'these sites':'this station'}, so ${S_.t==='sol'?'it gets a share of the estimated national solar output by capacity':`it's shown running at the average rate of ${esc(T.name.toLowerCase())} stations that have it`}.</p>`)")
 # full mix from the stats bar
 rep(" const windP=(bt.off+bt.on)/gen*100,ic=R.ic;", " renderMix();const windP=(bt.off+bt.on)/gen*100,ic=R.ic;")
 rep("if(state.scen!=='live'){el.hidden=true;return}", "if(state.scen!=='live'){el.hidden=true;$('liveDot').className='';return}")
-rep('<div class="kv"><span>Output now</span>','<div class="kv"><span>${asOf(\'Output\')}</span>')
+rep('<div class="kv"><span>Output now</span>','<div class="kv"><span>${asOf(\'Output\',S_)}</span>')
 rep("function syncUI(){","function syncUI(){if(typeof rpSync==='function')rpSync();")
 rep("const ls=ray.intersectObjects(lineHits.filter(h=>h.visible),false);return ls.length?ls[0].object.userData:null}","const ls=ray.intersectObjects(lineHits.filter(h=>h.visible),false);return ls.length?ls[0].object.userData:ciPick()}")
 rep("selected=p?(p.site||p.node||p.line||p.city):null","selected=p?(p.site||p.node||p.line||p.city||p.region):null")

@@ -49,7 +49,7 @@ function ciEst(){const L=VIEW||LIVE;if(!L||!L.fuel)return null;let n=0,d=Math.ma
 const ciNow=()=>ciNat()||ciEst();
 const CI_SAY=['a good time to run the washing machine or charge a car','a good time to run the washing machine or charge a car','about typical for Britain, so no rush to use or avoid power','dirtier than usual, so wait if you can','much dirtier than usual, so wait if you can'];
 // advice only when the figures really are current; older or replayed ones just get their rating
-const ciFresh=n=>!VIEW&&!(n.est?Date.now()-Date.parse(LIVE.at)>36e5:ciAsOf()||ciSrc!=='direct')&&!!CI_SAY[n.idx];
+const ciFresh=n=>!VIEW&&!(n.est?isPast():ciAsOf()||ciSrc!=='direct')&&!!CI_SAY[n.idx];
 // our estimate is typically within 15 g, so within 20 g of where the advice changes (90 and 170) it's softened
 const ciClose=n=>!n.est?0:Math.abs(n.v-90)<=20?90:Math.abs(n.v-170)<=20?170:0;
 const ciAdvice=n=>!ciFresh(n)?'':ciClose(n)===90?'It’s fairly clean now, so fine to run the washing machine.':ciClose(n)===170?'It’s about average to a bit dirty, so little to gain by waiting.':`Now is ${CI_SAY[n.idx]}.`;

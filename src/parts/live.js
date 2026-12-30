@@ -5,24 +5,32 @@ const API='https://data.elexon.co.uk/bmrs/api/v1';
 const giveUp=()=>AbortSignal.timeout?{signal:AbortSignal.timeout(3e4)}:{};
 async function fetchLive(){
  const j=r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()},o=giveUp();
- const now=new Date(),from=new Date(now-8*3600e3),iso=d=>d.toISOString().slice(0,16)+'Z';
+ const now=new Date(),from=new Date(now-SUN_BACK),iso=d=>d.toISOString().slice(0,16)+'Z';
  const[fi,ws]=await Promise.all([fetch(API+'/datasets/FUELINST?format=json',o).then(j),fetch(`${API}/generation/actual/per-type/wind-and-solar?from=${iso(from)}&to=${iso(now)}&format=json`,o).then(j).catch(()=>null)]);
  const rows=fi.data||[];if(!rows.length)throw new Error('no data');
  const at=rows.reduce((m,r)=>r.startTime>m?r.startTime:m,'');const fuel={};for(const r of rows)if(r.startTime===at)fuel[r.fuelType]=+r.generation;
  const last={};for(const r of(ws&&ws.data)||[])if(!last[r.psrType]||r.startTime>last[r.psrType].startTime)last[r.psrType]=r;
- const q=k=>last[k]?+last[k].quantity:null;let units=null;try{units=await fetchUnits(now)}catch(e){}
- return{at,fuel,off:q('Wind Offshore'),on:q('Wind Onshore'),solar:q('Solar'),solarAt:last.Solar?.startTime||null,units,unitsAt:units?now.toISOString():null,src:'Elexon BMRS',fetched:now.toISOString()}}
+ const q=k=>last[k]?+last[k].quantity:null;let u=null;try{u=await fetchUnits(now)}catch(e){}
+ // no solar readings this time: use the ones already here, or else the saved copy's, rather than leave solar out of the total
+ let sun=histWS(ws&&ws.data).solar;if(!sun.length)sun=LIVE.sun||liveSrc!=='embedded'&&LIVE.hist?.ws?.solar||(await fetchSaved().catch(()=>null))?.hist?.ws?.solar||[];
+ return{at,fuel,off:q('Wind Offshore'),on:q('Wind Onshore'),solar:q('Solar'),solarAt:last.Solar?.startTime||null,sun,units:u&&u.U,unitsOff:u&&u.off,unitsAt:u?now.toISOString():null,src:'Elexon BMRS',fetched:now.toISOString()}}
 // each mapped unit's output now: its physical notification (declared plan) unless a National Grid instruction (BOALF acceptance) is in force
 // Elexon returns the instructions that START inside the time asked for, not all those in force, so look back further than any lasts (the longest found was 88 minutes)
 const ORDERS_BACK=2*36e5;
+// Asks for many units, 70 at a time. An answer with nothing in it is fine; a request that fails twice (or once, slowly) isn't the same thing, so those units are listed in `off`
+// and get no figure at all: without its instructions a running station would look as if it had stopped
+async function unitRows(get){const ids=[...new Set(Object.values(BMU).flat())],off=new Set(),B=[];for(let i=0;i<ids.length;i+=70)B.push(ids.slice(i,i+70));
+ const ask=async(ds,b)=>{const q=b.map(u=>'bmUnit='+encodeURIComponent(u)).join('&'),t=Date.now();try{return await get(ds,q)}catch(e){if(Date.now()-t>5e3)throw e;await new Promise(r=>setTimeout(r,700));return get(ds,q)}};
+ const P=await Promise.all(B.map(b=>Promise.all([ask('PN',b),ask('BOALF',b)]).catch(()=>{b.forEach(u=>off.add(u));return null}))),ok=P.filter(Boolean);
+ if(!ok.length)throw new Error('no units');return{pn:ok.flatMap(x=>x[0]),bo:ok.flatMap(x=>x[1]),off:[...off]}}
 // which of two instructions is the later: by the time it was accepted, then by its number (small enough to stay an exact number)
-const orderKey=r=>Date.parse(r.acceptanceTime||0)*1e3+(+r.acceptanceNumber||0)%1e6;
-async function fetchUnits(now){const ids=[...new Set(Object.values(BMU).flat())],iso=d=>d.toISOString().slice(0,16)+'Z';
- const get=(ds,back)=>{const win=`from=${iso(new Date(+now-back))}&to=${iso(new Date(+now+60e3))}`;return Promise.all([...Array(Math.ceil(ids.length/70))].map((_,i)=>fetch(`${API}/datasets/${ds}/stream?${win}&${ids.slice(i*70,i*70+70).map(u=>'bmUnit='+encodeURIComponent(u)).join('&')}`,giveUp()).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}))).then(a=>a.flat())};
- const[pn,bo]=await Promise.all([get('PN',60e3),get('BOALF',ORDERS_BACK).catch(()=>[])]),t=+now,at=r=>{const a=Date.parse(r.timeFrom),b=Date.parse(r.timeTo);return t>=a&&t<=b?r.levelFrom+(r.levelTo-r.levelFrom)*(b>a?(t-a)/(b-a):0):null};
- const U={},acc={};for(const r of pn){const v=at(r);if(v!=null)U[r.bmUnit]=v}
+const orderKey=r=>Date.parse(r.acceptanceTime||0)*1e3+(+r.acceptanceNumber||0)%1e7;
+async function fetchUnits(now){const iso=d=>new Date(d).toISOString().slice(0,16)+'Z',t=+now;
+ const{pn,bo,off}=await unitRows((ds,q)=>fetch(`${API}/datasets/${ds}/stream?from=${iso(t-(ds==='PN'?60e3:ORDERS_BACK))}&to=${iso(t+60e3)}&${q}`,giveUp()).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}));
+ const at=r=>{const a=Date.parse(r.timeFrom),b=Date.parse(r.timeTo);return t>=a&&t<=b?r.levelFrom+(r.levelTo-r.levelFrom)*(b>a?(t-a)/(b-a):0):null};
+ const U={},acc={},pf={};for(const r of pn){const v=at(r),f=Date.parse(r.timeFrom);if(v!=null&&!(f<pf[r.bmUnit])){U[r.bmUnit]=v;pf[r.bmUnit]=f}}
  for(const r of bo){const v=at(r);if(v==null)continue;const k=orderKey(r);if(!(r.bmUnit in acc)||k>acc[r.bmUnit]){acc[r.bmUnit]=k;U[r.bmUnit]=v}}
- if(Object.keys(U).length<20)throw new Error('too few units');for(const k in U)U[k]=Math.round(U[k]);return U}
+ if(Object.keys(U).length<20)throw new Error('too few units');for(const k in U)U[k]=Math.round(U[k]);return{U,off}}
 function liveDispatch(){
  const L=VIEW||LIVE,F=L.fuel,SOL=solarEst(L),g=k=>+F[k]||0;
  // B1630 splits wind (incl. embedded) by type; turn it into relative load factors using rough GB fleet sizes
@@ -33,32 +41,41 @@ function liveDispatch(){
  {const ws=SITES.filter(s=>(s.t==='off'||s.t==='on')&&avail(s)>0),wt=s=>s.mw*avail(s)*(s.t==='off'?wOff:wOn),tw=ws.reduce((a,s)=>a+wt(s),0);for(const s of ws)s.out=tw?g('WIND')*wt(s)/tw:0}
  for(const s of SITES)if(s.t==='ic')s.out=(s.codes||[]).reduce((a,c)=>a+g(c),0);
  // where Elexon has unit-level data, use it; the rest of each national total is shared over stations without it
- const U=L.units;for(const s of SITES)s.units=null;
+ const U=L.units,off=new Set(L.unitsOff||[]);for(const s of SITES){s.units=null;s.miss=!!U&&(BMU[s.name]||[]).some(u=>off.has(u))}
  if(U)for(const[f,total,wt]of[...pools.map(p=>[...p,s=>s.mw*avail(s)]),[s=>s.t==='off'||s.t==='on',g('WIND'),s=>s.mw*avail(s)*(s.t==='off'?wOff:wOn)]]){
   const set=SITES.filter(s=>f(s)&&avail(s)>0),rest=[],lf={};
-  for(const s of set){const ids=(BMU[s.name]||[]).filter(u=>u in U);if(!ids.length){rest.push(s);continue}
-   let v=ids.reduce((a,u)=>a+U[u],0);if(s.sub!=='ps')v=Math.max(0,v);s.out=v;s.units=[ids.filter(u=>Math.abs(U[u])>1).length,BMU[s.name].length];
+  for(const s of set){const ids=(BMU[s.name]||[]).filter(u=>u in U);if(!ids.length||s.miss){rest.push(s);continue}
+   let v=ids.reduce((a,u)=>a+U[u],0);if(s.sub!=='ps')v=Math.max(0,v);s.out=v;s.units=[ids.filter(u=>Math.abs(U[u])>1).length,BMU[s.name].length,ids.length];
    const L=lf[s.t]||(lf[s.t]={o:0,c:0});L.o+=Math.max(0,v);L.c+=s.mw*avail(s)}
   // stations without unit data run at the average rate of similar stations that have it (or, with none, share the national total)
-  const noLf=rest.filter(s=>!lf[s.t]),cw=noLf.reduce((a,s)=>a+wt(s),0);
-  for(const s of rest){const L=lf[s.t];s.out=L?s.mw*avail(s)*Math.min(1,L.o/L.c):cw?Math.min(s.mw,total*wt(s)/cw):0}}
+  // those whose own figure failed to arrive share what's left of the national total
+  const lost=rest.filter(s=>s.miss),lc=lost.reduce((a,s)=>a+wt(s),0),left=Math.max(0,total-set.reduce((a,s)=>a+(s.units?Math.max(0,s.out):0),0));
+  const noLf=rest.filter(s=>!lf[s.t]&&!s.miss),cw=noLf.reduce((a,s)=>a+wt(s),0);
+  for(const s of rest){const L=lf[s.t];s.out=s.miss?Math.min(s.mw,lc?left*wt(s)/lc:0):L?s.mw*avail(s)*Math.min(1,L.o/L.c):cw?Math.min(s.mw,total*wt(s)/cw):0}}
  // batteries: each site from its own units (signed: negative while charging); the national figure from every battery unit Elexon lists
- R.bat=null;if(U){let net=0,n=0;for(const u of BMU._batteries||[])if(u in U){net+=U[u];n++}if(n)R.bat={net,n};
-  for(const s of SITES)if(s.t==='bat'){const ids=(BMU[s.name]||[]).filter(u=>u in U);if(ids.length){s.out=ids.reduce((a,u)=>a+U[u],0);s.units=[ids.filter(u=>Math.abs(U[u])>1).length,BMU[s.name].length]}}}
+ R.bat=null;if(U){let net=0,n=0;for(const u of BMU._batteries||[])if(u in U){net+=U[u];n++}if(n&&!BMU._batteries.some(u=>off.has(u)))R.bat={net,n};
+  for(const s of SITES)if(s.t==='bat'){const ids=(BMU[s.name]||[]).filter(u=>u in U);if(ids.length&&!s.miss){s.out=ids.reduce((a,u)=>a+U[u],0);s.units=[ids.filter(u=>Math.abs(U[u])>1).length,BMU[s.name].length,ids.length]}}}
  const windCap=SITES.filter(s=>s.t==='off'||s.t==='on').reduce((a,s)=>a+s.mw*avail(s),0);
  state.wind=clamp(Math.round(g('WIND')/windCap*100),0,100);R.curtailed=0;
  finish(g('OTHER')+g('OIL')+g('COAL'));
  // the stats bar keeps Elexon's official national totals; station outputs above are the per-site view
- if(U){const B=R.byType,wsum=B.off+B.on||1,W=g('WIND');Object.assign(B,{nuc:g('NUCLEAR'),gas:g('CCGT')+g('OCGT'),bio:g('BIOMASS'),hyd:g('NPSHYD')+g('PS'),off:W*B.off/wsum,on:W*B.on/wsum,sol:SOL});
+ if(U){const B=R.byType,wsum=B.off+B.on,W=g('WIND');Object.assign(B,{nuc:g('NUCLEAR'),gas:g('CCGT')+g('OCGT'),bio:g('BIOMASS'),hyd:g('NPSHYD')+g('PS'),off:W*(wsum?B.off/wsum:wOff),on:W*(wsum?B.on/wsum:wOn),sol:SOL});
   R.hy={nps:g('NPSHYD'),ps:g('PS')};R.demand=Object.keys(B).reduce((a,k)=>a+(k==='oth'||k==='bat'?0:B[k]),0)+B.oth}
  state.demand=Math.round(R.demand/500)/2;
 }
 const ukTime=(iso,date)=>new Date(iso).toLocaleString('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',...(date?{day:'numeric',month:'short'}:{})});
-// Are the figures on the map from an earlier time? Either a replay, or saved ones an hour old or more. Then nothing may say "now"
-const isPast=()=>state.scen==='live'&&!!(VIEW||LIVE&&(Date.now()-new Date(LIVE.at))/6e4>=60);
+// Are the figures on the map from an earlier time? Either a replay, or ones 20 minutes old or more. Then nothing may say "now"
+const NOW_FOR=20*6e4;
+// how many of a station's units are running. One that sent nothing isn't counted as stopped
+const unitWords=s=>{const[a,n,r]=s.units;return r<n?`${a} of the ${r} that reported (${n} in all)`:`${a} of ${n}`};
+// a site with nothing to go on just now: "0 MW" would read as "stopped"
+const noFig=s=>state.scen==='live'&&!s.units&&s.status!=='build'&&s.status!=='closed'&&(s.t==='bat'||!!s.miss&&fmt(s.out||0)==='0');
+const isPast=()=>state.scen==='live'&&!!(VIEW||LIVE&&Date.now()-new Date(LIVE.at)>=NOW_FOR);
 // 14:30, or 14:30 on 28 December when it isn't today
-const dataAt=()=>{const at=(VIEW||LIVE).at,D=t=>new Date(t).toLocaleDateString('en-GB',{timeZone:'Europe/London',day:'numeric',month:'long'});return ukTime(at)+(VIEW||D(at)===D(Date.now())?'':' on '+D(at))};
-const asOf=w=>isPast()?`${w} at ${dataAt()}`:w+' now';
+// (a station with its own figures has its own time, a little later than the national totals)
+const figAt=s=>{const L=VIEW||LIVE;return s&&s.units&&L.unitsAt||L.at};
+const dataAt=s=>{const at=figAt(s),D=t=>new Date(t).toLocaleDateString('en-GB',{timeZone:'Europe/London',day:'numeric',month:'long'});return ukTime(at)+(VIEW||D(at)===D(Date.now())?'':' on '+D(at))};
+const asOf=(w,s)=>isPast()?`${w} at ${dataAt(s)}`:w+' now';
 // the top card's one live sentence: "At 21:15, wind is supplying 37% of Britain's power."
 function headline(top,pc){const s=`<b>${top}</b>`,tail=` ${pc}% of Britain’s power.`;if(state.scen!=='live')return`${esc(SCEN[state.scen].label)}: ${s} supplies${tail}`;
  const at=(VIEW||LIVE).at,today=new Date(at).toDateString()===new Date().toDateString(),old=isPast();
@@ -66,13 +83,13 @@ function headline(top,pc){const s=`<b>${top}</b>`,tail=` ${pc}% of Britain’s p
 // the line under it only appears when there's something to say: a replay, or figures that aren't live
 function liveStatus(){const el=$('live');if(state.scen!=='live'){el.hidden=true;return}el.hidden=false;
  if(VIEW){el.className='past';el.innerHTML=`<i></i><span>Replaying Elexon data for ${ukTime(VIEW.at,new Date(VIEW.at).toDateString()!==new Date().toDateString())} UK time. Press Live to return to now.</span>`;return}
- const age=(Date.now()-new Date(LIVE.at))/60000,fresh=age<20,today=new Date(LIVE.at).toDateString()===new Date().toDateString();
+ const age=(Date.now()-new Date(LIVE.at))/60000,fresh=age*6e4<NOW_FOR,today=new Date(LIVE.at).toDateString()===new Date().toDateString();
  const ago=age<90?Math.round(age)+' min ago':Math.round(age/60)+' h ago';
  el.className=fresh?'on':'';el.hidden=fresh&&liveSrc==='direct';
  el.innerHTML=`<i></i><span>${liveSrc==='direct'?'Live':'Latest'} Elexon data for ${ukTime(LIVE.at,!today)} UK time (${ago})${liveSrc==='direct'?', refreshing every 5 minutes':fresh?'':'. Live data can\u2019t be reached from here, so this shows the latest saved snapshot'}.</span>`}
-// once a minute: a page left open with no connection stops saying "now" when its figures turn an hour old, whatever is on show
+// once a minute: a page left open with no connection stops saying "now" when its figures turn 20 minutes old, whatever is on show
 let agePast=false;
-function agePass(){const old=Date.now()-new Date(LIVE.at)>=36e5;if(old!==agePast){agePast=old;if(state.scen==='live'&&!VIEW){syncUI();update();return}}liveStatus()}
+function agePass(){const old=Date.now()-new Date(LIVE.at)>=NOW_FOR;if(old!==agePast){agePast=old;if(state.scen==='live'&&!VIEW){syncUI();update();return}}liveStatus()}
 function applyLive(d,src){if(!d||!d.fuel||!d.at)return;if(src!=='direct'&&d.at<=LIVE.at&&liveSrc!=='embedded')return;if(d.at<LIVE.at)return;LIVE=d;liveSrc=src;if(state.scen==='live'){syncUI();update();setMood(liveMood())}else liveStatus()}
 // saved figures, refreshed every half hour by a free GitHub Actions job: used when Elexon can't be reached
 const SAVED_URL='https://raw.githubusercontent.com/adnanr34/gb-power-map/data/live.json';
