@@ -1,6 +1,8 @@
 # GB Power Map handover
 
-[Journey creative review](reviews/journey/rc10/README.md) · [Current handover](reviews/journey/rc10/HANDOVER.md). Switch-first opening approved. Next is a written mobile storyboard only. Claude’s performance work remains separate.
+[30 December 2026 · v0.20.0 review and next steps](reviews/product/v020/HANDOVER.md). Item 116 precedes v1.0 qualification. The Switch opening is approved. Earlier candidate holds and planning prompts below are historical.
+
+[Journey creative review](reviews/journey/rc10/README.md) · [Historical rc.10 handover](reviews/journey/rc10/HANDOVER.md). Switch-first opening approved. Next is a written mobile storyboard only. Claude’s performance work remains separate.
 
 Adaptive Selection · [rc.10 private candidate](reviews/adaptive-selection/rc10/README.md) · [Adaptive Selection handover](reviews/adaptive-selection/rc10/HANDOVER.md). Built on published rc.9 for performance checks. No publication permission.
 

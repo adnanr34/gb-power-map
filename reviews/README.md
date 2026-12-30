@@ -1,6 +1,8 @@
 # Review evidence
 
-[Journey creative review](journey/rc10/README.md) · [Current handover](journey/rc10/HANDOVER.md)
+[30 December 2026 · v0.20.0 review and next steps](product/v020/README.md). Item 116 precedes v1.0 qualification. The Switch opening is approved. Earlier candidate holds and planning prompts below are historical.
+
+[Journey creative review](journey/rc10/README.md) · [Historical rc.10 handover](journey/rc10/HANDOVER.md)
 
 [rc.10 combined candidate](adaptive-selection/rc10/README.md) · [Adaptive Selection handover](adaptive-selection/rc10/HANDOVER.md)
 

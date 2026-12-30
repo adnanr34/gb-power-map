@@ -1,0 +1,9 @@
+# Handover · v0.20.0
+
+Repository [adnanr34/gb-power-map](https://github.com/adnanr34/gb-power-map). Check current main, live, Claude branches, owner decisions, PRs and issues directly. See [the dated review](README.md), [published commit](https://github.com/adnanr34/gb-power-map/commit/fa2075b5485ff2164904fd6aafe6077a3cd059b4) and [creative direction](CREATIVE.md). Check the latest [main handover](https://github.com/adnanr34/gb-power-map/blob/main/HANDOVER.md) for subsequent changes.
+
+Carry forward the [entire inherited handover](../../journey/rc10/HANDOVER.md) and [protocol](../../README.md) from docs/review-evidence at f102cf726c98d426607425ac6457c0fffe3201b2. Resolve inherited relative links from their original directories. Keep all logs, failures, scores, missing evidence, physical study rules and permissions. Verify each manifest in its own directory. Retrieve files directly without asking the owner to transfer records.
+
+The published release supersedes the private rc.10 hold. The owner approved the sequence of item 116, stabilisation and v1.0 qualification. Claude leads rendering and performance. ChatGPT leads product readiness and creative planning. Check actual candidate status before acting. The creative opening is settled. Detailed later chapters and weather remain planning work. No approval to publish, integrate, implement, render or post arises from this handover.
+
+For future authorised trials, freeze the dated plan before observation. Record base and candidate, settings, exposures, scripts, data checksums and all starts under the inherited protocol. Separate human, automated, keyboard and device evidence. Preserve private data. After any authorised remote storage, read back the exact commit, links and checksums and carry its SHA into the next transfer. Local work alone does not update GitHub.
