@@ -19,7 +19,7 @@ const JOBS={
  frames_looks:[200,'frames.js looks'],frames_looks_l:[200,'frames.js side looks'],frames_use:[200,'frames.js use'],frames_use_l:[200,'frames.js side use'],frames_all:[120,'frames.js all'],
  cards:[120,'cards.js LIVE'],orders:[120,'orders.js'],stale:[150,'stale.js'],loading:[240,'loading.js LIVE'],
  ...Object.fromEntries([...'abcde'].map(x=>['beats_'+x,[300,`beats.js ${D} LIVE ${x}`]])),
- journey_d:[300,`journey.js ${D} 0-9 LIVE`],journey_m:[300,`journey.js ${M} 0-9 LIVE`],journey_s:[300,`journey.js ${S} 0-9 LIVE`],journey_l:[300,`journey.js ${L} 0-9 LIVE`],journey_lite:[300,`journey.js ${M} 0-9 LIVE lite`],
+ journey_d:[300,`journey.js ${D} 0-9 LIVE`],journey_m:[300,`journey.js ${M} 0-9 LIVE`],journey_s23:[300,`journey.js 384 824 z 0-9 LIVE`],journey_s:[300,`journey.js ${S} 0-9 LIVE`],journey_l:[300,`journey.js ${L} 0-9 LIVE`],journey_lite:[300,`journey.js ${M} 0-9 LIVE lite`],
  closer:[300,`closer.js ${M} LIVE`],closer_s:[300,`closer.js ${S} LIVE lite`],colours:[300,`colours.js ${M} LIVE`],colours_lite:[300,`colours.js ${M} LIVE lite`],cases:[300,`cases.js ${D} LIVE`],
  ...Object.fromEntries(['adult','student','savvy','keyboard','oldphone','colour'].map(x=>['visitor_'+x,[200,`visitors.js LIVE ${x}`]])),
  joins:[120,'joins.js'],sizes_d:[120,`sizes.js ${D}`],sizes_m:[120,`sizes.js ${M}`],pembroke:[120,'pembroke.js'],staythorpe:[120,'pembroke.js Staythorpe'],marchwood:[120,'pembroke.js Marchwood'],

@@ -116,4 +116,5 @@ Add to these at the end of a release: short, specific, one line each.
 - Measure the opening view again after visiting places and flying back, not just on a fresh page: it had been a quarter over its limit since the detailed stations arrived, and every check started from a fresh page.
 - When the day's figures make a check fail, save them in `fixtures/` so the fault can always be repeated. GitHub's `data` branch keeps only the newest, but older ones can often still be read through the commit numbers in the repository's event list.
 - Test phones at their real widths: a Galaxy S23 Ultra is 384 across, between the 360 and 390 most checks use, and scene 2 overflowed most there.
+- Look at real pictures after changing a border or padding by even 2 pixels: "Breakfast" split into "Breakfas / t", and 99 of 100 checks passed over it. The journey checks now look for split words.
 - Test a page left open for an hour with no connection, by moving its clock on. Wording that was right when drawn goes out of date by itself.
