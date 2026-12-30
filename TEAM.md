@@ -85,7 +85,7 @@ If it's hard to tell, ask: "Would we tell a visitor about it as something new to
 
 ## v1.0
 
-The owner approved item 116 followed by final qualification on 30 December 2026. Keep one builder for the outline. Claude leads the rendering work and ChatGPT reviews the experience. ChatGPT leads weather requirements with Claude responsible for environmental rendering. See [the review](REVIEW.md) for evidence limits. Preserve the [creative plan](CREATIVE.md) outside this release.
+The owner approved item 116 followed by final qualification on 30 December 2026. Claude delivered the outline in v0.20.1. The next review covers the [remaining checks](HANDOVER.md). ChatGPT leads weather requirements with Claude responsible for environmental rendering. See [the review](REVIEW.md) for evidence limits. Preserve the [creative plan](CREATIVE.md) outside this release.
 > A first-time visitor can follow electricity to their own kettle, explore the map and trust the figures, on a phone or a computer.
 
 It's ready when:
@@ -127,8 +127,8 @@ The owner gets the result in the plain-English summary, with any changes to the 
 ### v0.20.1 (30 December 2026)
 
 - **Goal:** whatever you select is clearly marked, close up and from far out (item 116). The owner chose the look and authorised a private build. They tried it on a Pixel 8 Pro and approved publishing the same day.
-- Four suspected faults were tested on v0.20.0 before anything was changed. Three were real and are fixed in the candidate: old figures called "right now" in the journey and on cards, and a tap on a substation opening the station beside it. The fourth, shadow budgets sideways, no longer happens at stations.
-- A failing colour check led to a fault in the live data: most grid instructions are missed, so some running stations read "Not running". It's in v0.20.0 too. The owner asked for it to be fixed in this candidate, and it is.
+- Four suspected faults were tested on v0.20.0 before anything was changed. The release corrected stale labels in the journey and on cards, and improved substation selection. The fourth, shadow budgets sideways, no longer happens at stations.
+- A failing colour check led to a fault in the live data: the old two-minute query missed grid instructions, so some running stations read "Not running". It's in v0.20.0 too. The owner asked for it to be fixed in this candidate, and the correction shipped.
 - Next: the check-over, then v1.0.0 with checks A, B and C on one version.
 
 ### After v0.20.0 (30 December 2026)

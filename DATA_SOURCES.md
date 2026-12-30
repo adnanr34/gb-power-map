@@ -24,7 +24,9 @@ This partial register identifies inputs and assumptions. Checks on 24 December 2
 
 ## Review follow-ups · 30 December 2026
 
-- Compare direct, saved and embedded readings when opening a station and Journey chapters 1–3. [Live source selection](src/parts/live.js) distinguishes these cases. [Journey wording](src/parts/tour.js) in `tWhen()` and [station status](src/template.html) in `offNow` can say “right now” in live mode even with fallback data. Confirm on the candidate with the feed unavailable, then check recovery. Preserve separate replay times and simulation labels.
+- v0.20.1 gives times for stale figures in the Journey and cards. Check the one-hour boundary, saved and embedded states, late live recovery, replay times and simulation labels separately.
+- [Live](src/parts/live.js), [replay](src/parts/replay.js) and [snapshot](tools/snapshot.py) logic now look back two hours for grid instructions that began before the requested period. The longest instruction found on three sampled days was 88 minutes. This sample cannot establish a maximum. Verify overlapping instructions, same-minute acceptances and the start of replay against Elexon. Keep declared output distinct from metered generation.
+- At the documentation check, the [10:22 UTC snapshot](https://github.com/adnanr34/gb-power-map/actions/runs/52729966760) preceded the 10:28 UTC merge. Confirm a later scheduled run used the updated code. Compare gas station sums with national gas, recording observation and unit times, coverage and residual differences. Do not assume exact equality.
 - The v0.20.0 [site list](src/parts/data.js) adds individual capacities for paired sites using DUKES 5.11. The existing totals were retained. Verify each site's status and publication year separately. A declaration, a modelled output and a metered reading carry different meanings.
 - [Weather](src/parts/weather.js) samples 25 locations on a 15-minute refresh schedule. Record observation times separately from fetch times and the electricity replay clock. See [item 43](CREATIVE.md#weather-and-landscape) for the requested revision.
 

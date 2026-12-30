@@ -6,13 +6,13 @@ lines and cables (thicker for higher voltage) carry animated flows.
 
 Live at **https://adnanr34.github.io/gb-power-map/**
 
-**Published on 30 December 2026** · [v0.20.0, Easy to explore](CHANGELOG.md) · [Review and checks](REVIEW.md)
+**Published on 30 December 2026** · [v0.20.1, See what you picked](CHANGELOG.md) · [Review and checks](REVIEW.md)
 
 The electricity figures cover Great Britain. Northern Ireland shares a separate electricity system with Ireland. The map illustrates how electricity can reach a home. A national mix cannot identify the exact source at a socket.
 
 Working on the map? Start with the [handover](HANDOVER.md), [product vision](PRODUCT_VISION.md), [design checks](DESIGN_SYSTEM.md) and [source register](DATA_SOURCES.md). See [team roles](TEAM.md) and the [roadmap](ROADMAP.md) before proposing a release.
 
-- **Selecting places.** Pins follow output, while the physical models are sized by capacity. Pins range from 14 to 34 pixels. Working stations below 20 MW look paler. Select a group to find working places and towns, closed stations, then power lines and cables. Use *Settings → Selection pins* to switch pins off.
+- **Selecting places.** A gold outline marks the selection in 3D and 2D. It follows line and cable routes and changes with model detail. Pins follow output, while the physical models are sized by capacity. Pins range from 14 to 34 pixels. Working stations below 20 MW look paler. Select a group to find working places and towns, closed stations, then power lines and cables. Use *Settings → Selection pins* to switch pins off.
 - **Live generation:** *Live now* mode fetches real-time generation by fuel type and per-interconnector
   flows from Elexon's BMRS API every 5 minutes, straight from the browser. Line flows come from a simplified DC power-flow model. The other
   scenarios use approximate data (c. 2025). Tap the mix bar for the full generation mix.
