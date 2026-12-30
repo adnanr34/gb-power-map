@@ -24,7 +24,7 @@ Built on v0.20.1. Nothing new to learn: no new feature, station, capacity, power
   - *Energy-savvy (large screen, every question opened):* liked that estimates are named as estimates. Could be confused that gas makes 10% while 15 gas stations rest, with only hollow pins on the map to show which. Would change: link the source to its stations.
   - *Keyboard only (desktop):* reached the end without a mouse and liked that the biggest stations are named in words. Nothing failed. Would change: a shorter card on scene 2, which reads out a long sentence there. Not tried with a real screen reader.
   - *Older phone (small, 2D map, Stornoway):* liked that the last 90 miles on smaller lines and cables are explained. Could be confused that the street is the same for every town. Would change: show less text on a small screen (848 words).
-  - *Colour-blind (phone, colour-blind colours):* finished without needing colour alone, because every source has its name and symbol. On the 11:10 figures this visitor was told "Solar: 0% of your kettle" in daylight, which was wrong and led to the solar finding above. On the 12:10 figures it read 6%. Would change: fix solar.
+  - *Colour-blind (laptop, colour-blind colours):* finished without needing colour alone, because every source has its name and symbol. On the 11:10 figures this visitor was told "Solar: 0% of your kettle" in daylight, which was wrong and led to the solar finding above. On the 12:10 figures it read 6%. Would change: fix solar.
 
 ## v0.20.1 · See what you picked · 30 December 2026 · [PR 28](https://github.com/adnanr34/gb-power-map/pull/28) · [3d5c80c](https://github.com/adnanr34/gb-power-map/commit/3d5c80c6713727a3b31af6ffc3331d40a157cd6f)
 
