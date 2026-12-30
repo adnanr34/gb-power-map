@@ -129,7 +129,7 @@ The owner gets the result in the plain-English summary, with any changes to the 
 - **Goal:** whatever you select is clearly marked, close up and from far out (item 116). The owner chose the look and authorised a private build. They tried it on a Pixel 8 Pro and approved publishing the same day.
 - Four suspected faults were tested on v0.20.0 before anything was changed. Three were real and are fixed in the candidate: old figures called "right now" in the journey and on cards, and a tap on a substation opening the station beside it. The fourth, shadow budgets sideways, no longer happens at stations.
 - A failing colour check led to a fault in the live data: most grid instructions are missed, so some running stations read "Not running". It's in v0.20.0 too. The owner asked for it to be fixed in this candidate, and it is.
-- Next: the owner's review, then v1.0.0 with checks A, B and C on one version.
+- Next: the check-over, then v1.0.0 with checks A, B and C on one version.
 
 ### After v0.20.0 (30 December 2026)
 
