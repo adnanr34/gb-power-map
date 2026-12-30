@@ -131,7 +131,8 @@ The owner gets the result in the plain-English summary, with any changes to the 
 - Both journey faults came from words whose length changes with the day. They're fixed at the cause and repeatable from saved figures.
 - The landscape reading of 1.83 million was a measuring mistake. A larger one had been missed: the opening view after exploring reached 2.10 million upright. It's now 1.84, still over the limit of 1.80.
 - The v0.20.1 station data fix had no independent review. ChatGPT's review is awaited, and no release is recommended before it.
-- Next: the owner's phone readings, the data review, then the owner's decision on publishing.
+- Reading what the simulated colour-blind visitor was shown led to a bigger fault: solar reads 0% on winter mornings, when it's really up to about 10% of supply. It's on the published map too. It changes a calculation, so it was reported and not changed.
+- Next: the owner's phone readings, the data review including solar, then the owner's decision on publishing.
 
 ### v0.20.1 (30 December 2026)
 

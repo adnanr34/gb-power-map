@@ -6,7 +6,7 @@ Follow the owner’s current task and [TEAM workflow](TEAM.md#release-workflow).
 
 **30 December 2026 · What Powers the UK? · v0.20.1 published**
 
-[PR 28](https://github.com/adnanr34/gb-power-map/pull/28) published [See what you picked](https://github.com/adnanr34/gb-power-map/commit/3d5c80c6713727a3b31af6ffc3331d40a157cd6f). Start from current main, allowing for later documentation merges. The next step is stabilisation, then checks A, B and C on one v1.0.0 candidate. Larger features stay after v1.0. Check for private work before duplicating it.
+[PR 28](https://github.com/adnanr34/gb-power-map/pull/28) published [See what you picked](https://github.com/adnanr34/gb-power-map/commit/3d5c80c6713727a3b31af6ffc3331d40a157cd6f). Start from current main, allowing for later documentation merges. A private v1.0.0 candidate followed the same day and is described below. It is not published. Larger features stay after v1.0. Check for private work before duplicating it.
 
 Carry the [v0.20.0 evidence handover](https://github.com/adnanr34/gb-power-map/blob/92a7ff6509235d071c5b92f076bc465e32afc12e/reviews/product/v020/HANDOVER.md) forward with the full inherited record below. Check for later entries on `docs/review-evidence`. Read historical instructions in light of newer owner decisions.
 
@@ -51,6 +51,17 @@ The owner tried the private candidate on a Pixel 8 Pro and approved publication.
 - Recheck the landscape opening at 1.83 million triangles against the 1.80 million portrait reference. No measured landscape station exceeded its limit. Record the owner’s decision on the opening separately.
 - Check a [saved snapshot](DATA_SOURCES.md) generated after the release. Compare mapped gas output with the national figure at comparable times and rerun `colours` if the old data caused a night failure. Review the two-hour instruction lookup across live data, replay and snapshots.
 - Keep the full [v1.0 gate](TEAM.md#v10) open. Retest fixes, then run A, all six B walkthroughs and C together.
+
+#### v1.0.0 private candidate · 30 December 2026 · not published
+
+Built on `claude/funny-dijkstra-aigkk5` from main `5fef071`. The owner set the scope: final stabilisation, no new features, no publication without separate approval. Application commit `8f84021bafdd88654f48aeb4e2c09176dc81c9fd`, page SHA-256 `8e9a3bb9626bbfa1e846338e585cef48fd7ebf3a1e623bb59b8671459e544d20`. [Results](REVIEW.md), [changes](CHANGELOG.md).
+
+- Both journey faults above are fixed, with the figures that caused them kept in `src/tests/fixtures/`.
+- The landscape opening is 1.66 million triangles, within the limit. The 1.83 million reading included the moving clouds' shadows. The opening view after visiting places is over the limit and stays open work.
+- A snapshot made after the v0.20.1 release used the corrected code. Page and snapshot agree on every unit.
+- **Before publication:** ChatGPT's independent review of the station data correction, which v0.20.1 went out without; a decision on the solar fault in [the source register](DATA_SOURCES.md#review-follow-ups--30-december-2026); the owner's readings from the Pixel 8 Pro and Galaxy S23 Ultra; and the owner's explicit approval of the exact commit.
+- Changing the app after this, including for solar, makes a new candidate: run A, all six B walkthroughs and C on it again.
+- This file and PHASE5.md were once emptied by a script that opened them for writing before reading them. PR 29 restored them. Check file sizes after every merge.
 
 ### Separate open work
 

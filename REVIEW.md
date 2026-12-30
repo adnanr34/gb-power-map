@@ -2,6 +2,33 @@
 
 [Live map](https://adnanr34.github.io/gb-power-map/) · [Release notes](CHANGELOG.md) · [Decisions](DECISIONS.md) · [Next work](ROADMAP.md)
 
+## v1.0.0 · Private candidate, not published
+
+Application commit `8f84021bafdd88654f48aeb4e2c09176dc81c9fd` on `claude/funny-dijkstra-aigkk5`, built from main `5fef071c1c080990ebb9ea0340ffbe8bbb251995`. `index.html` SHA-256 `8e9a3bb9626bbfa1e846338e585cef48fd7ebf3a1e623bb59b8671459e544d20`. A clean rebuild matched byte for byte. Later commits on the branch change records only. All results are from a test computer that draws in software. Simulated visitors aren't people, and no phone reading has been received for this build.
+
+| Area | Result and limits |
+| --- | --- |
+| A | 102 of 102 checks passed on this build. Three of them, all `frames.js`, contain ten readings over a landscape limit. An earlier run failed on this. The ten are now recorded as known exceptions, each with its own ceiling, and still print `OVER`. The limits did not change. |
+| B | All six simulated visitors finished the whole journey with no page errors. [Write-ups](CHANGELOG.md). |
+| C | Speed compared with v0.20.1 below. No accessibility faults from the automated audits of the menus, settings and journey at phone and desktop sizes. No screen reader was used. |
+| Journey | Scene 2 has 23 pixels to spare at 390 wide and 43 at 412. Scene 6 sideways has 22. On v0.20.1 the first scrolled by 11 and the last had 1 to spare. Dragging the day slider no longer moves it. |
+| Opening view | Upright 1.61 to 1.62 million triangles, sideways 1.66. With every shadow, 3.19 and 3.24. In rain, snow, storm and fog at most 1.75. All within 1.80 and 3.50, in all three art styles. |
+| After exploring | **Over the limit.** Upright 1.84 million (2.10 before), 3.57 with shadows. Sideways 1.95 (2.13 before), 3.68 with shadows, 746 draw calls against 720. |
+| Flying in, sideways | **Slightly over the limit** for a moment: 2.23 and 2.24 million against 2.20 on the way to Hornsea and London, with 746 and 748 draw calls. |
+| Close views | At most 0.83 million, 3.38 with shadows. Models at most 110 MB of 115. |
+| First zoom | Longest pause 75 ms (limit 100). Slowed four times, 230 ms (limit 250). |
+| First visit | Download 1,472 KB of 1,500 (v0.20.1: 1,471). Opening times match v0.20.1 within normal variation, measured one after the other: 4G 7 s, slow 4G 10 s, slow 4G with a slowed processor 15 s, 3G 19 s. Absolute times are slower than the v0.20.0 record, which used a different setup. |
+| Station data | At 11:43 UTC the page and the snapshot script agreed on all 349 units and all 16,752 replay values. Over 24 hours the mapped gas stations were 89 to 253 MW below the national gas figure. The two are different measurements and need not match. The first snapshots after publication used the corrected code. |
+
+**Open before any release:**
+
+1. The [team rule](TEAM.md#when-to-seek-a-second-opinion) asks for an independent review of changes to electricity calculations. v0.20.1's station data fix had none. None was found on GitHub on 30 December 2026.
+2. Solar reads zero on winter mornings, on the published map as well. [Evidence and proposed remedy](DATA_SOURCES.md#review-follow-ups--30-december-2026).
+3. The owner's readings from the Pixel 8 Pro and Galaxy S23 Ultra.
+4. The owner's decision on the opening view after exploring: accept it for v1.0 or bring it under the limit first.
+
+Any change to the app makes a new candidate and repeats A, B and C.
+
 ## v0.20.1 · See what you picked
 
 [PR 28](https://github.com/adnanr34/gb-power-map/pull/28) merged at [3d5c80c6713727a3b31af6ffc3331d40a157cd6f](https://github.com/adnanr34/gb-power-map/commit/3d5c80c6713727a3b31af6ffc3331d40a157cd6f) on 30 December 2026. [Pages run 52730979357](https://github.com/adnanr34/gb-power-map/actions/runs/52730979357) succeeded. Both the live homepage and cache-busted HTML matched the merged file. SHA-256 `f2f0dad8d1b630add24f61790f2386dc195c1d20e9cc13da27588ead8113720a`.
