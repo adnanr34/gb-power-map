@@ -20,12 +20,33 @@ Application commit `8f84021bafdd88654f48aeb4e2c09176dc81c9fd` on `claude/funny-d
 | First visit | Download 1,472 KB of 1,500 (v0.20.1: 1,471). Opening times match v0.20.1 within normal variation, measured one after the other: 4G 7 s, slow 4G 10 s, slow 4G with a slowed processor 15 s, 3G 19 s. Absolute times are slower than the v0.20.0 record, which used a different setup. |
 | Station data | At 11:43 UTC the page and the snapshot script agreed on all 349 units and all 16,752 replay values. Over 24 hours the mapped gas stations were 89 to 253 MW below the national gas figure. The two are different measurements and need not match. The first snapshots after publication used the corrected code. |
 
+### Owner's readings on this build · 30 December 2026
+
+One phone, not named. The softest-picture figures were not sent. Each figure is one reading.
+
+| Action | Frames a second | Longest pause |
+| --- | --- | --- |
+| Drag the opening map, upright | 40 | 0.32 s |
+| The same, sideways | 59 | 0.12 s |
+| Zoom to Staythorpe | 60 | 0.09 s |
+| Zoom to Drax | 60 | 0.18 s |
+| Zoom to London | 60 | 0.18 s |
+| Zoom out and drag, upright | **30** | 0.27 s |
+| The same, sideways | 50 | 0.16 s |
+| Hornsea, blades turning | 60 | 0.10 s |
+| 24-hour replay | 45 | 0.11 s |
+| Illustrated style | 60 | 0.33 s |
+
+Scenes 3 and 6 passed. The owner couldn't find the Breakfast button, which is present in the preview. The preview's speed box covers part of that card.
+
+Dragging upright is the weak point, and slower after exploring. The cause isn't known. Upright draws slightly fewer shapes than sideways, so the shape count alone doesn't explain it. Upright was also tried first each time. Compare with the v0.20.1 copy on the same phone before calling it new.
+
 **Open before any release:**
 
 1. The [team rule](TEAM.md#when-to-seek-a-second-opinion) asks for an independent review of changes to electricity calculations. v0.20.1's station data fix had none. None was found on GitHub on 30 December 2026.
 2. Solar reads zero on winter mornings, on the published map as well. [Evidence and proposed remedy](DATA_SOURCES.md#review-follow-ups--30-december-2026).
-3. The owner's readings from the Pixel 8 Pro and Galaxy S23 Ultra.
-4. The owner's decision on the opening view after exploring: accept it for v1.0 or bring it under the limit first.
+3. Upright dragging, at 30 to 40 frames a second on the owner's phone. Find the cause. Readings from the second phone are still to come.
+4. The opening view after exploring, which is over its limit. At 30 frames a second upright, accepting it as it stands isn't recommended.
 
 Any change to the app makes a new candidate and repeats A, B and C.
 
