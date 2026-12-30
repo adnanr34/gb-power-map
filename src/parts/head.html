@@ -7,7 +7,7 @@
 <link rel="artifact-thumbnail" href="thumb.jpg">
 <meta name="claude:search" content="An explorable 3D map of Great Britain's electricity system styled as a hyper-realistic miniature relief model photographed with a tilt-shift lens: exaggerated real terrain of Great Britain and Ireland in low warm sunlight, with a turquoise sea over real sea-floor depth. Live mode shows real-time GB generation by fuel and interconnector flows from Elexon. Power stations, wind farms, hydro, solar and interconnectors are sized by capacity; overhead lines, underground cables and subsea cables carry animated power flows. Pan, rotate, zoom, switch scenarios, collapse panels and click anything for details.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light;--card:#fffdf6;--line:#e7dfc9;--ink:#2d3a3a;--mute:#4d5b57;--t-title:1.375rem;--t-head:1.0625rem;--t-body:.875rem;--t-cap:.75rem;--acc:#277b5b;--acc2:#c93c2b;--round:"Fredoka","Nunito",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -552,9 +552,24 @@ document.body.classList.toggle('afterDark',startSky==='night'||startSky==='dusk'
  <p class="lds">Discover where your electricity comes from.</p>
  <div class="ldbar" aria-hidden="true"><i></i></div>
  <p class="ldtip" id="ldTip">Building the island…</p>
+ <div id="ldFail" role="alert" hidden><p></p><button type="button" onclick="location.reload()">Try again</button></div>
  <noscript><p class="lderr">This map needs JavaScript turned on.</p></noscript>
 </div>
-<script>(function(){var T=["Building the island…","Interconnectors are cables that link Britain’s grid to other countries. Power can flow either way.","The grid runs at 50 hertz: supply and demand are balanced second by second.","Wind farms in Scotland often send power south to England.","Kettles going on at half-time can make demand jump: the “TV pickup”."],i=0,el=document.getElementById('ldTip');var t=setInterval(function(){if(!document.getElementById('loading')){clearInterval(t);return}i=(i+1)%T.length;el.textContent=T[i]},3200)})();</script>
+<script>(function(){var T=["Building the island…","Interconnectors are cables that link Britain’s grid to other countries. Power can flow either way.","The grid runs at 50 hertz: supply and demand are balanced second by second.","Wind farms in Scotland often send power south to England.","Kettles going on at half-time can make demand jump: the “TV pickup”."],i=0,el=document.getElementById('ldTip');var t=setInterval(function(){if(!document.getElementById('loading')){clearInterval(t);return}i=(i+1)%T.length;el.textContent=T[i]},3200)})();
+// The map can't start without its 3D software. Say so if that fails, and offer another go if it's very slow.
+let ldBad=false;
+function ldFail(slow,err){
+ const l=document.getElementById('loading'),f=document.getElementById('ldFail');
+ if(!l||!f||ldBad)return;
+ ldBad=!slow;
+ l.classList.toggle('failed',ldBad);
+ f.querySelector('p').textContent=slow?'This is taking longer than usual. You can keep waiting, or try again.':err?'The map couldn’t start: '+err.message:'The map couldn’t load. Check your connection, then try again.';
+ f.hidden=false;
+}
+setTimeout(()=>ldFail(true),3e4);
+// a fault in the map's own code while it's opening; if the map opens anyway, the message goes with the loading screen
+addEventListener('error',e=>{if(e.message)ldFail(false,e.error||e)});
+</script>
 
 <header id="hud" class="panel">
  <div class="bNew" id="brand" aria-hidden="true"></div>

@@ -140,8 +140,8 @@ input[type=range]{width:100%;accent-color:var(--gold);height:24px;margin:0}
  <div id="src">Data: <a href="https://bmrs.elexon.co.uk/">Elexon BMRS</a></div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" onerror="ldFail()"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js" onerror="ldFail()"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -461,7 +461,7 @@ const loadColor=(f,out)=>f<.6?out.copy(cLo).lerp(cMid,f/.6):out.copy(cMid).lerp(
 
 /* ---------- labels: few, zoom-aware, never overlapping ---------- */
 const labelsEl=$('labels'),labels=[];
-const APPVER='0.20.0-rc.12';   // the release number, shown in the menu and About; matches CHANGELOG.md
+const APPVER='0.20.0';   // the release number, shown in the menu and About; matches CHANGELOG.md
 let LBLF=null,FOGX=0;   // when set (by the journey), decides which labels show
 function addLabel(text,cls,pos,prio,show){const el=document.createElement('div');el.className='lb '+cls;el.textContent=text;labelsEl.appendChild(el);const L={el,pos,prio,show,vis:false,w:0,h:0,text,cls};labels.push(L);return L}
 const v3=new THREE.Vector3(),placed=[];
@@ -559,19 +559,21 @@ document.addEventListener('keydown',e=>{
  e.preventDefault();e.stopImmediatePropagation();expandReplay()}
 },true);
 const stName={build:'Under construction',part:'Partly operating, still commissioning',closed:'Closed'};
+// what to say for a working station whose output rounds to nothing. Cables and batteries have words of their own
+const offNow=s=>['ic','bat'].includes(s.t)||['closed','build'].includes(s.status)||fmt(s.out||0)!=='0'?'':state.scen!=='live'?'Not running (simulated)':VIEW?'Not running at this time':'Not running right now';
 const modeName={oh:'Overhead line',ug:'Underground cable',dc:'Subsea HVDC link'};
 // a word that opens its glossary entry in a small pop-out
 const gw_=(k,t)=>`<button type="button" class="gw" data-g="${k}" aria-haspopup="dialog">${esc(t)}</button>`;
 function renderCard(){const c=$('card'),b=$('cardBody');if(!selected){c.hidden=true;return}c.hidden=false;let h='';const S_=selected;
  if(S_.mw!==undefined&&S_.t){const T=TYPES[S_.t],cap=S_.mw,out=S_.out,pct=cap?Math.abs(out)/cap*100:0;
   const sub=S_.sub==='ps'?'Pumped storage hydro':S_.t==='ic'?`Interconnector to ${S_.country}`:T.name;
-  let outTxt=`${fmt(out)} MW`;if(S_.t==='ic')outTxt=out>=0?`${fmt(out)} MW importing`:`${fmt(-out)} MW exporting`;if(S_.sub==='ps'&&out<0)outTxt=`${fmt(-out)} MW pumping uphill`;
+  let outTxt=`${fmt(out)} MW`;if(S_.t==='ic')outTxt=out>=0?`${fmt(out)} MW importing`:`${fmt(-out)} MW exporting`;outTxt=offNow(S_)||outTxt;if(S_.sub==='ps'&&out<0)outTxt=`${fmt(-out)} MW pumping uphill`;
   h=`<div class="ct" style="--c:${T.c}"><i></i>${S_.sub==='ps'?gw_('pumped',sub):S_.t==='ic'?gw_('interconnector','Interconnector')+esc(` to ${S_.country}`):S_.t==='bat'?gw_('battery',sub):esc(sub)}</div><h2>${esc(S_.name)}</h2>
   <div class="kv"><span>${gw_('capacity','Capacity')}</span><b>${fmt(cap)} MW</b></div>
   <div class="kv"><span>Output now</span><b>${S_.status==='closed'||S_.status==='build'?'None':outTxt}</b></div>
   <div class="meter" style="--c:${T.c}"><i style="width:${pct.toFixed(0)}%"></i></div>
   ${S_.status?`<div class="kv"><span>Status</span><b>${stName[S_.status]}</b></div>`:''}
-  ${HOWL[S_.t]&&S_.status!=='closed'?`<p><b>How it works:</b> ${S_.sub==='ps'?HOWL.ps:HOWL[S_.t]}</p>`:''}${S_.note?`<p>${esc(S_.note)}</p>`:''}${S_.cl?'<p class="mute">A regional cluster of many sites, shown as one.</p>':''}
+  ${HOWL[S_.t]&&S_.status!=='closed'?`<p><b>How it works:</b> ${S_.sub==='ps'?HOWL.ps:HOWL[S_.t]}</p>`:''}${S_.split?`<p><b>Capacity of each:</b> ${S_.split.map(([n,v])=>`${esc(n)} ${fmt(v)} MW`).join(', ')}.</p>`:''}${S_.note?`<p>${esc(S_.note)}</p>`:''}${S_.cl?'<p class="mute">A regional cluster of many sites, shown as one.</p>':''}
   ${state.scen==='live'&&S_.t!=='coal'?(S_.t==='ic'?'<p class="mute">Live flow on this link from Elexon.</p>':`<p class="mute">Live national ${esc(T.name.toLowerCase())} output, shared across sites by capacity.</p>`):''}
   <p class="mute">${S_.t==='off'?'Export cable runs under the sea to ':S_.t==='ic'?'Subsea cable lands and runs underground to ':'Connects to '}${esc(NI[S_.n].name)} substation${S_.t==='off'||S_.t==='ic'||S_.status==='closed'?'':`${JOIN_OH.has(S_.t)?' by overhead line':' by underground cable'}. The route drawn is an example`}.</p>`}
  else if(S_.kv!==undefined){const f=Math.abs(S_.flow),from=S_.flow>=0?S_.a:S_.b,to=S_.flow>=0?S_.b:S_.a,ld=f/S_.rating*100;
@@ -671,7 +673,9 @@ function start(data){
  for(const s of SITES.filter(s=>s.t==='ic'))addLabel(s.country,'country',new THREE.Vector3(s.cx,.5,s.cz),90,show(z=>state.f.ic&&z<170?1:0));
  for(const n of nodeList){const L=addLabel(n.name,'site',new THREE.Vector3(n.x,n.y+1,n.z),0,()=>selected===n||hovered===n?2:0);L.node=1;L.el.style.setProperty('--c','#a7acb0')}
  const lineLbl=addLabel('','flow',new THREE.Vector3(),0,()=>selected&&selected.kv!==undefined?2:0);
- document.fonts?.ready.then(()=>labels.forEach(l=>l.w=0));
+ // the fonts may arrive after the map has opened: measure the labels again, and redraw the 2D map's names
+ const fontsIn=()=>{labels.forEach(l=>l.w=0);if(typeof LITE!=='undefined')LITE.dirty=true};
+ document.fonts?.ready.then(fontsIn);document.fonts?.addEventListener?.('loadingdone',fontsIn);
  // steam
  const sc=document.createElement('canvas');sc.width=sc.height=16;{const g=sc.getContext('2d');g.fillStyle='#fff';g.fillRect(3,3,10,10);g.fillRect(1,5,14,6);g.fillRect(5,1,6,14)}
  const steamTex=new THREE.CanvasTexture(sc);steamTex.magFilter=THREE.NearestFilter;
@@ -715,7 +719,7 @@ function start(data){
   updateLabels()});
 }
 const hotApi=window.claude?.hot;
-try{hotApi?.ready?hotApi.ready(start):start(hotApi?.data??{})}catch(err){$('loading').textContent='The map could not start: '+err.message;console.error(err)}
+try{hotApi?.ready?hotApi.ready(start):start(hotApi?.data??{})}catch(err){ldFail(false,err);console.error(err)}
 }
 </script>
 </body>

@@ -112,9 +112,9 @@ function placeGo(p,fly=true){const o=placeObj(p);if(fly)flyTo(o.x,o.z,p[3]?30:22
 
 /* search: stations, towns, substations, links and regions */
 let SX=[],hits_=[],act=-1;
-function buildSearch(){SX=[];const add=(name,kind,c,go,extra='',w=0)=>SX.push({name,kind,c,go,w,l:plain(name+' '+extra)});
+function buildSearch(){SX=[];const add=(name,kind,c,go,extra='',w=0,shut=0)=>SX.push({name,kind,c,go,w,shut,l:plain(name+' '+extra)});
  REGIONS.forEach(r=>add(r[0],'Region','#2f8f6b',()=>{select(null);flyTo(r[1],r[2],r[3],r[0]==='All GB'?.62:.9)},'',1e6));
- SITES.forEach(s=>add(s.name,s.sub==='ps'?'Pumped storage':s.t==='ic'?`Interconnector to ${s.country}`:KIND[s.t],TYPES[s.t].c,()=>{if(!state.f[s.t]){state.f[s.t]=1;applyFilters();syncUI();snap()}focusStation(s);select({site:s})},s.country||'',s.mw));
+ SITES.forEach(s=>add(s.name,s.sub==='ps'?'Pumped storage':s.t==='ic'?`Interconnector to ${s.country}`:KIND[s.t],TYPES[s.t].c,()=>{if(!state.f[s.t]){state.f[s.t]=1;applyFilters();syncUI();snap()}focusStation(s);select({site:s})},s.country||'',s.mw,s.status==='closed'?1:0));
  CITIES.forEach(c=>add(c[0],'Town or city','#f2b33d',()=>{flyTo(c.x,c.z,18);select({city:Object.assign(c,{foot:1.1,y:groundY(c.x,c.z)})})},CITY_ALT[c[0]]||'',c[3]*1e3));
  PLACES.forEach((p,i)=>add(placeName(p),p[3]?'City in Northern Ireland':'Town or city','#f2b33d',()=>placeGo(p),p[5]||'',p[3]?900:Math.max(1,200-i*.14)));add('Dublin','City in Ireland','#f2b33d',()=>placeGo(DUBLIN),'',900);
  nodeList.forEach(n=>add(n.name,'Substation','#a7acb0',()=>{flyTo(n.x,n.z,14);select({node:n})},'',0));
@@ -123,7 +123,7 @@ const escR=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 function runSearch(){const q=plain($('q').value.trim());$('qClear').hidden=!q;
  if(!q){hits_=SX.filter(x=>x.kind==='Region');act=-1;renderResults('Jump to a region');return}
  const sc=x=>x.l.startsWith(q)?0:x.l.includes(' '+q)||x.l.includes('('+q)?1:x.l.includes(q)?2:9;
- hits_=SX.map(x=>[sc(x),x]).filter(a=>a[0]<9).sort((a,b)=>a[0]-b[0]||b[1].w-a[1].w).slice(0,8).map(a=>a[1]);act=hits_.length?0:-1;renderResults()}
+ hits_=SX.map(x=>[sc(x),x]).filter(a=>a[0]<9).sort((a,b)=>a[0]-b[0]||a[1].shut-b[1].shut||b[1].w-a[1].w).slice(0,8).map(a=>a[1]);act=hits_.length?0:-1;renderResults()}
 function renderResults(head){const ul=$('results'),q=$('q').value.trim();
  const hl=n=>q?esc(n).replace(new RegExp('('+escR(esc(q))+')','i'),'<mark>$1</mark>'):esc(n);
  ul.innerHTML=(head?`<li class="rh" role="presentation">${head}</li>`:'')+(hits_.length?hits_.map((x,i)=>`<li role="option" id="sr${i}" data-i="${i}" aria-selected="${i===act}" style="--c:${x.c}"><i></i><span>${hl(x.name)}</span><small>${esc(x.kind)}</small></li>`).join(''):`<li class="none" role="presentation">Nothing called “${esc(q)}” on the map</li>`);
@@ -314,16 +314,23 @@ function mapObstacles(){
   .map(r=>[r.left-4,r.top-4,r.right+4,r.bottom+4]);
 }
 const retired=p=>p.data.site?.status==='closed'?1:0;
+// working places first, then closed stations, then lines and cables
+const pinRank=p=>p.data.line?2:retired(p);
+const byRank=(a,b)=>pinRank(a)-pinRank(b);
+// a pylon for overhead lines, two joined dots for buried and undersea cables
+const PYLON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 21L11 3h2l4 18M5 8h14M7 13h10M8.5 17l7-4M15.5 17l-7-4"/></svg>';
+const JOINED='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"><path d="M6.5 17.5l11-11"/><circle cx="5.5" cy="18.5" r="2.6" fill="currentColor"/><circle cx="18.5" cy="5.5" r="2.6" fill="currentColor"/></svg>';
+const lineArt=p=>'<span class="lsym" aria-hidden="true" style="--tone:'+p.color+'">'+(p.over?PYLON:JOINED)+'</span>';
 function pinPoints(){
  const out=[];
- function add(data,name,kind,color,x,y,z,priority,size){
+ function add(data,name,kind,color,x,y,z,priority,size,over){
   const [a,b,ok]=tXY([x,y,z]);
   if(ok&&a>=0&&b>=0&&a<innerWidth&&b<innerHeight)
-   out.push({data,name,kind,color,x:a,y:b,at:[x,y,z],priority,size});
+   out.push({data,name,kind,color,x:a,y:b,at:[x,y,z],priority,size,over});
  }
  for(const s of SITES)if(state.f[s.t]){
   const v=Math.abs(s.out||0);
-  add({site:s},s.name,TYPES[s.t].name,TYPES[s.t].c,s.x,(s.group?.position.y||0)+.2,s.z,v,15+Math.min(9,Math.sqrt(v)/4));
+  add({site:s},s.name,TYPES[s.t].name,TYPES[s.t].c,s.x,(s.group?.position.y||0)+.2,s.z,v,Math.round(clamp(Math.sqrt(v)*.9,14,34)));
  }
  for(const c of CITIES)if(state.labels!=='off')
   add({city:c},c[0],'City','#f2c14e',c.x,groundY(c.x,c.z)+.2,c.z,c[3]*130,12);
@@ -331,9 +338,9 @@ function pinPoints(){
   const p=l.parts.filter(p=>p.vis&&p.xz).sort((a,b)=>b.xz.length-a.xz.length)[0];
   if(!p)continue;
   const [x,z]=p.xz[Math.floor(p.xz.length/2)];
-  add({line:l},lnName(l),l.kv==='HVDC'?'HVDC link':l.kv+' kV line','#'+STYLE[p.style].c.toString(16).padStart(6,'0'),x,groundY(x,z)+.2,z,80,11);
+  add({line:l},lnName(l),l.kv==='HVDC'?'HVDC link':l.kv+' kV line','#'+STYLE[p.style].c.toString(16).padStart(6,'0'),x,groundY(x,z)+.2,z,80,20,p.style==='oh');
  }
- return out.sort((a,b)=>retired(a)-retired(b)||b.priority-a.priority);
+ return out.sort((a,b)=>byRank(a,b)||b.priority-a.priority);
 }
 function pinDistance(p,x,y){return Math.hypot(p.x-x,p.y-y)}
 const movePin=(b,g)=>{b.style.translate=g.x+'px '+g.y+'px'};
@@ -386,7 +393,12 @@ function drawPins(now){
   if(g)g.items.push(p);else groups.push({...p,items:[p]});
  }
  for(const p of deferred)nearest(p)?.items.push(p);
- for(const g of groups)g.items.sort((a,b)=>retired(a)-retired(b)||pinDistance(a,g.x,g.y)-pinDistance(b,g.x,g.y));
+ for(const g of groups){
+  g.items.sort((a,b)=>byRank(a,b)||pinDistance(a,g.x,g.y)-pinDistance(b,g.x,g.y));
+  // a covered place that joined a line's pin gives it its symbol; the pin stays where it can be seen
+  const [p]=g.items;
+  if(g.data.line&&!p.data.line)Object.assign(g,{data:p.data,name:p.name,kind:p.kind,color:p.color,size:p.size});
+ }
  const current=pinLayer.contains(document.activeElement)?document.activeElement._pin:null;
  pinShown=groups.map((g,i)=>{
   const b=pinButton(g),n=g.items.length,s=g.data.site;
@@ -395,9 +407,11 @@ function drawPins(now){
   putPin(b,'size',g.size,v=>b.style.setProperty('--size',v+'px'));
   putPin(b,'tone',g.color,v=>b.style.setProperty('--tone',v));
   // the count is always there, hidden when there's only one place
-  putPin(b,'art',s?fuelBadge(s.t):'<span class="spot '+(g.data.line?'wire':'')+'"></span>',v=>{b.innerHTML=v+'<b>1</b>';b._was.n=0});
+  putPin(b,'art',s?fuelBadge(s.t):g.data.line?lineArt(g):'<span class="spot"></span>',v=>{b.innerHTML=v+'<b>1</b>';b._was.n=0;b._was.idle=false});
+  // a working station that's making almost nothing goes pale
+  putPin(b,'idle',!!s&&s.status!=='closed'&&Math.abs(s.out||0)<20,v=>b.firstChild.classList.toggle('idle',v));
   putPin(b,'n',n,v=>{const c=b.lastChild;c.firstChild.data=v;c.style.visibility=v>1?'':'hidden'});
-  putPin(b,'fade',s&&!s.out&&n===1?'.7':'1',v=>b.style.opacity=v);
+  putPin(b,'fade',(retired(g)||s?.status==='build')&&n===1?'.7':'1',v=>b.style.opacity=v);
   putPin(b,'label',g.name+(n>1?', '+n+' nearby. Choose a place':'')+'. Arrows move between groups. Type to find a place or line.',v=>b.setAttribute('aria-label',v));
   putPin(b,'off',false,()=>b.style.visibility='');
   return b;
@@ -444,13 +458,13 @@ function pinChoices(x,y,touch){
  // Include working neighbours when a closed site is within the hit band.
  if(candidates.some(retired))for(const [p] of nearest)
   if(p.data.site&&!retired(p))candidates.push(p);
- return [...new Set(candidates)].sort((a,b)=>retired(a)-retired(b));
+ return [...new Set(candidates)].sort(byRank);
 }
 function cityChoices(c,e){
  const list=pinChoices(e.clientX,e.clientY,e.pointerType==='touch');
  const city=points.find(p=>p.data.city===c);
  if(!city||!list.length)return [];
- return [...new Set([...list,city])].sort((a,b)=>retired(a)-retired(b));
+ return [...new Set([...list,city])].sort(byRank);
 }
 function openPins(items,keyboard=false){
  function choose(p){if(keyboard)keyboardCard(p);else select(p.data)}
@@ -459,9 +473,13 @@ function openPins(items,keyboard=false){
  nearby.querySelector('strong span').textContent=items.length;
  nearby.querySelector('button').onclick=()=>nearby.close();
  const list=nearby.querySelector('.places'),hint=nearby.querySelector('.scrollHint');
- for(const p of items){
+ for(const [i,p] of items.entries()){
+  // lines sit under their own heading when places come before them
+  if(i&&p.data.line&&!items[i-1].data.line){
+   const h=document.createElement('h3');h.textContent='Power lines and cables';list.append(h);
+  }
   const b=document.createElement('button');
-  b.innerHTML=(p.data.site?fuelBadge(p.data.site.t):'<i style="--tone:'+p.color+'"></i>')+'<span>'+esc(p.name)+'<small>'+esc(p.kind)+(retired(p)?' · Closed':'')+'</small></span>';
+  b.innerHTML=(p.data.site?fuelBadge(p.data.site.t):p.data.line?lineArt(p):'<i style="--tone:'+p.color+'"></i>')+'<span>'+esc(p.name)+'<small>'+esc(p.kind)+(retired(p)?' · Closed':'')+'</small></span>';
   b.onclick=()=>{nearby.close();choose(p)};
   list.append(b);
  }

@@ -2,7 +2,7 @@
 
 Run every release check with one command. It builds the map, serves it on port 8765, runs the tests three at a time, prints only what went wrong, and stops its own server.
 ```
-node src/tests/run_all.js                 # everything: about 15 minutes, so run it in the background
+node src/tests/run_all.js                 # everything: about 20 minutes, so run it in the background
 node src/tests/run_all.js joins camera    # only the checks whose names contain these words
 node src/tests/run_all.js --list          # the names
 ```
@@ -34,6 +34,9 @@ Each script takes `width height tag`. It writes screenshots to `src/tests/out/` 
 | `journey.js` | Every moment of the journey at one size: the pop-out fits without scrolling, stays off the panels and the glowing spot, its question opens and closes, labels stay clear (`node journey.js 390 844 m 0-9 live.json [lite]`; about 25 seconds, skips 3D drawing) |
 | `beats.js` | How the journey behaves: buttons, glowing spots, Back, Skip, dots, the machines, lines and countries on both maps, the day, the 50 Hz pulse, keyboard, glossary, town search and cards (`node beats.js 1280 800 d live.json`; add `a`, `b`, `c`, `d` (the day, the ride, the street and the ending) or `e` (the hold and the ride with movement on) to run one part) |
 | `longest.js` | The last scenes with their longest words (a forecast for tomorrow, Stornoway, Northern Ireland) on the two smallest screens (`node longest.js live.json`; quick) |
+| `roomy.js` | The two journey cards that nearly fill a phone (scene 2 upright, scene 6 sideways), with gas leading and the longest station name: neither may scroll (`node roomy.js live.json`; quick). `FONTS=folder` uses real web fonts instead of the stand-in |
+| `cards.js` | The search list stays on the screen and puts closed stations after working ones; a station at rest says so; paired stations list each capacity; the 2D suggestion never covers a card or panel (`node cards.js live.json`; quick) |
+| `loading.js` | The page opens, or says why not, when the fonts, the 3D software or Elexon refuse or never answer (`node loading.js live.json [words in a case's name]`; about two minutes) |
 | `motion.js` | Moves between scenes, frame by frame on its own clock: nothing changes while visible, labels close before the camera moves, stations never pop in or out (skips 3D drawing). `node motion.js 390 780 m pics 0-3` saves real frames of those moves to look at |
 | `pace.js` | Time to read: the glowing spot waits for the words, the old words stay as they were while the map sets off, and nothing changes by itself (`node pace.js 390 844 m live.json 0-3`, then `4-6` and `7-9`; under two minutes each) |
 | `closer.js` | The things in the kitchen, the kettle's wobble, the closer views from eleven towns, every source in view when chosen, and the hint (`node closer.js 390 844 m live.json [lite]`; quick) |
@@ -53,7 +56,7 @@ Each script takes `width height tag`. It writes screenshots to `src/tests/out/` 
 | `joins.js` | Every line, cable and working site reaches its substation, lines end on the equipment, no substation is hidden inside a station, and no land covers a town's base (`node joins.js`; add `v` to list the substations that were moved; quick) |
 | `perf.js` | Triangles and draw calls against the speed budget in ROADMAP.md |
 | `zoom.js` | Phones first: `pause` (add `4` for a processor slowed four times) fails if a first zoom to a station or London stops the map, `swap` if a station flashes or vanishes while its detailed model takes over, `budget` if the phone speed budget in ROADMAP.md is passed (add names to measure other places). The pause runs time the page, so `run_all.js` runs them alone at the end; by hand, run nothing else at the same time |
-| `pins.js` | The selection pins: `speed` fails if they cost too much while the map moves (it times the page, so `run_all.js` runs it alone at the end), `works` checks that every nearby place is listed and can be tapped, double-tap, 2D names, Play in the replay, the keys and the first-visit tip (`node pins.js works live.json`) |
+| `pins.js` | The selection pins: `speed` fails if they cost too much while the map moves (it times the page, so `run_all.js` runs it alone at the end), `works` checks that every nearby place is listed and can be tapped, the order, symbols, sizes and pale pins, double-tap, 2D names, Play in the replay, the keys and the first-visit tip (`node pins.js works live.json`) |
 | `smooth.js` | The map stays smooth on a phone: `work` counts the shapes drawn a frame with clouds out, and how uneven frames are; `same` (and `same styles`) compares every dot of the picture and the shadows with a full redraw, in all styles and by night, looks for smears while running and after the phone takes the graphics away; `glide` checks with made-up frame times that the picture softens only while the map moves too slowly |
 | `phone_preview.py` | Not a test: makes a private copy of the site in `out/preview/` with a small speed readout, for trying on a real phone. The published page never has it |
 | `replay_text.js` | Replay text and the no-data note |
@@ -94,3 +97,6 @@ Add to these at the end of a release: short, specific, one line each.
 - To compare two pictures of a moving map, stop the loop and freeze `performance.now`: the low-poly sea ripples by the clock.
 - Skipping the draw calls doesn't skip copies (`blitFramebuffer`), which software does very slowly. Leave both out, or neither, or a saving looks like a loss.
 - Run at least two frames the way the page does, in each art style, and read `getError`. Single frames drawn by the test hid smeared shadows in the Illustrated style.
+- Test an outside service that never answers as well as one that refuses. They fail differently: a silent fonts service left the page blank, while a refused one didn't.
+- The journey's card checks use today's biggest stations, so a longer name can still overflow. `roomy.js` uses the longest one.
+- An error in a script loaded from another site only gives "Script error." with no `e.error`. Use `e.message` as well.

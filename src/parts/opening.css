@@ -13,6 +13,11 @@ body:not(.afterDark) .ldart svg:last-child,.afterDark .ldart svg:first-child{dis
 .lds,.wllead{font:700 clamp(.94rem,2.7vw,1.25rem)/1.35 Nunito,system-ui,sans-serif;margin:8px 0 0;text-wrap:balance}
 #loading .ldbar{width:min(180px,65vw);height:6px;border-radius:8px;background:#146c5a30;overflow:hidden;margin-top:32px}
 .ldbar i{display:block;width:40%;height:100%;border-radius:8px;background:#096657;animation:ldbar 1.8s ease-in-out infinite}
+#ldFail{max-width:26rem;font:700 1rem/1.4 Nunito,system-ui,sans-serif}
+#ldFail p{margin:8px 0 12px}
+#ldFail button{min-height:48px;padding:8px 24px;border:0;border-radius:24px;background:#ffcd59;color:#153936;font:600 1.1rem var(--round);cursor:pointer}
+#ldFail button:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+#loading.failed :is(.ldbar,.ldtip){display:none}
 .afterDark .ldbar i{background:#ffca51}
 .afterDark #loading .ldbar{background:#ffffff30}
 .ldtip{font:700 1rem/1.4 Nunito,system-ui,sans-serif;max-width:26rem;min-height:3em;margin:14px 0 0}

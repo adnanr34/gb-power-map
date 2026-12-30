@@ -710,7 +710,7 @@ function tourHtml(i,k,open){const st=TOUR_STEPS[i],B=st.B[k],s=st.site?TOUR.site
  if(!B.act&&B.go!==null)h+=`<button type="button" class="tgo" id="tourGo">${tVal(B.go,s)||(i===TOUR_STEPS.length-1&&k===st.B.length-1?'Explore the map':'Carry on')}</button>`;
  return{h:h+q(false),L}}
 function tourText(force){if(TOUR.i<0||SAY.bye)return;const{h,L}=tourHtml(TOUR.i,TOUR.k,TOUR.more);tourPops(TOUR.more?[]:L);
- if(h===TOUR.html&&!force)return;if(TOUR.ask&&!force)return;const B=tBeat(),b=$('tourBody'),a=document.activeElement,f=a&&b.contains(a)&&a.id;TOUR.html=h;$('tourH').textContent=TOUR_STEPS[TOUR.i].h;b.innerHTML=h;if(SAY.rk!==TOUR.i+'.'+TOUR.k||!SAY.on){SAY.rk=TOUR.i+'.'+TOUR.k;SAY.r=0;SAY.rd=readT()}SAY.e.classList.toggle('wide',!!b.querySelector('.tsrc,.tcs'));if(DAY.on){dayCard();if(!SAY.r)SAY.rd=readT()}
+ if(h===TOUR.html&&!force)return;if(TOUR.ask&&!force)return;const B=tBeat(),b=$('tourBody'),a=document.activeElement,f=a&&b.contains(a)&&a.id;TOUR.html=h;$('tourH').textContent=TOUR_STEPS[TOUR.i].h;b.innerHTML=h;if(SAY.rk!==TOUR.i+'.'+TOUR.k||!SAY.on){SAY.rk=TOUR.i+'.'+TOUR.k;SAY.r=0;SAY.rd=readT()}SAY.e.dataset.scene=TOUR.i+1;SAY.e.classList.toggle('wide',!!b.querySelector('.tsrc,.tcs'));if(DAY.on){dayCard();if(!SAY.r)SAY.rd=readT()}
  const w=B.act;$('thotT').textContent=w?tVal(w.label):'';$('thotI').innerHTML=w?w.ic?w.ic():LITE.on?w.ic2?w.ic2():'':'':'';$('thot').classList.toggle('solid',!!(w&&(w.ic||(LITE.on&&w.ic2))));
  if(f)($(f)||SAY.e).focus({preventScroll:true})}
 
