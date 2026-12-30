@@ -107,3 +107,4 @@ Add to these at the end of a release: short, specific, one line each.
 - `const` names are shared by all the parts: a second `tNow` stopped the whole page from loading. Search for a name before adding it.
 - When a check fails only on some days, compare the national totals with the stations' own figures before blaming the check. `colours` was right: gas was running and no gas station said so.
 - When a service filters by time, read which time. Elexon's instruction list goes by when each one starts, so a short window misses those already running. Make the stand-in follow the same rule, or the test passes on the fault.
+- A check that passes today can fail tomorrow on the day's figures. Run a new failure on the last release with the same `live.json` before blaming the change. For wording, also try figures dated two days ago: the longer date made a phone's card scroll.
