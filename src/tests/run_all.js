@@ -15,7 +15,7 @@ const JOBS={
  perf_d:[300,'perf.js 0,2 1280'],perf_m:[300,'perf.js 0,2 390'],lite_d:[300,`lite_map.js ${D}`],lite_m:[300,`lite_map.js ${M}`],
  widths:[300,'widths.js LIVE'],menu_d:[300,`menu_return.js ${D}`],menu_m:[300,`menu_return.js ${M}`],layout:[300,'layout.js'],
  smoke_d:[300,`smoke.js ${D}`],smoke_m:[300,`smoke.js ${M}`],screens_d:[300,`screens_a11y.js ${D} LIVE`],screens_m:[300,`screens_a11y.js ${M} LIVE`],
- replay:[300,`replay_text.js ${D}`],settings_d:[300,`settings_a11y.js ${D}`],settings_m:[300,`settings_a11y.js ${M}`],longest:[300,'longest.js LIVE'],roomy:[120,'roomy.js LIVE'],cards:[120,'cards.js LIVE'],loading:[240,'loading.js LIVE'],
+ replay:[300,`replay_text.js ${D}`],settings_d:[300,`settings_a11y.js ${D}`],settings_m:[300,`settings_a11y.js ${M}`],longest:[300,'longest.js LIVE'],roomy:[120,'roomy.js LIVE'],cards:[120,'cards.js LIVE'],orders:[120,'orders.js'],loading:[240,'loading.js LIVE'],
  ...Object.fromEntries([...'abcde'].map(x=>['beats_'+x,[300,`beats.js ${D} LIVE ${x}`]])),
  journey_d:[300,`journey.js ${D} 0-9 LIVE`],journey_m:[300,`journey.js ${M} 0-9 LIVE`],journey_s:[300,`journey.js ${S} 0-9 LIVE`],journey_l:[300,`journey.js ${L} 0-9 LIVE`],journey_lite:[300,`journey.js ${M} 0-9 LIVE lite`],
  closer:[300,`closer.js ${M} LIVE`],closer_s:[300,`closer.js ${S} LIVE lite`],colours:[300,`colours.js ${M} LIVE`],colours_lite:[300,`colours.js ${M} LIVE lite`],cases:[300,`cases.js ${D} LIVE`],

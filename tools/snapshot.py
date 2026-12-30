@@ -25,9 +25,12 @@ if os.path.exists(_src):
 else:
     import re
     B = json.loads(re.search(r"const BMU=(\{.*?\});", open(os.path.join(_root, "index.html")).read()).group(1))
-ids = sorted({u for v in B.values() for u in v}); win = f"from={iso(now - dt.timedelta(minutes=1))}&to={iso(now + dt.timedelta(minutes=1))}"
-def stream(ds):
-    rows = []
+ids = sorted({u for v in B.values() for u in v})
+# Elexon returns the instructions (BOALF) that START inside the time asked for, not all those in force.
+# So look back further than any lasts: the longest found was 88 minutes (same as ORDERS_BACK in live.js)
+BACK = dt.timedelta(hours=2)
+def stream(ds, back=dt.timedelta(minutes=1)):
+    rows = []; win = f"from={iso(now - back)}&to={iso(now + dt.timedelta(minutes=1))}"
     for i in range(0, len(ids), 70):
         rows += get(f"/datasets/{ds}/stream?{win}&" + "&".join("bmUnit=" + urllib.parse.quote(u) for u in ids[i:i+70]))
     return rows
@@ -41,7 +44,7 @@ try:
     for r in stream("PN"):
         v = lvl(r)
         if v is not None: units[r["bmUnit"]] = v
-    for r in stream("BOALF"):
+    for r in stream("BOALF", BACK):
         v = lvl(r)
         if v is None: continue
         k = (r.get("acceptanceTime") or "", r.get("acceptanceNumber") or 0)
@@ -73,14 +76,13 @@ def history():
     for k in ws: ws[k].sort()
     u = None
     try:
-        hw = f"from={iso(di(t0))}&to={iso(di(t1 + 300000))}"
-        def hs(ds):
-            out = []
+        def hs(ds, back=0):
+            out = []; hw = f"from={iso(di(t0 - back))}&to={iso(di(t1 + 300000))}"
             for i in range(0, len(ids), 70):
                 out += get(f"/datasets/{ds}/stream?{hw}&" + "&".join("bmUnit=" + urllib.parse.quote(x) for x in ids[i:i+70]))
             return out
         by = {}
-        for k, rr in (("p", hs("PN")), ("b", hs("BOALF"))):
+        for k, rr in (("p", hs("PN")), ("b", hs("BOALF", int(BACK.total_seconds() * 1000)))):
             for r in rr:
                 by.setdefault(r["bmUnit"], {"p": [], "b": []})[k].append((ms(r["timeFrom"]), ms(r["timeTo"]), r["levelFrom"], r["levelTo"], (r.get("acceptanceTime") or "", r.get("acceptanceNumber") or 0)))
         def lv(sg, t):

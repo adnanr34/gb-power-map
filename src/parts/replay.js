@@ -18,7 +18,7 @@ function histFuel(rows,t0,t1){const step=3e5,N=Math.floor((t1-t0)/step)+1,f={};
 function histWS(rows){const ws={off:[],on:[],solar:[]},K={'Wind Offshore':'off','Wind Onshore':'on','Solar':'solar'};
  for(const r of rows||[]){const k=K[r.psrType];if(k)ws[k].push([Date.parse(r.startTime)+9e5,+r.quantity])}
  for(const k in ws)ws[k].sort((a,b)=>a[0]-b[0]);return ws}
-function histUnits(pn,bo,t0,n,step){const by={},add=(r,k)=>{const u=by[r.bmUnit]||(by[r.bmUnit]={p:[],b:[]});u[k].push([Date.parse(r.timeFrom),Date.parse(r.timeTo),r.levelFrom,r.levelTo,Date.parse(r.acceptanceTime||0)*1e6+(+r.acceptanceNumber||0)])};
+function histUnits(pn,bo,t0,n,step){const by={},add=(r,k)=>{const u=by[r.bmUnit]||(by[r.bmUnit]={p:[],b:[]});u[k].push([Date.parse(r.timeFrom),Date.parse(r.timeTo),r.levelFrom,r.levelTo,orderKey(r)])};
  for(const r of pn)add(r,'p');for(const r of bo)add(r,'b');
  const lv=(s,t)=>t>=s[0]&&t<=s[1]?s[2]+(s[3]-s[2])*(s[1]>s[0]?(t-s[0])/(s[1]-s[0]):0):null,ids=Object.keys(by),v=[];
  for(let i=0;i<n;i++){const t=t0+i*step,row=[];for(const id of ids){const U=by[id];let x=null,kk=-1;
@@ -33,9 +33,10 @@ async function fetchHist(onNat){const j=r=>{if(!r.ok)throw new Error('HTTP '+r.s
  const F=histFuel(fi,t0,t1);if(F.n<12)throw new Error('no history');
  const H={t0,step:F.step,f:F.f,n:F.n,ws:histWS(ws),u:null};onNat(H);
  // unit-level history (a few MB): physical notifications plus National Grid acceptances, sampled every 5 minutes
- try{const ids=[...new Set(Object.values(BMU).flat())],win=`from=${iso(t0)}&to=${iso(t1+3e5)}`;
-  const get=ds=>Promise.all([...Array(Math.ceil(ids.length/70))].map((_,i)=>fetch(`${API}/datasets/${ds}/stream?${win}&${ids.slice(i*70,i*70+70).map(u=>'bmUnit='+encodeURIComponent(u)).join('&')}`).then(j))).then(a=>a.flat());
-  const[pn,bo]=await Promise.all([get('PN'),get('BOALF').catch(()=>[])]);H.u=histUnits(pn,bo,t0,H.n,H.step)}catch(e){}
+ // (instructions from before the day began can still be in force when it starts)
+ try{const ids=[...new Set(Object.values(BMU).flat())];
+  const get=(ds,back=0)=>Promise.all([...Array(Math.ceil(ids.length/70))].map((_,i)=>fetch(`${API}/datasets/${ds}/stream?from=${iso(t0-back)}&to=${iso(t1+3e5)}&${ids.slice(i*70,i*70+70).map(u=>'bmUnit='+encodeURIComponent(u)).join('&')}`).then(j))).then(a=>a.flat());
+  const[pn,bo]=await Promise.all([get('PN'),get('BOALF',ORDERS_BACK).catch(()=>[])]);H.u=histUnits(pn,bo,t0,H.n,H.step)}catch(e){}
  return H}
 // the map's data at history step i, in the same shape as a live snapshot
 function frameAt(H,i){i=clamp(i,0,H.n-1);const t=H.t0+i*H.step,fuel={};for(const k in H.f)fuel[k]=H.f[k][i];
