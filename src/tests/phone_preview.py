@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """A private copy of the site, for trying on a real phone, in src/tests/out/preview/. It adds a small readout: frames a second, the longest pause
 and what filled it, and how far the picture was softened while moving (100% = never).
-"Test speed" drags the map by itself for about 30 seconds, leaving out one thing at a time, and lists the frames a second for each: it shows what a phone spends its time on. Run build_audit.sh first. The published index.html never contains any of this."""
+"Test speed" drags the map by itself for about 40 seconds, leaving out one thing at a time, and lists the frames a second for each: it shows what a phone spends its time on. Run build_audit.sh first. The published index.html never contains any of this."""
 import os, shutil, urllib.request
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../..'))
 out = 'src/tests/out/preview'
@@ -18,7 +18,7 @@ def rep(a, b):
 saved = "https://raw.githubusercontent.com/adnanr34/gb-power-map/data/live.json"
 open(out + '/live.json', 'wb').write(urllib.request.urlopen(saved, timeout=30).read())
 rep("SAVED_URL='" + saved + "'", "SAVED_URL='live.json'")
-rep('SMOOTH.resume=', 'window.__soft=()=>SMOOTH.scale;window.__lab={SMOOTH,Q,state,scene,camera,controls,renderer};SMOOTH.resume=')
+rep('SMOOTH.resume=', 'window.__soft=()=>SMOOTH.scale;window.__lab={SMOOTH,GLIDE,Q,state,scene,camera,controls,renderer};SMOOTH.resume=')
 # counts the time each frame spends making shaders, sending models and pictures, and in the page's own code
 i = t.index('<script')
 t = t[:i] + '''<script>{const G=window.__sp={shaders:0,uploads:0,code:0},P=WebGL2RenderingContext.prototype;
@@ -48,10 +48,12 @@ $('spT').onclick=async()=>{if(busy)return;const w=window.__lab,W=$('welcome');if
  busy=true;$('speedo').style.display='none';$('spO').hidden=true;const css=document.createElement('style');document.head.append(css);const c=w.camera,t=w.controls,p0=c.position.clone(),t0=t.target.clone(),auto=w.Q.auto,tilt=w.state.tilt,sm=w.renderer.shadowMap,far=c.far,out=[];w.Q.auto=false;w.SMOOTH.scale=1;
  // the same drag each time, about the size of a finger's; one second to settle, then four measured
  const run=async(name,on=()=>{},off=()=>{},each=()=>{})=>{on();const T=performance.now();let last=0,n=0,ms=0,worst=0;for(;;){const now=await raf(),k=(performance.now()-T)/1000;if(k>5||document.hidden)break;const a=k*2.2,x=Math.sin(a)*22,z=Math.sin(a*1.7)*14;t.target.set(t0.x+x,t0.y,t0.z+z);c.position.set(p0.x+x,p0.y,p0.z+z);each();if(k>1){if(last){n++;ms+=now-last;worst=Math.max(worst,now-last)}last=now}}off();out.push(name.padEnd(22)+String(Math.round(n*1000/ms)||0).padStart(4)+' fps  '+Math.round(worst)+' ms');await raf()};
- try{await run('Always sharp');await run('Auto, as visitors get',()=>{w.Q.auto=true},()=>{w.Q.auto=false;w.SMOOTH.scale=1});await run('No blur',()=>{w.state.tilt=false},()=>{w.state.tilt=tilt});await run('Half the dots',()=>{Object.defineProperty(w.SMOOTH,'scale',{get:()=>.7,set(){},configurable:true,enumerable:true})},()=>{Object.defineProperty(w.SMOOTH,'scale',{value:1,writable:true,configurable:true,enumerable:true})});
-  await run('Empty map',()=>{w.scene.visible=false},()=>{w.scene.visible=true;sm.needsUpdate=true});await run('Always sharp, again')}
- finally{css.remove();w.scene.visible=true;w.state.tilt=tilt;w.Q.auto=auto;c.position.copy(p0);t.target.copy(t0);$('speedo').style.display='';busy=false}
- $('spL').textContent=out.join('\\n')+`\\nscreen ${screen.width}x${screen.height} at ${devicePixelRatio.toFixed(2)}, page ${innerWidth}x${innerHeight}, quality ${w.Q.lvl}`;$('spC').textContent='Copy results';$('spO').hidden=false;zero()};
+ try{await run('Always sharp');await run('Auto, as visitors get',()=>{w.Q.auto=true},()=>{w.Q.auto=false;w.SMOOTH.scale=1});const soft=v=>[()=>{Object.defineProperty(w.SMOOTH,'scale',{get:()=>v,set(){},configurable:true,enumerable:true})},()=>{Object.defineProperty(w.SMOOTH,'scale',{value:1,writable:true,configurable:true,enumerable:true})}];
+  // sharp comes round between the others, because a phone slows down as it warms up
+  await run('Always sharp',...soft(1));await run('Half the dots',...soft(.7));await run('Always sharp',...soft(1));await run('A quarter of the dots',...soft(.5));
+  await run('Empty map',()=>{w.scene.visible=false},()=>{w.scene.visible=true;sm.needsUpdate=true});await run('Always sharp',...soft(1))}
+ finally{css.remove();w.scene.visible=true;w.state.tilt=tilt;w.Q.auto=auto;Object.assign(w.GLIDE,{off:0,doubt:0,proven:0,probe:0,sharp:0});w.SMOOTH.keep=1;c.position.copy(p0);t.target.copy(t0);$('speedo').style.display='';busy=false}
+ $('spL').textContent=out.join('\\n')+`\\nscreen ${screen.width}x${screen.height} at ${devicePixelRatio.toFixed(2)}, page ${innerWidth}x${innerHeight}, quality ${w.state.quality||'auto'} ${w.Q.lvl}`;$('spC').textContent='Copy results';$('spO').hidden=false;zero()};
 $('spR').onclick=()=>{zero();$('spP').textContent='–';$('spW').textContent=''}}</script>
 ''' + t[i:]
 open(out + '/index.html', 'w').write(t)

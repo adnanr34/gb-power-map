@@ -86,3 +86,5 @@ Read this before changing a station, its ground, the size of things, or the line
 - Before trusting a source for live use, compare what it said at the time (old copies of `live.json`) with the truth. Read afterwards, NESO's solar share looked right; as served, it was often zero.
 - Things that only add light (lamps, glows) can all be drawn in one go: their order doesn't matter, so the picture is the same.
 - Elexon's unit names change. A unit that sends nothing for weeks may have a new name (`T_SHBA-1` became `T_SHBA-3`): look for another with the same owner and capacity.
+- A phone's speed drifts as it warms up (41 then 30 frames a second for the same picture). Compare A with B on both sides (A, B, A), in the map and in speed tests, and never decide from one comparison.
+- Clear what earlier cases left behind before a new test case, and run it on the old build: the first version of the softening test passed on the faulty code.

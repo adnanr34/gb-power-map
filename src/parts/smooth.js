@@ -81,19 +81,21 @@ SMOOTH.saved=()=>{crowdsPick();bandsPick();let n=0;for(const[o,s]of SMOOTH.crowd
 
 // Only on Auto: when the map moves at under about 50 frames a second, draw it a little smaller and stretch it until it stops. Full sharpness comes back at rest.
 // On a phone what costs the time is the number of dots drawn, so a slow one goes straight to about half of them rather than losing seconds on the way there.
-const GLIDE={last:0,moved:0,n:0,sum:0,max:0,skip:0,probe:0,off:0,proven:0,hold:0,good:true,p:new THREE.Vector3(),q:new THREE.Quaternion()};
+const GLIDE={last:0,moved:0,n:0,sum:0,max:0,skip:0,probe:0,sharp:0,doubt:0,off:0,proven:0,hold:0,good:true,p:new THREE.Vector3(),q:new THREE.Quaternion()};
 function glide(now=performance.now()){const G=GLIDE,iv=now-G.last;G.last=now;const d=camera.position.distanceTo(controls.target),moving=G.p.distanceTo(camera.position)>d*2e-4||G.q.angleTo(camera.quaternion)>2e-4;
  G.p.copy(camera.position);G.q.copy(camera.quaternion);const fresh=()=>{G.n=G.sum=G.max=0};
  if(!Q.auto||CEL.on){SMOOTH.scale=1;return}
  if(!moving){if(now-G.moved>220&&G.moved){// next time, start from what suited this phone. After three easy moves, try a little sharper
     if(!G.good)G.hold=3;else if(G.hold)G.hold--;
-    if(SMOOTH.scale<1)SMOOTH.keep=G.good&&!G.hold?Math.min(1,SMOOTH.scale+.1):SMOOTH.scale;SMOOTH.scale=1;G.moved=G.probe=0;fresh();G.good=true;if(G.off)G.off--;if(G.proven)G.proven--}return}
+    if(SMOOTH.scale<1)SMOOTH.keep=G.good&&!G.hold?Math.min(1,SMOOTH.scale+.1):SMOOTH.scale;SMOOTH.scale=1;G.moved=G.probe=G.sharp=0;fresh();G.good=true;if(G.off)G.off--;if(G.proven)G.proven--}return}
  const set=s=>{SMOOTH.scale=s;G.skip=3};// the first frames after a change still belong to the old size
- if(!G.moved){SMOOTH.scale=SMOOTH.keep;G.skip=0}G.moved=now;if(G.off||iv>200)return;if(G.skip){G.skip--;return}G.sum+=iv;G.max=Math.max(G.max,iv);if(++G.n<(G.probe?20:10))return;
+ if(!G.moved){SMOOTH.scale=SMOOTH.keep;G.skip=0}G.moved=now;if(G.off||iv>200)return;if(G.skip){G.skip--;return}G.sum+=iv;G.max=Math.max(G.max,iv);if(++G.n<(G.probe&&!G.sharp?20:10))return;
  // the longest frame is left out: a single hitch says nothing about the size of the picture
  const ms=(G.sum-G.max)/(G.n-1);fresh();if(ms>17.6)G.good=false;
- // at the softest: go back to sharp for a moment to see whether softening is what helps, and stay with the better one for the next ten moves
- if(G.probe){if(ms<G.probe*1.06){G.off=10;SMOOTH.keep=1;SMOOTH.scale=1}else{G.proven=10;set(.7)}G.probe=0;return}
+ // at the softest: sharp for a moment, then soft again, to see whether softening is what helps. A phone's own speed drifts as it warms up, so sharp is compared with soft
+ // on both sides of it, and softening is only given up (for ten moves) when it gained nothing twice running, as when battery saver holds the phone at 30 frames a second
+ if(G.sharp){const gain=G.sharp/((G.probe+ms)/2);G.probe=G.sharp=0;if(gain>1.04){G.proven=10;G.doubt=0}else if(++G.doubt>1){G.doubt=0;G.off=10;SMOOTH.keep=SMOOTH.scale=1}return}
+ if(G.probe){G.sharp=ms;set(.7);return}
  if(ms<=19.5)return;if(SMOOTH.scale<.75){if(!G.proven){G.probe=ms;set(1)}return}
  set(PHONE_()?.7:Math.round((SMOOTH.scale-.1)*10)/10)}
 const PHONE_=()=>matchMedia('(pointer:coarse)').matches;

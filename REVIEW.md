@@ -4,7 +4,7 @@
 
 ## v1.0.0 · Private candidate, not published
 
-Application commit `00d7034f9cf878589d029beb2ddb3c9aeef754d1` on `claude/funny-dijkstra-aigkk5`, built from main `5fef071c1c080990ebb9ea0340ffbe8bbb251995`. `index.html` SHA-256 `6ee6aeaf2a81d76a73138a30eec59cae5f7d17c891a4a4156075c3fbb71a2720`. A clean rebuild matched byte for byte. Later commits on the branch change records only. All results are from a test computer that draws in software. Simulated visitors aren't people. No phone reading has been received for this build.
+**Superseded by a later fix to dragging (third round below), which hasn't been through A, B and C.** The results in this section are for application commit `00d7034f9cf878589d029beb2ddb3c9aeef754d1` on `claude/funny-dijkstra-aigkk5`, built from main `5fef071c1c080990ebb9ea0340ffbe8bbb251995`. `index.html` SHA-256 `6ee6aeaf2a81d76a73138a30eec59cae5f7d17c891a4a4156075c3fbb71a2720`. A clean rebuild matched byte for byte. Later commits on the branch change records only. All results are from a test computer that draws in software. Simulated visitors aren't people. No phone reading has been received for this build.
 
 | Area | Result and limits |
 | --- | --- |
@@ -56,6 +56,18 @@ Dragging upright is the weak point, and slower after exploring. The cause isn't 
 | Empty map | 60 |
 
 So the time goes on the number of dots drawn, not on shapes, shadows, pins or page code. The map already draws fewer dots while a slow phone moves it, but one long hitch could spoil its average, and it went back to full sharpness after ten moves. It now ignores the longest frame of each ten, softens a phone at once and holds that while it's needed. `smooth.js glide` checks this with made-up frame times. **Not yet confirmed on a phone.**
+
+**Third round, on `00d7034`, same screen size (448 x 998).** The phone slowed down during the test: the same sharp picture gave 41 frames a second first and 30 last.
+
+| By itself | Frames a second | Longest pause |
+| --- | --- | --- |
+| Always sharp, first / last | 41 / 30 | 92 / 92 ms |
+| Auto, as visitors get | 45 | 75 ms |
+| No blur | 35 | 167 ms |
+| Half the dots | 47 | 75 ms |
+| Empty map | 89 | 58 ms |
+
+Then dragging by finger: 36 frames a second, softened 0% of the time, longest pause 0.25 s. **So the fix in `00d7034` didn't work on the phone.** The likely reason: the map goes sharp for a moment to check that softening helps, and one comparison, spoiled by the phone's own drift, switched softening off for ten drags. `smooth.js glide` now repeats that with made-up frame times and fails on `00d7034`. The map now compares with the soft picture before and after, and gives up only after two failures running. Fewer dots help less than in the round before (47 against 59), so some of the cost lies elsewhere. The next preview also tries a quarter of the dots. **Not yet confirmed on a phone.** This changes the app, so `00d7034` is no longer the candidate and A, B and C must be repeated once the phone readings settle it.
 
 ### Independent electricity review
 

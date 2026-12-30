@@ -54,7 +54,7 @@ The owner tried the private candidate on a Pixel 8 Pro and approved publication.
 
 #### v1.0.0 private candidate · 30 December 2026 · not published
 
-Built on `claude/funny-dijkstra-aigkk5` from main `5fef071`. The owner set the scope: final stabilisation, no new features, no publication without separate approval. Application commit `00d7034f9cf878589d029beb2ddb3c9aeef754d1`, page SHA-256 `6ee6aeaf2a81d76a73138a30eec59cae5f7d17c891a4a4156075c3fbb71a2720`. It replaces `8f84021`, which was qualified earlier the same day. [Results](REVIEW.md), [changes](CHANGELOG.md).
+Built on `claude/funny-dijkstra-aigkk5` from main `5fef071`. The owner set the scope: final stabilisation, no new features, no publication without separate approval. Application commit `00d7034f9cf878589d029beb2ddb3c9aeef754d1`, page SHA-256 `6ee6aeaf2a81d76a73138a30eec59cae5f7d17c891a4a4156075c3fbb71a2720`. It replaces `8f84021`, which was qualified earlier the same day. A later fix to phone dragging replaces it in turn: that build still needs A, B and C. [Results](REVIEW.md), [changes](CHANGELOG.md).
 
 - Both journey faults above are fixed, with the figures that caused them kept in `src/tests/fixtures/`.
 - The landscape opening is 1.66 million triangles, within the limit. The 1.83 million reading included the moving clouds' shadows. The opening view after visiting places is over the limit and stays open work.
