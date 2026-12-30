@@ -4,19 +4,20 @@
 
 ## v1.0.0 · Private candidate, not published
 
-**Superseded by a later fix to dragging (third round below), which hasn't been through A, B and C.** The results in this section are for application commit `00d7034f9cf878589d029beb2ddb3c9aeef754d1` on `claude/funny-dijkstra-aigkk5`, built from main `5fef071c1c080990ebb9ea0340ffbe8bbb251995`. `index.html` SHA-256 `6ee6aeaf2a81d76a73138a30eec59cae5f7d17c891a4a4156075c3fbb71a2720`. A clean rebuild matched byte for byte. Later commits on the branch change records only. All results are from a test computer that draws in software. Simulated visitors aren't people. No phone reading has been received for this build.
+Application commit `e147b6e8a390bb9dbb9b61d86906c1d16411c62e` on `claude/funny-dijkstra-aigkk5`, built from main `5fef071c1c080990ebb9ea0340ffbe8bbb251995`. `index.html` SHA-256 `383a27251637459f70f049f20566b3cb89394aaa67a797b3042b22342c84243f`. A clean rebuild matched byte for byte. Later commits on the branch change records only. All results are from a test computer that draws in software, except the Pixel 8 Pro readings below. Simulated visitors aren't people.
 
 | Area | Result and limits |
 | --- | --- |
-| A | 103 of 103 checks passed on this build, in one run. Within them, 11 drawing counts are over a landscape limit (below). They're recorded exceptions with their own ceilings and still print `OVER`. The limits and ceilings didn't change. The run before this one, on `702d2e4`, failed six checks. Four led to changes in the app, one was a fault in the test, and one (the outline's 30 ms limit) was missed once and passed alone and in the full run. |
+| A | **102 of 103 checks passed on this build, in one run.** The miss is `outline_cost`: working out Drax's gold outline took 30.1 ms against a limit of 30 (30.1, 24.3 and 33.9 on three fresh pages). That code hasn't changed since v0.20.1, which averaged 27 ms measured the same day on the same computer against 29 for this version. The limit wasn't raised. Within the passes, 11 drawing counts are over a landscape limit (below). They're recorded exceptions with their own ceilings and still print `OVER`. |
 | B | All six simulated visitors finished the whole journey with no page errors. [Write-ups](CHANGELOG.md). |
 | C | Speed compared with v0.20.1 below. No faults from the automated accessibility audits of the menus, settings and journey at phone and desktop sizes. No screen reader was used. |
+| Pixel 8 Pro | Dragging upright by finger: 53 frames a second, longest pause 0.09 s, no blur noticed. Measured on `fbd3311`. The only change since is the journey's colour key. |
 | Journey | Scene 2 has 23 pixels to spare at 390 wide and 43 at 412. Scene 6 sideways has 22. On v0.20.1 the first scrolled by 11 and the last had 1 to spare. Dragging the day slider no longer moves it. |
 | Opening view | Upright 1.61 to 1.62 million triangles, sideways 1.66. With every shadow, 3.19 and 3.24. In rain, snow, storm and fog at most 1.75. All within 1.80 and 3.50, in all three art styles. |
 | After exploring | **Over the limit.** Upright 1.84 million (2.10 before), 3.57 with shadows. Sideways 1.95 (2.13 before), 3.68 with shadows, 748 draw calls against 720. |
 | Flying in, sideways | **Slightly over the limit** for a moment: 2.23 and 2.24 million against 2.20 on the way to Hornsea and London, with 748 and 750 draw calls. |
 | Close views | At most 0.83 million, 3.38 with shadows. Models at most 110 MB of 115. |
-| First zoom | Longest pause 66 ms (limit 100). Slowed four times, 188 ms (limit 250). |
+| First zoom | Longest pause 78 ms (limit 100). Slowed four times, 191 ms (limit 250). |
 | First visit | Download 1,475 KB of 1,500 (v0.20.1: 1,471). Opening times match v0.20.1 within normal variation: 4G 7 s, slow 4G 10 s, slow 4G with a slowed processor 17 s, 3G 19 s. |
 | Station data | At 14:55 UTC the page and the snapshot script again agreed on all 16,752 replay values and on 346 of 349 live units. The other three differed by 1 MW, being read two seconds apart. At 11:43 UTC the page and the snapshot script agreed on all 349 units and all 16,752 replay values. Over 24 hours the mapped gas stations were 89 to 253 MW below the national gas figure. The two are different measurements and need not match. The first snapshots after publication used the corrected code. |
 
@@ -103,11 +104,16 @@ ChatGPT's read-only review of 30 December 2026 is on `docs/review-evidence` at [
 
 Running the suite at dusk showed that night lights added 48 drawing steps to every view, on v0.20.1 too. All earlier readings of the opening view had been taken by day. The lights are now drawn together, and the picture is the same on every dot. After exploring, the night view fell from 760 to 714 steps upright and from 796 to 748 sideways. `frames.js` now measures by day and by night. The limits haven't changed.
 
+### Journey colour key
+
+At 22:10 on 30 December biomass made 1% of Britain's power, but all the biomass stations on the map were resting. The journey's key showed a biomass colour with no lights to match, as v0.20.1 does. `colours.js` caught it on `fbd3311`. The key now lists only sources that send lights.
+
 **Open before any release:**
 
 1. **An independent check of what changed after ChatGPT's review:** the solar method, the handling of failed requests and South Humber Bank's new unit name. The [team rule](TEAM.md#when-to-seek-a-second-opinion) asks for one, because these change electricity calculations.
 2. **Phone readings from the Galaxy S23 Ultra.** Dragging is confirmed on the Pixel 8 Pro (fourth round above).
-3. **The opening view after exploring** is still about 2% over its limit upright (1.84 million against 1.80) and 9% sideways. The owner decides whether to accept it for v1.0.0.
+3. **The outline check** above, 0.1 ms over its limit. Accept it, or speed it up with the next change to the app.
+4. **The opening view after exploring** is still about 2% over its limit upright (1.84 million against 1.80) and 9% sideways. The owner decides whether to accept it for v1.0.0.
 
 Any change to the app makes a new candidate and repeats A, B and C.
 

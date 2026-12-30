@@ -44,3 +44,4 @@ Read this before changing the journey: its scenes, words, camera, town box or th
 - A sentence that changes while a card is in use needs room kept for its longest version (`dayRoom`), and a card must not be placed again while its slider is held (`DAY.hold`). One extra line of text moved the whole day card under the visitor's finger.
 - A pressed button with a thicker border is taller, and moves everything around it. Give the unpressed one the same border in a see-through colour.
 - `low` for scene 2 is the height of its card with every source making something. It was measured on a quiet day, so a day with six sources overflowed. Work out the worst case (`fits.js`); don't measure today's.
+- A source can make 1% in plants that aren't on the map while all of its stations rest. A key to things drawn on the map must be made from what's drawn (`hasLight`), not from the national shares.
