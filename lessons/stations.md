@@ -80,3 +80,7 @@ Read this before changing a station, its ground, the size of things, or the line
 - Thin turning blades can't be outlined from their triangles: from far off they're thinner than a pixel and come and go. A line down the middle of each blade is drawn too.
 - A detailed model that loads when someone flies close must also give way again when they leave, or every place visited adds to the opening view. Stations do it with `p.swap`, cities with `C.plain` in `lmNear`. Check with `frames.js all`.
 - To make a station's plain far copy, run its own drawing with simpler trees, bushes and hedges (`plainPlants` in `sitekit.js`): the buildings can't differ, and planting is most of the cost.
+- To find what slows a phone, leave out one thing at a time on the phone itself (`phone_preview.py`, "Test speed"). A saving measured on the test computer (the pins) was real but wasn't the cause: the owner's phone was limited by the number of dots drawn.
+- A frame-time average over ten frames is spoiled by one hitch. `glide` leaves the longest one out, and ignores the first frames after changing the picture's size.
+- A failed request isn't an empty answer. `.catch(()=>[])` turned "couldn't ask" into "no instructions", and running stations read as stopped. Give missing figures their own state.
+- Before trusting a source for live use, compare what it said at the time (old copies of `live.json`) with the truth. Read afterwards, NESO's solar share looked right; as served, it was often zero.

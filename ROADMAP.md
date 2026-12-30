@@ -5,7 +5,7 @@
 The owner approved this sequence on 30 December 2026. See [decisions](DECISIONS.md), [handover](HANDOVER.md), [release evidence and outstanding checks](REVIEW.md) and [approval rules](TEAM.md#release-workflow). The detailed earlier briefs preserve their original scope and test requirements. Later dated outcomes supersede their scheduling instructions.
 
 1. **Stabilise the published map.** Items 41, 42, 64, 66 and 116 shipped. Preserve the accepted interface and Adaptive Selection. Address the two data-dependent Journey failures, review landscape rendering and check grid instruction coverage. See the [handover](HANDOVER.md) for reproduction details.
-   The v1.0.0 candidate fixes both Journey failures and explains the landscape reading. It also found that solar reads zero on winter mornings, on the published map too. See [the source register](DATA_SOURCES.md#review-follow-ups--30-december-2026). Decide that fix, with its independent review, before v1.0 is published.
+   The v1.0.0 candidate fixes both Journey failures and explains the landscape reading. It also found that solar reads zero on winter mornings, on the published map too. See [the source register](DATA_SOURCES.md#review-follow-ups--30-december-2026). The candidate now fixes that and what ChatGPT's data review found. The new solar method needs its own independent check before v1.0 is published.
 2. **Qualify v1.0.** Resolve confirmed barriers to access, correct data interpretation or selection. Repeat checks A, B and C on the same final version. Keep the [80% exploration aim](DESIGN_SYSTEM.md), 90% selection goal and connected-line tests. [Panel feedback](PANEL.md) and outside participation are optional. Keep the six simulated visitors.
 3. **Cinematic Journey.** Planning may continue. After v1.0, assess the approved opening and on-demand assets first. Retain today's Journey until an accepted replacement is ready. See the [creative plan](CREATIVE.md).
 4. **Infrastructure and landscape.** [Stages 1 and 2](PHASE5.md) shipped. Nuclear is the next proposed family after v1.0, then hydro with landscape work. Keep Model B as the visual benchmark. Coordinate weather geography and item 43 before increasing density or seasonal effects.
@@ -82,6 +82,7 @@ Ideas to choose from, not a queue. They have names and no numbers; a start meeti
 | Pictures for the 2D street | On the 2D map the trip down the street has words and a glowing spot but nothing to look at (older-phone visitor, v0.19.0) |
 | The street in your own town | 99 (owner's request). Comes forward if real people notice the mismatch |
 | Nations on the map | 88 (owner's request) |
+| Turn the map quickly | Owner's request (2026-12-30), like Google Maps: a button that switches between looking straight down and the tilted view without changing the graphics (separate from the 2D lite map), and a compass that shows which way is north and turns the map to it when pressed. Agree the look and place from mock-ups first; phones first, and keep the [80% exploration aim](DESIGN_SYSTEM.md) |
 | Models finished | Typical gas plant and nuclear station |
 | Who runs your network | 11 and 19 |
 | Past and future of the grid | 14 and 15 |

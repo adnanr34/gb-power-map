@@ -59,7 +59,7 @@ Working on the map? Start with the [handover](HANDOVER.md), [product vision](PRO
   wind farm has Blender-made turbines (built into the page) that turn to face their local
   wind and spin at their own farm's output.
 - **Text view:** every figure on the map as plain tables: key figures, generation by source, interconnector
-  flows, carbon intensity by region, and all stations with capacity, output and whether it's measured or estimated
+  flows, carbon intensity by region, and all stations with capacity, output and whether it's declared or estimated
   (sortable and filterable). Open it from *Menu → Data tables*, the help panel, or the *Skip to a text view* link
   that keyboard and screen-reader users reach first. It follows the replay and scenarios.
 - **2D lite map:** *Settings → 2D map (lite)* swaps the 3D scene for a flat map drawn on a plain
