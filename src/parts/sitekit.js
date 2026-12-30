@@ -255,6 +255,9 @@ function sitePlace(s,solids,layers){
 function siteGroup(p,name){
  const s=p.s,g=new THREE.Group();g.visible=false;p.groups.push(g);g.name=name;g.position.copy(s.group.position);g.position.y+=.031;g.rotation.y=s.group.rotation.y;g.scale.setScalar(s.sc/1000);TG[s.t].add(g);return g;
 }
+// for a station's copy seen from a distance: the same drawing, with each tree, bush and piece of hedge as one plain shape
+function plainPlants(K){const leaf=(x,z,r,y,c)=>K.add(new THREE.IcosahedronGeometry(r,0).translate(x,K.land(x,z)+y,z),c,-1);
+ K.tree=(x,z,q)=>leaf(x,z,33*q,44*q,0x5d8a3c);K.willow=(x,z,q)=>leaf(x,z,36*q,40*q,0x8aa458);K.bush=(x,z,r)=>K.add(new THREE.OctahedronGeometry(r*1.15,0).translate(x,K.land(x,z)+r*.3,z),0x5c8439,-1);return K}
 async function siteLayer(p,g,build,shadow){
  const K=siteKit(p.land,p.solids);K.sea=p.sea;await stepRest();build(K);await stepRest();
  const m=new THREE.Mesh(packNormals(await K.bake()),p.material);m.receiveShadow=true;m.castShadow=shadow;g.add(m);

@@ -17,7 +17,7 @@ const JOBS={
  smoke_d:[300,`smoke.js ${D}`],smoke_m:[300,`smoke.js ${M}`],screens_d:[300,`screens_a11y.js ${D} LIVE`],screens_m:[300,`screens_a11y.js ${M} LIVE`],
  replay:[300,`replay_text.js ${D}`],settings_d:[300,`settings_a11y.js ${D}`],settings_m:[300,`settings_a11y.js ${M}`],longest:[300,'longest.js LIVE'],roomy:[120,'roomy.js LIVE'],fits_a:[150,'fits.js 320x640 360x640 375x667 360x740 384x726 360x800 384x726:lite 844x390:24'],fits_b:[150,'fits.js 375x812 390x844 412x785 412x915 844x390 915x412 390x844:lite 390x844:24'],slider:[150,'slider.js'],
  frames_looks:[200,'frames.js looks'],frames_looks_l:[200,'frames.js side looks'],frames_use:[200,'frames.js use'],frames_use_l:[200,'frames.js side use'],frames_all:[120,'frames.js all'],
- cards:[120,'cards.js LIVE'],orders:[120,'orders.js'],loading:[240,'loading.js LIVE'],
+ cards:[120,'cards.js LIVE'],orders:[120,'orders.js'],stale:[150,'stale.js'],loading:[240,'loading.js LIVE'],
  ...Object.fromEntries([...'abcde'].map(x=>['beats_'+x,[300,`beats.js ${D} LIVE ${x}`]])),
  journey_d:[300,`journey.js ${D} 0-9 LIVE`],journey_m:[300,`journey.js ${M} 0-9 LIVE`],journey_s:[300,`journey.js ${S} 0-9 LIVE`],journey_l:[300,`journey.js ${L} 0-9 LIVE`],journey_lite:[300,`journey.js ${M} 0-9 LIVE lite`],
  closer:[300,`closer.js ${M} LIVE`],closer_s:[300,`closer.js ${S} LIVE lite`],colours:[300,`colours.js ${M} LIVE`],colours_lite:[300,`colours.js ${M} LIVE lite`],cases:[300,`cases.js ${D} LIVE`],

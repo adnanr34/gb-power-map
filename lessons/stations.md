@@ -77,3 +77,5 @@ Read this before changing a station, its ground, the size of things, or the line
 - The outline (`outline.js`) copies the shapes of whatever is selected. A new kind of thing on the map needs a branch in `olShapes`, and `outline.js works` fails if it has none.
 - A slight part of a scripted station (fence, pipe, gantry) must be in `SMALL` in `sitekit.js`, or it makes the outline ragged. In model files, thin and tiny solids are found by how much they hold (`olSolid`).
 - Thin turning blades can't be outlined from their triangles: from far off they're thinner than a pixel and come and go. A line down the middle of each blade is drawn too.
+- A detailed model that loads when someone flies close must also give way again when they leave, or every place visited adds to the opening view. Stations do it with `p.swap`, cities with `C.plain` in `lmNear`. Check with `frames.js all`.
+- To make a station's plain far copy, run its own drawing with simpler trees, bushes and hedges (`plainPlants` in `sitekit.js`): the buildings can't differ, and planting is most of the cost.

@@ -4,6 +4,18 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the main menu and About panel follows the latest numbered release.
 
+## v1.0.0 · Ready to share · private candidate, not published · built 30 December 2026
+
+Built on v0.20.1. Nothing new to learn: no new feature, station, capacity, power-flow calculation, journey step or word changes. [Results and open checks](REVIEW.md).
+
+- **Fixed: journey scene 2 could scroll on a phone.** With six sources each making 1% or more, its card was up to 34 pixels too tall. The room kept for it was measured on a quieter day. It now has room for the longest names with every source making something, at all the phone sizes tested from 320 to 412 pixels wide. The Galaxy S23 Ultra's width (384) was among the worst.
+- **Fixed: journey scene 6 held sideways had 1 pixel to spare.** The words "Boiling the kettle:" are now only read aloud at that size, which leaves 22.
+- **Fixed: the day slider could jump sideways while being dragged.** When the sentence above it changed from one line to two, the whole card moved, and the clock landed on a different time (0.30 of the way along in place of 0.20). The sentence now always has room for its longest version, and the card never moves while the slider is held. Pressing a time button no longer moves the slider by 4 pixels either.
+- **Fixed: "right now" on a card left open for an hour with no connection.** Cards already gave the time of the figures, but one that was open when they turned an hour old kept saying "Not running right now". It now changes within a minute.
+- **Lighter after exploring.** Detailed models of London, Glasgow and Staythorpe stayed on show after zooming back out, so the opening view grew with every place visited: from 1.62 to 2.10 million shapes upright. Far away, the simple versions now come back, as they already did for most gas stations. It now reaches 1.84 million. That's still over the limit of 1.80, which hasn't been changed.
+- **The 1.83 million reading sideways** was a measuring mistake: the moving clouds' shadows were counted into the picture. The opening view sideways is 1.66 million, within the limit.
+- **New checks:** `fits.js`, `slider.js`, `stale.js` and `frames.js`, with the two real days that caused the journey faults kept in `src/tests/fixtures/`.
+
 ## v0.20.1 · See what you picked · 30 December 2026 · [PR 28](https://github.com/adnanr34/gb-power-map/pull/28) · [3d5c80c](https://github.com/adnanr34/gb-power-map/commit/3d5c80c6713727a3b31af6ffc3331d40a157cd6f)
 
 [Pages deployment](https://github.com/adnanr34/gb-power-map/actions/runs/52730979357) succeeded. See [verification and open checks](REVIEW.md).

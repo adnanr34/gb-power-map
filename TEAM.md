@@ -32,7 +32,7 @@ ChatGPT/Codex leads product planning, creative direction, interface design, stor
 3. **Finish the work.** Update the version and draft changelog for app releases. Build from source, verify clean regeneration, run [roadmap checks](ROADMAP.md) A in full, B at the specified depth and C when due, plus item checks. Fix in-scope defects and retest without waiting for another planning round. Apply the review rule below. Bundle remaining choices in one plain-English recommendation. Ask again only for a meaningful change to scope, cost, design or risk, a genuine blocker or an outstanding approval.
 4. **Show the result.** Provide the [required preview](DESIGN_SYSTEM.md), exact candidate, results, gaps and rollback plan. Separate measured results from simulations. Failed or missing checks stay visible. Record acceptance. If the owner requests changes, update the same branch and preview and highlight what changed. Preserve all unaffected decisions.
 5. **Publish only with permission.** Obtain permission before posting on GitHub. Use a pull request. Keep AI model names and IDs out of commit messages. Acceptance or positive feedback alone never authorises merging or publishing. Require explicit owner permission for the exact candidate and intended destination. Recheck base and head immediately before merging. Stop on drift. Reconcile the changes, rerun affected checks and renew approval for a changed candidate. A main merge deploys Pages. Tags and public mirrors need separate authority.
-6. **Verify and finish.** Follow [CLAUDE.md](CLAUDE.md) to check Pages and the live feature. Report discrepancies and propose a repair or restoration if needed. Record the URL, time, merged commit, evidence, gaps and lessons in the authorised task record or chat. Run the end panel internally. Include planned documentation in the release PR and batch final links and routine updates into the next suitable change. After owner verification, stop. No automatic next task or handover.
+6. **Verify and finish.** Follow [CLAUDE.md](CLAUDE.md) to check Pages and the live feature. Compare the sizes of all files with the previous commit, because a merge has emptied documents before. Report discrepancies and propose a repair or restoration if needed. Record the URL, time, merged commit, evidence, gaps and lessons in the authorised task record or chat. Run the end panel internally. Include planned documentation in the release PR and batch final links and routine updates into the next suitable change. After owner verification, stop. No automatic next task or handover.
 
 **Documentation only.** A direct request to update documents authorises drafting those changes. Check links, consistency and changed paths. Skip the application build, version bump, simulated release meetings and routine second review. Keep GitHub and merge permissions. After a documentation merge verify that the served application is unchanged.
 
@@ -123,6 +123,15 @@ The owner gets the result in the plain-English summary, with any changes to the 
 
 - The owner confirmed the published Pembroke map works. Physical-device benchmarking remains outstanding.
 - Keep routine testing and fixes with one builder. Reserve independent review for the risks above. The meetings below record earlier practice.
+
+### v1.0.0 candidate (30 December 2026, not published)
+
+- **Goal:** a private v1.0.0 candidate the owner can try on a phone, qualified on one exact build. Nothing new to learn. The owner set the scope and asked for no new features.
+- **The case against:** v0.20.1 already works. Answer: its journey cards overflowed on some days, its day slider could land on the wrong time, and the opening view grew heavier with every place visited.
+- Both journey faults came from words whose length changes with the day. They're fixed at the cause and repeatable from saved figures.
+- The landscape reading of 1.83 million was a measuring mistake. A larger one had been missed: the opening view after exploring reached 2.10 million upright. It's now 1.84, still over the limit of 1.80.
+- The v0.20.1 station data fix had no independent review. ChatGPT's review is awaited, and no release is recommended before it.
+- Next: the owner's phone readings, the data review, then the owner's decision on publishing.
 
 ### v0.20.1 (30 December 2026)
 

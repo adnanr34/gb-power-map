@@ -28,6 +28,8 @@ Complete pre-release checks before publication. Close A8 and record the final me
    | Opening view | 1.8 million | 3.5 million | 420 | 720 |
    | Close to a station or city | 2.2 million | 4.5 million | 420 | 720 |
 
+   `frames.js` counts single frames exactly, in every style and weather, and again after visiting places. The v1.0.0 candidate meets the opening limits on a fresh page in both directions. After most stations have been built, the opening view reaches 1.84 million upright and 1.95 sideways (3.57 and 3.68 with shadows, and 746 draw calls sideways). The limits stand. Bringing this view under them is open work, before or with the next model family.
+
    Models take at most 115 MB of memory, and at most 1.5 MB is downloaded before the map shows. The first zoom to a station or city must never pause the map for more than 100 ms on the test computer, or 250 ms with its processor slowed four times (best of three runs). New stations have to fit within this.
 4. **Looks right at every size:** screenshots at six widths, from a small phone (320 px) to a large screen (1920 px), with nothing cut off or overlapping.
 5. **Data cases:** live, replay, what-ifs, night and day, zero and negative figures (for example no sun, exporting, power flowing north), and the live feed failing (the free saved snapshot takes over).
@@ -67,7 +69,7 @@ The team in `TEAM.md` looks after this plan: it says what counts as a release, h
 | **v0.19.1 published** | Pembroke Model B | Shared gas changes excluded. See [release evidence](HANDOVER.md#verified-starting-point). |
 | **v0.20.0 Easy to explore** (published 2026-12-30) | Select what you meant to, and see every line | 41, 64, 66, 42, a loading test on a slow connection, and any reported obstacles |
 | **v0.20.1 See what you picked** (published 30 December 2026) | Whatever you select is clearly marked, close up and from far out | 116 |
-| **v1.0.0** | The v1.0 goal in `TEAM.md` is met | Nothing new: checks A, B and C all pass on one version |
+| **v1.0.0** (private candidate built 30 December 2026, not published) | The v1.0 goal in `TEAM.md` is met | Nothing new: checks A, B and C all pass on one version |
 
 ### After v1.0
 Ideas to choose from, not a queue. They have names and no numbers; a start meeting gives one a number when it's picked. Details are further down, under the same names.

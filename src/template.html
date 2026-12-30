@@ -689,7 +689,7 @@ function start(data){
  const steamTex=new THREE.CanvasTexture(sc);steamTex.magFilter=THREE.NearestFilter;
  for(const e of emitters)for(let i=0;i<4;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:steamTex,transparent:true,depthWrite:false,opacity:0}));sp.userData.ph=i/4;scene.add(sp);e.parts.push(sp)}
  buildUI();syncUI();applyFilters();setMood(SCEN[state.scen].mood);update();
- refreshLive();setInterval(refreshLive,5*60e3);setInterval(liveStatus,60e3);watchDb();
+ refreshLive();setInterval(refreshLive,5*60e3);setInterval(agePass,60e3);watchDb();
  camera.position.set(-1,95,62);controls.target.set(-1,0,-6);controls.update();
  homeView();
  const resize=()=>{const w=innerWidth,h=innerHeight;PX=w<700?2:3;const lw=Math.ceil(w/PX),lh=Math.ceil(h/PX);renderer.setSize(lw,lh,false);rt.setSize(lw,lh);post.uniforms.res.value.set(lw,lh);camera.aspect=w/h;camera.updateProjectionMatrix();U_PIX.value=2*Math.tan(camera.fov*DEG/2)/lh};

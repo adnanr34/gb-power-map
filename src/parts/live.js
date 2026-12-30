@@ -70,6 +70,9 @@ function liveStatus(){const el=$('live');if(state.scen!=='live'){el.hidden=true;
  const ago=age<90?Math.round(age)+' min ago':Math.round(age/60)+' h ago';
  el.className=fresh?'on':'';el.hidden=fresh&&liveSrc==='direct';
  el.innerHTML=`<i></i><span>${liveSrc==='direct'?'Live':'Latest'} Elexon data for ${ukTime(LIVE.at,!today)} UK time (${ago})${liveSrc==='direct'?', refreshing every 5 minutes':fresh?'':'. Live data can\u2019t be reached from here, so this shows the latest saved snapshot'}.</span>`}
+// once a minute: a page left open with no connection stops saying "now" when its figures turn an hour old, whatever is on show
+let agePast=false;
+function agePass(){const old=Date.now()-new Date(LIVE.at)>=36e5;if(old!==agePast){agePast=old;if(state.scen==='live'&&!VIEW){syncUI();update();return}}liveStatus()}
 function applyLive(d,src){if(!d||!d.fuel||!d.at)return;if(src!=='direct'&&d.at<=LIVE.at&&liveSrc!=='embedded')return;if(d.at<LIVE.at)return;LIVE=d;liveSrc=src;if(state.scen==='live'){syncUI();update();setMood(liveMood())}else liveStatus()}
 // saved figures, refreshed every half hour by a free GitHub Actions job: used when Elexon can't be reached
 const SAVED_URL='https://raw.githubusercontent.com/adnanr34/gb-power-map/data/live.json';
