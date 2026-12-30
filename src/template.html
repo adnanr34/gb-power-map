@@ -461,7 +461,7 @@ const loadColor=(f,out)=>f<.6?out.copy(cLo).lerp(cMid,f/.6):out.copy(cMid).lerp(
 
 /* ---------- labels: few, zoom-aware, never overlapping ---------- */
 const labelsEl=$('labels'),labels=[];
-const APPVER='0.20.0';   // the release number, shown in the menu and About; matches CHANGELOG.md
+const APPVER='0.20.1';   // the release number, shown in the menu and About; matches CHANGELOG.md
 let LBLF=null,FOGX=0;   // when set (by the journey), decides which labels show
 function addLabel(text,cls,pos,prio,show){const el=document.createElement('div');el.className='lb '+cls;el.textContent=text;labelsEl.appendChild(el);const L={el,pos,prio,show,vis:false,w:0,h:0,text,cls};labels.push(L);return L}
 const v3=new THREE.Vector3(),placed=[];
@@ -535,20 +535,28 @@ function pickNear(cx,cy,r,near,plots){let best=null,bd=near;
  for(const h of hits){const s=h.userData.site;if(s?!state.f[s.t]||plots&&s.x0===undefined:plots)continue;h.getWorldPosition(_pn);_pn.y+=s?.2:.1;_pn.project(camera);if(_pn.z>1)continue;
   const d=Math.hypot((_pn.x+1)/2*r.width+r.left-cx,(1-_pn.y)/2*r.height+r.top-cy);if(d<bd){bd=d;best=h.userData}}
  return best}
+// a station's tap area is a round column over its whole plot, which can cover the substation next door. A tap on the substation's own yard
+// is meant for the substation, unless one of the station's buildings stands in front of it. From far off a yard is a speck, so this waits until it's a fair size
+const _pr=new THREE.Ray(),_pm=new THREE.Matrix4(),_pb=new THREE.Box3();
+function subUnder(hs){for(const h of hs){const n=h.object.userData.node;if(!n)continue;const o=ray.ray.origin,d=ray.ray.direction,t=(n.y+.05-o.y)/d.y;
+  if(!(t>0)||Math.hypot(o.x+d.x*t-n.x,o.z+d.z*t-n.z)>.36*SIZE.sub||.68*SIZE.sub/(h.distance*U_PIX.value)<24)continue;
+  if(hs.some(q=>{const s=q.object.userData.site,L=s&&s.x0!==undefined&&siteLayout(s,s.sc);if(!L)return false;_pr.copy(ray.ray).applyMatrix4(_pm.copy(s.group.matrixWorld).invert());const w=(L.round||L.w/2)*.92,e=(L.round||L.d/2)*.92,p=_pr.intersectBox(_pb.set(_pn.set(-w,0,-e),_pq.set(w,.45*(s.top-s.group.position.y),e)),_pp);
+   return p&&p.applyMatrix4(s.group.matrixWorld).distanceTo(o)<t}))continue;return h.object.userData}return null}
+const _pq=new THREE.Vector3(),_pp=new THREE.Vector3();
 function pick(cx,cy,near=8){const r=canvas.getBoundingClientRect();mouse.set((cx-r.left)/r.width*2-1,-(cy-r.top)/r.height*2+1);ray.setFromCamera(mouse,camera);
  const hs=ray.intersectObjects(hits.filter(h=>{const s=h.userData.site;return s?!!state.f[s.t]:true}),false);
  // wind and solar farms cover a wide area: a station standing in one comes first when the tap is close to it
- if(hs.length){const u=hs[0].object.userData;return u.site&&u.site.x0===undefined&&pickNear(cx,cy,r,near,true)||u}
+ if(hs.length){const u=subUnder(hs)||hs[0].object.userData;return u.site&&u.site.x0===undefined&&pickNear(cx,cy,r,near,true)||u}
  const nr=pickNear(cx,cy,r,near);if(nr)return nr;
  const ls=ray.intersectObjects(lineHits.filter(h=>h.visible),false);return ls.length?ls[0].object.userData:null}
-const selRing=new THREE.Mesh(new THREE.RingGeometry(.92,1,6),new THREE.MeshBasicMaterial({color:0xf2c14e,side:THREE.DoubleSide,depthTest:false}));selRing.rotation.x=-Math.PI/2;selRing.rotation.z=Math.PI/2;selRing.visible=false;selRing.renderOrder=5;scene.add(selRing);
+// the height that a selected thing is aimed at. What marks it is the outline (outline.js)
+const selY=s=>(s.group?s.group.position.y:s.y??groundY(s.x,s.z))+.14;
 let down=null;
 canvas.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];if(!rideSkip())tween=null});
 canvas.addEventListener('pointerup',e=>{if(!down)return;const moved=Math.hypot(e.clientX-down[0],e.clientY-down[1]);down=null;if(moved>6||tourTap(e.clientX,e.clientY))return;adaptiveTap(e)||select(pick(e.clientX,e.clientY,e.pointerType==='mouse'?8:24))});
 canvas.addEventListener('dblclick',e=>{const p=pick(e.clientX,e.clientY);const o=p&&(p.site||p.node);if(o)flyTo(o.x,o.z,15)});
 let lastMove=0;canvas.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons)return;const now=performance.now();if(now-lastMove<60&&!$('pinToggle').checked)return;lastMove=now;const p=pinChoices(e.clientX,e.clientY,false)[0]?.data||pick(e.clientX,e.clientY);hovered=p?(p.site||p.node||p.line||p.city):null;canvas.style.cursor=p?'pointer':''});
 function select(p){if(!tourOpen()){closeEnergy();setReading(false);if(!p)leaveSite()}if(TOUR.i>=0&&(mob()||innerHeight<=500)){tourFact(p);p=null}selected=p?(p.site||p.node||p.line||p.city):null;
- if(selected&&selected.x!==undefined){selRing.visible=true;const r=(selected.foot||.8)+.25;selRing.scale.set(r,r,r);selRing.position.set(selected.x,(selected.group?selected.group.position.y:(selected.y??groundY(selected.x,selected.z)))+.14,selected.z)}else selRing.visible=false;
  if(selected&&!$('rp').hidden&&!tourOpen())rpStop();
  $('card').setAttribute('aria-live','polite');renderCard();if(p)fitSelection()}
 function expandReplay(){keyOrigin=null;select(null);$('rpRange').focus()}
@@ -560,7 +568,7 @@ document.addEventListener('keydown',e=>{
 },true);
 const stName={build:'Under construction',part:'Partly operating, still commissioning',closed:'Closed'};
 // what to say for a working station whose output rounds to nothing. Cables and batteries have words of their own
-const offNow=s=>['ic','bat'].includes(s.t)||['closed','build'].includes(s.status)||fmt(s.out||0)!=='0'?'':state.scen!=='live'?'Not running (simulated)':VIEW?'Not running at this time':'Not running right now';
+const offNow=s=>['ic','bat'].includes(s.t)||['closed','build'].includes(s.status)||fmt(s.out||0)!=='0'?'':state.scen!=='live'?'Not running (simulated)':isPast()?'Not running at this time':'Not running right now';
 const modeName={oh:'Overhead line',ug:'Underground cable',dc:'Subsea HVDC link'};
 // a word that opens its glossary entry in a small pop-out
 const gw_=(k,t)=>`<button type="button" class="gw" data-g="${k}" aria-haspopup="dialog">${esc(t)}</button>`;
@@ -579,7 +587,7 @@ function renderCard(){const c=$('card'),b=$('cardBody');if(!selected){c.hidden=t
  else if(S_.kv!==undefined){const f=Math.abs(S_.flow),from=S_.flow>=0?S_.a:S_.b,to=S_.flow>=0?S_.b:S_.a,ld=f/S_.rating*100;
   h=`<div class="ct" style="--c:#${new THREE.Color(STYLE[S_.mode==='dc'?'ss':S_.mode].c).getHexString()}"><i></i>${S_.kv==='HVDC'?gw_('hvdc','High-voltage DC link')+', subsea':`${gw_('voltage',S_.kv+' kV')} ${S_.mode==='ug'?'underground cable':'overhead line'}`}</div><h2>${esc(S_.name||S_.a.name+' – '+S_.b.name)}</h2>
   ${S_.planned?'<p>Under construction: a subsea cable to carry Scottish power to the north of England.</p>':`
-  <div class="kv"><span>Flow now</span><b>${fmt(f)} MW</b></div>
+  <div class="kv"><span>${asOf('Flow')}</span><b>${fmt(f)} MW</b></div>
   <div class="kv"><span>Direction</span><b>${esc(from.name)} → ${esc(to.name)}</b></div>
   <div class="meter" style="--c:#${loadColor(f/S_.rating,new THREE.Color()).getHexString()}"><i style="width:${Math.min(100,ld).toFixed(0)}%"></i></div>
   <div class="kv"><span>Loading</span><b>${ld.toFixed(0)}% of ${fmt(S_.rating)} MW</b></div>`}
@@ -590,7 +598,7 @@ function renderCard(){const c=$('card'),b=$('cardBody');if(!selected){c.hidden=t
   <div class="kv"><span>Net</span><b>${net>=0?'Exports '+fmt(net):'Draws '+fmt(-net)} MW</b></div>
   <p class="mute">Lines to ${lines.filter(l=>l.a===S_||l.b===S_).map(l=>esc((l.a===S_?l.b:l.a).name)).join(', ')}</p>`}
  else if(S_.city){const c_=S_.city;h=`<div class="ct" style="--c:#f2c14e"><i></i>Demand centre</div><h2>${esc(c_[0])}</h2>
-  <div class="kv"><span>Demand now (approx.)</span><b>${fmt(c_.mw)} MW</b></div><div class="kv"><span>Share of GB demand</span><b>${(c_.mw/R.demand*100).toFixed(1)}%</b></div><p class="mute">Supplied from ${esc(NI[c_.node].name)} substation.</p>${feedHtml(c_.x,c_.z)}`}
+  <div class="kv"><span>${asOf('Demand')} (approx.)</span><b>${fmt(c_.mw)} MW</b></div><div class="kv"><span>Share of GB demand</span><b>${(c_.mw/R.demand*100).toFixed(1)}%</b></div><p class="mute">Supplied from ${esc(NI[c_.node].name)} substation.</p>${feedHtml(c_.x,c_.z)}`}
  else if(S_.place)h=placeCard_(S_);
  b.innerHTML=h}
 
@@ -702,12 +710,6 @@ function start(data){
   const kzm=(keys['+']||keys['=']?1:0)-(keys['-']||keys['_']?1:0);if(kzm){const off=camera.position.clone().sub(controls.target),d=clamp(off.length()*(1-kzm*1.3*dt),controls.minDistance,controls.maxDistance);camera.position.copy(controls.target).add(off.setLength(d))}
   const before=controls.target.clone();controls.target.x=clamp(controls.target.x,-40,40);controls.target.z=clamp(controls.target.z,-75,65);camera.position.add(controls.target.clone().sub(before));
   camLimits(dt);controls.update();
-  // A selection ring drawn through a close model can obscure the entire site.
-  if(selected&&selected.x!==undefined){
-   const maxRadius=Math.min(innerWidth,innerHeight)*.22;
-   const unitsPerPixel=camera.position.distanceTo(selRing.position)*2*Math.tan(camera.fov*Math.PI/360)/innerHeight;
-   selRing.visible=TOUR.i>=0||selRing.scale.x<maxRadius*unitsPerPixel;
-  }
   const zoom=camera.position.distanceTo(controls.target);pylons.mesh.visible=!!state.lf.oh&&zoom<75;
   const anim=state.flow&&!reduce;
   if(anim){for(const l of lines){if(l.planned)continue;const f=l.flow/l.rating,v=Math.abs(l.flow)>5?Math.sign(f)*(.15+1.4*Math.min(Math.abs(f),1.3))*dt:0;for(const p of l.parts)p.m.material.uniforms.uOff.value+=v}

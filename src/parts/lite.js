@@ -1,7 +1,7 @@
 /* ---------- 2D lite map: a flat top-down map on a plain canvas, for slower devices; the 3D renderer pauses while it's on ---------- */
 const LITE={on:false,cv:null,cx:null,land:null,V:{x:-1,z:-6,s:8},dirty:true,last:0,drawn:0,ptr:new Map(),drag:null,moved:0,asked:false};
 let LITE_PREF=false;try{LITE_PREF=localStorage.getItem('gbmap.lite')==='1';LITE.asked=localStorage.getItem('gbmap.liteAsked')==='1'}catch(e){}
-const LITE_KV={400:3,275:2,HVDC:3};
+const LITE_EDGE='rgba(33,26,8,.72)',LITE_KV={400:3,275:2,HVDC:3};
 // land and sea, painted once from the height grid
 function liteLand(){if(LITE.land)return LITE.land;const c=document.createElement('canvas');c.width=HW;c.height=HH;const x=c.getContext('2d'),im=x.createImageData(HW,HH),d=im.data;
  const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),SEA0=[126,190,214],SEA1=[184,226,238],SAND=[233,224,192],L0=[205,226,163],L1=[170,200,128],L2=[164,150,118],L3=[226,222,212];
@@ -17,7 +17,7 @@ function liteClamp(){const V=LITE.V;V.s=clamp(V.s,3,90);V.x=clamp(V.x,-45,45);V.
 // every visible cable or line part, with its owner, colour, width and flow direction
 function liteParts(){const out=[];
  for(const l of lines)for(const p of l.parts){if(!p.vis||!p.xz)continue;out.push({p,own:{line:l},w:LITE_KV[l.kv]||2,dir:l.flow>=0?1:-1,load:l.planned?0:Math.min(1,Math.abs(l.flow)/l.rating),planned:l.planned,sel:selected===l})}
- for(const c of cables){const s=c.site;if(!state.f[s.t])continue;for(const p of s.parts){if(!p.vis||!p.xz)continue;const sg=s.t==='ic'||s.t==='bat'||s.sub==='ps',f=sg?(s.out||0):Math.max(0,s.out||0);out.push({p,own:{site:s},w:1.5,dir:sg&&f<0?-1:1,load:Math.min(1,Math.abs(f)/(s.mw||1)),sel:selected===s})}}
+ for(const c of cables){const s=c.site;if(!state.f[s.t])continue;for(const p of s.parts){if(!p.vis||!p.xz)continue;const sg=s.t==='ic'||s.t==='bat'||s.sub==='ps',f=sg?(s.out||0):Math.max(0,s.out||0);out.push({p,own:{site:s},w:1.5,dir:sg&&f<0?-1:1,load:Math.min(1,Math.abs(f)/(s.mw||1)),sel:selected===s&&s.t==='ic'})}}
  return out}
 function liteDraw(dt){LITE.labels=[];LITE.blocks=tourOpen()?[]:mapObstacles();
  const cv=LITE.cv,x=LITE.cx,dpr=Math.min(devicePixelRatio,2),W=cv.clientWidth,H=cv.clientHeight;
@@ -31,7 +31,9 @@ function liteDraw(dt){LITE.labels=[];LITE.blocks=tourOpen()?[]:mapObstacles();
  const P=liteParts(),anim=state.flow&&!wxReduce,zw=clamp(Math.sqrt(V.s/8),.8,2.2);x.lineCap=x.lineJoin='round';
  for(const q of P){q.pts=(q.p.jc?[q.p.jc,...q.p.xz]:q.p.xz).map(([a,b])=>liteS(a,b))}
  const path=q=>{x.beginPath();q.pts.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b))};
- for(const q of P){path(q);x.strokeStyle=q.sel?'#ffcf3a':'rgba(30,40,40,.55)';x.lineWidth=q.w*zw+(q.sel?5:2);x.setLineDash([]);x.stroke()}
+ for(const q of P){path(q);x.strokeStyle='rgba(30,40,40,.55)';x.lineWidth=q.w*zw+2;x.setLineDash([]);x.stroke()}
+ // whatever is selected has the 3D map's outline: gold, clear of the shape, with a dark edge
+ for(const[c,w]of[[LITE_EDGE,9],['#ffcf3a',6.4],['rgba(30,40,40,.8)',2.4]])for(const q of P)if(q.sel){path(q);x.strokeStyle=c;x.lineWidth=q.w*zw+w;x.stroke()}
  // the journey's lit lines: the chosen ones glow, the rest fade back; they pulse together in "Keep the lights on"
  const lit=TOUR.i>=0&&FX.cur.glow?GLOWS[FX.cur.glow.split('|')[0]]():null,pul=lit&&TOUR_STEPS[TOUR.i].freq?.45+.55*GLOW.p.value:1;
  for(const q of P){const c=lit&&!q.planned?q.own.line?lit(q.own.line):q.own.site.t==='ic'&&(FX.cur.glow==='net'||FX.cur.glow==='ics')?tBeat().ctry&&q.own.site.country===(TOUR.cty||ctryTop())?'#ffffff':CABLE_PINK:FX.cur.glow.startsWith('route')&&q.own.site===RIDE.site?srcCol(RIDE.k):null:null;if(c&&tBeat().hl&&q.own.line===(TOUR.ln||lnTop())){path(q);x.globalAlpha=1;x.strokeStyle='#17303a';x.lineWidth=q.w*zw+9;x.setLineDash([]);x.stroke();x.strokeStyle='#ffffff';x.lineWidth=q.w*zw+5;x.stroke();continue}path(q);x.globalAlpha=lit?c?pul:.3:1;x.strokeStyle=c||(q.planned?'#9aa4a8':'#'+q.p.col.getHexString());x.lineWidth=q.w*zw+(c?2:0);x.setLineDash(q.planned||(q.p.style!=='oh'&&!c)?[6,4]:[]);x.stroke()}
@@ -49,9 +51,12 @@ function liteDraw(dt){LITE.labels=[];LITE.blocks=tourOpen()?[]:mapObstacles();
  for(const s of S){const[a,b]=liteS(s.x,s.z),r=liteR(s);if(a<-r||b<-r||a>W+r||b>H+r)continue;const T=TYPES[s.t],off=s.status==='closed'||s.status==='build',f=off?0:clamp(Math.abs(s.out||0)/(s.mw||1),0,1);
   x.beginPath();x.arc(a,b,r,0,6.283);x.fillStyle=off?'rgba(255,255,255,.55)':'#fffdf6';x.fill();
   if(f>.005){x.beginPath();x.moveTo(a,b);x.arc(a,b,r,-Math.PI/2,-Math.PI/2+f*6.283);x.closePath();x.fillStyle=T.c;x.fill()}
-  x.beginPath();x.arc(a,b,r,0,6.283);x.lineWidth=selected===s?3.5:1.6;x.strokeStyle=selected===s?'#ffcf3a':off?'#8a8f96':'rgba(30,40,40,.75)';if(off)x.setLineDash([3,2]);x.stroke();x.setLineDash([])}
+  x.beginPath();x.arc(a,b,r,0,6.283);x.lineWidth=1.6;x.strokeStyle=off?'#8a8f96':'rgba(30,40,40,.75)';if(off)x.setLineDash([3,2]);x.stroke();x.setLineDash([])}
  if(V.s>=14){x.font='600 11.5px Fredoka,Nunito,system-ui,sans-serif';const min=V.s>=30?0:V.s>=20?400:900;for(const s of S){if(s.mw<min||s.cl)continue;const[a,b]=liteS(s.x,s.z),r=liteR(s);if(a<0||b<0||a>W||b>H)continue;liteText(s.name,a+r+4,b,'#2d3a3a',2*r+8)}}
- if(selected&&selected.ci){const[a,b]=liteS(selected.x,selected.z);x.beginPath();x.arc(a,b,7,0,6.283);x.strokeStyle='#ffcf3a';x.lineWidth=3;x.stroke()}
+ // towns, substations and searched places have little or nothing of their own here, so the ring stands round the spot
+ if(selected&&selected.x!==undefined&&!(selected.t&&!state.f[selected.t])){const[a,b]=liteS(selected.x,selected.z),r=selected.group?liteR(selected)+3:9;
+  if(nodeList.includes(selected)){x.beginPath();x.arc(a,b,3,0,6.283);x.fillStyle='#2d3a3a';x.fill()}
+  for(const[c,w]of[[LITE_EDGE,5.4],['#ffcf3a',2.8]]){x.beginPath();x.arc(a,b,r,0,6.283);x.strokeStyle=c;x.lineWidth=w;x.stroke()}}
  if(TOUR.i>=0)liteScene(x,W,H);
  LITE.dirty=false;LITE.drawn=performance.now()}
 // the journey's pins and streams of light, drawn flat

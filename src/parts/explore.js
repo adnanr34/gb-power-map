@@ -155,7 +155,7 @@ function fitReplaySite(){
  const top=$('hud').getBoundingClientRect().bottom,bottom=side?bar.top:card.getBoundingClientRect().top;
  const mid=side?bar.left+bar.width/2:innerWidth/2;
  if(bottom<=top)return;
- const height=line?2:selRing.position.y;
+ const height=line?2:selY(selected);
  const [x,y]=tXY([s.x,height,s.z]);
  const margin=Math.min(48,(bottom-top)/2);
  const fitsX=side?Math.abs(x-mid)<=Math.max(24,bar.width/2-104):x>=20&&x<=innerWidth-20;
@@ -168,7 +168,7 @@ function fitReplaySite(){
   return;
  }
  // Translate the camera and target equally. Intersect the desired screen ray
- // with the plane of the selection ring so that angle and zoom stay fixed.
+ // with the level of the selection so that angle and zoom stay fixed.
  const ray=new THREE.Raycaster();
  ray.setFromCamera({x:2*mid/innerWidth-1,y:1-2*aim/innerHeight},camera);
  const hit=ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),-height),new THREE.Vector3());

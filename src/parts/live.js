@@ -13,11 +13,15 @@ async function fetchLive(){
  const q=k=>last[k]?+last[k].quantity:null;let units=null;try{units=await fetchUnits(now)}catch(e){}
  return{at,fuel,off:q('Wind Offshore'),on:q('Wind Onshore'),solar:q('Solar'),solarAt:last.Solar?.startTime||null,units,unitsAt:units?now.toISOString():null,src:'Elexon BMRS',fetched:now.toISOString()}}
 // each mapped unit's output now: its physical notification (declared plan) unless a National Grid instruction (BOALF acceptance) is in force
-async function fetchUnits(now){const ids=[...new Set(Object.values(BMU).flat())],iso=d=>d.toISOString().slice(0,16)+'Z',win=`from=${iso(new Date(+now-60e3))}&to=${iso(new Date(+now+60e3))}`;
- const get=ds=>Promise.all([...Array(Math.ceil(ids.length/70))].map((_,i)=>fetch(`${API}/datasets/${ds}/stream?${win}&${ids.slice(i*70,i*70+70).map(u=>'bmUnit='+encodeURIComponent(u)).join('&')}`,giveUp()).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}))).then(a=>a.flat());
- const[pn,bo]=await Promise.all([get('PN'),get('BOALF').catch(()=>[])]),t=+now,at=r=>{const a=Date.parse(r.timeFrom),b=Date.parse(r.timeTo);return t>=a&&t<=b?r.levelFrom+(r.levelTo-r.levelFrom)*(b>a?(t-a)/(b-a):0):null};
+// Elexon returns the instructions that START inside the time asked for, not all those in force, so look back further than any lasts (the longest found was 88 minutes)
+const ORDERS_BACK=2*36e5;
+// which of two instructions is the later: by the time it was accepted, then by its number (small enough to stay an exact number)
+const orderKey=r=>Date.parse(r.acceptanceTime||0)*1e3+(+r.acceptanceNumber||0)%1e6;
+async function fetchUnits(now){const ids=[...new Set(Object.values(BMU).flat())],iso=d=>d.toISOString().slice(0,16)+'Z';
+ const get=(ds,back)=>{const win=`from=${iso(new Date(+now-back))}&to=${iso(new Date(+now+60e3))}`;return Promise.all([...Array(Math.ceil(ids.length/70))].map((_,i)=>fetch(`${API}/datasets/${ds}/stream?${win}&${ids.slice(i*70,i*70+70).map(u=>'bmUnit='+encodeURIComponent(u)).join('&')}`,giveUp()).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}))).then(a=>a.flat())};
+ const[pn,bo]=await Promise.all([get('PN',60e3),get('BOALF',ORDERS_BACK).catch(()=>[])]),t=+now,at=r=>{const a=Date.parse(r.timeFrom),b=Date.parse(r.timeTo);return t>=a&&t<=b?r.levelFrom+(r.levelTo-r.levelFrom)*(b>a?(t-a)/(b-a):0):null};
  const U={},acc={};for(const r of pn){const v=at(r);if(v!=null)U[r.bmUnit]=v}
- for(const r of bo){const v=at(r);if(v==null)continue;const k=Date.parse(r.acceptanceTime||0)*1e6+(+r.acceptanceNumber||0);if(!(r.bmUnit in acc)||k>acc[r.bmUnit]){acc[r.bmUnit]=k;U[r.bmUnit]=v}}
+ for(const r of bo){const v=at(r);if(v==null)continue;const k=orderKey(r);if(!(r.bmUnit in acc)||k>acc[r.bmUnit]){acc[r.bmUnit]=k;U[r.bmUnit]=v}}
  if(Object.keys(U).length<20)throw new Error('too few units');for(const k in U)U[k]=Math.round(U[k]);return U}
 function liveDispatch(){
  const L=VIEW||LIVE,F=L.fuel,SOL=solarEst(L),g=k=>+F[k]||0;
@@ -50,9 +54,14 @@ function liveDispatch(){
  state.demand=Math.round(R.demand/500)/2;
 }
 const ukTime=(iso,date)=>new Date(iso).toLocaleString('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',...(date?{day:'numeric',month:'short'}:{})});
+// Are the figures on the map from an earlier time? Either a replay, or saved ones an hour old or more. Then nothing may say "now"
+const isPast=()=>state.scen==='live'&&!!(VIEW||LIVE&&(Date.now()-new Date(LIVE.at))/6e4>=60);
+// 14:30, or 14:30 on 28 December when it isn't today
+const dataAt=()=>{const at=(VIEW||LIVE).at,D=t=>new Date(t).toLocaleDateString('en-GB',{timeZone:'Europe/London',day:'numeric',month:'long'});return ukTime(at)+(VIEW||D(at)===D(Date.now())?'':' on '+D(at))};
+const asOf=w=>isPast()?`${w} at ${dataAt()}`:w+' now';
 // the top card's one live sentence: "At 21:15, wind is supplying 37% of Britain's power."
 function headline(top,pc){const s=`<b>${top}</b>`,tail=` ${pc}% of Britain’s power.`;if(state.scen!=='live')return`${esc(SCEN[state.scen].label)}: ${s} supplies${tail}`;
- const at=(VIEW||LIVE).at,today=new Date(at).toDateString()===new Date().toDateString(),old=VIEW||(Date.now()-new Date(at))/6e4>=60;
+ const at=(VIEW||LIVE).at,today=new Date(at).toDateString()===new Date().toDateString(),old=isPast();
  return`${today?`At ${ukTime(at)}`:`On ${new Date(at).toLocaleDateString('en-GB',{timeZone:'Europe/London',day:'numeric',month:'long'})} at ${ukTime(at)}`}, ${s} ${old?'was':'is'} supplying${tail}`}
 // the line under it only appears when there's something to say: a replay, or figures that aren't live
 function liveStatus(){const el=$('live');if(state.scen!=='live'){el.hidden=true;return}el.hidden=false;

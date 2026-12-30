@@ -2373,9 +2373,9 @@ function palSync(){for(const[P,T,E]of PALS)P.forEach((m,i)=>{T[i].set(m.color.r,
 const TG={};
 function mergeByType(){const B={},seen={},page=(t,M)=>{const L=seen[t]=seen[t]||new Map();if(!L.has(M))L.set(M,L.size);return Math.floor(L.get(M)/PMAX)};// a table holds PMAX paints; more start another
  for(const s of SITES){s.group.updateMatrixWorld(true);s.group.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||Array.isArray(o.material)||o.material===hitMat||o.material.map||o.material.vertexColors||!o.visible||o.children.length||Object.keys(o.userData).length)return;
-  const M=o.material,k=s.t+'|'+(plainPaint(M)?'p'+page(s.t,M)+'_'+M.metalness+M.flatShading:M.uuid)+'|'+o.castShadow+'|'+o.receiveShadow+'|'+o.renderOrder;(B[k]=B[k]||[]).push(o)})}
+  const M=o.material,k=s.t+'|'+(plainPaint(M)?'p'+page(s.t,M)+'_'+M.metalness+M.flatShading:M.uuid)+'|'+o.castShadow+'|'+o.receiveShadow+'|'+o.renderOrder;o.of=s;(B[k]=B[k]||[]).push(o)})}
  for(const k in B){const t=k.split('|')[0],list=B[k];if(!TG[t]){TG[t]=new THREE.Group();scene.add(TG[t])}const R=[];let off=0;for(const o of list){const c=shareCorners(o.geometry).attributes.position.count;if(typeof HEROSET!=='undefined'&&HEROSET.has(o))R.push([off,c,HEROSET.get(o)]);off+=c}
-  const mm=mergeList(list);packNormals(mm.geometry);
+  const mm=mergeList(list);off=0;for(const o of list){const c=shareCorners(o.geometry).attributes.position.count;olNote(o.of,o,mm,off,c);off+=c}packNormals(mm.geometry);
   if(k.split('|')[1][0]==='p'){const P=[...new Set(list.map(o=>o.material))],a=mm.geometry.attributes.normal.array;let v=0;
    for(const o of list){const i=P.indexOf(o.material),c=shareCorners(o.geometry).attributes.position.count;for(let j=0;j<c;j++)a[v++*4+3]=i}
    const ib=new THREE.InterleavedBuffer(a,4);mm.geometry.setAttribute('normal',new THREE.InterleavedBufferAttribute(ib,3,0,true));mm.geometry.setAttribute('pal',new THREE.InterleavedBufferAttribute(ib,1,3,false));mm.material=paintTable(P)}for(const[a,c,s]of R)HERORANGES.push([mm,a,c,s]);for(const o of list)o.parent.remove(o);TG[t].add(mm)}palSync()}
@@ -2392,7 +2392,7 @@ function buildLineBatches(){const P=allParts(),W=Math.max(2,P.length*2),flt=rend
   const pos=new Float32Array(nv*3),nor=new Float32Array(nv*3),uv=new Float32Array(nv*2),ctr=new Float32Array(nv*3),aI=new Float32Array(nv*4),arm=new Float32Array(nv*3),idx=new Uint32Array(ni);let v=0,q=0;
   for(const p of list){const g=p.g,c=g.attributes.position.count;pos.set(g.attributes.position.array,v*3);nor.set(g.attributes.normal.array,v*3);uv.set(g.attributes.uv.array,v*2);ctr.set(g.attributes.ctr.array,v*3);if(g.attributes.arm)arm.set(g.attributes.arm.array,v*3);
    for(let i=0;i<c;i++){const j=(v+i)*4;aI[j]=p.id;aI[j+1]=p.r;aI[j+2]=p.minPx;aI[j+3]=p.len/1.6}
-   const ix=g.index.array;for(let i=0;i<ix.length;i++)idx[q+i]=ix[i]+v;v+=c;q+=ix.length;g.dispose();p.g=null}
+   const ix=g.index.array;p.i0=q;p.i1=ix.length;for(let i=0;i<ix.length;i++)idx[q+i]=ix[i]+v;v+=c;q+=ix.length;g.dispose();p.g=null}
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('normal',new THREE.BufferAttribute(nor,3));geo.setAttribute('uv',new THREE.BufferAttribute(uv,2));
   geo.setAttribute('ctr',new THREE.BufferAttribute(ctr,3));geo.setAttribute('aI',new THREE.BufferAttribute(aI,4));geo.setAttribute('arm',new THREE.BufferAttribute(arm,3));geo.setIndex(new THREE.BufferAttribute(idx,1));
   const m=new THREE.ShaderMaterial({uniforms:{uPix:U_PIX,uAmb:U_AMB,uT:{value:tex},uW:{value:W},uDash:{value:STYLE[st].dash},uEdge:{value:STYLE[st].edge||0},uSlim:U_SLIM,uGlow:{value:new THREE.Color(STYLE[st].g)}},
@@ -2461,7 +2461,7 @@ function shadeSort(){const n=performance.now(),join=n-SMOOTH.joined>=SH_STILL;SM
    if(!o.shKept){o.layers.enable(1);o.layers.disable(2)}else{o.layers.enable(2);o.layers.disable(1);h=(h*31+o.id*17+s)%1e9}}
   for(const c of o.children)walk(c)};walk(scene);return h}
 // a phone may take the graphics away while the page sits in the background; three.js then starts again with a new shadow maker
-function shadeSetup(){if(!NOGL)canvas.addEventListener('webglcontextrestored',()=>{SMOOTH.base=null;SMOOTH.sun='';shadeWrap();renderer.shadowMap.needsUpdate=true});shadeWrap()}
+function shadeSetup(){if(!NOGL)canvas.addEventListener('webglcontextrestored',()=>{SMOOTH.base=null;SMOOTH.sun='';shadeWrap();renderer.shadowMap.needsUpdate=true;OL.key=''});shadeWrap()}
 function shadeWrap(){const R=renderer,S=R.shadowMap;if(NOGL||!R.capabilities.isWebGL2)return;const full=S.render,clear=R.clear,gl=R.getContext(),fb=t=>R.properties.get(t).__webglFramebuffer;
  S.render=function(lights,sc,cam){const sh=sun.shadow;if(sc!==scene){full.call(S,lights,sc,cam);return}// the blur is drawn through here too
   if(!S.needsUpdate||!lights.length||!SMOOTH.on){if(S.needsUpdate)SMOOTH.sun='';full.call(S,lights,sc,cam);bandsPick();return}
@@ -2550,6 +2550,159 @@ function drawMap(){const soft=state.tilt&&!Q.noTilt&&!LP.on;if(!soft&&!renderer.
  if(soft){u.amt.value=7;u.dir.value.set(1,0);renderer.setRenderTarget(rtB);renderer.render(postScene,postCam);u.t.value=rtB.texture;u.sc.value.set(1,1);u.dir.value.set(0,1);u.fin.value=1}else u.amt.value=0;
  renderer.setRenderTarget(null);renderer.render(postScene,postCam)}
 SMOOTH.frame=()=>CEL.on?celRender():drawMap();SMOOTH.used=shadeArea;SMOOTH.glide=glide;SMOOTH.pick=crowdsPick;SMOOTH.whole=bandsWhole;
+/* ---------- outline: a thin gold line with a faint dark edge round whatever is selected (item 116) ----------
+ After the finished frame is on the screen, in any art style, the selected thing's own shapes are drawn again, flat, into a small picture (the mask).
+ Two short passes turn that into "how far is this point from the shape?", and the last one draws a line a set distance out. The line stands just clear
+ of the shape, so narrow gaps between buildings close up and nothing on the model is tinted. Only the part of the screen that the shape covers is worked on.
+ The shapes are the ones already on the graphics chip: only a short list of which triangles to use is new.
+   olShapes   what to draw for the selection; asked again whenever olKey changes (a detailed model arriving, a layer switched off)
+   outline    one frame */
+const OL={sel:null,key:'',scene:new THREE.Scene(),mask:null,h:null,d:null,quad:null,mats:null,live:null,hull:null,dot:null,box:null,cam:new Float32Array(32),drawn:0,warm:0,n:0,on:true};
+const OL_GAP=1.3,OL_GOLD=2,OL_EDGE=1.2,OL_PAD=7;   // pixels: clear of the shape, the gold line, its dark edge, and all of them with some to spare
+// where each site's main buildings sit in the joined-up meshes: [mesh, first point, points]. Noted by mergeByType (perf.js)
+const OLR=new Map();
+const OL_LOW=new Set(['lawn','landside','road','line','tree','tree2','trunk','gravel','tarmac','water','pond','pondE','shore','deep'].map(k=>SM[k]).concat(Object.values(SRING)));
+// main buildings only: trees, roads, pipes, fences and yard equipment would make the line ragged. Sizes are fractions of a station's scale
+// Anything that starts well above the ground belongs to a building or a chimney, however small
+const olMain=(w,h,d,top)=>top>.06&&(top-h>.12&&Math.min(w,d)>=.02||Math.min(w,d)>=.05&&Math.max(w,d)>=.14&&h>=.065||h>=.25&&Math.min(w,d)>=.02);
+function olNote(s,o,mm,at,n){if(OL_LOW.has(o.material)||o.name==='gantry'||s.t==='bat')return;
+ if(s.x0!==undefined||s.t==='nuc'){const b=_olB.setFromObject(o),k=s.sc;if(!olMain((b.max.x-b.min.x)/k,(b.max.y-b.min.y)/k,(b.max.z-b.min.z)/k,(b.max.y-s.group.position.y)/k))return}
+ const L=OLR.get(s)||OLR.set(s,[]).get(s),e=L[L.length-1];if(e&&e[0]===mm&&e[1]+e[2]===at)e[2]+=n;else L.push([mm,at,n])}
+const _olB=new THREE.Box3(),_olV=new THREE.Vector3(),_olM=new THREE.Matrix4();
+
+/* the shapes */
+function olMats(){const px=U_PIX,V=(d,u={},side=THREE.DoubleSide)=>new THREE.ShaderMaterial({uniforms:{uPix:px,...u},defines:d,side,depthTest:false,depthWrite:false,vertexShader:`uniform float uPix;
+#ifdef LINE
+attribute vec3 ctr,arm;attribute vec4 aI;uniform float uEdge,uSlim;
+// the same sums as the lines themselves (buildLineBatches in perf.js), so the outline follows what is really drawn
+void main(){float d=distance(cameraPosition,ctr);float px=uEdge>0.?mix(max(aI.z*1.5,3.)*mix(1.8,1.25,smoothstep(45.,125.,d)),aI.z,uSlim):aI.z;float r=max(aI.y,d*uPix*px*.5);vec3 c=ctr+arm*(1.-smoothstep(16.,38.,d));if(uEdge>1.)c.y=mix(max(c.y,.09)+r,c.y,uSlim);gl_Position=projectionMatrix*viewMatrix*vec4(c+normal*r,1.);}
+#else
+#ifdef BONE
+attribute vec3 end;attribute float side;uniform vec2 uRes;
+#endif
+void main(){vec4 p=vec4(position,1.);
+#ifdef USE_INSTANCING
+p=instanceMatrix*p;
+#endif
+p=modelMatrix*p;
+gl_Position=projectionMatrix*viewMatrix*p;
+#ifdef BONE
+// a line from one end (position) to the other, a pixel and a half wide whatever the distance: 'side' says which way this corner goes
+vec4 q=projectionMatrix*viewMatrix*modelMatrix*instanceMatrix*vec4(end,1.);vec2 k=(q.xy/q.w-gl_Position.xy/gl_Position.w)*uRes;k/=max(length(k),1e-6);gl_Position.xy+=vec2(-k.y,k.x)*side*1.6/uRes*gl_Position.w;
+#endif
+}
+#endif`,fragmentShader:'void main(){gl_FragColor=vec4(1.);}'});
+ const post=(u,f)=>new THREE.ShaderMaterial({uniforms:u,depthTest:false,depthWrite:false,vertexShader:'void main(){gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:f});
+ // across: how many pixels to the nearest covered one in this row (whole pixels, plus how much of it is uncovered). Then the same down the column
+ const across=post({t:{value:null},s:{value:new THREE.Vector2()}},`uniform sampler2D t;uniform vec2 s;void main(){vec2 u=gl_FragCoord.xy*s;float m=8.;for(int i=-7;i<=7;i++){float c=texture2D(t,u+vec2(float(i)*s.x,0.)).r;if(c>.02)m=min(m,abs(float(i))+1.-c);}gl_FragColor=vec4(m/8.);}`);
+ const down=post({t:{value:null},s:{value:new THREE.Vector2()}},`uniform sampler2D t;uniform vec2 s;void main(){vec2 u=gl_FragCoord.xy*s;float m=8.;for(int j=-7;j<=7;j++){float v=texture2D(t,u+vec2(0.,float(j)*s.y)).r*8.;if(v<7.9){float i=floor(v+.02);m=min(m,length(vec2(i,float(j)))+max(v-i,0.));}}gl_FragColor=vec4(m/8.);}`);
+ const draw=post({t:{value:null},s:{value:new THREE.Vector2()}},`uniform sampler2D t;uniform vec2 s;void main(){float d=texture2D(t,gl_FragCoord.xy*s).r*8.;if(d<.2||d>${(OL_GAP+OL_GOLD+OL_EDGE+.6).toFixed(1)})discard;
+  float a=smoothstep(${(OL_GAP-.35).toFixed(2)},${(OL_GAP+.35).toFixed(2)},d),b=1.-smoothstep(${(OL_GAP+OL_GOLD-.35).toFixed(2)},${(OL_GAP+OL_GOLD+.35).toFixed(2)},d),gold=a*b;
+  float dark=(1.-smoothstep(${(OL_GAP+OL_GOLD+OL_EDGE-.6).toFixed(2)},${(OL_GAP+OL_GOLD+OL_EDGE+.5).toFixed(2)},d))*mix(.3*smoothstep(.2,1.,d),.62,a);
+  float al=gold+dark*(1.-gold);gl_FragColor=vec4(mix(vec3(.13,.1,.03),vec3(1.,.812,.227),gold/max(al,.001)),al);}`);
+ draw.transparent=true;
+ return{flat:V({}),bone:V({BONE:1},{uRes:{value:new THREE.Vector2()}}),line:{oh:V({LINE:1},{uSlim:U_SLIM,uEdge:{value:0}}),ug:V({LINE:1},{uSlim:U_SLIM,uEdge:{value:STYLE.ug.edge||0}}),ss:V({LINE:1},{uSlim:U_SLIM,uEdge:{value:STYLE.ss.edge||0}})},across,down,draw}}
+// a second geometry over the same points, with its own list of triangles
+function olGeo(g,index){const q=new THREE.BufferGeometry();q.setAttribute('position',g.attributes.position);if(index)q.setIndex(index);return q}
+function olAdd(g,mat,n){const m=n?new THREE.InstancedMesh(g,mat,n):new THREE.Mesh(g,mat);m.frustumCulled=false;m.matrixAutoUpdate=false;OL.scene.add(m);return m}
+// let go of the last selection. The points belong to the map's own meshes, so take them out first: disposing would delete them from the graphics chip
+function olClear(){for(const m of OL.scene.children.slice()){OL.scene.remove(m);const g=m.geometry;if(!g.own){for(const k of Object.keys(g.attributes))g.deleteAttribute(k);if(m.keepIndex)g.setIndex(null)}g.dispose();if(m.isInstancedMesh)m.dispose()}OL.live=OL.hull=OL.dot=null}
+// triangles of a big mesh whose points pass a test, looking only through the north-to-south strips they can be in (bandsBuild in smooth.js)
+function olPick(m,z0,z1,test,out){const X=m.geometry.index;if(!X)return;const I=X.array,b=SMOOTH.bands.find(b=>b.m===m&&b.g===m.geometry);
+ const scan=(i,e)=>{for(;i<e;i+=3)if(test(I[i],I[i+1],I[i+2]))out.push(I[i],I[i+1],I[i+2])};
+ if(!b)scan(0,I.length);else for(let k=0;k<BAND_N;k++)if(b.hi[k]>=z0&&b.lo[k]<=z1)scan(b.C[k]*3,b.C[k+1]*3)}
+// a model from a file is one mesh for each paint, so split its triangles into separate solids and keep the ones with some body:
+// scaffolding, cranes, railings and yard equipment are long and thin or tiny, and would make the line ragged
+function olSolid(P,ix){const id=new Map(),up=[],at=i=>{const k=Math.round(P.getX(i)*2e3)+','+Math.round(P.getY(i)*2e3)+','+Math.round(P.getZ(i)*2e3);let n=id.get(k);if(n===undefined){n=up.length;up.push(n);id.set(k,n)}return n},top=n=>{while(up[n]!==n)n=up[n]=up[up[n]];return n};
+ const own=new Map(),V=ix.map(i=>{let n=own.get(i);if(n===undefined)own.set(i,n=at(i));return n});for(let i=0;i<V.length;i+=3){const a=top(V[i]);up[top(V[i+1])]=a;up[top(V[i+2])]=a}
+ const C=new Map();for(let i=0;i<ix.length;i++){const k=top(V[i]);let c=C.get(k);if(!c)C.set(k,c=[1e9,1e9,1e9,-1e9,-1e9,-1e9,0]);const p=[P.getX(ix[i]),P.getY(ix[i]),P.getZ(ix[i])];for(let j=0;j<3;j++){c[j]=Math.min(c[j],p[j]);c[j+3]=Math.max(c[j+3],p[j])}}
+ // how much it holds, from its middle, and how thick that makes it along its length
+ for(let i=0;i<ix.length;i+=3){const c=C.get(top(V[i])),m=[0,1,2].map(j=>(c[j]+c[j+3])/2),[a,b,d]=[0,1,2].map(q=>[P.getX(ix[i+q])-m[0],P.getY(ix[i+q])-m[1],P.getZ(ix[i+q])-m[2]]);c[6]+=(a[0]*(b[1]*d[2]-b[2]*d[1])-a[1]*(b[0]*d[2]-b[2]*d[0])+a[2]*(b[0]*d[1]-b[1]*d[0]))/6}
+ for(const c of C.values()){const v=Math.abs(c[6]),L=Math.hypot(c[3]-c[0],c[4]-c[1],c[5]-c[2]);c.ok=v>.0009&&v/L>.0016}
+ return ix.filter((_,i)=>C.get(top(V[i-i%3])).ok)}
+const olTris=(m,ix)=>{if(ix.length){m.updateWorldMatrix(true,false);const o=olAdd(olGeo(m.geometry,new THREE.BufferAttribute(new Uint32Array(ix),1)),OL.mats.flat);o.matrix.copy(m.matrixWorld)}};
+// a patch of ground: corners laid on the land
+function olPatch(P,y){const p=[0,0,0],ix=[],c=P.reduce((a,b)=>[a[0]+b[0]/P.length,a[1]+b[1]/P.length],[0,0]);p[0]=c[0];p[2]=c[1];p[1]=y??Math.max(0,groundY(...c));P.forEach(([x,z],i)=>{p.push(x,Math.max(0,groundY(x,z))+.03,z);ix.push(0,i+1,(i+1)%P.length+1)});
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setIndex(ix);g.own=true;return olAdd(g,OL.mats.flat)}
+const olRing=(x,z,r,n=40)=>Array.from({length:n},(_,i)=>[x+Math.cos(i/n*6.2832)*r,z+Math.sin(i/n*6.2832)*r]);
+// the smallest fence round a set of points
+function olHull(P){P=P.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const half=L=>{const h=[];for(const p of L){while(h.length>1){const a=h[h.length-2],b=h[h.length-1];if((b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0])>0)break;h.pop()}h.push(p)}h.pop();return h};return half(P).concat(half(P.reverse()))}
+// thin lines between pairs of points
+function olBones(B){const p=[],e=[],s=[],ix=[];B.forEach(([a,b],i)=>{for(const[u,v]of[[a,b],[b,a]])for(const q of[-1,1]){p.push(...u);e.push(...v);s.push(q)}ix.push(i*4,i*4+1,i*4+2,i*4,i*4+2,i*4+3)});const g=new THREE.BufferGeometry();g.own=true;for(const[k,a,n]of[['position',p,3],['end',e,3],['side',s,1]])g.setAttribute(k,new THREE.Float32BufferAttribute(a,n));g.setIndex(ix);return g}
+// some of the copies in a crowd
+function olCrowd(im,list,mat='flat'){if(!list.length)return;const m=olAdd(olGeo(im.geometry,im.geometry.index),OL.mats[mat],list.length);m.keepIndex=true;list.forEach((k,i)=>{for(let j=0;j<16;j++)m.instanceMatrix.array[i*16+j]=im.instanceMatrix.array[k*16+j]});m.matrix.copy(im.matrixWorld);return m}
+function olSite(s){const z0=s.z-s.foot-1,z1=s.z+s.foot+1,p=sitePlaces.find(p=>p.s===s),done=s.hero&&s.hero.state==='detailed';
+ if(!done){const by=new Map();for(const[m,a,n]of OLR.get(s)||[])(by.get(m)||by.set(m,[]).get(m)).push([a,a+n]);
+  for(const[m,R]of by){const ix=[];olPick(m,z0,z1,i=>R.some(([a,b])=>i>=a&&i<b),ix);olTris(m,ix)}}
+ else{
+  // drawn by script: its shapes were sorted into buildings and clutter as they were joined (bake in sitekit.js)
+  if(p)for(const g of p.groups)if(g.visible)g.traverse(m=>{const R=m.isMesh&&m.visible&&m.geometry.userData.main;if(!R)return;const X=m.geometry.index.array,ix=[];for(let i=0;i<R.length;i+=2)for(let j=R[i];j<R[i+1];j++)ix.push(X[j]);olTris(m,ix)});
+  // from the model file: one mesh for each paint. Leave out what lies flat
+  const y=s.group.position.y+.031+.05*s.sc;
+  for(const m of TG[s.t].children)if(m.userData.of===s.name&&m.visible&&!m.material.transparent&&!OL_LOW.has(m.material)&&m.geometry.index){const Y=m.geometry.attributes.position,ix=[];olPick(m,-1e9,1e9,(a,b,c)=>Math.max(Y.getY(a),Y.getY(b),Y.getY(c))>y,ix);olTris(m,olSolid(Y,ix))}}
+ if(s.t==='sol')olPatch(olHull(s.rows.flatMap(([u,v])=>[-.34,.34].flatMap(a=>[-.12,.12].map(b=>[s.x+u+a*SIZE.sol,s.z+v+b*SIZE.sol])))));
+ if(s.t==='bat')for(const m of BATS.meshes)if(m.userData.of&&['cont','tx','build','roof'].includes(m.userData.of.k))olCrowd(m,m.userData.of.S.flatMap((x,i)=>x.s===s?[i]:[]));
+ if(turb[s.t]){const T=turbMesh[s.t],mine=T.L.filter(t=>t.site===s),L=[];
+  for(const k of['s','d'])if(T[k]){for(const im of[...T[k].meshes,T[k].rotor])L.push([im,k,olCrowd(im,mine.map(()=>0))]);
+   // a far or edge-on blade is thinner than a pixel and would come and go as it turns, so a line runs down the middle of each blade and mast
+   const tip=(T[k].rotor.geometry.boundingBox||(T[k].rotor.geometry.computeBoundingBox(),T[k].rotor.geometry.boundingBox)).max.y*.97,z=T[k].hub.z;
+   for(const[im,B]of[[T[k].rotor,[0,1,2].map(i=>[[0,0,0],[-Math.sin(i*2.0944)*tip,Math.cos(i*2.0944)*tip,0]])],[T[k].meshes[0],[[[0,0,0],[0,T[k].hub.y,0]]]]])if(mine.length)L.push([im,k,olAdd(olBones(B),OL.mats.bone,mine.length)])}
+  OL.live={T,s,L,n:mine.length};if(mine.length){OL.hull=olPatch(olHull(mine.flatMap(t=>olRing(t.x,t.z,.42*SIZE.turb,8))));OL.hull.visible=false}}
+ if(s.t==='ic')olLines(s.parts||[])}
+function olLines(parts){for(const p of parts){const m=LB.mesh[p.style];if(!m||!p.vis)continue;const g=new THREE.BufferGeometry();for(const k of['position','normal','ctr','aI','arm'])g.setAttribute(k,m.geometry.attributes[k]);g.setIndex(m.geometry.index);g.setDrawRange(p.i0,p.i1);const o=olAdd(g,OL.mats.line[p.style]);o.keepIndex=true}}
+function olTown(c){const R=c.r||c.foot||.7;olPatch(olRing(c.x,c.z,R),c.y);if(!c.r)return;
+ // its houses, towers and landmarks stand up out of the circle
+ for(const im of[...HOUSES.slice(0,2),TOWERS[0]]){if(!im)continue;const A=im.instanceMatrix.array,L=[];for(let i=0;i<im.count;i++)if(A[i*16]||A[i*16+2])if(Math.hypot(A[i*16+12]-c.x,A[i*16+14]-c.z)<R)L.push(i);olCrowd(im,L)}
+ const p=PLAZAS.find(p=>Math.hypot(p.x-c.x,p.z-c.z)<.01);if(p)for(const m of lmMesh)if(!m.isInstancedMesh&&m.visible&&!['tree','tree2','trunk'].some(k=>m.material===LMM[k])){const P=m.geometry.attributes.position,ix=[];
+  const at=i=>Math.hypot(P.getX(i)-p.x,P.getZ(i)-p.z)<p.R;olPick(m,p.z-p.R,p.z+p.R,(a,b,e)=>at(a)&&Math.max(P.getY(a),P.getY(b),P.getY(e))>p.y+.08,ix);olTris(m,ix)}}
+function olNode(n){_olM.compose(new THREE.Vector3(n.x,subY(n),n.z),new THREE.Quaternion().setFromEuler(new THREE.Euler(0,subRot(n),0)),new THREE.Vector3(1,1,1).multiplyScalar(SIZE.sub));
+ for(const[k,g]of OL.sub||(OL.sub=subGeos()))if(['slab','dark','steel','hut','roof'].includes(k)){const m=olAdd(olGeo(g,g.index),OL.mats.flat);m.keepIndex=true;m.matrix.copy(_olM)}}
+const olKind=s=>s.group?'site':s.a&&s.b?'line':s.kv!==undefined||nodeList.includes(s)?'node':'town';
+// whatever this says, the shapes are asked for again when it changes
+function olKey(s){const k=olKind(s);if(k==='site')return[s.hero&&s.hero.state,(sitePlaces.find(p=>p.s===s)||{groups:[]}).groups.map(g=>g.children.reduce((a,c)=>a*2+c.visible,+g.visible)),s.t==='bat'&&BATS.meshes[0]&&BATS.meshes[0].id,!!(turbMesh[s.t]&&turbMesh[s.t].d),(s.parts||[]).map(p=>+p.vis)].join();
+ return k==='line'?s.parts.map(p=>+p.vis).join():k==='town'?lmMesh.length+','+(lmMesh.length?lmMesh[lmMesh.length-1].id:0):k}
+function olShapes(s){olClear();const k=olKind(s);if(k==='site')olSite(s);else if(k==='line')olLines(s.parts);else if(k==='node')olNode(s);else olTown(s);
+ // from far off a small thing is a speck, so it gets a circle that the outline grows out of
+ if(k!=='line'){const g=new THREE.CircleGeometry(1,32);g.own=true;OL.dot=olAdd(g,OL.mats.flat)}}
+
+/* one frame */
+const olAt=s=>_olV.set(s.x,(s.group?s.group.position.y:s.y??groundY(s.x,s.z))+.14,s.z);
+// each turbine's tower and blades, exactly as they stand this frame; from far off, one line round the whole farm instead of one round every mast
+function olTurbines(u){const{T,s,L}=OL.live,ix={s:0,d:0},at={s:[],d:[]};let near=!OL.hull||!OL.hull.visible,h=0;
+ for(const t of T.L){const k=t.near&&T.d?'d':'s';if(t.site===s){at[k].push(ix[k]);h=Math.max(h,t.k*1.9)}ix[k]++}
+ const px=h/u;if(OL.hull)OL.hull.visible=near?px<105:px<120;
+ for(const[im,k,m]of L){if(!m)continue;const A=im.instanceMatrix.array,B=m.instanceMatrix.array;m.count=at[k].length;m.visible=m.count>0;at[k].forEach((q,i)=>{for(let j=0;j<16;j++)B[i*16+j]=A[q*16+j]});m.instanceMatrix.needsUpdate=true}}
+// the part of the screen it covers, in pixels from the bottom left
+function olBox(s){const W=innerWidth,H=innerHeight;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,behind=false;const add=(x,y,z)=>{_olV.set(x,y,z).applyMatrix4(camera.matrixWorldInverse);if(_olV.z>-camera.near){behind=true;return}_olV.applyMatrix4(camera.projectionMatrix);const a=(_olV.x+1)/2*W,b=(_olV.y+1)/2*H;x0=Math.min(x0,a);x1=Math.max(x1,a);y0=Math.min(y0,b);y1=Math.max(y1,b)};
+ const k=olKind(s);if(s.x!==undefined&&k!=='line'){const y=olAt(s).y,r=Math.max(s.r||0,s.foot||.6)+.35,top=Math.max(y+.5,s.group?s.top+.35:s.top||0);for(const a of[-r,r])for(const b of[-r,r])for(const c of[y-.4,top])add(s.x+a,c,s.z+b)}
+ for(const p of k==='line'||s.t==='ic'?s.parts||[]:[])if(p.vis)for(const[x,z]of p.xz){const g=Math.max(0,groundY(x,z));add(x,g-.2,z);if(p.style==='oh')add(x,g+1.6,z)}
+ if(behind){x0=y0=0;x1=W;y1=H}const m=OL_PAD+(k==='line'||OL.dot?14:4);x0=Math.max(0,Math.floor(x0-m));y0=Math.max(0,Math.floor(y0-m));x1=Math.min(W,Math.ceil(x1+m));y1=Math.min(H,Math.ceil(y1+m));return x1>x0&&y1>y0?[x0,y0,x1-x0,y1-y0]:null}
+function olTargets(){const W=innerWidth,H=innerHeight,o={minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,depthBuffer:false,format:renderer.capabilities.isWebGL2?THREE.RedFormat:THREE.RGBAFormat};
+ if(!OL.mask){OL.mask=new THREE.WebGLRenderTarget(W*2,H*2,o);OL.h=new THREE.WebGLRenderTarget(W,H,{...o,minFilter:THREE.NearestFilter,magFilter:THREE.NearestFilter});OL.d=new THREE.WebGLRenderTarget(W,H,o);for(const t of[OL.mask,OL.h,OL.d])t.scissorTest=true}
+ else if(OL.d.width!==W||OL.d.height!==H){OL.mask.setSize(W*2,H*2);OL.h.setSize(W,H);OL.d.setSize(W,H);OL.key=''}
+ OL.mats.bone.uniforms.uRes.value.set(W,H)}
+function olPass(mat,from,to,w,h){mat.uniforms.t.value=from;mat.uniforms.s.value.set(1/w,1/h);OL.quad.children[0].material=mat;renderer.setRenderTarget(to);renderer.render(OL.quad,postCam)}
+function olStart(){if(OL.mats)return;OL.mats=olMats();OL.quad=new THREE.Scene();OL.quad.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),OL.mats.draw))}
+function olDraw(box,fresh){const R=renderer,ac=R.autoClear,[x,y,w,h]=box,W=OL.d.width,H=OL.d.height,p=8;
+ // the passes read up to seven pixels past the edge of the box, so clear that much more than they draw
+ if(fresh){OL.mask.scissor.set((x-p)*2,(y-p)*2,(w+p*2)*2,(h+p*2)*2);R.setRenderTarget(OL.mask);R.autoClear=true;R.render(OL.scene,camera);R.autoClear=false;
+  OL.h.scissor.set(x,Math.max(0,y-p),w,h+p*2);olPass(OL.mats.across,OL.mask.texture,OL.h,W,H);OL.d.scissor.set(x,y,w,h);olPass(OL.mats.down,OL.h.texture,OL.d,W,H)}
+ R.autoClear=false;const c=R.getDrawingBufferSize(_olS);R.setScissor(x,y,w,h);R.setScissorTest(true);olPass(OL.mats.draw,OL.d.texture,null,c.x,c.y);R.setScissorTest(false);R.autoClear=ac}
+const _olS=new THREE.Vector2();
+// make the drawing recipes soon after the map opens, one a frame and out of sight, so that the first tap doesn't wait for them
+function olWarm(){if(OL.warm<0||++OL.n<90||OL.n%3)return;olStart();olTargets();const M=OL.mats,L=[[M.flat],[M.flat,1],[M.bone,1],[M.line.oh],[M.across],[M.down],[M.draw]],q=L[OL.warm++];if(!q){OL.warm=-1;return}
+ const s=new THREE.Scene(),g=new THREE.BufferGeometry();g.own=true;for(const[k,n]of[['position',3],['normal',3],['ctr',3],['arm',3],['end',3],['side',1],['aI',4]])g.setAttribute(k,new THREE.Float32BufferAttribute(new Float32Array(3*n),n));
+ const m=q[1]?new THREE.InstancedMesh(g,q[0],1):new THREE.Mesh(g,q[0]);m.frustumCulled=false;s.add(m);if(q[0].uniforms.t)q[0].uniforms.t.value=OL.d.texture;OL.mask.scissor.set(0,0,1,1);renderer.setRenderTarget(OL.mask);renderer.render(s,camera);renderer.setRenderTarget(null);g.dispose();if(m.dispose)m.dispose()}
+function outline(){if(NOGL||!OL.on)return;const s=selected;if(!s){if(OL.sel){olClear();OL.sel=null;OL.key=''}olWarm();return}
+ if(s.group&&!state.f[s.t])return;
+ olStart();olTargets();const key=olKey(s);let fresh=false;if(s!==OL.sel||key!==OL.key){OL.sel=s;OL.key=key;olShapes(s);fresh=true}
+ const E=camera.matrixWorld.elements,F=camera.projectionMatrix.elements,C=OL.cam;for(let i=0;i<16;i++){const a=Math.fround(E[i]),b=Math.fround(F[i]);if(C[i]!==a||C[16+i]!==b){C[i]=a;C[16+i]=b;fresh=true}}
+ if(OL.slim!==U_SLIM.value){OL.slim=U_SLIM.value;fresh=true}if(OL.live&&state.flow)fresh=true;
+ if(fresh){if(OL.dot||OL.live){const u=olAt(s).distanceTo(camera.position)*U_PIX.value;if(OL.live)olTurbines(u);
+   const r=10*(1-smooth01(((s.r||s.foot||.6)/u-9)/16));OL.dot.visible=r>.5;OL.dot.matrix.compose(olAt(s),camera.quaternion,new THREE.Vector3(r*u,r*u,1))}
+  OL.box=olBox(s)}
+ if(OL.box){olDraw(OL.box,fresh);OL.drawn++}}
+const smooth01=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
 function buildSite(s){
  let x,z,sc;if(s.x0!==undefined){x=s.x0;z=s.z0;sc=s.sc0}else[x,z,sc]=siteSpot(s);s.sc=sc;
  s.x=x;s.z=z;
@@ -2919,7 +3072,7 @@ function siteKit(land,solids){
   async bake(){
    // make the shapes that were only noted down (see `later`), in their order
    later=false;const asked=list.splice(0);
-   for(const e of asked){if(e[0]){list.push(e);continue}const a=list.length;e[1]();for(const m of e.turns)for(let i=a;i<list.length;i++)list[i][0].applyMatrix4(m);if(performance.now()>=STEP.end)await stepRest()}
+   for(const e of asked){if(e[0]){list.push(e);continue}const a=list.length;e[1]();if(e.small)for(let i=a;i<list.length;i++)list[i][3]=1;for(const m of e.turns)for(let i=a;i<list.length;i++)list[i][0].applyMatrix4(m);if(performance.now()>=STEP.end)await stepRest()}
    // Keep shared vertices within each part. Separate parts retain their own
    // normals, colours and paint finishes even where their edges coincide.
    let n=0,indices=0;
@@ -2929,17 +3082,20 @@ function siteKit(land,solids){
    }
    const Index=n<65536?Uint16Array:Uint32Array,ix=new Index(indices);
    const pos=new Float32Array(n*3),nor=new Float32Array(n*3),col=new Uint8Array(n*3),kind=new Uint8Array(n);// finishes go up to 6 in steps of 1/40
-   let o=0,next=0,part=0;
-   for(const[g,c,k]of list){
+   let o=0,next=0,part=0;const main=[];
+   for(const[g,c,k,small]of list){
+    const from=next;
     if(!(++part&7))await stepRest();
     const p=g.attributes.position.array,m=g.attributes.normal.array,cnt=p.length/3;
     const tint=.985+.03*siteRnd(next*.01);
     // only the shapes within reach of this part (190) can shade it
-    let by=solids;
-    if(k>=0&&k<4){let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9,y0=1e9;for(let i=0;i<p.length;i+=3){if(p[i]<x0)x0=p[i];if(p[i]>x1)x1=p[i];if(p[i+1]<y0)y0=p[i+1];if(p[i+2]<z0)z0=p[i+2];if(p[i+2]>z1)z1=p[i+2]}
-     by=solids.filter(([bx,bz,w,d,h])=>{const dx=Math.max(bx-w/2-x1,x0-bx-w/2,0),dz=Math.max(bz-d/2-z1,z0-bz-d/2,0),dy=Math.max(y0-h,0);return dx*dx+dy*dy+dz*dz<=190.01**2})}
+    let by=solids,big=false;
+    if(k>=0){let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9,y0=1e9,y1=-1e9;for(let i=0;i<p.length;i+=3){if(p[i]<x0)x0=p[i];if(p[i]>x1)x1=p[i];if(p[i+1]<y0)y0=p[i+1];if(p[i+1]>y1)y1=p[i+1];if(p[i+2]<z0)z0=p[i+2];if(p[i+2]>z1)z1=p[i+2]}
+     big=!small&&olMain((x1-x0)/1e3,(y1-y0)/1e3,(z1-z0)/1e3,y1/1e3);
+     if(k<4)by=solids.filter(([bx,bz,w,d,h])=>{const dx=Math.max(bx-w/2-x1,x0-bx-w/2,0),dz=Math.max(bz-d/2-z1,z0-bz-d/2,0),dy=Math.max(y0-h,0);return dx*dx+dy*dy+dz*dz<=190.01**2})}
     if(g.index){for(const index of g.index.array)ix[next++]=o+index}
     else{for(let i=0;i<cnt;i++)ix[next++]=o+i}
+    if(big){if(main[main.length-1]===from)main[main.length-1]=next;else main.push(from,next)}
     pos.set(p,o*3);nor.set(m,o*3);kind.fill(Math.round(40*Math.max(0,k)),o,o+cnt);
     for(let i=0;i<cnt;i++){const j=i*3,x=p[j],y=p[j+1],z=p[j+2],nx=m[j],ny=m[j+1],nz=m[j+2];let a=1;
      if(k===-1)a=.76+.3*Math.max(-.6,ny);
@@ -2950,11 +3106,12 @@ function siteKit(land,solids){
      col[base+1]=Math.min(255,shade*c.g);
      col[base+2]=Math.min(255,shade*c.b)}
     o+=cnt}
-   const G=new T.BufferGeometry();G.setIndex(new T.BufferAttribute(ix,1));G.setAttribute('position',new T.BufferAttribute(pos,3));G.setAttribute('normal',new T.BufferAttribute(nor,3));G.setAttribute('color',new T.BufferAttribute(col,3,true));G.setAttribute('kind',new T.BufferAttribute(kind,1));return G},
+   const G=new T.BufferGeometry();G.setIndex(new T.BufferAttribute(ix,1));G.setAttribute('position',new T.BufferAttribute(pos,3));G.setAttribute('normal',new T.BufferAttribute(nor,3));G.setAttribute('color',new T.BufferAttribute(col,3,true));G.setAttribute('kind',new T.BufferAttribute(kind,1));G.userData.main=main;return G},
   bakeGlow(){const p=[],k=[];for(const[a,b]of glow){for(const v of a)p.push(v);for(const v of b)k.push(v)}const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(p,3));G.setAttribute('color',new T.Float32BufferAttribute(k,3));return G}
  };
  // a station has thousands of shapes, so asking for one only notes it down; bake() makes them a few at a time. These therefore return nothing
- let later=true;for(const n of['block','wall','bar','duct','tube','rod','pipe','ring','rail','barrel','panes','person','car','fence','lorry','willow','hedge','tree','bush']){const f=K[n];K[n]=(...a)=>{if(!later)return f(...a);const e=[null,()=>f(...a)];e.turns=[];list.push(e)}}
+ const SMALL=new Set(['rod','pipe','ring','rail','person','car','fence','lorry','willow','hedge','tree','bush']);// too slight for the outline round a selected station (outline.js)
+ let later=true;for(const n of['block','wall','bar','duct','tube','rod','pipe','ring','rail','barrel','panes','person','car','fence','lorry','willow','hedge','tree','bush']){const f=K[n];K[n]=(...a)=>{if(!later)return f(...a);const e=[null,()=>f(...a)];e.turns=[];e.small=SMALL.has(n);list.push(e)}}
  return K;
 }
 
@@ -4782,7 +4939,7 @@ function windChip(){const b=$('wpanelBtn');if(!b)return;const w=windNational();
   b.setAttribute('aria-label',`Wind: ${mph} mph from the ${d}${w.live?', live average':', from the weather preset'}. Open the wind panel`)}
  if(!$('wpanel').hidden)windPanel()}
 function windCard(s){const w=windAt(s.x,s.z);if(!w)return'';const mph=Math.round(w.ws*MPH),f=clamp((s.out||0)/(s.mw||1),0,1);
- return`<div class="kv"><span>Local wind${w.live?'':' (preset)'}</span><b>${mph} mph from the ${COMPASS_AB[dirIdx(w.from)]}</b></div><p class="mute">${s.status==='build'&&!s.out?'Not yet generating.':f<.01?'Turbines parked: not generating right now.':`Turbines face into the wind and turn at a speed set by this farm’s output (${gw_('loadfactor',(f*100).toFixed(0)+'% of capacity')}).`}</p>`}
+ return`<div class="kv"><span>Local wind${w.live?'':' (preset)'}</span><b>${mph} mph from the ${COMPASS_AB[dirIdx(w.from)]}</b></div><p class="mute">${s.status==='build'&&!s.out?'Not yet generating.':f<.01?`Turbines parked: not generating ${isPast()?'at this time':'right now'}.`:`Turbines face into the wind and turn at a speed set by this farm’s output (${gw_('loadfactor',(f*100).toFixed(0)+'% of capacity')}).`}</p>`}
 function windPanel(){const w=windNational(),F=windFarms(),el=$('windBody');
  const farms=`<div class="kv"><span>Wind farms · ${readingTime()}</span><b>${gw(F.o)} GW</b></div><div class="kv"><span>Share of their capacity</span><b>${F.c?(F.o/F.c*100).toFixed(0):0}%</b></div>`;
  if(!w){el.innerHTML=`<p class="note">Waiting for live wind readings from Open-Meteo. If they can’t be reached, choose a weather preset in Time &amp; weather.</p>${farms}`;return}
@@ -4813,7 +4970,7 @@ function batMats(){const B=new THREE.MeshBasicMaterial({color:0xffffff,toneMappe
   ins:toy(0x9b6b4b,{roughness:.5,envMapIntensity:.2}),wire:SM.dark,build:SM.conc,roof:SM.roof,win:SM.win,led:B}}
 function batBuild(G){for(const m of BATS.meshes){scene.remove(m);m.dispose()}BATS.meshes=[];BATS.led=null;const mats=BATS.mats||(BATS.mats=batMats()),M=new THREE.Matrix4(),T=new THREE.Matrix4(),v=state.f.bat!==0;
  for(const k of['mod','sub']){const S=BATS.slots.filter(x=>x.k===k);if(!S.length)continue;
-  for(const[mk,g]of G[k]){const m=new THREE.InstancedMesh(g,mats[mk]||SM.clad,S.length);m.frustumCulled=false;m.visible=v;
+  for(const[mk,g]of G[k]){const m=new THREE.InstancedMesh(g,mats[mk]||SM.clad,S.length);m.frustumCulled=false;m.visible=v;m.userData.of={k:mk,S};
    if(mk!=='led'){m.castShadow=mk!=='gravel';m.receiveShadow=true}
    S.forEach((x,i)=>{x.g.updateMatrixWorld(true);T.makeTranslation(x.lx,.031,x.lz).multiply(M.makeScale(x.sc,x.sc,x.sc));m.setMatrixAt(i,M.multiplyMatrices(x.g.matrixWorld,T))});
    if(mk==='led'){BATS.led=m;BATS.ledSlots=S;S.forEach((x,i)=>m.setColorAt(i,new THREE.Color(0x4a545c)))}
@@ -4836,7 +4993,7 @@ function batNational(){if(state.scen==='live'){if(!R.bat)return null;return R.ba
 function batStat(){const n=batNational();if(n==null)return'';const a=Math.abs(n);
  return`<div title="${state.scen==='live'?`Net output of ${R.bat.n} battery units listed by Elexon`:'Battery sites on the map, illustrative'}"><b>${gw(a)} GW</b>${a<50?'batteries idle':n>0?'batteries discharging':'batteries charging'}</div>`}
 function batCard(s){const f=(s.out||0)/(s.mw||1);
- return`<p class="mute">${Math.abs(f)<.02?'Idle right now.':f>0?'Sending stored power to the grid: the light strips pulse amber.':'Storing power from the grid: the light strips glow steady green.'} Batteries charge when power is plentiful, such as on windy or sunny spells and overnight, and send it back when demand is high, usually for an hour or two at full power.</p>`}
+ return`<p class="mute">${Math.abs(f)<.02?isPast()?'Idle at this time.':'Idle right now.':f>0?'Sending stored power to the grid: the light strips pulse amber.':'Storing power from the grid: the light strips glow steady green.'} Batteries charge when power is plentiful, such as on windy or sunny spells and overnight, and send it back when demand is high, usually for an hour or two at full power.</p>`}
 /* ---------- live imports and exports: stats button, panel with every link, 24-hour chart, live country labels ---------- */
 const IMEX={h:null,st:'idle',at:0,lbl:[]};
 const icSites=()=>SITES.filter(s=>s.t==='ic');
@@ -4876,7 +5033,7 @@ function icPanel(){const el=$('icBody');if(!el||$('icpanel').hidden||!R.byType)r
  for(const s of S)by[s.country]=(by[s.country]||0)+(s.out||0);
  const from=Object.keys(by).filter(k=>by[k]>=20).sort((a,b)=>by[b]-by[a]),to=Object.keys(by).filter(k=>by[k]<=-20).sort((a,b)=>by[a]-by[b]);
  const list=(a,f)=>a.map(k=>`${esc(k)} ${gw(Math.abs(by[k]))} GW`).join(', ');
- const when=live?(VIEW?'at '+ukTime(VIEW.at):'right now'):'in this what-if';
+ const when=live?(isPast()?'at '+dataAt():'right now'):'in this what-if';
  const rows=S.slice().sort((a,b)=>(b.out||0)-(a.out||0)).map(s=>{const v=s.out||0,f=clamp(Math.abs(v)/s.mw,0,1),w=(f*50).toFixed(1);
   return`<li><span class="icn">${esc(s.name)}<small>${esc(s.country)} · ${gw(s.mw)} GW cable</small></span><span class="icbar" aria-hidden="true"><i class="${v<0?'ex':'im'}" style="${v<0?'right:50%':'left:50%'};width:${w}%"></i></span><b>${Math.abs(v)<20?'Idle':`${gw(Math.abs(v))} GW ${v>0?'in':'out'}`}<small>${Math.round(f*100)}% of capacity</small></b></li>`}).join('');
  el.innerHTML=`<div class="wtop"><div><p class="wbig">${gw(Math.abs(net))} <small>GW</small></p><p class="wsub">${Math.abs(net)<20?'Imports and exports balance':net>0?`Britain is importing ${when}`:`Britain is exporting ${when}`}${net>=20?`, about ${Math.round(net/dem*100)}% of the power in use`:''}.</p></div></div>
@@ -5104,7 +5261,9 @@ const tGW=mw=>`${gw(Math.abs(mw))} GW`;
 const cnt=mw=>`<b><span class="cnt" aria-hidden="true" data-v="${(Math.abs(mw)/1000).toFixed(1)}">${gw(Math.abs(mw))}</span><span aria-hidden="true"> GW</span><span class="vh">${tGW(mw)}</span></b>`;
 const tGen=()=>{const bt=R.byType||{};return order.reduce((a,k)=>a+Math.max(0,bt[k]||0),0)||1};
 const tPct=mw=>Math.round(Math.max(0,mw)/tGen()*100);
-const tWhen=()=>state.scen==='live'?(VIEW?`at ${ukTime(VIEW.at)}`:'right now'):'in this what-if';
+// " now" after a figure, or nothing when the figures are from earlier or made up
+const orNow=()=>state.scen==='live'&&!isPast()?' now':'';
+const tWhen=()=>state.scen==='live'?(isPast()?`at ${dataAt()}`:'right now'):'in this what-if';
 const tWhenC=()=>{const w=tWhen();return w[0].toUpperCase()+w.slice(1)};
 const tTop=t=>SITES.filter(s=>s.t===t&&s.status!=='build'&&s.status!=='closed').sort((a,b)=>(Math.abs(b.out||0)-Math.abs(a.out||0))||(b.mw-a.mw))[0];
 const tSite=n=>SITES.find(s=>s.name===n);
@@ -5126,7 +5285,7 @@ function vFreq(k=0){const f=TOUR.freq,test=k>0,v=test?TOUR.sim??50:f?f.v:50,a=cl
 const KETTLE='<path d="M7 9h13l2 13H5z"/><path d="M20 11c4 0 5 5 1 8" fill="none" stroke-width="2.2"/><path d="M9 9V7a4.5 4.5 0 0 1 9 0v2" fill="none" stroke-width="2"/><path d="M6 12 1 9"/>';
 function vKettles(){const M=tMix(),n=M.map(m=>({...m,q:m.p*10,f:Math.floor(m.p*10)}));let left=10-n.reduce((a,m)=>a+m.f,0);
  n.slice().sort((a,b)=>(b.q-b.f)-(a.q-a.f)).forEach(m=>{if(left>0){m.f++;left--}});const K=n.filter(m=>m.f>0).flatMap(m=>Array(m.f).fill(m));
- return`<div class="tvis tket" role="img" aria-label="Of every 10 kettles boiled now: ${n.filter(m=>m.f).map(m=>`${m.f} ${m.n.toLowerCase()}`).join(', ')}">${K.map((m,i)=>`<svg viewBox="0 0 26 26" style="--k:${i}"><g fill="${m.c}" stroke="${m.c}">${KETTLE}</g></svg>`).join('')}</div>
+ return`<div class="tvis tket" role="img" aria-label="Of every 10 kettles boiled${orNow()}: ${n.filter(m=>m.f).map(m=>`${m.f} ${m.n.toLowerCase()}`).join(', ')}">${K.map((m,i)=>`<svg viewBox="0 0 26 26" style="--k:${i}"><g fill="${m.c}" stroke="${m.c}">${KETTLE}</g></svg>`).join('')}</div>
   <ul class="tkey">${n.filter(m=>m.f).map(m=>`<li><svg viewBox="0 0 26 26" width="16" height="16" aria-hidden="true"><g fill="${m.c}" stroke="${m.c}">${KETTLE}</g></svg>${m.n} ${Math.round(m.p*100)}%</li>`).join('')}</ul>`}
 
 /* ---------- lines lit up on the map ---------- */
@@ -5232,7 +5391,7 @@ const srcName=k=>k==='ic'?'power from abroad':SRCS[k][0].toLowerCase(),capF=t=>t
 const tEst=s=>/stimate/.test(TV_SRC(s))?' (our estimate)':'';
 const tTopK=()=>{const m=tMix().find(m=>m.k!=='oth');return m?m.k:'gas'};
 // the biggest pins in words, for anyone who can't see their size
-const srcVh=k=>{const L=SITES.filter(s=>s.status!=='build'&&s.status!=='closed'&&(k==='wind'?s.t==='off'||s.t==='on':s.t===k)&&(s.out||0)>=100).sort((a,b)=>b.out-a.out).slice(0,3);return L.length?`<span class="vh"> The biggest now: ${tList(L.map(s=>`${esc(s.name)}, ${tGW(s.out)}`))}.</span>`:''};
+const srcVh=k=>{const L=SITES.filter(s=>s.status!=='build'&&s.status!=='closed'&&(k==='wind'?s.t==='off'||s.t==='on':s.t===k)&&(s.out||0)>=100).sort((a,b)=>b.out-a.out).slice(0,3);return L.length?`<span class="vh"> The biggest${orNow()}: ${tList(L.map(s=>`${esc(s.name)}, ${tGW(s.out)}`))}.</span>`:''};
 const srcTop=k=>{const L=SITES.filter(s=>s.status!=='build'&&s.status!=='closed'&&(k==='wind'?s.t==='off'||s.t==='on':s.t===k)).sort((a,b)=>(b.out||0)-(a.out||0));return L[0]};
 // a big station of that kind near the visitor's town, so both fit in a close view, but not right beside it, so the glowing pin doesn't sit on top of it
 const srcFar=k=>{const[x,z]=tourTo(),L=SITES.filter(s=>s.status!=='build'&&s.status!=='closed'&&(s.out||0)>100&&(k==='wind'?s.t==='off'||s.t==='on':s.t===k)).sort((a,b)=>b.out-a.out);const d=s=>Math.hypot(s.x-x,s.z-z);return L.find(s=>d(s)>7&&d(s)<20)||L.filter(s=>d(s)>7).sort((a,b)=>d(a)-d(b))[0]||L[0]||srcTop(k)};
@@ -5282,7 +5441,7 @@ const TOUR_STEPS=[
    {t:()=>`It’s on. So what’s boiling it? Tap the source you think is making the most electricity ${tWhen()}.`,v:()=>srcBtns('guess'),at:ketAt,go:null,ask:null}]},
  {h:'It comes from everywhere',camK:'flow',streams:true,fill:true,low:()=>tTight()?288:350,g:['power','grid'],
   B:[{at:()=>{const[x,z]=tourTo();return[x,Math.max(0,groundY(x,z)),z]},
-    hd:()=>{const k=tTopK(),g=TOUR.guess&&TOUR.guess!=='none'?TOUR.guess:null,w=tWhen(),n=srcName(k);return`<img src="${srcImg(k)}" alt="">${g===k?`You’re right: it’s ${n} ${w}`:g?`Not quite: it’s ${n} ${w}`:`It’s mostly ${n} ${w}`.replace('mostly ',srcP(k)>50?'mostly ':'')}`},
+    hd:()=>{const k=tTopK(),g=TOUR.guess&&TOUR.guess!=='none'?TOUR.guess:null,/* earlier figures: the step before gave the time, and the date too would make a phone's card scroll */p=isPast(),w=p?'':' '+tWhen(),n=srcName(k);return`<img src="${srcImg(k)}" alt="">${g===k?`You’re right: ${p?'it was':'it’s'} ${n}${w}`:g?`Not quite: ${p?'it was':'it’s'} ${n}${w}`:`${p?'It was':'It’s'} mostly ${n}${w}`.replace('mostly ',srcP(k)>50?'mostly ':'')}`},
     t:()=>{const{k,s}=tPin(),g=TOUR.guess&&TOUR.guess!=='none'&&TOUR.guess!==k?TOUR.guess:null,of=tNI()?'Britain’s':'our';
      return`${g?`${capF(srcName(g))} is making ${srcP(g)?`${srcP(g)}%`:'almost nothing'}. `:''}${capF(srcName(k))} is making the most: ${g?`${srcP(k)}%`:`${srcP(k)}% of ${of} electricity`}.</p><p>The moving lights are electricity from every source, heading for ${TOUR.town&&!tNI()?`<b>${esc(tTown())}</b>`:'the example street'}. It’s a picture, not a route${tNI()?`. ${esc(tTown())} is on a separate grid, shared with Ireland, which this map can’t show live`:`: it all joins one shared grid, so your kettle gets some of everything`}.${tTight()?'':`</p><p>The glowing pin is <b>${esc(s.name)}</b>, ${s.cl?`a group of ${k==='sol'?'solar':'wind'} farms`:SRC_ONE[k]}.`}`},v:vFlow,
     tags:()=>{const[x,z]=tourTo(),t=TOUR.town&&!tNI()?tTown():'Example street';return[{t,g:t,on:1,at:[[x,Math.max(0,groundY(x,z)),z]]}]},
@@ -5579,7 +5738,7 @@ function gUI(){$('gpopX').onclick=()=>gClose(true);
 function tourFact(p){const el=$('tourFact'),o=p&&(p.site||p.node||p.line||p.city);let t='';
  const amt=v=>v>=1000?`${gw(v)} GW`:`${fmt(v)} MW`;
  if(o&&p.site){const out=o.out||0,kind=o.sub==='ps'?'pumped storage':o.t==='ic'?`cable to ${o.country}`:KIND[o.t].toLowerCase();
-  const now=o.status==='build'?'still being built':o.status==='closed'?'closed':Math.abs(out)<1?'idle now':o.t==='ic'?`${out>0?'bringing in':'sending out'} ${amt(Math.abs(out))} now`:out<0?`${o.t==='bat'?'charging with':'pumping uphill with'} ${amt(-out)} now`:`${o.t==='bat'?'sending out':'making'} ${amt(out)} now`;
+  const now=o.status==='build'?'still being built':o.status==='closed'?'closed':Math.abs(out)<1?'idle'+orNow():o.t==='ic'?`${out>0?'bringing in':'sending out'} ${amt(Math.abs(out))}${orNow()}`:out<0?`${o.t==='bat'?'charging with':'pumping uphill with'} ${amt(-out)}${orNow()}`:`${o.t==='bat'?'sending out':'making'} ${amt(out)}${orNow()}`;
   t=`<b>${esc(o.name)}</b>: ${esc(kind)}, ${now}.`}
  else if(o&&p.line)t=`<b>${esc(o.name||`${o.a.name} to ${o.b.name}`)}</b>: ${o.planned?'a link being built':`carrying about ${amt(Math.abs(o.flow))} (estimated)`}.`;
  else if(o&&p.node)t=`<b>${esc(o.name)}</b>: a substation, where lines meet.`;
@@ -6019,7 +6178,7 @@ function buildCities(){const H=[],T=[];
    const rot=grid+(rnd()<.8?0:Math.PI/2)+(rnd()-.5)*.15;
    if(w>=1.5&&i<n*.22){const h=Z*(.5+rnd()*.6*Math.min(w/3,1.6))*.55;T.push([px,t.top,pz,Z*(.17+rnd()*.05),h,Z*(.15+rnd()*.04),rot])}
    else{const hw=Z*(.14+rnd()*.06),h=Z*(.22+rnd()*.12)*.6;H.push([px,t.top,pz,hw,h,Z*(.13+rnd()*.04),rot,i])}}
-  occ(x,z,r0+sp*.8*Math.sqrt(n)+.2*Z);c.x=x;c.z=z;c.top=Math.max(groundY(x,z)+(.55+Math.min(w,4)*.3)*Z,y0+.5*R/.5)}
+  occ(x,z,r0+sp*.8*Math.sqrt(n)+.2*Z);c.x=x;c.z=z;c.r=r0+sp*.8*Math.sqrt(n);c.top=Math.max(groundY(x,z)+(.55+Math.min(w,4)*.3)*Z,y0+.5*R/.5)}
  finishPlazas();
  const gable=new THREE.ExtrudeGeometry(new THREE.Shape([new THREE.Vector2(-.58,0),new THREE.Vector2(.58,0),new THREE.Vector2(0,.5)]),{depth:1.1,bevelEnabled:false}).translate(0,0,-.55);
  const I=(g,mt,n,sh=true)=>{const im=new THREE.InstancedMesh(g,mt,n);im.castShadow=sh;im.receiveShadow=true;scene.add(im);return im};
@@ -6817,7 +6976,7 @@ function joinStart(s,n){const near=L=>L.reduce((b,p)=>Math.hypot(p[0]-n.x,p[1]-n
 function joinGantry(s,x,z,yaw){const y=Math.max(groundY(x,z),s.group.position.y+.02),P=[],k=SIZE.sub;
  for(const u of[-.13,.13])P.push(new THREE.BoxGeometry(.018,.3,.018).translate(u,.14,0),new THREE.BoxGeometry(.03,.02,.03).translate(u,.01,0));
  P.push(new THREE.BoxGeometry(.3,.018,.018).translate(0,.29,0),new THREE.BoxGeometry(.28,.008,.008).translate(0,.25,0));
- const g=merge(P);s.group.updateMatrixWorld(true);const o=mesh(g,SM.steel,0,0,0);o.position.copy(s.group.worldToLocal(new THREE.Vector3(x,y,z)));o.rotation.y=yaw-s.group.rotation.y;o.scale.setScalar(k);s.group.add(o);
+ const g=merge(P);s.group.updateMatrixWorld(true);const o=mesh(g,SM.steel,0,0,0);o.position.copy(s.group.worldToLocal(new THREE.Vector3(x,y,z)));o.rotation.y=yaw-s.group.rotation.y;o.scale.setScalar(k);o.name='gantry';s.group.add(o);
  JOIN_Y.set(jKey(x,z),y+SUB_H)}
 function joinSites(){for(const s of SITES){if(s.parts||s.status==='closed')continue;const n=NI[s.n],[x,z]=joinStart(s,n),own={site:s,join:1};
  if(JOIN_OH.has(s.t)){joinGantry(s,x,z,Math.atan2(n.x-x,n.z-z));s.parts=route([[x,z],[n.x,n.z]],'oh',.03,2,own);s.parts.forEach(p=>p.col.setHex(0xfff0c8))}
@@ -6949,11 +7108,15 @@ async function fetchLive(){
  const q=k=>last[k]?+last[k].quantity:null;let units=null;try{units=await fetchUnits(now)}catch(e){}
  return{at,fuel,off:q('Wind Offshore'),on:q('Wind Onshore'),solar:q('Solar'),solarAt:last.Solar?.startTime||null,units,unitsAt:units?now.toISOString():null,src:'Elexon BMRS',fetched:now.toISOString()}}
 // each mapped unit's output now: its physical notification (declared plan) unless a National Grid instruction (BOALF acceptance) is in force
-async function fetchUnits(now){const ids=[...new Set(Object.values(BMU).flat())],iso=d=>d.toISOString().slice(0,16)+'Z',win=`from=${iso(new Date(+now-60e3))}&to=${iso(new Date(+now+60e3))}`;
- const get=ds=>Promise.all([...Array(Math.ceil(ids.length/70))].map((_,i)=>fetch(`${API}/datasets/${ds}/stream?${win}&${ids.slice(i*70,i*70+70).map(u=>'bmUnit='+encodeURIComponent(u)).join('&')}`,giveUp()).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}))).then(a=>a.flat());
- const[pn,bo]=await Promise.all([get('PN'),get('BOALF').catch(()=>[])]),t=+now,at=r=>{const a=Date.parse(r.timeFrom),b=Date.parse(r.timeTo);return t>=a&&t<=b?r.levelFrom+(r.levelTo-r.levelFrom)*(b>a?(t-a)/(b-a):0):null};
+// Elexon returns the instructions that START inside the time asked for, not all those in force, so look back further than any lasts (the longest found was 88 minutes)
+const ORDERS_BACK=2*36e5;
+// which of two instructions is the later: by the time it was accepted, then by its number (small enough to stay an exact number)
+const orderKey=r=>Date.parse(r.acceptanceTime||0)*1e3+(+r.acceptanceNumber||0)%1e6;
+async function fetchUnits(now){const ids=[...new Set(Object.values(BMU).flat())],iso=d=>d.toISOString().slice(0,16)+'Z';
+ const get=(ds,back)=>{const win=`from=${iso(new Date(+now-back))}&to=${iso(new Date(+now+60e3))}`;return Promise.all([...Array(Math.ceil(ids.length/70))].map((_,i)=>fetch(`${API}/datasets/${ds}/stream?${win}&${ids.slice(i*70,i*70+70).map(u=>'bmUnit='+encodeURIComponent(u)).join('&')}`,giveUp()).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}))).then(a=>a.flat())};
+ const[pn,bo]=await Promise.all([get('PN',60e3),get('BOALF',ORDERS_BACK).catch(()=>[])]),t=+now,at=r=>{const a=Date.parse(r.timeFrom),b=Date.parse(r.timeTo);return t>=a&&t<=b?r.levelFrom+(r.levelTo-r.levelFrom)*(b>a?(t-a)/(b-a):0):null};
  const U={},acc={};for(const r of pn){const v=at(r);if(v!=null)U[r.bmUnit]=v}
- for(const r of bo){const v=at(r);if(v==null)continue;const k=Date.parse(r.acceptanceTime||0)*1e6+(+r.acceptanceNumber||0);if(!(r.bmUnit in acc)||k>acc[r.bmUnit]){acc[r.bmUnit]=k;U[r.bmUnit]=v}}
+ for(const r of bo){const v=at(r);if(v==null)continue;const k=orderKey(r);if(!(r.bmUnit in acc)||k>acc[r.bmUnit]){acc[r.bmUnit]=k;U[r.bmUnit]=v}}
  if(Object.keys(U).length<20)throw new Error('too few units');for(const k in U)U[k]=Math.round(U[k]);return U}
 function liveDispatch(){
  const L=VIEW||LIVE,F=L.fuel,SOL=solarEst(L),g=k=>+F[k]||0;
@@ -6986,9 +7149,14 @@ function liveDispatch(){
  state.demand=Math.round(R.demand/500)/2;
 }
 const ukTime=(iso,date)=>new Date(iso).toLocaleString('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',...(date?{day:'numeric',month:'short'}:{})});
+// Are the figures on the map from an earlier time? Either a replay, or saved ones an hour old or more. Then nothing may say "now"
+const isPast=()=>state.scen==='live'&&!!(VIEW||LIVE&&(Date.now()-new Date(LIVE.at))/6e4>=60);
+// 14:30, or 14:30 on 28 December when it isn't today
+const dataAt=()=>{const at=(VIEW||LIVE).at,D=t=>new Date(t).toLocaleDateString('en-GB',{timeZone:'Europe/London',day:'numeric',month:'long'});return ukTime(at)+(VIEW||D(at)===D(Date.now())?'':' on '+D(at))};
+const asOf=w=>isPast()?`${w} at ${dataAt()}`:w+' now';
 // the top card's one live sentence: "At 21:15, wind is supplying 37% of Britain's power."
 function headline(top,pc){const s=`<b>${top}</b>`,tail=` ${pc}% of Britain’s power.`;if(state.scen!=='live')return`${esc(SCEN[state.scen].label)}: ${s} supplies${tail}`;
- const at=(VIEW||LIVE).at,today=new Date(at).toDateString()===new Date().toDateString(),old=VIEW||(Date.now()-new Date(at))/6e4>=60;
+ const at=(VIEW||LIVE).at,today=new Date(at).toDateString()===new Date().toDateString(),old=isPast();
  return`${today?`At ${ukTime(at)}`:`On ${new Date(at).toLocaleDateString('en-GB',{timeZone:'Europe/London',day:'numeric',month:'long'})} at ${ukTime(at)}`}, ${s} ${old?'was':'is'} supplying${tail}`}
 // the line under it only appears when there's something to say: a replay, or figures that aren't live
 function liveStatus(){const el=$('live');if(state.scen!=='live'){el.hidden=true;$('liveDot').className='';return}el.hidden=false;
@@ -7030,7 +7198,7 @@ function histFuel(rows,t0,t1){const step=3e5,N=Math.floor((t1-t0)/step)+1,f={};
 function histWS(rows){const ws={off:[],on:[],solar:[]},K={'Wind Offshore':'off','Wind Onshore':'on','Solar':'solar'};
  for(const r of rows||[]){const k=K[r.psrType];if(k)ws[k].push([Date.parse(r.startTime)+9e5,+r.quantity])}
  for(const k in ws)ws[k].sort((a,b)=>a[0]-b[0]);return ws}
-function histUnits(pn,bo,t0,n,step){const by={},add=(r,k)=>{const u=by[r.bmUnit]||(by[r.bmUnit]={p:[],b:[]});u[k].push([Date.parse(r.timeFrom),Date.parse(r.timeTo),r.levelFrom,r.levelTo,Date.parse(r.acceptanceTime||0)*1e6+(+r.acceptanceNumber||0)])};
+function histUnits(pn,bo,t0,n,step){const by={},add=(r,k)=>{const u=by[r.bmUnit]||(by[r.bmUnit]={p:[],b:[]});u[k].push([Date.parse(r.timeFrom),Date.parse(r.timeTo),r.levelFrom,r.levelTo,orderKey(r)])};
  for(const r of pn)add(r,'p');for(const r of bo)add(r,'b');
  const lv=(s,t)=>t>=s[0]&&t<=s[1]?s[2]+(s[3]-s[2])*(s[1]>s[0]?(t-s[0])/(s[1]-s[0]):0):null,ids=Object.keys(by),v=[];
  for(let i=0;i<n;i++){const t=t0+i*step,row=[];for(const id of ids){const U=by[id];let x=null,kk=-1;
@@ -7045,9 +7213,10 @@ async function fetchHist(onNat){const j=r=>{if(!r.ok)throw new Error('HTTP '+r.s
  const F=histFuel(fi,t0,t1);if(F.n<12)throw new Error('no history');
  const H={t0,step:F.step,f:F.f,n:F.n,ws:histWS(ws),u:null};onNat(H);
  // unit-level history (a few MB): physical notifications plus National Grid acceptances, sampled every 5 minutes
- try{const ids=[...new Set(Object.values(BMU).flat())],win=`from=${iso(t0)}&to=${iso(t1+3e5)}`;
-  const get=ds=>Promise.all([...Array(Math.ceil(ids.length/70))].map((_,i)=>fetch(`${API}/datasets/${ds}/stream?${win}&${ids.slice(i*70,i*70+70).map(u=>'bmUnit='+encodeURIComponent(u)).join('&')}`).then(j))).then(a=>a.flat());
-  const[pn,bo]=await Promise.all([get('PN'),get('BOALF').catch(()=>[])]);H.u=histUnits(pn,bo,t0,H.n,H.step)}catch(e){}
+ // (instructions from before the day began can still be in force when it starts)
+ try{const ids=[...new Set(Object.values(BMU).flat())];
+  const get=(ds,back=0)=>Promise.all([...Array(Math.ceil(ids.length/70))].map((_,i)=>fetch(`${API}/datasets/${ds}/stream?from=${iso(t0-back)}&to=${iso(t1+3e5)}&${ids.slice(i*70,i*70+70).map(u=>'bmUnit='+encodeURIComponent(u)).join('&')}`).then(j))).then(a=>a.flat());
+  const[pn,bo]=await Promise.all([get('PN'),get('BOALF',ORDERS_BACK).catch(()=>[])]);H.u=histUnits(pn,bo,t0,H.n,H.step)}catch(e){}
  return H}
 // the map's data at history step i, in the same shape as a live snapshot
 function frameAt(H,i){i=clamp(i,0,H.n-1);const t=H.t0+i*H.step,fuel={};for(const k in H.f)fuel[k]=H.f[k][i];
@@ -7346,7 +7515,7 @@ function buildTV(){$('tvClose').onclick=()=>tvOpen(false);$('tvMenu').onclick=()
 /* ---------- 2D lite map: a flat top-down map on a plain canvas, for slower devices; the 3D renderer pauses while it's on ---------- */
 const LITE={on:false,cv:null,cx:null,land:null,V:{x:-1,z:-6,s:8},dirty:true,last:0,drawn:0,ptr:new Map(),drag:null,moved:0,asked:false};
 let LITE_PREF=false;try{LITE_PREF=localStorage.getItem('gbmap.lite')==='1';LITE.asked=localStorage.getItem('gbmap.liteAsked')==='1'}catch(e){}
-const LITE_KV={400:3,275:2,HVDC:3};
+const LITE_EDGE='rgba(33,26,8,.72)',LITE_KV={400:3,275:2,HVDC:3};
 // land and sea, painted once from the height grid
 function liteLand(){if(LITE.land)return LITE.land;const c=document.createElement('canvas');c.width=HW;c.height=HH;const x=c.getContext('2d'),im=x.createImageData(HW,HH),d=im.data;
  const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),SEA0=[126,190,214],SEA1=[184,226,238],SAND=[233,224,192],L0=[205,226,163],L1=[170,200,128],L2=[164,150,118],L3=[226,222,212];
@@ -7362,7 +7531,7 @@ function liteClamp(){const V=LITE.V;V.s=clamp(V.s,3,90);V.x=clamp(V.x,-45,45);V.
 // every visible cable or line part, with its owner, colour, width and flow direction
 function liteParts(){const out=[];
  for(const l of lines)for(const p of l.parts){if(!p.vis||!p.xz)continue;out.push({p,own:{line:l},w:LITE_KV[l.kv]||2,dir:l.flow>=0?1:-1,load:l.planned?0:Math.min(1,Math.abs(l.flow)/l.rating),planned:l.planned,sel:selected===l})}
- for(const c of cables){const s=c.site;if(!state.f[s.t])continue;for(const p of s.parts){if(!p.vis||!p.xz)continue;const sg=s.t==='ic'||s.t==='bat'||s.sub==='ps',f=sg?(s.out||0):Math.max(0,s.out||0);out.push({p,own:{site:s},w:1.5,dir:sg&&f<0?-1:1,load:Math.min(1,Math.abs(f)/(s.mw||1)),sel:selected===s})}}
+ for(const c of cables){const s=c.site;if(!state.f[s.t])continue;for(const p of s.parts){if(!p.vis||!p.xz)continue;const sg=s.t==='ic'||s.t==='bat'||s.sub==='ps',f=sg?(s.out||0):Math.max(0,s.out||0);out.push({p,own:{site:s},w:1.5,dir:sg&&f<0?-1:1,load:Math.min(1,Math.abs(f)/(s.mw||1)),sel:selected===s&&s.t==='ic'})}}
  return out}
 function liteDraw(dt){LITE.labels=[];LITE.blocks=tourOpen()?[]:mapObstacles();
  const cv=LITE.cv,x=LITE.cx,dpr=Math.min(devicePixelRatio,2),W=cv.clientWidth,H=cv.clientHeight;
@@ -7376,7 +7545,9 @@ function liteDraw(dt){LITE.labels=[];LITE.blocks=tourOpen()?[]:mapObstacles();
  const P=liteParts(),anim=state.flow&&!wxReduce,zw=clamp(Math.sqrt(V.s/8),.8,2.2);x.lineCap=x.lineJoin='round';
  for(const q of P){q.pts=(q.p.jc?[q.p.jc,...q.p.xz]:q.p.xz).map(([a,b])=>liteS(a,b))}
  const path=q=>{x.beginPath();q.pts.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b))};
- for(const q of P){path(q);x.strokeStyle=q.sel?'#ffcf3a':'rgba(30,40,40,.55)';x.lineWidth=q.w*zw+(q.sel?5:2);x.setLineDash([]);x.stroke()}
+ for(const q of P){path(q);x.strokeStyle='rgba(30,40,40,.55)';x.lineWidth=q.w*zw+2;x.setLineDash([]);x.stroke()}
+ // whatever is selected has the 3D map's outline: gold, clear of the shape, with a dark edge
+ for(const[c,w]of[[LITE_EDGE,9],['#ffcf3a',6.4],['rgba(30,40,40,.8)',2.4]])for(const q of P)if(q.sel){path(q);x.strokeStyle=c;x.lineWidth=q.w*zw+w;x.stroke()}
  // the journey's lit lines: the chosen ones glow, the rest fade back; they pulse together in "Keep the lights on"
  const lit=TOUR.i>=0&&FX.cur.glow?GLOWS[FX.cur.glow.split('|')[0]]():null,pul=lit&&TOUR_STEPS[TOUR.i].freq?.45+.55*GLOW.p.value:1;
  for(const q of P){const c=lit&&!q.planned?q.own.line?lit(q.own.line):q.own.site.t==='ic'&&(FX.cur.glow==='net'||FX.cur.glow==='ics')?tBeat().ctry&&q.own.site.country===(TOUR.cty||ctryTop())?'#ffffff':CABLE_PINK:FX.cur.glow.startsWith('route')&&q.own.site===RIDE.site?srcCol(RIDE.k):null:null;if(c&&tBeat().hl&&q.own.line===(TOUR.ln||lnTop())){path(q);x.globalAlpha=1;x.strokeStyle='#17303a';x.lineWidth=q.w*zw+9;x.setLineDash([]);x.stroke();x.strokeStyle='#ffffff';x.lineWidth=q.w*zw+5;x.stroke();continue}path(q);x.globalAlpha=lit?c?pul:.3:1;x.strokeStyle=c||(q.planned?'#9aa4a8':'#'+q.p.col.getHexString());x.lineWidth=q.w*zw+(c?2:0);x.setLineDash(q.planned||(q.p.style!=='oh'&&!c)?[6,4]:[]);x.stroke()}
@@ -7394,9 +7565,12 @@ function liteDraw(dt){LITE.labels=[];LITE.blocks=tourOpen()?[]:mapObstacles();
  for(const s of S){const[a,b]=liteS(s.x,s.z),r=liteR(s);if(a<-r||b<-r||a>W+r||b>H+r)continue;const T=TYPES[s.t],off=s.status==='closed'||s.status==='build',f=off?0:clamp(Math.abs(s.out||0)/(s.mw||1),0,1);
   x.beginPath();x.arc(a,b,r,0,6.283);x.fillStyle=off?'rgba(255,255,255,.55)':'#fffdf6';x.fill();
   if(f>.005){x.beginPath();x.moveTo(a,b);x.arc(a,b,r,-Math.PI/2,-Math.PI/2+f*6.283);x.closePath();x.fillStyle=T.c;x.fill()}
-  x.beginPath();x.arc(a,b,r,0,6.283);x.lineWidth=selected===s?3.5:1.6;x.strokeStyle=selected===s?'#ffcf3a':off?'#8a8f96':'rgba(30,40,40,.75)';if(off)x.setLineDash([3,2]);x.stroke();x.setLineDash([])}
+  x.beginPath();x.arc(a,b,r,0,6.283);x.lineWidth=1.6;x.strokeStyle=off?'#8a8f96':'rgba(30,40,40,.75)';if(off)x.setLineDash([3,2]);x.stroke();x.setLineDash([])}
  if(V.s>=14){x.font='600 11.5px Fredoka,Nunito,system-ui,sans-serif';const min=V.s>=30?0:V.s>=20?400:900;for(const s of S){if(s.mw<min||s.cl)continue;const[a,b]=liteS(s.x,s.z),r=liteR(s);if(a<0||b<0||a>W||b>H)continue;liteText(s.name,a+r+4,b,'#2d3a3a',2*r+8)}}
- if(selected&&selected.ci){const[a,b]=liteS(selected.x,selected.z);x.beginPath();x.arc(a,b,7,0,6.283);x.strokeStyle='#ffcf3a';x.lineWidth=3;x.stroke()}
+ // towns, substations and searched places have little or nothing of their own here, so the ring stands round the spot
+ if(selected&&selected.x!==undefined&&!(selected.t&&!state.f[selected.t])){const[a,b]=liteS(selected.x,selected.z),r=selected.group?liteR(selected)+3:9;
+  if(nodeList.includes(selected)){x.beginPath();x.arc(a,b,3,0,6.283);x.fillStyle='#2d3a3a';x.fill()}
+  for(const[c,w]of[[LITE_EDGE,5.4],['#ffcf3a',2.8]]){x.beginPath();x.arc(a,b,r,0,6.283);x.strokeStyle=c;x.lineWidth=w;x.stroke()}}
  if(TOUR.i>=0)liteScene(x,W,H);
  LITE.dirty=false;LITE.drawn=performance.now()}
 // the journey's pins and streams of light, drawn flat
@@ -7474,7 +7648,7 @@ function buildLite(){const cv=LITE.cv=$('lite');LITE.cx=cv.getContext('2d');
 
 /* ---------- labels: few, zoom-aware, never overlapping ---------- */
 const labelsEl=$('labels'),labels=[];
-const APPVER='0.20.0';   // the release number, shown in the menu and About; matches CHANGELOG.md
+const APPVER='0.20.1';   // the release number, shown in the menu and About; matches CHANGELOG.md
 let LBLF=null,FOGX=0;   // when set (by the journey), decides which labels show
 function addLabel(text,cls,pos,prio,show){const el=document.createElement('div');el.className='lb '+cls;el.textContent=text;labelsEl.appendChild(el);const L={el,pos,prio,show,vis:false,w:0,h:0,text,cls};labels.push(L);return L}
 const v3=new THREE.Vector3(),placed=[];
@@ -7548,20 +7722,28 @@ function pickNear(cx,cy,r,near,plots){let best=null,bd=near;
  for(const h of hits){const s=h.userData.site;if(s?!state.f[s.t]||plots&&s.x0===undefined:plots)continue;h.getWorldPosition(_pn);_pn.y+=s?.2:.1;_pn.project(camera);if(_pn.z>1)continue;
   const d=Math.hypot((_pn.x+1)/2*r.width+r.left-cx,(1-_pn.y)/2*r.height+r.top-cy);if(d<bd){bd=d;best=h.userData}}
  return best}
+// a station's tap area is a round column over its whole plot, which can cover the substation next door. A tap on the substation's own yard
+// is meant for the substation, unless one of the station's buildings stands in front of it. From far off a yard is a speck, so this waits until it's a fair size
+const _pr=new THREE.Ray(),_pm=new THREE.Matrix4(),_pb=new THREE.Box3();
+function subUnder(hs){for(const h of hs){const n=h.object.userData.node;if(!n)continue;const o=ray.ray.origin,d=ray.ray.direction,t=(n.y+.05-o.y)/d.y;
+  if(!(t>0)||Math.hypot(o.x+d.x*t-n.x,o.z+d.z*t-n.z)>.36*SIZE.sub||.68*SIZE.sub/(h.distance*U_PIX.value)<24)continue;
+  if(hs.some(q=>{const s=q.object.userData.site,L=s&&s.x0!==undefined&&siteLayout(s,s.sc);if(!L)return false;_pr.copy(ray.ray).applyMatrix4(_pm.copy(s.group.matrixWorld).invert());const w=(L.round||L.w/2)*.92,e=(L.round||L.d/2)*.92,p=_pr.intersectBox(_pb.set(_pn.set(-w,0,-e),_pq.set(w,.45*(s.top-s.group.position.y),e)),_pp);
+   return p&&p.applyMatrix4(s.group.matrixWorld).distanceTo(o)<t}))continue;return h.object.userData}return null}
+const _pq=new THREE.Vector3(),_pp=new THREE.Vector3();
 function pick(cx,cy,near=8){const r=canvas.getBoundingClientRect();mouse.set((cx-r.left)/r.width*2-1,-(cy-r.top)/r.height*2+1);ray.setFromCamera(mouse,camera);
  const hs=ray.intersectObjects(hits.filter(h=>{const s=h.userData.site;return s?!!state.f[s.t]:true}),false);
  // wind and solar farms cover a wide area: a station standing in one comes first when the tap is close to it
- if(hs.length){const u=hs[0].object.userData;return u.site&&u.site.x0===undefined&&pickNear(cx,cy,r,near,true)||u}
+ if(hs.length){const u=subUnder(hs)||hs[0].object.userData;return u.site&&u.site.x0===undefined&&pickNear(cx,cy,r,near,true)||u}
  const nr=pickNear(cx,cy,r,near);if(nr)return nr;
  const ls=ray.intersectObjects(lineHits.filter(h=>h.visible),false);return ls.length?ls[0].object.userData:ciPick()}
-const selRing=new THREE.Mesh(new THREE.RingGeometry(.9,1,48),new THREE.MeshBasicMaterial({color:0xffcf3a,side:THREE.DoubleSide,depthTest:false}));selRing.rotation.x=-Math.PI/2;selRing.visible=false;selRing.renderOrder=5;scene.add(selRing);
+// the height that a selected thing is aimed at. What marks it is the outline (outline.js)
+const selY=s=>(s.group?s.group.position.y:s.y??groundY(s.x,s.z))+.14;
 let down=null;
 canvas.addEventListener('pointerdown',e=>{down=[e.clientX,e.clientY];if(!rideSkip())tween=null});
 canvas.addEventListener('pointerup',e=>{if(!down)return;const moved=Math.hypot(e.clientX-down[0],e.clientY-down[1]);down=null;if(moved>6||tourTap(e.clientX,e.clientY))return;adaptiveTap(e)||select(pick(e.clientX,e.clientY,e.pointerType==='mouse'?8:24))});
 canvas.addEventListener('dblclick',e=>{const p=pick(e.clientX,e.clientY);const o=p&&(p.site||p.node);if(o)flyTo(o.x,o.z,15)});
 let lastMove=0;canvas.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons)return;const now=performance.now();if(now-lastMove<60&&!$('pinToggle').checked)return;lastMove=now;const p=pinChoices(e.clientX,e.clientY,false)[0]?.data||pick(e.clientX,e.clientY);hovered=p?(p.site||p.node||p.line||p.city):null;canvas.style.cursor=p?'pointer':''});
 function select(p){if(!tourOpen()){closeEnergy();setReading(false);if(!p)leaveSite()}if(TOUR.i>=0&&(mob()||innerHeight<=500)){tourFact(p);p=null}selected=p?(p.site||p.node||p.line||p.city||p.region):null;
- if(selected&&selected.x!==undefined){selRing.visible=true;const r=(selected.foot||.8)+.25;selRing.scale.set(r,r,r);selRing.position.set(selected.x,(selected.group?selected.group.position.y:(selected.y??groundY(selected.x,selected.z)))+.14,selected.z)}else selRing.visible=false;
  if(selected&&!$('rp').hidden&&!tourOpen())rpStop();
  $('card').setAttribute('aria-live','polite');renderCard();if(p)fitSelection()}
 function expandReplay(){keyOrigin=null;select(null);$('rpRange').focus()}
@@ -7573,7 +7755,7 @@ document.addEventListener('keydown',e=>{
 },true);
 const stName={build:'Under construction',part:'Partly operating, still commissioning',closed:'Closed'};
 // what to say for a working station whose output rounds to nothing. Cables and batteries have words of their own
-const offNow=s=>['ic','bat'].includes(s.t)||['closed','build'].includes(s.status)||fmt(s.out||0)!=='0'?'':state.scen!=='live'?'Not running (simulated)':VIEW?'Not running at this time':'Not running right now';
+const offNow=s=>['ic','bat'].includes(s.t)||['closed','build'].includes(s.status)||fmt(s.out||0)!=='0'?'':state.scen!=='live'?'Not running (simulated)':isPast()?'Not running at this time':'Not running right now';
 const modeName={oh:'Overhead line',ug:'Underground cable',dc:'Subsea HVDC link'};
 // a word that opens its glossary entry in a small pop-out
 const gw_=(k,t)=>`<button type="button" class="gw" data-g="${k}" aria-haspopup="dialog">${esc(t)}</button>`;
@@ -7583,7 +7765,7 @@ function renderCard(){const c=$('card'),b=$('cardBody');if(!selected){c.hidden=t
   let outTxt=`${fmt(out)} MW`;if(S_.t==='ic')outTxt=out>=0?`${fmt(out)} MW importing`:`${fmt(-out)} MW exporting`;outTxt=offNow(S_)||outTxt;if(S_.sub==='ps'&&out<0)outTxt=`${fmt(-out)} MW pumping uphill`;if(S_.t==='bat')outTxt=Math.abs(out)<1?'Idle':out>0?`${fmt(out)} MW discharging`:`${fmt(-out)} MW charging`;
   h=`<div class="ct" style="--c:${T.c}"><i></i>${S_.sub==='ps'?gw_('pumped',sub):S_.t==='ic'?gw_('interconnector','Interconnector')+esc(` to ${S_.country}`):S_.t==='bat'?gw_('battery',sub):esc(sub)}</div><h2>${esc(S_.name)}</h2>
   <div class="kv"><span>${gw_('capacity','Capacity')}</span><b>${fmt(cap)} MW</b></div>
-  <div class="kv"><span>${VIEW?'Output at '+ukTime(VIEW.at):'Output now'}</span><b>${S_.status==='closed'||S_.status==='build'?'None':outTxt}</b></div>
+  <div class="kv"><span>${asOf('Output')}</span><b>${S_.status==='closed'||S_.status==='build'?'None':outTxt}</b></div>
   <div class="meter" style="--c:${T.c}"><i style="width:${pct.toFixed(0)}%"></i></div>${out>=20&&S_.status!=='closed'&&S_.status!=='build'?`<div class="kv" title="Based on a typical home using 2,500 kWh a year (Ofgem)"><span>Average use of</span><b>about ${homes(out)} homes</b></div>`:''}
   ${S_.status?`<div class="kv"><span>Status</span><b>${stName[S_.status]}</b></div>`:''}
   ${HOWL[S_.t]&&S_.status!=='closed'?`<p><b>How it works:</b> ${S_.sub==='ps'?HOWL.ps:HOWL[S_.t]}</p>`:''}${S_.split?`<p><b>Capacity of each:</b> ${S_.split.map(([n,v])=>`${esc(n)} ${fmt(v)} MW`).join(', ')}.</p>`:''}${S_.t==='off'||S_.t==='on'?windCard(S_):''}${S_.note?`<p>${esc(S_.note)}</p>`:''}${S_.t==='bat'?batCard(S_):''}${S_.cl?'<p class="mute">A regional cluster of many sites, shown as one.</p>':''}
@@ -7592,7 +7774,7 @@ function renderCard(){const c=$('card'),b=$('cardBody');if(!selected){c.hidden=t
  else if(S_.kv!==undefined){const f=Math.abs(S_.flow),from=S_.flow>=0?S_.a:S_.b,to=S_.flow>=0?S_.b:S_.a,ld=f/S_.rating*100;
   h=`<div class="ct" style="--c:#${new THREE.Color(STYLE[S_.mode==='dc'?'ss':S_.mode].c).getHexString()}"><i></i>${S_.kv==='HVDC'?gw_('hvdc','High-voltage DC link')+', subsea':`${gw_('voltage',S_.kv+' kV')} ${S_.mode==='ug'?'underground cable':'overhead line'}`}</div><h2>${esc(S_.name||S_.a.name+' – '+S_.b.name)}</h2>
   ${S_.planned?'<p>Under construction: a subsea cable to carry Scottish power to the north of England.</p>':`
-  <div class="kv"><span>Flow now</span><b>${fmt(f)} MW</b></div>
+  <div class="kv"><span>${asOf('Flow')}</span><b>${fmt(f)} MW</b></div>
   <div class="kv"><span>Direction</span><b>${esc(from.name)} → ${esc(to.name)}</b></div>
   <div class="meter" style="--c:#${loadColor(f/S_.rating,new THREE.Color()).getHexString()}"><i style="width:${Math.min(100,ld).toFixed(0)}%"></i></div>
   <div class="kv"><span>Loading</span><b>${ld.toFixed(0)}% of ${fmt(S_.rating)} MW</b></div>`}
@@ -7603,7 +7785,7 @@ function renderCard(){const c=$('card'),b=$('cardBody');if(!selected){c.hidden=t
   <div class="kv"><span>Net</span><b>${net>=0?'Exports '+fmt(net):'Draws '+fmt(-net)} MW</b></div>
   <p class="mute">Lines to ${lines.filter(l=>l.a===S_||l.b===S_).map(l=>esc((l.a===S_?l.b:l.a).name)).join(', ')}</p>`}
  else if(CITIES.includes(S_)){const c_=S_;h=`<div class="ct" style="--c:#f2c14e"><i></i>Demand centre</div><h2>${esc(c_[0])}</h2>
-  <div class="kv"><span>Demand now (approx.)</span><b>${fmt(c_.mw)} MW</b></div><div class="kv"><span>Share of GB demand</span><b>${(c_.mw/R.demand*100).toFixed(1)}%</b></div><p class="mute">Supplied from ${esc(NI[c_.node].name)} substation.</p>${feedHtml(c_.x,c_.z)}`}
+  <div class="kv"><span>${asOf('Demand')} (approx.)</span><b>${fmt(c_.mw)} MW</b></div><div class="kv"><span>Share of GB demand</span><b>${(c_.mw/R.demand*100).toFixed(1)}%</b></div><p class="mute">Supplied from ${esc(NI[c_.node].name)} substation.</p>${feedHtml(c_.x,c_.z)}`}
  else if(S_.place)h=placeCard_(S_);
  b.innerHTML=h;cardDeco()}
 
@@ -8442,6 +8624,8 @@ function guardMenu(e,t0,at){
 function adaptiveTap(e){
  const items=pinChoices(e.clientX,e.clientY,e.pointerType!=='mouse');
  if(!items.length)return false;
+ // a tap on a substation's own yard, clear of the painted pins, is for the substation
+ if(!LITE.on&&!groups.some(g=>pinDistance(g,e.clientX,e.clientY)<=g.size/2+4)&&pick(e.clientX,e.clientY,0)?.node)return false;
  openPins(items);
  if(items.length>1)guardMenu(e,performance.now(),items[0].at);
  return true;
@@ -8729,7 +8913,7 @@ function fitReplaySite(){
  const top=$('hud').getBoundingClientRect().bottom,bottom=side?bar.top:card.getBoundingClientRect().top;
  const mid=side?bar.left+bar.width/2:innerWidth/2;
  if(bottom<=top)return;
- const height=line?2:selRing.position.y;
+ const height=line?2:selY(selected);
  const [x,y]=tXY([s.x,height,s.z]);
  const margin=Math.min(48,(bottom-top)/2);
  const fitsX=side?Math.abs(x-mid)<=Math.max(24,bar.width/2-104):x>=20&&x<=innerWidth-20;
@@ -8742,7 +8926,7 @@ function fitReplaySite(){
   return;
  }
  // Translate the camera and target equally. Intersect the desired screen ray
- // with the plane of the selection ring so that angle and zoom stay fixed.
+ // with the level of the selection so that angle and zoom stay fixed.
  const ray=new THREE.Raycaster();
  ray.setFromCamera({x:2*mid/innerWidth-1,y:1-2*aim/innerHeight},camera);
  const hit=ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),-height),new THREE.Vector3());
@@ -9022,12 +9206,6 @@ function start(data){
   const kzm=(keys['+']||keys['=']?1:0)-(keys['-']||keys['_']?1:0);if(kzm){const off=camera.position.clone().sub(controls.target),d=clamp(off.length()*(1-kzm*1.3*dt),controls.minDistance,controls.maxDistance);camera.position.copy(controls.target).add(off.setLength(d))}
   const before=controls.target.clone();controls.target.x=clamp(controls.target.x,-40,40);controls.target.z=clamp(controls.target.z,-75,65);camera.position.add(controls.target.clone().sub(before));
   camLimits(dt);controls.update();
-  // A selection ring drawn through a close model can obscure the entire site.
-  if(selected&&selected.x!==undefined){
-   const maxRadius=Math.min(innerWidth,innerHeight)*.22;
-   const unitsPerPixel=camera.position.distanceTo(selRing.position)*2*Math.tan(camera.fov*Math.PI/360)/innerHeight;
-   selRing.visible=TOUR.i>=0||selRing.scale.x<maxRadius*unitsPerPixel;
-  }
   const zoom=camera.position.distanceTo(controls.target);pylons.mesh.visible=!!state.lf.oh&&zoom<90;
   const anim=state.flow&&!reduce;
   if(anim){for(const l of lines){if(l.planned)continue;const f=l.flow/l.rating,v=Math.abs(l.flow)>5?Math.sign(f)*(.15+1.4*Math.min(Math.abs(f),1.3))*dt:0;for(const p of l.parts)p.off+=v}
@@ -9038,7 +9216,7 @@ function start(data){
   if(selected&&selected.kv!==undefined){const L=selected;lineLbl.el.textContent=`${fmt(Math.abs(L.flow))} MW`;lineLbl.w=0;lineLbl.pos.set((L.a.x+L.b.x)/2,2,(L.a.z+L.b.z)/2)}
   skyTick();zoomTick();if(CEL.on&&performance.now()-CEL.t>1e3){CEL.t=performance.now();celFlag()}
   if(LP.on&&performance.now()-LP.t>1e3){LP.t=performance.now();lpFlat(true)}
-  glide();if(CEL.on)celRender();else drawMap();
+  glide();if(CEL.on)celRender();else drawMap();outline();
   updateLabels()});
 }
 const hotApi=window.claude?.hot;

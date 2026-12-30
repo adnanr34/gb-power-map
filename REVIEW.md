@@ -26,7 +26,7 @@ The owner signed off and authorised publication. The review compared the homepag
 
 | Check | Evidence and action |
 | --- | --- |
-| Selected object | Close-up ring can disappear and lines lack a persistent mark. Verify item 116 across model swaps, blades, routes, styles, keyboard and 2D. |
+| Selected object | Built in v0.20.1 with its own checks (`outline.js`); see the [changelog](CHANGELOG.md). Recheck on the v1.0 candidate. |
 | Data trust | Reproduce the saved-data wording risk in [Journey and station status](DATA_SOURCES.md). Check source time, GB coverage, modelled paths, estimates and late recovery. Resolve confirmed misleading claims before v1.0. |
 | Historical risks | Recheck a substation beside a station and landscape shadow costs. Earlier reports alone cannot establish a current fault. Verify long names, enlarged text, rotation and replay. |
 | Performance | Retain the published thresholds. Record exact peak memory and normal and slowed first-zoom timings. The current suite covers these, but the release summary lacks the raw final values. |

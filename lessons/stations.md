@@ -74,3 +74,6 @@ Read this before changing a station, its ground, the size of things, or the line
 - Heavy work on every other frame judders even when the average is fine. Look at the heaviest frames as well as the average.
 - Pins that merge are placed first and named after. Choose which place leads once the group is complete, or a line can lead a pin that holds a station.
 - Station objects already use `parts` for their 3D pieces. Look for a name in the code before adding a new property to `data.js` (the paired capacities are `split`).
+- The outline (`outline.js`) copies the shapes of whatever is selected. A new kind of thing on the map needs a branch in `olShapes`, and `outline.js works` fails if it has none.
+- A slight part of a scripted station (fence, pipe, gantry) must be in `SMALL` in `sitekit.js`, or it makes the outline ragged. In model files, thin and tiny solids are found by how much they hold (`olSolid`).
+- Thin turning blades can't be outlined from their triangles: from far off they're thinner than a pixel and come and go. A line down the middle of each blade is drawn too.

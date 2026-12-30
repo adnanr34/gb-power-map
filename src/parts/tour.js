@@ -16,7 +16,9 @@ const tGW=mw=>`${gw(Math.abs(mw))} GW`;
 const cnt=mw=>`<b><span class="cnt" aria-hidden="true" data-v="${(Math.abs(mw)/1000).toFixed(1)}">${gw(Math.abs(mw))}</span><span aria-hidden="true"> GW</span><span class="vh">${tGW(mw)}</span></b>`;
 const tGen=()=>{const bt=R.byType||{};return order.reduce((a,k)=>a+Math.max(0,bt[k]||0),0)||1};
 const tPct=mw=>Math.round(Math.max(0,mw)/tGen()*100);
-const tWhen=()=>state.scen==='live'?(VIEW?`at ${ukTime(VIEW.at)}`:'right now'):'in this what-if';
+// " now" after a figure, or nothing when the figures are from earlier or made up
+const orNow=()=>state.scen==='live'&&!isPast()?' now':'';
+const tWhen=()=>state.scen==='live'?(isPast()?`at ${dataAt()}`:'right now'):'in this what-if';
 const tWhenC=()=>{const w=tWhen();return w[0].toUpperCase()+w.slice(1)};
 const tTop=t=>SITES.filter(s=>s.t===t&&s.status!=='build'&&s.status!=='closed').sort((a,b)=>(Math.abs(b.out||0)-Math.abs(a.out||0))||(b.mw-a.mw))[0];
 const tSite=n=>SITES.find(s=>s.name===n);
@@ -38,7 +40,7 @@ function vFreq(k=0){const f=TOUR.freq,test=k>0,v=test?TOUR.sim??50:f?f.v:50,a=cl
 const KETTLE='<path d="M7 9h13l2 13H5z"/><path d="M20 11c4 0 5 5 1 8" fill="none" stroke-width="2.2"/><path d="M9 9V7a4.5 4.5 0 0 1 9 0v2" fill="none" stroke-width="2"/><path d="M6 12 1 9"/>';
 function vKettles(){const M=tMix(),n=M.map(m=>({...m,q:m.p*10,f:Math.floor(m.p*10)}));let left=10-n.reduce((a,m)=>a+m.f,0);
  n.slice().sort((a,b)=>(b.q-b.f)-(a.q-a.f)).forEach(m=>{if(left>0){m.f++;left--}});const K=n.filter(m=>m.f>0).flatMap(m=>Array(m.f).fill(m));
- return`<div class="tvis tket" role="img" aria-label="Of every 10 kettles boiled now: ${n.filter(m=>m.f).map(m=>`${m.f} ${m.n.toLowerCase()}`).join(', ')}">${K.map((m,i)=>`<svg viewBox="0 0 26 26" style="--k:${i}"><g fill="${m.c}" stroke="${m.c}">${KETTLE}</g></svg>`).join('')}</div>
+ return`<div class="tvis tket" role="img" aria-label="Of every 10 kettles boiled${orNow()}: ${n.filter(m=>m.f).map(m=>`${m.f} ${m.n.toLowerCase()}`).join(', ')}">${K.map((m,i)=>`<svg viewBox="0 0 26 26" style="--k:${i}"><g fill="${m.c}" stroke="${m.c}">${KETTLE}</g></svg>`).join('')}</div>
   <ul class="tkey">${n.filter(m=>m.f).map(m=>`<li><svg viewBox="0 0 26 26" width="16" height="16" aria-hidden="true"><g fill="${m.c}" stroke="${m.c}">${KETTLE}</g></svg>${m.n} ${Math.round(m.p*100)}%</li>`).join('')}</ul>`}
 
 /* ---------- lines lit up on the map ---------- */
@@ -144,7 +146,7 @@ const srcName=k=>k==='ic'?'power from abroad':SRCS[k][0].toLowerCase(),capF=t=>t
 const tEst=s=>/stimate/.test(TV_SRC(s))?' (our estimate)':'';
 const tTopK=()=>{const m=tMix().find(m=>m.k!=='oth');return m?m.k:'gas'};
 // the biggest pins in words, for anyone who can't see their size
-const srcVh=k=>{const L=SITES.filter(s=>s.status!=='build'&&s.status!=='closed'&&(k==='wind'?s.t==='off'||s.t==='on':s.t===k)&&(s.out||0)>=100).sort((a,b)=>b.out-a.out).slice(0,3);return L.length?`<span class="vh"> The biggest now: ${tList(L.map(s=>`${esc(s.name)}, ${tGW(s.out)}`))}.</span>`:''};
+const srcVh=k=>{const L=SITES.filter(s=>s.status!=='build'&&s.status!=='closed'&&(k==='wind'?s.t==='off'||s.t==='on':s.t===k)&&(s.out||0)>=100).sort((a,b)=>b.out-a.out).slice(0,3);return L.length?`<span class="vh"> The biggest${orNow()}: ${tList(L.map(s=>`${esc(s.name)}, ${tGW(s.out)}`))}.</span>`:''};
 const srcTop=k=>{const L=SITES.filter(s=>s.status!=='build'&&s.status!=='closed'&&(k==='wind'?s.t==='off'||s.t==='on':s.t===k)).sort((a,b)=>(b.out||0)-(a.out||0));return L[0]};
 // a big station of that kind near the visitor's town, so both fit in a close view, but not right beside it, so the glowing pin doesn't sit on top of it
 const srcFar=k=>{const[x,z]=tourTo(),L=SITES.filter(s=>s.status!=='build'&&s.status!=='closed'&&(s.out||0)>100&&(k==='wind'?s.t==='off'||s.t==='on':s.t===k)).sort((a,b)=>b.out-a.out);const d=s=>Math.hypot(s.x-x,s.z-z);return L.find(s=>d(s)>7&&d(s)<20)||L.filter(s=>d(s)>7).sort((a,b)=>d(a)-d(b))[0]||L[0]||srcTop(k)};
@@ -194,7 +196,7 @@ const TOUR_STEPS=[
    {t:()=>`It’s on. So what’s boiling it? Tap the source you think is making the most electricity ${tWhen()}.`,v:()=>srcBtns('guess'),at:ketAt,go:null,ask:null}]},
  {h:'It comes from everywhere',camK:'flow',streams:true,fill:true,low:()=>tTight()?288:350,g:['power','grid'],
   B:[{at:()=>{const[x,z]=tourTo();return[x,Math.max(0,groundY(x,z)),z]},
-    hd:()=>{const k=tTopK(),g=TOUR.guess&&TOUR.guess!=='none'?TOUR.guess:null,w=tWhen(),n=srcName(k);return`<img src="${srcImg(k)}" alt="">${g===k?`You’re right: it’s ${n} ${w}`:g?`Not quite: it’s ${n} ${w}`:`It’s mostly ${n} ${w}`.replace('mostly ',srcP(k)>50?'mostly ':'')}`},
+    hd:()=>{const k=tTopK(),g=TOUR.guess&&TOUR.guess!=='none'?TOUR.guess:null,/* earlier figures: the step before gave the time, and the date too would make a phone's card scroll */p=isPast(),w=p?'':' '+tWhen(),n=srcName(k);return`<img src="${srcImg(k)}" alt="">${g===k?`You’re right: ${p?'it was':'it’s'} ${n}${w}`:g?`Not quite: ${p?'it was':'it’s'} ${n}${w}`:`${p?'It was':'It’s'} mostly ${n}${w}`.replace('mostly ',srcP(k)>50?'mostly ':'')}`},
     t:()=>{const{k,s}=tPin(),g=TOUR.guess&&TOUR.guess!=='none'&&TOUR.guess!==k?TOUR.guess:null,of=tNI()?'Britain’s':'our';
      return`${g?`${capF(srcName(g))} is making ${srcP(g)?`${srcP(g)}%`:'almost nothing'}. `:''}${capF(srcName(k))} is making the most: ${g?`${srcP(k)}%`:`${srcP(k)}% of ${of} electricity`}.</p><p>The moving lights are electricity from every source, heading for ${TOUR.town&&!tNI()?`<b>${esc(tTown())}</b>`:'the example street'}. It’s a picture, not a route${tNI()?`. ${esc(tTown())} is on a separate grid, shared with Ireland, which this map can’t show live`:`: it all joins one shared grid, so your kettle gets some of everything`}.${tTight()?'':`</p><p>The glowing pin is <b>${esc(s.name)}</b>, ${s.cl?`a group of ${k==='sol'?'solar':'wind'} farms`:SRC_ONE[k]}.`}`},v:vFlow,
     tags:()=>{const[x,z]=tourTo(),t=TOUR.town&&!tNI()?tTown():'Example street';return[{t,g:t,on:1,at:[[x,Math.max(0,groundY(x,z)),z]]}]},
@@ -491,7 +493,7 @@ function gUI(){$('gpopX').onclick=()=>gClose(true);
 function tourFact(p){const el=$('tourFact'),o=p&&(p.site||p.node||p.line||p.city);let t='';
  const amt=v=>v>=1000?`${gw(v)} GW`:`${fmt(v)} MW`;
  if(o&&p.site){const out=o.out||0,kind=o.sub==='ps'?'pumped storage':o.t==='ic'?`cable to ${o.country}`:KIND[o.t].toLowerCase();
-  const now=o.status==='build'?'still being built':o.status==='closed'?'closed':Math.abs(out)<1?'idle now':o.t==='ic'?`${out>0?'bringing in':'sending out'} ${amt(Math.abs(out))} now`:out<0?`${o.t==='bat'?'charging with':'pumping uphill with'} ${amt(-out)} now`:`${o.t==='bat'?'sending out':'making'} ${amt(out)} now`;
+  const now=o.status==='build'?'still being built':o.status==='closed'?'closed':Math.abs(out)<1?'idle'+orNow():o.t==='ic'?`${out>0?'bringing in':'sending out'} ${amt(Math.abs(out))}${orNow()}`:out<0?`${o.t==='bat'?'charging with':'pumping uphill with'} ${amt(-out)}${orNow()}`:`${o.t==='bat'?'sending out':'making'} ${amt(out)}${orNow()}`;
   t=`<b>${esc(o.name)}</b>: ${esc(kind)}, ${now}.`}
  else if(o&&p.line)t=`<b>${esc(o.name||`${o.a.name} to ${o.b.name}`)}</b>: ${o.planned?'a link being built':`carrying about ${amt(Math.abs(o.flow))} (estimated)`}.`;
  else if(o&&p.node)t=`<b>${esc(o.name)}</b>: a substation, where lines meet.`;

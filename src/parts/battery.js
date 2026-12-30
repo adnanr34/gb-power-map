@@ -13,7 +13,7 @@ function batMats(){const B=new THREE.MeshBasicMaterial({color:0xffffff,toneMappe
   ins:toy(0x9b6b4b,{roughness:.5,envMapIntensity:.2}),wire:SM.dark,build:SM.conc,roof:SM.roof,win:SM.win,led:B}}
 function batBuild(G){for(const m of BATS.meshes){scene.remove(m);m.dispose()}BATS.meshes=[];BATS.led=null;const mats=BATS.mats||(BATS.mats=batMats()),M=new THREE.Matrix4(),T=new THREE.Matrix4(),v=state.f.bat!==0;
  for(const k of['mod','sub']){const S=BATS.slots.filter(x=>x.k===k);if(!S.length)continue;
-  for(const[mk,g]of G[k]){const m=new THREE.InstancedMesh(g,mats[mk]||SM.clad,S.length);m.frustumCulled=false;m.visible=v;
+  for(const[mk,g]of G[k]){const m=new THREE.InstancedMesh(g,mats[mk]||SM.clad,S.length);m.frustumCulled=false;m.visible=v;m.userData.of={k:mk,S};
    if(mk!=='led'){m.castShadow=mk!=='gravel';m.receiveShadow=true}
    S.forEach((x,i)=>{x.g.updateMatrixWorld(true);T.makeTranslation(x.lx,.031,x.lz).multiply(M.makeScale(x.sc,x.sc,x.sc));m.setMatrixAt(i,M.multiplyMatrices(x.g.matrixWorld,T))});
    if(mk==='led'){BATS.led=m;BATS.ledSlots=S;S.forEach((x,i)=>m.setColorAt(i,new THREE.Color(0x4a545c)))}
@@ -36,4 +36,4 @@ function batNational(){if(state.scen==='live'){if(!R.bat)return null;return R.ba
 function batStat(){const n=batNational();if(n==null)return'';const a=Math.abs(n);
  return`<div title="${state.scen==='live'?`Net output of ${R.bat.n} battery units listed by Elexon`:'Battery sites on the map, illustrative'}"><b>${gw(a)} GW</b>${a<50?'batteries idle':n>0?'batteries discharging':'batteries charging'}</div>`}
 function batCard(s){const f=(s.out||0)/(s.mw||1);
- return`<p class="mute">${Math.abs(f)<.02?'Idle right now.':f>0?'Sending stored power to the grid: the light strips pulse amber.':'Storing power from the grid: the light strips glow steady green.'} Batteries charge when power is plentiful, such as on windy or sunny spells and overnight, and send it back when demand is high, usually for an hour or two at full power.</p>`}
+ return`<p class="mute">${Math.abs(f)<.02?isPast()?'Idle at this time.':'Idle right now.':f>0?'Sending stored power to the grid: the light strips pulse amber.':'Storing power from the grid: the light strips glow steady green.'} Batteries charge when power is plentiful, such as on windy or sunny spells and overnight, and send it back when demand is high, usually for an hour or two at full power.</p>`}

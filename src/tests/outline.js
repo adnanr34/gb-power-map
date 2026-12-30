@@ -1,0 +1,69 @@
+// The gold outline round whatever is selected (parts/outline.js, item 116).
+//   node outline.js works    everything that can be selected gets an outline; it hugs what is really drawn, tints nothing, turns with the blades,
+//                            follows cables along their route, changes with the model, goes when it should and leaves the map's own shapes alone
+//   node outline.js cost     what it adds at phone size: drawing steps, triangles, memory, and the longest pause when something is picked
+// Drawing is done by software here, so times are only good for comparing one version with another.
+const {chromium}=require('playwright');const fs=require('fs');const MODE=process.argv[2]||'works',errs=[];
+let fails=0;const ok=(n,c,x='')=>{if(!c)fails++;console.log(c?'ok  ':'FAIL',n,x)};
+const COUNT=()=>{const g=window.__gl={d:0,t:0},P=WebGL2RenderingContext.prototype;for(const n of['drawElements','drawArrays','drawElementsInstanced','drawArraysInstanced'])P[n]=(f=>function(...a){g.d++;if(a[0]===4)g.t+=(n.startsWith('drawE')?a[1]:a[2])/3*(n.endsWith('Instanced')?a[a.length-1]:1);return f.apply(this,a)})(P[n])};
+async function open(b,o){const p=await(await b.newContext({reducedMotion:'reduce',...o})).newPage();p.on('pageerror',e=>errs.push(e.message));p.on('console',m=>{if(m.type()==='error'&&!/Failed to load|ERR_/.test(m.text()))errs.push(m.text().slice(0,300))});
+ await p.addInitScript(()=>{localStorage.setItem('gbmap.liteAsked','1');localStorage.setItem('gbmap.hint','1')});await p.addInitScript(COUNT);
+ for(const[g,f]of[['three.min.js','build/three.min.js'],['OrbitControls.js','examples/js/controls/OrbitControls.js']])await p.route('**/'+g,r=>r.fulfill({body:fs.readFileSync(__dirname+'/node_modules/three/'+f),contentType:'text/javascript'}));
+ for(const h of['data.elexon.co.uk','api.open-meteo.com','api.carbonintensity.org.uk','raw.githubusercontent.com','fonts.googleapis.com','fonts.gstatic.com'])await p.route('**/'+h+'/**',r=>r.abort());
+ await p.goto('http://127.0.0.1:'+(process.env.PORT||8765)+'/audit.html',{timeout:90000});await p.waitForFunction(()=>!document.getElementById('loading'),null,{timeout:120000});
+ await p.evaluate(()=>{const q=document.getElementById('qMode');q.value='high';q.dispatchEvent(new Event('change'));document.getElementById('wlGo').click();const w=__W();
+  // stop the page's own drawing, and draw when asked: `shot` gives the picture on the screen with the outline, or without it
+  window.hold=()=>w.renderer.setAnimationLoop(null);
+  // run the page without drawing until something is ready (drawing by software would take minutes)
+  window.until=async f=>{const R=w.renderer,r=R.render,t=performance.now();R.render=()=>{};R.setAnimationLoop(w.SMOOTH.loop);while(!f()&&performance.now()-t<60000)await new Promise(r=>setTimeout(r,100));hold();R.render=r};
+  window.shot=on=>{const g=w.renderer.getContext(),W=g.drawingBufferWidth,H=g.drawingBufferHeight,a=new Uint8Array(W*H*4);w.OL.on=on;w.SMOOTH.frame();w.outline();w.OL.on=true;g.readPixels(0,0,W,H,g.RGBA,g.UNSIGNED_BYTE,a);return{a,W,H}};
+  window.look=(x,z,d,y)=>{const c=w.controls;y=y??Math.max(0,w.groundY(x,z));w.camera.near=.1;w.camera.updateProjectionMatrix();w.camera.position.set(x+d*.36,y+d*.62,z+d*.7);w.camera.lookAt(x,y,z);w.camera.updateMatrixWorld(true)};
+  // what the outline changed: how many dots turned gold, how many turned darker, and how many did neither (which would be a tint)
+  window.diff=()=>{const A=shot(false),B=shot(true),g=new Uint8Array(A.W*A.H);let gold=0,dark=0,odd=0;for(let i=0;i<g.length;i++){const k=i*4,a=A.a,b=B.a,m=Math.abs(a[k]-b[k])+Math.abs(a[k+1]-b[k+1])+Math.abs(a[k+2]-b[k+2]);if(m<12)continue;
+    if(b[k]>215&&b[k+1]>165&&b[k+2]<130){gold++;g[i]=1}else if(b[k]+b[k+1]+b[k+2]<=a[k]+a[k+1]+a[k+2]||b[k]-b[k+2]>=a[k]-a[k+2])dark++;else odd++}let lum=0;for(let i=0;i<A.a.length;i+=404)lum+=A.a[i]*404/A.a.length;return{gold,dark,odd,g,lum,W:A.W,H:A.H}}});
+ return p}
+(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
+ if(MODE==='works'){const p=await open(b,{viewport:{width:480,height:400}});await p.waitForFunction(()=>__W().TURB.state==='detailed'&&__W().BATS.state==='detailed',null,{timeout:60000});
+  const r=await p.evaluate(async()=>{hold();const w=__W(),O=w.OL,out=[],_=(()=>{while(O.warm>=0)w.outline()})(),T=(n,c,x)=>out.push([n,!!c,String(x??'')]);let bad=[];
+   const n=()=>O.scene.children.filter(m=>m!==O.dot&&(m.count===undefined||m.count>0)).length,open=o=>{w.select(o);if(w.tw())w.camera.updateMatrixWorld();const s=o.site||o.line||o.node||o.city;if(s.x!==undefined)look(s.x,s.z,9);w.outline();return n()};
+   for(const s of w.SITES)if(!open({site:s}))bad.push(s.name);T('every station, farm and battery site has shapes to outline, closed ones too',!bad.length,bad.join());
+   bad=[];w.lines.forEach((l,i)=>{if(l.parts.length&&!open({line:l}))bad.push(i)});T('every line and cable does',!bad.length,bad.join());
+   bad=[];for(const x of w.nodeList)if(!open({node:x}))bad.push(x.id);T('every substation does',!bad.length,bad.join());
+   bad=[];for(const c of w.CITIES)if(!open({city:Object.assign(c,{foot:1.1,y:w.groundY(c.x,c.z)})}))bad.push(c[0]);T('every town does',!bad.length,bad.join());
+   T('and a place found by searching',open({city:{name:'Somewhere',place:1,x:0,z:0,foot:.7,y:w.groundY(0,0)}}));
+   // what it looks like, by kind and from three distances
+   const S=n=>({site:w.SITES.find(s=>s.name===n)}),K=[['gas',S('Pembroke')],['nuclear',S('Sizewell B')],['biomass',S('Drax')],['hydro',S('Dinorwig')],['closed coal',S('Ratcliffe-on-Soar')],['wind',S('Whitelee')],['offshore wind',S('Triton Knoll')],['solar',{site:w.SITES.find(s=>s.t==='sol')}],['battery',{site:w.SITES.find(s=>s.t==='bat')}],['interconnector',{site:w.SITES.find(s=>s.t==='ic')}],['substation',{node:w.nodeList[5]}],['town',{city:Object.assign(w.CITIES[3],{foot:1.1,y:w.groundY(w.CITIES[3].x,w.CITIES[3].z)})}]];
+   for(const[name,o]of K){const s=o.site||o.node||o.city,v=[];for(const d of[6,35,130]){w.select(o);look(s.x,s.z,d);const q=diff();v.push(q)}
+    T(name+': gold close up, across a region and from the whole country',v.every(q=>q.gold>25),v.map(q=>q.gold).join());T(name+': only a line is drawn, with nothing tinted',v.every(q=>q.odd<=q.gold*.03&&q.dark<q.gold*2.6),v.map(q=>q.gold+'+'+q.dark+'+'+q.odd).join())}
+   // lines: gold beside the drawn route all the way along
+   for(const st of['oh','ug','ss']){const l=w.lines.filter(l=>l.parts.some(p=>p.style===st&&p.vis)).sort((a,b)=>b.len-a.len)[0]||null,p=l?l.parts.find(p=>p.style===st):null;if(!p){const c=w.SITES.find(s=>s.t==='ic');if(!c)continue}
+    const part=p||w.SITES.find(s=>s.t==='ic').parts.find(p=>p.style===st);if(!part)continue;const L=part.xz,m=L[L.length>>1];w.select(l?{line:l}:{site:w.SITES.find(s=>s.t==='ic')});look(m[0],m[1],50);const q=diff();let seen=0,by=0;
+    const A=w.LB().mesh[st].geometry.attributes,V=w.camera.position.clone();for(let i=0;i<A.aI.count;i+=5)if(A.aI.getX(i)===part.id){V.set(A.ctr.getX(i),Math.max(.09,A.ctr.getY(i)),A.ctr.getZ(i)).project(w.camera);const x=Math.round((V.x+1)/2*q.W),y=Math.round((V.y+1)/2*q.H);if(V.z>1||x<9||y<9||x>q.W-10||y>q.H-10)continue;seen++;let hit=0;for(let j=-9;j<=9&&!hit;j++)for(let k=-9;k<=9;k++)if(q.g[(y+j)*q.W+x+k]){hit=1;break}by+=hit}
+    T('the outline follows the drawn route: '+st,seen>5&&by/seen>.97,by+' of '+seen)}
+   // a tap on a substation's yard selects it, even beside a station (its building in front is the only excuse)
+   {const c=w.camera;let ok=0,all=0;const never=[];for(const n of w.nodeList){let k=0;for(let a=0;a<8;a++){const y=w.subY(n);c.position.set(n.x+6.5*Math.cos(a*.785),y+5,n.z+6.5*Math.sin(a*.785));c.lookAt(n.x,y,n.z);c.updateMatrixWorld(true);const u=w.pick(innerWidth/2,innerHeight/2,8);k+=!!u&&u.node===n}all+=8;ok+=k;if(k<4)never.push(n.id)}T('a tap on a substation beside a station selects the substation',ok/all>.93&&!never.length,ok+' of '+all+' '+never)}
+   // blades
+   {const s=w.SITES.find(s=>s.name==='Whitelee');w.select({site:s});look(s.x,s.z,4);w.outline();const M=w.turbMesh.on,same=()=>{const at=[];let i=0;for(const t of M.L){const near=t.near&&M.d;if(!near){if(t.site===s)at.push(i);i++}}const q=O.live.L.find(e=>e[0]===M.s.rotor);return at.length?at.every((k,j)=>[0,1,4,5].every(e=>Math.abs(q[2].instanceMatrix.array[j*16+e]-M.s.rotor.instanceMatrix.array[k*16+e])<1e-6)):true};
+    const a=O.live.L.find(e=>e[0]===M.s.rotor)[2].instanceMatrix.array.slice(0,2).join();w.state.flow=true;s.out=s.mw;w.renderer.setAnimationLoop(w.SMOOTH.loop);const ph=M.L.find(t=>t.site===s).a;M.L.forEach(t=>{if(t.site===s)t.a+=.7});M.placed=false;await new Promise(r=>setTimeout(r,1500));hold();w.outline();
+    T('the blades and their outline turn together',same()&&M.L.find(t=>t.site===s).a!==ph&&a!==O.live.L.find(e=>e[0]===M.s.rotor)[2].instanceMatrix.array.slice(0,2).join())}
+   // put away, and the map's own shapes are as they were
+   {const s=w.SITES.find(s=>s.name==='Sizewell B');w.select(null);w.state.flow=false;look(s.x,s.z,7);w.outline();const a=shot(true);for(const o of[{site:s},{site:w.SITES.find(s=>s.t==='bat')},{node:w.nodeList[2]},{line:w.lines[0]},{city:w.CITIES[0]}]){w.select(o);shot(true)}w.select(null);look(s.x,s.z,7);const b=shot(true);let k=0;for(let i=0;i<a.a.length;i++)if(Math.abs(a.a[i]-b.a[i])>40)k++;
+    T('closing the card takes it away and spoils nothing',!O.scene.children.length&&k<60,k+' changed')}
+   // a detailed model takes over from the plain one while selected
+   {const s=w.SITES.find(s=>s.name==='Staythorpe');w.select({site:s});look(s.x,s.z,7);w.outline();const k0=O.key,m0=O.scene.children.length;w.heroLoad();await until(()=>s.hero.state==='detailed');look(s.x,s.z,7);const q=diff();
+    T('the outline changes with the detailed model',s.hero.state==='detailed'&&k0!==O.key&&q.gold>200&&O.scene.children.some(m=>w.sitePlaces.find(p=>p.s===s).groups.some(g=>{let hit=false;g.traverse(c=>{if(c.geometry&&c.geometry.attributes.position===m.geometry.attributes.position)hit=true});return hit})),k0+' then '+O.key)}
+   for(const st of['cel','low','mini'])for(const tod of['day','night']){const e=document.getElementById('styleMode');e.value=st;e.dispatchEvent(new Event('change'));[...document.getElementById('todSeg').querySelectorAll('input,button')].find(i=>(i.value||i.dataset.v||i.dataset.k)===tod).click();for(let i=0;i<4;i++)w.SMOOTH.loop();const s=w.SITES.find(s=>s.name==='Drax');w.select({site:s});look(s.x,s.z,8);const q=diff();T(`${st} by ${tod}`,q.gold>200&&q.odd<=q.gold*.03&&q.dark<q.gold*2.6,q.gold+' in a picture of brightness '+Math.round(q.lum))}
+   // a kind that is switched off, and the journey
+   w.renderer.setAnimationLoop(w.SMOOTH.loop);w.tourStart(0);await new Promise(r=>setTimeout(r,1200));T('the journey starts with nothing outlined',!w.selected()&&!O.scene.children.length);w.tourEnd();return out});
+  for(const[n,c,x]of r)ok(n,c,x)}
+ if(MODE==='cost'){const p=await open(b,{viewport:{width:448,height:900},deviceScaleFactor:3,isMobile:true,hasTouch:true});await p.waitForFunction(()=>__W().TURB.state==='detailed'&&__W().BATS.state==='detailed',null,{timeout:60000});
+  const r=await p.evaluate(async()=>{hold();const w=__W(),O=w.OL,out=[],_=(()=>{while(O.warm>=0)w.outline()})(),g=w.renderer.getContext(),px=new Uint8Array(4);const S=n=>({site:w.SITES.find(s=>s.name===n)});w.heroLoad();await until(()=>w.HEROS.state==='detailed');
+   for(const[name,o,d]of[['Pembroke',S('Pembroke'),7],['Drax',S('Drax'),7],['Hornsea',S('Hornsea 1 & 2'),6],['a battery site',{site:w.SITES.find(s=>s.t==='bat')},6],['London',{city:Object.assign(w.CITIES.find(c=>c[0]==='London'),{foot:1.1})},7],['a substation',{node:w.nodeList[5]},5],['an interconnector',{site:w.SITES.find(s=>s.t==='ic')},60],['the longest line',{line:w.lines.slice().sort((a,b)=>b.len-a.len)[0]},60]]){
+    const s=o.site||o.city||o.node||o.line,x=s.x??(s.a.x+s.b.x)/2,z=s.z??(s.a.z+s.b.z)/2;w.select(null);look(x,z,d);w.outline();const t0=performance.now();w.select(o);const card=performance.now()-t0;look(x,z,d);const t1=performance.now();w.outline();const first=performance.now()-t1;g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,px);
+    const a={...__gl};w.camera.position.x+=.01;w.camera.updateMatrixWorld(true);const t2=performance.now();w.outline();const js=performance.now()-t2;const add=[__gl.d-a.d,Math.round((__gl.t-a.t)/1e3)];const b0={...__gl};w.state.flow=false;w.outline();let ix=0;for(const m of O.scene.children)if(m.geometry.index&&!m.keepIndex)ix+=m.geometry.index.array.byteLength;out.push([name,card,first,js,...add,__gl.d-b0.d,ix])}
+   // how long the outline takes to draw, against the map itself, with the drawing really finished each time
+   const s=S('Drax').site;w.select({site:s});look(s.x,s.z,7);const time=on=>{const L=[];for(let i=0;i<7;i++){w.camera.position.x+=.001;w.camera.updateMatrixWorld(true);const t=performance.now();shot(on);L.push(performance.now()-t)}return L.sort((a,b)=>a-b)[3]};time(true);const off=time(false),on=time(true);
+   return{out,off,on,mem:(O.mask.width*O.mask.height+O.h.width*O.h.height+O.d.width*O.d.height)/1e6}});
+  for(const[n,card,first,js,d,t,still,ix]of r.out)ok(`${n}: picked in ${first.toFixed(1)} ms (the card took ${card.toFixed(1)}); each frame ${d} more drawing steps, ${t}k triangles, ${js.toFixed(1)} ms of page code; ${still} steps when nothing moves; ${Math.round(ix/1e3)} KB`,first<30&&d<=40&&t<=40&&still<=1,'limits 30 ms, 40 steps, 40k');
+  ok(`pictures it works in: ${r.mem.toFixed(1)} MB`,r.mem<4);console.log(`a whole frame by software: ${r.off.toFixed(0)} ms without, ${r.on.toFixed(0)} ms with`)}
+ console.log('errors',JSON.stringify(errs),'failures',fails);await b.close();process.exit(fails||errs.length?1:0)})().catch(e=>{console.error(e);process.exit(1)});

@@ -37,7 +37,7 @@ function icPanel(){const el=$('icBody');if(!el||$('icpanel').hidden||!R.byType)r
  for(const s of S)by[s.country]=(by[s.country]||0)+(s.out||0);
  const from=Object.keys(by).filter(k=>by[k]>=20).sort((a,b)=>by[b]-by[a]),to=Object.keys(by).filter(k=>by[k]<=-20).sort((a,b)=>by[a]-by[b]);
  const list=(a,f)=>a.map(k=>`${esc(k)} ${gw(Math.abs(by[k]))} GW`).join(', ');
- const when=live?(VIEW?'at '+ukTime(VIEW.at):'right now'):'in this what-if';
+ const when=live?(isPast()?'at '+dataAt():'right now'):'in this what-if';
  const rows=S.slice().sort((a,b)=>(b.out||0)-(a.out||0)).map(s=>{const v=s.out||0,f=clamp(Math.abs(v)/s.mw,0,1),w=(f*50).toFixed(1);
   return`<li><span class="icn">${esc(s.name)}<small>${esc(s.country)} · ${gw(s.mw)} GW cable</small></span><span class="icbar" aria-hidden="true"><i class="${v<0?'ex':'im'}" style="${v<0?'right:50%':'left:50%'};width:${w}%"></i></span><b>${Math.abs(v)<20?'Idle':`${gw(Math.abs(v))} GW ${v>0?'in':'out'}`}<small>${Math.round(f*100)}% of capacity</small></b></li>`}).join('');
  el.innerHTML=`<div class="wtop"><div><p class="wbig">${gw(Math.abs(net))} <small>GW</small></p><p class="wsub">${Math.abs(net)<20?'Imports and exports balance':net>0?`Britain is importing ${when}`:`Britain is exporting ${when}`}${net>=20?`, about ${Math.round(net/dem*100)}% of the power in use`:''}.</p></div></div>
