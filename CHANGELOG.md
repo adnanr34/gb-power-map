@@ -4,9 +4,9 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the main menu and About panel follows the latest numbered release.
 
-## v0.20.0 · Easy to explore · Candidate, waiting for sign-off
+## v0.20.0 · Easy to explore · 30 December 2026 · [PR 26](https://github.com/adnanr34/gb-power-map/pull/26)
 
-Built on rc.12. No power flow, station position, capacity or journey word or step changes. The owner chose the three pin designs from mock-ups.
+Built on rc.12. No power flow, station position, capacity or journey word or step changes. The owner chose the three pin designs from mock-ups and signed the release off on 30 December 2026.
 
 - **Places come first.** A pin's list shows working stations and towns, then closed stations, then lines under "Power lines and cables". A line never leads a pin that holds a place.
 - **Lines and cables have symbols:** a pylon for overhead lines, two joined dots for buried and undersea cables.
@@ -18,7 +18,7 @@ Built on rc.12. No power flow, station position, capacity or journey word or ste
 - **The 2D map suggestion** never covers a card, list or panel.
 - **Slow or broken connections:** if the fonts never answer, the map opens anyway (before, the page stayed blank). If the 3D software fails, a message says so with a "Try again" button, and it offers one after 30 seconds if loading is very slow. If Elexon says nothing for 8 seconds, the saved figures show (before, the built-in ones stayed). A late answer still replaces them.
 - **Slow-connection test (first visit, test computer):** the map opens in 2.3 seconds on 4G, 6.6 on slow 4G, 20.5 on 3G, and 11.3 on slow 4G with the processor slowed four times. A second visit takes 1.4 seconds.
-- **Checks:** all 89 passed. Every working station in the opening view was tapped or clicked: 92 on a phone and 109 on a desktop, none wrong. Some stations sit in groups, so 61 and 52 of them were offered in a list. Opening view 1.62 million shapes, 3.21 with shadows (limits 1.8 and 3.5); close up at most 0.71 and 2.75 (limits 2.2 and 4.5). Page to download 1,462 KB (limit 1,500). Moving the map with pins on takes 1.30 to 1.34 times the page's work with them off, slightly more than rc.12 measured alongside (1.23 to 1.29; limit 1.8). No phone readings yet.
+- **Checks:** all 89 passed. Every working station in the opening view was tapped or clicked: 92 on a phone and 109 on a desktop, none wrong. Some stations sit in groups, so 61 and 52 of them were offered in a list. Opening view 1.62 million shapes, 3.21 with shadows (limits 1.8 and 3.5); close up at most 0.71 and 2.75 (limits 2.2 and 4.5). Page to download 1,462 KB (limit 1,500). Moving the map with pins on takes 1.30 to 1.34 times the page's work with them off, slightly more than rc.12 measured alongside (1.23 to 1.29; limit 1.8). On the owner's phone, dragging the map ran at 50 frames a second with a longest pause of 0.23 seconds, and the zoom to Drax at 55 with 0.15.
 - **Simulated visitors** (automated runs of everyday tasks on the main map and the whole journey, plus a look at pictures; not real people):
   - *Curious adult (phone, in full):* liked that the fullest pin (23 places) now starts with Grain, not a power line, and finished the journey in 780 words. Confused by searching "Ratcliffe": the substation comes above the closed power station. Would change: put the station first.
   - *Student (laptop, in full):* liked that Drax and Pembroke say "Not running right now". Confused by why some pins are bigger or paler, which the main map doesn't explain. Would change: one line about it in the help.

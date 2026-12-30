@@ -27,13 +27,14 @@ Read [TEAM](TEAM.md), [ROADMAP](ROADMAP.md), [AGENTS](AGENTS.md), [CLAUDE](CLAUD
 
 - **v0.20.0-rc.12** ([PR 25](https://github.com/adnanr34/gb-power-map/pull/25)) combines the pins and dots (rc.10), their fixes (rc.11) and the drawing savings in `src/parts/smooth.js`. The owner signed it off on 28 December 2026, without speed readings from the Pixel 8 Pro or Galaxy S23 Ultra.
 - The [changelog](CHANGELOG.md) has the timings and checks. Close to a station a frame takes about a third less time on a test computer; the opening view is about level.
-- What it left open is built in the v0.20.0 candidate below.
+- What it left open is built in v0.20.0 below.
 
-#### The v0.20.0 candidate
+#### Easy to explore: v0.20.0
 
-- Built on rc.12, on the branch `claude/dreamy-shannon-sj9fui`. **Not published: it waits for the owner's sign-off.** The owner chose the three pin designs from mock-ups: places before lines, a pylon and joined dots for lines and cables, and pins 14 to 34 dots wide by live output.
+- **v0.20.0** ([PR 26](https://github.com/adnanr34/gb-power-map/pull/26)) is built on rc.12. The owner signed it off on 30 December 2026 after trying it on a phone. The owner chose the three pin designs from mock-ups: places before lines, a pylon and joined dots for lines and cables, and pins 14 to 34 dots wide by live output.
 - The five small faults, named here because no earlier record did: the search list ran off short, wide screens; closed stations came above working ones in search; a station at rest read "0 MW declared"; paired stations didn't list each capacity; and journey scenes 2 and 6 could scroll on a phone.
 - The slow-connection test found three more, all fixed: a fonts service that never answers left the page blank; if the 3D software failed, the loading screen stayed for ever; and if Elexon never answered, the map kept its built-in figures. The [changelog](CHANGELOG.md) has the results.
+- **Next: v0.20.1**, a gold outline round whatever is selected ([ROADMAP](ROADMAP.md) item 116). The owner asked for it to be planned. It isn't started. Then v1.0.0.
 
 ### Separate open work
 
