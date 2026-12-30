@@ -111,3 +111,16 @@ body.touring :is(#tour,#tsay,#chapters) button:focus-visible{outline:3px solid v
  #tsay #tourBody .tsrc.mini{margin:3px 0 4px}
 }
 @media(min-width:701px) and (max-height:500px){#tsay .tgo{margin:2px 0}}
+/* scene 2 upright and scene 6 sideways nearly fill their cards: closer lines leave room for a longer name */
+@media(max-width:700px) and (min-height:701px){
+ #tsay[data-scene="2"]{padding-bottom:6px}
+ #tsay[data-scene="2"] #tourBody>p{margin:2px 0 5px!important;line-height:1.28!important}
+}
+@media(min-width:701px) and (max-height:500px){
+ #tsay[data-scene="6"] #jGrip{margin-bottom:-12px}
+ #tsay[data-scene="6"] #tourBody>p{line-height:1.22!important}
+ #tsay[data-scene="6"] #tourBody .tday{margin:1px 0 0}
+ #tsay[data-scene="6"] #tourBody .tdaym{margin:0}
+ #tsay[data-scene="6"] #tourBody .tdayc{margin-top:1px}
+ #tsay[data-scene="6"] #tourBody .tstop{margin:1px 0 0}
+}

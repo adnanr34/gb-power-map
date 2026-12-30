@@ -31,6 +31,8 @@ body:not(.touring) #q{min-height:44px;border:none;background:transparent;font:80
 body:not(.touring) #qbox:focus-within #q{padding-right:32px}
 body:not(.touring) #qClear{top:5px}
 body:not(.touring) #results{width:min(470px,100vw - 24px);left:-5px;background:var(--paper)}
+/* here the search box is narrower than its list, so centre the list on it */
+@media(max-width:700px){body:not(.touring) #results{left:50%;right:auto;translate:-50% 0}}
 body:not(.touring) #results li{min-height:44px}
 body:not(.touring) #results li[aria-selected=true],body:not(.touring) #hamMenu button:is(:hover,:focus-visible){background:var(--fern);color:var(--leaf)}
 body:not(.touring) #results mark{color:var(--leaf)}
@@ -125,6 +127,8 @@ body:not(.touring) #card .gw{color:var(--leaf)}
 body:not(.touring) #icpanel:not(.sheet){bottom:115px!important;left:max(12px,50% - 180px)!important}
 body:not(.touring):is(.paned,.sheet,:has(#icpanel:not([hidden]))) #card{visibility:hidden}
 body.touring #hint,body:is(.paned,.sheet,:has(#icpanel:not([hidden]),#hamMenu:not([hidden]),#results:not([hidden]),#energy:not([hidden]),#rp:not([hidden]),#experiments[open])) #hint{display:none}
+/* the 2D suggestion waits its turn: it never covers a card, a panel, a menu or the search list */
+body:is(.paned,.sheet,:has(#card:not([hidden]),#icpanel:not([hidden]),#hamMenu:not([hidden]),#results:not([hidden]),#energy:not([hidden]),#rp:not([hidden]),#experiments[open])) #liteAsk{visibility:hidden}
 #hint{bottom:calc(var(--barH,64px) + 34px);background:var(--paper);color:var(--forest);border-radius:20px;box-shadow:var(--lift)}#hint button{background:var(--fern);color:var(--forest);border:0;box-shadow:none;border-radius:16px;min-height:44px;padding:0 14px}
 @media(max-width:700px){#hint{right:76px}}/* clear of the zoom buttons */
 body:not(.touring) #experiments h2{margin:0;font:600 1.5rem var(--round)}
@@ -264,7 +268,10 @@ body:not(.touring) #bar:has(#rp:not([hidden])):has(#energy:not([hidden])){paddin
 #pinLayer .ap{position:absolute;left:0;top:0;display:grid;place-items:center;padding:0;border:0;width:44px;height:44px;transform:translate(-50%,-50%);background:none;color:white}
 .ap .fuel,.ap .spot{width:var(--size);box-shadow:0 0 0 2px #122b40,0 2px 6px #00182e88}
 .ap .spot{height:var(--size);background:var(--tone);border-radius:50%}
-.ap .wire{transform:rotate(45deg);border-radius:2px}
+.ap .fuel.idle{background:#f3eedf;color:var(--fuel);filter:saturate(.75);box-shadow:0 0 0 2px var(--fuel),0 1px 4px #00182e66}
+.lsym{display:inline-grid;place-items:center;flex:none;width:var(--size);aspect-ratio:1;border-radius:5px;background:#102638;color:var(--tone);box-shadow:0 0 0 1.5px var(--tone),0 2px 5px #00182e88}
+.lsym svg{width:86%;height:auto}
+#nearby .lsym{--size:26px;margin:0 5px}
 .ap b{position:absolute;left:57%;bottom:56%;border-radius:10px;background:#102638;color:white;font:700 10px/15px system-ui;min-width:15px;padding:0 2px}
 /* The badge keeps its original hit rectangle even when drawn as a small ellipsis. */
 #pinLayer.overview .ap:not(.hot):not(:focus-visible) b{
@@ -277,7 +284,7 @@ body:not(.touring) #bar:has(#rp:not([hidden])):has(#energy:not([hidden])){paddin
  radial-gradient(circle at 6.5px 4px,#fffaea 1px,transparent 1.3px),
  radial-gradient(circle at 10px 4px,#fffaea 1px,transparent 1.3px) #102638
 }
-#pinLayer.overview .ap:not(.hot):not(:focus-visible) :is(.fuel,.spot){
+#pinLayer.overview .ap:not(.hot):not(:focus-visible) :is(.fuel:not(.idle),.spot){
  box-shadow:0 0 0 1.5px #122b40,0 1px 3px #00182e66
 }
 @media(forced-colors:active){
@@ -297,6 +304,7 @@ body:not(.touring) #bar:has(#rp:not([hidden])):has(#energy:not([hidden])){paddin
 #nearby header,#nearby .scrollHint{flex:none}
 #nearby strong span{display:inline-block;background:#284760;border-radius:16px;padding:2px 8px;font-size:14px;color:#ffda79}
 #nearby .places{overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#ffda79 #102638}
+#nearby h3{margin:0;padding:9px 6px 5px;border-top:1px solid #ffffff45;font:600 13px system-ui;color:#ffda79}
 #nearby .places button{padding:7px 6px;overflow-wrap:anywhere}
 #nearby .places button:focus-visible{outline:2px solid #ffda79;outline-offset:-3px}
 #nearby .scrollHint{padding-top:8px;border-top:1px solid #ffffff30;text-align:center;color:#ffda79;font:600 14px system-ui}

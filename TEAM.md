@@ -88,8 +88,8 @@ If it's hard to tell, ask: "Would we tell a visitor about it as something new to
 
 It's ready when:
 - [x] the journey is finished, from the kitchen and back to it (v0.19.0)
-- [ ] people can select what they meant to: at least 90% of taps and clicks right (it was 63% of taps on v0.17.1) (v0.20.0)
-- [ ] lines and cables join up and can be seen (v0.20.0)
+- [x] people can select what they meant to: at least 90% of taps and clicks right (it was 63% of taps on v0.17.1; on the v0.20.0 candidate, none of 92 taps and 109 clicks was wrong) (v0.20.0)
+- [x] lines and cables join up and can be seen (v0.20.0)
 - [ ] checks A, B and C all pass on the same version
 
 ## The start meeting (before any building)
@@ -121,6 +121,12 @@ The owner gets the result in the plain-English summary, with any changes to the 
 
 - The owner confirmed the published Pembroke map works. Physical-device benchmarking remains outstanding.
 - Keep routine testing and fixes with one builder. Reserve independent review for the risks above. The meetings below record earlier practice.
+
+### v0.20.0 candidate (built 30 December 2026, not yet published)
+
+- Making services refuse or never answer found three faults that slowing the connection didn't: a blank page, an endless loading screen and old figures.
+- "Five small faults" were handed over without names, so they had to be found again. Name every open fault in HANDOVER.md.
+- Kept for after v1.0: a line in the help about pin sizes, lists that start on the first place, towns grouped in long lists.
 
 ### After v0.20.0-rc.12 (built 28 December 2026)
 

@@ -96,6 +96,7 @@ function siteSummary(){
   const label=state.scen!=='live'?'simulated':s.t==='ic'?'':s.units?'declared':'estimated';
   info=s.status&&['closed','build'].includes(s.status)?stName[s.status]:
    [values[1]?.textContent,label].filter(Boolean).join(' ');
+  info=offNow(s)||info;
   info+=' · '+fmt(s.mw)+' MW capacity';
  }
  $('siteLabel').innerHTML=`<div>${site?fuelBadge(s.t):''}<div><small><span>${esc(type)}</span><span> · </span><span>${readingTime()}</span></small><h2>${esc(name)}</h2></div></div>${info?'<strong>'+esc(info)+'</strong>':''}`;

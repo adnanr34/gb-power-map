@@ -72,3 +72,5 @@ Read this before changing a station, its ground, the size of things, or the line
 - three.js r128 keeps its own note of which framebuffer is bound and doesn't know that `FRAMEBUFFER` also sets the reading side. Put it back by hand after a copy.
 - When a phone takes the graphics away and gives them back, three.js makes a new `shadowMap`, so anything wrapped round the old one must be wrapped again.
 - Heavy work on every other frame judders even when the average is fine. Look at the heaviest frames as well as the average.
+- Pins that merge are placed first and named after. Choose which place leads once the group is complete, or a line can lead a pin that holds a station.
+- Station objects already use `parts` for their 3D pieces. Look for a name in the code before adding a new property to `data.js` (the paired capacities are `split`).
