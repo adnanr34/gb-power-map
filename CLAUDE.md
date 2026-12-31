@@ -64,6 +64,7 @@ At the end of every release, add what was learned to the right file (short, spec
 - Type sizes are in `rem`. Don't set a font size on `html`, or every `rem` shrinks with it.
 - An invisible tap area (`::after` with a negative `inset`) inside a scrolling box makes it scroll. In the journey card, extend upwards only.
 - The 2D lite map has its own view. A change to the opening view must be checked there too, including with 2D already saved as the preference.
+- Read a file before opening it for writing. A script that opened HANDOVER.md and PHASE5.md for writing first emptied both, and the empty files were merged. In a script, read, change, check the length, then write.
 - `build.py` matches exact lines in the template, so changing one of them means updating `build.py`.
 - Source colours live in `TYPES`, and `srcPal` (`carbon.js`) swaps them for the colour-blind setting. Never copy a source colour into a constant at load: read `TYPES` when drawing, or add the copy to `srcPal`.
 - A station's output is a report if it has `units`, and otherwise our share-out: use `tEst(s)` (`tour.js`) so the words say which.
@@ -76,7 +77,7 @@ At the end of every release, add what was learned to the right file (short, spec
 
 Follow [the release workflow](TEAM.md) for both assistants. For application releases raise `APPVER` in `src/template.html`, draft the changelog, rebuild and check a clean build matches the proposed page. Run A in full, B as specified, C when due and all item checks. `run_all.js` covers A's automated checks. Inspect rendered views separately.
 
-After explicit publication approval and merge, check the Pages run for the merged commit. Compare the SHA-256 of the cache-busted live index with the generated page in that commit. Check the displayed version, open the map and exercise the changed feature. Record the URL, commit, time and results. A matching version label alone missed the distinction between PR 1 and the previous release. Keep previews private. The legacy public Claude preview “GB power map” may predate PR 1. Its current contents are unverified. Updating it requires separate explicit owner permission. Follow [preview requirements](DESIGN_SYSTEM.md) for candidates.
+After explicit publication approval and merge, check the Pages run for the merged commit. Compare the SHA-256 of the cache-busted live index with the generated page in that commit. Check the displayed version, open the map and exercise the changed feature. After every merge, documentation included, check that no file was emptied or cut short: `git ls-tree -r -l HEAD` against the commit before. Record the URL, commit, time and results. A matching version label alone missed the distinction between PR 1 and the previous release. Keep previews private. The legacy public Claude preview “GB power map” may predate PR 1. Its current contents are unverified. Updating it requires separate explicit owner permission. Follow [preview requirements](DESIGN_SYSTEM.md) for candidates.
 
 ## Working style
 - Own routine work through testing and fixes in this session. Apply [TEAM’s review rule](TEAM.md#when-to-seek-a-second-opinion). Keep the owner out of technical exchanges.

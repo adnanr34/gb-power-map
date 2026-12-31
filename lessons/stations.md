@@ -72,8 +72,29 @@ Read this before changing a station, its ground, the size of things, or the line
 - three.js r128 keeps its own note of which framebuffer is bound and doesn't know that `FRAMEBUFFER` also sets the reading side. Put it back by hand after a copy.
 - When a phone takes the graphics away and gives them back, three.js makes a new `shadowMap`, so anything wrapped round the old one must be wrapped again.
 - Heavy work on every other frame judders even when the average is fine. Look at the heaviest frames as well as the average.
+- Work out every pin's place first and then move them all. Reading the page (`innerWidth`) between two moves restyles it once per pin: 19 times a frame upright. Things that slide over the map need `will-change`, or the browser paints them again on every frame.
 - Pins that merge are placed first and named after. Choose which place leads once the group is complete, or a line can lead a pin that holds a station.
 - Station objects already use `parts` for their 3D pieces. Look for a name in the code before adding a new property to `data.js` (the paired capacities are `split`).
 - The outline (`outline.js`) copies the shapes of whatever is selected. A new kind of thing on the map needs a branch in `olShapes`, and `outline.js works` fails if it has none.
 - A slight part of a scripted station (fence, pipe, gantry) must be in `SMALL` in `sitekit.js`, or it makes the outline ragged. In model files, thin and tiny solids are found by how much they hold (`olSolid`).
 - Thin turning blades can't be outlined from their triangles: from far off they're thinner than a pixel and come and go. A line down the middle of each blade is drawn too.
+- A detailed model that loads when someone flies close must also give way again when they leave, or every place visited adds to the opening view. Stations do it with `p.swap`, cities with `C.plain` in `lmNear`. Check with `frames.js all`.
+- To make a station's plain far copy, run its own drawing with simpler trees, bushes and hedges (`plainPlants` in `sitekit.js`): the buildings can't differ, and planting is most of the cost.
+- To find what slows a phone, leave out one thing at a time on the phone itself (`phone_preview.py`, "Test speed"). A saving measured on the test computer (the pins) was real but wasn't the cause: the owner's phone was limited by the number of dots drawn.
+- A frame-time average over ten frames is spoiled by one hitch. `glide` leaves the longest one out, and ignores the first frames after changing the picture's size.
+- A failed request isn't an empty answer. `.catch(()=>[])` turned "couldn't ask" into "no instructions", and running stations read as stopped. Give missing figures their own state.
+- Before trusting a source for live use, compare what it said at the time (old copies of `live.json`) with the truth. Read afterwards, NESO's solar share looked right; as served, it was often zero.
+- Things that only add light (lamps, glows) can all be drawn in one go: their order doesn't matter, so the picture is the same.
+- Elexon's unit names change. A unit that sends nothing for weeks may have a new name (`T_SHBA-1` became `T_SHBA-3`): look for another with the same owner and capacity.
+- A phone's speed drifts as it warms up (41 then 30 frames a second for the same picture). Compare A with B on both sides (A, B, A), in the map and in speed tests, and never decide from one comparison.
+- Clear what earlier cases left behind before a new test case, and run it on the old build: the first version of the softening test passed on the faulty code.
+- "No answer" has three forms: refused, an empty answer, and an answer that leaves a unit out. Test each one alone, and all requests failing together. Fixing only the first left stations with no report reading "Not running".
+- A phone can take the graphics away a moment before it tells the page, so a frame drawn in between can throw. An error in the drawing loop stops the map for good: check `isContextLost()` first.
+- Anything about daylight must go by the time of the figures on show, not the clock.
+- Before calling something wasted drawing, count what's really in view. Three guesses about one heavy frame on the way to Drax were wrong: nearly all 211 pylons were in the picture.
+- When a review finds a third fault in the same place, stop adding cases. Write down the rules the code must always keep (no blank is a zero, no later reading for an earlier time), build those in, and try thousands of random inputs against them.
+- Keep each kind of reading in one store that every view reads. Separate lists in the live view, replay and saved copy gave different answers for the same moment, through four reviews. Never put a worked-out figure back into the store.
+- When one kind of reading gets a rule, give it to every kind at once. Wind and solar got a store after the fourth review, national figures didn't, and the fifth review found the same faults there.
+- Look figures up when drawing. A copy taken when they arrived (the live map's wind split) misses every later correction.
+- Before calling an outside fault likely, count it in real data: 420,480 national figures held no blank.
+- Look at a whole year of a source's own data before trusting it: how late, how often repeated, whether anything comes out early. Elexon's March and April 2026 wind figures were published before the half-hour ended and were almost all wrong.

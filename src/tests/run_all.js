@@ -15,9 +15,11 @@ const JOBS={
  perf_d:[300,'perf.js 0,2 1280'],perf_m:[300,'perf.js 0,2 390'],lite_d:[300,`lite_map.js ${D}`],lite_m:[300,`lite_map.js ${M}`],
  widths:[300,'widths.js LIVE'],menu_d:[300,`menu_return.js ${D}`],menu_m:[300,`menu_return.js ${M}`],layout:[300,'layout.js'],
  smoke_d:[300,`smoke.js ${D}`],smoke_m:[300,`smoke.js ${M}`],screens_d:[300,`screens_a11y.js ${D} LIVE`],screens_m:[300,`screens_a11y.js ${M} LIVE`],
- replay:[300,`replay_text.js ${D}`],settings_d:[300,`settings_a11y.js ${D}`],settings_m:[300,`settings_a11y.js ${M}`],longest:[300,'longest.js LIVE'],roomy:[120,'roomy.js LIVE'],cards:[120,'cards.js LIVE'],orders:[120,'orders.js'],loading:[240,'loading.js LIVE'],
+ replay:[300,`replay_text.js ${D}`],settings_d:[300,`settings_a11y.js ${D}`],settings_m:[300,`settings_a11y.js ${M}`],longest:[300,'longest.js LIVE'],roomy:[120,'roomy.js LIVE'],fits_a:[150,'fits.js 320x640 360x640 375x667 360x740 384x726 360x800 384x726:lite 844x390:24'],fits_b:[150,'fits.js 375x812 390x844 412x785 412x915 844x390 915x412 390x844:lite 390x844:24'],slider:[150,'slider.js'],
+ frames_looks:[200,'frames.js looks'],frames_looks_l:[200,'frames.js side looks'],frames_use:[200,'frames.js use'],frames_use_l:[200,'frames.js side use'],frames_all:[120,'frames.js all'],
+ cards:[120,'cards.js LIVE'],orders:[120,'orders.js'],stale:[150,'stale.js'],figures_a:[200,'figures.js 1/2'],figures_b:[200,'figures.js 2/2'],snapshot:[60,'snapshot.js'],loading:[240,'loading.js LIVE'],
  ...Object.fromEntries([...'abcde'].map(x=>['beats_'+x,[300,`beats.js ${D} LIVE ${x}`]])),
- journey_d:[300,`journey.js ${D} 0-9 LIVE`],journey_m:[300,`journey.js ${M} 0-9 LIVE`],journey_s:[300,`journey.js ${S} 0-9 LIVE`],journey_l:[300,`journey.js ${L} 0-9 LIVE`],journey_lite:[300,`journey.js ${M} 0-9 LIVE lite`],
+ journey_d:[300,`journey.js ${D} 0-9 LIVE`],journey_m:[300,`journey.js ${M} 0-9 LIVE`],journey_s23:[300,`journey.js 384 824 z 0-9 LIVE`],journey_s:[300,`journey.js ${S} 0-9 LIVE`],journey_l:[300,`journey.js ${L} 0-9 LIVE`],journey_lite:[300,`journey.js ${M} 0-9 LIVE lite`],
  closer:[300,`closer.js ${M} LIVE`],closer_s:[300,`closer.js ${S} LIVE lite`],colours:[300,`colours.js ${M} LIVE`],colours_lite:[300,`colours.js ${M} LIVE lite`],cases:[300,`cases.js ${D} LIVE`],
  ...Object.fromEntries(['adult','student','savvy','keyboard','oldphone','colour'].map(x=>['visitor_'+x,[200,`visitors.js LIVE ${x}`]])),
  joins:[120,'joins.js'],sizes_d:[120,`sizes.js ${D}`],sizes_m:[120,`sizes.js ${M}`],pembroke:[120,'pembroke.js'],staythorpe:[120,'pembroke.js Staythorpe'],marchwood:[120,'pembroke.js Marchwood'],
@@ -27,11 +29,11 @@ const JOBS={
  keadby:[120,'pembroke.js Keadby'],humber:[120,'pembroke.js Humber'],westburton:[120,'pembroke.js Burton'],spalding:[120,'pembroke.js Spalding'],damhead:[120,'pembroke.js Damhead'],
  ryehouse:[120,'pembroke.js Rye'],rocksavage:[120,'pembroke.js Rocksavage'],wires:[120,'wires.js'],zoom_swap:[120,'zoom.js swap'],zoom_budget:[120,'zoom.js budget'],zoom_budget_gas:[200,'zoom.js budget Damhead Keadby Humber Burton Rye Rocksavage Spalding'],
  smooth_work:[200,'smooth.js work'],smooth_same:[250,'smooth.js same'],smooth_styles:[300,'smooth.js same styles'],smooth_glide:[120,'smooth.js glide'],
- outline_works:[300,'outline.js works'],outline_cost:[250,'outline.js cost'],
+ outline_works:[300,'outline.js works'],outline_cost:[260,'outline.js cost'],
  pins_works:[200,'pins.js works LIVE'],pins_speed:[150,'pins.js speed'],
  zoom_pause:[150,'zoom.js pause'],zoom_pause_slow:[200,'zoom.js pause 4']};
 // these time the page, so they run alone, after the rest
-const ALONE=/^(zoom_pause|pins_speed)/;
+const ALONE=/^(zoom_pause|pins_speed|outline_cost)/;
 
 // What went wrong in one test's output. Several scripts finish with exit code 0 after finding a fault, so the words are read too.
 function judge(name,code,text){

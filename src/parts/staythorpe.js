@@ -363,6 +363,6 @@ async function prepareStaythorpe(s,parts){
  p.tick=()=>{STAYT.value=RM()?0:performance.now()/1e3%3600};
  await stepRest();const paint=staythorpePaint(),painted=paintAll();await stepRest();
  const g=siteGroup(p,'Staythorpe site'),G=STAYG,ground=new THREE.Mesh(siteSheet(p.land,G.x,G.z,G.w,G.d,66,53,3),paint);ground.receiveShadow=true;ground.renderOrder=-2;
- await stepRest();const water=staythorpeRiver(p.land);water.renderOrder=-1;g.add(ground,water);await siteLayer(p,g,staythorpeShell,true);await painted;HEROS.meshes.push(...g.children);
+ await stepRest();const water=staythorpeRiver(p.land);water.renderOrder=-1;const near=new THREE.Group(),far=new THREE.Group();far.visible=false;g.add(ground,water,near,far);await siteLayer(p,near,staythorpeShell,true);await siteLayer(p,far,K=>staythorpeShell(plainPlants(K)),true);await painted;p.swap=[near,far,34];HEROS.meshes.push(ground,water,...near.children,...far.children);
 }
 DRAWN.staythorpe={stacks:STAY.stacks,lights:STAY.lights,prepare:prepareStaythorpe};

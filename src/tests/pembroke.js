@@ -161,14 +161,14 @@ const WANT = {
    assert.deepEqual(await shown(), [true, false]);
   }
   await p.evaluate(() => __W().setTod('night'));
-  await p.waitForFunction(() => __W().nightGrp.gas_hero.visible);
-  assert.equal(await p.evaluate(() => __W().nightGrp.gas_hero.geometry.attributes.position.count), 72); // the red lights of every one: Pembroke has five chimneys, Staythorpe four, Seabank and Saltend three, Marchwood, Coryton and Little Barford two, Didcot B two with two flues each, Langage one with two flues, Shoreham and Great Yarmouth one, Keadby four, the Humber three white ones, a wide one with two lights and one more, West Burton and Cottam five, Spalding and Sutton Bridge four, and four at each of the last three plots
+  await p.waitForFunction(() => __W().NIGHT.shows('gas_hero'));
+  assert.equal(await p.evaluate(() => __W().NIGHT.from.gas_hero[1]), 72); // the red lights of every one: Pembroke has five chimneys, Staythorpe four, Seabank and Saltend three, Marchwood, Coryton and Little Barford two, Didcot B two with two flues each, Langage one with two flues, Shoreham and Great Yarmouth one, Keadby four, the Humber three white ones, a wide one with two lights and one more, West Burton and Cottam five, Spalding and Sutton Bridge four, and four at each of the last three plots
   await p.click$('[data-t="gas"]');
-  await p.waitForFunction(() => !__W().nightGrp.gas_hero.visible);
+  await p.waitForFunction(() => !__W().NIGHT.shows('gas_hero'));
   assert.ok((await plumes()).every(e => !e.active));
   assert.equal(await p.evaluate(() => __W().TG.gas.visible), false);
   await p.click$('[data-t="gas"]');
-  await p.waitForFunction(() => __W().nightGrp.gas_hero.visible);
+  await p.waitForFunction(() => __W().NIGHT.shows('gas_hero'));
   assert.ok((await plumes()).every(e => e.active));
   assert.deepEqual(p.errs, []);
   console.log(NAME+' detail levels, steam, warning lights and gas filter passed');

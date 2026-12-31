@@ -6,7 +6,7 @@ lines and cables (thicker for higher voltage) carry animated flows.
 
 Live at **https://adnanr34.github.io/gb-power-map/**
 
-**Published on 30 December 2026** · [v0.20.1, See what you picked](CHANGELOG.md) · [Review and checks](REVIEW.md)
+**Published on 31 December 2026** · [v1.0.0, Ready to share](CHANGELOG.md) · [Review and checks](REVIEW.md)
 
 The electricity figures cover Great Britain. Northern Ireland shares a separate electricity system with Ireland. The map illustrates how electricity can reach a home. A national mix cannot identify the exact source at a socket.
 
@@ -59,7 +59,7 @@ Working on the map? Start with the [handover](HANDOVER.md), [product vision](PRO
   wind farm has Blender-made turbines (built into the page) that turn to face their local
   wind and spin at their own farm's output.
 - **Text view:** every figure on the map as plain tables: key figures, generation by source, interconnector
-  flows, carbon intensity by region, and all stations with capacity, output and whether it's measured or estimated
+  flows, carbon intensity by region, and all stations with capacity, output and whether it's declared or estimated
   (sortable and filterable). Open it from *Menu → Data tables*, the help panel, or the *Skip to a text view* link
   that keyboard and screen-reader users reach first. It follows the replay and scenarios.
 - **2D lite map:** *Settings → 2D map (lite)* swaps the 3D scene for a flat map drawn on a plain

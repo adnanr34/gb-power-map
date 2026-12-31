@@ -27,8 +27,11 @@ const cost=async p=>{const m=async()=>Object.fromEntries((await p.cdp.send('Perf
   await p.evaluate(()=>{window.__m={n:0,f:0};new MutationObserver(l=>{__m.n+=l.filter(x=>x.type==='childList').length}).observe(document.getElementById('pinLayer'),{subtree:true,childList:true})});
   await drag(p,2500);await p.evaluate(()=>{__m.n=0});const n=await drag(p,2500),c=await p.evaluate(()=>__m.n);// the second time over the same ground
   ok(`pins are kept, not rebuilt: ${(c/n).toFixed(1)} rebuilt a frame (limit 0.5)`,c/n<=.5);
-  const ev=[];p.cdp.on('Tracing.dataCollected',e=>ev.push(...e.value));await p.cdp.send('Tracing.start',{categories:'devtools.timeline'});await drag(p,1500);const done=new Promise(r=>p.cdp.once('Tracing.tracingComplete',r));await p.cdp.send('Tracing.end');await done;
-  const q=ev.filter(e=>e.name==='UpdateLayoutTree'&&e.args.elementCount!==undefined).map(e=>e.args.elementCount).sort((a,b)=>a-b),m=q[q.length>>1];ok(`elements restyled at a time while moving: ${m} (limit 100)`,q.length>5&&m<=100,q.length+' times')}
+  const ev=[];p.cdp.on('Tracing.dataCollected',e=>ev.push(...e.value));await p.cdp.send('Tracing.start',{categories:'devtools.timeline'});const nf=await drag(p,1500);const done=new Promise(r=>p.cdp.once('Tracing.tracingComplete',r));await p.cdp.send('Tracing.end');await done;
+  const q=ev.filter(e=>e.name==='UpdateLayoutTree'&&e.args.elementCount!==undefined).map(e=>e.args.elementCount).sort((a,b)=>a-b),m=q[q.length>>1];ok(`elements restyled at a time while moving: ${m} (limit 100)`,q.length>5&&m<=100,q.length+' times');
+  // reading the page between moving one pin and the next restyles it once for each pin: v0.20.1 did so 19 times a frame upright, and repainted every pin too
+  const all=ev.filter(e=>e.name==='UpdateLayoutTree').length/nf;ok(`the page is restyled ${all.toFixed(1)} times a frame while moving (limit 6)`,all<=6);
+  ok('pins slide without being painted again',await p.evaluate(()=>[...document.querySelectorAll('#pinLayer .ap')].every(b=>getComputedStyle(b).willChange==='translate')))}
  if(MODE==='works'){
   for(const[w,h]of[[448,900],[900,412]]){const p=await open(b,w,h);
    for(const[n,x,z,d]of[['opening',-1,-6,150],['the Midlands',2,8,60],['London',6,30,35]]){const r=await p.evaluate(async([x,z,d])=>{at(x,z,d);await window.z(700);const w=__W(),near=w.pinChoices;near(-99,-99,true);const{groups:G,points:P}=w.PINS(),inG=new Set(G.flatMap(g=>g.items));

@@ -289,7 +289,7 @@ async function gkPrepare(s,parts,D){
  for(const[a,b,c,e]of D.water||[]){const G=siteSheet(()=>p.sea+D.Y/f,a,c,b-a,e-c,24,24,4),P=G.attributes.position,A=[],L=Math.max(b-a,e-c);for(let i=0;i<P.count;i++){const t=b-a>e-c?(P.getX(i)-a)/L:(P.getZ(i)-c)/L;A.push(1,1,1,gkEase(clamp(Math.min(t,1-t)*7,0,1)))}G.setAttribute('color',new THREE.Float32BufferAttribute(A,4));const w=new THREE.Mesh(G,gkWater());w.receiveShadow=true;w.renderOrder=-1;w.name='water';g.add(w)}
  const near=new THREE.Group(),far=new THREE.Group();far.visible=false;g.add(near,far);await siteLayer(p,near,layer(0),true);await siteLayer(p,far,K=>gkTint(D,()=>gkFar(K,D)),true);
  // a phone's shadow picture gives a whole station about 26 dots, too few to tell the detailed shapes from the plain copy, so the plain copy casts the shadow
- if(innerWidth<700){const c=new THREE.Mesh(far.children[0].geometry,GK_CAST);c.castShadow=true;c.name='shadow';for(const o of[...near.children,...far.children])o.castShadow=false;g.add(c)}
+ if(innerWidth<700){const c=new THREE.Mesh(far.children[0].geometry,GK_CAST);c.castShadow=true;c.name='shadow';for(const o of near.children)o.castShadow=false;near.add(c)}/* from far away the plain copy is on show, and casts its own */
  await painted;p.swap=[near,far,34];if(D.water)p.tick=()=>gkWater().color.setHex(0x2f86ad).multiplyScalar(1-.72*U_NIGHT.value);HEROS.meshes.push(...g.children.filter(o=>o.isMesh),...near.children,...far.children);
 }
 let gkW=null;const gkWater=()=>gkW=gkW||new THREE.MeshStandardMaterial({color:0x2f86ad,roughness:.22,envMapIntensity:.5,vertexColors:true,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});

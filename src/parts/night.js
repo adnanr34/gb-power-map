@@ -32,22 +32,28 @@ const nightMat=new THREE.ShaderMaterial({uniforms:{uN:U_NIGHT,uT:{value:0},uS:{v
  vertexShader:`attribute vec3 color;attribute float size,ph;uniform float uN,uT,uS;varying vec3 vC;varying float vA;
   void main(){vec4 mv=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mv;
    float b=ph<0.?1.:step(.55,fract(uT*.55+ph));float tw=ph<0.?.85+.15*sin(uT*1.7+position.x*7.+position.z*3.):1.;
-   vA=uN*b*tw;vC=color;gl_PointSize=vA<.01?0.:clamp(size*uS/-mv.z,1.,64.);}`,
+   vA=uN*b*tw;vC=color;gl_PointSize=vA<.01?0.:clamp(size*uS/-mv.z,1.,64.);if(size<=0.)gl_Position=vec4(2.,2.,2.,1.);}`,
  fragmentShader:`varying vec3 vC;varying float vA;void main(){vec2 q=gl_PointCoord-.5;float r=dot(q,q)*4.;float a=exp(-r*3.5)+.6*exp(-r*18.);if(a<.02)discard;gl_FragColor=vec4(vC*a*vA,1.);}`});
-const nightGrp={};
-function nightPoints(key,P){if(!P.length)return;if(nightGrp[key]){scene.remove(nightGrp[key]);nightGrp[key].geometry.dispose()}const g=new THREE.BufferGeometry(),n=P.length,pos=new Float32Array(n*3),col=new Float32Array(n*3),sz=new Float32Array(n),ph=new Float32Array(n);
- P.forEach((p,i)=>{pos.set([p[0],p[1],p[2]],i*3);_ca.setHex(p[3]);col.set([_ca.r,_ca.g,_ca.b],i*3);sz[i]=p[4];ph[i]=p[5]});
+// every light on the map is drawn in one go, made again only when a set is added (landmarks.js) and it's dark. A set the visitor has switched off is given no size
+const NIGHT={sets:{},from:{},shown:'',stale:true,lamps:null,pools:null,see:k=>k==='town'||k==='sub'||!!state.f[k.split('_')[0]],shows:k=>!!NIGHT.lamps&&NIGHT.lamps.visible&&NIGHT.shown.includes(k+' ')};
+function nightPoints(key,P){if(P.length){NIGHT.sets[key]=P;NIGHT.stale=true}}
+function nightLamps(){const P=[];NIGHT.stale=false;NIGHT.shown='';for(const k in NIGHT.sets){NIGHT.from[k]=[P.length,NIGHT.sets[k].length];for(const p of NIGHT.sets[k])P.push(p)}
+ const g=new THREE.BufferGeometry(),n=P.length,pos=new Float32Array(n*3),col=new Float32Array(n*3),sz=new Float32Array(n),ph=new Float32Array(n);
+ P.forEach((p,i)=>{pos.set([p[0],p[1],p[2]],i*3);_ca.setHex(p[3]);col.set([_ca.r,_ca.g,_ca.b],i*3);ph[i]=p[5]});
  g.setAttribute('position',new THREE.BufferAttribute(pos,3));g.setAttribute('color',new THREE.BufferAttribute(col,3));g.setAttribute('size',new THREE.BufferAttribute(sz,1));g.setAttribute('ph',new THREE.BufferAttribute(ph,1));
- g.computeBoundingSphere();const m=new THREE.Points(g,nightMat);m.frustumCulled=false;m.renderOrder=5;scene.add(m);nightGrp[key]=m}
+ if(NIGHT.lamps){NIGHT.lamps.geometry.dispose();NIGHT.lamps.geometry=g;return}
+ const m=new THREE.Points(g,nightMat);m.frustumCulled=false;m.renderOrder=5;scene.add(m);NIGHT.lamps=m}
 // soft warm glow pools lying on the ground under each town
 function glowPools(){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d'),gr=x.createRadialGradient(64,64,0,64,64,64);
  gr.addColorStop(0,'rgba(255,178,92,1)');gr.addColorStop(.35,'rgba(255,160,80,.45)');gr.addColorStop(1,'rgba(255,140,60,0)');x.fillStyle=gr;x.fillRect(0,0,128,128);
  const tex=new THREE.CanvasTexture(c),mat=new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0,fog:false,polygonOffset:true,polygonOffsetFactor:-4});
- const geo=new THREE.PlaneGeometry(1,1,6,6).rotateX(-Math.PI/2),grp=new THREE.Group();
+ const geo=new THREE.PlaneGeometry(1,1,6,6).rotateX(-Math.PI/2),all=[];// one mesh for all the towns: they only add light, so the order doesn't matter
  for(const c of CITIES.concat(XTOWNS)){if(c.x===undefined)continue;const w=c[3]||.5,r=1.4+Math.sqrt(w)*2.3,g=geo.clone(),p=g.attributes.position;
   for(let i=0;i<p.count;i++){const px=c.x+p.getX(i)*r,pz=c.z+p.getZ(i)*r;p.setXYZ(i,px,Math.max(groundY(px,pz),-.05)+.06,pz)}
-  const m=new THREE.Mesh(g,mat);m.renderOrder=4;grp.add(m)}
- scene.add(grp);nightGrp.pools=grp;return mat}
+  all.push(g)}
+ const g=new THREE.BufferGeometry(),n=all[0].index.count,N=all[0].attributes.position.count,ix=[];all.forEach((a,k)=>{for(let i=0;i<n;i++)ix.push(a.index.array[i]+k*N)});
+ for(const[k,c]of[['position',3],['uv',2]]){const o=new Float32Array(N*c*all.length);all.forEach((a,i)=>o.set(a.attributes[k].array,i*N*c));g.setAttribute(k,new THREE.BufferAttribute(o,c))}g.setIndex(ix);
+ const m=new THREE.Mesh(g,mat);m.frustumCulled=false;m.renderOrder=4;scene.add(m);NIGHT.pools=m;return mat}
 let poolMat=null;
 function buildNight(){const rnd=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647})(),gauss=()=>(rnd()+rnd()+rnd()-1.5)/1.5;
  const town=[];
@@ -67,5 +73,8 @@ function buildNight(){const rnd=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)
  const subs=[];for(const n of nodeList){const y=Math.max(groundY(n.x,n.z),.1)+.3;for(let i=0;i<3;i++)subs.push([n.x+(i-1)*.18,y,n.z+(i%2?.1:-.1),0xe8f1ff,.08,-1])}
  nightPoints('sub',subs)}
 function stepNight(time){nightMat.uniforms.uT.value=time;nightMat.uniforms.uS.value=innerHeight/(2*Math.tan(camera.fov*DEG/2))*.7;
- const n=U_NIGHT.value,on=n>.01;for(const k in nightGrp)nightGrp[k].visible=on&&(k==='town'||k==='pools'||k==='sub'?true:!!state.f[k.split('_')[0]]);
+ const n=U_NIGHT.value,on=n>.01;
+ if(on){if(NIGHT.stale)nightLamps();const now=Object.keys(NIGHT.sets).filter(NIGHT.see).join(' ')+' ';
+  if(now!==NIGHT.shown){NIGHT.shown=now;const a=NIGHT.lamps.geometry.attributes.size;for(const k in NIGHT.sets){const v=NIGHT.see(k);NIGHT.sets[k].forEach((p,i)=>{a.array[NIGHT.from[k][0]+i]=v?p[4]:0})}a.needsUpdate=true}}
+ if(NIGHT.lamps)NIGHT.lamps.visible=on;if(NIGHT.pools)NIGHT.pools.visible=on;
  if(poolMat)poolMat.opacity=n*.68}

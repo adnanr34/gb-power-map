@@ -461,7 +461,7 @@ const loadColor=(f,out)=>f<.6?out.copy(cLo).lerp(cMid,f/.6):out.copy(cMid).lerp(
 
 /* ---------- labels: few, zoom-aware, never overlapping ---------- */
 const labelsEl=$('labels'),labels=[];
-const APPVER='0.20.1';   // the release number, shown in the menu and About; matches CHANGELOG.md
+const APPVER='1.0.0';   // the release number, shown in the menu and About; matches CHANGELOG.md
 let LBLF=null,FOGX=0;   // when set (by the journey), decides which labels show
 function addLabel(text,cls,pos,prio,show){const el=document.createElement('div');el.className='lb '+cls;el.textContent=text;labelsEl.appendChild(el);const L={el,pos,prio,show,vis:false,w:0,h:0,text,cls};labels.push(L);return L}
 const v3=new THREE.Vector3(),placed=[];
@@ -568,7 +568,7 @@ document.addEventListener('keydown',e=>{
 },true);
 const stName={build:'Under construction',part:'Partly operating, still commissioning',closed:'Closed'};
 // what to say for a working station whose output rounds to nothing. Cables and batteries have words of their own
-const offNow=s=>['ic','bat'].includes(s.t)||['closed','build'].includes(s.status)||fmt(s.out||0)!=='0'?'':state.scen!=='live'?'Not running (simulated)':isPast()?'Not running at this time':'Not running right now';
+const offNow=s=>noFig(s)?isPast()?'No figure for this time':'No figure just now':['ic','bat'].includes(s.t)||['closed','build'].includes(s.status)||fmt(s.out||0)!=='0'?'':s.units&&s.units[2]<s.units[1]?'No output reported':state.scen!=='live'?'Not running (simulated)':isPast()?'Not running at this time':'Not running right now';
 const modeName={oh:'Overhead line',ug:'Underground cable',dc:'Subsea HVDC link'};
 // a word that opens its glossary entry in a small pop-out
 const gw_=(k,t)=>`<button type="button" class="gw" data-g="${k}" aria-haspopup="dialog">${esc(t)}</button>`;
@@ -689,7 +689,7 @@ function start(data){
  const steamTex=new THREE.CanvasTexture(sc);steamTex.magFilter=THREE.NearestFilter;
  for(const e of emitters)for(let i=0;i<4;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:steamTex,transparent:true,depthWrite:false,opacity:0}));sp.userData.ph=i/4;scene.add(sp);e.parts.push(sp)}
  buildUI();syncUI();applyFilters();setMood(SCEN[state.scen].mood);update();
- refreshLive();setInterval(refreshLive,5*60e3);setInterval(liveStatus,60e3);watchDb();
+ refreshLive();setInterval(refreshLive,5*60e3);setInterval(agePass,60e3);watchDb();
  camera.position.set(-1,95,62);controls.target.set(-1,0,-6);controls.update();
  homeView();
  const resize=()=>{const w=innerWidth,h=innerHeight;PX=w<700?2:3;const lw=Math.ceil(w/PX),lh=Math.ceil(h/PX);renderer.setSize(lw,lh,false);rt.setSize(lw,lh);post.uniforms.res.value.set(lw,lh);camera.aspect=w/h;camera.updateProjectionMatrix();U_PIX.value=2*Math.tan(camera.fov*DEG/2)/lh};

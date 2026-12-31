@@ -14,11 +14,11 @@ function icLabels(){for(const[S,L]of IMEX.lbl){const s=S[0],v=S.reduce((a,s)=>a+
 // the freshest of: the replay's history, our own fetch, the hourly saved snapshot, the copy built into the page
 function icSeries(){const C0=icCodes(),end=H=>H.t0+(H.n-1)*H.step;
  const H=[HIST.H,IMEX.h,LIVE.hist,SNAP.hist].filter(H=>H&&H.n&&H.f&&C0.some(c=>H.f[c])).sort((a,b)=>end(b)-end(a))[0];if(!H)return null;
- const C=C0.filter(c=>H.f[c]),v=[];for(let i=0;i<H.n;i++)v.push(C.reduce((a,c)=>a+(H.f[c][i]||0),0));return{t0:H.t0,step:H.step,v,end:end(H)}}
+ wsKeep(H);const C=C0.filter(c=>H.f[c]),v=[];for(let i=0;i<H.n;i++)v.push(C.reduce((a,c)=>a+(natOne(c,H.t0+i*H.step)||0),0));return{t0:H.t0,step:H.step,v,end:end(H)}}
 async function icHist(){if(IMEX.st==='loading'||Date.now()-IMEX.at<5*60e3)return;IMEX.st='loading';IMEX.at=Date.now();
  try{const iso=d=>new Date(d).toISOString().slice(0,16)+'Z',t1=Math.floor(Date.now()/3e5)*3e5,t0=t1-24*36e5;
   const r=await fetch(`${API}/datasets/FUELINST/stream?publishDateTimeFrom=${iso(t0)}&publishDateTimeTo=${iso(t1+3e5)}&${icCodes().map(c=>'fuelType='+c).join('&')}`);if(!r.ok)throw new Error('HTTP '+r.status);
-  const F=histFuel(await r.json(),t0,t1);if(F.n<12)throw new Error('no history');IMEX.h=F;IMEX.st='idle'}
+  const F=histFuel(await r.json(),t0,t1);if(F.n<12)throw new Error('no history');IMEX.h=F;IMEX.st='idle';storeShow()}
  catch(e){IMEX.st='failed'}icPanel()}
 function icChart(){const S=icSeries();if(!S)return`<p class="note">${IMEX.st==='loading'?'Loading the last 24 hours…':'The last 24 hours aren’t available right now.'}</p>`;
  const W=300,H=96,n=S.v.length,up=Math.max(300,...S.v),dn=Math.max(300,...S.v.map(v=>-v)),z=Math.round(clamp(H*up/(up+dn),H*.25,H*.75)),y=v=>v>=0?z-v/up*(z-4):z-v/dn*(H-4-z),x=i=>i/(n-1||1)*W;

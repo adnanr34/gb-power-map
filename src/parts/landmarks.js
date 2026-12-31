@@ -537,12 +537,14 @@ async function lmCity(name){const C=LMC[name];if(!C||C.state)return;C.state='loa
    car=new THREE.BufferGeometry();car.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));car.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));car.setAttribute('color',new THREE.Float32BufferAttribute(col,3))}
   await stepWarm(fresh)});
  if(!ok){C.state='simple';C.err=HEROS.err;return}
- // everything is ready: fade it in over the simple city, which then goes
+ // everything is ready: fade it in over the simple city, which then hides until the camera is far away again (lmNear)
  for(const m of fresh){scene.add(m);lmMesh.push(m)}renderer.shadowMap.needsUpdate=true;await stepFade(fresh);
- for(const m of C.meshes){scene.remove(m);m.geometry.dispose();const i=lmMesh.indexOf(m);if(i>=0)lmMesh.splice(i,1)}C.meshes=fresh;
+ for(const m of C.meshes)m.visible=false;C.plain=C.meshes;C.meshes=fresh;
  if(car)C.cars.geometry=car;renderer.shadowMap.needsUpdate=true;C.state='detailed'}
-// fetch a detailed city once the camera comes within reach of it
-function lmNear(){for(const n in LMC){const C=LMC[n];if(!C.state&&camera.position.distanceTo(new THREE.Vector3(C.x,C.y,C.z))<C.R+24)lmCity(n)}}
+// fetch a detailed city once the camera comes within reach of it, and show the simple one from far away
+function lmNear(){for(const n in LMC){const C=LMC[n],d=camera.position.distanceTo(new THREE.Vector3(C.x,C.y,C.z)),reach=C.R+24;if(!C.state&&d<reach)lmCity(n);
+ // from far away the simple city comes back, as on first opening, so that places already visited don't add up. The gap stops it flickering
+ if(C.plain){const near=C.meshes[0].visible,show=d<reach+(near?10:4);if(show!==near){for(const m of C.meshes)m.visible=show;for(const m of C.plain)m.visible=!show;renderer.shadowMap.needsUpdate=true}}}}
 // hero power stations: their own buildings stay in one small group per site, swapped for a detailed Blender model when the camera comes close
 const HERO={'Drax':'drax','Sizewell B':'sizewell','Hinkley Point C':'hinkley','Pembroke':'pembroke','Dinorwig':'dinorwig','Staythorpe':'staythorpe','Marchwood':'marchwood','Shoreham':'shoreham','Great Yarmouth':'yarmouth','Coryton':'coryton','Langage':'langage','Seabank':'seabank','Didcot B':'didcot','Saltend':'saltend','Little Barford':'barford','Peterhead':'peterhead','Grain':'grain',"Connah's Quay":'connah','Severn Power':'severn','Keadby 1 & 2':'keadby','South Humber, Immingham & Killingholme':'humber','West Burton & Cottam':'westburton','Spalding & Sutton Bridge':'spalding','Damhead Creek & Medway':'damhead','Rye House & Enfield':'ryehouse','Rocksavage & Carrington':'rocksavage'},HEROS={state:null,err:null,meshes:[],avi:{}};
 // the hero sites' own buildings join the normal per-type merge; we only note where they sit in it, so they can be flattened away later

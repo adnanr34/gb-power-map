@@ -61,7 +61,7 @@ function olPick(m,z0,z1,test,out){const X=m.geometry.index;if(!X)return;const I=
  if(!b)scan(0,I.length);else for(let k=0;k<BAND_N;k++)if(b.hi[k]>=z0&&b.lo[k]<=z1)scan(b.C[k]*3,b.C[k+1]*3)}
 // a model from a file is one mesh for each paint, so split its triangles into separate solids and keep the ones with some body:
 // scaffolding, cranes, railings and yard equipment are long and thin or tiny, and would make the line ragged
-function olSolid(P,ix){const id=new Map(),up=[],at=i=>{const k=Math.round(P.getX(i)*2e3)+','+Math.round(P.getY(i)*2e3)+','+Math.round(P.getZ(i)*2e3);let n=id.get(k);if(n===undefined){n=up.length;up.push(n);id.set(k,n)}return n},top=n=>{while(up[n]!==n)n=up[n]=up[up[n]];return n};
+function olSolid(P,ix){if(!ix.length)return ix;/* corners in the same place, found by one number made from all three positions: much quicker than text */const O=[P.getX(ix[0]),P.getY(ix[0]),P.getZ(ix[0])],q=(v,j)=>Math.round((v-O[j])*2e3)+65536,id=new Map(),up=[],at=i=>{const k=(q(P.getX(i),0)*131072+q(P.getY(i),1))*131072+q(P.getZ(i),2);let n=id.get(k);if(n===undefined){n=up.length;up.push(n);id.set(k,n)}return n},top=n=>{while(up[n]!==n)n=up[n]=up[up[n]];return n};
  const own=new Map(),V=ix.map(i=>{let n=own.get(i);if(n===undefined)own.set(i,n=at(i));return n});for(let i=0;i<V.length;i+=3){const a=top(V[i]);up[top(V[i+1])]=a;up[top(V[i+2])]=a}
  const C=new Map();for(let i=0;i<ix.length;i++){const k=top(V[i]);let c=C.get(k);if(!c)C.set(k,c=[1e9,1e9,1e9,-1e9,-1e9,-1e9,0]);const p=[P.getX(ix[i]),P.getY(ix[i]),P.getZ(ix[i])];for(let j=0;j<3;j++){c[j]=Math.min(c[j],p[j]);c[j+3]=Math.max(c[j+3],p[j])}}
  // how much it holds, from its middle, and how thick that makes it along its length
@@ -108,7 +108,7 @@ function olNode(n){_olM.compose(new THREE.Vector3(n.x,subY(n),n.z),new THREE.Qua
 const olKind=s=>s.group?'site':s.a&&s.b?'line':s.kv!==undefined||nodeList.includes(s)?'node':'town';
 // whatever this says, the shapes are asked for again when it changes
 function olKey(s){const k=olKind(s);if(k==='site')return[s.hero&&s.hero.state,(sitePlaces.find(p=>p.s===s)||{groups:[]}).groups.map(g=>g.children.reduce((a,c)=>a*2+c.visible,+g.visible)),s.t==='bat'&&BATS.meshes[0]&&BATS.meshes[0].id,!!(turbMesh[s.t]&&turbMesh[s.t].d),(s.parts||[]).map(p=>+p.vis)].join();
- return k==='line'?s.parts.map(p=>+p.vis).join():k==='town'?lmMesh.length+','+(lmMesh.length?lmMesh[lmMesh.length-1].id:0):k}
+ return k==='line'?s.parts.map(p=>+p.vis).join():k==='town'?lmMesh.length+','+Object.values(LMC).map(C=>!!C.plain&&C.meshes[0].visible):k}
 function olShapes(s){olClear();const k=olKind(s);if(k==='site')olSite(s);else if(k==='line')olLines(s.parts);else if(k==='node')olNode(s);else olTown(s);
  // from far off a small thing is a speck, so it gets a circle that the outline grows out of
  if(k!=='line'){const g=new THREE.CircleGeometry(1,32);g.own=true;OL.dot=olAdd(g,OL.mats.flat)}}

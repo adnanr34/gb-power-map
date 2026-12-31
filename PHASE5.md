@@ -87,7 +87,7 @@ Agreed with the owner on 26 December 2026, after Langage's ground covered part o
 6. **Publish:** only after the owner says so. Then check the live site and record the lessons.
 
 ## Limits to hold
-The [A3 phone limits](ROADMAP.md) govern every family. The original 2 million triangle estimate and 40 KB per-family allowance predate those limits. In v0.20.1 the initial download was 1,471 of 1,500 KB and models used 108 of 115 MB. Check download, memory, draw calls, shadows, model swaps, selection and first zoom before rollout. See [the review](REVIEW.md) for the landscape exception.
+The [A3 phone limits](ROADMAP.md) govern every family. The original 2 million triangle estimate and 40 KB per-family allowance predate those limits. In v0.20.1 the initial download was 1,471 of 1,500 KB and models used 108 of 115 MB. The v1.0.0 candidate also counts the opening view after visiting places, where every built station adds to it. That view is over its limit (see [the review](REVIEW.md)), so each new family needs a plain far copy, checked with `frames.js all`. Check download, memory, draw calls, shadows, model swaps, selection and first zoom before rollout. See [the review](REVIEW.md) for the landscape exception.
 
 - **Detail:** loads only when someone flies close, and is lighter on phones.
 - **Size:** follows capacity, never live output. Only steam, turbines, lights and flow follow live data.

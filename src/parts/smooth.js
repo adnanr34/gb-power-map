@@ -14,7 +14,9 @@ function shadeSort(){const n=performance.now(),join=n-SMOOTH.joined>=SH_STILL;SM
    if(!o.shKept){o.layers.enable(1);o.layers.disable(2)}else{o.layers.enable(2);o.layers.disable(1);h=(h*31+o.id*17+s)%1e9}}
   for(const c of o.children)walk(c)};walk(scene);return h}
 // a phone may take the graphics away while the page sits in the background; three.js then starts again with a new shadow maker
-function shadeSetup(){if(!NOGL)canvas.addEventListener('webglcontextrestored',()=>{SMOOTH.base=null;SMOOTH.sun='';shadeWrap();renderer.shadowMap.needsUpdate=true;OL.key=''});shadeWrap()}
+function shadeSetup(){if(!NOGL)canvas.addEventListener('webglcontextrestored',()=>{SMOOTH.base=null;SMOOTH.sun='';shadeWrap();renderer.shadowMap.needsUpdate=true;OL.key='';if(!LITE.on){renderer.setAnimationLoop(null);SMOOTH.resume()}});shadeWrap()}
+// The graphics can be gone a moment before the page is told. A frame drawn then can stop on an error, and the map would never move again, so leave it out
+const glGone=()=>!NOGL&&renderer.getContext().isContextLost();
 function shadeWrap(){const R=renderer,S=R.shadowMap;if(NOGL||!R.capabilities.isWebGL2)return;const full=S.render,clear=R.clear,gl=R.getContext(),fb=t=>R.properties.get(t).__webglFramebuffer;
  S.render=function(lights,sc,cam){const sh=sun.shadow;if(sc!==scene){full.call(S,lights,sc,cam);return}// the blur is drawn through here too
   if(!S.needsUpdate||!lights.length||!SMOOTH.on){if(S.needsUpdate)SMOOTH.sun='';full.call(S,lights,sc,cam);bandsPick();return}
@@ -80,18 +82,25 @@ function bandsWhole(){crowdsBack();for(const b of SMOOTH.bands)if(b.cut){b.g.set
 SMOOTH.saved=()=>{crowdsPick();bandsPick();let n=0;for(const[o,s]of SMOOTH.crowds)if(s&&o.standOut)n+=(o.count-s.count)*(o.geometry.index?o.geometry.index.count:o.geometry.attributes.position.count);for(const b of SMOOTH.bands)if(b.cut)n+=b.n-b.g.drawRange.count;bandsWhole();return Math.round(n/3e3)};
 
 // Only on Auto: when the map moves at under about 50 frames a second, draw it a little smaller and stretch it until it stops. Full sharpness comes back at rest.
-const GLIDE={last:0,moved:0,n:0,sum:0,probe:0,off:0,proven:0,good:true,p:new THREE.Vector3(),q:new THREE.Quaternion()};
-function glide(now=performance.now()){const iv=now-GLIDE.last;GLIDE.last=now;const d=camera.position.distanceTo(controls.target),moving=GLIDE.p.distanceTo(camera.position)>d*2e-4||GLIDE.q.angleTo(camera.quaternion)>2e-4;
- GLIDE.p.copy(camera.position);GLIDE.q.copy(camera.quaternion);
+// On a phone what costs the time is the number of dots drawn, so a slow one goes straight to about half of them rather than losing seconds on the way there.
+const GLIDE={last:0,moved:0,n:0,sum:0,max:0,skip:0,probe:0,sharp:0,doubt:0,off:0,proven:0,hold:0,good:true,p:new THREE.Vector3(),q:new THREE.Quaternion()};
+function glide(now=performance.now()){const G=GLIDE,iv=now-G.last;G.last=now;const d=camera.position.distanceTo(controls.target),moving=G.p.distanceTo(camera.position)>d*2e-4||G.q.angleTo(camera.quaternion)>2e-4;
+ G.p.copy(camera.position);G.q.copy(camera.quaternion);const fresh=()=>{G.n=G.sum=G.max=0};
  if(!Q.auto||CEL.on){SMOOTH.scale=1;return}
- if(!moving){if(now-GLIDE.moved>220&&GLIDE.moved){// next time, start from what suited this phone, or a little sharper if it kept up easily
-    if(SMOOTH.scale<1)SMOOTH.keep=GLIDE.good?Math.min(1,SMOOTH.scale+.1):SMOOTH.scale;SMOOTH.scale=1;GLIDE.moved=GLIDE.n=GLIDE.sum=GLIDE.probe=0;GLIDE.good=true;if(GLIDE.off)GLIDE.off--;if(GLIDE.proven)GLIDE.proven--}return}
- if(!GLIDE.moved)SMOOTH.scale=SMOOTH.keep;GLIDE.moved=now;if(GLIDE.off||iv>200)return;GLIDE.sum+=iv;if(++GLIDE.n<10)return;
- const ms=GLIDE.sum/GLIDE.n;GLIDE.n=GLIDE.sum=0;if(ms>17.6)GLIDE.good=false;
- // at the softest: go back to sharp for a moment to see whether softening is what helps, and stay with the better one for the next ten moves
- if(GLIDE.probe){if(ms<GLIDE.probe*1.06){GLIDE.off=10;SMOOTH.keep=1}else{GLIDE.proven=10;SMOOTH.scale=.7}GLIDE.probe=0;return}
- if(ms<=19.5)return;if(SMOOTH.scale<.75){if(!GLIDE.proven){GLIDE.probe=ms;SMOOTH.scale=1}return}
- SMOOTH.scale=Math.round((SMOOTH.scale-.1)*10)/10}
+ if(!moving){if(now-G.moved>220&&G.moved){// next time, start from what suited this phone. After three easy moves, try a little sharper
+    if(!G.good)G.hold=3;else if(G.hold)G.hold--;
+    if(SMOOTH.scale<1)SMOOTH.keep=G.good&&!G.hold?Math.min(1,SMOOTH.scale+.1):SMOOTH.scale;SMOOTH.scale=1;G.moved=G.probe=G.sharp=0;fresh();G.good=true;if(G.off)G.off--;if(G.proven)G.proven--}return}
+ const set=s=>{SMOOTH.scale=s;G.skip=3};// the first frames after a change still belong to the old size
+ if(!G.moved){SMOOTH.scale=SMOOTH.keep;G.skip=0}G.moved=now;if(G.off||iv>200)return;if(G.skip){G.skip--;return}G.sum+=iv;G.max=Math.max(G.max,iv);if(++G.n<(G.probe&&!G.sharp?20:10))return;
+ // the longest frame is left out: a single hitch says nothing about the size of the picture
+ const ms=(G.sum-G.max)/(G.n-1);fresh();if(ms>17.6)G.good=false;
+ // at the softest: sharp for a moment, then soft again, to see whether softening is what helps. A phone's own speed drifts as it warms up, so sharp is compared with soft
+ // on both sides of it, and softening is only given up (for ten moves) when it gained nothing twice running, as when battery saver holds the phone at 30 frames a second
+ if(G.sharp){const gain=G.sharp/((G.probe+ms)/2);G.probe=G.sharp=0;if(gain>1.04){G.proven=10;G.doubt=0}else if(++G.doubt>1){G.doubt=0;G.off=10;SMOOTH.keep=SMOOTH.scale=1}return}
+ if(G.probe){G.sharp=ms;set(.7);return}
+ if(ms<=19.5)return;if(SMOOTH.scale<.75){if(!G.proven){G.probe=ms;set(1)}return}
+ set(PHONE_()?.7:Math.round((SMOOTH.scale-.1)*10)/10)}
+const PHONE_=()=>matchMedia('(pointer:coarse)').matches;
 SMOOTH.resume=()=>renderer.setAnimationLoop(SMOOTH.loop);
 
 // one frame of the map: the scene, then the tilt-shift blur (two passes) or a plain copy

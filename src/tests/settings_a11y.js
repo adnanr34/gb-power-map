@@ -25,6 +25,8 @@ const [VW,VH,TAG]=[+process.argv[2],+process.argv[3],process.argv[4]];
  await p.screenshot({path:S+`st_${TAG}_ham.png`});r.axeHam=await axe();
  await p.keyboard.press('Escape');r.hamEsc=await p.evaluate(()=>({open:!document.getElementById('hamMenu').hidden,focus:document.activeElement.id}));
  await p.click('#menuBtn');await p.waitForTimeout(200);await p.mouse.click(VW/2,VH/2);r.outside=await p.evaluate(()=>document.getElementById('hamMenu').hidden);
+ // that tap may have landed on a group of pins, whose list then opens: close it as a visitor would
+ if(await p.evaluate(()=>document.getElementById('nearby').open)){await p.keyboard.press('Escape');await p.waitForTimeout(300)}
  await p.click('#menuBtn');await p.click('#hmSet');await p.waitForTimeout(600);
  r.setPanel=await p.evaluate(()=>({open:!document.getElementById('settings').hidden,n:document.querySelectorAll('#settings .tg').length,focus:document.activeElement.id}));
  await p.screenshot({path:S+`st_${TAG}_setpanel.png`});r.axeSet=await axe();
