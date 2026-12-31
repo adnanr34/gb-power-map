@@ -18,31 +18,42 @@ function sunAt(a,t){
  const y=read(t-864e5,36e5),ka=sunK(new Date(L[0])),k=sunK(new Date(t)),c=ka>0?L[1]*Math.min(3,k/ka):0;
  if(y==null)return t-L[0]<=SUN_HALF?Math.max(0,L[1]):ka>.03||k<=.03?Math.round(Math.max(0,c)):null;// a reading from first light says nothing about noon
  const w=clamp(Math.max(ka/.3,1-(t-L[0])/36e5),0,1);return Math.round(Math.max(0,w*c+(1-w)*y))}
-// every usable reading from several places, as one list. Where two give the same half-hour, the later list wins. Blanks aren't readings
-function sunMerge(...S){const m=new Map();for(const a of S)for(const[x,q]of a||[])if(q!=null&&isFinite(q)&&isFinite(x))m.set(x,Math.max(0,+q));return[...m].sort((a,b)=>a[0]-b[0])}
-// all that one set of figures knows about solar: its saved history, its own readings and its single last one
-const sunHeld=L=>L?sunMerge(L.hist?.ws?.solar,L.sun,L.solarAt?[[Date.parse(L.solarAt)+SUN_HALF,L.solar]]:0):[];
+// a number, or null for a blank: an empty answer isn't a zero
+const num=v=>{const n=typeof v==='string'&&!v.trim()||v==null||typeof v==='boolean'?NaN:+v;return isFinite(n)?n:null};
+/* Every half-hourly wind and solar reading this page has been given, from Elexon or the saved copy, in one place: WS.solar=[[ms at the middle of the half-hour, MW, ms when published]...],
+   oldest first. The live view, the replay and the journey all read from it, so the same moment always gets the same answer, and changing where the national figures come from loses nothing.
+   Elexon sometimes sends a half-hour again with a corrected figure: the one published last counts, whatever order they come in.
+   One published before its half-hour was over can't be a measurement, so it's left out: in March and April 2026 Elexon sent 1,427 of those, with almost no wind, and corrected every one */
+const WS={off:[],on:[],solar:[]},wsSeen=new WeakSet();
+const wsMerge=(...S)=>{const m=new Map();for(const a of S)for(const[x,q,p]of a||[]){const v=num(q),at=+p||0,h=m.get(x);if(v!=null&&isFinite(x)&&!(at&&at<x+SUN_HALF)&&(!h||at>=h[2]))m.set(x,[x,Math.max(0,v),at])}return[...m.values()].sort((a,b)=>a[0]-b[0])};
+// remember all that a set of figures (live, saved or a day of history) says about wind and solar. A replayed moment is worked out from these, so it's never one of them
+function wsKeep(L){const id=L&&(L.ws||L);if(!L||L.replay||wsSeen.has(id))return;wsSeen.add(id);const h=L.hist&&L.hist.ws||L.ws||{};
+ WS.off=wsMerge(WS.off,h.off);WS.on=wsMerge(WS.on,h.on);WS.solar=wsMerge(WS.solar,h.solar,L.sun,L.solarAt?[[Date.parse(L.solarAt)+SUN_HALF,L.solar,L.solarPub]]:0)}
+// wind on land or at sea at a time, used only to share out the national wind figure. Between readings close together it's worked out; otherwise the last one stands for up to 28 hours
+function wsAt(k,t){const a=WS[k];let i=-1;while(a[i+1]&&a[i+1][0]<=t)i++;const p=a[i],n=a[i+1];
+ return p&&n&&n[0]-p[0]<=SUN_GAP?p[1]+(n[1]-p[1])*(t-p[0])/(n[0]-p[0]):p&&t-p[0]<SUN_BACK?p[1]:!p&&n&&n[0]-t<=SUN_HALF?n[1]:null}
 // null: daylight, and nothing to go on. After dark it's zero either way
-function sunOf(L){const t=Date.parse(L.at),v=L.replay||!L.solarAt&&!L.sun&&!L.hist?L.solar==null?null:Math.max(0,+L.solar):sunAt(sunHeld(L),t);
+function sunOf(L){const t=Date.parse(L.at);wsKeep(L);const v=L.replay||L.solar!=null&&!L.solarAt&&!L.sun&&!L.hist?num(L.solar):sunAt(WS.solar,t);
  return v??(sunK(new Date(t))>0?null:0)}
 const solarEst=L=>sunOf(L)??0;
-// the same readings for a replay as for the live view, so that the two agree
-const sunBoth={};function sunReplay(H){if(sunBoth.H!==H||sunBoth.L!==LIVE||sunBoth.s!==H.ws.solar)Object.assign(sunBoth,{H,L:LIVE,s:H.ws.solar,a:sunMerge(sunHeld(LIVE),H.ws.solar)});return sunBoth.a}
+// how much of a day's daylight has no solar figure: 'all', 'some' (an hour or more) or ''. The chart can't show a gap by itself: it would look like none was made
+function sunMiss(H){let n=0,d=0;wsKeep(H);for(let i=0;i<H.n;i++){const t=H.t0+i*H.step;if(sunK(new Date(t))>0){d++;if(sunAt(WS.solar,t)==null)n++}}return n&&n===d?'all':n>=12?'some':''}
 // compact history: {t0,step,f:{fuel:[...]},ws:{off|on|solar:[[ms,q]...]},u:{t0,step,ids,v:[[...]...]}|null}
 function histFuel(rows,t0,t1){const step=3e5,N=Math.floor((t1-t0)/step)+1,f={};
- for(const r of rows){const i=Math.round((Date.parse(r.startTime)-t0)/step);if(i<0||i>=N)continue;(f[r.fuelType]=f[r.fuelType]||Array(N).fill(null))[i]=+r.generation}
+ for(const r of rows){const i=Math.round((Date.parse(r.startTime)-t0)/step);if(i<0||i>=N)continue;(f[r.fuelType]=f[r.fuelType]||Array(N).fill(null))[i]=num(r.generation)}
  // drop steps no fuel reached (not yet published), then fill gaps from the step before
  let n=N;while(n>0&&!Object.values(f).some(a=>a[n-1]!=null))n--;
  for(const k in f){const a=f[k].slice(0,n),z=a.find(v=>v!=null)??0;for(let i=0;i<n;i++)if(a[i]==null)a[i]=i?a[i-1]:z;f[k]=a}
  return{t0,step,f,n}}
 function histWS(rows){const ws={off:[],on:[],solar:[]},K={'Wind Offshore':'off','Wind Onshore':'on','Solar':'solar'};
- for(const r of rows||[]){const k=K[r.psrType];if(k&&r.quantity!=null&&isFinite(r.quantity))ws[k].push([Date.parse(r.startTime)+9e5,+r.quantity])}
- for(const k in ws)ws[k].sort((a,b)=>a[0]-b[0]);return ws}
+ for(const r of rows||[]){const k=K[r.psrType];if(k)ws[k].push([Date.parse(r.startTime)+9e5,r.quantity,Date.parse(r.publishTime)||0])}
+ // published at the same moment with different figures: the larger, so the order can't matter
+ for(const k in ws)ws[k]=wsMerge(ws[k].sort((a,b)=>a[2]-b[2]||num(a[1])-num(b[1])));return ws}
 function histUnits(pn,bo,t0,n,step){const by={},add=(r,k)=>{const u=by[r.bmUnit]||(by[r.bmUnit]={p:[],b:[]});u[k].push([Date.parse(r.timeFrom),Date.parse(r.timeTo),r.levelFrom,r.levelTo,orderKey(r)])};
  for(const r of pn)add(r,'p');for(const r of bo)add(r,'b');
  const lv=(s,t)=>t>=s[0]&&t<=s[1]?s[2]+(s[3]-s[2])*(s[1]>s[0]?(t-s[0])/(s[1]-s[0]):0):null,ids=Object.keys(by),v=[];
  for(let i=0;i<n;i++){const t=t0+i*step,row=[];for(const id of ids){const U=by[id];let x=null,kk=-1,pf=-1;
-   for(const s of U.p){const y=lv(s,t);if(y!=null&&s[0]>pf){x=y;pf=s[0]}}
+   for(const s of U.p){const y=lv(s,t);if(y!=null&&s[0]>=pf){x=y;pf=s[0]}}
    for(const s of U.b){if(s[4]<=kk)continue;const y=lv(s,t);if(y!=null){x=y;kk=s[4]}}
    row.push(x==null?null:Math.round(x))}v.push(row)}
  return{t0,step,ids,v}}
@@ -51,21 +62,19 @@ async function fetchHist(onNat){const j=r=>{if(!r.ok)throw new Error('HTTP '+r.s
  const[fi,ws]=await Promise.all([fetch(`${API}/datasets/FUELINST/stream?publishDateTimeFrom=${iso(t0)}&publishDateTimeTo=${iso(t1+3e5)}`,o()).then(j),
   fetch(`${API}/generation/actual/per-type/wind-and-solar?from=${iso(t0-4*36e5)}&to=${iso(t1)}&format=json`,o()).then(j).then(d=>d.data).catch(()=>[])]);
  const F=histFuel(fi,t0,t1);if(F.n<12)throw new Error('no history');
- const H={t0,step:F.step,f:F.f,n:F.n,ws:histWS(ws),u:null};H.ws.solar=await sunAll(t1,H.ws.solar);onNat(H);
+ const H={t0,step:F.step,f:F.f,n:F.n,ws:histWS(ws),u:null};wsKeep(H);await sunTopUp(t1);onNat(H);
  // unit-level history (a few MB): physical notifications plus National Grid acceptances, sampled every 5 minutes
  // (instructions from before the day began can still be in force when it starts)
  try{const{pn,bo,off}=await unitRows((ds,q)=>fetch(`${API}/datasets/${ds}/stream?from=${iso(t0-(ds==='PN'?0:ORDERS_BACK))}&to=${iso(t1+3e5)}&${q}`,o()).then(j));H.u={...histUnits(pn,bo,t0,H.n,H.step),off}}catch(e){}
  return H}
 // the map's data at history step i, in the same shape as a live snapshot
-function frameAt(H,i){i=clamp(i,0,H.n-1);const t=H.t0+i*H.step,fuel={};for(const k in H.f)fuel[k]=H.f[k][i];
- const ip=a=>{if(!a||!a.length)return null;if(t<=a[0][0])return a[0][1];const L=a[a.length-1];if(t>=L[0])return L[1];
-  let k=0;while(a[k+1][0]<t)k++;const[x0,y0]=a[k],[x1,y1]=a[k+1];return y0+(y1-y0)*(t-x0)/(x1-x0)};
+function frameAt(H,i){wsKeep(H);i=clamp(i,0,H.n-1);const t=H.t0+i*H.step,fuel={};for(const k in H.f)fuel[k]=H.f[k][i];
  // station figures: every five minutes when fetched here; half-hourly in the saved copy, plus one at its very end (U.end), with the steps between worked out.
  // Past the last figure it's held, and says its own time. A unit that sent nothing at the nearer figure has none here either
  let units=null,ut=t,filled=false;const U=H.u;if(U&&U.v.length){const n=U.v.length,m=U.end?n-1:n,a=clamp(Math.floor((t-U.t0)/U.step),0,m-1),b=a+1<m?a+1:n-1,ta=U.t0+a*U.step,tb=b===a?ta:b<m?ta+U.step:U.end,w=tb>ta?clamp((t-ta)/(tb-ta),0,1):0;
   units={};if(t>=tb)ut=tb;filled=w>0&&w<1;U.ids.forEach((id,k)=>{const x=U.v[a][k],y=U.v[b][k],v=x==null||y==null?w<.5?x:y:x+(y-x)*w;if(v!=null)units[id]=Math.round(v)})}
  const at=new Date(t).toISOString().slice(0,19)+'Z';
- return{at,fuel,off:ip(H.ws.off),on:ip(H.ws.on),solar:sunAt(sunReplay(H),t),solarAt:at,units,unitsOff:U&&U.off,filled,unitsAt:units?new Date(ut).toISOString().slice(0,19)+'Z':null,src:'Elexon BMRS',replay:true}}
+ return{at,fuel,off:wsAt('off',t),on:wsAt('on',t),solar:sunAt(WS.solar,t),solarAt:at,units,unitsOff:U&&U.off,filled,unitsAt:units?new Date(ut).toISOString().slice(0,19)+'Z':null,src:'Elexon BMRS',replay:true}}
 
 /* replay bar */
 const RP={i:0,play:null,raf:0};
@@ -85,7 +94,7 @@ function rpReady(H,src){HIST.H=H;HIST.src=src;HIST.st=H.u?'full':'nat';const r=$
  drawSpark();if(VIEW)rpSet(Math.min(RP.i,H.n-1));else{RP.i=H.n-1;r.value=RP.i;$('rpTime').textContent=readingTime()}rpNote()}
 function rpNote(){const H=HIST.H,el=$('rpNote');if(!H){el.textContent=HIST.st==='loading'?'Loading the last 24 hours from Elexon…':'History isn\u2019t available right now.';return}
  const end=rpLabel(H.n-1);
- el.textContent=(HIST.src==='direct'?'Last 24 hours':'Saved history ending '+end)+(H.u?H.u.step>H.step?' \u00b7 station figures are half-hourly, filled in between':'':HIST.st==='nat'?' \u00b7 loading station detail\u2026':' \u00b7 national totals only')}
+ el.textContent=(HIST.src==='direct'?'Last 24 hours':'Saved history ending '+end)+(H.u?H.u.step>H.step?' \u00b7 station figures are half-hourly, filled in between':'':HIST.st==='nat'?' \u00b7 loading station detail\u2026':' \u00b7 national totals only')+({all:' \u00b7 no solar figures, so the chart leaves solar out',some:' \u00b7 some solar figures are missing'}[sunMiss(H)]||'')}
 async function rpOpen(o){o=o??$('rp').hidden;$('rp').hidden=!o;$('rpBtn').setAttribute('aria-expanded',o);$('rpBtn').classList.toggle('on',o);
  if(!o){rpStop();if(VIEW)rpSet(RP.i,true);return}
  if(!state.ui.bar){state.ui.bar=true;syncUI()}

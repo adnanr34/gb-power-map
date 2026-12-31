@@ -568,7 +568,7 @@ document.addEventListener('keydown',e=>{
 },true);
 const stName={build:'Under construction',part:'Partly operating, still commissioning',closed:'Closed'};
 // what to say for a working station whose output rounds to nothing. Cables and batteries have words of their own
-const offNow=s=>noFig(s)?'No figure just now':['ic','bat'].includes(s.t)||['closed','build'].includes(s.status)||fmt(s.out||0)!=='0'?'':s.units&&s.units[2]<s.units[1]?'No output reported':state.scen!=='live'?'Not running (simulated)':isPast()?'Not running at this time':'Not running right now';
+const offNow=s=>noFig(s)?isPast()?'No figure for this time':'No figure just now':['ic','bat'].includes(s.t)||['closed','build'].includes(s.status)||fmt(s.out||0)!=='0'?'':s.units&&s.units[2]<s.units[1]?'No output reported':state.scen!=='live'?'Not running (simulated)':isPast()?'Not running at this time':'Not running right now';
 const modeName={oh:'Overhead line',ug:'Underground cable',dc:'Subsea HVDC link'};
 // a word that opens its glossary entry in a small pop-out
 const gw_=(k,t)=>`<button type="button" class="gw" data-g="${k}" aria-haspopup="dialog">${esc(t)}</button>`;

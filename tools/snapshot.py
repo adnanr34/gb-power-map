@@ -6,19 +6,31 @@ def get(p):
     # one more try: a single failed request would otherwise cost every station its figure
     try: return json.load(urllib.request.urlopen(API + p, timeout=30))
     except Exception: time.sleep(2); return json.load(urllib.request.urlopen(API + p, timeout=30))
-rows = get("/datasets/FUELINST?format=json")["data"]
+P = lambda s: dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
+# a number, or None for a blank: an empty answer isn't a zero (same as num in replay.js)
+def num(v):
+    try: x = float(v) if not isinstance(v, bool) else None
+    except (TypeError, ValueError): return None
+    return None if x is None or x != x or abs(x) == float("inf") else int(x) if x == int(x) and not isinstance(v, float) else x
+rows = [r for r in get("/datasets/FUELINST?format=json")["data"] if num(r["generation"]) is not None]
 at = max(r["startTime"] for r in rows)
-fuel = {r["fuelType"]: r["generation"] for r in rows if r["startTime"] == at}
+fuel, ft = {}, {}
+for r in rows:
+    if r["startTime"] > ft.get(r["fuelType"], ""): fuel[r["fuelType"]] = num(r["generation"]); ft[r["fuelType"]] = r["startTime"]
 now = dt.datetime.now(dt.timezone.utc); f = now - dt.timedelta(hours=8)
 iso = lambda d: d.strftime("%Y-%m-%dT%H:%MZ")
+# Elexon sometimes sends a half-hour again with a corrected figure: the one published last counts, whatever order they come in
+# One published before its half-hour was over can't be a measurement, so it's left out (same as wsMerge in replay.js)
+usable = lambda r: num(r["quantity"]) is not None and not (r.get("publishTime") and P(r["publishTime"]) < P(r["startTime"]) + dt.timedelta(minutes=30))
+newer = lambda r: (r["startTime"], r.get("publishTime") or "", num(r["quantity"]))
 ws = {}
 try:
     for r in get(f"/generation/actual/per-type/wind-and-solar?from={iso(f)}&to={iso(now)}&format=json")["data"]:
         k = r["psrType"]
-        if r["quantity"] is None: continue
-        if k not in ws or r["startTime"] > ws[k]["startTime"]: ws[k] = r
+        if not usable(r): continue
+        if k not in ws or newer(r) > newer(ws[k]): ws[k] = r
 except Exception: pass
-q = lambda k: ws[k]["quantity"] if k in ws else None
+q = lambda k: num(ws[k]["quantity"]) if k in ws else None
 # unit outputs now: physical notification, overridden by the latest National Grid acceptance in force
 import os, urllib.parse
 # the station-to-unit list: from parts/bmu.js in the source folder, or from the built index.html in the site repo
@@ -43,8 +55,10 @@ def unit_rows(start, end):
         except Exception: off += b; continue
         pn += p; bo += o
     if len(off) == len(ids): raise RuntimeError("no units")
+    # a plan or instruction with a blank level says nothing about how much, so that unit gets no figure either
+    off += sorted({r["bmUnit"] for r in pn + bo if num(r["levelFrom"]) is None or num(r["levelTo"]) is None} - set(off)); bad = set(off)
+    pn, bo = [r for r in pn if r["bmUnit"] not in bad], [r for r in bo if r["bmUnit"] not in bad]
     return pn, bo, off
-P = lambda s: dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
 def lvl(r):
     a, b = P(r["timeFrom"]), P(r["timeTo"])
     if not a <= now <= b: return None
@@ -71,7 +85,7 @@ def history():
     N = (t1 - t0) // 300000 + 1; f = {}
     for r in rows:
         i = round((ms(r["startTime"]) - t0) / 300000)
-        if 0 <= i < N: f.setdefault(r["fuelType"], [None] * N)[i] = r["generation"]
+        if 0 <= i < N: f.setdefault(r["fuelType"], [None] * N)[i] = num(r["generation"])
     n = N
     while n > 0 and not any(a[n - 1] is not None for a in f.values()): n -= 1
     for k in f:
@@ -81,8 +95,10 @@ def history():
         f[k] = a
     ws = {"off": [], "on": [], "solar": []}; K = {"Wind Offshore": "off", "Wind Onshore": "on", "Solar": "solar"}
     try:
-        for r in get(f"/generation/actual/per-type/wind-and-solar?from={iso(di(t0 - 4 * 3600000))}&to={iso(di(t1))}&format=json")["data"]:
-            if r["psrType"] in K and r["quantity"] is not None: ws[K[r["psrType"]]].append([ms(r["startTime"]) + 900000, r["quantity"]])
+        # each reading: the middle of its half-hour, MW, and when it was published
+        rr = [r for r in get(f"/generation/actual/per-type/wind-and-solar?from={iso(di(t0 - 4 * 3600000))}&to={iso(di(t1))}&format=json")["data"] if r["psrType"] in K and usable(r)]
+        best = {(r["psrType"], r["startTime"]): r for r in sorted(rr, key=newer)}
+        for (k, s), r in best.items(): ws[K[k]].append([ms(s) + 900000, num(r["quantity"]), ms(r["publishTime"]) if r.get("publishTime") else 0])
     except Exception: pass
     for k in ws: ws[k].sort()
     u = None
@@ -132,6 +148,6 @@ except Exception: ci = None
 try: hist = history()
 except Exception: hist = None
 print(json.dumps({"at": at, "fuel": fuel, "off": q("Wind Offshore"), "on": q("Wind Onshore"),
-  "solar": q("Solar"), "solarAt": ws.get("Solar", {}).get("startTime"), "src": "Elexon BMRS",
+  "solar": q("Solar"), "solarAt": ws.get("Solar", {}).get("startTime"), "solarPub": int(P(ws["Solar"]["publishTime"]).timestamp() * 1000) if ws.get("Solar", {}).get("publishTime") else 0, "src": "Elexon BMRS",
   "units": units or None, "unitsOff": units_off, "unitsAt": now.strftime("%Y-%m-%dT%H:%M:%SZ") if units else None,
   "fetched": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "hist": hist, "ci": ci}, separators=(",", ":")))

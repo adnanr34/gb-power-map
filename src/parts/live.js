@@ -8,15 +8,17 @@ async function fetchLive(){
  const now=new Date(),from=new Date(now-SUN_BACK),iso=d=>d.toISOString().slice(0,16)+'Z';
  const[fi,ws]=await Promise.all([fetch(API+'/datasets/FUELINST?format=json',o).then(j),fetch(`${API}/generation/actual/per-type/wind-and-solar?from=${iso(from)}&to=${iso(now)}&format=json`,o).then(j).catch(()=>null)]);
  const rows=fi.data||[];if(!rows.length)throw new Error('no data');
- const at=rows.reduce((m,r)=>r.startTime>m?r.startTime:m,'');const fuel={};for(const r of rows)if(r.startTime===at)fuel[r.fuelType]=+r.generation;
- const last={};for(const r of(ws&&ws.data)||[])if(r.quantity!=null&&(!last[r.psrType]||r.startTime>last[r.psrType].startTime))last[r.psrType]=r;// a blank isn't a zero
- const q=k=>last[k]?+last[k].quantity:null;let u=null;try{u=await fetchUnits(now)}catch(e){}
- const sun=await sunAll(+now,histWS(ws&&ws.data).solar);
- return{at,fuel,off:q('Wind Offshore'),on:q('Wind Onshore'),solar:q('Solar'),solarAt:last.Solar?.startTime||null,sun,units:u&&u.U,unitsOff:u&&u.off,unitsAt:u?now.toISOString():null,src:'Elexon BMRS',fetched:now.toISOString()}}
-// the solar readings just fetched, with the ones already here, so that a short or late answer never loses a newer one. The saved copy is asked
-// when the newest is over four hours old (they always arrive about three hours late)
-async function sunAll(t,got){let a=sunMerge(HIST.H?.ws?.solar,sunHeld(LIVE),got);const old=()=>!a.length||t-a[a.length-1][0]>4*36e5;
- if(old())a=sunMerge(sunHeld(await fetchSaved().catch(()=>null)),a);return a.filter(r=>t-r[0]<56*36e5)}
+ // a blank isn't a zero: a source with none at the newest time keeps its last figure, as the replay does
+ const at=rows.reduce((m,r)=>num(r.generation)!=null&&r.startTime>m?r.startTime:m,'');if(!at)throw new Error('no data');
+ const fuel={},ft={};for(const r of rows){const v=num(r.generation);if(v!=null&&!(r.startTime<=ft[r.fuelType])){fuel[r.fuelType]=v;ft[r.fuelType]=r.startTime}}
+ const got={ws:histWS(ws&&ws.data)};wsKeep(got);let u=null;try{u=await fetchUnits(now)}catch(e){}
+ await sunTopUp(+now);const sun=got.ws.solar,s=sun[sun.length-1],t=Date.parse(at);
+ return{at,fuel,off:wsAt('off',t),on:wsAt('on',t),solar:s?s[1]:null,solarAt:s?new Date(s[0]-SUN_HALF).toISOString():null,solarPub:s?s[2]:0,sun,units:u&&u.U,unitsOff:u&&u.off,unitsAt:u?now.toISOString():null,src:'Elexon BMRS',fetched:now.toISOString()}}
+// Elexon's answer can come back short. The newest solar reading is never more than 2 hours 45 minutes old when all is well (measured over 2026), and there's one for this time yesterday.
+// If not, the saved copy may know better, so its readings are added too: once in ten minutes at most, as it only changes every half hour
+const SUN_LATE=175*6e4;let sunCopy=null;
+async function sunTopUp(t){const a=WS.solar;if(a.length&&t-a[a.length-1][0]<=SUN_LATE&&a.some(r=>Math.abs(t-864e5-r[0])<=36e5))return;
+ if(!sunCopy||Date.now()-sunCopy.t>6e5)sunCopy={t:Date.now(),p:fetchSaved()};const c=sunCopy;try{wsKeep(await c.p)}catch(e){if(sunCopy===c)sunCopy=null}}
 // each mapped unit's output now: its physical notification (declared plan) unless a National Grid instruction (BOALF acceptance) is in force
 // Elexon returns the instructions that START inside the time asked for, not all those in force, so look back further than any lasts (the longest found was 88 minutes)
 const ORDERS_BACK=2*36e5;
@@ -25,7 +27,9 @@ const ORDERS_BACK=2*36e5;
 async function unitRows(get){const ids=[...new Set(Object.values(BMU).flat())],off=new Set(),B=[];for(let i=0;i<ids.length;i+=70)B.push(ids.slice(i,i+70));
  const ask=async(ds,b)=>{const q=b.map(u=>'bmUnit='+encodeURIComponent(u)).join('&'),t=Date.now();try{return await get(ds,q)}catch(e){if(Date.now()-t>5e3)throw e;await new Promise(r=>setTimeout(r,700));return get(ds,q)}};
  const P=await Promise.all(B.map(b=>Promise.all([ask('PN',b),ask('BOALF',b)]).catch(()=>{b.forEach(u=>off.add(u));return null}))),ok=P.filter(Boolean);
- if(!ok.length)throw new Error('no units');return{pn:ok.flatMap(x=>x[0]),bo:ok.flatMap(x=>x[1]),off:[...off]}}
+ if(!ok.length)throw new Error('no units');const pn=ok.flatMap(x=>x[0]),bo=ok.flatMap(x=>x[1]);
+ // a plan or instruction with a blank level says nothing about how much, so that unit gets no figure either
+ for(const r of[...pn,...bo])if(num(r.levelFrom)==null||num(r.levelTo)==null)off.add(r.bmUnit);const has=r=>!off.has(r.bmUnit);return{pn:pn.filter(has),bo:bo.filter(has),off:[...off]}}
 // which of two instructions is the later: by the time it was accepted, then by its number (small enough to stay an exact number)
 const orderKey=r=>Date.parse(r.acceptanceTime||0)*1e3+(+r.acceptanceNumber||0)%1e7;
 async function fetchUnits(now){const iso=d=>new Date(d).toISOString().slice(0,16)+'Z',t=+now;
@@ -98,7 +102,8 @@ function liveStatus(){const el=$('live');if(state.scen!=='live'){el.hidden=true;
 // once a minute: a page left open with no connection stops saying "now" when its figures turn 20 minutes old, whatever is on show
 let agePast=false;
 function agePass(){const old=Date.now()-new Date(LIVE.at)>=NOW_FOR;if(old!==agePast){agePast=old;if(state.scen==='live'&&!VIEW){syncUI();update();return}}liveStatus()}
-function applyLive(d,src){if(!d||!d.fuel||!d.at)return;if(src!=='direct'&&d.at<=LIVE.at&&liveSrc!=='embedded')return;if(d.at<LIVE.at)return;LIVE=d;liveSrc=src;if(state.scen==='live'){syncUI();update();setMood(liveMood())}else liveStatus()}
+// the readings a set of figures brings are kept even when the figures themselves are older than those on show
+function applyLive(d,src){if(!d||!d.fuel||!d.at)return;wsKeep(LIVE);wsKeep(d);if(src!=='direct'&&d.at<=LIVE.at&&liveSrc!=='embedded')return;if(d.at<LIVE.at)return;{const t=Date.parse(d.at);LIVE={...d,off:wsAt('off',t)??d.off,on:wsAt('on',t)??d.on}}liveSrc=src;if(state.scen==='live'){syncUI();update();setMood(liveMood())}else liveStatus()}
 // saved figures, refreshed every half hour by a free GitHub Actions job: used when Elexon can't be reached
 const SAVED_URL='https://raw.githubusercontent.com/adnanr34/gb-power-map/data/live.json';
 async function fetchSaved(){const r=await fetch(SAVED_URL,{cache:'no-cache',...giveUp()});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}

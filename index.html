@@ -4962,7 +4962,7 @@ function windChip(){const b=$('wpanelBtn');if(!b)return;const w=windNational();
   b.setAttribute('aria-label',`Wind: ${mph} mph from the ${d}${w.live?', live average':', from the weather preset'}. Open the wind panel`)}
  if(!$('wpanel').hidden)windPanel()}
 function windCard(s){const w=windAt(s.x,s.z);if(!w)return'';const mph=Math.round(w.ws*MPH),f=clamp((s.out||0)/(s.mw||1),0,1);
- return`<div class="kv"><span>Local wind${w.live?'':' (preset)'}</span><b>${mph} mph from the ${COMPASS_AB[dirIdx(w.from)]}</b></div><p class="mute">${s.status==='build'&&!s.out?'Not yet generating.':noFig(s)?'There’s no figure for this farm just now, so its turbines are drawn still.':f<.01?`Turbines parked: not generating ${isPast()?'at this time':'right now'}.`:`Turbines face into the wind and turn at a speed set by this farm’s output (${gw_('loadfactor',(f*100).toFixed(0)+'% of capacity')}).`}</p>`}
+ return`<div class="kv"><span>Local wind${w.live?'':' (preset)'}</span><b>${mph} mph from the ${COMPASS_AB[dirIdx(w.from)]}</b></div><p class="mute">${s.status==='build'&&!s.out?'Not yet generating.':noFig(s)?`There’s no figure for this farm ${isPast()?'at this time':'just now'}, so its turbines are drawn still.`:f<.01?`Turbines parked: not generating ${isPast()?'at this time':'right now'}.`:`Turbines face into the wind and turn at a speed set by this farm’s output (${gw_('loadfactor',(f*100).toFixed(0)+'% of capacity')}).`}</p>`}
 function windPanel(){const w=windNational(),F=windFarms(),el=$('windBody');
  const farms=`<div class="kv"><span>Wind farms · ${readingTime()}</span><b>${gw(F.o)} GW</b></div><div class="kv"><span>Share of their capacity</span><b>${F.c?(F.o/F.c*100).toFixed(0):0}%</b></div>`;
  if(!w){el.innerHTML=`<p class="note">Waiting for live wind readings from Open-Meteo. If they can’t be reached, choose a weather preset in Time &amp; weather.</p>${farms}`;return}
@@ -5016,7 +5016,7 @@ function batNational(){if(state.scen==='live'){if(!R.bat)return null;return R.ba
 function batStat(){const n=batNational();if(n==null)return'';const a=Math.abs(n);
  return`<div title="${state.scen==='live'?`Net output of ${R.bat.n} battery units listed by Elexon`:'Battery sites on the map, illustrative'}"><b>${gw(a)} GW</b>${a<50?'batteries idle':n>0?'batteries discharging':'batteries charging'}</div>`}
 function batCard(s){const f=(s.out||0)/(s.mw||1);
- return`<p class="mute">${noFig(s)?'Elexon has no figure for this site just now.':Math.abs(f)<.02?isPast()?'Idle at this time.':'Idle right now.':f>0?'Sending stored power to the grid: the light strips pulse amber.':'Storing power from the grid: the light strips glow steady green.'} Batteries charge when power is plentiful, such as on windy or sunny spells and overnight, and send it back when demand is high, usually for an hour or two at full power.</p>`}
+ return`<p class="mute">${noFig(s)?`Elexon has no figure for this site ${isPast()?'at this time':'just now'}.`:Math.abs(f)<.02?isPast()?'Idle at this time.':'Idle right now.':f>0?'Sending stored power to the grid: the light strips pulse amber.':'Storing power from the grid: the light strips glow steady green.'} Batteries charge when power is plentiful, such as on windy or sunny spells and overnight, and send it back when demand is high, usually for an hour or two at full power.</p>`}
 /* ---------- live imports and exports: stats button, panel with every link, 24-hour chart, live country labels ---------- */
 const IMEX={h:null,st:'idle',at:0,lbl:[]};
 const icSites=()=>SITES.filter(s=>s.t==='ic');
@@ -5301,12 +5301,14 @@ function tMix(){const bt=R.byType||{},c={wind:Math.max(0,bt.off||0)+Math.max(0,b
 /* ---------- small pictures for the card ---------- */
 const LADDER=[['Generator','about 20,000 V'],['Transmission','400,000 V'],['Transmission','275,000 V'],['Regional','132,000 V'],['Local','33,000 V'],['Street','11,000 V'],['Your sockets','230 V']];
 function vLadder(on,fade=[]){return`<ol class="tvis tlad" aria-label="Voltage steps">${LADDER.map(([a,b],k)=>`<li class="${on.includes(k)?'on':fade.includes(k)?'fade':''}"${on.includes(k)?' aria-current="step"':''}><span>${a}</span><b>${b}</b></li>`).join('')}</ol>`}
+// the beat has its own clock: if its readings stop coming, the last one stops being called live
+const fqOld=()=>!!TOUR.freq&&Date.now()-Date.parse(TOUR.freq.at)>=NOW_FOR;
 function vFreq(k=0){const f=TOUR.freq,test=k>0,v=test?TOUR.sim??50:f?f.v:50,a=clamp((v-50)/.5,-1,1)*80,arc=(a0,a1)=>{const p=t=>[60+46*Math.sin(t*Math.PI/180),62-46*Math.cos(t*Math.PI/180)];const[x0,y0]=p(a0),[x1,y1]=p(a1);return`M${x0.toFixed(1)} ${y0.toFixed(1)}A46 46 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`};
  return`<div class="tvis tfq"><svg viewBox="0 0 120 74" width="112" height="69" role="img" aria-label="${test?`Dial for the kettle test, a simplified example: the beat ${k===1?'falls from 50':'climbs from '+FQ_AT[1]} to ${FQ_AT[k]} hertz`:`Grid frequency ${v.toFixed(2)} hertz`}. The normal range is 49.8 to 50.2 hertz">
   <path d="${arc(-80,80)}" fill="none" stroke="rgba(127,140,150,.3)" stroke-width="9"/><path d="${arc(-32,32)}" fill="none" stroke="#3fb37a" stroke-width="9"/>
   <line id="fqNeedle" x1="60" y1="62" x2="60" y2="18" transform="rotate(${a.toFixed(1)} 60 62)" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="62" r="4" fill="currentColor"/>
   <text x="8" y="72" class="tdu">49.5</text><text x="112" y="72" text-anchor="end" class="tdu">50.5</text></svg>
-  <div><p class="tbig"${test?' aria-hidden="true"':''}><span id="fqVal">${v.toFixed(2)}</span> <small>Hz</small></p><p class="mute">${test?'Simplified example, not live':f?`Live from Elexon, ${ukTime(f.at)}`:'Typical value'}</p></div></div>`}
+  <div><p class="tbig"${test?' aria-hidden="true"':''}><span id="fqVal">${v.toFixed(2)}</span> <small>Hz</small></p><p class="mute">${test?'Simplified example, not live':f?`${fqOld()?'From Elexon at':'Live from Elexon,'} ${ukTime(f.at)}`:'Typical value'}</p></div></div>`}
 const KETTLE='<path d="M7 9h13l2 13H5z"/><path d="M20 11c4 0 5 5 1 8" fill="none" stroke-width="2.2"/><path d="M9 9V7a4.5 4.5 0 0 1 9 0v2" fill="none" stroke-width="2"/><path d="M6 12 1 9"/>';
 function vKettles(){const M=tMix(),n=M.map(m=>({...m,q:m.p*10,f:Math.floor(m.p*10)}));let left=10-n.reduce((a,m)=>a+m.f,0);
  n.slice().sort((a,b)=>(b.q-b.f)-(a.q-a.f)).forEach(m=>{if(left>0){m.f++;left--}});const K=n.filter(m=>m.f>0).flatMap(m=>Array(m.f).fill(m));
@@ -5476,14 +5478,14 @@ const TOUR_STEPS=[
   B:[{at:()=>{const[x,z]=tourTo();return[x,Math.max(0,groundY(x,z)),z]},
     hd:()=>{const k=tTopK(),g=TOUR.guess&&TOUR.guess!=='none'?TOUR.guess:null,/* earlier figures: the step before gave the time, and the date too would make a phone's card scroll */p=isPast(),w=p?'':' '+tWhen(),n=srcName(k);return`<img src="${srcImg(k)}" alt="">${g===k?`You’re right: ${p?'it was':'it’s'} ${n}${w}`:g?`Not quite: ${p?'it was':'it’s'} ${n}${w}`:`${p?'It was':'It’s'} mostly ${n}${w}`.replace('mostly ',srcP(k)>50?'mostly ':'')}`},
     t:()=>{const{k,s}=tPin(),g=TOUR.guess&&TOUR.guess!=='none'&&TOUR.guess!==k?TOUR.guess:null,of=tNI()?'Britain’s':'our';
-     return`${g?`${g==='sol'&&noSol()?'There’s no solar figure just now':`${capF(srcName(g))} ${tIs()} making ${srcP(g)?`${srcP(g)}%`:'almost nothing'}`}. `:''}${capF(srcName(k))} ${tIs()} making the most: ${g?`${srcP(k)}%`:`${srcP(k)}% of ${of} electricity`}.</p><p>The moving lights are electricity from every source, heading for ${TOUR.town&&!tNI()?`<b>${esc(tTown())}</b>`:'the example street'}. It’s a picture, not a route${tNI()?`. ${esc(tTown())} is on a separate grid, shared with Ireland, which this map can’t show live`:`: it all joins one shared grid, so your kettle gets some of everything`}.${tTight()?'':`</p><p>The glowing pin is <b>${esc(s.name)}</b>, ${s.cl?`a group of ${k==='sol'?'solar':'wind'} farms`:SRC_ONE[k]}.`}`},v:vFlow,
+     return`${g?`${g==='sol'&&noSol()?`There’s no solar figure ${isPast()?'for that time':'just now'}`:`${capF(srcName(g))} ${tIs()} making ${srcP(g)?`${srcP(g)}%`:'almost nothing'}`}. `:''}${capF(srcName(k))} ${tIs()} making the most: ${g?`${srcP(k)}%`:`${srcP(k)}% of ${of} electricity`}.</p><p>The moving lights are electricity from every source, heading for ${TOUR.town&&!tNI()?`<b>${esc(tTown())}</b>`:'the example street'}. It’s a picture, not a route${tNI()?`. ${esc(tTown())} is on a separate grid, shared with Ireland, which this map can’t show live`:`: it all joins one shared grid, so your kettle gets some of everything`}.${tTight()?'':`</p><p>The glowing pin is <b>${esc(s.name)}</b>, ${s.cl?`a group of ${k==='sol'?'solar':'wind'} farms`:SRC_ONE[k]}.`}`},v:vFlow,
     tags:()=>{const[x,z]=tourTo(),t=TOUR.town&&!tNI()?tTown():'Example street';return[{t,g:t,on:1,at:[[x,Math.max(0,groundY(x,z)),z]]}]},
     act:{label:()=>`Meet the sources, starting with ${srcName(tPin().k)}`,at:()=>pinTop(tPin().s)(),ic:()=>`<img src="${srcImg(tPin().k)}" alt="">`},do:()=>{TOUR.src=tPin().k;TOUR.srcS=tPin().s;TOUR.srcN=0;tourNext()},
     ask:['Is it really a mix?',()=>`<p>Yes. Every power station feeds the same network, all at once. It’s like many taps filling one pool: once the water’s in, you can’t tell which tap a cupful came from.</p><p>So no kettle has its own power station. Wherever you live in Great Britain, the fairest answer is the whole mix, and it changes minute by minute.</p>${CB?'':'<p>Are the lights’ colours hard to tell apart? Turn on <b>Colour-blind-friendly colours</b> in Settings.</p>'}`]}]},
  {h:'Meet the sources',camK:'src',pins:{types:SRC,stag:1},veil:.2,g:['power','demand','capacity','interconnector'],
   B:[{pick:true,at:()=>{const k=TOUR.src;if(k==='oth')return null;const s=srcAt();return s&&(TOUR.srcS||(s.out||0)>=20)?[s.x,Math.max(0,groundY(s.x,s.z)),s.z,pinPx(s.out)+8]:null},
-    hd:()=>`<img src="${srcImg(TOUR.src)}" alt="">${SRCS[TOUR.src][0]}: ${TOUR.src==='sol'&&noSol()?'no figure just now':`${srcP(TOUR.src)}% of Britain’s power`}`,
-    t:()=>{const k=TOUR.src,s=TOUR.srcS;return`${k==='sol'&&noSol()?'The latest readings haven’t arrived, so the totals here leave solar out. ':srcP(k)<1&&k==='sol'&&!tDay()?`${isPast()?'It was':'It’s'} dark, so solar ${tIs()} resting. `:''}${SRCS[k][1]}${s&&TOUR.srcN?` This pin is <b>${esc(s.name)}</b>, ${isRest(s)?`${restWord(s)} ${tWhen()}`:offNow(s)?`with ${offNow(s)[0].toLowerCase()+offNow(s).slice(1)}`:`${tMaking()} ${s.out>=100?tGW(s.out):fmt(s.out)+' MW'}${tEst(s)}`}.`:''}${TOUR.srcN?'':' The bigger the pin, the more it’s making.'}${srcVh(k)}`},
+    hd:()=>`<img src="${srcImg(TOUR.src)}" alt="">${SRCS[TOUR.src][0]}: ${TOUR.src==='sol'&&noSol()?`no figure ${isPast()?'for that time':'just now'}`:`${srcP(TOUR.src)}% of Britain’s power`}`,
+    t:()=>{const k=TOUR.src,s=TOUR.srcS;return`${k==='sol'&&noSol()?`${isPast()?'There’s no reading for that time':'The latest readings haven’t arrived'}, so the totals here leave solar out. `:srcP(k)<1&&k==='sol'&&!tDay()?`${isPast()?'It was':'It’s'} dark, so solar ${tIs()} resting. `:''}${SRCS[k][1]}${s&&TOUR.srcN?` This pin is <b>${esc(s.name)}</b>, ${isRest(s)?`${restWord(s)} ${tWhen()}`:offNow(s)?`with ${offNow(s)[0].toLowerCase()+offNow(s).slice(1)}`:`${tMaking()} ${s.out>=100?tGW(s.out):fmt(s.out)+' MW'}${tEst(s)}`}.`:''}${TOUR.srcN?'':' The bigger the pin, the more it’s making.'}${srcVh(k)}`},
     v:()=>{const k=TOUR.src,L=k==='oth'?[]:SITES.filter(s=>(k==='wind'?s.t==='off'||s.t==='on':s.t===k)&&s.status!=='build'&&s.status!=='closed'&&isRest(s)),w=[...new Set(L.map(restWord))].sort((a,b)=>(b==='resting')-(a==='resting'));return srcBtns('src',k,1)+(L.length?`<ul class="tkey trest"><li><img src="${pinImg(k,srcCol(k),1)}" alt="" width="16" height="20">${L.length} ${L.length>1?tAre():tIs()} ${w.join(' or ')} (hollow pin${L.length>1?'s':''})</li></ul>`:'')},go:()=>MKEYS.includes(TOUR.src)?'See how it’s made':'See how power is made',
     ask:['How much power is that altogether?',()=>{const s=tBig();return`<p>Great Britain ${tIs()} using about ${tGW(R.demand||0)} ${tWhen()}. That’s like ${kettles(R.demand||0)} kettles boiling at once.</p>${s?`<p>The busiest station on this map ${tIs()} ${esc(s.name)}, making about ${tGW(s.out)}${tEst(s)}: enough for ${kettles(s.out)} kettles. One gigawatt (GW) is a billion watts.</p>`:''}`}]}]},
  {h:'How it’s made',camK:'mach',hero:true,site:true,mach:true,lbl:'none',g:['power','capacity','carbon','pumped'],
@@ -5493,7 +5495,7 @@ const TOUR_STEPS=[
    {hd:()=>`<img src="${srcImg(TOUR.mk)}" alt="">Inside: ${SRCS[TOUR.mk][0].toLowerCase()}`,at:()=>null,low:()=>innerHeight<=700?276:0,t:()=>`${MACH.site.sub==='ps'?MACHS.hyd.ps:MACHS[TOUR.mk].t}${TOUR.mk==='wind'&&MACH.lv<2?' Try more wind.':''}</p><p class="tmade">${machMade()}`,v:()=>machLv()+machRow(),L:()=>MACHS[TOUR.mk].L.map(([p,a,b])=>[()=>machAt(MACH.at[p])(),a,b]),
     go:()=>'See how it reaches you',ask:s=>MACHS[TOUR.mk].ask}]},
  {h:'The lines that join it all up',camK:'lines',glow:'net',gw:2.4,veil:.5,lbl:'cities',g:['transmission','voltage','interconnector','hvdc','curtail'],
-  B:[{at:()=>lnMid(lnT0()),t:()=>`Most power is made far from homes. These high-voltage lines join every power station, so any of them can help boil ${tNI()?'a kettle anywhere in Great Britain':'your kettle'}.</p><p>The busiest ${tWhen()} (our estimate) runs from <b>${esc(lnT0().a.name)}</b> to <b>${esc(lnT0().b.name)}</b>.`,
+  B:[{at:()=>lnMid(lnT0()),t:()=>`Most power is made far from homes. These high-voltage lines join every power station, so any of them can help boil ${tNI()?'a kettle anywhere in Great Britain':'your kettle'}.</p><p>The busiest ${tWhen()} (our estimate) ${tIs()} the line from <b>${esc(lnT0().a.name)}</b> to <b>${esc(lnT0().b.name)}</b>.`,
     act:{label:()=>`The busiest line, by our estimate: ${lnName(lnT0())}`,at:()=>lnMid(lnT0()),ic:()=>`<svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 2 7 22M12 2l5 20M9.8 11h4.4M8.4 17h7.2M5 7h14M6.5 11h11"/></svg>`},do:()=>{TOUR.ln=lnT0();TOUR.lnFar=0;tourNext()},ask:null},
    {camK:'line',lines:true,hl:true,low:318,at:()=>TOUR.lnFar?null:lnMid(TOUR.ln||lnTop()),hd:()=>TOUR.lnFar?'All the big lines':esc(lnName(TOUR.ln||lnTop())),tags:()=>lnTags(),
     t:()=>{if(TOUR.lnFar)return`Together they carry power from wherever it’s made to wherever it’s needed ${tWhen()}.`;const l=TOUR.ln||lnTop(),f=Math.abs(l.flow),[a,b]=l.flow>=0?[l.a,l.b]:[l.b,l.a];return`${f<20?`Almost nothing ${tIs()} flowing here`:`About ${tGW(f)} ${tIs()} flowing ${l.kv==='HVDC'?'through this undersea cable':`along this ${l.kv},000-volt line`}, from ${esc(a.name)} to ${esc(b.name)},`} ${tWhen()}${f<20?'':`: enough for ${kettles(f)} kettles`} (estimated).`},
@@ -5515,7 +5517,7 @@ const TOUR_STEPS=[
    {v:vFreq,go:()=>'Follow the power home',pins:{types:['bat','hyd'],w:1.1,cap:1,fast:1,ord:['bat','hyd'],rise:2.4},t:()=>`Batteries jump in first, then water rushes through the pumped hydro stations. The beat recovers.`,
     L:()=>{const s=tSite('Dinorwig'),b=tBatS();return[b&&[atSite(b,0),'Batteries','First to act, within a second',1],s&&[atSite(s,0),s.name,'Pumped hydro: full power within seconds',1]].filter(Boolean)},
     ask:['How fast can they help?',()=>`<p>Some batteries are paid to guard the beat. If it slips by half a hertz, they must reach full power within a second.</p><p>Dinorwig, in Wales, keeps water in a lake high on a mountain. Open the gates, and it rushes down through the turbines.</p><p>Every big spinning generator helps too. It’s so heavy that it can’t slow down at once, which buys time for the others.</p>`]}],
-  q:'What makes the beat change?',m:()=>{const f=TOUR.freq;return`<p>Electricity can’t easily be stored in the wires, so supply has to match demand every second. If demand outruns supply, the beat slows; if supply outruns demand, it speeds up.</p><p>NESO’s control room keeps it close to 50 hertz (Hz), normally within 49.8 to 50.2.${f?` The latest reading is ${tHz(f)}, at ${ukTime(f.at)}.`:''}</p>`}},
+  q:'What makes the beat change?',m:()=>{const f=TOUR.freq;return`<p>Electricity can’t easily be stored in the wires, so supply has to match demand every second. If demand outruns supply, the beat slows; if supply outruns demand, it speeds up.</p><p>NESO’s control room keeps it close to 50 hertz (Hz), normally within 49.8 to 50.2.${f?` The latest reading ${fqOld()?'was':'is'} ${tHz(f)}, at ${ukTime(f.at)}.`:''}</p>`}},
  {h:'Across the country',camK:'ride',glow:'route',gw:2,veil:.3,ride:true,g:['transmission','voltage','gsp','power'],
   B:[{at:()=>null,t:()=>`${capF(srcName(RIDE.k))} ${tIs()} making the most ${tWhen()}, so let’s ride home from <b>${esc(RIDE.site.name)}</b>, its biggest ${siteBig(RIDE.site,RIDE.k)}.`,tags:()=>[{t:RIDE.site.name,g:'a',on:1,at:[pinTop(RIDE.site)()]}],
     act:{label:()=>`Ride from ${RIDE.site.name}`,at:()=>pinTop(RIDE.site)(),ic:()=>`<img src="${srcImg(RIDE.k)}" alt="">`},ask:null},
@@ -5532,7 +5534,7 @@ const TOUR_STEPS=[
    {camK:'meter',hd:()=>'The meter',t:()=>`The power enters the house here, and the meter counts every unit.`,act:{label:'Go in to the kettle',at:()=>atHome(HOUSE_X[3]-52,36,22)(),ic2:()=>`<svg viewBox="0 0 26 26"><g fill="currentColor" stroke="currentColor">${KETTLE}</g></svg>`},ask:null}]},
  {h:'Your answer',camK:'kettle',kit:true,last:true,g:['carbon','energy','grid'],
   B:[{hd:()=>'Click! It’s boiled',at:ketAt,v:vKettles,go:()=>'What did that boil cost?',t:()=>{const k=tTopK(),g=TOUR.guess&&TOUR.guess!=='none'?TOUR.guess:null,n=srcName(k),p=srcP(k);
-     return tNI()?`In Great Britain it’s ${n} doing the most ${tWhen()}: ${p}%. ${esc(tTown())} shares its own grid with Ireland, so its mix is different.</p><p>Either way, power comes from many places at once, along big lines, down through substations and in at the meter.`
+     return tNI()?`In Great Britain ${isPast()?'it was':'it’s'} ${n} doing the most ${tWhen()}: ${p}%. ${esc(tTown())} shares its own grid with Ireland, so its mix is different.</p><p>Either way, power comes from many places at once, along big lines, down through substations and in at the meter.`
       :`${g===k?`You guessed ${n}, and ${isPast()?'it was':'it’s still'} the biggest source`:g?`You guessed ${srcName(g)}. The biggest source ${tIs()} ${n}`:`The biggest source ${tIs()} ${n}`}: ${p}% ${tWhen()}.</p><p>Your power came from all over Britain, through the big lines and substations to you.`},ask:null},
    {hd:()=>'What it cost',t:()=>{const c=capNow(),q=tCI(),w=q&&{'very low':'very low','low':'low','moderate':'typical','high':'high','very high':'very high'}[CI_IDX[q.idx]];
      return`${tNI()?'In Great Britain, a boil costs':'Your boil cost'} about <b>${Math.round(c[1]*.1)}p</b>, at the average capped price for ${c[2]}.${q?`</p><p>Each unit (kWh) ${tWhen()==='right now'?'now ':''}releases about <b>${q.v} g</b> of CO₂${q.est?' (our estimate)':''}: ${w||'typical'} for Britain. ${fcSay()}`:''}`},
@@ -5717,7 +5719,7 @@ function tourTick(){const now=performance.now(),rt=Math.min(.5,(now-(TOUR.last||
  if(st.freq&&now-TOUR.fqAt>15e3){TOUR.fqAt=now;tourFreq()}
 }
 async function tourFreq(){try{const iso=d=>new Date(d).toISOString().slice(0,19)+'Z',r=await fetch(`${API}/datasets/FREQ?measurementDateTimeFrom=${iso(Date.now()-3*60e3)}&measurementDateTimeTo=${iso(Date.now())}&format=json`);if(!r.ok)throw 0;
-  const d=(await r.json()).data||[],x=d.sort((a,b)=>Date.parse(b.measurementTime)-Date.parse(a.measurementTime))[0];if(x)TOUR.freq={v:+x.frequency,at:x.measurementTime}}catch(e){}
+  const d=((await r.json()).data||[]).filter(r=>num(r.frequency)!=null),x=d.sort((a,b)=>Date.parse(b.measurementTime)-Date.parse(a.measurementTime))[0];if(x)TOUR.freq={v:num(x.frequency),at:x.measurementTime}}catch(e){}
  const st=TOUR_STEPS[TOUR.i];if(st&&st.freq&&TOUR.k===0)tourText(true)}
 
 /* ---------- pop-out labels: a short label with a thin line to the thing it describes, shown one at a time ----------
@@ -5836,8 +5838,8 @@ function dayDrag(i,now){if(!DAY.H)return;dayMine();DAY.run=false;DAY.done=false;
 function dayStops(){const H=DAY.H;if(!H)return[];if(H.stops)return H.stops;const m=[...Array(H.n)].map((_,i)=>{const[a,b]=ukTime(H.t0+i*H.step).split(':');return a*60+ +b});
  return H.stops=[['3am',180],['Breakfast',450],['Noon',720],['Teatime',1050]].map(([n,t])=>{let b=0,bd=1e9;m.forEach((v,i)=>{const d=Math.min(Math.abs(v-t),1440-Math.abs(v-t));if(d<bd){bd=d;b=i}});return[n,b,bd]}).filter(s=>s[2]<=30).sort((a,b)=>a[1]-b[1])}
 const dayClock=()=>{const t=new Date(DAY.H.t0+DAY.i*DAY.H.step),d=t.toDateString()===new Date().toDateString()?'Today':t.toDateString()===new Date(Date.now()-864e5).toDateString()?'Yesterday':t.toLocaleDateString('en-GB',{timeZone:'Europe/London',day:'numeric',month:'short'});return`${d} ${ukTime(t)}`};
-function vDay(){if(DAY.on&&!DAY.H)return'';const K=[['nuc','Nuclear'],['bio','Biomass'],['hyd','Hydro'],['off','Wind'],['sol','Solar'],['gas','Gas'],['ic','Imports']];
- return`<div class="tvis tday"><div class="tdayr"><button type="button" id="dayBtn"></button><b id="dayT" aria-hidden="true"></b></div><p class="tdaym" id="dayM"></p><div class="tdayc"><canvas id="dayC" role="img" aria-label="Chart of the last day: how much each source made, stacked"></canvas><input type="range" id="dayR" min="0" max="${DAY.H?DAY.H.n-1:1}" step="1" aria-label="Time of day"></div><div class="tseg tstop" role="group" aria-label="Jump to a time">${dayStops().map(([n,i],j)=>`<button type="button" id="st-${j}" data-stop="${i}">${n}</button>`).join('')}</div><ul class="tkey tpins">${K.map(([k,n])=>`<li><img src="${k==='off'?pinImg('wind',tWindCol):pinImg(k,(META[k]||TYPES[k]).c)}" alt="" width="16" height="20">${n}</li>`).join('')}</ul></div>`}
+function vDay(){if(DAY.on&&!DAY.H)return'';const miss=DAY.H?{all:' (no figures)',some:' (some missing)'}[sunMiss(DAY.H)]||'':'';const K=[['nuc','Nuclear'],['bio','Biomass'],['hyd','Hydro'],['off','Wind'],['sol','Solar'],['gas','Gas'],['ic','Imports']];
+ return`<div class="tvis tday"><div class="tdayr"><button type="button" id="dayBtn"></button><b id="dayT" aria-hidden="true"></b></div><p class="tdaym" id="dayM"></p><div class="tdayc"><canvas id="dayC" role="img" aria-label="Chart of the last day: how much each source made, stacked"></canvas><input type="range" id="dayR" min="0" max="${DAY.H?DAY.H.n-1:1}" step="1" aria-label="Time of day"></div><div class="tseg tstop" role="group" aria-label="Jump to a time">${dayStops().map(([n,i],j)=>`<button type="button" id="st-${j}" data-stop="${i}">${n}</button>`).join('')}</div><ul class="tkey tpins">${K.map(([k,n])=>`<li><img src="${k==='off'?pinImg('wind',tWindCol):pinImg(k,(META[k]||TYPES[k]).c)}" alt="" width="16" height="20">${n}${k==='sol'?miss:''}</li>`).join('')}</ul></div>`}
 function dayCard(){const b=$('dayBtn');if(!b||!DAY.H)return;const w=DAY.run?'Pause':DAY.done||DAY.i>=DAY.H.n-1?'Play the day':'Carry on';if(b.dataset.w!==w){b.dataset.w=w;b.innerHTML=(DAY.run?ICO_PAUSE:ICO_PLAY)+`<span>${w}</span>`;b.setAttribute('aria-label',DAY.run?'Pause the day':w==='Carry on'?'Carry on with the day':w)}
  $('dayT').textContent=dayClock();{const x=$('dayR');if(+x.value!==DAY.i)x.value=DAY.i;if(DAY.want==null){const T=tMix().filter(m=>m.k!=='oth').slice(0,3),w=T.map(m=>`${m.n} ${Math.round(m.p*100)}%`).join(', ');$('dayM').innerHTML=dayWords(w);x.setAttribute('aria-valuetext',`${dayClock()}. ${w}`)}for(const b of document.querySelectorAll('[data-stop]'))b.setAttribute('aria-pressed',Math.abs(b.dataset.stop-DAY.i)<=1)}const c=$('dayC'),cw=c.offsetWidth+document.fonts.status;if(c.dataset.w!==cw&&c.offsetWidth){c.dataset.w=cw;dayRoom();drawSpark(c,DAY.H)}}
 // the sentence above the slider always has room for its longest words, so the slider can't move under a finger as the sources change
@@ -7145,15 +7147,17 @@ async function fetchLive(){
  const now=new Date(),from=new Date(now-SUN_BACK),iso=d=>d.toISOString().slice(0,16)+'Z';
  const[fi,ws]=await Promise.all([fetch(API+'/datasets/FUELINST?format=json',o).then(j),fetch(`${API}/generation/actual/per-type/wind-and-solar?from=${iso(from)}&to=${iso(now)}&format=json`,o).then(j).catch(()=>null)]);
  const rows=fi.data||[];if(!rows.length)throw new Error('no data');
- const at=rows.reduce((m,r)=>r.startTime>m?r.startTime:m,'');const fuel={};for(const r of rows)if(r.startTime===at)fuel[r.fuelType]=+r.generation;
- const last={};for(const r of(ws&&ws.data)||[])if(r.quantity!=null&&(!last[r.psrType]||r.startTime>last[r.psrType].startTime))last[r.psrType]=r;// a blank isn't a zero
- const q=k=>last[k]?+last[k].quantity:null;let u=null;try{u=await fetchUnits(now)}catch(e){}
- const sun=await sunAll(+now,histWS(ws&&ws.data).solar);
- return{at,fuel,off:q('Wind Offshore'),on:q('Wind Onshore'),solar:q('Solar'),solarAt:last.Solar?.startTime||null,sun,units:u&&u.U,unitsOff:u&&u.off,unitsAt:u?now.toISOString():null,src:'Elexon BMRS',fetched:now.toISOString()}}
-// the solar readings just fetched, with the ones already here, so that a short or late answer never loses a newer one. The saved copy is asked
-// when the newest is over four hours old (they always arrive about three hours late)
-async function sunAll(t,got){let a=sunMerge(HIST.H?.ws?.solar,sunHeld(LIVE),got);const old=()=>!a.length||t-a[a.length-1][0]>4*36e5;
- if(old())a=sunMerge(sunHeld(await fetchSaved().catch(()=>null)),a);return a.filter(r=>t-r[0]<56*36e5)}
+ // a blank isn't a zero: a source with none at the newest time keeps its last figure, as the replay does
+ const at=rows.reduce((m,r)=>num(r.generation)!=null&&r.startTime>m?r.startTime:m,'');if(!at)throw new Error('no data');
+ const fuel={},ft={};for(const r of rows){const v=num(r.generation);if(v!=null&&!(r.startTime<=ft[r.fuelType])){fuel[r.fuelType]=v;ft[r.fuelType]=r.startTime}}
+ const got={ws:histWS(ws&&ws.data)};wsKeep(got);let u=null;try{u=await fetchUnits(now)}catch(e){}
+ await sunTopUp(+now);const sun=got.ws.solar,s=sun[sun.length-1],t=Date.parse(at);
+ return{at,fuel,off:wsAt('off',t),on:wsAt('on',t),solar:s?s[1]:null,solarAt:s?new Date(s[0]-SUN_HALF).toISOString():null,solarPub:s?s[2]:0,sun,units:u&&u.U,unitsOff:u&&u.off,unitsAt:u?now.toISOString():null,src:'Elexon BMRS',fetched:now.toISOString()}}
+// Elexon's answer can come back short. The newest solar reading is never more than 2 hours 45 minutes old when all is well (measured over 2026), and there's one for this time yesterday.
+// If not, the saved copy may know better, so its readings are added too: once in ten minutes at most, as it only changes every half hour
+const SUN_LATE=175*6e4;let sunCopy=null;
+async function sunTopUp(t){const a=WS.solar;if(a.length&&t-a[a.length-1][0]<=SUN_LATE&&a.some(r=>Math.abs(t-864e5-r[0])<=36e5))return;
+ if(!sunCopy||Date.now()-sunCopy.t>6e5)sunCopy={t:Date.now(),p:fetchSaved()};const c=sunCopy;try{wsKeep(await c.p)}catch(e){if(sunCopy===c)sunCopy=null}}
 // each mapped unit's output now: its physical notification (declared plan) unless a National Grid instruction (BOALF acceptance) is in force
 // Elexon returns the instructions that START inside the time asked for, not all those in force, so look back further than any lasts (the longest found was 88 minutes)
 const ORDERS_BACK=2*36e5;
@@ -7162,7 +7166,9 @@ const ORDERS_BACK=2*36e5;
 async function unitRows(get){const ids=[...new Set(Object.values(BMU).flat())],off=new Set(),B=[];for(let i=0;i<ids.length;i+=70)B.push(ids.slice(i,i+70));
  const ask=async(ds,b)=>{const q=b.map(u=>'bmUnit='+encodeURIComponent(u)).join('&'),t=Date.now();try{return await get(ds,q)}catch(e){if(Date.now()-t>5e3)throw e;await new Promise(r=>setTimeout(r,700));return get(ds,q)}};
  const P=await Promise.all(B.map(b=>Promise.all([ask('PN',b),ask('BOALF',b)]).catch(()=>{b.forEach(u=>off.add(u));return null}))),ok=P.filter(Boolean);
- if(!ok.length)throw new Error('no units');return{pn:ok.flatMap(x=>x[0]),bo:ok.flatMap(x=>x[1]),off:[...off]}}
+ if(!ok.length)throw new Error('no units');const pn=ok.flatMap(x=>x[0]),bo=ok.flatMap(x=>x[1]);
+ // a plan or instruction with a blank level says nothing about how much, so that unit gets no figure either
+ for(const r of[...pn,...bo])if(num(r.levelFrom)==null||num(r.levelTo)==null)off.add(r.bmUnit);const has=r=>!off.has(r.bmUnit);return{pn:pn.filter(has),bo:bo.filter(has),off:[...off]}}
 // which of two instructions is the later: by the time it was accepted, then by its number (small enough to stay an exact number)
 const orderKey=r=>Date.parse(r.acceptanceTime||0)*1e3+(+r.acceptanceNumber||0)%1e7;
 async function fetchUnits(now){const iso=d=>new Date(d).toISOString().slice(0,16)+'Z',t=+now;
@@ -7235,7 +7241,8 @@ function liveStatus(){const el=$('live');if(state.scen!=='live'){el.hidden=true;
 // once a minute: a page left open with no connection stops saying "now" when its figures turn 20 minutes old, whatever is on show
 let agePast=false;
 function agePass(){const old=Date.now()-new Date(LIVE.at)>=NOW_FOR;if(old!==agePast){agePast=old;if(state.scen==='live'&&!VIEW){syncUI();update();return}}liveStatus()}
-function applyLive(d,src){if(!d||!d.fuel||!d.at)return;if(src!=='direct'&&d.at<=LIVE.at&&liveSrc!=='embedded')return;if(d.at<LIVE.at)return;LIVE=d;liveSrc=src;if(state.scen==='live'){syncUI();update();setMood(liveMood())}else liveStatus()}
+// the readings a set of figures brings are kept even when the figures themselves are older than those on show
+function applyLive(d,src){if(!d||!d.fuel||!d.at)return;wsKeep(LIVE);wsKeep(d);if(src!=='direct'&&d.at<=LIVE.at&&liveSrc!=='embedded')return;if(d.at<LIVE.at)return;{const t=Date.parse(d.at);LIVE={...d,off:wsAt('off',t)??d.off,on:wsAt('on',t)??d.on}}liveSrc=src;if(state.scen==='live'){syncUI();update();setMood(liveMood())}else liveStatus()}
 // saved figures, refreshed every half hour by a free GitHub Actions job: used when Elexon can't be reached
 const SAVED_URL='https://raw.githubusercontent.com/adnanr34/gb-power-map/data/live.json';
 async function fetchSaved(){const r=await fetch(SAVED_URL,{cache:'no-cache',...giveUp()});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
@@ -7268,31 +7275,42 @@ function sunAt(a,t){
  const y=read(t-864e5,36e5),ka=sunK(new Date(L[0])),k=sunK(new Date(t)),c=ka>0?L[1]*Math.min(3,k/ka):0;
  if(y==null)return t-L[0]<=SUN_HALF?Math.max(0,L[1]):ka>.03||k<=.03?Math.round(Math.max(0,c)):null;// a reading from first light says nothing about noon
  const w=clamp(Math.max(ka/.3,1-(t-L[0])/36e5),0,1);return Math.round(Math.max(0,w*c+(1-w)*y))}
-// every usable reading from several places, as one list. Where two give the same half-hour, the later list wins. Blanks aren't readings
-function sunMerge(...S){const m=new Map();for(const a of S)for(const[x,q]of a||[])if(q!=null&&isFinite(q)&&isFinite(x))m.set(x,Math.max(0,+q));return[...m].sort((a,b)=>a[0]-b[0])}
-// all that one set of figures knows about solar: its saved history, its own readings and its single last one
-const sunHeld=L=>L?sunMerge(L.hist?.ws?.solar,L.sun,L.solarAt?[[Date.parse(L.solarAt)+SUN_HALF,L.solar]]:0):[];
+// a number, or null for a blank: an empty answer isn't a zero
+const num=v=>{const n=typeof v==='string'&&!v.trim()||v==null||typeof v==='boolean'?NaN:+v;return isFinite(n)?n:null};
+/* Every half-hourly wind and solar reading this page has been given, from Elexon or the saved copy, in one place: WS.solar=[[ms at the middle of the half-hour, MW, ms when published]...],
+   oldest first. The live view, the replay and the journey all read from it, so the same moment always gets the same answer, and changing where the national figures come from loses nothing.
+   Elexon sometimes sends a half-hour again with a corrected figure: the one published last counts, whatever order they come in.
+   One published before its half-hour was over can't be a measurement, so it's left out: in March and April 2026 Elexon sent 1,427 of those, with almost no wind, and corrected every one */
+const WS={off:[],on:[],solar:[]},wsSeen=new WeakSet();
+const wsMerge=(...S)=>{const m=new Map();for(const a of S)for(const[x,q,p]of a||[]){const v=num(q),at=+p||0,h=m.get(x);if(v!=null&&isFinite(x)&&!(at&&at<x+SUN_HALF)&&(!h||at>=h[2]))m.set(x,[x,Math.max(0,v),at])}return[...m.values()].sort((a,b)=>a[0]-b[0])};
+// remember all that a set of figures (live, saved or a day of history) says about wind and solar. A replayed moment is worked out from these, so it's never one of them
+function wsKeep(L){const id=L&&(L.ws||L);if(!L||L.replay||wsSeen.has(id))return;wsSeen.add(id);const h=L.hist&&L.hist.ws||L.ws||{};
+ WS.off=wsMerge(WS.off,h.off);WS.on=wsMerge(WS.on,h.on);WS.solar=wsMerge(WS.solar,h.solar,L.sun,L.solarAt?[[Date.parse(L.solarAt)+SUN_HALF,L.solar,L.solarPub]]:0)}
+// wind on land or at sea at a time, used only to share out the national wind figure. Between readings close together it's worked out; otherwise the last one stands for up to 28 hours
+function wsAt(k,t){const a=WS[k];let i=-1;while(a[i+1]&&a[i+1][0]<=t)i++;const p=a[i],n=a[i+1];
+ return p&&n&&n[0]-p[0]<=SUN_GAP?p[1]+(n[1]-p[1])*(t-p[0])/(n[0]-p[0]):p&&t-p[0]<SUN_BACK?p[1]:!p&&n&&n[0]-t<=SUN_HALF?n[1]:null}
 // null: daylight, and nothing to go on. After dark it's zero either way
-function sunOf(L){const t=Date.parse(L.at),v=L.replay||!L.solarAt&&!L.sun&&!L.hist?L.solar==null?null:Math.max(0,+L.solar):sunAt(sunHeld(L),t);
+function sunOf(L){const t=Date.parse(L.at);wsKeep(L);const v=L.replay||L.solar!=null&&!L.solarAt&&!L.sun&&!L.hist?num(L.solar):sunAt(WS.solar,t);
  return v??(sunK(new Date(t))>0?null:0)}
 const solarEst=L=>sunOf(L)??0;
-// the same readings for a replay as for the live view, so that the two agree
-const sunBoth={};function sunReplay(H){if(sunBoth.H!==H||sunBoth.L!==LIVE||sunBoth.s!==H.ws.solar)Object.assign(sunBoth,{H,L:LIVE,s:H.ws.solar,a:sunMerge(sunHeld(LIVE),H.ws.solar)});return sunBoth.a}
+// how much of a day's daylight has no solar figure: 'all', 'some' (an hour or more) or ''. The chart can't show a gap by itself: it would look like none was made
+function sunMiss(H){let n=0,d=0;wsKeep(H);for(let i=0;i<H.n;i++){const t=H.t0+i*H.step;if(sunK(new Date(t))>0){d++;if(sunAt(WS.solar,t)==null)n++}}return n&&n===d?'all':n>=12?'some':''}
 // compact history: {t0,step,f:{fuel:[...]},ws:{off|on|solar:[[ms,q]...]},u:{t0,step,ids,v:[[...]...]}|null}
 function histFuel(rows,t0,t1){const step=3e5,N=Math.floor((t1-t0)/step)+1,f={};
- for(const r of rows){const i=Math.round((Date.parse(r.startTime)-t0)/step);if(i<0||i>=N)continue;(f[r.fuelType]=f[r.fuelType]||Array(N).fill(null))[i]=+r.generation}
+ for(const r of rows){const i=Math.round((Date.parse(r.startTime)-t0)/step);if(i<0||i>=N)continue;(f[r.fuelType]=f[r.fuelType]||Array(N).fill(null))[i]=num(r.generation)}
  // drop steps no fuel reached (not yet published), then fill gaps from the step before
  let n=N;while(n>0&&!Object.values(f).some(a=>a[n-1]!=null))n--;
  for(const k in f){const a=f[k].slice(0,n),z=a.find(v=>v!=null)??0;for(let i=0;i<n;i++)if(a[i]==null)a[i]=i?a[i-1]:z;f[k]=a}
  return{t0,step,f,n}}
 function histWS(rows){const ws={off:[],on:[],solar:[]},K={'Wind Offshore':'off','Wind Onshore':'on','Solar':'solar'};
- for(const r of rows||[]){const k=K[r.psrType];if(k&&r.quantity!=null&&isFinite(r.quantity))ws[k].push([Date.parse(r.startTime)+9e5,+r.quantity])}
- for(const k in ws)ws[k].sort((a,b)=>a[0]-b[0]);return ws}
+ for(const r of rows||[]){const k=K[r.psrType];if(k)ws[k].push([Date.parse(r.startTime)+9e5,r.quantity,Date.parse(r.publishTime)||0])}
+ // published at the same moment with different figures: the larger, so the order can't matter
+ for(const k in ws)ws[k]=wsMerge(ws[k].sort((a,b)=>a[2]-b[2]||num(a[1])-num(b[1])));return ws}
 function histUnits(pn,bo,t0,n,step){const by={},add=(r,k)=>{const u=by[r.bmUnit]||(by[r.bmUnit]={p:[],b:[]});u[k].push([Date.parse(r.timeFrom),Date.parse(r.timeTo),r.levelFrom,r.levelTo,orderKey(r)])};
  for(const r of pn)add(r,'p');for(const r of bo)add(r,'b');
  const lv=(s,t)=>t>=s[0]&&t<=s[1]?s[2]+(s[3]-s[2])*(s[1]>s[0]?(t-s[0])/(s[1]-s[0]):0):null,ids=Object.keys(by),v=[];
  for(let i=0;i<n;i++){const t=t0+i*step,row=[];for(const id of ids){const U=by[id];let x=null,kk=-1,pf=-1;
-   for(const s of U.p){const y=lv(s,t);if(y!=null&&s[0]>pf){x=y;pf=s[0]}}
+   for(const s of U.p){const y=lv(s,t);if(y!=null&&s[0]>=pf){x=y;pf=s[0]}}
    for(const s of U.b){if(s[4]<=kk)continue;const y=lv(s,t);if(y!=null){x=y;kk=s[4]}}
    row.push(x==null?null:Math.round(x))}v.push(row)}
  return{t0,step,ids,v}}
@@ -7301,21 +7319,19 @@ async function fetchHist(onNat){const j=r=>{if(!r.ok)throw new Error('HTTP '+r.s
  const[fi,ws]=await Promise.all([fetch(`${API}/datasets/FUELINST/stream?publishDateTimeFrom=${iso(t0)}&publishDateTimeTo=${iso(t1+3e5)}`,o()).then(j),
   fetch(`${API}/generation/actual/per-type/wind-and-solar?from=${iso(t0-4*36e5)}&to=${iso(t1)}&format=json`,o()).then(j).then(d=>d.data).catch(()=>[])]);
  const F=histFuel(fi,t0,t1);if(F.n<12)throw new Error('no history');
- const H={t0,step:F.step,f:F.f,n:F.n,ws:histWS(ws),u:null};H.ws.solar=await sunAll(t1,H.ws.solar);onNat(H);
+ const H={t0,step:F.step,f:F.f,n:F.n,ws:histWS(ws),u:null};wsKeep(H);await sunTopUp(t1);onNat(H);
  // unit-level history (a few MB): physical notifications plus National Grid acceptances, sampled every 5 minutes
  // (instructions from before the day began can still be in force when it starts)
  try{const{pn,bo,off}=await unitRows((ds,q)=>fetch(`${API}/datasets/${ds}/stream?from=${iso(t0-(ds==='PN'?0:ORDERS_BACK))}&to=${iso(t1+3e5)}&${q}`,o()).then(j));H.u={...histUnits(pn,bo,t0,H.n,H.step),off}}catch(e){}
  return H}
 // the map's data at history step i, in the same shape as a live snapshot
-function frameAt(H,i){i=clamp(i,0,H.n-1);const t=H.t0+i*H.step,fuel={};for(const k in H.f)fuel[k]=H.f[k][i];
- const ip=a=>{if(!a||!a.length)return null;if(t<=a[0][0])return a[0][1];const L=a[a.length-1];if(t>=L[0])return L[1];
-  let k=0;while(a[k+1][0]<t)k++;const[x0,y0]=a[k],[x1,y1]=a[k+1];return y0+(y1-y0)*(t-x0)/(x1-x0)};
+function frameAt(H,i){wsKeep(H);i=clamp(i,0,H.n-1);const t=H.t0+i*H.step,fuel={};for(const k in H.f)fuel[k]=H.f[k][i];
  // station figures: every five minutes when fetched here; half-hourly in the saved copy, plus one at its very end (U.end), with the steps between worked out.
  // Past the last figure it's held, and says its own time. A unit that sent nothing at the nearer figure has none here either
  let units=null,ut=t,filled=false;const U=H.u;if(U&&U.v.length){const n=U.v.length,m=U.end?n-1:n,a=clamp(Math.floor((t-U.t0)/U.step),0,m-1),b=a+1<m?a+1:n-1,ta=U.t0+a*U.step,tb=b===a?ta:b<m?ta+U.step:U.end,w=tb>ta?clamp((t-ta)/(tb-ta),0,1):0;
   units={};if(t>=tb)ut=tb;filled=w>0&&w<1;U.ids.forEach((id,k)=>{const x=U.v[a][k],y=U.v[b][k],v=x==null||y==null?w<.5?x:y:x+(y-x)*w;if(v!=null)units[id]=Math.round(v)})}
  const at=new Date(t).toISOString().slice(0,19)+'Z';
- return{at,fuel,off:ip(H.ws.off),on:ip(H.ws.on),solar:sunAt(sunReplay(H),t),solarAt:at,units,unitsOff:U&&U.off,filled,unitsAt:units?new Date(ut).toISOString().slice(0,19)+'Z':null,src:'Elexon BMRS',replay:true}}
+ return{at,fuel,off:wsAt('off',t),on:wsAt('on',t),solar:sunAt(WS.solar,t),solarAt:at,units,unitsOff:U&&U.off,filled,unitsAt:units?new Date(ut).toISOString().slice(0,19)+'Z':null,src:'Elexon BMRS',replay:true}}
 
 /* replay bar */
 const RP={i:0,play:null,raf:0};
@@ -7335,7 +7351,7 @@ function rpReady(H,src){HIST.H=H;HIST.src=src;HIST.st=H.u?'full':'nat';const r=$
  drawSpark();if(VIEW)rpSet(Math.min(RP.i,H.n-1));else{RP.i=H.n-1;r.value=RP.i;$('rpTime').textContent=readingTime()}rpNote()}
 function rpNote(){const H=HIST.H,el=$('rpNote');if(!H){el.textContent=HIST.st==='loading'?'Loading the last 24 hours from Elexon…':'History isn\u2019t available right now.';return}
  const end=rpLabel(H.n-1);
- el.textContent=(HIST.src==='direct'?'Last 24 hours':'Saved history ending '+end)+(H.u?H.u.step>H.step?' \u00b7 station figures are half-hourly, filled in between':'':HIST.st==='nat'?' \u00b7 loading station detail\u2026':' \u00b7 national totals only')}
+ el.textContent=(HIST.src==='direct'?'Last 24 hours':'Saved history ending '+end)+(H.u?H.u.step>H.step?' \u00b7 station figures are half-hourly, filled in between':'':HIST.st==='nat'?' \u00b7 loading station detail\u2026':' \u00b7 national totals only')+({all:' \u00b7 no solar figures, so the chart leaves solar out',some:' \u00b7 some solar figures are missing'}[sunMiss(H)]||'')}
 async function rpOpen(o){o=o??$('rp').hidden;$('rp').hidden=!o;$('rpBtn').setAttribute('aria-expanded',o);$('rpBtn').classList.toggle('on',o);
  if(!o){rpStop();if(VIEW)rpSet(RP.i,true);return}
  if(!state.ui.bar){state.ui.bar=true;syncUI()}
@@ -7536,7 +7552,7 @@ function buildShare(){const bar=$('bar'),bh=()=>document.body.style.setProperty(
 const TV_OFF=s=>s.status==='closed'||s.status==='build';
 const TV={open:false,sort:'out',dir:-1,type:'all',q:'',last:null,t:0};
 const TV_SRC=s=>{if(s.status==='closed')return'Closed';if(s.status==='build')return'Under construction';if(state.scen!=='live')return'Scenario estimate';
- if(s.t==='ic')return'Live link flow';if(s.units){const[a,n,r]=s.units;return`Declared (${a} of ${n} units running${r<n?`, ${n-r} not reported`:''})`}return noFig(s)?'No figure just now':s.miss?'Estimated (its own figure didn’t arrive)':'Estimated'};
+ if(s.t==='ic')return'Live link flow';if(s.units){const[a,n,r]=s.units;return`Declared (${a} of ${n} units running${r<n?`, ${n-r} not reported`:''})`}return noFig(s)?isPast()?'No figure for this time':'No figure just now':s.miss?'Estimated (its own figure didn’t arrive)':'Estimated'};
 const TV_SUB=s=>s.sub==='ps'?'Pumped storage':s.t==='ic'?'Interconnector':TYPES[s.t].name;
 function tvOut(s){if(s.status==='closed'||s.status==='build')return'None';if(noFig(s))return'No figure';const o=s.out||0;
  if(s.t==='ic')return o>=0?`${fmt(o)} MW in`:`${fmt(-o)} MW out`;if(s.sub==='ps'&&o<0)return`${fmt(-o)} MW pumping`;return`${fmt(o)} MW`}
@@ -7845,7 +7861,7 @@ document.addEventListener('keydown',e=>{
 },true);
 const stName={build:'Under construction',part:'Partly operating, still commissioning',closed:'Closed'};
 // what to say for a working station whose output rounds to nothing. Cables and batteries have words of their own
-const offNow=s=>noFig(s)?'No figure just now':['ic','bat'].includes(s.t)||['closed','build'].includes(s.status)||fmt(s.out||0)!=='0'?'':s.units&&s.units[2]<s.units[1]?'No output reported':state.scen!=='live'?'Not running (simulated)':isPast()?'Not running at this time':'Not running right now';
+const offNow=s=>noFig(s)?isPast()?'No figure for this time':'No figure just now':['ic','bat'].includes(s.t)||['closed','build'].includes(s.status)||fmt(s.out||0)!=='0'?'':s.units&&s.units[2]<s.units[1]?'No output reported':state.scen!=='live'?'Not running (simulated)':isPast()?'Not running at this time':'Not running right now';
 const modeName={oh:'Overhead line',ug:'Underground cable',dc:'Subsea HVDC link'};
 // a word that opens its glossary entry in a small pop-out
 const gw_=(k,t)=>`<button type="button" class="gw" data-g="${k}" aria-haspopup="dialog">${esc(t)}</button>`;

@@ -2,7 +2,7 @@
 const TV_OFF=s=>s.status==='closed'||s.status==='build';
 const TV={open:false,sort:'out',dir:-1,type:'all',q:'',last:null,t:0};
 const TV_SRC=s=>{if(s.status==='closed')return'Closed';if(s.status==='build')return'Under construction';if(state.scen!=='live')return'Scenario estimate';
- if(s.t==='ic')return'Live link flow';if(s.units){const[a,n,r]=s.units;return`Declared (${a} of ${n} units running${r<n?`, ${n-r} not reported`:''})`}return noFig(s)?'No figure just now':s.miss?'Estimated (its own figure didn’t arrive)':'Estimated'};
+ if(s.t==='ic')return'Live link flow';if(s.units){const[a,n,r]=s.units;return`Declared (${a} of ${n} units running${r<n?`, ${n-r} not reported`:''})`}return noFig(s)?isPast()?'No figure for this time':'No figure just now':s.miss?'Estimated (its own figure didn’t arrive)':'Estimated'};
 const TV_SUB=s=>s.sub==='ps'?'Pumped storage':s.t==='ic'?'Interconnector':TYPES[s.t].name;
 function tvOut(s){if(s.status==='closed'||s.status==='build')return'None';if(noFig(s))return'No figure';const o=s.out||0;
  if(s.t==='ic')return o>=0?`${fmt(o)} MW in`:`${fmt(-o)} MW out`;if(s.sub==='ps'&&o<0)return`${fmt(-o)} MW pumping`;return`${fmt(o)} MW`}
