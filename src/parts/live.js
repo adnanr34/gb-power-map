@@ -8,12 +8,10 @@ async function fetchLive(){
  const now=new Date(),from=new Date(now-SUN_BACK),iso=d=>d.toISOString().slice(0,16)+'Z';
  const[fi,ws]=await Promise.all([fetch(API+'/datasets/FUELINST?format=json',o).then(j),fetch(`${API}/generation/actual/per-type/wind-and-solar?from=${iso(from)}&to=${iso(now)}&format=json`,o).then(j).catch(()=>null)]);
  const rows=fi.data||[];if(!rows.length)throw new Error('no data');
- // a blank isn't a zero: a source with none at the newest time keeps its last figure, as the replay does
- const at=rows.reduce((m,r)=>num(r.generation)!=null&&r.startTime>m?r.startTime:m,'');if(!at)throw new Error('no data');
- const fuel={},ft={};for(const r of rows){const v=num(r.generation);if(v!=null&&!(r.startTime<=ft[r.fuelType])){fuel[r.fuelType]=v;ft[r.fuelType]=r.startTime}}
+ natRows(rows);if(!rows.some(r=>num(r.generation)!=null))throw new Error('no data');
  const got={ws:histWS(ws&&ws.data)};wsKeep(got);let u=null;try{u=await fetchUnits(now)}catch(e){}
- await sunTopUp(+now);const sun=got.ws.solar,s=sun[sun.length-1],t=Date.parse(at);
- return{at,fuel,off:wsAt('off',t),on:wsAt('on',t),solar:s?s[1]:null,solarAt:s?new Date(s[0]-SUN_HALF).toISOString():null,solarPub:s?s[2]:0,sun,units:u&&u.U,unitsOff:u&&u.off,unitsAt:u?now.toISOString():null,src:'Elexon BMRS',fetched:now.toISOString()}}
+ await sunTopUp(+now);const sun=got.ws.solar,s=sun[sun.length-1],t=natWhen(+now);if(t==null)throw new Error('no complete figures');
+ return fromStore({solar:s?s[1]:null,solarAt:s?new Date(s[0]-SUN_HALF).toISOString():null,solarPub:s?s[2]:0,sun,units:u&&u.U,unitsOff:u&&u.off,unitsAt:u?now.toISOString():null,src:'Elexon BMRS',fetched:now.toISOString()},natG(t))}
 // Elexon's answer can come back short. The newest solar reading is never more than 2 hours 45 minutes old when all is well (measured over 2026), and there's one for this time yesterday.
 // If not, the saved copy may know better, so its readings are added too: once in ten minutes at most, as it only changes every half hour
 const SUN_LATE=175*6e4;let sunCopy=null;
@@ -69,7 +67,7 @@ function liveDispatch(){
  // the stats bar keeps Elexon's official national totals; station outputs above are the per-site view
  if(U){const B=R.byType,wsum=B.off+B.on,W=g('WIND');Object.assign(B,{nuc:g('NUCLEAR'),gas:g('CCGT')+g('OCGT'),bio:g('BIOMASS'),hyd:g('NPSHYD')+g('PS'),off:W*(wsum?B.off/wsum:wOff),on:W*(wsum?B.on/wsum:wOn),sol:SOL});
   R.hy={nps:g('NPSHYD'),ps:g('PS')};R.demand=Object.keys(B).reduce((a,k)=>a+(k==='oth'||k==='bat'?0:B[k]),0)+B.oth}
- state.demand=Math.round(R.demand/500)/2;
+ state.demand=Math.round(R.demand/500)/2;STORE.shown=STORE.v;
 }
 const ukTime=(iso,date)=>new Date(iso).toLocaleString('en-GB',{timeZone:'Europe/London',hour:'2-digit',minute:'2-digit',...(date?{day:'numeric',month:'short'}:{})});
 // Are the figures on the map from an earlier time? Either a replay, or ones 20 minutes old or more. Then nothing may say "now"
@@ -103,7 +101,7 @@ function liveStatus(){const el=$('live');if(state.scen!=='live'){el.hidden=true;
 let agePast=false;
 function agePass(){const old=Date.now()-new Date(LIVE.at)>=NOW_FOR;if(old!==agePast){agePast=old;if(state.scen==='live'&&!VIEW){syncUI();update();return}}liveStatus()}
 // the readings a set of figures brings are kept even when the figures themselves are older than those on show
-function applyLive(d,src){if(!d||!d.fuel||!d.at)return;wsKeep(LIVE);wsKeep(d);if(src!=='direct'&&d.at<=LIVE.at&&liveSrc!=='embedded')return;if(d.at<LIVE.at)return;{const t=Date.parse(d.at);LIVE={...d,off:wsAt('off',t)??d.off,on:wsAt('on',t)??d.on}}liveSrc=src;if(state.scen==='live'){syncUI();update();setMood(liveMood())}else liveStatus()}
+function applyLive(d,src){if(!d||!d.fuel||!d.at)return;wsKeep(LIVE);wsKeep(d);const t=natWhen(Date.parse(d.at)),at=t==null?'':isoS(t);if(!at||src!=='direct'&&at<=LIVE.at&&liveSrc!=='embedded'||at<LIVE.at){storeShow();return}LIVE=fromStore(d,t);liveSrc=src;if(state.scen==='live'){syncUI();update();setMood(liveMood())}else liveStatus()}
 // saved figures, refreshed every half hour by a free GitHub Actions job: used when Elexon can't be reached
 const SAVED_URL='https://raw.githubusercontent.com/adnanr34/gb-power-map/data/live.json';
 async function fetchSaved(){const r=await fetch(SAVED_URL,{cache:'no-cache',...giveUp()});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
@@ -112,7 +110,7 @@ async function refreshLive(){
  let asked=null,done=false;
  const saved=()=>asked=asked||fetchSaved().then(d=>{if(!done)applyLive(d,'saved')}).catch(()=>{asked=null});
  const t=setTimeout(saved,8e3);
- try{const d=await fetchLive();done=true;applyLive(d,'direct')}catch(e){await saved()}finally{clearTimeout(t)}
+ try{const d=await fetchLive();done=true;applyLive(d,'direct');if(Date.now()-Date.parse(d.at)>=NOW_FOR)await fetchSaved().then(s=>applyLive(s,'saved')).catch(()=>{})}catch(e){await saved()}finally{clearTimeout(t)}
 }
 async function watchDb(){try{const db=await window.claude?.use?.('db');if(!db)return;db.doc('live/latest').onSnapshot(sn=>{if(sn.exists)applyLive(sn.data(),'db')},()=>{})}catch(e){}}
 function liveMood(){const d=new Date((VIEW||LIVE).at),h=+d.toLocaleString('en-GB',{timeZone:'Europe/London',hour:'numeric',hour12:false})+d.getUTCMinutes()/60,doy=(d-new Date(d.getUTCFullYear(),0,0))/864e5,len=12+4.5*Math.cos(2*Math.PI*(doy-172)/365),o=Math.abs(h-12.3)-len/2;return o<-.7?'day':o<.9?'dusk':'night'}

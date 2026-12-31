@@ -135,7 +135,7 @@ function vFlow(){const K=TOUR.streams&&FX.cur.streams?TOUR.streams.K:lightMix().
 const VOLTS=['400,000','132,000','33,000','11,000','230'];
 function vVolts(on){return`<ol class="tvis tvolt" aria-label="Voltage steps, in volts">${VOLTS.map((v,k)=>`<li class="${on.includes(k)?'on':''}"${on.includes(k)?' aria-current="step"':''}>${v}</li>`).join('')}</ol>`}
 // what the last day did to gas, for scene 3's caption
-function dayGas(){const H=DAY.H;if(!H)return null;const g=[...Array(H.n)].map((_,i)=>((H.f.CCGT||[])[i]||0)+((H.f.OCGT||[])[i]||0));return[Math.min(...g),Math.max(...g)]}
+function dayGas(){const H=DAY.H;if(!H)return null;const g=[...Array(H.n)].map((_,i)=>{const t=H.t0+i*H.step,F=natFuel(natWhen(t)??t);return(F.CCGT||0)+(F.OCGT||0)});return[Math.min(...g),Math.max(...g)]}
 const SRC=['off','on','nuc','gas','sol','hyd','bio','oth','ic'];
 // where the kettle stands in the kitchen, in the model's units (as KET in tools/blender/street.py)
 const KETP=[HOUSE_X[3]+12,89,34];
@@ -543,13 +543,13 @@ function fxTick(dt){const q=FX.q;let live=false;
 /* ---------- scene 3: the last day in seconds, with national totals only (each station's share is then an estimate) ---------- */
 const DAY={on:false,H:null,st:'idle',i:0,t:0,acc:0,run:false,done:false,prev:null,scen:null,v:null};   // v: the view this scene last set, to notice when the visitor picks another
 const DAY_S=40,dayFresh=H=>!!H&&Date.now()-dayEnd(H)<6*36e5,dayEnd=H=>H.t0+H.n*H.step;
-const dayBest=()=>[HIST.H,DAY.got,LIVE.hist,SNAP.hist].filter(H=>H&&H.n>12&&H.f).sort((a,b)=>dayEnd(b)-dayEnd(a))[0]||null;
+const dayBest=()=>[HIST.H,DAY.got,histTrim(LIVE.hist),histTrim(SNAP.hist)].filter(H=>H&&H.n>12&&H.f).sort((a,b)=>dayEnd(b)-dayEnd(a))[0]||null;
 // ask Elexon for the national totals unless a recent day is already here; if that fails, the saved copy is used
 async function dayLoad(){const H=dayBest();if(DAY.st==='loading'||(H&&Date.now()-dayEnd(H)<40*60e3))return;DAY.st='loading';
  try{const j=r=>{if(!r.ok)throw 0;return r.json()},iso=d=>new Date(d).toISOString().slice(0,16)+'Z',t1=Math.floor(Date.now()/3e5)*3e5,t0=t1-24*36e5;
   const[fi,ws]=await Promise.race([new Promise((_,no)=>setTimeout(no,8e3)),Promise.all([fetch(`${API}/datasets/FUELINST/stream?publishDateTimeFrom=${iso(t0)}&publishDateTimeTo=${iso(t1+3e5)}`).then(j),
    fetch(`${API}/generation/actual/per-type/wind-and-solar?from=${iso(t0-4*36e5)}&to=${iso(t1)}&format=json`).then(j).then(d=>d.data).catch(()=>[])])]);
-  const F=histFuel(fi,t0,t1);if(F.n<12)throw 0;DAY.got={t0,step:F.step,f:F.f,n:F.n,ws:histWS(ws),u:null}}catch(e){}
+  const F=histTrim({...histFuel(fi,t0,t1),ws:histWS(ws),u:null});if(!F||F.n<12)throw 0;DAY.got=F;storeShow()}catch(e){}
  DAY.st='idle';if(DAY.on&&!DAY.H)dayBegin()}
 function dayStart(){DAY.on=true;DAY.prev=VIEW;DAY.scen=state.scen;state.scen='live';if(TPM.saved)state.tod='auto';DAY.v=VIEW;dayLoad();if(DAY.st!=='loading'||dayFresh(dayBest()))dayBegin()}
 function dayBegin(){const H=dayBest();if(!H){if(DAY.st!=='loading')DAY.st='none';tourText();return}DAY.H={...H,u:null};DAY.t=DAY.acc=0;DAY.done=false;DAY.run=false;DAY.want=null;dayShow(H.n-1);tourText(true)}

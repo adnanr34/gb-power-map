@@ -12,11 +12,33 @@ def num(v):
     try: x = float(v) if not isinstance(v, bool) else None
     except (TypeError, ValueError): return None
     return None if x is None or x != x or abs(x) == float("inf") else int(x) if x == int(x) and not isinstance(v, float) else x
-rows = [r for r in get("/datasets/FUELINST?format=json")["data"] if num(r["generation"]) is not None]
-at = max(r["startTime"] for r in rows)
-fuel, ft = {}, {}
-for r in rows:
-    if r["startTime"] > ft.get(r["fuelType"], ""): fuel[r["fuelType"]] = num(r["generation"]); ft[r["fuelType"]] = r["startTime"]
+# National figures, by the same rules as NAT in replay.js. For one fuel and time the figure published last counts, then the larger. A blank never replaces a figure and never means zero.
+# The one before a blank stands in for up to 20 minutes, never a later one. `at` is the newest time when every main source has a figure and no blank is left open
+MAIN, HOLD = ("CCGT", "NUCLEAR", "WIND"), 4
+def national(rows):
+    n = {}
+    for r in rows:
+        m = n.setdefault(r["fuelType"], {}); t = r["startTime"]; v = num(r["generation"]); k = (v is not None, r.get("publishTime") or "", v or 0)
+        if t not in m or k > m[t][1]: m[t] = (v, k)
+    return {f: {t: x[0] for t, x in m.items()} for f, m in n.items()}
+nat = national(get("/datasets/FUELINST?format=json")["data"])
+def held(f, t):
+    # (figure, its time); (None, "blank") when a blank has nothing just before it; (None, None) when it isn't listed
+    out = (None, None)
+    for i in range(HOLD + 1):
+        s = (P(t) - dt.timedelta(minutes=5 * i)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        if s in nat.get(f, {}):
+            if nat[f][s] is not None: return nat[f][s], s
+            out = (None, "blank")
+    return out
+full = lambda t: any(nat.get(f, {}).get(t) is not None for f in MAIN) and all(held(f, t)[0] is not None for f in MAIN) and all(held(f, t)[1] != "blank" for f in nat)
+at = next((t for t in sorted({t for m in nat.values() for t in m}, reverse=True) if full(t)), None)
+# nothing complete to save: stop, so the last good file stays where it is
+if not at: raise SystemExit("no complete national figures")
+got = {f: held(f, at) for f in nat}
+fuel = {f: v for f, (v, s) in got.items() if v is not None}
+# a figure standing in for a blank keeps its own time
+fuel_at = {f: s for f, (v, s) in got.items() if v is not None and s != at}
 now = dt.datetime.now(dt.timezone.utc); f = now - dt.timedelta(hours=8)
 iso = lambda d: d.strftime("%Y-%m-%dT%H:%MZ")
 # Elexon sometimes sends a half-hour again with a corrected figure: the one published last counts, whatever order they come in
@@ -82,17 +104,17 @@ def history():
     t1 = int(now.timestamp() // 300 * 300 * 1000); t0 = t1 - 24 * 3600 * 1000
     di = lambda m: dt.datetime.fromtimestamp(m / 1000, dt.timezone.utc)
     rows = get(f"/datasets/FUELINST/stream?publishDateTimeFrom={iso(di(t0))}&publishDateTimeTo={iso(di(t1 + 300000))}")
-    N = (t1 - t0) // 300000 + 1; f = {}
-    for r in rows:
-        i = round((ms(r["startTime"]) - t0) / 300000)
-        if 0 <= i < N: f.setdefault(r["fuelType"], [None] * N)[i] = num(r["generation"])
+    N = (t1 - t0) // 300000 + 1; f, blank = {}, {}
+    # a gap stays null, and b lists the steps where Elexon sent a blank: the page decides what may stand in
+    for k, m in national(rows).items():
+        for s, v in m.items():
+            i = round((ms(s) - t0) / 300000)
+            if 0 <= i < N:
+                f.setdefault(k, [None] * N)[i] = v
+                if v is None: blank.setdefault(k, []).append(i)
     n = N
     while n > 0 and not any(a[n - 1] is not None for a in f.values()): n -= 1
-    for k in f:
-        a = f[k][:n]; z = next((x for x in a if x is not None), 0)
-        for i in range(n):
-            if a[i] is None: a[i] = a[i - 1] if i else z
-        f[k] = a
+    f = {k: a[:n] for k, a in f.items()}
     ws = {"off": [], "on": [], "solar": []}; K = {"Wind Offshore": "off", "Wind Onshore": "on", "Solar": "solar"}
     try:
         # each reading: the middle of its half-hour, MW, and when it was published
@@ -126,7 +148,7 @@ def history():
             v.append(row)
         u = {"t0": t0, "step": step, "ids": uids, "v": v, "off": hoff, **({"end": end} if end > T[-1] else {})}
     except Exception: pass
-    return {"t0": t0, "step": 300000, "f": f, "n": n, "ws": ws, "u": u}
+    return {"t0": t0, "step": 300000, "f": f, **({"b": blank} if blank else {}), "n": n, "ws": ws, "u": u}
 # carbon intensity: national and regional, half-hourly over the last 24 hours (same shape as ciBuild() in the page)
 def carbon():
     C = "https://api.carbonintensity.org.uk"; n_ = iso(now)
@@ -147,7 +169,9 @@ try: ci = carbon()
 except Exception: ci = None
 try: hist = history()
 except Exception: hist = None
-print(json.dumps({"at": at, "fuel": fuel, "off": q("Wind Offshore"), "on": q("Wind Onshore"),
-  "solar": q("Solar"), "solarAt": ws.get("Solar", {}).get("startTime"), "solarPub": int(P(ws["Solar"]["publishTime"]).timestamp() * 1000) if ws.get("Solar", {}).get("publishTime") else 0, "src": "Elexon BMRS",
+pub = lambda k: int(P(ws[k]["publishTime"]).timestamp() * 1000) if ws.get(k, {}).get("publishTime") else 0
+when = lambda k: ws.get(k, {}).get("startTime")
+print(json.dumps({"at": at, "fuel": fuel, **({"fuelAt": fuel_at} if fuel_at else {}), "off": q("Wind Offshore"), "offAt": when("Wind Offshore"), "offPub": pub("Wind Offshore"), "on": q("Wind Onshore"), "onAt": when("Wind Onshore"), "onPub": pub("Wind Onshore"),
+  "solar": q("Solar"), "solarAt": when("Solar"), "solarPub": pub("Solar"), "src": "Elexon BMRS",
   "units": units or None, "unitsOff": units_off, "unitsAt": now.strftime("%Y-%m-%dT%H:%M:%SZ") if units else None,
   "fetched": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "hist": hist, "ci": ci}, separators=(",", ":")))
