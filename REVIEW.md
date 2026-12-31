@@ -4,21 +4,21 @@
 
 ## v1.0.0 · Private candidate, not published
 
-Application commit `7f2f3ad4c9bf670c43e8678eede307b2ea1bc43c` on `claude/funny-dijkstra-aigkk5`, built from main `5fef071c1c080990ebb9ea0340ffbe8bbb251995`. `index.html` SHA-256 `dff622f8a82dacdd05dff3832426c563d5830d11511df67dab02bc0fe63a9dc4`. A clean rebuild matched byte for byte. Later commits on the branch change records only. All results are from a test computer that draws in software, except the Pixel 8 Pro readings below. Simulated visitors aren't people.
+Application commit `c64fe4299ba92b3260c4c863c16c8654e83f7edc` on `claude/funny-dijkstra-aigkk5`, built from main `5fef071c1c080990ebb9ea0340ffbe8bbb251995`. `index.html` SHA-256 `73cb4c91f515b976f8e94733e865e30c8623611008ab10404762627564b0d760`. A clean rebuild matched byte for byte. Later commits on the branch change records only. All results are from a test computer that draws in software, except the Pixel 8 Pro readings below. Simulated visitors aren't people.
 
 | Area | Result and limits |
 | --- | --- |
-| A | **103 of 103 checks passed on this build, in one run.** Drax's gold outline now takes 21.9 ms against a limit of 30. Within the passes, 11 drawing counts are over a landscape limit (below). They're recorded exceptions with their own ceilings and still print `OVER`. No limit was raised. |
+| A | **103 of 103 checks passed on this build, in one run.** Drax's gold outline now takes 22.4 ms against a limit of 30. Within the passes, 11 drawing counts are over a landscape limit (below). They're recorded exceptions with their own ceilings and still print `OVER`. No limit was raised. |
 | B | All six simulated visitors finished the whole journey with no page errors. [Write-ups](CHANGELOG.md). |
 | C | Speed compared with v0.20.1 below. No faults from the automated accessibility audits of the menus, settings and journey at phone and desktop sizes. No screen reader was used. |
 | Pixel 8 Pro | Dragging upright by finger: 53 frames a second, longest pause 0.09 s, no blur noticed. Measured on `fbd3311`. The dragging code hasn't changed since. |
 | Journey | Scene 2 has 23 pixels to spare at 390 wide and 43 at 412. Scene 6 sideways has 22. On v0.20.1 the first scrolled by 11 and the last had 1 to spare. Dragging the day slider no longer moves it. |
 | Opening view | Upright 1.61 to 1.62 million triangles, sideways 1.67. With every shadow, 3.19 and 3.25. In rain, snow, storm and fog at most 1.75. All within 1.80 and 3.50, in all three art styles. |
-| After exploring | **Over the limit.** Upright 1.85 million (2.10 before), 3.57 with shadows. Sideways 1.96 (2.13 before), 3.69 with shadows, 748 draw calls against 720. |
-| Flying in, sideways | **Slightly over the limit** for a moment: 2.23 and 2.24 million against 2.20 on the way to Hornsea and London, with 748 and 750 draw calls. **Drax sometimes too.** It was within the limit in this run, but on the build before (`974290b`) one full run gave 2.26, and one of four repeats 2.30. v0.20.1 gave 2.31 in one repeat. It depends on whether the pylons and other detail arrive in the same moment. So `frames_use_l` can fail now and then. |
+| After exploring | **Over the limit.** Upright 1.85 million (2.10 before), 3.57 with shadows. Sideways 1.96 (2.13 before), 3.68 with shadows, 746 draw calls against 720. |
+| Flying in, sideways | **Slightly over the limit** for a moment: 2.23 and 2.24 million against 2.20 on the way to Hornsea and London, with 746 and 748 draw calls. **Drax sometimes too.** It was within the limit in this run (2.13), but on an earlier build (`974290b`) one full run gave 2.26, and one of four repeats 2.30. v0.20.1 gave 2.31 in one repeat. It depends on whether the pylons and other detail arrive in the same moment. So `frames_use_l` can fail now and then. |
 | Close views | At most 0.84 million, 3.38 with shadows. Models at most 110 MB of 115. |
-| First zoom | Longest pause 71 ms (limit 100). Slowed four times, 195 ms (limit 250). |
-| First visit | Download 1,477 KB of 1,500 (v0.20.1: 1,471). Opening times match v0.20.1 within normal variation: 4G 8 s, slow 4G 11 s, slow 4G with a slowed processor 17 s, 3G 19 s. |
+| First zoom | Longest pause 87 ms (limit 100). Slowed four times, 214 ms (limit 250). |
+| First visit | Download 1,477 KB of 1,500 (v0.20.1: 1,471). Two opening times each, v0.20.1 then this build: 4G 7.9 and 8.5 s, 7.7 and 9.4. Slow 4G 10.8 and 13.1, 12.3 and 12.9. Slow 4G with a slowed processor 19.4 and 23.6, 20.8 and 24.2. 3G 21.8 and 21.3, 20.5 and 22.4. No clear difference: the runs vary by more than the builds do. |
 | Station data | Page against snapshot, measured on 30 December on earlier builds, not repeated on this one. At 14:55 UTC the page and the snapshot script again agreed on all 16,752 replay values and on 346 of 349 live units. The other three differed by 1 MW, being read two seconds apart. At 11:43 UTC the page and the snapshot script agreed on all 349 units and all 16,752 replay values. Over 24 hours the mapped gas stations were 89 to 253 MW below the national gas figure. The two are different measurements and need not match. The first snapshots after publication used the corrected code. |
 
 ### Owner's readings on the earlier build, `8f84021` · 30 December 2026
@@ -102,7 +102,7 @@ ChatGPT's read-only review of 30 December 2026 is on `docs/review-evidence` at [
 
 ### Second electricity review, of `e147b6e`
 
-ChatGPT's second read-only review is at [ed534f5](https://github.com/adnanr34/gb-power-map/blob/ed534f5/reviews/product/e147b6e/README.md). Its verdict was to hold. Each finding was checked against the code first. **It hasn't seen these fixes.** New cases in `figures.js` for the first three page faults fail on `e147b6e` and pass now.
+ChatGPT's second read-only review is at [ed534f5](https://github.com/adnanr34/gb-power-map/blob/ed534f5/reviews/product/e147b6e/README.md). Its verdict was to hold. Each finding was checked against the code first. Its recheck is below. New cases in `figures.js` for the first three page faults fail on `e147b6e` and pass now.
 
 | Finding | Confirmed? | Outcome in this candidate |
 | --- | --- | --- |
@@ -128,7 +128,7 @@ ChatGPT's recheck is at [8496634](https://github.com/adnanr34/gb-power-map/blob/
 | "The busiest station … is …, making" with older figures, and a busiest station making 0.0 GW | Fixed. The check of older wording now catches this form on every card and optional answer |
 | The South Humber note's first sentence was too definite | Reworded |
 
-The earlier fixes dealt with one case at a time, which is why this review found more. The solar code now has one set of rules. On normal data its estimates are unchanged: 916 of 916 compared were identical. In 60,000 random mixes of missing readings, none was negative or absurd, none was changed by a later reading, and solar never showed more than an hour from daylight.
+The earlier fixes dealt with one case at a time, which is why this review found more. The solar code now has one set of rules. On normal data its estimates are unchanged: 916 of 916 compared were identical. In 60,000 random mixes of missing readings, none was negative or absurd, none was changed by a later reading, and solar was never over 150 MW more than an hour from daylight.
 
 ### Found while qualifying
 
@@ -145,7 +145,7 @@ At 22:10 on 30 December biomass made 1% of Britain's power, but all the biomass 
 
 **Open before any release:**
 
-1. **An independent recheck of the fixes** to the second review's findings. The [team rule](TEAM.md#when-to-seek-a-second-opinion) asks for one, because they change electricity figures.
+1. **An independent recheck of the fixes** to the third review's findings, mainly solar. The [team rule](TEAM.md#when-to-seek-a-second-opinion) asks for one, because they change electricity figures.
 2. **Phone readings from the Galaxy S23 Ultra.** Dragging is confirmed on the Pixel 8 Pro (fourth round above).
 3. **The opening view after exploring** is still about 2% over its limit upright (1.85 million against 1.80) and 9% sideways. **Accepted by the owner for v1.0.0 on 31 December 2026**, together with the brief peaks while flying in. The limits themselves stay as they are. Look again if the Galaxy S23 Ultra struggles.
 
