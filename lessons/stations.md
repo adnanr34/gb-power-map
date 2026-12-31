@@ -93,3 +93,5 @@ Read this before changing a station, its ground, the size of things, or the line
 - Anything about daylight must go by the time of the figures on show, not the clock.
 - Before calling something wasted drawing, count what's really in view. Three guesses about one heavy frame on the way to Drax were wrong: nearly all 211 pylons were in the picture.
 - When a review finds a third fault in the same place, stop adding cases. Write down the rules the code must always keep (no blank is a zero, no later reading for an earlier time), build those in, and try thousands of random inputs against them.
+- Keep each kind of reading in one store that every view reads. Separate lists in the live view, replay and saved copy gave different answers for the same moment, through four reviews. Never put a worked-out figure back into the store.
+- Look at a whole year of a source's own data before trusting it: how late, how often repeated, whether anything comes out early. Elexon's March and April 2026 wind figures were published before the half-hour ended and were almost all wrong.

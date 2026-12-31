@@ -117,7 +117,7 @@ ChatGPT's second read-only review is at [ed534f5](https://github.com/adnanr34/gb
 
 ### Third electricity review, of `7f2f3ad`
 
-ChatGPT's recheck is at [8496634](https://github.com/adnanr34/gb-power-map/blob/8496634/reviews/product/7f2f3ad/README.md). It passed the station reports, the snapshot's partial failures, the colour key and the accuracy figures. Its verdict was still to hold, for solar and one sentence. Every fault was confirmed in the code. **It hasn't seen these fixes.** The new cases in `figures.js` fail on `7f2f3ad` and pass now.
+ChatGPT's recheck is at [8496634](https://github.com/adnanr34/gb-power-map/blob/8496634/reviews/product/7f2f3ad/README.md). It passed the station reports, the snapshot's partial failures, the colour key and the accuracy figures. Its verdict was still to hold, for solar and one sentence. Every fault was confirmed in the code. Its recheck is below. The new cases in `figures.js` fail on `7f2f3ad` and pass now.
 
 | Finding | Outcome in this candidate |
 | --- | --- |
@@ -129,6 +129,23 @@ ChatGPT's recheck is at [8496634](https://github.com/adnanr34/gb-power-map/blob/
 | The South Humber note's first sentence was too definite | Reworded |
 
 The earlier fixes dealt with one case at a time, which is why this review found more. The solar code now has one set of rules. On normal data its estimates are unchanged: 916 of 916 compared were identical. In 60,000 random mixes of missing readings, none was negative or absurd, none was changed by a later reading, and solar was never over 150 MW more than an hour from daylight.
+
+### Fourth electricity review, of `c64fe42`
+
+ChatGPT's recheck is at [03a6a92](https://github.com/adnanr34/gb-power-map/blob/03a6a924c04bd89402e4e1f88ba4f9c3073fc338/reviews/product/c64fe42/README.md). It passed the stations, the colour key, blanks, midnight and normal solar figures. Its verdict was to hold, for two faults. Both were confirmed, the first on Elexon's own data. **It hasn't seen these fixes.** The new cases in `figures.js` fail on `c64fe42` and pass now, apart from two that guard this build's own code.
+
+| Finding | Outcome in this candidate |
+| --- | --- |
+| **Blocker.** Elexon sometimes sends a half-hour twice, with a corrected figure. The live map and the replay picked different ones, so the journey's biggest source could change | Fixed. The figure published last counts, in any order. For 17 March at 13:00 both orders now give 10,722 MW |
+| **Blocker.** Solar depended on which request failed: a newer saved reading could be missed, and changing to the saved national figures dropped solar already here | Fixed. Every reading goes into one store that the live map, replay and journey share. The saved copy is asked once the newest reading is 2 hours 55 minutes old |
+| An empty answer such as `""` counted as zero | Fixed, for national figures and station levels too. A real zero is still zero |
+| The frequency dial could say "Live" with an old reading | Fixed. After 20 minutes it says "From Elexon at" and "was" |
+| Three older cards still sounded current | Fixed |
+| Missing solar looked like none made on the day charts | Fixed. The replay and the journey's chart say when solar figures are missing |
+
+**Found while fixing, not in the report.** In March and April 2026 Elexon published 1,427 half-hours before they had ended. Their offshore wind averaged 10 MW, against 6,145 after correction. The wind split would have been badly wrong. Such figures are now left out. For solar this cut the average miss on those days from 1,322 to 1,087 MW. None were found in other months.
+
+On normal data the solar estimate is unchanged: 4,000 of 4,000 compared were identical. In 4,000 random mixes of repeats, blanks and gaps, neither the order nor a later reading ever changed the answer.
 
 ### Found while qualifying
 
@@ -145,7 +162,7 @@ At 22:10 on 30 December biomass made 1% of Britain's power, but all the biomass 
 
 **Open before any release:**
 
-1. **An independent recheck of the fixes** to the third review's findings, mainly solar. The [team rule](TEAM.md#when-to-seek-a-second-opinion) asks for one, because they change electricity figures.
+1. **An independent recheck of the fixes** to the fourth review's findings, on wind and solar readings. The [team rule](TEAM.md#when-to-seek-a-second-opinion) asks for one, because they change electricity figures.
 2. **Phone readings from the Galaxy S23 Ultra.** Dragging is confirmed on the Pixel 8 Pro (fourth round above).
 3. **The opening view after exploring** is still about 2% over its limit upright (1.85 million against 1.80) and 9% sideways. **Accepted by the owner for v1.0.0 on 31 December 2026**, together with the brief peaks while flying in. The limits themselves stay as they are. Look again if the Galaxy S23 Ultra struggles.
 
