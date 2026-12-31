@@ -2,7 +2,9 @@
 
 [Live map](https://adnanr34.github.io/gb-power-map/) · [Release notes](CHANGELOG.md) · [Decisions](DECISIONS.md) · [Next work](ROADMAP.md)
 
-## v1.0.0 · Private candidate, not published
+## v1.0.0 · Ready to share
+
+The owner approved publication of this exact build on 31 December 2026. It was released through [PR 30](https://github.com/adnanr34/gb-power-map/pull/30).
 
 Application commit `e5ef97452f28d983cc367540eb28d361b94f2635` on `claude/funny-dijkstra-aigkk5`, built from main `5fef071c1c080990ebb9ea0340ffbe8bbb251995`. `index.html` SHA-256 `fe23c75527c2d740c2f8f49aae31819ccaa9064dd6f89b385617bce59dead752`. A clean rebuild matched byte for byte. Later commits on the branch change records only. All results are from a test computer that draws in software, except the Pixel 8 Pro readings below. Simulated visitors aren't people.
 
@@ -218,10 +220,10 @@ Running the suite at dusk showed that night lights added 48 drawing steps to eve
 
 At 22:10 on 30 December biomass made 1% of Britain's power, but all the biomass stations on the map were resting. The journey's key showed a biomass colour with no lights to match, as v0.20.1 does. `colours.js` caught it on `fbd3311`. The key and the lights now come from the same list.
 
-**Open before any release:**
+**Asked for before release, all settled:**
 
 1. ~~An independent recheck of the fixes.~~ **Done: CLEAR for `e5ef974`.** Rechecked because of national figures and the wind split. The [team rule](TEAM.md#when-to-seek-a-second-opinion) asks for one, because they change electricity figures.
-2. ~~Phone readings from the Galaxy S23 Ultra.~~ **Done**, on both phones (above). Still needed: the owner's explicit approval of the exact commit.
+2. ~~Phone readings from the Galaxy S23 Ultra.~~ **Done**, on both phones (above). The owner approved the exact build the same day.
 3. **The opening view after exploring** is still about 2% over its limit upright (1.85 million against 1.80) and 9% sideways. **Accepted by the owner for v1.0.0 on 31 December 2026**, together with the brief peaks while flying in. The limits themselves stay as they are. The Galaxy S23 Ultra didn't struggle.
 
 Any change to the app makes a new candidate and repeats A, B and C.

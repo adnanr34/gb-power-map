@@ -1,11 +1,11 @@
 # Roadmap
 
-## Current priorities after v0.20.1
+## Current priorities after v1.0.0
 
 The owner approved this sequence on 30 December 2026. See [decisions](DECISIONS.md), [handover](HANDOVER.md), [release evidence and outstanding checks](REVIEW.md) and [approval rules](TEAM.md#release-workflow). The detailed earlier briefs preserve their original scope and test requirements. Later dated outcomes supersede their scheduling instructions.
 
 1. **Stabilise the published map.** Items 41, 42, 64, 66 and 116 shipped. Preserve the accepted interface and Adaptive Selection. Address the two data-dependent Journey failures, review landscape rendering and check grid instruction coverage. See the [handover](HANDOVER.md) for reproduction details.
-   The v1.0.0 candidate fixes both Journey failures and explains the landscape reading. It also found that solar reads zero on winter mornings, on the published map too. See [the source register](DATA_SOURCES.md#review-follow-ups--30-december-2026). The candidate now fixes that and what ChatGPT's data review found. The new solar method needs its own independent check before v1.0 is published.
+   The v1.0.0 candidate fixes both Journey failures and explains the landscape reading. It also found that solar reads zero on winter mornings, on the published map too. See [the source register](DATA_SOURCES.md#review-follow-ups--30-december-2026). The candidate now fixes that and what ChatGPT's data review found. ChatGPT's independent check ended CLEAR. **Steps 1 and 2 are done: v1.0.0 shipped on 31 December 2026.** Its [deferred items](REVIEW.md#final-electricity-review-of-e5ef974) wait for a later release.
 2. **Qualify v1.0.** Resolve confirmed barriers to access, correct data interpretation or selection. Repeat checks A, B and C on the same final version. Keep the [80% exploration aim](DESIGN_SYSTEM.md), 90% selection goal and connected-line tests. [Panel feedback](PANEL.md) and outside participation are optional. Keep the six simulated visitors.
 3. **Cinematic Journey.** Planning may continue. After v1.0, assess the approved opening and on-demand assets first. Retain today's Journey until an accepted replacement is ready. See the [creative plan](CREATIVE.md).
 4. **Infrastructure and landscape.** [Stages 1 and 2](PHASE5.md) shipped. Nuclear is the next proposed family after v1.0, then hydro with landscape work. Keep Model B as the visual benchmark. Coordinate weather geography and item 43 before increasing density or seasonal effects.
@@ -70,7 +70,7 @@ The team in `TEAM.md` looks after this plan: it says what counts as a release, h
 | **v0.19.1 published** | Pembroke Model B | Shared gas changes excluded. See [release evidence](HANDOVER.md#verified-starting-point). |
 | **v0.20.0 Easy to explore** (published 2026-12-30) | Select what you meant to, and see every line | 41, 64, 66, 42, a loading test on a slow connection, and any reported obstacles |
 | **v0.20.1 See what you picked** (published 30 December 2026) | Whatever you select is clearly marked, close up and from far out | 116 |
-| **v1.0.0** (private candidate built 30 December 2026, not published) | The v1.0 goal in `TEAM.md` is met | Nothing new: checks A, B and C all pass on one version |
+| **v1.0.0 Ready to share** (published 31 December 2026) | The v1.0 goal in `TEAM.md` is met | Nothing new: checks A, B and C all pass on one version |
 
 ### After v1.0
 Ideas to choose from, not a queue. They have names and no numbers; a start meeting gives one a number when it's picked. Details are further down, under the same names.

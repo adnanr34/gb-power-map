@@ -4,7 +4,7 @@ Each release of the GB power map is listed here, newest first. Version numbers f
 
 The version shown in the main menu and About panel follows the latest numbered release.
 
-## v1.0.0 · Ready to share · private candidate, not published · built 31 December 2026
+## v1.0.0 · Ready to share · 31 December 2026 · [PR 30](https://github.com/adnanr34/gb-power-map/pull/30) · [e5ef974](https://github.com/adnanr34/gb-power-map/commit/e5ef97452f28d983cc367540eb28d361b94f2635)
 
 Built on v0.20.1. Nothing new to learn: no new feature, station, capacity or journey step. The solar estimate and a few words change, as below. [Results and open checks](REVIEW.md).
 

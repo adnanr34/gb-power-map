@@ -6,7 +6,7 @@ lines and cables (thicker for higher voltage) carry animated flows.
 
 Live at **https://adnanr34.github.io/gb-power-map/**
 
-**Published on 30 December 2026** · [v0.20.1, See what you picked](CHANGELOG.md) · [Review and checks](REVIEW.md)
+**Published on 31 December 2026** · [v1.0.0, Ready to share](CHANGELOG.md) · [Review and checks](REVIEW.md)
 
 The electricity figures cover Great Britain. Northern Ireland shares a separate electricity system with Ireland. The map illustrates how electricity can reach a home. A national mix cannot identify the exact source at a socket.
 

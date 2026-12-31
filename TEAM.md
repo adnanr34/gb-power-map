@@ -124,7 +124,7 @@ The owner gets the result in the plain-English summary, with any changes to the 
 - The owner confirmed the published Pembroke map works. Physical-device benchmarking remains outstanding.
 - Keep routine testing and fixes with one builder. Reserve independent review for the risks above. The meetings below record earlier practice.
 
-### v1.0.0 candidate (30 December 2026, not published)
+### v1.0.0 (31 December 2026)
 
 - **Goal:** a private v1.0.0 candidate the owner can try on a phone, qualified on one exact build. Nothing new to learn. The owner set the scope and asked for no new features.
 - **The case against:** v0.20.1 already works. Answer: its journey cards overflowed on some days, its day slider could land on the wrong time, and the opening view grew heavier with every place visited.
@@ -133,7 +133,7 @@ The owner gets the result in the plain-English summary, with any changes to the 
 - The v0.20.1 station data fix went out with no independent review. ChatGPT's came the same day: it confirmed the fix and found two serious faults beside it, both now fixed. Get the second opinion before publishing, not after.
 - Reading what the simulated colour-blind visitor was shown led to a bigger fault: solar read 0% on winter mornings, when it's really up to about 10% of supply. The owner asked for it to be fixed in this candidate.
 - The pins were called the likely cause of slow dragging from test-computer figures. The owner's phone showed otherwise. Name a cause only once leaving it out has fixed the fault.
-- The independent electricity review ended CLEAR and both phones passed on 31 December. Next: the owner's decision on publishing.
+- The independent electricity review ended CLEAR and both phones passed on 31 December. The owner approved publishing the same day.
 
 ### v0.20.1 (30 December 2026)
 
