@@ -132,7 +132,7 @@ At 22:10 on 30 December biomass made 1% of Britain's power, but all the biomass 
 
 1. **An independent recheck of the fixes** to the second review's findings. The [team rule](TEAM.md#when-to-seek-a-second-opinion) asks for one, because they change electricity figures.
 2. **Phone readings from the Galaxy S23 Ultra.** Dragging is confirmed on the Pixel 8 Pro (fourth round above).
-3. **The opening view after exploring** is still about 2% over its limit upright (1.85 million against 1.80) and 9% sideways. The owner decides whether to accept it for v1.0.0, together with the brief peaks while flying in.
+3. **The opening view after exploring** is still about 2% over its limit upright (1.85 million against 1.80) and 9% sideways. **Accepted by the owner for v1.0.0 on 31 December 2026**, together with the brief peaks while flying in. The limits themselves stay as they are. Look again if the Galaxy S23 Ultra struggles.
 
 Any change to the app makes a new candidate and repeats A, B and C.
 

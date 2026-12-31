@@ -61,7 +61,7 @@ Built on `claude/funny-dijkstra-aigkk5` from main `5fef071`. The owner set the s
 - A snapshot made after the v0.20.1 release used the corrected code. Page and snapshot agree on every unit.
 - ChatGPT's review of v0.20.1's station data arrived the same day. Its findings are fixed or answered in [the review](REVIEW.md#independent-electricity-review). Solar on winter mornings is fixed too.
 - ChatGPT's second review, of `e147b6e`, found more faults in the figures. They're fixed and listed in [the review](REVIEW.md#second-electricity-review-of-e147b6e).
-- **Before publication:** ChatGPT's recheck of those fixes; drag readings from the Galaxy S23 Ultra (the Pixel 8 Pro's are good); the owner's decision on the view after exploring, which is slightly over its limit; and the owner's explicit approval of the exact commit.
+- **Before publication:** ChatGPT's recheck of those fixes; drag readings from the Galaxy S23 Ultra (the Pixel 8 Pro's are good); and the owner's explicit approval of the exact commit. The owner accepted the small overruns on the drawing limits for v1.0.0 on 31 December 2026; the limits stay as they are.
 - The saved copy of the figures (`tools/snapshot.py`) uses main's code, so its half of the fixes only takes effect after a merge. Check the first one made afterwards.
 - Changing the app after this makes a new candidate: run A, all six B walkthroughs and C on it again.
 - This file and PHASE5.md were once emptied by a script that opened them for writing before reading them. PR 29 restored them. Check file sizes after every merge.
