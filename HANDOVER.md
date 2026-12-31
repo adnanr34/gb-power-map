@@ -54,7 +54,7 @@ The owner tried the private candidate on a Pixel 8 Pro and approved publication.
 
 #### v1.0.0 private candidate · 31 December 2026 · not published
 
-Built on `claude/funny-dijkstra-aigkk5` from main `5fef071`. The owner set the scope: final stabilisation, no new features, no publication without separate approval. Application commit `a3b9c780d8e8ad47f98cbd36dc348b91bcd93817`, page SHA-256 `d7550de7ceb23a667e0e07a607566454766c4b8c9e72af1e660ddd9a49a1f0e5`. It replaces `e147b6e`, `7f2f3ad` and `c64fe42`, which ChatGPT reviewed and put on hold. All 103 checks pass. [Results](REVIEW.md), [changes](CHANGELOG.md).
+Built on `claude/funny-dijkstra-aigkk5` from main `5fef071`. The owner set the scope: final stabilisation, no new features, no publication without separate approval. Application commit `e5ef97452f28d983cc367540eb28d361b94f2635`, page SHA-256 `fe23c75527c2d740c2f8f49aae31819ccaa9064dd6f89b385617bce59dead752`. It replaces `e147b6e`, `7f2f3ad`, `c64fe42` and `a3b9c78`, which ChatGPT reviewed and put on hold. All 105 checks pass. [Results](REVIEW.md), [changes](CHANGELOG.md).
 
 - Both journey faults above are fixed, with the figures that caused them kept in `src/tests/fixtures/`.
 - The landscape opening is 1.66 million triangles, within the limit. The 1.83 million reading included the moving clouds' shadows. The opening view after visiting places is over the limit and stays open work.
@@ -63,6 +63,7 @@ Built on `claude/funny-dijkstra-aigkk5` from main `5fef071`. The owner set the s
 - ChatGPT's second review, of `e147b6e`, found more faults in the figures. They're fixed and listed in [the review](REVIEW.md#second-electricity-review-of-e147b6e).
 - Its third, of `7f2f3ad`, passed the stations and found solar faults. They're [fixed too](REVIEW.md#third-electricity-review-of-7f2f3ad).
 - Its fourth, of `c64fe42`, found that repeated and missing readings could give different answers in different views. All views now [share one store](REVIEW.md#fourth-electricity-review-of-c64fe42).
+- Its fifth, of `a3b9c78`, found that a blank national figure could turn into zero, and that a wind correction didn't reach the live map. National figures now [share a store too](REVIEW.md#fifth-electricity-review-of-a3b9c78).
 - **Before publication:** ChatGPT's recheck of those fixes; drag readings from the Galaxy S23 Ultra (the Pixel 8 Pro's are good); and the owner's explicit approval of the exact commit. The owner accepted the small overruns on the drawing limits for v1.0.0 on 31 December 2026; the limits stay as they are.
 - The saved copy of the figures (`tools/snapshot.py`) uses main's code, so its half of the fixes only takes effect after a merge. Check the first one made afterwards.
 - Changing the app after this makes a new candidate: run A, all six B walkthroughs and C on it again.

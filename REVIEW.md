@@ -4,21 +4,21 @@
 
 ## v1.0.0 · Private candidate, not published
 
-Application commit `a3b9c780d8e8ad47f98cbd36dc348b91bcd93817` on `claude/funny-dijkstra-aigkk5`, built from main `5fef071c1c080990ebb9ea0340ffbe8bbb251995`. `index.html` SHA-256 `d7550de7ceb23a667e0e07a607566454766c4b8c9e72af1e660ddd9a49a1f0e5`. A clean rebuild matched byte for byte. Later commits on the branch change records only. All results are from a test computer that draws in software, except the Pixel 8 Pro readings below. Simulated visitors aren't people.
+Application commit `e5ef97452f28d983cc367540eb28d361b94f2635` on `claude/funny-dijkstra-aigkk5`, built from main `5fef071c1c080990ebb9ea0340ffbe8bbb251995`. `index.html` SHA-256 `fe23c75527c2d740c2f8f49aae31819ccaa9064dd6f89b385617bce59dead752`. A clean rebuild matched byte for byte. Later commits on the branch change records only. All results are from a test computer that draws in software, except the Pixel 8 Pro readings below. Simulated visitors aren't people.
 
 | Area | Result and limits |
 | --- | --- |
-| A | **103 of 103 checks passed on this build, in one run.** Drax's gold outline now takes 25.8 ms against a limit of 30. Within the passes, 11 drawing counts are over a landscape limit (below). They're recorded exceptions with their own ceilings and still print `OVER`. No limit was raised. |
+| A | **105 of 105 checks passed on this build, in one run.** Drax's gold outline takes 21.2 ms against a limit of 30. Within the passes, 11 drawing counts are over a landscape limit (below). They're recorded exceptions with their own ceilings and still print `OVER`. No limit was raised. |
 | B | All six simulated visitors finished the whole journey with no page errors. [Write-ups](CHANGELOG.md). |
 | C | Speed compared with v0.20.1 below. No faults from the automated accessibility audits of the menus, settings and journey at phone and desktop sizes. No screen reader was used. |
 | Pixel 8 Pro | Dragging upright by finger: 53 frames a second, longest pause 0.09 s, no blur noticed. Measured on `fbd3311`. The dragging code hasn't changed since. |
 | Journey | Scene 2 has 23 pixels to spare at 390 wide and 43 at 412. Scene 6 sideways has 22. On v0.20.1 the first scrolled by 11 and the last had 1 to spare. Dragging the day slider no longer moves it. |
 | Opening view | Upright 1.61 to 1.62 million triangles, sideways 1.67. With every shadow, 3.19 and 3.25. In rain, snow, storm and fog at most 1.75. All within 1.80 and 3.50, in all three art styles. |
 | After exploring | **Over the limit.** Upright 1.85 million (2.10 before), 3.57 with shadows. Sideways 1.96 (2.13 before), 3.69 with shadows, 748 draw calls against 720. |
-| Flying in, sideways | **Slightly over the limit** for a moment: 2.23 and 2.24 million against 2.20 on the way to Hornsea and London, with 748 and 750 draw calls. **Drax sometimes too.** It was within the limit in this run (2.13), but on an earlier build (`974290b`) one full run gave 2.26, and one of four repeats 2.30. v0.20.1 gave 2.31 in one repeat. It depends on whether the pylons and other detail arrive in the same moment. So `frames_use_l` can fail now and then. |
-| Close views | At most 0.84 million, 3.38 with shadows. Models at most 110 MB of 115. |
-| First zoom | Longest pause 83 ms (limit 100). Slowed four times, 246 ms (limit 250), at Staythorpe. The builds before gave 195 to 214, and nothing in the zoom changed, so expect this one to sit close to its limit now and then. |
-| First visit | Download 1,479 KB of 1,500 (v0.20.1: 1,471). Two opening times each, v0.20.1 then this build: 4G 8.7 and 9.7 s, 9.5 and 9.4. Slow 4G 10.5 and 12.1, the same. Slow 4G with a slowed processor 16.8 and 18.0, 18.7 and 18.6. 3G 20.4 and 20.5, 20.0 and 21.0. The slowed processor was about a second slower this time. Four earlier comparisons went both ways, so it isn't a clear change. |
+| Flying in, sideways | **Slightly over the limit** for a moment: 2.23 and 2.24 million against 2.20 on the way to Hornsea and London, with 748 and 750 draw calls. **Drax sometimes too.** It was within the limit in this run, but on an earlier build (`974290b`) one full run gave 2.26, and one of four repeats 2.30. v0.20.1 gave 2.31 in one repeat. It depends on whether the pylons and other detail arrive in the same moment. So `frames_use_l` can fail now and then. |
+| Close views | At most 0.84 million, 3.38 with shadows. Models at most 111 MB of 115. |
+| First zoom | Longest pause 74 ms (limit 100). Slowed four times, 215 ms (limit 250), at Staythorpe. Earlier builds gave 195 to 246 with nothing in the zoom changed, so it can sit close to its limit now and then. |
+| First visit | Download 1,480 KB of 1,500 (v0.20.1: 1,471). Two opening times each, v0.20.1 then this build: 4G 7.9 and 6.9 s, 7.9 and 7.9. Slow 4G 10.8 and 10.7, 10.8 and 10.9. Slow 4G with a slowed processor 17.0 and 16.7, 17.4 and 16.5. 3G 18.9 and 20.0, 19.4 and 18.8. No clear difference, as in five earlier comparisons taken together. |
 | Station data | Page against snapshot, measured on 30 December on earlier builds, not repeated on this one. At 14:55 UTC the page and the snapshot script again agreed on all 16,752 replay values and on 346 of 349 live units. The other three differed by 1 MW, being read two seconds apart. At 11:43 UTC the page and the snapshot script agreed on all 349 units and all 16,752 replay values. Over 24 hours the mapped gas stations were 89 to 253 MW below the national gas figure. The two are different measurements and need not match. The first snapshots after publication used the corrected code. |
 
 ### Owner's readings on the earlier build, `8f84021` · 30 December 2026
@@ -147,6 +147,37 @@ ChatGPT's recheck is at [03a6a92](https://github.com/adnanr34/gb-power-map/blob/
 
 On normal data the solar estimate is unchanged: 4,000 of 4,000 compared were identical. In 4,000 random mixes of repeats, blanks and gaps, neither the order nor a later reading ever changed the answer.
 
+### Fifth electricity review, of `a3b9c78`
+
+ChatGPT's review is at [dd872cd](https://github.com/adnanr34/gb-power-map/blob/dd872cd9a8a3f514db3e97239ea3faa04850dbb9/reviews/product/a3b9c78/README.md). It passed the solar and wind store, the stations, the colour key and normal accuracy. Its verdict was to hold, for two faults with made-up inputs. Both were confirmed in the code. **It hasn't seen these fixes.**
+
+| Finding | Assessment | Outcome in this candidate |
+| --- | --- | --- |
+| **Blocker 1.** A short national refresh with a blank lost the known figure. Gas went from 47% to 0%, demand from 23.7 to 12.7 GW, and wind became the winner. A blank could wipe out a figure for the same time, and a gap at the start of a day was filled with a later figure | Confirmed, all three parts. Not seen in real data (below), but the result would be badly wrong | Fixed. The same script now gives gas 46%, demand 23.7 GW and gas as the winner |
+| **Blocker 2.** A wind correction that arrived with the replay never reached the live map: 774 MW of estimated offshore wind live, 7,681 in the replay | Confirmed. The live view kept its own copy of the wind split. Repeated wind readings do occur in real data | Fixed. Both give 7,681, whichever hears it first, with station requests refused or answered, and with no further refresh |
+| *Minor.* A saved wind reading had no time, so it was lost, or used when too old | Confirmed | Fixed. The saved file now gives its time and when it was published. One without a time isn't used |
+| *Minor.* Two answers published at the same moment: the last to arrive won | Confirmed | Fixed. The larger counts, in any order |
+| *Minor.* A solar gap of under an hour wasn't mentioned by the day charts | Confirmed | Fixed. Any gap in daylight is mentioned. At 933 moments of 2026 with a full set of readings there was no such gap, so it won't appear needlessly |
+
+**Cause.** Wind and solar shared one store, but national figures didn't. The live map, the replay, the import chart and the saved file each filled gaps their own way.
+
+**The rules now**, for national figures (`NAT` in `replay.js`, the same in `snapshot.py`):
+
+1. For one source and time, the figure published last counts, then the larger. A blank never replaces a figure.
+2. A blank or missing figure is never zero. The figure before it stands in for up to 20 minutes. A later one never does. In that time gas moves by 315 MW on average, against 1,584 in two hours.
+3. A moment is shown only when gas, nuclear and wind all have a figure and no source is left blank. Otherwise the map shows the last complete moment, with its own time.
+4. The live map, replay, journey, charts and carbon estimate look figures up in the store when they draw. New information from any of them redraws the map.
+
+**Also found and fixed:** the snapshot tool chose between repeated national figures by their order in the answer; the replay bar now gives the time of the figures on show inside a gap; and if Elexon's newest complete figures are 20 minutes old, the saved copy is tried too.
+
+**How often this happens.** In 73 days spread over 2026 (420,480 national figures) there were no blanks, no repeats, no missing sources and no gap over 5 minutes. So blocker 1 is a safeguard, not a fault visitors were likely to have met.
+
+**Accuracy on real data.** On 24 real days all 138,720 national figures match the build before. So do solar and wind at 1,500 random moments of 2026, and the two snapshot tools on the same answer.
+
+**Tests.** ChatGPT's `short`, `rules`, `late`, `levels`, `first` and `stress` scripts were run again. Its `rules` data had wind at a single time only, which no longer counts as a day of history, so wind was added to the other times. 1,000 random mixes of blanks, gaps, repeats and corrections gave 48,823 comparisons with a separately written model, and no differences. New cases in `figures.js` and the new `snapshot.js` fail on `a3b9c78`, except one that guards a real zero.
+
+**Known limits.** A smaller source or cable that Elexon stops listing altogether counts as gone after 20 minutes, so that a change to its list can't stop the map. If gas, nuclear or wind stayed blank for hours, the map would stay at the last complete time and say so. Neither has been seen. 
+
 ### Found while qualifying
 
 - **The map could stop for good.** A phone can take the graphics away a moment before telling the page. A frame drawn in that gap could throw an error, and nothing moved again. One full run hit it by chance. The map now skips such frames and restarts its drawing afterwards. `smooth.js same styles` forces the case: it failed before the fix.
@@ -162,7 +193,7 @@ At 22:10 on 30 December biomass made 1% of Britain's power, but all the biomass 
 
 **Open before any release:**
 
-1. **An independent recheck of the fixes** to the fourth review's findings, on wind and solar readings. The [team rule](TEAM.md#when-to-seek-a-second-opinion) asks for one, because they change electricity figures.
+1. **An independent recheck of the fixes** to the fifth review's findings, on national figures and the wind split. The [team rule](TEAM.md#when-to-seek-a-second-opinion) asks for one, because they change electricity figures.
 2. **Phone readings from the Galaxy S23 Ultra.** Dragging is confirmed on the Pixel 8 Pro (fourth round above).
 3. **The opening view after exploring** is still about 2% over its limit upright (1.85 million against 1.80) and 9% sideways. **Accepted by the owner for v1.0.0 on 31 December 2026**, together with the brief peaks while flying in. The limits themselves stay as they are. Look again if the Galaxy S23 Ultra struggles.
 

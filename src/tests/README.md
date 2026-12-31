@@ -46,6 +46,7 @@ Each script takes `width height tag`. It writes screenshots to `src/tests/out/` 
 | `closer.js` | The things in the kitchen, the kettle's wobble, the closer views from eleven towns, every source in view when chosen, and the hint (`node closer.js 390 844 m live.json [lite]`; quick) |
 | `colours.js` | The colour-blind colours reach every coloured thing, stay easy to tell apart and show up on the map; no scene repeats a question; estimates are labelled (`node colours.js 390 844 m live.json [lite]`; quick) |
 | `figures.js` | Figures that are late, missing or refused, with a pretend Elexon: late solar on a real winter day (`fixtures/solar-december.json`), one or all instruction requests refused, live and in a replay, units or whole stations nobody reports, solar with no readings anywhere, a half-hour sent twice or too early, empty answers, the end of a saved replay, the journey's key against its lights, older figures told in the past tense on every card, and closing the journey on its last card (`node figures.js [words in a case's name]`; about a minute, skips 3D drawing) |
+| `snapshot.js` | The saved figures (`tools/snapshot.py`) from a pretend Elexon: blanks, repeats, corrections and gaps in both orders (no browser; quick) |
 | `cases.js` | What every pop-out and answer says live, in each what-if and in a replay; flags long ones (over 55 words) and bad figures (quick) |
 | `visitors.js` | Not a test: the six visitors of check B go through the whole journey their own way (`node visitors.js live.json [adult|student|savvy|keyboard|oldphone|colour]`); prints everything each one reads and counts touches and words, for judging the goal |
 | `perf_moves.js` | The heaviest frame in each move, and the page's own time per frame while the day plays |
@@ -104,6 +105,7 @@ Add to these at the end of a release: short, specific, one line each.
 - To compare two pictures of a moving map, stop the loop and freeze `performance.now`: the low-poly sea ripples by the clock.
 - Skipping the draw calls doesn't skip copies (`blitFramebuffer`), which software does very slowly. Leave both out, or neither, or a saving looks like a loss.
 - Run at least two frames the way the page does, in each art style, and read `getError`. Single frames drawn by the test hid smeared shadows in the Illustrated style.
+- Write the expected answer in a random test separately from the app's own code, or both can share a mistake.
 - Test an outside service that never answers as well as one that refuses. They fail differently: a silent fonts service left the page blank, while a refused one didn't.
 - The journey's card checks use today's biggest stations, so a longer name can still overflow. `roomy.js` uses the longest one.
 - An error in a script loaded from another site only gives "Script error." with no `e.error`. Use `e.message` as well.
