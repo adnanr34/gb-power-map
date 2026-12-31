@@ -1,0 +1,77 @@
+START ../gbcheck2 single 0
+dff622f8a8
+MAP 50% wind Live 12:00 18.9 GW Demand
+CARD × GAS · LIVE 12:00 Coryton Not running right now · 800 MW capacity GB mix Site details
+CARD × SOLAR · LIVE 12:00 East Anglia solar 250 MW estimated · 2,500 MW capacity GB mix Site details
+RP 24-hour replay 31 Dec, 00:05 UK Latest ×  Last 24 hours  GB mix
+CARD × GAS · REPLAY 00:05 Coryton Not running at this time · 800 MW capacity GB mix Site details
+CARD × SOLAR · REPLAY 00:05 East Anglia solar 250 MW estimated · 2,500 MW capacity GB mix Site details
+J You’re right: it’s wind right now  Wind is making the most: 50% of our electricity.  The moving lights are electricity from every source, heading for the example street. It’s a picture, not a route: it all joins one shared grid, so your kettle gets some of everything.  The glowing pin is Dogger Bank A–C, a big wind farm.  Solar Imports Is it really a mix?
+J Solar: 9% of Britain’s power  From solar farms and rooftop panels. They only work in daylight, and their figure is an estimate. The biggest now: South West solar, 0.3 GW, Wessex solar, 0.3 GW and East Anglia solar, 0.3 GW.  Gas 16% Wind 50% Nuclear 21% Solar 9% Hydro 1% Biomass 1% Abroad 3% Other 0% See how it’s made How much power is that altogether?
+J Gas: 16% of Britain’s power  It can be turned up and down, so it often fills the gaps other sources leave.  Gas 16% Wind 50% Nuclear 21% Solar 9% Hydro 1% Biomass 1% Abroad 3% Other 0% 22 are resting (hollow pins) See how it’s made How much power is that altogether?
+START ../gbcheck2 savedone 0
+dff622f8a8
+MAP 50% wind Saved 12:00 18.9 GW Demand
+CARD × GAS · SAVED 12:00 Coryton 333 MW estimated · 800 MW capacity GB mix Site details
+CARD × SOLAR · SAVED 12:00 East Anglia solar 250 MW estimated · 2,500 MW capacity GB mix Site details
+RP 24-hour replay 30 Dec, 12:00 UK Latest ×  Saved history ending 31 Dec, 12:00 UK · station figures are half-hourly, filled in between  GB mix
+CARD × GAS · REPLAY 30 DEC, 12:00 Coryton 333 MW estimated · 800 MW capacity GB mix Site details
+CARD × SOLAR · REPLAY 30 DEC, 12:00 East Anglia solar 206 MW estimated · 2,500 MW capacity GB mix Site details
+J You’re right: it’s wind right now  Wind is making the most: 50% of our electricity.  The moving lights are electricity from every source, heading for the example street. It’s a picture, not a route: it all joins one shared grid, so your kettle gets some of everything.  The glowing pin is Sheringham Shoal & Dudgeon, a big wind farm.  Wind Gas Solar Imports Hydro Is it really a mix?
+J Solar: 9% of Britain’s power  From solar farms and rooftop panels. They only work in daylight, and their figure is an estimate. The biggest now: South West solar, 0.3 GW, Wessex solar, 0.3 GW and East Anglia solar, 0.3 GW.  Gas 16% Wind 50% Nuclear 21% Solar 9% Hydro 1% Biomass 1% Abroad 3% Other 0% See how it’s made How much power is that altogether?
+J Gas: 16% of Britain’s power  It can be turned up and down, so it often fills the gaps other sources leave. The biggest now: West Burton & Cottam, 0.7 GW, Rocksavage & Carrington, 0.7 GW and Damhead Creek & Medway, 0.6 GW.  Gas 16% Wind 50% Nuclear 21% Solar 9% Hydro 1% Biomass 1% Abroad 3% Other 0% 17 are resting (hollow pins) See how it’s made How much power is that altogether?
+START ../gbcheck2 absent 290
+dff622f8a8
+MAP 55% wind Latest 07:10 17.2 GW Demand
+CARD × GAS · LATEST 12:00 Coryton Not running at this time · 800 MW capacity GB mix Site details
+CARD × SOLAR · LATEST 07:10 East Anglia solar Not running at this time · 2,500 MW capacity GB mix Site details
+RP 24-hour replay 31 Dec, 11:55 UK Latest ×  Last 24 hours  GB mix
+CARD × GAS · REPLAY 11:55 Coryton Not running at this time · 800 MW capacity GB mix Site details
+CARD × SOLAR · REPLAY 11:55 East Anglia solar No figure just now · 2,500 MW capacity GB mix Site details
+J You’re right: it was wind  Wind was making the most: 55% of our electricity.  The moving lights are electricity from every source, heading for the example street. It’s a picture, not a route: it all joins one shared grid, so your kettle gets some of everything.  The glowing pin is Dogger Bank A–C, a big wind farm.  Imports Is it really a mix?
+J Solar: 0% of Britain’s power  It was dark, so solar was resting. From solar farms and rooftop panels. They only work in daylight, and their figure is an estimate.  Gas 17% Wind 55% Nuclear 23% Solar 0% Hydro 1% Biomass 1% Abroad 3% Other 0% 8 were resting (hollow pins) See how it’s made How much power is that altogether?
+J Gas: 17% of Britain’s power  It can be turned up and down, so it often fills the gaps other sources leave.  Gas 17% Wind 55% Nuclear 23% Solar 0% Hydro 1% Biomass 1% Abroad 3% Other 0% 22 were resting (hollow pins) See how it’s made How much power is that altogether?
+RECOVERY B electricity mix
+Latest 07:10 UK · Elexon
+18.6 GW supply
+81% low-carbon
+60% renewable
+Offshore wind
+4.8 GW
+26%
+Onshore wind
+4.8 GW
+26%
+Nuclear
+4.0 GW
+22%
+Gas
+3.0 GW
+16%
+Solar
+1.4 GW
+7.5%
+Imports
+0.5 GW
+2.7%
+Hydro
+0.1 GW
+0.5%
+Biomass
+0.1 GW
+0.5%
+All sources, flows and notes ›
+24h replay
+Refresh data
+CARD × SOLAR · LATEST 07:10 East Anglia solar 206 MW estimated · 2,500 MW capacity GB mix Site details
+START ../gbcheck2 allzero 20
+dff622f8a8
+MAP 61% wind Latest 11:40 15.7 GW Demand
+CARD × GAS · LATEST 11:40 Coryton No figure just now · 800 MW capacity GB mix Site details
+CARD × SOLAR · LATEST 11:40 East Anglia solar 221 MW estimated · 2,500 MW capacity GB mix Site details
+RP 24-hour replay 31 Dec, 11:55 UK Latest ×  Last 24 hours · loading station detail…  GB mix
+CARD × GAS · REPLAY 11:55 Coryton No figure just now · 800 MW capacity GB mix Site details
+CARD × SOLAR · REPLAY 11:55 East Anglia solar 243 MW estimated · 2,500 MW capacity GB mix Site details
+J You’re right: it was wind  Wind was making the most: 61% of our electricity.  The moving lights are electricity from every source, heading for the example street. It’s a picture, not a route: it all joins one shared grid, so your kettle gets some of everything.  The glowing pin is Triton Knoll, a big wind farm.  Wind Nuclear Solar Imports Biomass Hydro Is it really a mix?
+J Solar: 10% of Britain’s power  From solar farms and rooftop panels. They only work in daylight, and their figure is an estimate. The biggest: South West solar, 0.3 GW, Wessex solar, 0.3 GW and East Anglia solar, 0.2 GW.  Gas 0% Wind 61% Nuclear 25% Solar 10% Hydro 1% Biomass 1% Abroad 3% Other 0% See how it’s made How much power is that altogether?
+J Gas: 0% of Britain’s power  It can be turned up and down, so it often fills the gaps other sources leave.  Gas 0% Wind 61% Nuclear 25% Solar 10% Hydro 1% Biomass 1% Abroad 3% Other 0% See how it’s made How much power is that altogether?

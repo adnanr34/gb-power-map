@@ -1,0 +1,10 @@
+partial response ignores newer cache live/replay 799 799
+newer saved single only live/replay null null
+newer saved history live/replay 1900 1900
+stale saved history live/replay null 0
+empty response recovers live/replay null null
+recovered 1700
+with failed batch marker 332.8248509222022 70
+without marker 0
+with failed batch marker 332.8248509222022 70
+without marker 0
