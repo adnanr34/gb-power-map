@@ -9,14 +9,14 @@ async function fetchLive(){
  const[fi,ws]=await Promise.all([fetch(API+'/datasets/FUELINST?format=json',o).then(j),fetch(`${API}/generation/actual/per-type/wind-and-solar?from=${iso(from)}&to=${iso(now)}&format=json`,o).then(j).catch(()=>null)]);
  const rows=fi.data||[];if(!rows.length)throw new Error('no data');
  const at=rows.reduce((m,r)=>r.startTime>m?r.startTime:m,'');const fuel={};for(const r of rows)if(r.startTime===at)fuel[r.fuelType]=+r.generation;
- const last={};for(const r of(ws&&ws.data)||[])if(!last[r.psrType]||r.startTime>last[r.psrType].startTime)last[r.psrType]=r;
+ const last={};for(const r of(ws&&ws.data)||[])if(r.quantity!=null&&(!last[r.psrType]||r.startTime>last[r.psrType].startTime))last[r.psrType]=r;// a blank isn't a zero
  const q=k=>last[k]?+last[k].quantity:null;let u=null;try{u=await fetchUnits(now)}catch(e){}
- // no solar readings this time: use the ones already here, or else the saved copy's, rather than leave solar out of the total
- let sun=histWS(ws&&ws.data).solar;if(!sun.length)sun=await spareSun(+now);
+ const sun=await sunAll(+now,histWS(ws&&ws.data).solar);
  return{at,fuel,off:q('Wind Offshore'),on:q('Wind Onshore'),solar:q('Solar'),solarAt:last.Solar?.startTime||null,sun,units:u&&u.U,unitsOff:u&&u.off,unitsAt:u?now.toISOString():null,src:'Elexon BMRS',fetched:now.toISOString()}}
-// solar readings from somewhere else: the newest set to hand, asking for the saved copy when those are over four hours old (they always arrive about three hours late)
-async function spareSun(t){const end=a=>a?.length?a[a.length-1][0]:0,best=(a,b)=>end(b)>end(a)?b:a;let a=best(LIVE.sun,liveSrc!=='embedded'&&LIVE.hist?.ws?.solar);
- if(t-end(a)>4*36e5)a=best(a,(await fetchSaved().catch(()=>null))?.hist?.ws?.solar);return a||[]}
+// the solar readings just fetched, with the ones already here, so that a short or late answer never loses a newer one. The saved copy is asked
+// when the newest is over four hours old (they always arrive about three hours late)
+async function sunAll(t,got){let a=sunMerge(HIST.H?.ws?.solar,sunHeld(LIVE),got);const old=()=>!a.length||t-a[a.length-1][0]>4*36e5;
+ if(old())a=sunMerge(sunHeld(await fetchSaved().catch(()=>null)),a);return a.filter(r=>t-r[0]<56*36e5)}
 // each mapped unit's output now: its physical notification (declared plan) unless a National Grid instruction (BOALF acceptance) is in force
 // Elexon returns the instructions that START inside the time asked for, not all those in force, so look back further than any lasts (the longest found was 88 minutes)
 const ORDERS_BACK=2*36e5;

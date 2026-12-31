@@ -8,18 +8,26 @@ const sunK=d=>Math.sin(Math.max(sunElUTC(d),0)*DEG2);
 // Elexon's solar figure arrives about three hours late, so until then it's estimated from two things: the last reading, scaled by how high the sun
 // has climbed since, and yesterday at the same time. The lower the sun was at the last reading, the less that reading says about now.
 // a: readings [[ms at the middle of the half-hour, MW]...], oldest first. Tried on nine fortnights of 2026 (DATA_SOURCES.md)
-const SUN_BACK=28*36e5;
-function sunAt(a,t){if(!a||!a.length)return null;const L=a[a.length-1];
- const at=t=>{if(t<=a[0][0])return a[0][1];let k=0;while(a[k+1][0]<t)k++;const[x0,y0]=a[k],[x1,y1]=a[k+1];return y0+(y1-y0)*(t-x0)/(x1-x0)};
- if(a.length>1?t<=L[0]:t-L[0]<12e5)return Math.max(0,a.length>1?at(t):L[1]);
- const d=t-864e5,ka=sunK(new Date(L[0])),c=ka>0?L[1]*Math.min(3,sunK(new Date(t))/ka):0;if(a.length<2||d<a[0][0]-36e5||d>L[0])return Math.round(ka>.03?c:0);
- const w=clamp(Math.max(ka/.3,1-(t-L[0])/36e5),0,1);return Math.round(Math.max(0,w*c+(1-w)*at(d)))}
-// from whichever readings are newest: the live ones, the saved history's, or the single last one. null: daylight, and nothing to go on. After dark it's zero either way
-function sunOf(L){const t=Date.parse(L.at),one=L.solarAt&&L.solar!=null?[Date.parse(L.solarAt)+9e5,Math.max(0,+L.solar)]:null,end=a=>a?.length?a[a.length-1][0]:0;
- let v=null;if(L.replay||!L.solarAt&&!L.sun&&!L.hist)v=L.solar==null?null:Math.max(0,+L.solar);
- else{let a=L.sun||[];if(end(L.hist?.ws?.solar)>end(a))a=L.hist.ws.solar;if(one&&one[0]>end(a))a=[...a,one];if(a.length&&t-end(a)<SUN_BACK)v=sunAt(a,t)}
+// A later reading never fills in for an earlier time, unless it and the one before are at most two hours apart. null: nothing here says
+const SUN_BACK=28*36e5,SUN_GAP=2*36e5,SUN_HALF=9e5;
+function sunAt(a,t){
+ const last=t=>{let k=-1;while(a[k+1]&&a[k+1][0]<=t)k++;return k},
+  read=(t,edge)=>{const k=last(t),p=a[k],n=a[k+1];return p&&n&&n[0]-p[0]<=SUN_GAP?p[1]+(n[1]-p[1])*(t-p[0])/(n[0]-p[0]):p&&p[0]===t?p[1]:!p&&n&&n[0]-t<=edge?n[1]:null};
+ if(!a||!a.length)return null;const v=read(t,SUN_HALF);if(v!=null)return Math.max(0,v);
+ const L=a[last(t)];if(!L||t-L[0]>=SUN_BACK)return null;
+ const y=read(t-864e5,36e5),ka=sunK(new Date(L[0])),k=sunK(new Date(t)),c=ka>0?L[1]*Math.min(3,k/ka):0;
+ if(y==null)return t-L[0]<=SUN_HALF?Math.max(0,L[1]):ka>.03||k<=.03?Math.round(Math.max(0,c)):null;// a reading from first light says nothing about noon
+ const w=clamp(Math.max(ka/.3,1-(t-L[0])/36e5),0,1);return Math.round(Math.max(0,w*c+(1-w)*y))}
+// every usable reading from several places, as one list. Where two give the same half-hour, the later list wins. Blanks aren't readings
+function sunMerge(...S){const m=new Map();for(const a of S)for(const[x,q]of a||[])if(q!=null&&isFinite(q)&&isFinite(x))m.set(x,Math.max(0,+q));return[...m].sort((a,b)=>a[0]-b[0])}
+// all that one set of figures knows about solar: its saved history, its own readings and its single last one
+const sunHeld=L=>L?sunMerge(L.hist?.ws?.solar,L.sun,L.solarAt?[[Date.parse(L.solarAt)+SUN_HALF,L.solar]]:0):[];
+// null: daylight, and nothing to go on. After dark it's zero either way
+function sunOf(L){const t=Date.parse(L.at),v=L.replay||!L.solarAt&&!L.sun&&!L.hist?L.solar==null?null:Math.max(0,+L.solar):sunAt(sunHeld(L),t);
  return v??(sunK(new Date(t))>0?null:0)}
 const solarEst=L=>sunOf(L)??0;
+// the same readings for a replay as for the live view, so that the two agree
+const sunBoth={};function sunReplay(H){if(sunBoth.H!==H||sunBoth.L!==LIVE||sunBoth.s!==H.ws.solar)Object.assign(sunBoth,{H,L:LIVE,s:H.ws.solar,a:sunMerge(sunHeld(LIVE),H.ws.solar)});return sunBoth.a}
 // compact history: {t0,step,f:{fuel:[...]},ws:{off|on|solar:[[ms,q]...]},u:{t0,step,ids,v:[[...]...]}|null}
 function histFuel(rows,t0,t1){const step=3e5,N=Math.floor((t1-t0)/step)+1,f={};
  for(const r of rows){const i=Math.round((Date.parse(r.startTime)-t0)/step);if(i<0||i>=N)continue;(f[r.fuelType]=f[r.fuelType]||Array(N).fill(null))[i]=+r.generation}
@@ -43,7 +51,7 @@ async function fetchHist(onNat){const j=r=>{if(!r.ok)throw new Error('HTTP '+r.s
  const[fi,ws]=await Promise.all([fetch(`${API}/datasets/FUELINST/stream?publishDateTimeFrom=${iso(t0)}&publishDateTimeTo=${iso(t1+3e5)}`,o()).then(j),
   fetch(`${API}/generation/actual/per-type/wind-and-solar?from=${iso(t0-4*36e5)}&to=${iso(t1)}&format=json`,o()).then(j).then(d=>d.data).catch(()=>[])]);
  const F=histFuel(fi,t0,t1);if(F.n<12)throw new Error('no history');
- const H={t0,step:F.step,f:F.f,n:F.n,ws:histWS(ws),u:null};if(!H.ws.solar.length)H.ws.solar=await spareSun(t1);onNat(H);
+ const H={t0,step:F.step,f:F.f,n:F.n,ws:histWS(ws),u:null};H.ws.solar=await sunAll(t1,H.ws.solar);onNat(H);
  // unit-level history (a few MB): physical notifications plus National Grid acceptances, sampled every 5 minutes
  // (instructions from before the day began can still be in force when it starts)
  try{const{pn,bo,off}=await unitRows((ds,q)=>fetch(`${API}/datasets/${ds}/stream?from=${iso(t0-(ds==='PN'?0:ORDERS_BACK))}&to=${iso(t1+3e5)}&${q}`,o()).then(j));H.u={...histUnits(pn,bo,t0,H.n,H.step),off}}catch(e){}
@@ -57,7 +65,7 @@ function frameAt(H,i){i=clamp(i,0,H.n-1);const t=H.t0+i*H.step,fuel={};for(const
  let units=null,ut=t,filled=false;const U=H.u;if(U&&U.v.length){const n=U.v.length,m=U.end?n-1:n,a=clamp(Math.floor((t-U.t0)/U.step),0,m-1),b=a+1<m?a+1:n-1,ta=U.t0+a*U.step,tb=b===a?ta:b<m?ta+U.step:U.end,w=tb>ta?clamp((t-ta)/(tb-ta),0,1):0;
   units={};if(t>=tb)ut=tb;filled=w>0&&w<1;U.ids.forEach((id,k)=>{const x=U.v[a][k],y=U.v[b][k],v=x==null||y==null?w<.5?x:y:x+(y-x)*w;if(v!=null)units[id]=Math.round(v)})}
  const at=new Date(t).toISOString().slice(0,19)+'Z';
- return{at,fuel,off:ip(H.ws.off),on:ip(H.ws.on),solar:sunAt(H.ws.solar,t),solarAt:at,units,unitsOff:U&&U.off,filled,unitsAt:units?new Date(ut).toISOString().slice(0,19)+'Z':null,src:'Elexon BMRS',replay:true}}
+ return{at,fuel,off:ip(H.ws.off),on:ip(H.ws.on),solar:sunAt(sunReplay(H),t),solarAt:at,units,unitsOff:U&&U.off,filled,unitsAt:units?new Date(ut).toISOString().slice(0,19)+'Z':null,src:'Elexon BMRS',replay:true}}
 
 /* replay bar */
 const RP={i:0,play:null,raf:0};

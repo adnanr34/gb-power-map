@@ -18,7 +18,7 @@ const tGen=()=>{const bt=R.byType||{};return order.reduce((a,k)=>a+Math.max(0,bt
 const tPct=mw=>Math.round(Math.max(0,mw)/tGen()*100);
 // " now" after a figure, or nothing when the figures are from earlier or made up
 // older figures are talked about in the past
-const tIs=()=>isPast()?'was':'is',tAre=()=>isPast()?'were':'are',tTheyre=()=>isPast()?'they were':'they’re';
+const tIs=()=>isPast()?'was':'is',tAre=()=>isPast()?'were':'are',tTheyre=()=>isPast()?'they were':'they’re',tMaking=()=>isPast()?'which was making':'making';
 const orNow=()=>state.scen==='live'&&!isPast()?' now':'';
 const tWhen=()=>state.scen==='live'?(isPast()?`at ${dataAt()}`:'right now'):'in this what-if';
 const tWhenC=()=>{const w=tWhen();return w[0].toUpperCase()+w.slice(1)};
@@ -114,7 +114,7 @@ const atHome=(x,y,z)=>()=>[HOME.x+x*.001*HOME.sc,HOME.y+z*.001*HOME.sc,HOME.z-y*
 const atMap=(x,z)=>()=>[x,Math.max(0,groundY(x,z))+.6,z];
 const midLine=l=>{const p=l.poly;if(p){const[a,b]=p[Math.floor(p.length/2)];return atMap(a,b)}return atMap((l.a.x+l.b.x)/2,(l.a.z+l.b.z)/2)};
 const tNow=s=>(s.out||0)>=20?`Making ${tGW(s.out)} ${tWhen()}`:s.status==='build'||s.status==='closed'?`Not generating ${tWhen()}`:offNow(s)&&!/^Not/.test(offNow(s))?offNow(s):knownOut(s)?`Not generating ${tWhen()}`:`About ${fmt(Math.max(0,s.out||0))} MW (our estimate)`;
-const tBig=()=>SITES.filter(s=>s.status!=='build'&&s.status!=='closed'&&!s.cl&&s.t!=='ic'&&s.t!=='bat').sort((a,b)=>(b.out||0)-(a.out||0))[0];
+const tBig=()=>SITES.filter(s=>s.status!=='build'&&s.status!=='closed'&&!s.cl&&s.t!=='ic'&&s.t!=='bat'&&s.out>=100).sort((a,b)=>b.out-a.out)[0];
 const tHz=f=>f.v.toFixed(2)+' Hz';
 const tList=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];
 // "44% gas, 21% wind": the two biggest sources running now
@@ -166,7 +166,7 @@ const tPin=()=>{if(!TOUR.pin)TOUR.pin={k:tTopK(),s:srcFar(tTopK())};return TOUR.
 const srcAt=()=>TOUR.srcS||TOUR.srcC||srcFar(TOUR.src);
 const lnT0=()=>TOUR.l0||(TOUR.l0=lnTop());
 const pinTop=s=>()=>[s.x,Math.max(0,groundY(s.x,s.z)),s.z];
-const srcBtns=(at,sel,pc)=>`<div class="tsrc${pc?' mini':''}" role="group" aria-label="${pc?'Sources':'Your guess'}">${['gas','wind','nuc','sol','hyd','bio','ic',pc?'oth':''].map(k=>`<button type="button" ${k?`id="s-${k}" `:''}data-${at}="${k||'none'}"${pc?` aria-pressed="${k===sel}"`:''}>${k?`<img src="${srcImg(k)}" alt=""><span${pc?' class="nm"':''}>${SRCS[k][0]}</span>`:'<span class="tns" aria-hidden="true">?</span>Not sure'}${pc?`<span>${srcP(k)}%</span>`:''}</button>`).join('')}</div>`;
+const srcBtns=(at,sel,pc)=>`<div class="tsrc${pc?' mini':''}" role="group" aria-label="${pc?'Sources':'Your guess'}">${['gas','wind','nuc','sol','hyd','bio','ic',pc?'oth':''].map(k=>`<button type="button" ${k?`id="s-${k}" `:''}data-${at}="${k||'none'}"${pc?` aria-pressed="${k===sel}"`:''}>${k?`<img src="${srcImg(k)}" alt=""><span${pc?' class="nm"':''}>${SRCS[k][0]}</span>`:'<span class="tns" aria-hidden="true">?</span>Not sure'}${pc?(k==='sol'&&noSol()?'<span><span aria-hidden="true">–</span><span class="vh">no figure</span></span>':`<span>${srcP(k)}%</span>`):''}</button>`).join('')}</div>`;
 /* ---------- the scenes ----------
    Each has one or more moments (B). A moment can change anything its scene sets.
    t: the words; hd: a heading; v: something in the pop-out to choose or look at; at: the map point it's about;
@@ -215,9 +215,9 @@ const TOUR_STEPS=[
  {h:'Meet the sources',camK:'src',pins:{types:SRC,stag:1},veil:.2,g:['power','demand','capacity','interconnector'],
   B:[{pick:true,at:()=>{const k=TOUR.src;if(k==='oth')return null;const s=srcAt();return s&&(TOUR.srcS||(s.out||0)>=20)?[s.x,Math.max(0,groundY(s.x,s.z)),s.z,pinPx(s.out)+8]:null},
     hd:()=>`<img src="${srcImg(TOUR.src)}" alt="">${SRCS[TOUR.src][0]}: ${TOUR.src==='sol'&&noSol()?'no figure just now':`${srcP(TOUR.src)}% of Britain’s power`}`,
-    t:()=>{const k=TOUR.src,s=TOUR.srcS;return`${k==='sol'&&noSol()?'The latest readings haven’t arrived, so the totals here leave solar out. ':srcP(k)<1&&k==='sol'&&!tDay()?`${isPast()?'It was':'It’s'} dark, so solar ${tIs()} resting. `:''}${SRCS[k][1]}${s&&TOUR.srcN?` This pin is <b>${esc(s.name)}</b>, ${isRest(s)?`${restWord(s)} ${tWhen()}`:offNow(s)?`with ${offNow(s)[0].toLowerCase()+offNow(s).slice(1)}`:`making ${s.out>=100?tGW(s.out):fmt(s.out)+' MW'}${tEst(s)}`}.`:''}${TOUR.srcN?'':' The bigger the pin, the more it’s making.'}${srcVh(k)}`},
+    t:()=>{const k=TOUR.src,s=TOUR.srcS;return`${k==='sol'&&noSol()?'The latest readings haven’t arrived, so the totals here leave solar out. ':srcP(k)<1&&k==='sol'&&!tDay()?`${isPast()?'It was':'It’s'} dark, so solar ${tIs()} resting. `:''}${SRCS[k][1]}${s&&TOUR.srcN?` This pin is <b>${esc(s.name)}</b>, ${isRest(s)?`${restWord(s)} ${tWhen()}`:offNow(s)?`with ${offNow(s)[0].toLowerCase()+offNow(s).slice(1)}`:`${tMaking()} ${s.out>=100?tGW(s.out):fmt(s.out)+' MW'}${tEst(s)}`}.`:''}${TOUR.srcN?'':' The bigger the pin, the more it’s making.'}${srcVh(k)}`},
     v:()=>{const k=TOUR.src,L=k==='oth'?[]:SITES.filter(s=>(k==='wind'?s.t==='off'||s.t==='on':s.t===k)&&s.status!=='build'&&s.status!=='closed'&&isRest(s)),w=[...new Set(L.map(restWord))].sort((a,b)=>(b==='resting')-(a==='resting'));return srcBtns('src',k,1)+(L.length?`<ul class="tkey trest"><li><img src="${pinImg(k,srcCol(k),1)}" alt="" width="16" height="20">${L.length} ${L.length>1?tAre():tIs()} ${w.join(' or ')} (hollow pin${L.length>1?'s':''})</li></ul>`:'')},go:()=>MKEYS.includes(TOUR.src)?'See how it’s made':'See how power is made',
-    ask:['How much power is that altogether?',()=>{const s=tBig();return`<p>Great Britain ${tIs()} using about ${tGW(R.demand||0)} ${tWhen()}. That’s like ${kettles(R.demand||0)} kettles boiling at once.</p>${s?`<p>The busiest station on this map is ${esc(s.name)}, making about ${tGW(s.out)}${tEst(s)}: enough for ${kettles(s.out)} kettles. One gigawatt (GW) is a billion watts.</p>`:''}`}]}]},
+    ask:['How much power is that altogether?',()=>{const s=tBig();return`<p>Great Britain ${tIs()} using about ${tGW(R.demand||0)} ${tWhen()}. That’s like ${kettles(R.demand||0)} kettles boiling at once.</p>${s?`<p>The busiest station on this map ${tIs()} ${esc(s.name)}, making about ${tGW(s.out)}${tEst(s)}: enough for ${kettles(s.out)} kettles. One gigawatt (GW) is a billion watts.</p>`:''}`}]}]},
  {h:'How it’s made',camK:'mach',hero:true,site:true,mach:true,lbl:'none',g:['power','capacity','carbon','pumped'],
   B:[{hd:()=>`<img src="${srcImg(TOUR.mk)}" alt="">Inside: ${SRCS[TOUR.mk][0].toLowerCase()}`,at:()=>machAt(MACH.ctl)(),
     t:s=>`This is <b>${esc(s.name)}</b>, ${machWhy(s)}${LITE.on?'.':'. Here’s what’s inside.'}`,v:machRow,
