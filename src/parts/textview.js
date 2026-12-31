@@ -32,6 +32,7 @@ function tvRender(full){if(!TV.open||!R.byType)return;
   <div class="tvwrap" id="tvMixW" role="region" aria-labelledby="tvMixH" tabindex="0"><table>
    <thead><tr><th scope="col">Source</th><th scope="col" class="n">Output</th><th scope="col" class="n">Share</th></tr></thead>
    <tbody>${order.filter(k=>k!=='ic'&&v(k)>0).sort((a,b)=>v(b)-v(a)).map(k=>`<tr><th scope="row"><i class="sw" style="background:${META[k].c}" aria-hidden="true"></i>${esc(META[k].name)}</th><td class="n">${gw(v(k))} GW</td><td class="n">${(v(k)/gen*100).toFixed(0)}%</td></tr>`).join('')}
+   ${noSol()?`<tr><th scope="row"><i class="sw" style="background:${META.sol.c}" aria-hidden="true"></i>Solar</th><td class="n">No figure</td><td class="n"></td></tr>`:''}
    ${v('ic')>0?`<tr><th scope="row"><i class="sw" style="background:${META.ic.c}" aria-hidden="true"></i>Imports (net)</th><td class="n">${gw(v('ic'))} GW</td><td class="n">${(v('ic')/gen*100).toFixed(0)}%</td></tr>`:''}</tbody>
    <tfoot><tr><th scope="row">Total supply</th><td class="n">${gw(gen)} GW</td><td class="n">100%</td></tr></tfoot></table></div>
   <h3 id="tvIcH">Interconnectors</h3>

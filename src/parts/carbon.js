@@ -43,7 +43,7 @@ const ciNat=()=>{const k=ciSlot();if(k<0)return null;let v=CI.nat[k],i=k;while(v
 // from August to December 2026: typically within 15 g (9 in 10 within 27 g), and the same rating 82% of the time.
 const CI_FAC={CCGT:394,OCGT:651,COAL:937,OIL:935,BIOMASS:120,OTHER:300,NUCLEAR:0,WIND:0,NPSHYD:0,PS:0,INTFR:53,INTIFA2:53,INTELEC:53,INTNED:474,INTIRL:458,INTEW:458,INTGRNL:458};
 const CI_BAND=[25,90,170,230];   // the service's rating limits, read from its 2026 records
-function ciEst(){const L=VIEW||LIVE;if(!L||!L.fuel)return null;let n=0,d=Math.max(0,solarEst(L));for(const k in CI_FAC){const v=Math.max(0,+L.fuel[k]||0);n+=v*CI_FAC[k];d+=v}
+function ciEst(){const L=VIEW||LIVE;if(!L||!L.fuel||sunOf(L)==null)return null;let n=0,d=Math.max(0,solarEst(L));for(const k in CI_FAC){const v=Math.max(0,+L.fuel[k]||0);n+=v*CI_FAC[k];d+=v}
  if(d<5000)return null;const g=n/d;let i=0;while(i<4&&g>=CI_BAND[i])i++;return{v:Math.round(g/10)*10,idx:i,est:true}}
 // the figure to show: the service's own when it has one, else the estimate
 const ciNow=()=>ciNat()||ciEst();

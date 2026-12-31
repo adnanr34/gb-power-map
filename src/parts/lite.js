@@ -61,7 +61,7 @@ function liteDraw(dt){LITE.labels=[];LITE.blocks=tourOpen()?[]:mapObstacles();
  LITE.dirty=false;LITE.drawn=performance.now()}
 // the journey's pins and streams of light, drawn flat
 function liteScene(x,W,H){
- if(BEA.on){const L=[];for(const key of BEA.keys)for(const p of BEA.by[key]){const v=BEA.cap?p.s.mw||0:p.s.out||0;if(v>=20||beaRest(key))L.push([Math.max(0,v),key,p,v<20])}L.sort((a,b)=>(a[1]===BEA.sel)-(b[1]===BEA.sel)||b[0]-a[0]);
+ if(BEA.on){const L=[];for(const key of BEA.keys)for(const p of BEA.by[key]){const v=BEA.cap?p.s.mw||0:p.s.out||0;if(v>=20||beaRest(key)&&isRest(p.s))L.push([Math.max(0,v),key,p,v<20])}L.sort((a,b)=>(a[1]===BEA.sel)-(b[1]===BEA.sel)||b[0]-a[0]);
   for(const[v,key,p,rest]of L){const[a,b]=liteS(p.x,p.z),h=15+Math.sqrt(v)*.42;if(a<-h||b<0||a>W+h||b>H+h)continue;const T=key==='wind'?tWindCol:(META[key]||TYPES[key]).c;x.globalAlpha=BEA.sel&&key!==BEA.sel?.25:rest?.9:1;x.drawImage(pinCan(key,T,rest?1:''),a-h*.4,b-h,h*.8,h)}x.globalAlpha=1}
  const S=TOUR.streams;if(S&&FX.cur.streams){const[hx,hy]=liteS(...tourTo()),t=wxReduce?0:performance.now()/1e3;
   for(let k=0;k<S.n;k+=5){const p=S.P[k];if(p.o>TOUR.fill)continue;const[a,b]=liteS(p.x,p.z),f=(t*.16+p.ph)%1,d=Math.hypot(hx-a,hy-b);x.fillStyle=p.c;x.beginPath();x.arc(a+(hx-a)*f,b+(hy-b)*f-Math.sin(Math.PI*f)*d*.12,2.6,0,6.283);x.fill()}

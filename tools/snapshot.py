@@ -15,6 +15,7 @@ ws = {}
 try:
     for r in get(f"/generation/actual/per-type/wind-and-solar?from={iso(f)}&to={iso(now)}&format=json")["data"]:
         k = r["psrType"]
+        if r["quantity"] is None: continue
         if k not in ws or r["startTime"] > ws[k]["startTime"]: ws[k] = r
 except Exception: pass
 q = lambda k: ws[k]["quantity"] if k in ws else None
@@ -32,29 +33,35 @@ ids = sorted({u for v in B.values() for u in v})
 # Elexon returns the instructions (BOALF) that START inside the time asked for, not all those in force.
 # So look back further than any lasts: the longest found was 88 minutes (same as ORDERS_BACK in live.js)
 BACK = dt.timedelta(hours=2)
-def stream(ds, back=dt.timedelta(minutes=1)):
-    rows = []; win = f"from={iso(now - back)}&to={iso(now + dt.timedelta(minutes=1))}"
+# plans (PN) and instructions (BOALF) for every unit, 70 at a time. If either request for a batch fails, those units are listed in `off` and get no
+# figure: without its instructions a running station would look stopped. The other batches keep theirs (same as unitRows in live.js)
+def unit_rows(start, end):
+    pn, bo, off = [], [], []
     for i in range(0, len(ids), 70):
-        rows += get(f"/datasets/{ds}/stream?{win}&" + "&".join("bmUnit=" + urllib.parse.quote(u) for u in ids[i:i+70]))
-    return rows
+        b = ids[i:i+70]; q = "&".join("bmUnit=" + urllib.parse.quote(u) for u in b)
+        try: p, o = [get(f"/datasets/{ds}/stream?from={iso(start - back)}&to={iso(end)}&{q}") for ds, back in (("PN", dt.timedelta(0)), ("BOALF", BACK))]
+        except Exception: off += b; continue
+        pn += p; bo += o
+    if len(off) == len(ids): raise RuntimeError("no units")
+    return pn, bo, off
 P = lambda s: dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
 def lvl(r):
     a, b = P(r["timeFrom"]), P(r["timeTo"])
     if not a <= now <= b: return None
     return r["levelFrom"] + (r["levelTo"] - r["levelFrom"]) * ((now - a) / (b - a) if b > a else 0)
-units, acc, pf = {}, {}, {}
-# if any of these requests fails there are no station figures at all: without its instructions a running station would look stopped
+units, acc, pf, units_off = {}, {}, {}, []
 try:
-    for r in stream("PN"):
+    pn, bo, units_off = unit_rows(now - dt.timedelta(minutes=1), now + dt.timedelta(minutes=1))
+    for r in pn:
         v = lvl(r); f0 = P(r["timeFrom"])
         if v is not None and f0 >= pf.get(r["bmUnit"], f0): units[r["bmUnit"]] = v; pf[r["bmUnit"]] = f0
-    for r in stream("BOALF", BACK):
+    for r in bo:
         v = lvl(r)
         if v is None: continue
         k = (r.get("acceptanceTime") or "", r.get("acceptanceNumber") or 0)
         if r["bmUnit"] not in acc or k > acc[r["bmUnit"]]: acc[r["bmUnit"]] = k; units[r["bmUnit"]] = v
     units = {k: round(v) for k, v in units.items()}
-except Exception: units = {}
+except Exception: units, units_off = {}, []
 # 24-hour history for the replay slider: national mix every 5 minutes, wind and solar half-hourly, units every 30 minutes
 def history():
     ms = lambda s: int(P(s).timestamp() * 1000)
@@ -75,18 +82,14 @@ def history():
     ws = {"off": [], "on": [], "solar": []}; K = {"Wind Offshore": "off", "Wind Onshore": "on", "Solar": "solar"}
     try:
         for r in get(f"/generation/actual/per-type/wind-and-solar?from={iso(di(t0 - 4 * 3600000))}&to={iso(di(t1))}&format=json")["data"]:
-            if r["psrType"] in K: ws[K[r["psrType"]]].append([ms(r["startTime"]) + 900000, r["quantity"]])
+            if r["psrType"] in K and r["quantity"] is not None: ws[K[r["psrType"]]].append([ms(r["startTime"]) + 900000, r["quantity"]])
     except Exception: pass
     for k in ws: ws[k].sort()
     u = None
     try:
-        def hs(ds, back=0):
-            out = []; hw = f"from={iso(di(t0 - back))}&to={iso(di(t1 + 300000))}"
-            for i in range(0, len(ids), 70):
-                out += get(f"/datasets/{ds}/stream?{hw}&" + "&".join("bmUnit=" + urllib.parse.quote(x) for x in ids[i:i+70]))
-            return out
+        hpn, hbo, hoff = unit_rows(di(t0), di(t1 + 300000))
         by = {}
-        for k, rr in (("p", hs("PN")), ("b", hs("BOALF", int(BACK.total_seconds() * 1000)))):
+        for k, rr in (("p", hpn), ("b", hbo)):
             for r in rr:
                 by.setdefault(r["bmUnit"], {"p": [], "b": []})[k].append((ms(r["timeFrom"]), ms(r["timeTo"]), r["levelFrom"], r["levelTo"], (r.get("acceptanceTime") or "", r.get("acceptanceNumber") or 0)))
         def lv(sg, t):
@@ -105,7 +108,7 @@ def history():
                     if y is not None: val, kk = y, sg[4]
                 row.append(None if val is None else round(val))
             v.append(row)
-        u = {"t0": t0, "step": step, "ids": uids, "v": v, **({"end": end} if end > T[-1] else {})}
+        u = {"t0": t0, "step": step, "ids": uids, "v": v, "off": hoff, **({"end": end} if end > T[-1] else {})}
     except Exception: pass
     return {"t0": t0, "step": 300000, "f": f, "n": n, "ws": ws, "u": u}
 # carbon intensity: national and regional, half-hourly over the last 24 hours (same shape as ciBuild() in the page)
@@ -130,5 +133,5 @@ try: hist = history()
 except Exception: hist = None
 print(json.dumps({"at": at, "fuel": fuel, "off": q("Wind Offshore"), "on": q("Wind Onshore"),
   "solar": q("Solar"), "solarAt": ws.get("Solar", {}).get("startTime"), "src": "Elexon BMRS",
-  "units": units or None, "unitsAt": now.strftime("%Y-%m-%dT%H:%M:%SZ") if units else None,
+  "units": units or None, "unitsOff": units_off, "unitsAt": now.strftime("%Y-%m-%dT%H:%M:%SZ") if units else None,
   "fetched": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "hist": hist, "ci": ci}, separators=(",", ":")))

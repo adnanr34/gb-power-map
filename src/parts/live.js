@@ -2,7 +2,7 @@ const SNAP={"at":"2026-12-19T15:50:00Z","fuel":{"BIOMASS":3057,"CCGT":12425,"COA
 let LIVE=SNAP,liveSrc='embedded';
 const API='https://data.elexon.co.uk/bmrs/api/v1';
 // a service that never answers is given up on after half a minute
-const giveUp=()=>AbortSignal.timeout?{signal:AbortSignal.timeout(3e4)}:{};
+const giveUp=(ms=3e4)=>AbortSignal.timeout?{signal:AbortSignal.timeout(ms)}:{};
 async function fetchLive(){
  const j=r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()},o=giveUp();
  const now=new Date(),from=new Date(now-SUN_BACK),iso=d=>d.toISOString().slice(0,16)+'Z';
@@ -12,8 +12,11 @@ async function fetchLive(){
  const last={};for(const r of(ws&&ws.data)||[])if(!last[r.psrType]||r.startTime>last[r.psrType].startTime)last[r.psrType]=r;
  const q=k=>last[k]?+last[k].quantity:null;let u=null;try{u=await fetchUnits(now)}catch(e){}
  // no solar readings this time: use the ones already here, or else the saved copy's, rather than leave solar out of the total
- let sun=histWS(ws&&ws.data).solar;if(!sun.length)sun=LIVE.sun||liveSrc!=='embedded'&&LIVE.hist?.ws?.solar||(await fetchSaved().catch(()=>null))?.hist?.ws?.solar||[];
+ let sun=histWS(ws&&ws.data).solar;if(!sun.length)sun=await spareSun(+now);
  return{at,fuel,off:q('Wind Offshore'),on:q('Wind Onshore'),solar:q('Solar'),solarAt:last.Solar?.startTime||null,sun,units:u&&u.U,unitsOff:u&&u.off,unitsAt:u?now.toISOString():null,src:'Elexon BMRS',fetched:now.toISOString()}}
+// solar readings from somewhere else: the newest set to hand, asking for the saved copy when those are over four hours old (they always arrive about three hours late)
+async function spareSun(t){const end=a=>a?.length?a[a.length-1][0]:0,best=(a,b)=>end(b)>end(a)?b:a;let a=best(LIVE.sun,liveSrc!=='embedded'&&LIVE.hist?.ws?.solar);
+ if(t-end(a)>4*36e5)a=best(a,(await fetchSaved().catch(()=>null))?.hist?.ws?.solar);return a||[]}
 // each mapped unit's output now: its physical notification (declared plan) unless a National Grid instruction (BOALF acceptance) is in force
 // Elexon returns the instructions that START inside the time asked for, not all those in force, so look back further than any lasts (the longest found was 88 minutes)
 const ORDERS_BACK=2*36e5;
@@ -32,7 +35,7 @@ async function fetchUnits(now){const iso=d=>new Date(d).toISOString().slice(0,16
  for(const r of bo){const v=at(r);if(v==null)continue;const k=orderKey(r);if(!(r.bmUnit in acc)||k>acc[r.bmUnit]){acc[r.bmUnit]=k;U[r.bmUnit]=v}}
  if(Object.keys(U).length<20)throw new Error('too few units');for(const k in U)U[k]=Math.round(U[k]);return{U,off}}
 function liveDispatch(){
- const L=VIEW||LIVE,F=L.fuel,SOL=solarEst(L),g=k=>+F[k]||0;
+ const L=VIEW||LIVE,F=L.fuel,SOL=solarEst(L);R.solNone=sunOf(L)==null;const g=k=>+F[k]||0;
  // B1630 splits wind (incl. embedded) by type; turn it into relative load factors using rough GB fleet sizes
  const cfOff=L.off!=null?L.off/16000:1,cfOn=L.on!=null?L.on/15500:1,wOff=cfOff/(cfOff+cfOn||1),wOn=1-wOff;
  const pools=[[s=>s.t==='nuc',g('NUCLEAR')],[s=>s.t==='gas',g('CCGT')+g('OCGT')],[s=>s.t==='bio',g('BIOMASS')],[s=>s.t==='hyd'&&s.sub!=='ps',g('NPSHYD')],[s=>s.sub==='ps',g('PS')],[s=>s.t==='sol',SOL]];
@@ -41,20 +44,21 @@ function liveDispatch(){
  {const ws=SITES.filter(s=>(s.t==='off'||s.t==='on')&&avail(s)>0),wt=s=>s.mw*avail(s)*(s.t==='off'?wOff:wOn),tw=ws.reduce((a,s)=>a+wt(s),0);for(const s of ws)s.out=tw?g('WIND')*wt(s)/tw:0}
  for(const s of SITES)if(s.t==='ic')s.out=(s.codes||[]).reduce((a,c)=>a+g(c),0);
  // where Elexon has unit-level data, use it; the rest of each national total is shared over stations without it
- const U=L.units,off=new Set(L.unitsOff||[]);for(const s of SITES){s.units=null;s.miss=!!U&&(BMU[s.name]||[]).some(u=>off.has(u))}
+ // lost: a request for its units' figures failed, so it's among those sharing what's left of the national total. miss: no figures of its own, for that reason or because Elexon said nothing about any of its units
+ const U=L.units,off=new Set(L.unitsOff||[]);for(const s of SITES){const B=BMU[s.name]||[];s.units=null;s.lost=!!U&&B.some(u=>off.has(u));s.miss=!!B.length&&(!U||s.lost||!B.some(u=>u in U))}
  if(U)for(const[f,total,wt]of[...pools.map(p=>[...p,s=>s.mw*avail(s)]),[s=>s.t==='off'||s.t==='on',g('WIND'),s=>s.mw*avail(s)*(s.t==='off'?wOff:wOn)]]){
   const set=SITES.filter(s=>f(s)&&avail(s)>0),rest=[],lf={};
-  for(const s of set){const ids=(BMU[s.name]||[]).filter(u=>u in U);if(!ids.length||s.miss){rest.push(s);continue}
+  for(const s of set){const ids=(BMU[s.name]||[]).filter(u=>u in U);if(!ids.length||s.lost){rest.push(s);continue}
    let v=ids.reduce((a,u)=>a+U[u],0);if(s.sub!=='ps')v=Math.max(0,v);s.out=v;s.units=[ids.filter(u=>Math.abs(U[u])>1).length,BMU[s.name].length,ids.length];
    const L=lf[s.t]||(lf[s.t]={o:0,c:0});L.o+=Math.max(0,v);L.c+=s.mw*avail(s)}
   // stations without unit data run at the average rate of similar stations that have it (or, with none, share the national total)
   // those whose own figure failed to arrive share what's left of the national total
-  const lost=rest.filter(s=>s.miss),lc=lost.reduce((a,s)=>a+wt(s),0),left=Math.max(0,total-set.reduce((a,s)=>a+(s.units?Math.max(0,s.out):0),0));
-  const noLf=rest.filter(s=>!lf[s.t]&&!s.miss),cw=noLf.reduce((a,s)=>a+wt(s),0);
-  for(const s of rest){const L=lf[s.t];s.out=s.miss?Math.min(s.mw,lc?left*wt(s)/lc:0):L?s.mw*avail(s)*Math.min(1,L.o/L.c):cw?Math.min(s.mw,total*wt(s)/cw):0}}
+  const lost=rest.filter(s=>s.lost),lc=lost.reduce((a,s)=>a+wt(s),0),left=Math.max(0,total-set.reduce((a,s)=>a+(s.units?Math.max(0,s.out):0),0));
+  const noLf=rest.filter(s=>!lf[s.t]&&!s.lost),cw=noLf.reduce((a,s)=>a+wt(s),0);
+  for(const s of rest){const L=lf[s.t];s.out=s.lost?Math.min(s.mw,lc?left*wt(s)/lc:0):L?s.mw*avail(s)*Math.min(1,L.o/L.c):cw?Math.min(s.mw,total*wt(s)/cw):0}}
  // batteries: each site from its own units (signed: negative while charging); the national figure from every battery unit Elexon lists
  R.bat=null;if(U){let net=0,n=0;for(const u of BMU._batteries||[])if(u in U){net+=U[u];n++}if(n&&!BMU._batteries.some(u=>off.has(u)))R.bat={net,n};
-  for(const s of SITES)if(s.t==='bat'){const ids=(BMU[s.name]||[]).filter(u=>u in U);if(ids.length&&!s.miss){s.out=ids.reduce((a,u)=>a+U[u],0);s.units=[ids.filter(u=>Math.abs(U[u])>1).length,BMU[s.name].length,ids.length]}}}
+  for(const s of SITES)if(s.t==='bat'){const ids=(BMU[s.name]||[]).filter(u=>u in U);if(ids.length&&!s.lost){s.out=ids.reduce((a,u)=>a+U[u],0);s.units=[ids.filter(u=>Math.abs(U[u])>1).length,BMU[s.name].length,ids.length]}}}
  const windCap=SITES.filter(s=>s.t==='off'||s.t==='on').reduce((a,s)=>a+s.mw*avail(s),0);
  state.wind=clamp(Math.round(g('WIND')/windCap*100),0,100);R.curtailed=0;
  finish(g('OTHER')+g('OIL')+g('COAL'));
@@ -68,8 +72,12 @@ const ukTime=(iso,date)=>new Date(iso).toLocaleString('en-GB',{timeZone:'Europe/
 const NOW_FOR=20*6e4;
 // how many of a station's units are running. One that sent nothing isn't counted as stopped
 const unitWords=s=>{const[a,n,r]=s.units;return r<n?`${a} of the ${r} that reported (${n} in all)`:`${a} of ${n}`};
-// a site with nothing to go on just now: "0 MW" would read as "stopped"
-const noFig=s=>state.scen==='live'&&!s.units&&s.status!=='build'&&s.status!=='closed'&&(s.t==='bat'||!!s.miss&&fmt(s.out||0)==='0');
+// daylight, and no solar readings from anywhere: not the same as no sun
+const noSol=()=>state.scen==='live'&&!!R.solNone;
+// a site with nothing to go on just now: "0 MW" would read as "stopped". Only its own units' reports can say that, or darkness for solar and the measured flow for a link
+const noFig=s=>state.scen==='live'&&!s.units&&s.status!=='build'&&s.status!=='closed'&&s.t!=='ic'&&(s.t==='bat'||fmt(s.out||0)==='0'&&(s.t!=='sol'||noSol()));
+// do we know what it's making, well enough to say it's resting? An average of other stations isn't enough, nor is a report from some of its units
+const knownOut=s=>state.scen!=='live'||(s.t==='ic'||s.t==='sol'?!noFig(s):!!s.units&&s.units[2]===s.units[1]);
 const isPast=()=>state.scen==='live'&&!!(VIEW||LIVE&&Date.now()-new Date(LIVE.at)>=NOW_FOR);
 // 14:30, or 14:30 on 28 December when it isn't today
 // (a station with its own figures has its own time, a little later than the national totals)

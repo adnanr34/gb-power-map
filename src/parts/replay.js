@@ -14,8 +14,12 @@ function sunAt(a,t){if(!a||!a.length)return null;const L=a[a.length-1];
  if(a.length>1?t<=L[0]:t-L[0]<12e5)return Math.max(0,a.length>1?at(t):L[1]);
  const d=t-864e5,ka=sunK(new Date(L[0])),c=ka>0?L[1]*Math.min(3,sunK(new Date(t))/ka):0;if(a.length<2||d<a[0][0]-36e5||d>L[0])return Math.round(ka>.03?c:0);
  const w=clamp(Math.max(ka/.3,1-(t-L[0])/36e5),0,1);return Math.round(Math.max(0,w*c+(1-w)*at(d)))}
-function solarEst(L){const s=Math.max(0,+L.solar||0);if(!L.solarAt&&!L.sun||!L.at||L.replay)return s;
- const a=L.sun?.length?L.sun:L.hist?.ws?.solar?.length?L.hist.ws.solar:L.solarAt?[[Date.parse(L.solarAt)+9e5,s]]:null;return sunAt(a,Date.parse(L.at))??s}
+// from whichever readings are newest: the live ones, the saved history's, or the single last one. null: daylight, and nothing to go on. After dark it's zero either way
+function sunOf(L){const t=Date.parse(L.at),one=L.solarAt&&L.solar!=null?[Date.parse(L.solarAt)+9e5,Math.max(0,+L.solar)]:null,end=a=>a?.length?a[a.length-1][0]:0;
+ let v=null;if(L.replay||!L.solarAt&&!L.sun&&!L.hist)v=L.solar==null?null:Math.max(0,+L.solar);
+ else{let a=L.sun||[];if(end(L.hist?.ws?.solar)>end(a))a=L.hist.ws.solar;if(one&&one[0]>end(a))a=[...a,one];if(a.length&&t-end(a)<SUN_BACK)v=sunAt(a,t)}
+ return v??(sunK(new Date(t))>0?null:0)}
+const solarEst=L=>sunOf(L)??0;
 // compact history: {t0,step,f:{fuel:[...]},ws:{off|on|solar:[[ms,q]...]},u:{t0,step,ids,v:[[...]...]}|null}
 function histFuel(rows,t0,t1){const step=3e5,N=Math.floor((t1-t0)/step)+1,f={};
  for(const r of rows){const i=Math.round((Date.parse(r.startTime)-t0)/step);if(i<0||i>=N)continue;(f[r.fuelType]=f[r.fuelType]||Array(N).fill(null))[i]=+r.generation}
@@ -24,7 +28,7 @@ function histFuel(rows,t0,t1){const step=3e5,N=Math.floor((t1-t0)/step)+1,f={};
  for(const k in f){const a=f[k].slice(0,n),z=a.find(v=>v!=null)??0;for(let i=0;i<n;i++)if(a[i]==null)a[i]=i?a[i-1]:z;f[k]=a}
  return{t0,step,f,n}}
 function histWS(rows){const ws={off:[],on:[],solar:[]},K={'Wind Offshore':'off','Wind Onshore':'on','Solar':'solar'};
- for(const r of rows||[]){const k=K[r.psrType];if(k)ws[k].push([Date.parse(r.startTime)+9e5,+r.quantity])}
+ for(const r of rows||[]){const k=K[r.psrType];if(k&&r.quantity!=null&&isFinite(r.quantity))ws[k].push([Date.parse(r.startTime)+9e5,+r.quantity])}
  for(const k in ws)ws[k].sort((a,b)=>a[0]-b[0]);return ws}
 function histUnits(pn,bo,t0,n,step){const by={},add=(r,k)=>{const u=by[r.bmUnit]||(by[r.bmUnit]={p:[],b:[]});u[k].push([Date.parse(r.timeFrom),Date.parse(r.timeTo),r.levelFrom,r.levelTo,orderKey(r)])};
  for(const r of pn)add(r,'p');for(const r of bo)add(r,'b');
@@ -34,15 +38,15 @@ function histUnits(pn,bo,t0,n,step){const by={},add=(r,k)=>{const u=by[r.bmUnit]
    for(const s of U.b){if(s[4]<=kk)continue;const y=lv(s,t);if(y!=null){x=y;kk=s[4]}}
    row.push(x==null?null:Math.round(x))}v.push(row)}
  return{t0,step,ids,v}}
-async function fetchHist(onNat){const j=r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()},iso=d=>new Date(d).toISOString().slice(0,16)+'Z';
+async function fetchHist(onNat){const j=r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()},iso=d=>new Date(d).toISOString().slice(0,16)+'Z',o=()=>giveUp(6e4);
  const t1=Math.floor(Date.now()/3e5)*3e5,t0=t1-24*36e5;
- const[fi,ws]=await Promise.all([fetch(`${API}/datasets/FUELINST/stream?publishDateTimeFrom=${iso(t0)}&publishDateTimeTo=${iso(t1+3e5)}`).then(j),
-  fetch(`${API}/generation/actual/per-type/wind-and-solar?from=${iso(t0-4*36e5)}&to=${iso(t1)}&format=json`).then(j).then(d=>d.data).catch(()=>[])]);
+ const[fi,ws]=await Promise.all([fetch(`${API}/datasets/FUELINST/stream?publishDateTimeFrom=${iso(t0)}&publishDateTimeTo=${iso(t1+3e5)}`,o()).then(j),
+  fetch(`${API}/generation/actual/per-type/wind-and-solar?from=${iso(t0-4*36e5)}&to=${iso(t1)}&format=json`,o()).then(j).then(d=>d.data).catch(()=>[])]);
  const F=histFuel(fi,t0,t1);if(F.n<12)throw new Error('no history');
- const H={t0,step:F.step,f:F.f,n:F.n,ws:histWS(ws),u:null};onNat(H);
+ const H={t0,step:F.step,f:F.f,n:F.n,ws:histWS(ws),u:null};if(!H.ws.solar.length)H.ws.solar=await spareSun(t1);onNat(H);
  // unit-level history (a few MB): physical notifications plus National Grid acceptances, sampled every 5 minutes
  // (instructions from before the day began can still be in force when it starts)
- try{const{pn,bo,off}=await unitRows((ds,q)=>fetch(`${API}/datasets/${ds}/stream?from=${iso(t0-(ds==='PN'?0:ORDERS_BACK))}&to=${iso(t1+3e5)}&${q}`).then(j));H.u={...histUnits(pn,bo,t0,H.n,H.step),off}}catch(e){}
+ try{const{pn,bo,off}=await unitRows((ds,q)=>fetch(`${API}/datasets/${ds}/stream?from=${iso(t0-(ds==='PN'?0:ORDERS_BACK))}&to=${iso(t1+3e5)}&${q}`,o()).then(j));H.u={...histUnits(pn,bo,t0,H.n,H.step),off}}catch(e){}
  return H}
 // the map's data at history step i, in the same shape as a live snapshot
 function frameAt(H,i){i=clamp(i,0,H.n-1);const t=H.t0+i*H.step,fuel={};for(const k in H.f)fuel[k]=H.f[k][i];
