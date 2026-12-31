@@ -1,0 +1,20 @@
+all live before [ 500, 7500, 774, 0 ] first after [ 7500, 500, 7681, 0 ] second [ 7500, 500, 7681, 0 ]
+all history before [ 500, 7500, 774, 0 ] first after [ 7500, 500, 7681, 0 ] second [ 7500, 500, 7681, 0 ]
+ok live before [ 500, 7500, 0, 355 ] first after [ 7500, 500, 0, 355 ] second [ 7500, 500, 0, 355 ]
+ok history before [ 500, 7500, 0, 355 ] first after [ 7500, 500, 0, 355 ] second [ 7500, 500, 0, 355 ]
+omit live before [ 500, 7500, 0, 353 ] first after [ 7500, 500, 0, 353 ] second [ 7500, 500, 0, 353 ]
+omit history before [ 500, 7500, 0, 353 ] first after [ 7500, 500, 0, 353 ] second [ 7500, 500, 0, 353 ]
+tie 0 {
+  off: [],
+  on: [ [ 1798713000000, 9000, 1798718340000 ] ],
+  solar: [ [ 1798713000000, 9000, 1798718340000 ] ]
+}
+tie 1 {
+  off: [],
+  on: [ [ 1798713000000, 9000, 1798718340000 ] ],
+  solar: [ [ 1798713000000, 9000, 1798718340000 ] ]
+}
+wind age minutes from start null null null
+wind age minutes from start 105 500 7500
+wind age minutes from start 1695 null null
+wind age minutes from start 1755 null null

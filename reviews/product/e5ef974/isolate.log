@@ -1,0 +1,19 @@
+1000 steps unchanged true computed solar, wind, gas 1100 3950 4000 raw gas undefined solar points 2
+published minutes ago, ends 30 minutes ago 30.001 []
+published minutes ago, ends 30 minutes ago 30 [ [ 1798715700000, 4321, 1798716600000 ] ]
+published minutes ago, ends 30 minutes ago 29.999 [ [ 1798715700000, 4321, 1798716600060 ] ]
+gap 119 [ 752.1008403361345, 4785.714285714285 ]
+gap 120 [ 750, 4750 ]
+gap 121 [ 571, 571 ]
+gap 150 [ 571, 571 ]
+gap 240 [ 571, 571 ]
+missing 0 
+missing 1 some
+missing 11 some
+missing 12 some
+missing 16 all
+from python single 2026-12-31T10:15:00Z 1798718100000 2026-12-31T10:15:00Z 1798718100000 500 7500
+next direct 500 7500
+gas omitted when previously seen 2026-12-31T11:20:00.000Z
+national separate equal publication [ 9000, 700 ] 9000
+national separate equal publication [ 700, 9000 ] 9000

@@ -1,0 +1,31 @@
+20 live 12:00/4200/- replay 25 12:00/4200/- saved 12:00/4200/- saved history 25 12:00/4200/-
+25 live 11:55/4200/- replay 24 11:55/4200/- saved 11:55/4200/- saved history 24 11:55/4200/-
+null live 12:00/4200/- replay 25 12:00/4200/- saved 12:00/4200/- saved history 25 12:00/4200/-
+empty live 12:00/4200/- replay 25 12:00/4200/- saved 12:00/4200/- saved history 25 12:00/4200/-
+space live 12:00/4200/- replay 25 12:00/4200/- saved 12:00/4200/- saved history 25 12:00/4200/-
+missing live 12:00/4200/- replay 25 12:00/4200/- saved 12:00/4200/- saved history 25 12:00/4200/-
+absentField live 12:00/4200/- replay 25 12:00/4200/- saved none saved history undefined none
+zero live 12:00/0/- replay 25 12:00/0/- saved 12:00/0/- saved history 25 12:00/0/-
+duplicate live 12:00/6000/- replay 25 12:00/6000/- saved 12:00/6000/- saved history 25 12:00/6000/-
+reverse live 12:00/6000/- replay 25 12:00/6000/- saved 12:00/6000/- saved history 25 12:00/6000/-
+correct live 12:00/3000/- replay 25 12:00/3000/- saved 12:00/3000/- saved history 25 12:00/3000/-
+correctRev live 12:00/3000/- replay 25 12:00/3000/- saved 12:00/3000/- saved history 25 12:00/3000/-
+tie live 12:00/6000/- replay 25 12:00/6000/- saved 12:00/6000/- saved history 25 12:00/6000/-
+tieRev live 12:00/6000/- replay 25 12:00/6000/- saved 12:00/6000/- saved history 25 12:00/6000/-
+lead live 12:00/4200/- replay 22 12:00/4200/- saved 12:00/4200/- saved history 22 12:00/4200/-
+first 2026-12-31T10:15:00Z 2026-12-31T10:15:00Z
+never live none replay undefined none saved none saved history undefined none
+unlisted live 12:00/missing/- replay 25 12:00/missing/- saved none saved history undefined none
+omitted25 live 11:55/4200/- replay 24 11:55/4200/- saved 11:55/4200/- saved history 24 11:55/4200/-
+minor25 live 11:55/4200/500 replay 24 11:55/4200/500 saved 11:55/4200/500 saved history 24 11:55/4200/500
+minorGone live 12:00/4200/- replay 25 12:00/4200/- saved 12:00/4200/- saved history 25 12:00/4200/-
+gap live 12:00/4200/- replay 25 12:00/4200/- saved 12:00/4200/- saved history 25 12:00/4200/-
+inside gap 11:35/4200/- 11:35/4200/-
+11steps live 12:00/4200/- replay undefined none saved 12:00/4200/- saved history 11 12:00/4200/-
+12steps live 12:00/4200/- replay 12 12:00/4200/- saved 12:00/4200/- saved history 12 12:00/4200/-
+refresh null 12:00/11000/-
+refresh "" 12:00/11000/-
+refresh "  " 12:00/11000/-
+refresh "omit" 12:00/11000/-
+refresh "no field" 12:00/11000/-
+refresh 0 12:00/0/-

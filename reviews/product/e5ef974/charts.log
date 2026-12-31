@@ -1,0 +1,17 @@
+import chart [
+  2000, 2000, 2000,
+  2000, 2000,    0,
+  2000
+] mix chart import heights [
+  20, 20, 20, 20,
+  20, 20, 20
+] frame at step 5 2026-12-31T02:20:00Z 2000
+import chart [
+  2000, 2000,
+  2000, 2000,
+  2000, 1000,
+  2000
+] mix chart import heights [
+  20, 20, 20, 20,
+  20, 10, 20
+] frame at step 5 2026-12-31T02:25:00Z 1000
