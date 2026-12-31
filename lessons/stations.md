@@ -88,3 +88,7 @@ Read this before changing a station, its ground, the size of things, or the line
 - Elexon's unit names change. A unit that sends nothing for weeks may have a new name (`T_SHBA-1` became `T_SHBA-3`): look for another with the same owner and capacity.
 - A phone's speed drifts as it warms up (41 then 30 frames a second for the same picture). Compare A with B on both sides (A, B, A), in the map and in speed tests, and never decide from one comparison.
 - Clear what earlier cases left behind before a new test case, and run it on the old build: the first version of the softening test passed on the faulty code.
+- "No answer" has three forms: refused, an empty answer, and an answer that leaves a unit out. Test each one alone, and all requests failing together. Fixing only the first left stations with no report reading "Not running".
+- A phone can take the graphics away a moment before it tells the page, so a frame drawn in between can throw. An error in the drawing loop stops the map for good: check `isContextLost()` first.
+- Anything about daylight must go by the time of the figures on show, not the clock.
+- Before calling something wasted drawing, count what's really in view. Three guesses about one heavy frame on the way to Drax were wrong: nearly all 211 pylons were in the picture.
