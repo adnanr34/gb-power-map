@@ -39,8 +39,10 @@ let fails=0;const ok=(n,c,x='')=>{if(!c)fails++;console.log(c?'ok  ':'FAIL',n,x)
    let bad=0;for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const i=(y*W+x)*4;if(Math.abs(kept[i+3]-full[i+3])>1)bad++}return{err,ticks,bad}},st);
   ok('no smeared shadows while running, '+st,!r.err&&r.ticks>2&&r.bad<20,JSON.stringify(r))}
  if(PART==='styles'){// phones take a page's graphics away when it sits in the background, saved shadows included
-  const r=await p.evaluate(async()=>{const w=__W(),R=w.renderer,S=w.SMOOTH,g=R.getContext(),x=g.getExtension('WEBGL_lose_context');at(-3,-12,60);await z(1500);x.loseContext();await z(500);x.restoreContext();await z(4000);while(g.getError());const back=S.tick;await z(1500);
-   return{going:S.tick>back,kept:!!S.base&&g.isFramebuffer(R.properties.get(S.base).__webglFramebuffer||null),error:g.getError()}});ok('shadows come back after the phone took the graphics away',r.going&&r.kept&&!r.error,JSON.stringify(r))}
+  const r=await p.evaluate(async()=>{const w=__W(),R=w.renderer,S=w.SMOOTH,g=R.getContext(),x=g.getExtension('WEBGL_lose_context');at(-3,-12,60);await z(1500);const o=new THREE.Mesh(new THREE.SphereGeometry(5),new THREE.MeshNormalMaterial());o.position.copy(w.controls.target);w.scene.add(o);
+   // a frame drawn before the page has been told, with a new shader to build: it must not stop the map for good
+   x.loseContext();let threw='';try{S.loop(performance.now())}catch(e){threw=e.message}w.scene.remove(o);await z(500);x.restoreContext();await z(4000);while(g.getError());const back=S.tick;await z(1500);
+   return{threw,going:S.tick>back,kept:!!S.base&&g.isFramebuffer(R.properties.get(S.base).__webglFramebuffer||null),error:g.getError()}});ok('shadows come back after the phone took the graphics away',!r.threw&&r.going&&r.kept&&!r.error,JSON.stringify(r))}
  if(MODE==='glide'){// made-up frame times, so that the speed of the computer running this doesn't matter: cost(sharpness) is how long a frame takes
   await p.evaluate(()=>{const w=__W(),S=w.SMOOTH;w.renderer.setAnimationLoop(null);let t=1e6,k=0;window.go=(n,move,cost)=>{const s=[];for(let i=0;i<n;i++){t+=cost(S.scale);if(move){k++;w.controls.target.set(k%50,0,0);w.camera.position.set(k%50,90,90);w.camera.updateMatrixWorld()}S.glide(t);s.push(S.scale)}return{min:Math.min(...s),end:S.scale}}});
   const g=f=>p.evaluate(f),j=JSON.stringify;let r=await g(()=>go(200,1,()=>16.7));ok('a phone that keeps up stays sharp while moving',r.min===1,j(r));await g(()=>go(30,0,()=>16.7));

@@ -2472,7 +2472,9 @@ function shadeSort(){const n=performance.now(),join=n-SMOOTH.joined>=SH_STILL;SM
    if(!o.shKept){o.layers.enable(1);o.layers.disable(2)}else{o.layers.enable(2);o.layers.disable(1);h=(h*31+o.id*17+s)%1e9}}
   for(const c of o.children)walk(c)};walk(scene);return h}
 // a phone may take the graphics away while the page sits in the background; three.js then starts again with a new shadow maker
-function shadeSetup(){if(!NOGL)canvas.addEventListener('webglcontextrestored',()=>{SMOOTH.base=null;SMOOTH.sun='';shadeWrap();renderer.shadowMap.needsUpdate=true;OL.key=''});shadeWrap()}
+function shadeSetup(){if(!NOGL)canvas.addEventListener('webglcontextrestored',()=>{SMOOTH.base=null;SMOOTH.sun='';shadeWrap();renderer.shadowMap.needsUpdate=true;OL.key='';if(!LITE.on){renderer.setAnimationLoop(null);SMOOTH.resume()}});shadeWrap()}
+// The graphics can be gone a moment before the page is told. A frame drawn then can stop on an error, and the map would never move again, so leave it out
+const glGone=()=>!NOGL&&renderer.getContext().isContextLost();
 function shadeWrap(){const R=renderer,S=R.shadowMap;if(NOGL||!R.capabilities.isWebGL2)return;const full=S.render,clear=R.clear,gl=R.getContext(),fb=t=>R.properties.get(t).__webglFramebuffer;
  S.render=function(lights,sc,cam){const sh=sun.shadow;if(sc!==scene){full.call(S,lights,sc,cam);return}// the blur is drawn through here too
   if(!S.needsUpdate||!lights.length||!SMOOTH.on){if(S.needsUpdate)SMOOTH.sun='';full.call(S,lights,sc,cam);bandsPick();return}
@@ -5366,7 +5368,8 @@ function tCentre(s){if(s.t!=='sol')return[s.x,s.z];if(s._c)return s._c;let g=nul
  if(!g)return[s.x,s.z];g.updateMatrixWorld(true);const b=new THREE.Box3(),t=new THREE.Box3();for(const c of g.children){if(c.userData&&c.userData.site)continue;t.setFromObject(c);if(!t.isEmpty())b.union(t)}
  if(b.isEmpty())return[s.x,s.z];const v=b.getCenter(new THREE.Vector3());return s._c=[v.x,v.z]}
 const tOf=(s,n)=>s&&s.name===n;
-const tDay=()=>sunK(VIEW?new Date(VIEW.at):new Date())>.08;
+// by the time of the figures, not the clock: ones from before dawn may still be on show after it
+const tDay=()=>sunK(state.scen==='live'?new Date((VIEW||LIVE).at):new Date())>.08;
 const tBat=()=>{const n=typeof batNational==='function'?batNational():null;return n==null?'':Math.abs(n)<50?'nearly idle':n>0?`sending out ${cnt(n)}`:`charging with ${cnt(n)}`};
 // undersea links to other countries, for the glow
 const tIcLines=()=>SITES.filter(s=>s.t==='ic'&&s.status!=='build'&&s.status!=='closed'&&s.cx!=null).map(s=>({ic:1,mode:'dc',poly:[[s.cx,s.cz],[s.x,s.z]],len:Math.hypot(s.x-s.cx,s.z-s.cz),flow:(s.out||0)>=0?1:-1,kv:'IC'}));
@@ -9283,7 +9286,7 @@ function start(data){
  const clock=new THREE.Clock(),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let time=0,frame=0;
  const fwd=new THREE.Vector3(),right=new THREE.Vector3(),hot=new THREE.Color();
  shadeSetup();bandsBuild();
- renderer.setAnimationLoop(SMOOTH.loop=()=>{const dt=Math.min(.05,clock.getDelta());if(TV.open||LITE.on)return;time+=dt;frame++;shadeTick();
+ renderer.setAnimationLoop(SMOOTH.loop=()=>{if(glGone())return;const dt=Math.min(.05,clock.getDelta());if(TV.open||LITE.on)return;time+=dt;frame++;shadeTick();
   if(tween&&tween.path){tween.t=Math.min(1,tween.t+dt/tween.dur);tween.path(tween.t);if(tween.t>=1)tween=null}
   else if(tween){tween.t+=dt/(tween.dur||1.4);const k=tween.t>=1?1:tween.sph?(tween.t<.5?4*tween.t**3:1-(-2*tween.t+2)**3/2):1-(1-tween.t)**3;
    // while zooming a long way, slide sideways in step with the zoom, so the picture never swoops at the close end

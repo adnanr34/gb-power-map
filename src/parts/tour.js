@@ -100,7 +100,8 @@ function tCentre(s){if(s.t!=='sol')return[s.x,s.z];if(s._c)return s._c;let g=nul
  if(!g)return[s.x,s.z];g.updateMatrixWorld(true);const b=new THREE.Box3(),t=new THREE.Box3();for(const c of g.children){if(c.userData&&c.userData.site)continue;t.setFromObject(c);if(!t.isEmpty())b.union(t)}
  if(b.isEmpty())return[s.x,s.z];const v=b.getCenter(new THREE.Vector3());return s._c=[v.x,v.z]}
 const tOf=(s,n)=>s&&s.name===n;
-const tDay=()=>sunK(VIEW?new Date(VIEW.at):new Date())>.08;
+// by the time of the figures, not the clock: ones from before dawn may still be on show after it
+const tDay=()=>sunK(state.scen==='live'?new Date((VIEW||LIVE).at):new Date())>.08;
 const tBat=()=>{const n=typeof batNational==='function'?batNational():null;return n==null?'':Math.abs(n)<50?'nearly idle':n>0?`sending out ${cnt(n)}`:`charging with ${cnt(n)}`};
 // undersea links to other countries, for the glow
 const tIcLines=()=>SITES.filter(s=>s.t==='ic'&&s.status!=='build'&&s.status!=='closed'&&s.cx!=null).map(s=>({ic:1,mode:'dc',poly:[[s.cx,s.cz],[s.x,s.z]],len:Math.hypot(s.x-s.cx,s.z-s.cz),flow:(s.out||0)>=0?1:-1,kv:'IC'}));

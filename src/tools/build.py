@@ -212,6 +212,6 @@ rep("buildLineBatches();mergeByType();", "buildLineBatches();mergeByType();build
 # saved shadows, nothing drawn off screen and a steady pace while moving (smooth.js)
 a = t.index("  if(CEL.on){celRender()}else if(state.tilt"); b = t.index("  updateLabels()});", a)
 t = t[:a] + "  glide();if(CEL.on)celRender();else drawMap();outline();\n" + t[b:]
-rep("renderer.setAnimationLoop(()=>{const dt=", "shadeSetup();bandsBuild();\n renderer.setAnimationLoop(SMOOTH.loop=()=>{const dt=")
+rep("renderer.setAnimationLoop(()=>{const dt=", "shadeSetup();bandsBuild();\n renderer.setAnimationLoop(SMOOTH.loop=()=>{if(glGone())return;const dt=")
 open('../index.html', 'w').write(t)
 print('ok', len(t))

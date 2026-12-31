@@ -14,7 +14,9 @@ function shadeSort(){const n=performance.now(),join=n-SMOOTH.joined>=SH_STILL;SM
    if(!o.shKept){o.layers.enable(1);o.layers.disable(2)}else{o.layers.enable(2);o.layers.disable(1);h=(h*31+o.id*17+s)%1e9}}
   for(const c of o.children)walk(c)};walk(scene);return h}
 // a phone may take the graphics away while the page sits in the background; three.js then starts again with a new shadow maker
-function shadeSetup(){if(!NOGL)canvas.addEventListener('webglcontextrestored',()=>{SMOOTH.base=null;SMOOTH.sun='';shadeWrap();renderer.shadowMap.needsUpdate=true;OL.key=''});shadeWrap()}
+function shadeSetup(){if(!NOGL)canvas.addEventListener('webglcontextrestored',()=>{SMOOTH.base=null;SMOOTH.sun='';shadeWrap();renderer.shadowMap.needsUpdate=true;OL.key='';if(!LITE.on){renderer.setAnimationLoop(null);SMOOTH.resume()}});shadeWrap()}
+// The graphics can be gone a moment before the page is told. A frame drawn then can stop on an error, and the map would never move again, so leave it out
+const glGone=()=>!NOGL&&renderer.getContext().isContextLost();
 function shadeWrap(){const R=renderer,S=R.shadowMap;if(NOGL||!R.capabilities.isWebGL2)return;const full=S.render,clear=R.clear,gl=R.getContext(),fb=t=>R.properties.get(t).__webglFramebuffer;
  S.render=function(lights,sc,cam){const sh=sun.shadow;if(sc!==scene){full.call(S,lights,sc,cam);return}// the blur is drawn through here too
   if(!S.needsUpdate||!lights.length||!SMOOTH.on){if(S.needsUpdate)SMOOTH.sun='';full.call(S,lights,sc,cam);bandsPick();return}
