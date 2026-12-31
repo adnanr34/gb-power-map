@@ -1,5 +1,7 @@
 # Review evidence
 
+**31 December 2026 · Independent electricity recheck of a3b9c78** — [Report](product/a3b9c78/README.md) · [Reproduction](product/a3b9c78/EVIDENCE.md) · [Handover](product/a3b9c78/HANDOVER.md). HOLD for national blanks and wind revisions arriving through replay. Earlier results remain historical.
+
 **31 December 2026 · Independent electricity recheck of c64fe42** — [Report](product/c64fe42/README.md) · [Reproduction](product/c64fe42/EVIDENCE.md) · [Handover](product/c64fe42/HANDOVER.md). HOLD for conflicting publications and solar fallback. Earlier reviews remain historical.
 
 **31 December 2026 · Independent electricity recheck** — [Report](product/7f2f3ad/README.md) · [Reproduction](product/7f2f3ad/EVIDENCE.md) · [Handover](product/7f2f3ad/HANDOVER.md). HOLD 7f2f3ad. The mapped station tests passed. Solar and Journey discrepancies remain.

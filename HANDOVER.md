@@ -1,5 +1,7 @@
 # GB Power Map handover
 
+**31 December 2026 · Independent electricity recheck of a3b9c78** — [Report](reviews/product/a3b9c78/README.md) · [Reproduction](reviews/product/a3b9c78/EVIDENCE.md) · [Handover](reviews/product/a3b9c78/HANDOVER.md). HOLD for national blanks and wind revisions arriving through replay. Earlier results remain historical.
+
 **31 December 2026 · Independent electricity recheck of c64fe42** — [Report](reviews/product/c64fe42/README.md) · [Reproduction](reviews/product/c64fe42/EVIDENCE.md) · [Handover](reviews/product/c64fe42/HANDOVER.md). HOLD for conflicting publications and solar fallback. Earlier reviews remain historical.
 
 **31 December 2026 · Independent electricity recheck** — [Report](reviews/product/7f2f3ad/README.md) · [Reproduction](reviews/product/7f2f3ad/EVIDENCE.md) · [Handover](reviews/product/7f2f3ad/HANDOVER.md). HOLD 7f2f3ad. The mapped station tests passed. Solar and Journey discrepancies remain.

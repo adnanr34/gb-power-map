@@ -1,0 +1,32 @@
+blank null [
+  [ 4200, undefined, true, [ null, '', false ] ],
+  [ 4200, undefined, true, [ null, '', false ] ]
+]
+blank "" [
+  [ 4200, undefined, true, [ null, '', false ] ],
+  [ 4200, undefined, true, [ null, '', false ] ]
+]
+blank "  " [
+  [ 4200, undefined, true, [ null, '', false ] ],
+  [ 4200, undefined, true, [ null, '', false ] ]
+]
+blank 0 [
+  [ 0, 0, false, [ [Array], 'Not running right now', true ] ],
+  [ 0, 0, false, [ [Array], 'Not running at this time', true ] ]
+]
+short next response { WIND: 7000 } gas total 0
+duplicate or leading blank [ 4200, 6000, null ] 6000 [ 4200, 4200 ]
+duplicate or leading blank [ 4200, null, 6000 ] 6000 [ 4200, 6000 ]
+duplicate or leading blank [ null, 6000 ] 6000 [ 6000, 6000 ]
+1000 steps unchanged true interpolated 1100 [ [ 1798709400000, 500, 0 ], [ 1798716600000, 1700, 0 ] ]
+published minutes ago, period ends 30 minutes ago 30.001 []
+published minutes ago, period ends 30 minutes ago 30 [ [ 1798715700000, 4321, 1798716600000 ] ]
+published minutes ago, period ends 30 minutes ago 29.999 [ [ 1798715700000, 4321, 1798716600060 ] ]
+gap 119 [ 752.1008403361345, 4785.714285714285 ]
+gap 120 [ 750, 4750 ]
+gap 121 [ 571, 571 ]
+gap 150 [ 571, 571 ]
+gap 240 [ 571, 571 ]
+same publish time across responses false [ [ 1798713000000, 9000, 1798718340000 ] ]
+same publish time across responses true [ [ 1798713000000, 700, 1798718340000 ] ]
+late revision from replay [solar,off,on] [ [ 2257, 700, 800 ], [ 2257, 7000, 8000 ] ]

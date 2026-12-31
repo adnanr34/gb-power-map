@@ -1,0 +1,7 @@
+Solar covered 16865 early 1427 2026-03-10T22:30:00Z 2026-04-29T14:00:00Z by month Counter({'2026-04': 826, '2026-03': 601}) missing correction 0 early null 0 compared 1427 means [2993.9181962158373, 2917.696566222845] same 510
+missing March-April intervals 2
+Wind Offshore covered 16865 early 1427 2026-03-10T22:30:00Z 2026-04-29T14:00:00Z by month Counter({'2026-04': 826, '2026-03': 601}) missing correction 0 early null 0 compared 1427 means [9.847024526979677, 6145.401049754731] same 0
+missing March-April intervals 2
+Wind Onshore covered 16865 early 1427 2026-03-10T22:30:00Z 2026-04-29T14:00:00Z by month Counter({'2026-04': 826, '2026-03': 601}) missing correction 0 early null 0 compared 1427 means [46.77193622985284, 4837.535199018921] same 0
+missing March-April intervals 2
+unique early periods 1427

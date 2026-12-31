@@ -1,0 +1,8 @@
+ok None 4200 4200 None True True False
+ok '' 4200 4200 None True True False
+ok '  ' 4200 4200 None True True False
+ok 0 0 0 0 False False True
+double None 6000 4200 None True True False
+double '' 6000 4200 None True True False
+double '  ' 6000 4200 None True True False
+double 0 6000 0 0 False False True

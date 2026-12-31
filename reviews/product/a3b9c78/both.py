@@ -1,0 +1,2 @@
+source=open('revision.py').read().replace("publishTime=r['publishTime'].replace('03-17','12-31')","publishTime='2026-12-31T12:05:00Z' if 'T11:' in r['publishTime'] else '2026-12-31T12:58:21Z'").replace("+[dict(r,quantity='',publishTime='2026-12-31T12:59:00Z') for r in rows[:3]]"," + ([] if case=='revisions' else [dict(r,quantity=None,publishTime='2026-12-31T12:59:00Z') for r in rows[:3]])")
+exec(source)
