@@ -18,7 +18,7 @@ Application commit `7f2f3ad4c9bf670c43e8678eede307b2ea1bc43c` on `claude/funny-d
 | Flying in, sideways | **Slightly over the limit** for a moment: 2.23 and 2.24 million against 2.20 on the way to Hornsea and London, with 748 and 750 draw calls. **Drax sometimes too.** It was within the limit in this run, but on the build before (`974290b`) one full run gave 2.26, and one of four repeats 2.30. v0.20.1 gave 2.31 in one repeat. It depends on whether the pylons and other detail arrive in the same moment. So `frames_use_l` can fail now and then. |
 | Close views | At most 0.84 million, 3.38 with shadows. Models at most 110 MB of 115. |
 | First zoom | Longest pause 71 ms (limit 100). Slowed four times, 195 ms (limit 250). |
-| First visit | Download 1,475 KB of 1,500 (v0.20.1: 1,471). Opening times match v0.20.1 within normal variation: 4G 7 s, slow 4G 10 s, slow 4G with a slowed processor 17 s, 3G 19 s. |
+| First visit | Download 1,477 KB of 1,500 (v0.20.1: 1,471). Opening times match v0.20.1 within normal variation: 4G 8 s, slow 4G 11 s, slow 4G with a slowed processor 17 s, 3G 19 s. |
 | Station data | Page against snapshot, measured on 30 December on earlier builds, not repeated on this one. At 14:55 UTC the page and the snapshot script again agreed on all 16,752 replay values and on 346 of 349 live units. The other three differed by 1 MW, being read two seconds apart. At 11:43 UTC the page and the snapshot script agreed on all 349 units and all 16,752 replay values. Over 24 hours the mapped gas stations were 89 to 253 MW below the national gas figure. The two are different measurements and need not match. The first snapshots after publication used the corrected code. |
 
 ### Owner's readings on the earlier build, `8f84021` · 30 December 2026
