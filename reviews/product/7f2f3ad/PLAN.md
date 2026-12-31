@@ -1,0 +1,7 @@
+# Independent electricity recheck plan · 31 December 2026
+
+Owner authorises a read-only review of 7f2f3ad4c9bf670c43e8678eede307b2ea1bc43c and saving this evidence only. Compare e147b6e8a390bb9dbb9b61d86906c1d16411c62e and the [prior report](../e147b6e/README.md) at ed534f551b43a603cff2db6bcf9f893b27c6171a. Records at 08a4a88d9671ba5c6c230483d7a028f5c940ccc5. Expected HTML dff622f8a82dacdd05dff3832426c563d5830d11511df67dab02bc0fe63a9dc4. No source changes or builds.
+
+1. Compare the previous faults first, then run the same controlled cases against the candidate. U1 complete zero, U2 successful omissions, U3 one persistently failed batch, U4 all failed including national zero. Distinguish PN, BOALF, live, replay and Journey. S1 run the existing snapshot script with substitute HTTP responses and check retained and missing IDs and page consumption.
+2. P1 compare saved and live solar history, last observations, nulls, stale and absent series. P2 check daylight, night and recovery. K1 compare Journey key with actual light assignments. T1 check before and at 20 minutes, replay and daylight by observation time. D1 compare accuracy and unit-name records with available evidence.
+3. Use deterministic synthetic data and a real feed where available. Preserve limitations, failures and retries. No tuning, participant starts, scoring or selection study. Stop after each area has a result or documented limitation. HOLD for a material reproducible failure of the requested checks. CLEAR applies only to this scope and revision.
