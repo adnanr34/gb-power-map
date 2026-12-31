@@ -1,25 +1,25 @@
-# Product review and release evidence · 30 December 2026
+# Product review and release evidence · 31 December 2026
 
 [Live map](https://adnanr34.github.io/gb-power-map/) · [Release notes](CHANGELOG.md) · [Decisions](DECISIONS.md) · [Next work](ROADMAP.md)
 
 ## v1.0.0 · Private candidate, not published
 
-Application commit `e147b6e8a390bb9dbb9b61d86906c1d16411c62e` on `claude/funny-dijkstra-aigkk5`, built from main `5fef071c1c080990ebb9ea0340ffbe8bbb251995`. `index.html` SHA-256 `383a27251637459f70f049f20566b3cb89394aaa67a797b3042b22342c84243f`. A clean rebuild matched byte for byte. Later commits on the branch change records only. All results are from a test computer that draws in software, except the Pixel 8 Pro readings below. Simulated visitors aren't people.
+Application commit `7f2f3ad4c9bf670c43e8678eede307b2ea1bc43c` on `claude/funny-dijkstra-aigkk5`, built from main `5fef071c1c080990ebb9ea0340ffbe8bbb251995`. `index.html` SHA-256 `dff622f8a82dacdd05dff3832426c563d5830d11511df67dab02bc0fe63a9dc4`. A clean rebuild matched byte for byte. Later commits on the branch change records only. All results are from a test computer that draws in software, except the Pixel 8 Pro readings below. Simulated visitors aren't people.
 
 | Area | Result and limits |
 | --- | --- |
-| A | **102 of 103 checks passed on this build, in one run.** The miss is `outline_cost`: working out Drax's gold outline took 30.1 ms against a limit of 30 (30.1, 24.3 and 33.9 on three fresh pages). The code that outlines stations hasn't changed since v0.20.1 (one line for towns has). v0.20.1 averaged 27 ms measured the same day on the same computer against 29 for this version. The limit wasn't raised. Within the passes, 11 drawing counts are over a landscape limit (below). They're recorded exceptions with their own ceilings and still print `OVER`. |
+| A | **103 of 103 checks passed on this build, in one run.** Drax's gold outline now takes 21.9 ms against a limit of 30. Within the passes, 11 drawing counts are over a landscape limit (below). They're recorded exceptions with their own ceilings and still print `OVER`. No limit was raised. |
 | B | All six simulated visitors finished the whole journey with no page errors. [Write-ups](CHANGELOG.md). |
 | C | Speed compared with v0.20.1 below. No faults from the automated accessibility audits of the menus, settings and journey at phone and desktop sizes. No screen reader was used. |
-| Pixel 8 Pro | Dragging upright by finger: 53 frames a second, longest pause 0.09 s, no blur noticed. Measured on `fbd3311`. The only change since is the journey's colour key. |
+| Pixel 8 Pro | Dragging upright by finger: 53 frames a second, longest pause 0.09 s, no blur noticed. Measured on `fbd3311`. The dragging code hasn't changed since. |
 | Journey | Scene 2 has 23 pixels to spare at 390 wide and 43 at 412. Scene 6 sideways has 22. On v0.20.1 the first scrolled by 11 and the last had 1 to spare. Dragging the day slider no longer moves it. |
-| Opening view | Upright 1.61 to 1.62 million triangles, sideways 1.66. With every shadow, 3.19 and 3.24. In rain, snow, storm and fog at most 1.75. All within 1.80 and 3.50, in all three art styles. |
-| After exploring | **Over the limit.** Upright 1.84 million (2.10 before), 3.57 with shadows. Sideways 1.95 (2.13 before), 3.68 with shadows, 748 draw calls against 720. |
-| Flying in, sideways | **Slightly over the limit** for a moment: 2.23 and 2.24 million against 2.20 on the way to Hornsea and London, with 748 and 750 draw calls. |
-| Close views | At most 0.83 million, 3.38 with shadows. Models at most 110 MB of 115. |
-| First zoom | Longest pause 78 ms (limit 100). Slowed four times, 191 ms (limit 250). |
+| Opening view | Upright 1.61 to 1.62 million triangles, sideways 1.67. With every shadow, 3.19 and 3.25. In rain, snow, storm and fog at most 1.75. All within 1.80 and 3.50, in all three art styles. |
+| After exploring | **Over the limit.** Upright 1.85 million (2.10 before), 3.57 with shadows. Sideways 1.96 (2.13 before), 3.69 with shadows, 748 draw calls against 720. |
+| Flying in, sideways | **Slightly over the limit** for a moment: 2.23 and 2.24 million against 2.20 on the way to Hornsea and London, with 748 and 750 draw calls. **Drax sometimes too.** It was within the limit in this run, but on the build before (`974290b`) one full run gave 2.26, and one of four repeats 2.30. v0.20.1 gave 2.31 in one repeat. It depends on whether the pylons and other detail arrive in the same moment. So `frames_use_l` can fail now and then. |
+| Close views | At most 0.84 million, 3.38 with shadows. Models at most 110 MB of 115. |
+| First zoom | Longest pause 71 ms (limit 100). Slowed four times, 195 ms (limit 250). |
 | First visit | Download 1,475 KB of 1,500 (v0.20.1: 1,471). Opening times match v0.20.1 within normal variation: 4G 7 s, slow 4G 10 s, slow 4G with a slowed processor 17 s, 3G 19 s. |
-| Station data | At 14:55 UTC the page and the snapshot script again agreed on all 16,752 replay values and on 346 of 349 live units. The other three differed by 1 MW, being read two seconds apart. At 11:43 UTC the page and the snapshot script agreed on all 349 units and all 16,752 replay values. Over 24 hours the mapped gas stations were 89 to 253 MW below the national gas figure. The two are different measurements and need not match. The first snapshots after publication used the corrected code. |
+| Station data | Page against snapshot, measured on 30 December on earlier builds, not repeated on this one. At 14:55 UTC the page and the snapshot script again agreed on all 16,752 replay values and on 346 of 349 live units. The other three differed by 1 MW, being read two seconds apart. At 11:43 UTC the page and the snapshot script agreed on all 349 units and all 16,752 replay values. Over 24 hours the mapped gas stations were 89 to 253 MW below the national gas figure. The two are different measurements and need not match. The first snapshots after publication used the corrected code. |
 
 ### Owner's readings on the earlier build, `8f84021` · 30 December 2026
 
@@ -84,7 +84,7 @@ Softening further would be faster, but 53 already passes the 50 the map aims for
 
 ### Independent electricity review
 
-ChatGPT's read-only review of 30 December 2026 is on `docs/review-evidence` at [bebe69d](https://github.com/adnanr34/gb-power-map/blob/bebe69d/reviews/product/v100/README.md). Its checksums match. It covers v0.20.1's station data fix, which it confirms, and an earlier candidate. Each finding was checked against the code before anything was changed. Its verdict was to hold publication until these are settled. It hasn't seen the fixes or the new solar method.
+ChatGPT's read-only review of 30 December 2026 is on `docs/review-evidence` at [bebe69d](https://github.com/adnanr34/gb-power-map/blob/bebe69d/reviews/product/v100/README.md). Its checksums match. It covers v0.20.1's station data fix, which it confirms, and an earlier candidate. Each finding was checked against the code before anything was changed. Its verdict was to hold publication until these are settled. Its second review, below, covers the fixes and the new solar method.
 
 | Finding | Confirmed? | Outcome in this candidate |
 | --- | --- | --- |
@@ -100,20 +100,39 @@ ChatGPT's read-only review of 30 December 2026 is on `docs/review-evidence` at [
 | Order numbers over a million, shared end times, gaps at the start of a day | Possible, not seen in data | Tightened in both the page and the script |
 | Pin help, focus on the first place, why the ride starts elsewhere | Suggestions | Left for later |
 
+### Second electricity review, of `e147b6e`
+
+ChatGPT's second read-only review is at [ed534f5](https://github.com/adnanr34/gb-power-map/blob/ed534f5/reviews/product/e147b6e/README.md). Its verdict was to hold. Each finding was checked against the code first. **It hasn't seen these fixes.** New cases in `figures.js` for the first three page faults fail on `e147b6e` and pass now.
+
+| Finding | Confirmed? | Outcome in this candidate |
+| --- | --- | --- |
+| **Essential.** A station with no report could still say "Not running" | Yes, live, in the replay and in the journey | Fixed. It needs a report from every unit, even when all requests fail or the national figure is zero |
+| **Essential.** One failed batch loses every station in the saved figures | Yes | Fixed in `tools/snapshot.py`. With one batch refused it kept 280 of 350 units and listed the other 70. Works only after a merge |
+| Usable solar readings could be thrown away, giving zero | Yes, three ways | Fixed. In daylight with nothing usable it says "No figure" |
+| Solar can be wrong by more than 2 GW | Yes. Its worst case was repeated: 7,675 MW against 764 | Method kept, as it advised. The notes in the map and [data notes](DATA_SOURCES.md) say several gigawatts |
+| The journey's key didn't always match its lights | Yes | Fixed. Both come from one list, and every source shown gets at least five lights |
+| Older figures described as if current | Yes | Fixed on every journey card |
+| South Humber's new name isn't formally confirmed | Yes | Wording changed to "probable" |
+| Pin help, focus, why the example station was picked, cues beyond colour | Suggestions | Left for later |
+
+### Found while qualifying
+
+- **The map could stop for good.** A phone can take the graphics away a moment before telling the page. A frame drawn in that gap could throw an error, and nothing moved again. One full run hit it by chance. The map now skips such frames and restarts its drawing afterwards. `smooth.js same styles` forces the case: it failed before the fix.
+- **Solar and daylight.** With figures from before dawn read after it, the journey gave solar as 0% without saying it had been dark. It now goes by the time of the figures.
+
 ### After dark
 
 Running the suite at dusk showed that night lights added 48 drawing steps to every view, on v0.20.1 too. All earlier readings of the opening view had been taken by day. The lights are now drawn together, and the picture is the same on every dot. After exploring, the night view fell from 760 to 714 steps upright and from 796 to 748 sideways. `frames.js` now measures by day and by night. The limits haven't changed.
 
 ### Journey colour key
 
-At 22:10 on 30 December biomass made 1% of Britain's power, but all the biomass stations on the map were resting. The journey's key showed a biomass colour with no lights to match, as v0.20.1 does. `colours.js` caught it on `fbd3311`. The key now lists only sources that send lights.
+At 22:10 on 30 December biomass made 1% of Britain's power, but all the biomass stations on the map were resting. The journey's key showed a biomass colour with no lights to match, as v0.20.1 does. `colours.js` caught it on `fbd3311`. The key and the lights now come from the same list.
 
 **Open before any release:**
 
-1. **An independent check of what changed after ChatGPT's review:** the solar method, the handling of failed requests and South Humber Bank's new unit name. The [team rule](TEAM.md#when-to-seek-a-second-opinion) asks for one, because these change electricity calculations.
+1. **An independent recheck of the fixes** to the second review's findings. The [team rule](TEAM.md#when-to-seek-a-second-opinion) asks for one, because they change electricity figures.
 2. **Phone readings from the Galaxy S23 Ultra.** Dragging is confirmed on the Pixel 8 Pro (fourth round above).
-3. **The outline check** above, 0.1 ms over its limit. Accept it, or speed it up with the next change to the app.
-4. **The opening view after exploring** is still about 2% over its limit upright (1.84 million against 1.80) and 9% sideways. The owner decides whether to accept it for v1.0.0.
+3. **The opening view after exploring** is still about 2% over its limit upright (1.85 million against 1.80) and 9% sideways. The owner decides whether to accept it for v1.0.0, together with the brief peaks while flying in.
 
 Any change to the app makes a new candidate and repeats A, B and C.
 

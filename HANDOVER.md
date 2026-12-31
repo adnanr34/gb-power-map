@@ -52,15 +52,16 @@ The owner tried the private candidate on a Pixel 8 Pro and approved publication.
 - Check a [saved snapshot](DATA_SOURCES.md) generated after the release. Compare mapped gas output with the national figure at comparable times and rerun `colours` if the old data caused a night failure. Review the two-hour instruction lookup across live data, replay and snapshots.
 - Keep the full [v1.0 gate](TEAM.md#v10) open. Retest fixes, then run A, all six B walkthroughs and C together.
 
-#### v1.0.0 private candidate · 30 December 2026 · not published
+#### v1.0.0 private candidate · 31 December 2026 · not published
 
-Built on `claude/funny-dijkstra-aigkk5` from main `5fef071`. The owner set the scope: final stabilisation, no new features, no publication without separate approval. Application commit `e147b6e8a390bb9dbb9b61d86906c1d16411c62e`, page SHA-256 `383a27251637459f70f049f20566b3cb89394aaa67a797b3042b22342c84243f`. It replaces `8f84021`, which was qualified earlier the same day. [Results](REVIEW.md), [changes](CHANGELOG.md).
+Built on `claude/funny-dijkstra-aigkk5` from main `5fef071`. The owner set the scope: final stabilisation, no new features, no publication without separate approval. Application commit `7f2f3ad4c9bf670c43e8678eede307b2ea1bc43c`, page SHA-256 `dff622f8a82dacdd05dff3832426c563d5830d11511df67dab02bc0fe63a9dc4`. It replaces `e147b6e`, which ChatGPT reviewed and put on hold. All 103 checks pass. [Results](REVIEW.md), [changes](CHANGELOG.md).
 
 - Both journey faults above are fixed, with the figures that caused them kept in `src/tests/fixtures/`.
 - The landscape opening is 1.66 million triangles, within the limit. The 1.83 million reading included the moving clouds' shadows. The opening view after visiting places is over the limit and stays open work.
 - A snapshot made after the v0.20.1 release used the corrected code. Page and snapshot agree on every unit.
 - ChatGPT's review of v0.20.1's station data arrived the same day. Its findings are fixed or answered in [the review](REVIEW.md#independent-electricity-review). Solar on winter mornings is fixed too.
-- **Before publication:** an independent check of those later data changes; drag readings from the Galaxy S23 Ultra (the Pixel 8 Pro's are good); the outline check that missed its limit by 0.1 ms; the owner's decision on the view after exploring, which is slightly over its limit; and the owner's explicit approval of the exact commit.
+- ChatGPT's second review, of `e147b6e`, found more faults in the figures. They're fixed and listed in [the review](REVIEW.md#second-electricity-review-of-e147b6e).
+- **Before publication:** ChatGPT's recheck of those fixes; drag readings from the Galaxy S23 Ultra (the Pixel 8 Pro's are good); the owner's decision on the view after exploring, which is slightly over its limit; and the owner's explicit approval of the exact commit.
 - The saved copy of the figures (`tools/snapshot.py`) uses main's code, so its half of the fixes only takes effect after a merge. Check the first one made afterwards.
 - Changing the app after this makes a new candidate: run A, all six B walkthroughs and C on it again.
 - This file and PHASE5.md were once emptied by a script that opened them for writing before reading them. PR 29 restored them. Check file sizes after every merge.
