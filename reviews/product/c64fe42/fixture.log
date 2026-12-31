@@ -1,0 +1,14 @@
+../gbcheck2 355
+ok 355 0 355 0 exact complements True True rows 49 all rows intact True
+omit 353 0 353 0 exact complements False False rows 49 all rows intact True
+one 285 70 285 70 exact complements True True rows 49 all rows intact True
+onepn 285 70 285 70 exact complements True True rows 49 all rows intact True
+allzero 0 0 0 0 exact complements False False rows 0 all rows intact True
+allpnzero 0 0 0 0 exact complements False False rows 0 all rows intact True
+../gb4 355
+ok 355 0 355 0 exact complements True True rows 49 all rows intact True
+omit 353 0 353 0 exact complements False False rows 49 all rows intact True
+one 285 70 285 70 exact complements True True rows 49 all rows intact True
+onepn 285 70 285 70 exact complements True True rows 49 all rows intact True
+allzero 0 0 0 0 exact complements False False rows 0 all rows intact True
+allpnzero 0 0 0 0 exact complements False False rows 0 all rows intact True

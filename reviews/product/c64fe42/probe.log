@@ -1,0 +1,86 @@
+gbcheck2 115 355
+ok direct [76,0,0,[[[0,1,1],"Not running right now",true],[[0,6,6],"Not running right now",true]],false,"right now",true,true]
+ok replay [76,0,0,[[[0,1,1],"Not running at this time",true],[[0,6,6],"Not running at this time",true]],true,"at 11:55",true,true]
+omit direct [76,2,0,[[null,"No figure just now",false],[[0,6,5],"No output reported",false]],false,"right now",true,true]
+omit replay [76,2,0,[[null,"No figure just now",false],[[0,6,5],"No output reported",false]],true,"at 11:55",true,true]
+one direct [76,26,0,[[null,"",false],[[0,6,6],"Not running right now",true]],false,"right now",true,true]
+one replay [76,26,0,[[null,"",false],[[0,6,6],"Not running at this time",true]],true,"at 11:55",true,true]
+onepn direct [76,26,0,[[null,"",false],[[0,6,6],"Not running right now",true]],false,"right now",true,true]
+onepn replay [76,26,0,[[null,"",false],[[0,6,6],"Not running at this time",true]],true,"at 11:55",true,true]
+all direct [76,76,0,[[null,"",false],[null,"",false]],false,"right now",true,true]
+all replay [76,76,0,[[null,"",false],[null,"",false]],true,"at 11:55",true,true]
+allpn direct [76,76,0,[[null,"",false],[null,"",false]],false,"right now",true,true]
+allpn replay [76,76,0,[[null,"",false],[null,"",false]],true,"at 11:55",true,true]
+allzero direct [76,76,0,[[null,"No figure just now",false],[null,"No figure just now",false]],false,"right now",true,true]
+allzero replay [76,76,0,[[null,"No figure just now",false],[null,"No figure just now",false]],true,"at 11:55",true,true]
+allpnzero direct [76,76,0,[[null,"No figure just now",false],[null,"No figure just now",false]],false,"right now",true,true]
+allpnzero replay [76,76,0,[[null,"No figure just now",false],[null,"No figure just now",false]],true,"at 11:55",true,true]
+onezero direct [76,26,0,[[null,"No figure just now",false],[[0,6,6],"Not running right now",true]],false,"right now",true,true]
+onezero replay [76,26,0,[[null,"No figure just now",false],[[0,6,6],"Not running at this time",true]],true,"at 11:55",true,true]
+10:15 7675 764
+10:45 6677 886
+12:15 2271 1602
+gb4 115 355
+ok direct [76,0,0,[[[0,1,1],"Not running right now",true],[[0,6,6],"Not running right now",true]],false,"right now",true,true]
+ok replay [76,0,0,[[[0,1,1],"Not running at this time",true],[[0,6,6],"Not running at this time",true]],true,"at 11:55",true,true]
+ok saved [76,0,0,[[[0,1,1],"Not running right now",true],[[0,6,6],"Not running right now",true]],false,"right now",true,false] [76,0,0,[[[0,1,1],"Not running at this time",true],[[0,6,6],"Not running at this time",true]],true,"at 11:55",true,false]
+omit direct [76,2,0,[[null,"No figure just now",false],[[0,6,5],"No output reported",false]],false,"right now",true,false]
+omit replay [76,2,0,[[null,"No figure just now",false],[[0,6,5],"No output reported",false]],true,"at 11:55",true,false]
+omit saved [76,2,0,[[null,"No figure just now",false],[[0,6,5],"No output reported",false]],false,"right now",true,false] [76,2,0,[[null,"No figure just now",false],[[0,6,5],"No output reported",false]],true,"at 11:55",true,false]
+one direct [76,26,0,[[null,"",false],[[0,6,6],"Not running right now",true]],false,"right now",true,false]
+one replay [76,26,0,[[null,"",false],[[0,6,6],"Not running at this time",true]],true,"at 11:55",true,false]
+one saved [76,22,0,[[null,"",false],[[0,6,6],"Not running right now",true]],false,"right now",true,false] [76,22,0,[[null,"",false],[[0,6,6],"Not running at this time",true]],true,"at 11:55",true,false]
+onepn direct [76,26,0,[[null,"",false],[[0,6,6],"Not running right now",true]],false,"right now",true,false]
+onepn replay [76,26,0,[[null,"",false],[[0,6,6],"Not running at this time",true]],true,"at 11:55",true,false]
+onepn saved [76,22,0,[[null,"",false],[[0,6,6],"Not running right now",true]],false,"right now",true,false] [76,22,0,[[null,"",false],[[0,6,6],"Not running at this time",true]],true,"at 11:55",true,false]
+all direct [76,76,0,[[null,"",false],[null,"",false]],false,"right now",true,false]
+all replay [76,76,0,[[null,"",false],[null,"",false]],true,"at 11:55",true,false]
+allpn direct [76,76,0,[[null,"",false],[null,"",false]],false,"right now",true,false]
+allpn replay [76,76,0,[[null,"",false],[null,"",false]],true,"at 11:55",true,false]
+allzero direct [76,76,0,[[null,"No figure just now",false],[null,"No figure just now",false]],false,"right now",true,false]
+allzero replay [76,76,0,[[null,"No figure just now",false],[null,"No figure just now",false]],true,"at 11:55",true,false]
+allzero saved [76,76,0,[[null,"No figure just now",false],[null,"No figure just now",false]],false,"right now",true,false] [76,76,0,[[null,"No figure just now",false],[null,"No figure just now",false]],true,"at 11:55",true,false]
+allpnzero direct [76,76,0,[[null,"No figure just now",false],[null,"No figure just now",false]],false,"right now",true,false]
+allpnzero replay [76,76,0,[[null,"No figure just now",false],[null,"No figure just now",false]],true,"at 11:55",true,false]
+allpnzero saved [76,76,0,[[null,"No figure just now",false],[null,"No figure just now",false]],false,"right now",true,false] [76,76,0,[[null,"No figure just now",false],[null,"No figure just now",false]],true,"at 11:55",true,false]
+onezero direct [76,26,0,[[null,"No figure just now",false],[[0,6,6],"Not running right now",true]],false,"right now",true,false]
+onezero replay [76,26,0,[[null,"No figure just now",false],[[0,6,6],"Not running at this time",true]],true,"at 11:55",true,false]
+10:15 7675 764
+10:45 6677 886
+12:15 2271 1602
+age 19.999 [ false, 'right now', true, true ]
+age 20 [ true, 'at 11:40', true, true ]
+age 21 [ true, 'at 11:39', true, true ]
+age 290 [ true, 'at 07:10', false, false ]
+age 600 [ true, 'at 02:00', false, false ]
+sun null null [ null, null, 0, 0 ] 0
+sun [ [ 45, 1400 ], [ 15, null ] ] 1460 [ 1460, 1454, 0, 0 ] 0
+sun [ [ 15, 1700 ] ] 1700 [ 1700, 1700, 0, 0 ] 0
+sun [ [ 45, 1400 ], [ 15, 1700 ] ] 1700 [ 1700, 1650, 0, 0 ] 0
+h 1 1027 1027
+h 27 2700 2700
+h 28 null null
+h 29 null null
+newest 1200
+newest 1300
+newest 1700
+[
+  '<ul class="tkey tflow" aria-label="What the colours mean"><li><i style="background:#ff8a3d"></i>Gas</li><li><i style="background:#6b6b1f"></i>Biomass</li><li><i style="background:#4a4ae8"></i>Batteries</li></ul>',
+  [ [ 'gas', 1987, 398 ], [ 'bio', 7, 1 ], [ 'bat', 6, 1 ] ]
+]
+[
+  '<ul class="tkey tflow" aria-label="What the colours mean"><li><i style="background:#ff8a3d"></i>Gas</li><li><i style="background:#b5588c"></i>Imports</li><li><i style="background:#115e59"></i>Hydro</li><li><i style="background:#4a4ae8"></i>Batteries</li><li><i style="background:#4fc3f7"></i>Wind</li><li><i style="background:#c084fc"></i>Nuclear</li><li><i style="background:#6b6b1f"></i>Biomass</li></ul>',
+  [
+    [ 'gas', 1990, 398 ],
+    [ 'ic', 5, 1 ],
+    [ 'hyd', 5, 1 ],
+    [ 'bat', 5, 1 ],
+    [ 'wind', 6, 2 ],
+    [ 'nuc', 5, 1 ],
+    [ 'bio', 5, 1 ]
+  ]
+]
+[
+  '<ul class="tkey tflow" aria-label="What the colours mean"><li><i style="background:#ff8a3d"></i>Gas</li></ul>',
+  [ [ 'gas', 2000, 400 ] ]
+]

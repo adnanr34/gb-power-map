@@ -1,0 +1,18 @@
+held estimate at noon 1952
+after saved fallback null saved
+pair shifted to 10:30 [
+  [ 90, 10774, 'Solar', 1.65 ],
+  [ 90, 6270.878, 'Solar', 89.91666666666667 ]
+] same time 13143 7650
+pair shifted to 10:30 [
+  [ 90, 6270.878, 'Solar', 89.91666666666667 ],
+  [ 90, 10774, 'Solar', 1.65 ]
+] same time 7650 13143
+lag 180 300 300 saved alone 2257
+lag 240 null null saved alone 2257
+lag 241 2257 2257 saved alone 2257
+target 2026-12-31T11:55:00.000Z period start 2026-12-31T11:45:00.000Z result 1700
+target 2026-12-31T11:50:00.000Z period start 2026-12-31T11:45:00.000Z result 1700
+target 2026-12-31T11:45:00.000Z period start 2026-12-31T11:45:00.000Z result 1700
+target 2026-12-31T11:40:00.000Z period start 2026-12-31T11:45:00.000Z result null
+target 2026-12-31T11:30:00.000Z period start 2026-12-31T11:45:00.000Z result null

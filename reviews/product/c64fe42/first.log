@@ -1,0 +1,54 @@
+START ../gb4 null 0
+73cb4c91f5
+MAP 51% wind Live 12:00 18.7 GW Demand
+CARD × GAS · LIVE 12:00 Coryton Not running right now · 800 MW capacity GB mix Site details
+CARD × GAS · LIVE 12:00 South Humber, Immingham & Killingholme Not running right now · 3,570 MW capacity GB mix Site details
+CARD × SOLAR · LIVE 12:00 East Anglia solar 215 MW estimated · 2,500 MW capacity GB mix Site details
+RP 24-hour replay 31 Dec, 11:55 UK Latest ×  Last 24 hours  GB mix
+CARD × GAS · REPLAY 11:55 Coryton Not running at this time · 800 MW capacity GB mix Site details
+CARD × GAS · REPLAY 11:55 South Humber, Immingham & Killingholme Not running at this time · 3,570 MW capacity GB mix Site details
+CARD × SOLAR · REPLAY 11:55 East Anglia solar 214 MW estimated · 2,500 MW capacity GB mix Site details
+J You’re right: it was wind  Wind was making the most: 51% of our electricity.  The moving lights are electricity from every source, heading for the example street. It’s a picture, not a route: it all joins one shared grid, so your kettle gets some of everything.  The glowing pin is Dogger Bank A–C, a big wind farm.  Solar Imports Is it really a mix?
+J Solar: 8% of Britain’s power  From solar farms and rooftop panels. They only work in daylight, and their figure is an estimate. The biggest: South West solar, 0.3 GW, Wessex solar, 0.3 GW and East Anglia solar, 0.2 GW.  Gas 16% Wind 51% Nuclear 21% Solar 8% Hydro 1% Biomass 1% Abroad 3% Other 0% See how it’s made How much power is that altogether?
+J How much power is that altogether?  Great Britain was using about 18.7 GW at 11:55. That’s like 6.2 million kettles boiling at once.  What do these words mean?  Back
+J Gas: 16% of Britain’s power  It can be turned up and down, so it often fills the gaps other sources leave.  Gas 16% Wind 51% Nuclear 21% Solar 8% Hydro 1% Biomass 1% Abroad 3% Other 0% 22 were resting (hollow pins) See how it’s made How much power is that altogether?
+J You’re right: it’s wind right now  Wind is making the most: 51% of our electricity.  The moving lights are electricity from every source, heading for the example street. It’s a picture, not a route: it all joins one shared grid, so your kettle gets some of everything.  The glowing pin is Dogger Bank A–C, a big wind farm.  Solar Imports Is it really a mix?
+J Solar: 8% of Britain’s power  From solar farms and rooftop panels. They only work in daylight, and their figure is an estimate. The biggest now: South West solar, 0.3 GW, Wessex solar, 0.3 GW and East Anglia solar, 0.2 GW.  Gas 16% Wind 51% Nuclear 21% Solar 8% Hydro 1% Biomass 1% Abroad 3% Other 0% See how it’s made How much power is that altogether?
+J How much power is that altogether?  Great Britain is using about 18.7 GW right now. That’s like 6.2 million kettles boiling at once.  What do these words mean?  Back
+J Gas: 16% of Britain’s power  It can be turned up and down, so it often fills the gaps other sources leave.  Gas 16% Wind 51% Nuclear 21% Solar 8% Hydro 1% Biomass 1% Abroad 3% Other 0% 22 are resting (hollow pins) See how it’s made How much power is that altogether?
+START ../gb4 single 0
+73cb4c91f5
+MAP 50% wind Live 12:00 18.9 GW Demand
+CARD × GAS · LIVE 12:00 Coryton Not running right now · 800 MW capacity GB mix Site details
+CARD × GAS · LIVE 12:00 South Humber, Immingham & Killingholme Not running right now · 3,570 MW capacity GB mix Site details
+CARD × SOLAR · LIVE 12:00 East Anglia solar 250 MW estimated · 2,500 MW capacity GB mix Site details
+RP 24-hour replay 31 Dec, 00:05 UK Latest ×  Last 24 hours  GB mix
+CARD × GAS · REPLAY 00:05 Coryton Not running at this time · 800 MW capacity GB mix Site details
+CARD × GAS · REPLAY 00:05 South Humber, Immingham & Killingholme Not running at this time · 3,570 MW capacity GB mix Site details
+CARD × SOLAR · REPLAY 00:05 East Anglia solar Not running at this time · 2,500 MW capacity GB mix Site details
+J You’re right: it was wind  Wind was making the most: 55% of our electricity.  The moving lights are electricity from every source, heading for the example street. It’s a picture, not a route: it all joins one shared grid, so your kettle gets some of everything.  The glowing pin is Dogger Bank A–C, a big wind farm.  Imports Is it really a mix?
+J Solar: 0% of Britain’s power  It was dark, so solar was resting. From solar farms and rooftop panels. They only work in daylight, and their figure is an estimate.  Gas 17% Wind 55% Nuclear 23% Solar 0% Hydro 1% Biomass 1% Abroad 3% Other 0% 8 were resting (hollow pins) See how it’s made How much power is that altogether?
+J How much power is that altogether?  Great Britain was using about 17.2 GW at 00:05. That’s like 5.7 million kettles boiling at once.  What do these words mean?  Back
+J Gas: 17% of Britain’s power  It can be turned up and down, so it often fills the gaps other sources leave.  Gas 17% Wind 55% Nuclear 23% Solar 0% Hydro 1% Biomass 1% Abroad 3% Other 0% 22 were resting (hollow pins) See how it’s made How much power is that altogether?
+J You’re right: it’s wind right now  Wind is making the most: 50% of our electricity.  The moving lights are electricity from every source, heading for the example street. It’s a picture, not a route: it all joins one shared grid, so your kettle gets some of everything.  The glowing pin is Dogger Bank A–C, a big wind farm.  Solar Imports Is it really a mix?
+J Solar: 9% of Britain’s power  From solar farms and rooftop panels. They only work in daylight, and their figure is an estimate. The biggest now: South West solar, 0.3 GW, Wessex solar, 0.3 GW and East Anglia solar, 0.3 GW.  Gas 16% Wind 50% Nuclear 21% Solar 9% Hydro 1% Biomass 1% Abroad 3% Other 0% See how it’s made How much power is that altogether?
+J How much power is that altogether?  Great Britain is using about 18.9 GW right now. That’s like 6.3 million kettles boiling at once.  What do these words mean?  Back
+J Gas: 16% of Britain’s power  It can be turned up and down, so it often fills the gaps other sources leave.  Gas 16% Wind 50% Nuclear 21% Solar 9% Hydro 1% Biomass 1% Abroad 3% Other 0% 22 are resting (hollow pins) See how it’s made How much power is that altogether?
+START ../gb4 absent 290
+73cb4c91f5
+MAP 55% wind Latest 07:10 17.2 GW Demand
+CARD × GAS · LATEST 12:00 Coryton Not running at this time · 800 MW capacity GB mix Site details
+CARD × GAS · LATEST 12:00 South Humber, Immingham & Killingholme Not running at this time · 3,570 MW capacity GB mix Site details
+CARD × SOLAR · LATEST 07:10 East Anglia solar Not running at this time · 2,500 MW capacity GB mix Site details
+RP 24-hour replay 31 Dec, 11:55 UK Latest ×  Last 24 hours  GB mix
+CARD × GAS · REPLAY 11:55 Coryton Not running at this time · 800 MW capacity GB mix Site details
+CARD × GAS · REPLAY 11:55 South Humber, Immingham & Killingholme Not running at this time · 3,570 MW capacity GB mix Site details
+CARD × SOLAR · REPLAY 11:55 East Anglia solar No figure just now · 2,500 MW capacity GB mix Site details
+J You’re right: it was wind  Wind was making the most: 55% of our electricity.  The moving lights are electricity from every source, heading for the example street. It’s a picture, not a route: it all joins one shared grid, so your kettle gets some of everything.  The glowing pin is Dogger Bank A–C, a big wind farm.  Imports Is it really a mix?
+J Solar: no figure just now  The latest readings haven’t arrived, so the totals here leave solar out. From solar farms and rooftop panels. They only work in daylight, and their figure is an estimate.  Gas 17% Wind 55% Nuclear 23% Solar – no figure Hydro 1% Biomass 1% Abroad 3% Other 0% See how it’s made How much power is that altogether?
+J How much power is that altogether?  Great Britain was using about 17.2 GW at 11:55. That’s like 5.7 million kettles boiling at once.  What do these words mean?  Back
+J Gas: 17% of Britain’s power  It can be turned up and down, so it often fills the gaps other sources leave.  Gas 17% Wind 55% Nuclear 23% Solar – no figure Hydro 1% Biomass 1% Abroad 3% Other 0% 22 were resting (hollow pins) See how it’s made How much power is that altogether?
+J You’re right: it was wind  Wind was making the most: 55% of our electricity.  The moving lights are electricity from every source, heading for the example street. It’s a picture, not a route: it all joins one shared grid, so your kettle gets some of everything.  The glowing pin is Dogger Bank A–C, a big wind farm.  Imports Is it really a mix?
+J Solar: 0% of Britain’s power  It was dark, so solar was resting. From solar farms and rooftop panels. They only work in daylight, and their figure is an estimate.  Gas 17% Wind 55% Nuclear 23% Solar 0% Hydro 1% Biomass 1% Abroad 3% Other 0% 8 were resting (hollow pins) See how it’s made How much power is that altogether?
+J How much power is that altogether?  Great Britain was using about 17.2 GW at 07:10. That’s like 5.7 million kettles boiling at once.  What do these words mean?  Back
+J Gas: 17% of Britain’s power  It can be turned up and down, so it often fills the gaps other sources leave.  Gas 17% Wind 55% Nuclear 23% Solar 0% Hydro 1% Biomass 1% Abroad 3% Other 0% 22 were resting (hollow pins) See how it’s made How much power is that altogether?

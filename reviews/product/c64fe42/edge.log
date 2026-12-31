@@ -1,0 +1,36 @@
+blank null [ 1400, 1460, 1401, 1402 ] [ 1460, 1401, 1402 ] false
+blank undefined [ 1400, 1460, 1401, 1402 ] [ 1460, 1401, 1402 ] false
+blank "" [ 0, 0, 0, 0 ] [ 0, 0, 0 ] false
+blank "  " [ 0, 0, 0, 0 ] [ 0, 0, 0 ] false
+blank 0 [ 0, 0, 0, 0 ] [ 0, 0, 0 ] false
+short live 1800 replay 1800 series [ [ 1798714800000, 700 ], [ 1798718400000, 1800 ] ]
+empty live 1800 replay 1800 series [ [ 1798718400000, 1800 ] ]
+refused live 1800 replay 1800 series [ [ 1798718400000, 1800 ] ]
+saved only live 1700 replay 1700 series [ [ 1798718400000, 1700 ] ]
+saved newer than short live 300 replay 300 series [ [ 1798707600000, 100 ] ]
+saved newer than held live 300 replay 300 series [ [ 1798707600000, 100 ] ]
+unordered live 1350 replay 1350 series [
+  [ 1798714800000, 300 ],
+  [ 1798716600000, 900 ],
+  [ 1798718400000, 1350 ]
+]
+revision latest first live 1800 replay 700 series [ [ 1798718400000, 700 ] ]
+revision latest last live 700 replay 1800 series [ [ 1798718400000, 1800 ] ]
+expired live null replay null series [ [ 1798617540000, 1600 ] ]
+exactly28 live null replay null series [ [ 1798617600000, 1600 ] ]
+lone midpoint minutes ahead 5 1600
+lone midpoint minutes ahead 10 1600
+lone midpoint minutes ahead 15 1600
+lone midpoint minutes ahead 16 null
+lone midpoint minutes ahead 20 null
+lone midpoint minutes ahead 720 null
+gap 119 [ 752.1008403361345, 4785.714285714285 ]
+gap 120 [ 750, 4750 ]
+gap 121 [ 571, 571 ]
+gap 150 [ 571, 571 ]
+gap 240 [ 571, 571 ]
+leader 0 undefined
+leader 1 undefined
+leader 99 undefined
+leader 100 Coryton
+leader 2700 Coryton

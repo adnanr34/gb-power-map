@@ -1,0 +1,25 @@
+20 answers
+Why do we still use gas? unchanged
+Is burning wood really green? unchanged
+Why can’t nuclear go up and down like gas? unchanged
+Why not build more of these? unchanged
+Why not use only wind and solar?  At 11:40, wind was making 55% of our electricity. Some days are calm, and every night is dark, so something else has to be ready: storage, cables from abroad, or stations that can run any time.  Getting it here matters too. Much of the wind is in Scotland and out at sea, and the lines south can only carry so much. 
+Does solar work in winter? unchanged
+Does my town change the answer? unchanged
+How much power does a kettle need? unchanged
+Is it really a mix? unchanged
+How much power is that altogether?  Great Britain was using about 18 GW at 11:40. That’s like 18000 kettles boiling at once.  The busiest station on this map was Coryton, making about 0.4 GW: enough for 400 kettles. One gigawatt (GW) is a billion watts. 
+Why do we need such big lines?  Because power is often made a long way from where it’s used. Much of the wind is in Scotland and out at sea, but most people live further south.  Scottish wind farms were making about 1.234 GW at 11:40, and about 0.5 GW was heading south to England (estimated). When the lines are full, some wind farms are paid to make less, and stations nearer the homes make more instead. 
+Why buy power from abroad? unchanged
+Why does gas go up and down?  Demand is lowest while people sleep and usually highest in the early evening. Wind and sun follow the weather, so something else has to flex: mostly gas, imports and stored water.  Battery sites help too, charging when power is plentiful. At 11:40 they were charging with 50 MW.  The totals for each source are measured by Elexon. Many big stations report their own output. How the rest is shared out is this map’s estimate, and so is solar. 
+What if it slowed too far? unchanged
+How fast can they help? unchanged
+What makes the beat change?  Electricity can’t easily be stored in the wires, so supply has to match demand every second. If demand outruns supply, the beat slows; if supply outruns demand, it speeds up.  NESO’s control room keeps it close to 50 hertz (Hz), normally within 49.8 to 50.2. The latest reading is 49.91, at 11:30. 
+Why so many volts? unchanged
+Why so many steps? unchanged
+What else is on the street? unchanged
+Why doesn’t my bill change every half hour? unchanged
+idle [
+  'How much power is that altogether?',
+  ' Great Britain was using about 18 GW at 11:40. That’s like 18000 kettles boiling at once. '
+]
