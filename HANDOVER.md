@@ -54,7 +54,7 @@ The owner tried the private candidate on a Pixel 8 Pro and approved publication.
 
 #### v1.0.0 private candidate · 31 December 2026 · not published
 
-Built on `claude/funny-dijkstra-aigkk5` from main `5fef071`. The owner set the scope: final stabilisation, no new features, no publication without separate approval. Application commit `c64fe4299ba92b3260c4c863c16c8654e83f7edc`, page SHA-256 `73cb4c91f515b976f8e94733e865e30c8623611008ab10404762627564b0d760`. It replaces `e147b6e`, `7f2f3ad` and `c64fe42`, which ChatGPT reviewed and put on hold. All 103 checks pass. [Results](REVIEW.md), [changes](CHANGELOG.md).
+Built on `claude/funny-dijkstra-aigkk5` from main `5fef071`. The owner set the scope: final stabilisation, no new features, no publication without separate approval. Application commit `a3b9c780d8e8ad47f98cbd36dc348b91bcd93817`, page SHA-256 `d7550de7ceb23a667e0e07a607566454766c4b8c9e72af1e660ddd9a49a1f0e5`. It replaces `e147b6e`, `7f2f3ad` and `c64fe42`, which ChatGPT reviewed and put on hold. All 103 checks pass. [Results](REVIEW.md), [changes](CHANGELOG.md).
 
 - Both journey faults above are fixed, with the figures that caused them kept in `src/tests/fixtures/`.
 - The landscape opening is 1.66 million triangles, within the limit. The 1.83 million reading included the moving clouds' shadows. The opening view after visiting places is over the limit and stays open work.
