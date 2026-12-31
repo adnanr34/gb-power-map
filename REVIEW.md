@@ -115,6 +115,21 @@ ChatGPT's second read-only review is at [ed534f5](https://github.com/adnanr34/gb
 | South Humber's new name isn't formally confirmed | Yes | Wording changed to "probable" |
 | Pin help, focus, why the example station was picked, cues beyond colour | Suggestions | Left for later |
 
+### Third electricity review, of `7f2f3ad`
+
+ChatGPT's recheck is at [8496634](https://github.com/adnanr34/gb-power-map/blob/8496634/reviews/product/7f2f3ad/README.md). It passed the station reports, the snapshot's partial failures, the colour key and the accuracy figures. Its verdict was still to hold, for solar and one sentence. Every fault was confirmed in the code. **It hasn't seen these fixes.** The new cases in `figures.js` fail on `7f2f3ad` and pass now.
+
+| Finding | Outcome in this candidate |
+| --- | --- |
+| A blank newest solar reading counted as zero, live | Fixed. Blanks are skipped. Wind had the same fault, found while fixing this |
+| A midday reading could be shown at midnight in the replay | Fixed. A later reading never fills in for an earlier time |
+| With no solar figure, the journey's list of sources still said 0% | Fixed. It shows a dash, read aloud as "no figure" |
+| A newer reading could be lost to a shorter answer. A saved single reading was ignored. Readings over 28 hours old gave zero in the replay | Fixed. All readings are combined, under the same rules everywhere |
+| "The busiest station … is …, making" with older figures, and a busiest station making 0.0 GW | Fixed. The check of older wording now catches this form on every card and optional answer |
+| The South Humber note's first sentence was too definite | Reworded |
+
+The earlier fixes dealt with one case at a time, which is why this review found more. The solar code now has one set of rules. On normal data its estimates are unchanged: 916 of 916 compared were identical. In 60,000 random mixes of missing readings, none was negative or absurd, none was changed by a later reading, and solar never showed more than an hour from daylight.
+
 ### Found while qualifying
 
 - **The map could stop for good.** A phone can take the graphics away a moment before telling the page. A frame drawn in that gap could throw an error, and nothing moved again. One full run hit it by chance. The map now skips such frames and restarts its drawing afterwards. `smooth.js same styles` forces the case: it failed before the fix.

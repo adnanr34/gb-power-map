@@ -109,6 +109,8 @@ Add to these at the end of a release: short, specific, one line each.
 - An error in a script loaded from another site only gives "Script error." with no `e.error`. Use `e.message` as well.
 - Turning drawing off while something loads leaves new models without a position. If a test does that, draw once before measuring, and don't trust a picture made from the first frame.
 - Test wording twice: with figures from ten minutes ago and from three hours ago. "Right now" was wrong only in the second case.
+- Close a case's pages when it ends. `figures.js` left them all open, and past about 35 the browser ran out of memory and unrelated cases failed.
+- Run each new case on the old build. If it passes there too, it doesn't test the fault.
 - `const` names are shared by all the parts: a second `tNow` stopped the whole page from loading. Search for a name before adding it.
 - When a check fails only on some days, compare the national totals with the stations' own figures before blaming the check. `colours` was right: gas was running and no gas station said so.
 - When a service filters by time, read which time. Elexon's instruction list goes by when each one starts, so a short window misses those already running. Make the stand-in follow the same rule, or the test passes on the fault.

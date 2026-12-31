@@ -92,3 +92,4 @@ Read this before changing a station, its ground, the size of things, or the line
 - A phone can take the graphics away a moment before it tells the page, so a frame drawn in between can throw. An error in the drawing loop stops the map for good: check `isContextLost()` first.
 - Anything about daylight must go by the time of the figures on show, not the clock.
 - Before calling something wasted drawing, count what's really in view. Three guesses about one heavy frame on the way to Drax were wrong: nearly all 211 pylons were in the picture.
+- When a review finds a third fault in the same place, stop adding cases. Write down the rules the code must always keep (no blank is a zero, no later reading for an earlier time), build those in, and try thousands of random inputs against them.
