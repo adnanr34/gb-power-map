@@ -80,7 +80,19 @@ Then dragging by finger: 36 frames a second, softened 0% of the time, longest pa
 | A quarter of the dots | 70 | 67 ms |
 | Empty map | 112 | 33 ms |
 
-Softening further would be faster, but 53 already passes the 50 the map aims for, so sharpness was kept. The owner confirmed that these readings are from the Pixel 8 Pro. The earlier rounds have the same screen size. Nothing has been received from the Galaxy S23 Ultra.
+Softening further would be faster, but 53 already passes the 50 the map aims for, so sharpness was kept. The owner confirmed that these readings are from the Pixel 8 Pro. The earlier rounds have the same screen size.
+
+**Galaxy S23 Ultra, first readings, 31 December 2026.** From the owner, on the private v1.0.0 copy (commit not named), at night, held upright. Dragging by finger: **54 frames a second while moving, longest pause 0.11 s, softened 91% of the time**. The owner didn't say whether the picture looked blurry.
+
+| By itself (screen 384 by 824) | Frames a second | Figure beside it |
+| --- | --- | --- |
+| Always sharp, four times | 48, 49, 48, 49 | 42 to 50 ms |
+| Auto, as visitors get | 55 | 33 ms |
+| Half the dots | 56 | 33 ms |
+| A quarter of the dots | 60 | 17 ms |
+| Empty map | 58 | 33 ms |
+
+Both phones pass the 50 the map aims for, so the accepted drawing overruns don't need another look.
 
 ### Independent electricity review
 
@@ -149,7 +161,7 @@ On normal data the solar estimate is unchanged: 4,000 of 4,000 compared were ide
 
 ### Fifth electricity review, of `a3b9c78`
 
-ChatGPT's review is at [dd872cd](https://github.com/adnanr34/gb-power-map/blob/dd872cd9a8a3f514db3e97239ea3faa04850dbb9/reviews/product/a3b9c78/README.md). It passed the solar and wind store, the stations, the colour key and normal accuracy. Its verdict was to hold, for two faults with made-up inputs. Both were confirmed in the code. **It hasn't seen these fixes.**
+ChatGPT's review is at [dd872cd](https://github.com/adnanr34/gb-power-map/blob/dd872cd9a8a3f514db3e97239ea3faa04850dbb9/reviews/product/a3b9c78/README.md). It passed the solar and wind store, the stations, the colour key and normal accuracy. Its verdict was to hold, for two faults with made-up inputs. Both were confirmed in the code. Its [final review](#final-electricity-review-of-e5ef974) of these fixes passed them.
 
 | Finding | Assessment | Outcome in this candidate |
 | --- | --- | --- |
@@ -178,6 +190,21 @@ ChatGPT's review is at [dd872cd](https://github.com/adnanr34/gb-power-map/blob/d
 
 **Known limits.** A smaller source or cable that Elexon stops listing altogether counts as gone after 20 minutes, so that a change to its list can't stop the map. If gas, nuclear or wind stayed blank for hours, the map would stay at the last complete time and say so. Neither has been seen. 
 
+### Final electricity review, of `e5ef974`
+
+**CLEAR**, on this exact build. [ChatGPT's report]($https://github.com/adnanr34/gb-power-map/blob/16076b1/reviews/product/e5ef974/README.md). Both blockers and all three minor findings passed, and so did everything that passed before. Its own sample of 24 days matched all 138,240 national figures and found no blank, repeat or gap. It found the 20-minute hold reasonable. It advises against another general electricity review.
+
+It listed minor differences. All need blank, missing or conflicting data that neither sample contained, so they're **deferred**: fixing them would change the reviewed build.
+
+| Left for a later release | What a visitor would see |
+| --- | --- |
+| In a gap, the journey's day clock shows the slider's time, not the time of the figures (the replay bar is right) | 11:55 beside a mix from 11:15 |
+| In a gap of more than 20 minutes, the import chart draws a cable with no figure as zero | A false dip in imports |
+| The snapshot tool stops if a row has no `generation` field at all | Saved figures get older, with their own time |
+| The replay and the journey ask for slightly different lengths of history | One might use an older day, after a very short answer |
+| A reader that has never seen gas doesn't know it's missing | None on the real page, which has built-in figures |
+| A saved copy that missed a correction could outrank it | An older figure. Theoretical |
+
 ### Found while qualifying
 
 - **The map could stop for good.** A phone can take the graphics away a moment before telling the page. A frame drawn in that gap could throw an error, and nothing moved again. One full run hit it by chance. The map now skips such frames and restarts its drawing afterwards. `smooth.js same styles` forces the case: it failed before the fix.
@@ -193,9 +220,9 @@ At 22:10 on 30 December biomass made 1% of Britain's power, but all the biomass 
 
 **Open before any release:**
 
-1. **An independent recheck of the fixes** to the fifth review's findings, on national figures and the wind split. The [team rule](TEAM.md#when-to-seek-a-second-opinion) asks for one, because they change electricity figures.
-2. **Phone readings from the Galaxy S23 Ultra.** Dragging is confirmed on the Pixel 8 Pro (fourth round above).
-3. **The opening view after exploring** is still about 2% over its limit upright (1.85 million against 1.80) and 9% sideways. **Accepted by the owner for v1.0.0 on 31 December 2026**, together with the brief peaks while flying in. The limits themselves stay as they are. Look again if the Galaxy S23 Ultra struggles.
+1. ~~An independent recheck of the fixes.~~ **Done: CLEAR for `e5ef974`.** Rechecked because of national figures and the wind split. The [team rule](TEAM.md#when-to-seek-a-second-opinion) asks for one, because they change electricity figures.
+2. ~~Phone readings from the Galaxy S23 Ultra.~~ **Done**, on both phones (above). Still needed: the owner's explicit approval of the exact commit.
+3. **The opening view after exploring** is still about 2% over its limit upright (1.85 million against 1.80) and 9% sideways. **Accepted by the owner for v1.0.0 on 31 December 2026**, together with the brief peaks while flying in. The limits themselves stay as they are. The Galaxy S23 Ultra didn't struggle.
 
 Any change to the app makes a new candidate and repeats A, B and C.
 

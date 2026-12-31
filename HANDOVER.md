@@ -64,7 +64,8 @@ Built on `claude/funny-dijkstra-aigkk5` from main `5fef071`. The owner set the s
 - Its third, of `7f2f3ad`, passed the stations and found solar faults. They're [fixed too](REVIEW.md#third-electricity-review-of-7f2f3ad).
 - Its fourth, of `c64fe42`, found that repeated and missing readings could give different answers in different views. All views now [share one store](REVIEW.md#fourth-electricity-review-of-c64fe42).
 - Its fifth, of `a3b9c78`, found that a blank national figure could turn into zero, and that a wind correction didn't reach the live map. National figures now [share a store too](REVIEW.md#fifth-electricity-review-of-a3b9c78).
-- **Before publication:** ChatGPT's recheck of those fixes; drag readings from the Galaxy S23 Ultra (the Pixel 8 Pro's are good); and the owner's explicit approval of the exact commit. The owner accepted the small overruns on the drawing limits for v1.0.0 on 31 December 2026; the limits stay as they are.
+- ChatGPT's final review of this build is [CLEAR](https://github.com/adnanr34/gb-power-map/blob/16076b1/reviews/product/e5ef974/README.md). Its minor items are [deferred](REVIEW.md#final-electricity-review-of-e5ef974). Both phones drag at over 50 frames a second.
+- **Before publication:** the owner's explicit approval of the exact commit. The owner accepted the small overruns on the drawing limits for v1.0.0 on 31 December 2026; the limits stay as they are.
 - The saved copy of the figures (`tools/snapshot.py`) uses main's code, so its half of the fixes only takes effect after a merge. Check the first one made afterwards.
 - Changing the app after this makes a new candidate: run A, all six B walkthroughs and C on it again.
 - This file and PHASE5.md were once emptied by a script that opened them for writing before reading them. PR 29 restored them. Check file sizes after every merge.
