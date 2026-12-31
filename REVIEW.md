@@ -82,7 +82,7 @@ Then dragging by finger: 36 frames a second, softened 0% of the time, longest pa
 
 Softening further would be faster, but 53 already passes the 50 the map aims for, so sharpness was kept. The owner confirmed that these readings are from the Pixel 8 Pro. The earlier rounds have the same screen size.
 
-**Galaxy S23 Ultra, first readings, 31 December 2026.** From the owner, on the private v1.0.0 copy (commit not named), at night, held upright. Dragging by finger: **54 frames a second while moving, longest pause 0.11 s, softened 91% of the time**. The owner didn't say whether the picture looked blurry.
+**Galaxy S23 Ultra, first readings, 31 December 2026.** From the owner, on the private v1.0.0 copy (commit not named), at night, held upright. Dragging by finger: **54 frames a second while moving, longest pause 0.11 s, softened 91% of the time**. The owner didn't say whether the picture looked blurry, but said the map "feels much smoother" on this phone than on the Pixel 8 Pro.
 
 | By itself (screen 384 by 824) | Frames a second | Figure beside it |
 | --- | --- | --- |

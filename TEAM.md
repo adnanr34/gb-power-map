@@ -92,7 +92,7 @@ It's ready when:
 - [x] the journey is finished, from the kitchen and back to it (v0.19.0)
 - [x] people can select what they meant to: at least 90% of taps and clicks right (it was 63% of taps on v0.17.1; on v0.20.0, all 92 simulated taps and 109 clicks reached the target or offered it in a list) (v0.20.0)
 - [x] lines and cables join up and can be seen (v0.20.0)
-- [ ] checks A, all six B walkthroughs and C all pass on the same final v1.0 candidate
+- [x] checks A, all six B walkthroughs and C all pass on the same final v1.0 candidate (`e5ef974`, 31 December 2026, with the drawing overruns the owner accepted; [results](REVIEW.md))
 
 ## The start meeting (before any building)
 Read this file, ROADMAP.md, the lessons CLAUDE.md points to for this work, and anything the owner or real visitors have said since. Then:
@@ -133,7 +133,7 @@ The owner gets the result in the plain-English summary, with any changes to the 
 - The v0.20.1 station data fix went out with no independent review. ChatGPT's came the same day: it confirmed the fix and found two serious faults beside it, both now fixed. Get the second opinion before publishing, not after.
 - Reading what the simulated colour-blind visitor was shown led to a bigger fault: solar read 0% on winter mornings, when it's really up to about 10% of supply. The owner asked for it to be fixed in this candidate.
 - The pins were called the likely cause of slow dragging from test-computer figures. The owner's phone showed otherwise. Name a cause only once leaving it out has fixed the fault.
-- Next: an independent check of the later data changes, the owner's phone readings, then the owner's decision on publishing.
+- The independent electricity review ended CLEAR and both phones passed on 31 December. Next: the owner's decision on publishing.
 
 ### v0.20.1 (30 December 2026)
 
